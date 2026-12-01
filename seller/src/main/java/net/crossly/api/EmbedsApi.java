@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -75,25 +75,7 @@ public class EmbedsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createEmbedKey
-     * @param createEmbedKeyRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createEmbedKeyCall(CreateEmbedKeyRequest createEmbedKeyRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createEmbedKeyCall(CreateEmbedKeyRequest createEmbedKeyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -153,89 +135,121 @@ public class EmbedsApi {
 
     }
 
-    /**
-     * Mint a publishable key for a site.
-     * 
-     * @param createEmbedKeyRequest  (required)
-     * @return CreateEmbedKeyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateEmbedKeyResponse createEmbedKey(CreateEmbedKeyRequest createEmbedKeyRequest) throws ApiException {
-        ApiResponse<CreateEmbedKeyResponse> localVarResp = createEmbedKeyWithHttpInfo(createEmbedKeyRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Mint a publishable key for a site.
-     * 
-     * @param createEmbedKeyRequest  (required)
-     * @return ApiResponse&lt;CreateEmbedKeyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateEmbedKeyResponse> createEmbedKeyWithHttpInfo(CreateEmbedKeyRequest createEmbedKeyRequest) throws ApiException {
+    private ApiResponse<CreateEmbedKeyResponse> createEmbedKeyWithHttpInfo(CreateEmbedKeyRequest createEmbedKeyRequest) throws ApiException {
         okhttp3.Call localVarCall = createEmbedKeyValidateBeforeCall(createEmbedKeyRequest, null);
         Type localVarReturnType = new TypeToken<CreateEmbedKeyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Mint a publishable key for a site. (asynchronously)
-     * 
-     * @param createEmbedKeyRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createEmbedKeyAsync(CreateEmbedKeyRequest createEmbedKeyRequest, final ApiCallback<CreateEmbedKeyResponse> _callback) throws ApiException {
+    private okhttp3.Call createEmbedKeyAsync(CreateEmbedKeyRequest createEmbedKeyRequest, final ApiCallback<CreateEmbedKeyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createEmbedKeyValidateBeforeCall(createEmbedKeyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateEmbedKeyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateEmbedKeyRequest {
+        private final CreateEmbedKeyRequest createEmbedKeyRequest;
+
+        private APIcreateEmbedKeyRequest(CreateEmbedKeyRequest createEmbedKeyRequest) {
+            this.createEmbedKeyRequest = createEmbedKeyRequest;
+        }
+
+        /**
+         * Build call for createEmbedKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createEmbedKeyCall(createEmbedKeyRequest, _callback);
+        }
+
+        /**
+         * Execute createEmbedKey request
+         * @return CreateEmbedKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateEmbedKeyResponse execute() throws ApiException {
+            ApiResponse<CreateEmbedKeyResponse> localVarResp = createEmbedKeyWithHttpInfo(createEmbedKeyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createEmbedKey request with HTTP info returned
+         * @return ApiResponse&lt;CreateEmbedKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateEmbedKeyResponse> executeWithHttpInfo() throws ApiException {
+            return createEmbedKeyWithHttpInfo(createEmbedKeyRequest);
+        }
+
+        /**
+         * Execute createEmbedKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateEmbedKeyResponse> _callback) throws ApiException {
+            return createEmbedKeyAsync(createEmbedKeyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteEmbedKey
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Mint a publishable key for a site.
+     * 
+     * @param createEmbedKeyRequest  (required)
+     * @return APIcreateEmbedKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -244,7 +258,10 @@ public class EmbedsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteEmbedKeyCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateEmbedKeyRequest createEmbedKey(CreateEmbedKeyRequest createEmbedKeyRequest) {
+        return new APIcreateEmbedKeyRequest(createEmbedKeyRequest);
+    }
+    private okhttp3.Call deleteEmbedKeyCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -305,84 +322,117 @@ public class EmbedsApi {
 
     }
 
-    /**
-     * Revoke a publishable key.
-     * Takes effect immediately. Any site still using it will show an empty catalog, so replace the key in the page before revoking the old one.
-     * @param id  (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public void deleteEmbedKey(String id) throws ApiException {
-        deleteEmbedKeyWithHttpInfo(id);
-    }
 
-    /**
-     * Revoke a publishable key.
-     * Takes effect immediately. Any site still using it will show an empty catalog, so replace the key in the page before revoking the old one.
-     * @param id  (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> deleteEmbedKeyWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<Void> deleteEmbedKeyWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteEmbedKeyValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    /**
-     * Revoke a publishable key. (asynchronously)
-     * Takes effect immediately. Any site still using it will show an empty catalog, so replace the key in the page before revoking the old one.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteEmbedKeyAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteEmbedKeyAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteEmbedKeyValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteEmbedKeyRequest {
+        private final String id;
+
+        private APIdeleteEmbedKeyRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteEmbedKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteEmbedKeyCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteEmbedKey request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteEmbedKeyWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteEmbedKey request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteEmbedKeyWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteEmbedKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteEmbedKeyAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listEmbedKeys
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Revoke a publishable key.
+     * Takes effect immediately. Any site still using it will show an empty catalog, so replace the key in the page before revoking the old one.
+     * @param id  (required)
+     * @return APIdeleteEmbedKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -391,7 +441,10 @@ public class EmbedsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listEmbedKeysCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteEmbedKeyRequest deleteEmbedKey(String id) {
+        return new APIdeleteEmbedKeyRequest(id);
+    }
+    private okhttp3.Call listEmbedKeysCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -446,57 +499,114 @@ public class EmbedsApi {
 
     }
 
-    /**
-     * Your publishable keys.
-     * Publishable keys are safe to put in a public web page — they can read your own active listings and start a checkout, and nothing else. The key is shown in full because it is not a secret.
-     * @return ListEmbedKeysResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListEmbedKeysResponse listEmbedKeys() throws ApiException {
-        ApiResponse<ListEmbedKeysResponse> localVarResp = listEmbedKeysWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your publishable keys.
-     * Publishable keys are safe to put in a public web page — they can read your own active listings and start a checkout, and nothing else. The key is shown in full because it is not a secret.
-     * @return ApiResponse&lt;ListEmbedKeysResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListEmbedKeysResponse> listEmbedKeysWithHttpInfo() throws ApiException {
+    private ApiResponse<ListEmbedKeysResponse> listEmbedKeysWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listEmbedKeysValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListEmbedKeysResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listEmbedKeysAsync(final ApiCallback<ListEmbedKeysResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listEmbedKeysValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListEmbedKeysResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistEmbedKeysRequest {
+
+        private APIlistEmbedKeysRequest() {
+        }
+
+        /**
+         * Build call for listEmbedKeys
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listEmbedKeysCall(_callback);
+        }
+
+        /**
+         * Execute listEmbedKeys request
+         * @return ListEmbedKeysResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListEmbedKeysResponse execute() throws ApiException {
+            ApiResponse<ListEmbedKeysResponse> localVarResp = listEmbedKeysWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listEmbedKeys request with HTTP info returned
+         * @return ApiResponse&lt;ListEmbedKeysResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListEmbedKeysResponse> executeWithHttpInfo() throws ApiException {
+            return listEmbedKeysWithHttpInfo();
+        }
+
+        /**
+         * Execute listEmbedKeys request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListEmbedKeysResponse> _callback) throws ApiException {
+            return listEmbedKeysAsync(_callback);
+        }
+    }
+
     /**
-     * Your publishable keys. (asynchronously)
+     * Your publishable keys.
      * Publishable keys are safe to put in a public web page — they can read your own active listings and start a checkout, and nothing else. The key is shown in full because it is not a secret.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistEmbedKeysRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -509,11 +619,7 @@ public class EmbedsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listEmbedKeysAsync(final ApiCallback<ListEmbedKeysResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listEmbedKeysValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListEmbedKeysResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistEmbedKeysRequest listEmbedKeys() {
+        return new APIlistEmbedKeysRequest();
     }
 }

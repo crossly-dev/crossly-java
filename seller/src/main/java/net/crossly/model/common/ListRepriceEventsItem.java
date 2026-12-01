@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListRepriceEventsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListRepriceEventsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -64,37 +64,37 @@ public class ListRepriceEventsItem {
   @SerializedName(SERIALIZED_NAME_RULE_ID)
   private String ruleId;
 
+  public static final String SERIALIZED_NAME_FLOOR_CENTS = "floorCents";
+  @SerializedName(SERIALIZED_NAME_FLOOR_CENTS)
+  private BigDecimal floorCents;
+
+  public static final String SERIALIZED_NAME_DECIDED_AT = "decidedAt";
+  @SerializedName(SERIALIZED_NAME_DECIDED_AT)
+  private OffsetDateTime decidedAt;
+
   public static final String SERIALIZED_NAME_STRATEGY = "strategy";
   @SerializedName(SERIALIZED_NAME_STRATEGY)
   private String strategy;
-
-  public static final String SERIALIZED_NAME_OLD_PRICE_CENTS = "oldPriceCents";
-  @SerializedName(SERIALIZED_NAME_OLD_PRICE_CENTS)
-  private BigDecimal oldPriceCents;
 
   public static final String SERIALIZED_NAME_NEW_PRICE_CENTS = "newPriceCents";
   @SerializedName(SERIALIZED_NAME_NEW_PRICE_CENTS)
   private BigDecimal newPriceCents;
 
-  public static final String SERIALIZED_NAME_CHANGED = "changed";
-  @SerializedName(SERIALIZED_NAME_CHANGED)
-  private Boolean changed;
-
-  public static final String SERIALIZED_NAME_FLOOR_CENTS = "floorCents";
-  @SerializedName(SERIALIZED_NAME_FLOOR_CENTS)
-  private BigDecimal floorCents;
-
-  public static final String SERIALIZED_NAME_FLOOR_WAS_NET = "floorWasNet";
-  @SerializedName(SERIALIZED_NAME_FLOOR_WAS_NET)
-  private Boolean floorWasNet;
-
   public static final String SERIALIZED_NAME_APPROVAL = "approval";
   @SerializedName(SERIALIZED_NAME_APPROVAL)
   private String approval;
 
-  public static final String SERIALIZED_NAME_DECIDED_AT = "decidedAt";
-  @SerializedName(SERIALIZED_NAME_DECIDED_AT)
-  private OffsetDateTime decidedAt;
+  public static final String SERIALIZED_NAME_OLD_PRICE_CENTS = "oldPriceCents";
+  @SerializedName(SERIALIZED_NAME_OLD_PRICE_CENTS)
+  private BigDecimal oldPriceCents;
+
+  public static final String SERIALIZED_NAME_CHANGED = "changed";
+  @SerializedName(SERIALIZED_NAME_CHANGED)
+  private Boolean changed;
+
+  public static final String SERIALIZED_NAME_FLOOR_WAS_NET = "floorWasNet";
+  @SerializedName(SERIALIZED_NAME_FLOOR_WAS_NET)
+  private Boolean floorWasNet;
 
   public ListRepriceEventsItem() { 
   }
@@ -283,98 +283,6 @@ public class ListRepriceEventsItem {
   }
 
 
-  public ListRepriceEventsItem strategy(String strategy) {
-    
-    this.strategy = strategy;
-    return this;
-  }
-
-   /**
-   * Get strategy
-   * @return strategy
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getStrategy() {
-    return strategy;
-  }
-
-
-  public void setStrategy(String strategy) {
-    this.strategy = strategy;
-  }
-
-
-  public ListRepriceEventsItem oldPriceCents(BigDecimal oldPriceCents) {
-    
-    this.oldPriceCents = oldPriceCents;
-    return this;
-  }
-
-   /**
-   * Get oldPriceCents
-   * @return oldPriceCents
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public BigDecimal getOldPriceCents() {
-    return oldPriceCents;
-  }
-
-
-  public void setOldPriceCents(BigDecimal oldPriceCents) {
-    this.oldPriceCents = oldPriceCents;
-  }
-
-
-  public ListRepriceEventsItem newPriceCents(BigDecimal newPriceCents) {
-    
-    this.newPriceCents = newPriceCents;
-    return this;
-  }
-
-   /**
-   * Get newPriceCents
-   * @return newPriceCents
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public BigDecimal getNewPriceCents() {
-    return newPriceCents;
-  }
-
-
-  public void setNewPriceCents(BigDecimal newPriceCents) {
-    this.newPriceCents = newPriceCents;
-  }
-
-
-  public ListRepriceEventsItem changed(Boolean changed) {
-    
-    this.changed = changed;
-    return this;
-  }
-
-   /**
-   * Get changed
-   * @return changed
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getChanged() {
-    return changed;
-  }
-
-
-  public void setChanged(Boolean changed) {
-    this.changed = changed;
-  }
-
-
   public ListRepriceEventsItem floorCents(BigDecimal floorCents) {
     
     this.floorCents = floorCents;
@@ -395,52 +303,6 @@ public class ListRepriceEventsItem {
 
   public void setFloorCents(BigDecimal floorCents) {
     this.floorCents = floorCents;
-  }
-
-
-  public ListRepriceEventsItem floorWasNet(Boolean floorWasNet) {
-    
-    this.floorWasNet = floorWasNet;
-    return this;
-  }
-
-   /**
-   * Get floorWasNet
-   * @return floorWasNet
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getFloorWasNet() {
-    return floorWasNet;
-  }
-
-
-  public void setFloorWasNet(Boolean floorWasNet) {
-    this.floorWasNet = floorWasNet;
-  }
-
-
-  public ListRepriceEventsItem approval(String approval) {
-    
-    this.approval = approval;
-    return this;
-  }
-
-   /**
-   * Get approval
-   * @return approval
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getApproval() {
-    return approval;
-  }
-
-
-  public void setApproval(String approval) {
-    this.approval = approval;
   }
 
 
@@ -467,6 +329,144 @@ public class ListRepriceEventsItem {
   }
 
 
+  public ListRepriceEventsItem strategy(String strategy) {
+    
+    this.strategy = strategy;
+    return this;
+  }
+
+   /**
+   * Get strategy
+   * @return strategy
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getStrategy() {
+    return strategy;
+  }
+
+
+  public void setStrategy(String strategy) {
+    this.strategy = strategy;
+  }
+
+
+  public ListRepriceEventsItem newPriceCents(BigDecimal newPriceCents) {
+    
+    this.newPriceCents = newPriceCents;
+    return this;
+  }
+
+   /**
+   * Get newPriceCents
+   * @return newPriceCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getNewPriceCents() {
+    return newPriceCents;
+  }
+
+
+  public void setNewPriceCents(BigDecimal newPriceCents) {
+    this.newPriceCents = newPriceCents;
+  }
+
+
+  public ListRepriceEventsItem approval(String approval) {
+    
+    this.approval = approval;
+    return this;
+  }
+
+   /**
+   * Get approval
+   * @return approval
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getApproval() {
+    return approval;
+  }
+
+
+  public void setApproval(String approval) {
+    this.approval = approval;
+  }
+
+
+  public ListRepriceEventsItem oldPriceCents(BigDecimal oldPriceCents) {
+    
+    this.oldPriceCents = oldPriceCents;
+    return this;
+  }
+
+   /**
+   * Get oldPriceCents
+   * @return oldPriceCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getOldPriceCents() {
+    return oldPriceCents;
+  }
+
+
+  public void setOldPriceCents(BigDecimal oldPriceCents) {
+    this.oldPriceCents = oldPriceCents;
+  }
+
+
+  public ListRepriceEventsItem changed(Boolean changed) {
+    
+    this.changed = changed;
+    return this;
+  }
+
+   /**
+   * Get changed
+   * @return changed
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getChanged() {
+    return changed;
+  }
+
+
+  public void setChanged(Boolean changed) {
+    this.changed = changed;
+  }
+
+
+  public ListRepriceEventsItem floorWasNet(Boolean floorWasNet) {
+    
+    this.floorWasNet = floorWasNet;
+    return this;
+  }
+
+   /**
+   * Get floorWasNet
+   * @return floorWasNet
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getFloorWasNet() {
+    return floorWasNet;
+  }
+
+
+  public void setFloorWasNet(Boolean floorWasNet) {
+    this.floorWasNet = floorWasNet;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -484,14 +484,14 @@ public class ListRepriceEventsItem {
         Objects.equals(this.platformListingId, listRepriceEventsItem.platformListingId) &&
         Objects.equals(this.reason, listRepriceEventsItem.reason) &&
         Objects.equals(this.ruleId, listRepriceEventsItem.ruleId) &&
-        Objects.equals(this.strategy, listRepriceEventsItem.strategy) &&
-        Objects.equals(this.oldPriceCents, listRepriceEventsItem.oldPriceCents) &&
-        Objects.equals(this.newPriceCents, listRepriceEventsItem.newPriceCents) &&
-        Objects.equals(this.changed, listRepriceEventsItem.changed) &&
         Objects.equals(this.floorCents, listRepriceEventsItem.floorCents) &&
-        Objects.equals(this.floorWasNet, listRepriceEventsItem.floorWasNet) &&
+        Objects.equals(this.decidedAt, listRepriceEventsItem.decidedAt) &&
+        Objects.equals(this.strategy, listRepriceEventsItem.strategy) &&
+        Objects.equals(this.newPriceCents, listRepriceEventsItem.newPriceCents) &&
         Objects.equals(this.approval, listRepriceEventsItem.approval) &&
-        Objects.equals(this.decidedAt, listRepriceEventsItem.decidedAt);
+        Objects.equals(this.oldPriceCents, listRepriceEventsItem.oldPriceCents) &&
+        Objects.equals(this.changed, listRepriceEventsItem.changed) &&
+        Objects.equals(this.floorWasNet, listRepriceEventsItem.floorWasNet);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -500,7 +500,7 @@ public class ListRepriceEventsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, platform, listingId, platformListingId, reason, ruleId, strategy, oldPriceCents, newPriceCents, changed, floorCents, floorWasNet, approval, decidedAt);
+    return Objects.hash(id, createdAt, userId, platform, listingId, platformListingId, reason, ruleId, floorCents, decidedAt, strategy, newPriceCents, approval, oldPriceCents, changed, floorWasNet);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -522,14 +522,14 @@ public class ListRepriceEventsItem {
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
-    sb.append("    strategy: ").append(toIndentedString(strategy)).append("\n");
-    sb.append("    oldPriceCents: ").append(toIndentedString(oldPriceCents)).append("\n");
-    sb.append("    newPriceCents: ").append(toIndentedString(newPriceCents)).append("\n");
-    sb.append("    changed: ").append(toIndentedString(changed)).append("\n");
     sb.append("    floorCents: ").append(toIndentedString(floorCents)).append("\n");
-    sb.append("    floorWasNet: ").append(toIndentedString(floorWasNet)).append("\n");
-    sb.append("    approval: ").append(toIndentedString(approval)).append("\n");
     sb.append("    decidedAt: ").append(toIndentedString(decidedAt)).append("\n");
+    sb.append("    strategy: ").append(toIndentedString(strategy)).append("\n");
+    sb.append("    newPriceCents: ").append(toIndentedString(newPriceCents)).append("\n");
+    sb.append("    approval: ").append(toIndentedString(approval)).append("\n");
+    sb.append("    oldPriceCents: ").append(toIndentedString(oldPriceCents)).append("\n");
+    sb.append("    changed: ").append(toIndentedString(changed)).append("\n");
+    sb.append("    floorWasNet: ").append(toIndentedString(floorWasNet)).append("\n");
     sb.append("}");
     return sb.toString();
   }

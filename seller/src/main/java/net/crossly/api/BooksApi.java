@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,15 +27,25 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.book.CreateBookExpenseImportResponse;
+import net.crossly.model.book.CreateBookExpenseRequest;
 import net.crossly.model.book.CreateBookExpenseResponse;
-import net.crossly.model.common.DeleteStoryResponse;
+import net.crossly.model.book.CreateBookReceiptInboxReceiptAcceptResponse;
+import net.crossly.model.book.CreateBookReceiptInboxReceiptDismissResponse;
+import net.crossly.model.story.DeleteStoryResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.common.GetBook1099kResponse;
 import net.crossly.model.book.GetBookExpenseResponse;
+import net.crossly.model.book.GetBookNexusResponse;
+import net.crossly.model.book.GetBookReceiptInboxReceiptResponse;
+import net.crossly.model.book.GetBookReceiptInboxResponse;
 import net.crossly.model.book.GetBookResponse;
 import net.crossly.model.book.GetBookTaxProfileResponse;
 import net.crossly.model.book.GetBookTransactionResponse;
 import java.util.UUID;
+import net.crossly.model.common.UpdateBook1099kRequest;
+import net.crossly.model.book.UpdateBookExpenseRequest;
+import net.crossly.model.book.UpdateBookTaxProfileRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -80,11 +90,177 @@ public class BooksApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call createBookExpenseCall(CreateBookExpenseRequest createBookExpenseRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createBookExpenseRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/books/expenses";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createBookExpenseValidateBeforeCall(CreateBookExpenseRequest createBookExpenseRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createBookExpenseRequest' is set
+        if (createBookExpenseRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBookExpenseRequest' when calling createBookExpense(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createBookExpenseCall(createBookExpenseRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateBookExpenseResponse> createBookExpenseWithHttpInfo(CreateBookExpenseRequest createBookExpenseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBookExpenseValidateBeforeCall(createBookExpenseRequest, null);
+        Type localVarReturnType = new TypeToken<CreateBookExpenseResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createBookExpenseAsync(CreateBookExpenseRequest createBookExpenseRequest, final ApiCallback<CreateBookExpenseResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createBookExpenseValidateBeforeCall(createBookExpenseRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateBookExpenseResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateBookExpenseRequest {
+        private final CreateBookExpenseRequest createBookExpenseRequest;
+
+        private APIcreateBookExpenseRequest(CreateBookExpenseRequest createBookExpenseRequest) {
+            this.createBookExpenseRequest = createBookExpenseRequest;
+        }
+
+        /**
+         * Build call for createBookExpense
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBookExpenseCall(createBookExpenseRequest, _callback);
+        }
+
+        /**
+         * Execute createBookExpense request
+         * @return CreateBookExpenseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBookExpenseResponse execute() throws ApiException {
+            ApiResponse<CreateBookExpenseResponse> localVarResp = createBookExpenseWithHttpInfo(createBookExpenseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBookExpense request with HTTP info returned
+         * @return ApiResponse&lt;CreateBookExpenseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBookExpenseResponse> executeWithHttpInfo() throws ApiException {
+            return createBookExpenseWithHttpInfo(createBookExpenseRequest);
+        }
+
+        /**
+         * Execute createBookExpense request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBookExpenseResponse> _callback) throws ApiException {
+            return createBookExpenseAsync(createBookExpenseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBookExpense
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
+     * 
+     * @param createBookExpenseRequest  (required)
+     * @return APIcreateBookExpenseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -97,7 +273,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBookExpenseCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateBookExpenseRequest createBookExpense(CreateBookExpenseRequest createBookExpenseRequest) {
+        return new APIcreateBookExpenseRequest(createBookExpenseRequest);
+    }
+    private okhttp3.Call createBookExpenseImportCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -115,7 +294,7 @@ public class BooksApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/books/expenses";
+        String localVarPath = "/v1/books/expenses/import";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -144,90 +323,122 @@ public class BooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBookExpenseValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBookExpenseImportValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createBookExpenseCall(_callback);
+        okhttp3.Call localVarCall = createBookExpenseImportCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
-     * 
-     * @return CreateBookExpenseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBookExpenseResponse createBookExpense() throws ApiException {
-        ApiResponse<CreateBookExpenseResponse> localVarResp = createBookExpenseWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
-     * 
-     * @return ApiResponse&lt;CreateBookExpenseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBookExpenseResponse> createBookExpenseWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBookExpenseValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<CreateBookExpenseResponse>(){}.getType();
+    private ApiResponse<CreateBookExpenseImportResponse> createBookExpenseImportWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createBookExpenseImportValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<CreateBookExpenseImportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBookExpenseAsync(final ApiCallback<CreateBookExpenseResponse> _callback) throws ApiException {
+    private okhttp3.Call createBookExpenseImportAsync(final ApiCallback<CreateBookExpenseImportResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBookExpenseValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreateBookExpenseResponse>(){}.getType();
+        okhttp3.Call localVarCall = createBookExpenseImportValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<CreateBookExpenseImportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBookExpenseImportRequest {
+
+        private APIcreateBookExpenseImportRequest() {
+        }
+
+        /**
+         * Build call for createBookExpenseImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBookExpenseImportCall(_callback);
+        }
+
+        /**
+         * Execute createBookExpenseImport request
+         * @return CreateBookExpenseImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBookExpenseImportResponse execute() throws ApiException {
+            ApiResponse<CreateBookExpenseImportResponse> localVarResp = createBookExpenseImportWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBookExpenseImport request with HTTP info returned
+         * @return ApiResponse&lt;CreateBookExpenseImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBookExpenseImportResponse> executeWithHttpInfo() throws ApiException {
+            return createBookExpenseImportWithHttpInfo();
+        }
+
+        /**
+         * Execute createBookExpenseImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBookExpenseImportResponse> _callback) throws ApiException {
+            return createBookExpenseImportAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for deleteBookExpense
-     * @param id The expense id. (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Import expenses from CSV text (&#x60;csv&#x60;; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+     * 
+     * @return APIcreateBookExpenseImportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -240,7 +451,384 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteBookExpenseCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBookExpenseImportRequest createBookExpenseImport() {
+        return new APIcreateBookExpenseImportRequest();
+    }
+    private okhttp3.Call createBookReceiptInboxReceiptAcceptCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/books/receipt-inbox/receipts/{id}/accept"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createBookReceiptInboxReceiptAcceptValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createBookReceiptInboxReceiptAccept(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createBookReceiptInboxReceiptAcceptCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateBookReceiptInboxReceiptAcceptResponse> createBookReceiptInboxReceiptAcceptWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createBookReceiptInboxReceiptAcceptValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateBookReceiptInboxReceiptAcceptResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createBookReceiptInboxReceiptAcceptAsync(UUID id, final ApiCallback<CreateBookReceiptInboxReceiptAcceptResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createBookReceiptInboxReceiptAcceptValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateBookReceiptInboxReceiptAcceptResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateBookReceiptInboxReceiptAcceptRequest {
+        private final UUID id;
+
+        private APIcreateBookReceiptInboxReceiptAcceptRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createBookReceiptInboxReceiptAccept
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBookReceiptInboxReceiptAcceptCall(id, _callback);
+        }
+
+        /**
+         * Execute createBookReceiptInboxReceiptAccept request
+         * @return CreateBookReceiptInboxReceiptAcceptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBookReceiptInboxReceiptAcceptResponse execute() throws ApiException {
+            ApiResponse<CreateBookReceiptInboxReceiptAcceptResponse> localVarResp = createBookReceiptInboxReceiptAcceptWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBookReceiptInboxReceiptAccept request with HTTP info returned
+         * @return ApiResponse&lt;CreateBookReceiptInboxReceiptAcceptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBookReceiptInboxReceiptAcceptResponse> executeWithHttpInfo() throws ApiException {
+            return createBookReceiptInboxReceiptAcceptWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createBookReceiptInboxReceiptAccept request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBookReceiptInboxReceiptAcceptResponse> _callback) throws ApiException {
+            return createBookReceiptInboxReceiptAcceptAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+     * 
+     * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). (required)
+     * @return APIcreateBookReceiptInboxReceiptAcceptRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateBookReceiptInboxReceiptAcceptRequest createBookReceiptInboxReceiptAccept(UUID id) {
+        return new APIcreateBookReceiptInboxReceiptAcceptRequest(id);
+    }
+    private okhttp3.Call createBookReceiptInboxReceiptDismissCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/books/receipt-inbox/receipts/{id}/dismiss"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createBookReceiptInboxReceiptDismissValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createBookReceiptInboxReceiptDismiss(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createBookReceiptInboxReceiptDismissCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateBookReceiptInboxReceiptDismissResponse> createBookReceiptInboxReceiptDismissWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createBookReceiptInboxReceiptDismissValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateBookReceiptInboxReceiptDismissResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createBookReceiptInboxReceiptDismissAsync(UUID id, final ApiCallback<CreateBookReceiptInboxReceiptDismissResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createBookReceiptInboxReceiptDismissValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateBookReceiptInboxReceiptDismissResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateBookReceiptInboxReceiptDismissRequest {
+        private final UUID id;
+
+        private APIcreateBookReceiptInboxReceiptDismissRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createBookReceiptInboxReceiptDismiss
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBookReceiptInboxReceiptDismissCall(id, _callback);
+        }
+
+        /**
+         * Execute createBookReceiptInboxReceiptDismiss request
+         * @return CreateBookReceiptInboxReceiptDismissResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBookReceiptInboxReceiptDismissResponse execute() throws ApiException {
+            ApiResponse<CreateBookReceiptInboxReceiptDismissResponse> localVarResp = createBookReceiptInboxReceiptDismissWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBookReceiptInboxReceiptDismiss request with HTTP info returned
+         * @return ApiResponse&lt;CreateBookReceiptInboxReceiptDismissResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBookReceiptInboxReceiptDismissResponse> executeWithHttpInfo() throws ApiException {
+            return createBookReceiptInboxReceiptDismissWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createBookReceiptInboxReceiptDismiss request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBookReceiptInboxReceiptDismissResponse> _callback) throws ApiException {
+            return createBookReceiptInboxReceiptDismissAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Dismiss a pending receipt: it never reaches the books.
+     * 
+     * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). (required)
+     * @return APIcreateBookReceiptInboxReceiptDismissRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateBookReceiptInboxReceiptDismissRequest createBookReceiptInboxReceiptDismiss(UUID id) {
+        return new APIcreateBookReceiptInboxReceiptDismissRequest(id);
+    }
+    private okhttp3.Call deleteBookExpenseCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -301,87 +889,117 @@ public class BooksApi {
 
     }
 
-    /**
-     * Delete a logged expense. It leaves the P&amp;L and the exports.
-     * 
-     * @param id The expense id. (required)
-     * @return DeleteStoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteStoryResponse deleteBookExpense(UUID id) throws ApiException {
-        ApiResponse<DeleteStoryResponse> localVarResp = deleteBookExpenseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a logged expense. It leaves the P&amp;L and the exports.
-     * 
-     * @param id The expense id. (required)
-     * @return ApiResponse&lt;DeleteStoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteStoryResponse> deleteBookExpenseWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<DeleteStoryResponse> deleteBookExpenseWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteBookExpenseValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a logged expense. It leaves the P&amp;L and the exports. (asynchronously)
-     * 
-     * @param id The expense id. (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteBookExpenseAsync(UUID id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteBookExpenseAsync(UUID id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteBookExpenseValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteBookExpenseRequest {
+        private final UUID id;
+
+        private APIdeleteBookExpenseRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteBookExpense
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteBookExpenseCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteBookExpense request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteBookExpenseWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteBookExpense request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteBookExpenseWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteBookExpense request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteBookExpenseAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getBook
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete a logged expense. It leaves the P&amp;L and the exports.
+     * 
+     * @param id The expense id. (required)
+     * @return APIdeleteBookExpenseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -394,7 +1012,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBookCall(Integer year, String period, String tz, final ApiCallback _callback) throws ApiException {
+    public APIdeleteBookExpenseRequest deleteBookExpense(UUID id) {
+        return new APIdeleteBookExpenseRequest(id);
+    }
+    private okhttp3.Call getBookCall(Integer year, String period, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -461,91 +1082,147 @@ public class BooksApi {
 
     }
 
-    /**
-     * Profit and loss for a year and period on the Schedule C lines: income, COGS, gross profit, expenses (marketplace fees, postage, mileage, your categories), net profit, monthly table, per-marketplace table with 1099-K expectations, Part III COGS, estimated tax and sales tax collected by marketplaces. Money in cents.
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @return GetBookResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBookResponse getBook(Integer year, String period, String tz) throws ApiException {
-        ApiResponse<GetBookResponse> localVarResp = getBookWithHttpInfo(year, period, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Profit and loss for a year and period on the Schedule C lines: income, COGS, gross profit, expenses (marketplace fees, postage, mileage, your categories), net profit, monthly table, per-marketplace table with 1099-K expectations, Part III COGS, estimated tax and sales tax collected by marketplaces. Money in cents.
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @return ApiResponse&lt;GetBookResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBookResponse> getBookWithHttpInfo(Integer year, String period, String tz) throws ApiException {
+    private ApiResponse<GetBookResponse> getBookWithHttpInfo(Integer year, String period, String tz) throws ApiException {
         okhttp3.Call localVarCall = getBookValidateBeforeCall(year, period, tz, null);
         Type localVarReturnType = new TypeToken<GetBookResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Profit and loss for a year and period on the Schedule C lines: income, COGS, gross profit, expenses (marketplace fees, postage, mileage, your categories), net profit, monthly table, per-marketplace table with 1099-K expectations, Part III COGS, estimated tax and sales tax collected by marketplaces. Money in cents. (asynchronously)
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBookAsync(Integer year, String period, String tz, final ApiCallback<GetBookResponse> _callback) throws ApiException {
+    private okhttp3.Call getBookAsync(Integer year, String period, String tz, final ApiCallback<GetBookResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBookValidateBeforeCall(year, period, tz, _callback);
         Type localVarReturnType = new TypeToken<GetBookResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBookRequest {
+        private Integer year;
+        private String period;
+        private String tz;
+
+        private APIgetBookRequest() {
+        }
+
+        /**
+         * Set year
+         * @param year Tax year. Default the current year. (optional)
+         * @return APIgetBookRequest
+         */
+        public APIgetBookRequest year(Integer year) {
+            this.year = year;
+            return this;
+        }
+
+        /**
+         * Set period
+         * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
+         * @return APIgetBookRequest
+         */
+        public APIgetBookRequest period(String period) {
+            this.period = period;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA zone; default your tax profile zone. (optional)
+         * @return APIgetBookRequest
+         */
+        public APIgetBookRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getBook
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBookCall(year, period, tz, _callback);
+        }
+
+        /**
+         * Execute getBook request
+         * @return GetBookResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookResponse execute() throws ApiException {
+            ApiResponse<GetBookResponse> localVarResp = getBookWithHttpInfo(year, period, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBook request with HTTP info returned
+         * @return ApiResponse&lt;GetBookResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookResponse> executeWithHttpInfo() throws ApiException {
+            return getBookWithHttpInfo(year, period, tz);
+        }
+
+        /**
+         * Execute getBook request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookResponse> _callback) throws ApiException {
+            return getBookAsync(year, period, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getBook1099k
-     * @param year Tax year. Default the current year. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Profit and loss for a year and period on the Schedule C lines: income, COGS, gross profit, expenses (marketplace fees, postage, mileage, your categories), net profit, monthly table, per-marketplace table with 1099-K expectations, Part III COGS, estimated tax and sales tax collected by marketplaces. Money in cents.
+     * 
+     * @return APIgetBookRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -558,7 +1235,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBook1099kCall(Integer year, final ApiCallback _callback) throws ApiException {
+    public APIgetBookRequest getBook() {
+        return new APIgetBookRequest();
+    }
+    private okhttp3.Call getBook1099kCall(Integer year, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -617,89 +1297,125 @@ public class BooksApi {
 
     }
 
-    /**
-     * Per marketplace for a year: the 1099-K gross you recorded beside the gross Crossly computed, the difference, and whether a form is expected (federal: over $20,000 and over 200 transactions).
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @return GetBook1099kResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBook1099kResponse getBook1099k(Integer year) throws ApiException {
-        ApiResponse<GetBook1099kResponse> localVarResp = getBook1099kWithHttpInfo(year);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Per marketplace for a year: the 1099-K gross you recorded beside the gross Crossly computed, the difference, and whether a form is expected (federal: over $20,000 and over 200 transactions).
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @return ApiResponse&lt;GetBook1099kResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBook1099kResponse> getBook1099kWithHttpInfo(Integer year) throws ApiException {
+    private ApiResponse<GetBook1099kResponse> getBook1099kWithHttpInfo(Integer year) throws ApiException {
         okhttp3.Call localVarCall = getBook1099kValidateBeforeCall(year, null);
         Type localVarReturnType = new TypeToken<GetBook1099kResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Per marketplace for a year: the 1099-K gross you recorded beside the gross Crossly computed, the difference, and whether a form is expected (federal: over $20,000 and over 200 transactions). (asynchronously)
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBook1099kAsync(Integer year, final ApiCallback<GetBook1099kResponse> _callback) throws ApiException {
+    private okhttp3.Call getBook1099kAsync(Integer year, final ApiCallback<GetBook1099kResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBook1099kValidateBeforeCall(year, _callback);
         Type localVarReturnType = new TypeToken<GetBook1099kResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBook1099kRequest {
+        private Integer year;
+
+        private APIgetBook1099kRequest() {
+        }
+
+        /**
+         * Set year
+         * @param year Tax year. Default the current year. (optional)
+         * @return APIgetBook1099kRequest
+         */
+        public APIgetBook1099kRequest year(Integer year) {
+            this.year = year;
+            return this;
+        }
+
+        /**
+         * Build call for getBook1099k
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBook1099kCall(year, _callback);
+        }
+
+        /**
+         * Execute getBook1099k request
+         * @return GetBook1099kResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBook1099kResponse execute() throws ApiException {
+            ApiResponse<GetBook1099kResponse> localVarResp = getBook1099kWithHttpInfo(year);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBook1099k request with HTTP info returned
+         * @return ApiResponse&lt;GetBook1099kResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBook1099kResponse> executeWithHttpInfo() throws ApiException {
+            return getBook1099kWithHttpInfo(year);
+        }
+
+        /**
+         * Execute getBook1099k request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBook1099kResponse> _callback) throws ApiException {
+            return getBook1099kAsync(year, _callback);
+        }
+    }
+
     /**
-     * Build call for getBookExpense
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param category An expense category id, e.g. supplies, postage, software_subscriptions. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 25. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Per marketplace for a year: the 1099-K gross you recorded beside the gross Crossly computed, the difference, and whether a form is expected (federal: over $20,000 and over 200 transactions).
+     * 
+     * @return APIgetBook1099kRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -712,7 +1428,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBookExpenseCall(Integer year, String period, String category, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
+    public APIgetBook1099kRequest getBook1099k() {
+        return new APIgetBook1099kRequest();
+    }
+    private okhttp3.Call getBookExpenseCall(Integer year, String period, String category, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -787,96 +1506,169 @@ public class BooksApi {
 
     }
 
-    /**
-     * Your logged business expenses in a year and period (recurring ones expanded), with their Schedule C category. Amounts in cents.
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param category An expense category id, e.g. supplies, postage, software_subscriptions. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 25. (optional)
-     * @return GetBookExpenseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBookExpenseResponse getBookExpense(Integer year, String period, String category, Integer page, Integer size) throws ApiException {
-        ApiResponse<GetBookExpenseResponse> localVarResp = getBookExpenseWithHttpInfo(year, period, category, page, size);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your logged business expenses in a year and period (recurring ones expanded), with their Schedule C category. Amounts in cents.
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param category An expense category id, e.g. supplies, postage, software_subscriptions. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 25. (optional)
-     * @return ApiResponse&lt;GetBookExpenseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBookExpenseResponse> getBookExpenseWithHttpInfo(Integer year, String period, String category, Integer page, Integer size) throws ApiException {
+    private ApiResponse<GetBookExpenseResponse> getBookExpenseWithHttpInfo(Integer year, String period, String category, Integer page, Integer size) throws ApiException {
         okhttp3.Call localVarCall = getBookExpenseValidateBeforeCall(year, period, category, page, size, null);
         Type localVarReturnType = new TypeToken<GetBookExpenseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your logged business expenses in a year and period (recurring ones expanded), with their Schedule C category. Amounts in cents. (asynchronously)
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param category An expense category id, e.g. supplies, postage, software_subscriptions. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 25. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBookExpenseAsync(Integer year, String period, String category, Integer page, Integer size, final ApiCallback<GetBookExpenseResponse> _callback) throws ApiException {
+    private okhttp3.Call getBookExpenseAsync(Integer year, String period, String category, Integer page, Integer size, final ApiCallback<GetBookExpenseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBookExpenseValidateBeforeCall(year, period, category, page, size, _callback);
         Type localVarReturnType = new TypeToken<GetBookExpenseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBookExpenseRequest {
+        private Integer year;
+        private String period;
+        private String category;
+        private Integer page;
+        private Integer size;
+
+        private APIgetBookExpenseRequest() {
+        }
+
+        /**
+         * Set year
+         * @param year Tax year. Default the current year. (optional)
+         * @return APIgetBookExpenseRequest
+         */
+        public APIgetBookExpenseRequest year(Integer year) {
+            this.year = year;
+            return this;
+        }
+
+        /**
+         * Set period
+         * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
+         * @return APIgetBookExpenseRequest
+         */
+        public APIgetBookExpenseRequest period(String period) {
+            this.period = period;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category An expense category id, e.g. supplies, postage, software_subscriptions. (optional)
+         * @return APIgetBookExpenseRequest
+         */
+        public APIgetBookExpenseRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page 1-indexed page. Default 1. (optional)
+         * @return APIgetBookExpenseRequest
+         */
+        public APIgetBookExpenseRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set size
+         * @param size Rows per page, at most 100. Default 25. (optional)
+         * @return APIgetBookExpenseRequest
+         */
+        public APIgetBookExpenseRequest size(Integer size) {
+            this.size = size;
+            return this;
+        }
+
+        /**
+         * Build call for getBookExpense
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBookExpenseCall(year, period, category, page, size, _callback);
+        }
+
+        /**
+         * Execute getBookExpense request
+         * @return GetBookExpenseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookExpenseResponse execute() throws ApiException {
+            ApiResponse<GetBookExpenseResponse> localVarResp = getBookExpenseWithHttpInfo(year, period, category, page, size);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBookExpense request with HTTP info returned
+         * @return ApiResponse&lt;GetBookExpenseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookExpenseResponse> executeWithHttpInfo() throws ApiException {
+            return getBookExpenseWithHttpInfo(year, period, category, page, size);
+        }
+
+        /**
+         * Execute getBookExpense request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookExpenseResponse> _callback) throws ApiException {
+            return getBookExpenseAsync(year, period, category, page, size, _callback);
+        }
+    }
+
     /**
-     * Build call for getBookTaxProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your logged business expenses in a year and period (recurring ones expanded), with their Schedule C category. Amounts in cents.
+     * 
+     * @return APIgetBookExpenseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -889,7 +1681,589 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBookTaxProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBookExpenseRequest getBookExpense() {
+        return new APIgetBookExpenseRequest();
+    }
+    private okhttp3.Call getBookNexusCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/books/nexus";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getBookNexusValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getBookNexusCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetBookNexusResponse> getBookNexusWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getBookNexusValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetBookNexusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getBookNexusAsync(final ApiCallback<GetBookNexusResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getBookNexusValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetBookNexusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetBookNexusRequest {
+
+        private APIgetBookNexusRequest() {
+        }
+
+        /**
+         * Build call for getBookNexus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBookNexusCall(_callback);
+        }
+
+        /**
+         * Execute getBookNexus request
+         * @return GetBookNexusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookNexusResponse execute() throws ApiException {
+            ApiResponse<GetBookNexusResponse> localVarResp = getBookNexusWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBookNexus request with HTTP info returned
+         * @return ApiResponse&lt;GetBookNexusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookNexusResponse> executeWithHttpInfo() throws ApiException {
+            return getBookNexusWithHttpInfo();
+        }
+
+        /**
+         * Execute getBookNexus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookNexusResponse> _callback) throws ApiException {
+            return getBookNexusAsync(_callback);
+        }
+    }
+
+    /**
+     * Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+     * 
+     * @return APIgetBookNexusRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetBookNexusRequest getBookNexus() {
+        return new APIgetBookNexusRequest();
+    }
+    private okhttp3.Call getBookReceiptInboxCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/books/receipt-inbox";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getBookReceiptInboxValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getBookReceiptInboxCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetBookReceiptInboxResponse> getBookReceiptInboxWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getBookReceiptInboxValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetBookReceiptInboxResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getBookReceiptInboxAsync(final ApiCallback<GetBookReceiptInboxResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getBookReceiptInboxValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetBookReceiptInboxResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetBookReceiptInboxRequest {
+
+        private APIgetBookReceiptInboxRequest() {
+        }
+
+        /**
+         * Build call for getBookReceiptInbox
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBookReceiptInboxCall(_callback);
+        }
+
+        /**
+         * Execute getBookReceiptInbox request
+         * @return GetBookReceiptInboxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookReceiptInboxResponse execute() throws ApiException {
+            ApiResponse<GetBookReceiptInboxResponse> localVarResp = getBookReceiptInboxWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBookReceiptInbox request with HTTP info returned
+         * @return ApiResponse&lt;GetBookReceiptInboxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookReceiptInboxResponse> executeWithHttpInfo() throws ApiException {
+            return getBookReceiptInboxWithHttpInfo();
+        }
+
+        /**
+         * Execute getBookReceiptInbox request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookReceiptInboxResponse> _callback) throws ApiException {
+            return getBookReceiptInboxAsync(_callback);
+        }
+    }
+
+    /**
+     * Your receipt inbox: the receipts+&lt;token&gt;@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+     * 
+     * @return APIgetBookReceiptInboxRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetBookReceiptInboxRequest getBookReceiptInbox() {
+        return new APIgetBookReceiptInboxRequest();
+    }
+    private okhttp3.Call getBookReceiptInboxReceiptCall(String status, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/books/receipt-inbox/receipts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (size != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("size", size));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getBookReceiptInboxReceiptValidateBeforeCall(String status, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getBookReceiptInboxReceiptCall(status, page, size, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetBookReceiptInboxReceiptResponse> getBookReceiptInboxReceiptWithHttpInfo(String status, Integer page, Integer size) throws ApiException {
+        okhttp3.Call localVarCall = getBookReceiptInboxReceiptValidateBeforeCall(status, page, size, null);
+        Type localVarReturnType = new TypeToken<GetBookReceiptInboxReceiptResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getBookReceiptInboxReceiptAsync(String status, Integer page, Integer size, final ApiCallback<GetBookReceiptInboxReceiptResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getBookReceiptInboxReceiptValidateBeforeCall(status, page, size, _callback);
+        Type localVarReturnType = new TypeToken<GetBookReceiptInboxReceiptResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetBookReceiptInboxReceiptRequest {
+        private String status;
+        private Integer page;
+        private Integer size;
+
+        private APIgetBookReceiptInboxReceiptRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIgetBookReceiptInboxReceiptRequest
+         */
+        public APIgetBookReceiptInboxReceiptRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIgetBookReceiptInboxReceiptRequest
+         */
+        public APIgetBookReceiptInboxReceiptRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set size
+         * @param size  (optional)
+         * @return APIgetBookReceiptInboxReceiptRequest
+         */
+        public APIgetBookReceiptInboxReceiptRequest size(Integer size) {
+            this.size = size;
+            return this;
+        }
+
+        /**
+         * Build call for getBookReceiptInboxReceipt
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBookReceiptInboxReceiptCall(status, page, size, _callback);
+        }
+
+        /**
+         * Execute getBookReceiptInboxReceipt request
+         * @return GetBookReceiptInboxReceiptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookReceiptInboxReceiptResponse execute() throws ApiException {
+            ApiResponse<GetBookReceiptInboxReceiptResponse> localVarResp = getBookReceiptInboxReceiptWithHttpInfo(status, page, size);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBookReceiptInboxReceipt request with HTTP info returned
+         * @return ApiResponse&lt;GetBookReceiptInboxReceiptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookReceiptInboxReceiptResponse> executeWithHttpInfo() throws ApiException {
+            return getBookReceiptInboxReceiptWithHttpInfo(status, page, size);
+        }
+
+        /**
+         * Execute getBookReceiptInboxReceipt request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookReceiptInboxReceiptResponse> _callback) throws ApiException {
+            return getBookReceiptInboxReceiptAsync(status, page, size, _callback);
+        }
+    }
+
+    /**
+     * Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+     * 
+     * @return APIgetBookReceiptInboxReceiptRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetBookReceiptInboxReceiptRequest getBookReceiptInboxReceipt() {
+        return new APIgetBookReceiptInboxReceiptRequest();
+    }
+    private okhttp3.Call getBookTaxProfileCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -944,88 +2318,114 @@ public class BooksApi {
 
     }
 
-    /**
-     * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-     * 
-     * @return GetBookTaxProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBookTaxProfileResponse getBookTaxProfile() throws ApiException {
-        ApiResponse<GetBookTaxProfileResponse> localVarResp = getBookTaxProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-     * 
-     * @return ApiResponse&lt;GetBookTaxProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBookTaxProfileResponse> getBookTaxProfileWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBookTaxProfileResponse> getBookTaxProfileWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getBookTaxProfileValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBookTaxProfileAsync(final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call getBookTaxProfileAsync(final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBookTaxProfileValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBookTaxProfileRequest {
+
+        private APIgetBookTaxProfileRequest() {
+        }
+
+        /**
+         * Build call for getBookTaxProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBookTaxProfileCall(_callback);
+        }
+
+        /**
+         * Execute getBookTaxProfile request
+         * @return GetBookTaxProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookTaxProfileResponse execute() throws ApiException {
+            ApiResponse<GetBookTaxProfileResponse> localVarResp = getBookTaxProfileWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBookTaxProfile request with HTTP info returned
+         * @return ApiResponse&lt;GetBookTaxProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookTaxProfileResponse> executeWithHttpInfo() throws ApiException {
+            return getBookTaxProfileWithHttpInfo();
+        }
+
+        /**
+         * Execute getBookTaxProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
+            return getBookTaxProfileAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getBookTransaction
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @param platform One platform id. (optional)
-     * @param status completed &#x3D; counted in income; pending &#x3D; details not in yet (no money); default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 50. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+     * 
+     * @return APIgetBookTaxProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1038,7 +2438,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBookTransactionCall(Integer year, String period, String tz, String platform, String status, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
+    public APIgetBookTaxProfileRequest getBookTaxProfile() {
+        return new APIgetBookTaxProfileRequest();
+    }
+    private okhttp3.Call getBookTransactionCall(Integer year, String period, String tz, String platform, String status, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1121,102 +2524,191 @@ public class BooksApi {
 
     }
 
-    /**
-     * The sale rows behind any P&amp;L line, newest first: gross, refunded, fee and fee source, shipping, COGS, tax collected and net, in cents.
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @param platform One platform id. (optional)
-     * @param status completed &#x3D; counted in income; pending &#x3D; details not in yet (no money); default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 50. (optional)
-     * @return GetBookTransactionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBookTransactionResponse getBookTransaction(Integer year, String period, String tz, String platform, String status, Integer page, Integer size) throws ApiException {
-        ApiResponse<GetBookTransactionResponse> localVarResp = getBookTransactionWithHttpInfo(year, period, tz, platform, status, page, size);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The sale rows behind any P&amp;L line, newest first: gross, refunded, fee and fee source, shipping, COGS, tax collected and net, in cents.
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @param platform One platform id. (optional)
-     * @param status completed &#x3D; counted in income; pending &#x3D; details not in yet (no money); default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 50. (optional)
-     * @return ApiResponse&lt;GetBookTransactionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBookTransactionResponse> getBookTransactionWithHttpInfo(Integer year, String period, String tz, String platform, String status, Integer page, Integer size) throws ApiException {
+    private ApiResponse<GetBookTransactionResponse> getBookTransactionWithHttpInfo(Integer year, String period, String tz, String platform, String status, Integer page, Integer size) throws ApiException {
         okhttp3.Call localVarCall = getBookTransactionValidateBeforeCall(year, period, tz, platform, status, page, size, null);
         Type localVarReturnType = new TypeToken<GetBookTransactionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The sale rows behind any P&amp;L line, newest first: gross, refunded, fee and fee source, shipping, COGS, tax collected and net, in cents. (asynchronously)
-     * 
-     * @param year Tax year. Default the current year. (optional)
-     * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
-     * @param tz IANA zone; default your tax profile zone. (optional)
-     * @param platform One platform id. (optional)
-     * @param status completed &#x3D; counted in income; pending &#x3D; details not in yet (no money); default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page, at most 100. Default 50. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBookTransactionAsync(Integer year, String period, String tz, String platform, String status, Integer page, Integer size, final ApiCallback<GetBookTransactionResponse> _callback) throws ApiException {
+    private okhttp3.Call getBookTransactionAsync(Integer year, String period, String tz, String platform, String status, Integer page, Integer size, final ApiCallback<GetBookTransactionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBookTransactionValidateBeforeCall(year, period, tz, platform, status, page, size, _callback);
         Type localVarReturnType = new TypeToken<GetBookTransactionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBookTransactionRequest {
+        private Integer year;
+        private String period;
+        private String tz;
+        private String platform;
+        private String status;
+        private Integer page;
+        private Integer size;
+
+        private APIgetBookTransactionRequest() {
+        }
+
+        /**
+         * Set year
+         * @param year Tax year. Default the current year. (optional)
+         * @return APIgetBookTransactionRequest
+         */
+        public APIgetBookTransactionRequest year(Integer year) {
+            this.year = year;
+            return this;
+        }
+
+        /**
+         * Set period
+         * @param period fy &#x3D; full year (default), ytd, q1-q4, m01-m12. Boundaries are in your tax-profile time zone. (optional)
+         * @return APIgetBookTransactionRequest
+         */
+        public APIgetBookTransactionRequest period(String period) {
+            this.period = period;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA zone; default your tax profile zone. (optional)
+         * @return APIgetBookTransactionRequest
+         */
+        public APIgetBookTransactionRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform One platform id. (optional)
+         * @return APIgetBookTransactionRequest
+         */
+        public APIgetBookTransactionRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status completed &#x3D; counted in income; pending &#x3D; details not in yet (no money); default all. (optional)
+         * @return APIgetBookTransactionRequest
+         */
+        public APIgetBookTransactionRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page 1-indexed page. Default 1. (optional)
+         * @return APIgetBookTransactionRequest
+         */
+        public APIgetBookTransactionRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set size
+         * @param size Rows per page, at most 100. Default 50. (optional)
+         * @return APIgetBookTransactionRequest
+         */
+        public APIgetBookTransactionRequest size(Integer size) {
+            this.size = size;
+            return this;
+        }
+
+        /**
+         * Build call for getBookTransaction
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBookTransactionCall(year, period, tz, platform, status, page, size, _callback);
+        }
+
+        /**
+         * Execute getBookTransaction request
+         * @return GetBookTransactionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookTransactionResponse execute() throws ApiException {
+            ApiResponse<GetBookTransactionResponse> localVarResp = getBookTransactionWithHttpInfo(year, period, tz, platform, status, page, size);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBookTransaction request with HTTP info returned
+         * @return ApiResponse&lt;GetBookTransactionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookTransactionResponse> executeWithHttpInfo() throws ApiException {
+            return getBookTransactionWithHttpInfo(year, period, tz, platform, status, page, size);
+        }
+
+        /**
+         * Execute getBookTransaction request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookTransactionResponse> _callback) throws ApiException {
+            return getBookTransactionAsync(year, period, tz, platform, status, page, size, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBook1099k
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The sale rows behind any P&amp;L line, newest first: gross, refunded, fee and fee source, shipping, COGS, tax collected and net, in cents.
+     * 
+     * @return APIgetBookTransactionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1229,7 +2721,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBook1099kCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBookTransactionRequest getBookTransaction() {
+        return new APIgetBookTransactionRequest();
+    }
+    private okhttp3.Call updateBook1099kCall(UpdateBook1099kRequest updateBook1099kRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1244,7 +2739,7 @@ public class BooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBook1099kRequest;
 
         // create path and map variables
         String localVarPath = "/v1/books/1099k";
@@ -1264,7 +2759,7 @@ public class BooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1276,90 +2771,130 @@ public class BooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBook1099kValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBook1099kValidateBeforeCall(UpdateBook1099kRequest updateBook1099kRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateBook1099kRequest' is set
+        if (updateBook1099kRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBook1099kRequest' when calling updateBook1099k(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateBook1099kCall(_callback);
+        okhttp3.Call localVarCall = updateBook1099kCall(updateBook1099kRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does.
-     * 
-     * @return GetBook1099kResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBook1099kResponse updateBook1099k() throws ApiException {
-        ApiResponse<GetBook1099kResponse> localVarResp = updateBook1099kWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does.
-     * 
-     * @return ApiResponse&lt;GetBook1099kResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBook1099kResponse> updateBook1099kWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateBook1099kValidateBeforeCall(null);
+    private ApiResponse<GetBook1099kResponse> updateBook1099kWithHttpInfo(UpdateBook1099kRequest updateBook1099kRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBook1099kValidateBeforeCall(updateBook1099kRequest, null);
         Type localVarReturnType = new TypeToken<GetBook1099kResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateBook1099kAsync(final ApiCallback<GetBook1099kResponse> _callback) throws ApiException {
+    private okhttp3.Call updateBook1099kAsync(UpdateBook1099kRequest updateBook1099kRequest, final ApiCallback<GetBook1099kResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateBook1099kValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateBook1099kValidateBeforeCall(updateBook1099kRequest, _callback);
         Type localVarReturnType = new TypeToken<GetBook1099kResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateBook1099kRequest {
+        private final UpdateBook1099kRequest updateBook1099kRequest;
+
+        private APIupdateBook1099kRequest(UpdateBook1099kRequest updateBook1099kRequest) {
+            this.updateBook1099kRequest = updateBook1099kRequest;
+        }
+
+        /**
+         * Build call for updateBook1099k
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBook1099kCall(updateBook1099kRequest, _callback);
+        }
+
+        /**
+         * Execute updateBook1099k request
+         * @return GetBook1099kResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBook1099kResponse execute() throws ApiException {
+            ApiResponse<GetBook1099kResponse> localVarResp = updateBook1099kWithHttpInfo(updateBook1099kRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBook1099k request with HTTP info returned
+         * @return ApiResponse&lt;GetBook1099kResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBook1099kResponse> executeWithHttpInfo() throws ApiException {
+            return updateBook1099kWithHttpInfo(updateBook1099kRequest);
+        }
+
+        /**
+         * Execute updateBook1099k request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBook1099kResponse> _callback) throws ApiException {
+            return updateBook1099kAsync(updateBook1099kRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBookExpense
-     * @param id The expense id. (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does.
+     * 
+     * @param updateBook1099kRequest  (required)
+     * @return APIupdateBook1099kRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1372,7 +2907,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBookExpenseCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIupdateBook1099kRequest updateBook1099k(UpdateBook1099kRequest updateBook1099kRequest) {
+        return new APIupdateBook1099kRequest(updateBook1099kRequest);
+    }
+    private okhttp3.Call updateBookExpenseCall(UUID id, UpdateBookExpenseRequest updateBookExpenseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1387,7 +2925,7 @@ public class BooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBookExpenseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/books/expenses/{id}"
@@ -1408,7 +2946,7 @@ public class BooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1420,97 +2958,138 @@ public class BooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBookExpenseValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBookExpenseValidateBeforeCall(UUID id, UpdateBookExpenseRequest updateBookExpenseRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateBookExpense(Async)");
         }
         
+        // verify the required parameter 'updateBookExpenseRequest' is set
+        if (updateBookExpenseRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBookExpenseRequest' when calling updateBookExpense(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateBookExpenseCall(id, _callback);
+        okhttp3.Call localVarCall = updateBookExpenseCall(id, updateBookExpenseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change a logged expense.
-     * 
-     * @param id The expense id. (required)
-     * @return CreateBookExpenseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBookExpenseResponse updateBookExpense(UUID id) throws ApiException {
-        ApiResponse<CreateBookExpenseResponse> localVarResp = updateBookExpenseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change a logged expense.
-     * 
-     * @param id The expense id. (required)
-     * @return ApiResponse&lt;CreateBookExpenseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBookExpenseResponse> updateBookExpenseWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateBookExpenseValidateBeforeCall(id, null);
+    private ApiResponse<CreateBookExpenseResponse> updateBookExpenseWithHttpInfo(UUID id, UpdateBookExpenseRequest updateBookExpenseRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBookExpenseValidateBeforeCall(id, updateBookExpenseRequest, null);
         Type localVarReturnType = new TypeToken<CreateBookExpenseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change a logged expense. (asynchronously)
-     * 
-     * @param id The expense id. (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateBookExpenseAsync(UUID id, final ApiCallback<CreateBookExpenseResponse> _callback) throws ApiException {
+    private okhttp3.Call updateBookExpenseAsync(UUID id, UpdateBookExpenseRequest updateBookExpenseRequest, final ApiCallback<CreateBookExpenseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateBookExpenseValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateBookExpenseValidateBeforeCall(id, updateBookExpenseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBookExpenseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateBookExpenseRequest {
+        private final UUID id;
+        private final UpdateBookExpenseRequest updateBookExpenseRequest;
+
+        private APIupdateBookExpenseRequest(UUID id, UpdateBookExpenseRequest updateBookExpenseRequest) {
+            this.id = id;
+            this.updateBookExpenseRequest = updateBookExpenseRequest;
+        }
+
+        /**
+         * Build call for updateBookExpense
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBookExpenseCall(id, updateBookExpenseRequest, _callback);
+        }
+
+        /**
+         * Execute updateBookExpense request
+         * @return CreateBookExpenseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBookExpenseResponse execute() throws ApiException {
+            ApiResponse<CreateBookExpenseResponse> localVarResp = updateBookExpenseWithHttpInfo(id, updateBookExpenseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBookExpense request with HTTP info returned
+         * @return ApiResponse&lt;CreateBookExpenseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBookExpenseResponse> executeWithHttpInfo() throws ApiException {
+            return updateBookExpenseWithHttpInfo(id, updateBookExpenseRequest);
+        }
+
+        /**
+         * Execute updateBookExpense request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBookExpenseResponse> _callback) throws ApiException {
+            return updateBookExpenseAsync(id, updateBookExpenseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBookTaxProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Change a logged expense.
+     * 
+     * @param id The expense id. (required)
+     * @param updateBookExpenseRequest  (required)
+     * @return APIupdateBookExpenseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1523,7 +3102,10 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBookTaxProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateBookExpenseRequest updateBookExpense(UUID id, UpdateBookExpenseRequest updateBookExpenseRequest) {
+        return new APIupdateBookExpenseRequest(id, updateBookExpenseRequest);
+    }
+    private okhttp3.Call updateBookTaxProfileCall(UpdateBookTaxProfileRequest updateBookTaxProfileRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1538,7 +3120,7 @@ public class BooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBookTaxProfileRequest;
 
         // create path and map variables
         String localVarPath = "/v1/books/tax-profile";
@@ -1558,7 +3140,7 @@ public class BooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1570,65 +3152,130 @@ public class BooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBookTaxProfileValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBookTaxProfileValidateBeforeCall(UpdateBookTaxProfileRequest updateBookTaxProfileRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateBookTaxProfileRequest' is set
+        if (updateBookTaxProfileRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBookTaxProfileRequest' when calling updateBookTaxProfile(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateBookTaxProfileCall(_callback);
+        okhttp3.Call localVarCall = updateBookTaxProfileCall(updateBookTaxProfileRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-     * 
-     * @return GetBookTaxProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBookTaxProfileResponse updateBookTaxProfile() throws ApiException {
-        ApiResponse<GetBookTaxProfileResponse> localVarResp = updateBookTaxProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-     * 
-     * @return ApiResponse&lt;GetBookTaxProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBookTaxProfileResponse> updateBookTaxProfileWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateBookTaxProfileValidateBeforeCall(null);
+    private ApiResponse<GetBookTaxProfileResponse> updateBookTaxProfileWithHttpInfo(UpdateBookTaxProfileRequest updateBookTaxProfileRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBookTaxProfileValidateBeforeCall(updateBookTaxProfileRequest, null);
         Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateBookTaxProfileAsync(UpdateBookTaxProfileRequest updateBookTaxProfileRequest, final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateBookTaxProfileValidateBeforeCall(updateBookTaxProfileRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateBookTaxProfileRequest {
+        private final UpdateBookTaxProfileRequest updateBookTaxProfileRequest;
+
+        private APIupdateBookTaxProfileRequest(UpdateBookTaxProfileRequest updateBookTaxProfileRequest) {
+            this.updateBookTaxProfileRequest = updateBookTaxProfileRequest;
+        }
+
+        /**
+         * Build call for updateBookTaxProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBookTaxProfileCall(updateBookTaxProfileRequest, _callback);
+        }
+
+        /**
+         * Execute updateBookTaxProfile request
+         * @return GetBookTaxProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBookTaxProfileResponse execute() throws ApiException {
+            ApiResponse<GetBookTaxProfileResponse> localVarResp = updateBookTaxProfileWithHttpInfo(updateBookTaxProfileRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBookTaxProfile request with HTTP info returned
+         * @return ApiResponse&lt;GetBookTaxProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBookTaxProfileResponse> executeWithHttpInfo() throws ApiException {
+            return updateBookTaxProfileWithHttpInfo(updateBookTaxProfileRequest);
+        }
+
+        /**
+         * Execute updateBookTaxProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
+            return updateBookTaxProfileAsync(updateBookTaxProfileRequest, _callback);
+        }
+    }
+
     /**
-     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged. (asynchronously)
+     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateBookTaxProfileRequest  (required)
+     * @return APIupdateBookTaxProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1641,11 +3288,7 @@ public class BooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBookTaxProfileAsync(final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateBookTaxProfileValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateBookTaxProfileRequest updateBookTaxProfile(UpdateBookTaxProfileRequest updateBookTaxProfileRequest) {
+        return new APIupdateBookTaxProfileRequest(updateBookTaxProfileRequest);
     }
 }

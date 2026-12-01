@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 <a name="getCatalogLookup"></a>
 # **getCatalogLookup**
-> GetCatalogLookupResponse getCatalogLookup(namespace, value)
+> GetCatalogLookupResponse getCatalogLookup(namespace, value).execute();
 
 Live Crossly offers for a product identifier (barcode, style code, LEGO set…).
 
@@ -38,7 +38,8 @@ public class Example {
     String namespace = "gtin"; // String | 
     String value = "value_example"; // String | 
     try {
-      GetCatalogLookupResponse result = apiInstance.getCatalogLookup(namespace, value);
+      GetCatalogLookupResponse result = apiInstance.getCatalogLookup(namespace, value)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CatalogApi#getCatalogLookup");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListDiscountCodesItemRulesRequirements
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListDiscountCodesItemRulesRequirements {
   public static final String SERIALIZED_NAME_MIN_SUBTOTAL_CENTS = "minSubtotalCents";
   @SerializedName(SERIALIZED_NAME_MIN_SUBTOTAL_CENTS)
@@ -111,6 +111,10 @@ public class ListDiscountCodesItemRulesRequirements {
   public static final String SERIALIZED_NAME_CHANNEL = "channel";
   @SerializedName(SERIALIZED_NAME_CHANNEL)
   private ChannelEnum channel;
+
+  public static final String SERIALIZED_NAME_SEGMENT_ID = "segmentId";
+  @SerializedName(SERIALIZED_NAME_SEGMENT_ID)
+  private String segmentId;
 
   public ListDiscountCodesItemRulesRequirements() { 
   }
@@ -299,6 +303,29 @@ public class ListDiscountCodesItemRulesRequirements {
   }
 
 
+  public ListDiscountCodesItemRulesRequirements segmentId(String segmentId) {
+    
+    this.segmentId = segmentId;
+    return this;
+  }
+
+   /**
+   * A store segment id (Hub → Marketing → Audiences): only people in that segment may use the code.
+   * @return segmentId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "A store segment id (Hub → Marketing → Audiences): only people in that segment may use the code.")
+
+  public String getSegmentId() {
+    return segmentId;
+  }
+
+
+  public void setSegmentId(String segmentId) {
+    this.segmentId = segmentId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -315,7 +342,8 @@ public class ListDiscountCodesItemRulesRequirements {
         Objects.equals(this.mustFollowStore, listDiscountCodesItemRulesRequirements.mustFollowStore) &&
         Objects.equals(this.loyaltyTierMinId, listDiscountCodesItemRulesRequirements.loyaltyTierMinId) &&
         Objects.equals(this.verifiedTradeBuyer, listDiscountCodesItemRulesRequirements.verifiedTradeBuyer) &&
-        Objects.equals(this.channel, listDiscountCodesItemRulesRequirements.channel);
+        Objects.equals(this.channel, listDiscountCodesItemRulesRequirements.channel) &&
+        Objects.equals(this.segmentId, listDiscountCodesItemRulesRequirements.segmentId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -324,7 +352,7 @@ public class ListDiscountCodesItemRulesRequirements {
 
   @Override
   public int hashCode() {
-    return Objects.hash(minSubtotalCents, minItemCount, firstOrderOnly, returningOnly, mustFollowStore, loyaltyTierMinId, verifiedTradeBuyer, channel);
+    return Objects.hash(minSubtotalCents, minItemCount, firstOrderOnly, returningOnly, mustFollowStore, loyaltyTierMinId, verifiedTradeBuyer, channel, segmentId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -346,6 +374,7 @@ public class ListDiscountCodesItemRulesRequirements {
     sb.append("    loyaltyTierMinId: ").append(toIndentedString(loyaltyTierMinId)).append("\n");
     sb.append("    verifiedTradeBuyer: ").append(toIndentedString(verifiedTradeBuyer)).append("\n");
     sb.append("    channel: ").append(toIndentedString(channel)).append("\n");
+    sb.append("    segmentId: ").append(toIndentedString(segmentId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

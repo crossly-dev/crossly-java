@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,11 +27,23 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.creator.CreateCreatorCardGamePublishResponse;
+import net.crossly.model.creator.CreateCreatorCardSetArtRequest;
 import net.crossly.model.creator.CreateCreatorCardSetPublishResponse;
+import net.crossly.model.creator.CreateCreatorCardSetRequest;
+import net.crossly.model.creator.CreateCreatorCreationSubmitRequest;
 import net.crossly.model.creator.CreateCreatorCreationSubmitResponse;
 import net.crossly.model.creator.CreateCreatorImportCommitResponse;
+import net.crossly.model.creator.CreateCreatorImportRequest;
+import net.crossly.model.creator.CreateCreatorItemModelCheckRequest;
 import net.crossly.model.creator.CreateCreatorItemModelCheckResponse;
+import net.crossly.model.creator.CreateCreatorItemModelRequest;
 import net.crossly.model.creator.CreateCreatorItemPreviewResponse;
+import net.crossly.model.creator.CreateCreatorItemWearableRequest;
+import net.crossly.model.creator.CreateCreatorItemWearableSubmitRequest;
+import net.crossly.model.creator.CreateCreatorReviewReplyRequest;
+import net.crossly.model.common.CreatorCardGameResponse;
 import net.crossly.model.common.CreatorCardSetResponse;
 import net.crossly.model.common.CreatorItemModelResponse;
 import net.crossly.model.common.CreatorItemWearableResponse;
@@ -49,6 +61,7 @@ import net.crossly.model.creator.GetCreatorItemTemplateResponse;
 import net.crossly.model.creator.GetCreatorMintingResponse;
 import net.crossly.model.creator.GetCreatorOverviewResponse;
 import net.crossly.model.creator.GetCreatorTemplateResponse;
+import net.crossly.model.creator.ListCreatorCardGamesResponse;
 import net.crossly.model.creator.ListCreatorCardSetsResponse;
 import net.crossly.model.creator.ListCreatorCreationReviewsResponse;
 import net.crossly.model.creator.ListCreatorCreationsResponse;
@@ -59,7 +72,10 @@ import net.crossly.model.creator.ListCreatorItemWearablesResponse;
 import net.crossly.model.creator.ListCreatorItemsResponse;
 import net.crossly.model.creator.ListCreatorReviewsResponse;
 import org.threeten.bp.OffsetDateTime;
+import net.crossly.model.common.ReasonRequest;
+import net.crossly.model.common.ReasonRequest2;
 import java.util.UUID;
+import net.crossly.model.creator.UpdateCreatorItemWearableRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -104,24 +120,7 @@ public class CreatorStudioApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createCreatorCardSet
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorCardSetCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorCardGameCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -139,7 +138,7 @@ public class CreatorStudioApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/creator/cards/sets";
+        String localVarPath = "/v1/creator/cards/games";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -168,91 +167,122 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorCardSetValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorCardGameValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCreatorCardSetCall(_callback);
+        okhttp3.Call localVarCall = createCreatorCardGameCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
-     * 
-     * @return CreatorCardSetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorCardSetResponse createCreatorCardSet() throws ApiException {
-        ApiResponse<CreatorCardSetResponse> localVarResp = createCreatorCardSetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
-     * 
-     * @return ApiResponse&lt;CreatorCardSetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorCardSetResponse> createCreatorCardSetWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCreatorCardSetValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
+    private ApiResponse<CreatorCardGameResponse> createCreatorCardGameWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createCreatorCardGameValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorCardSetAsync(final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorCardGameAsync(final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorCardSetValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
+        okhttp3.Call localVarCall = createCreatorCardGameValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorCardGameRequest {
+
+        private APIcreateCreatorCardGameRequest() {
+        }
+
+        /**
+         * Build call for createCreatorCardGame
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCardGameCall(_callback);
+        }
+
+        /**
+         * Execute createCreatorCardGame request
+         * @return CreatorCardGameResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardGameResponse execute() throws ApiException {
+            ApiResponse<CreatorCardGameResponse> localVarResp = createCreatorCardGameWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCardGame request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardGameResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardGameResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCardGameWithHttpInfo();
+        }
+
+        /**
+         * Execute createCreatorCardGame request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
+            return createCreatorCardGameAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorCardSetArt
-     * @param id  (required)
-     * @param slug  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+     * 
+     * @return APIcreateCreatorCardGameRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -265,7 +295,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorCardSetArtCall(String id, String slug, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorCardGameRequest createCreatorCardGame() {
+        return new APIcreateCreatorCardGameRequest();
+    }
+    private okhttp3.Call createCreatorCardGameCheckCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -281,6 +314,569 @@ public class CreatorStudioApi {
         }
 
         Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/creator/cards/games/{id}/check"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createCreatorCardGameCheckValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createCreatorCardGameCheck(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createCreatorCardGameCheckCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreatorCardGameResponse> createCreatorCardGameCheckWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorCardGameCheckValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createCreatorCardGameCheckAsync(String id, final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCreatorCardGameCheckValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateCreatorCardGameCheckRequest {
+        private final String id;
+
+        private APIcreateCreatorCardGameCheckRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createCreatorCardGameCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCardGameCheckCall(id, _callback);
+        }
+
+        /**
+         * Execute createCreatorCardGameCheck request
+         * @return CreatorCardGameResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardGameResponse execute() throws ApiException {
+            ApiResponse<CreatorCardGameResponse> localVarResp = createCreatorCardGameCheckWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCardGameCheck request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardGameResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardGameResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCardGameCheckWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createCreatorCardGameCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
+            return createCreatorCardGameCheckAsync(id, _callback);
+        }
+    }
+
+    /**
+     * The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+     * 
+     * @param id  (required)
+     * @return APIcreateCreatorCardGameCheckRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateCreatorCardGameCheckRequest createCreatorCardGameCheck(String id) {
+        return new APIcreateCreatorCardGameCheckRequest(id);
+    }
+    private okhttp3.Call createCreatorCardGamePublishCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/creator/cards/games/{id}/publish"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createCreatorCardGamePublishValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createCreatorCardGamePublish(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createCreatorCardGamePublishCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateCreatorCardGamePublishResponse> createCreatorCardGamePublishWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorCardGamePublishValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateCreatorCardGamePublishResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createCreatorCardGamePublishAsync(String id, final ApiCallback<CreateCreatorCardGamePublishResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCreatorCardGamePublishValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateCreatorCardGamePublishResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateCreatorCardGamePublishRequest {
+        private final String id;
+
+        private APIcreateCreatorCardGamePublishRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createCreatorCardGamePublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCardGamePublishCall(id, _callback);
+        }
+
+        /**
+         * Execute createCreatorCardGamePublish request
+         * @return CreateCreatorCardGamePublishResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorCardGamePublishResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorCardGamePublishResponse> localVarResp = createCreatorCardGamePublishWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCardGamePublish request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorCardGamePublishResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorCardGamePublishResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCardGamePublishWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createCreatorCardGamePublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorCardGamePublishResponse> _callback) throws ApiException {
+            return createCreatorCardGamePublishAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+     * 
+     * @param id  (required)
+     * @return APIcreateCreatorCardGamePublishRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateCreatorCardGamePublishRequest createCreatorCardGamePublish(String id) {
+        return new APIcreateCreatorCardGamePublishRequest(id);
+    }
+    private okhttp3.Call createCreatorCardSetCall(CreateCreatorCardSetRequest createCreatorCardSetRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createCreatorCardSetRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/creator/cards/sets";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createCreatorCardSetValidateBeforeCall(CreateCreatorCardSetRequest createCreatorCardSetRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createCreatorCardSetCall(createCreatorCardSetRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreatorCardSetResponse> createCreatorCardSetWithHttpInfo(CreateCreatorCardSetRequest createCreatorCardSetRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorCardSetValidateBeforeCall(createCreatorCardSetRequest, null);
+        Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createCreatorCardSetAsync(CreateCreatorCardSetRequest createCreatorCardSetRequest, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCreatorCardSetValidateBeforeCall(createCreatorCardSetRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateCreatorCardSetRequest {
+        private CreateCreatorCardSetRequest createCreatorCardSetRequest;
+
+        private APIcreateCreatorCardSetRequest() {
+        }
+
+        /**
+         * Set createCreatorCardSetRequest
+         * @param createCreatorCardSetRequest  (optional)
+         * @return APIcreateCreatorCardSetRequest
+         */
+        public APIcreateCreatorCardSetRequest createCreatorCardSetRequest(CreateCreatorCardSetRequest createCreatorCardSetRequest) {
+            this.createCreatorCardSetRequest = createCreatorCardSetRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorCardSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCardSetCall(createCreatorCardSetRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorCardSet request
+         * @return CreatorCardSetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardSetResponse execute() throws ApiException {
+            ApiResponse<CreatorCardSetResponse> localVarResp = createCreatorCardSetWithHttpInfo(createCreatorCardSetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCardSet request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardSetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardSetResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCardSetWithHttpInfo(createCreatorCardSetRequest);
+        }
+
+        /**
+         * Execute createCreatorCardSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+            return createCreatorCardSetAsync(createCreatorCardSetRequest, _callback);
+        }
+    }
+
+    /**
+     * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+     * 
+     * @return APIcreateCreatorCardSetRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateCreatorCardSetRequest createCreatorCardSet() {
+        return new APIcreateCreatorCardSetRequest();
+    }
+    private okhttp3.Call createCreatorCardSetArtCall(String id, String slug, CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createCreatorCardSetArtRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/cards/sets/{id}/art/{slug}"
@@ -302,7 +898,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -314,7 +910,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorCardSetArtValidateBeforeCall(String id, String slug, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorCardSetArtValidateBeforeCall(String id, String slug, CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -327,93 +923,136 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = createCreatorCardSetArtCall(id, slug, _callback);
+        okhttp3.Call localVarCall = createCreatorCardSetArtCall(id, slug, createCreatorCardSetArtRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
-     * 
-     * @param id  (required)
-     * @param slug  (required)
-     * @return CreatorCardSetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorCardSetResponse createCreatorCardSetArt(String id, String slug) throws ApiException {
-        ApiResponse<CreatorCardSetResponse> localVarResp = createCreatorCardSetArtWithHttpInfo(id, slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
-     * 
-     * @param id  (required)
-     * @param slug  (required)
-     * @return ApiResponse&lt;CreatorCardSetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorCardSetResponse> createCreatorCardSetArtWithHttpInfo(String id, String slug) throws ApiException {
-        okhttp3.Call localVarCall = createCreatorCardSetArtValidateBeforeCall(id, slug, null);
+    private ApiResponse<CreatorCardSetResponse> createCreatorCardSetArtWithHttpInfo(String id, String slug, CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorCardSetArtValidateBeforeCall(id, slug, createCreatorCardSetArtRequest, null);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param slug  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorCardSetArtAsync(String id, String slug, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorCardSetArtAsync(String id, String slug, CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorCardSetArtValidateBeforeCall(id, slug, _callback);
+        okhttp3.Call localVarCall = createCreatorCardSetArtValidateBeforeCall(id, slug, createCreatorCardSetArtRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorCardSetArtRequest {
+        private final String id;
+        private final String slug;
+        private CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest;
+
+        private APIcreateCreatorCardSetArtRequest(String id, String slug) {
+            this.id = id;
+            this.slug = slug;
+        }
+
+        /**
+         * Set createCreatorCardSetArtRequest
+         * @param createCreatorCardSetArtRequest  (optional)
+         * @return APIcreateCreatorCardSetArtRequest
+         */
+        public APIcreateCreatorCardSetArtRequest createCreatorCardSetArtRequest(CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest) {
+            this.createCreatorCardSetArtRequest = createCreatorCardSetArtRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorCardSetArt
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCardSetArtCall(id, slug, createCreatorCardSetArtRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorCardSetArt request
+         * @return CreatorCardSetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardSetResponse execute() throws ApiException {
+            ApiResponse<CreatorCardSetResponse> localVarResp = createCreatorCardSetArtWithHttpInfo(id, slug, createCreatorCardSetArtRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCardSetArt request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardSetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardSetResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCardSetArtWithHttpInfo(id, slug, createCreatorCardSetArtRequest);
+        }
+
+        /**
+         * Execute createCreatorCardSetArt request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+            return createCreatorCardSetArtAsync(id, slug, createCreatorCardSetArtRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorCardSetCheck
+     * One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param slug  (required)
+     * @return APIcreateCreatorCardSetArtRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -426,7 +1065,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorCardSetCheckCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorCardSetArtRequest createCreatorCardSetArt(String id, String slug) {
+        return new APIcreateCreatorCardSetArtRequest(id, slug);
+    }
+    private okhttp3.Call createCreatorCardSetCheckCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -487,85 +1129,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
-     * 
-     * @param id  (required)
-     * @return CreatorCardSetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorCardSetResponse createCreatorCardSetCheck(String id) throws ApiException {
-        ApiResponse<CreatorCardSetResponse> localVarResp = createCreatorCardSetCheckWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorCardSetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorCardSetResponse> createCreatorCardSetCheckWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreatorCardSetResponse> createCreatorCardSetCheckWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createCreatorCardSetCheckValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorCardSetCheckAsync(String id, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorCardSetCheckAsync(String id, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCreatorCardSetCheckValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorCardSetCheckRequest {
+        private final String id;
+
+        private APIcreateCreatorCardSetCheckRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createCreatorCardSetCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCardSetCheckCall(id, _callback);
+        }
+
+        /**
+         * Execute createCreatorCardSetCheck request
+         * @return CreatorCardSetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardSetResponse execute() throws ApiException {
+            ApiResponse<CreatorCardSetResponse> localVarResp = createCreatorCardSetCheckWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCardSetCheck request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardSetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardSetResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCardSetCheckWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createCreatorCardSetCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+            return createCreatorCardSetCheckAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorCardSetPublish
+     * The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateCreatorCardSetCheckRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -578,7 +1252,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorCardSetPublishCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorCardSetCheckRequest createCreatorCardSetCheck(String id) {
+        return new APIcreateCreatorCardSetCheckRequest(id);
+    }
+    private okhttp3.Call createCreatorCardSetPublishCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -639,86 +1316,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Publish: the set must pass its check; it is packaged (game.json, cards.json, the designer rules, art) and submitted as a new immutable version for review, through the same intake as a hand-made card game.
-     * 
-     * @param id  (required)
-     * @return CreateCreatorCardSetPublishResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCreatorCardSetPublishResponse createCreatorCardSetPublish(String id) throws ApiException {
-        ApiResponse<CreateCreatorCardSetPublishResponse> localVarResp = createCreatorCardSetPublishWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Publish: the set must pass its check; it is packaged (game.json, cards.json, the designer rules, art) and submitted as a new immutable version for review, through the same intake as a hand-made card game.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCreatorCardSetPublishResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCreatorCardSetPublishResponse> createCreatorCardSetPublishWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateCreatorCardSetPublishResponse> createCreatorCardSetPublishWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createCreatorCardSetPublishValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateCreatorCardSetPublishResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Publish: the set must pass its check; it is packaged (game.json, cards.json, the designer rules, art) and submitted as a new immutable version for review, through the same intake as a hand-made card game. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorCardSetPublishAsync(String id, final ApiCallback<CreateCreatorCardSetPublishResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorCardSetPublishAsync(String id, final ApiCallback<CreateCreatorCardSetPublishResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCreatorCardSetPublishValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateCreatorCardSetPublishResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorCardSetPublishRequest {
+        private final String id;
+
+        private APIcreateCreatorCardSetPublishRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createCreatorCardSetPublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCardSetPublishCall(id, _callback);
+        }
+
+        /**
+         * Execute createCreatorCardSetPublish request
+         * @return CreateCreatorCardSetPublishResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorCardSetPublishResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorCardSetPublishResponse> localVarResp = createCreatorCardSetPublishWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCardSetPublish request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorCardSetPublishResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorCardSetPublishResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCardSetPublishWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createCreatorCardSetPublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorCardSetPublishResponse> _callback) throws ApiException {
+            return createCreatorCardSetPublishAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorCreationSubmit
-     * @param format  (required)
+     * Publish: the set must pass its check; it is packaged (game.json, cards.json, the designer rules, art) and submitted as a new immutable version for review, through the same intake as a hand-made card game.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateCreatorCardSetPublishRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -731,7 +1439,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorCreationSubmitCall(String format, String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorCardSetPublishRequest createCreatorCardSetPublish(String id) {
+        return new APIcreateCreatorCardSetPublishRequest(id);
+    }
+    private okhttp3.Call createCreatorCreationSubmitCall(String format, String id, CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -746,7 +1457,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorCreationSubmitRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/creations/{format}/{id}/submit"
@@ -768,7 +1479,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -780,7 +1491,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorCreationSubmitValidateBeforeCall(String format, String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorCreationSubmitValidateBeforeCall(String format, String id, CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'format' is set
         if (format == null) {
@@ -793,92 +1504,136 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = createCreatorCreationSubmitCall(format, id, _callback);
+        okhttp3.Call localVarCall = createCreatorCreationSubmitCall(format, id, createCreatorCreationSubmitRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Send one creation to review through its format&#39;s own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return CreateCreatorCreationSubmitResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCreatorCreationSubmitResponse createCreatorCreationSubmit(String format, String id) throws ApiException {
-        ApiResponse<CreateCreatorCreationSubmitResponse> localVarResp = createCreatorCreationSubmitWithHttpInfo(format, id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send one creation to review through its format&#39;s own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCreatorCreationSubmitResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCreatorCreationSubmitResponse> createCreatorCreationSubmitWithHttpInfo(String format, String id) throws ApiException {
-        okhttp3.Call localVarCall = createCreatorCreationSubmitValidateBeforeCall(format, id, null);
+    private ApiResponse<CreateCreatorCreationSubmitResponse> createCreatorCreationSubmitWithHttpInfo(String format, String id, CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorCreationSubmitValidateBeforeCall(format, id, createCreatorCreationSubmitRequest, null);
         Type localVarReturnType = new TypeToken<CreateCreatorCreationSubmitResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send one creation to review through its format&#39;s own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit. (asynchronously)
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorCreationSubmitAsync(String format, String id, final ApiCallback<CreateCreatorCreationSubmitResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorCreationSubmitAsync(String format, String id, CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest, final ApiCallback<CreateCreatorCreationSubmitResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorCreationSubmitValidateBeforeCall(format, id, _callback);
+        okhttp3.Call localVarCall = createCreatorCreationSubmitValidateBeforeCall(format, id, createCreatorCreationSubmitRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCreatorCreationSubmitResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorCreationSubmitRequest {
+        private final String format;
+        private final String id;
+        private CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest;
+
+        private APIcreateCreatorCreationSubmitRequest(String format, String id) {
+            this.format = format;
+            this.id = id;
+        }
+
+        /**
+         * Set createCreatorCreationSubmitRequest
+         * @param createCreatorCreationSubmitRequest  (optional)
+         * @return APIcreateCreatorCreationSubmitRequest
+         */
+        public APIcreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest(CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest) {
+            this.createCreatorCreationSubmitRequest = createCreatorCreationSubmitRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorCreationSubmit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorCreationSubmitCall(format, id, createCreatorCreationSubmitRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorCreationSubmit request
+         * @return CreateCreatorCreationSubmitResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorCreationSubmitResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorCreationSubmitResponse> localVarResp = createCreatorCreationSubmitWithHttpInfo(format, id, createCreatorCreationSubmitRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorCreationSubmit request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorCreationSubmitResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorCreationSubmitResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorCreationSubmitWithHttpInfo(format, id, createCreatorCreationSubmitRequest);
+        }
+
+        /**
+         * Execute createCreatorCreationSubmit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorCreationSubmitResponse> _callback) throws ApiException {
+            return createCreatorCreationSubmitAsync(format, id, createCreatorCreationSubmitRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorImport
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Send one creation to review through its format&#39;s own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
+     * 
+     * @param format  (required)
+     * @param id  (required)
+     * @return APIcreateCreatorCreationSubmitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -891,7 +1646,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorImportCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorCreationSubmitRequest createCreatorCreationSubmit(String format, String id) {
+        return new APIcreateCreatorCreationSubmitRequest(format, id);
+    }
+    private okhttp3.Call createCreatorImportCall(CreateCreatorImportRequest createCreatorImportRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -906,7 +1664,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorImportRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/imports";
@@ -926,7 +1684,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -938,90 +1696,133 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorImportValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorImportValidateBeforeCall(CreateCreatorImportRequest createCreatorImportRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCreatorImportCall(_callback);
+        okhttp3.Call localVarCall = createCreatorImportCall(createCreatorImportRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
-     * 
-     * @return GetCreatorImportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorImportResponse createCreatorImport() throws ApiException {
-        ApiResponse<GetCreatorImportResponse> localVarResp = createCreatorImportWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
-     * 
-     * @return ApiResponse&lt;GetCreatorImportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorImportResponse> createCreatorImportWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCreatorImportValidateBeforeCall(null);
+    private ApiResponse<GetCreatorImportResponse> createCreatorImportWithHttpInfo(CreateCreatorImportRequest createCreatorImportRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorImportValidateBeforeCall(createCreatorImportRequest, null);
         Type localVarReturnType = new TypeToken<GetCreatorImportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorImportAsync(final ApiCallback<GetCreatorImportResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorImportAsync(CreateCreatorImportRequest createCreatorImportRequest, final ApiCallback<GetCreatorImportResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorImportValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCreatorImportValidateBeforeCall(createCreatorImportRequest, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorImportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorImportRequest {
+        private CreateCreatorImportRequest createCreatorImportRequest;
+
+        private APIcreateCreatorImportRequest() {
+        }
+
+        /**
+         * Set createCreatorImportRequest
+         * @param createCreatorImportRequest  (optional)
+         * @return APIcreateCreatorImportRequest
+         */
+        public APIcreateCreatorImportRequest createCreatorImportRequest(CreateCreatorImportRequest createCreatorImportRequest) {
+            this.createCreatorImportRequest = createCreatorImportRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorImportCall(createCreatorImportRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorImport request
+         * @return GetCreatorImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorImportResponse execute() throws ApiException {
+            ApiResponse<GetCreatorImportResponse> localVarResp = createCreatorImportWithHttpInfo(createCreatorImportRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorImport request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorImportResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorImportWithHttpInfo(createCreatorImportRequest);
+        }
+
+        /**
+         * Execute createCreatorImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorImportResponse> _callback) throws ApiException {
+            return createCreatorImportAsync(createCreatorImportRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorImportCommit
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
+     * 
+     * @return APIcreateCreatorImportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1034,7 +1835,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorImportCommitCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorImportRequest createCreatorImport() {
+        return new APIcreateCreatorImportRequest();
+    }
+    private okhttp3.Call createCreatorImportCommitCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1095,84 +1899,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Create the drafts of a validated template upload (drafts only; nothing is submitted to review).
-     * 
-     * @param id  (required)
-     * @return CreateCreatorImportCommitResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCreatorImportCommitResponse createCreatorImportCommit(String id) throws ApiException {
-        ApiResponse<CreateCreatorImportCommitResponse> localVarResp = createCreatorImportCommitWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create the drafts of a validated template upload (drafts only; nothing is submitted to review).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCreatorImportCommitResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCreatorImportCommitResponse> createCreatorImportCommitWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateCreatorImportCommitResponse> createCreatorImportCommitWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createCreatorImportCommitValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateCreatorImportCommitResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create the drafts of a validated template upload (drafts only; nothing is submitted to review). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorImportCommitAsync(String id, final ApiCallback<CreateCreatorImportCommitResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorImportCommitAsync(String id, final ApiCallback<CreateCreatorImportCommitResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCreatorImportCommitValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateCreatorImportCommitResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorImportCommitRequest {
+        private final String id;
+
+        private APIcreateCreatorImportCommitRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createCreatorImportCommit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorImportCommitCall(id, _callback);
+        }
+
+        /**
+         * Execute createCreatorImportCommit request
+         * @return CreateCreatorImportCommitResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorImportCommitResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorImportCommitResponse> localVarResp = createCreatorImportCommitWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorImportCommit request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorImportCommitResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorImportCommitResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorImportCommitWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createCreatorImportCommit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorImportCommitResponse> _callback) throws ApiException {
+            return createCreatorImportCommitAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorItemModel
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create the drafts of a validated template upload (drafts only; nothing is submitted to review).
+     * 
+     * @param id  (required)
+     * @return APIcreateCreatorImportCommitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1185,7 +2022,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorItemModelCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorImportCommitRequest createCreatorImportCommit(String id) {
+        return new APIcreateCreatorImportCommitRequest(id);
+    }
+    private okhttp3.Call createCreatorItemModelCall(CreateCreatorItemModelRequest createCreatorItemModelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1200,7 +2040,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorItemModelRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/items/models";
@@ -1220,7 +2060,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1232,89 +2072,133 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorItemModelValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemModelValidateBeforeCall(CreateCreatorItemModelRequest createCreatorItemModelRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCreatorItemModelCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemModelCall(createCreatorItemModelRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
-     * 
-     * @return CreatorItemModelResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorItemModelResponse createCreatorItemModel() throws ApiException {
-        ApiResponse<CreatorItemModelResponse> localVarResp = createCreatorItemModelWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
-     * 
-     * @return ApiResponse&lt;CreatorItemModelResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorItemModelResponse> createCreatorItemModelWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCreatorItemModelValidateBeforeCall(null);
+    private ApiResponse<CreatorItemModelResponse> createCreatorItemModelWithHttpInfo(CreateCreatorItemModelRequest createCreatorItemModelRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorItemModelValidateBeforeCall(createCreatorItemModelRequest, null);
         Type localVarReturnType = new TypeToken<CreatorItemModelResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorItemModelAsync(final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemModelAsync(CreateCreatorItemModelRequest createCreatorItemModelRequest, final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorItemModelValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemModelValidateBeforeCall(createCreatorItemModelRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatorItemModelResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorItemModelRequest {
+        private CreateCreatorItemModelRequest createCreatorItemModelRequest;
+
+        private APIcreateCreatorItemModelRequest() {
+        }
+
+        /**
+         * Set createCreatorItemModelRequest
+         * @param createCreatorItemModelRequest  (optional)
+         * @return APIcreateCreatorItemModelRequest
+         */
+        public APIcreateCreatorItemModelRequest createCreatorItemModelRequest(CreateCreatorItemModelRequest createCreatorItemModelRequest) {
+            this.createCreatorItemModelRequest = createCreatorItemModelRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorItemModel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorItemModelCall(createCreatorItemModelRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorItemModel request
+         * @return CreatorItemModelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorItemModelResponse execute() throws ApiException {
+            ApiResponse<CreatorItemModelResponse> localVarResp = createCreatorItemModelWithHttpInfo(createCreatorItemModelRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorItemModel request with HTTP info returned
+         * @return ApiResponse&lt;CreatorItemModelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorItemModelResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorItemModelWithHttpInfo(createCreatorItemModelRequest);
+        }
+
+        /**
+         * Execute createCreatorItemModel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
+            return createCreatorItemModelAsync(createCreatorItemModelRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorItemModelCheck
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
+     * 
+     * @return APIcreateCreatorItemModelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1327,7 +2211,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorItemModelCheckCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorItemModelRequest createCreatorItemModel() {
+        return new APIcreateCreatorItemModelRequest();
+    }
+    private okhttp3.Call createCreatorItemModelCheckCall(CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1342,7 +2229,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorItemModelCheckRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/items/models/check";
@@ -1362,7 +2249,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1374,90 +2261,133 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorItemModelCheckValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemModelCheckValidateBeforeCall(CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCreatorItemModelCheckCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemModelCheckCall(createCreatorItemModelCheckRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
-     * 
-     * @return CreateCreatorItemModelCheckResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCreatorItemModelCheckResponse createCreatorItemModelCheck() throws ApiException {
-        ApiResponse<CreateCreatorItemModelCheckResponse> localVarResp = createCreatorItemModelCheckWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
-     * 
-     * @return ApiResponse&lt;CreateCreatorItemModelCheckResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCreatorItemModelCheckResponse> createCreatorItemModelCheckWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCreatorItemModelCheckValidateBeforeCall(null);
+    private ApiResponse<CreateCreatorItemModelCheckResponse> createCreatorItemModelCheckWithHttpInfo(CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorItemModelCheckValidateBeforeCall(createCreatorItemModelCheckRequest, null);
         Type localVarReturnType = new TypeToken<CreateCreatorItemModelCheckResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorItemModelCheckAsync(final ApiCallback<CreateCreatorItemModelCheckResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemModelCheckAsync(CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest, final ApiCallback<CreateCreatorItemModelCheckResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorItemModelCheckValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemModelCheckValidateBeforeCall(createCreatorItemModelCheckRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCreatorItemModelCheckResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorItemModelCheckRequest {
+        private CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest;
+
+        private APIcreateCreatorItemModelCheckRequest() {
+        }
+
+        /**
+         * Set createCreatorItemModelCheckRequest
+         * @param createCreatorItemModelCheckRequest  (optional)
+         * @return APIcreateCreatorItemModelCheckRequest
+         */
+        public APIcreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest(CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest) {
+            this.createCreatorItemModelCheckRequest = createCreatorItemModelCheckRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorItemModelCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorItemModelCheckCall(createCreatorItemModelCheckRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorItemModelCheck request
+         * @return CreateCreatorItemModelCheckResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorItemModelCheckResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorItemModelCheckResponse> localVarResp = createCreatorItemModelCheckWithHttpInfo(createCreatorItemModelCheckRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorItemModelCheck request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorItemModelCheckResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorItemModelCheckResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorItemModelCheckWithHttpInfo(createCreatorItemModelCheckRequest);
+        }
+
+        /**
+         * Execute createCreatorItemModelCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorItemModelCheckResponse> _callback) throws ApiException {
+            return createCreatorItemModelCheckAsync(createCreatorItemModelCheckRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorItemModelSubmit
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
+     * 
+     * @return APIcreateCreatorItemModelCheckRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1470,7 +2400,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorItemModelSubmitCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorItemModelCheckRequest createCreatorItemModelCheck() {
+        return new APIcreateCreatorItemModelCheckRequest();
+    }
+    private okhttp3.Call createCreatorItemModelSubmitCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1531,84 +2464,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Send an uploaded model to art review.
-     * 
-     * @param id  (required)
-     * @return CreatorItemModelResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorItemModelResponse createCreatorItemModelSubmit(String id) throws ApiException {
-        ApiResponse<CreatorItemModelResponse> localVarResp = createCreatorItemModelSubmitWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send an uploaded model to art review.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorItemModelResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorItemModelResponse> createCreatorItemModelSubmitWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreatorItemModelResponse> createCreatorItemModelSubmitWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createCreatorItemModelSubmitValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreatorItemModelResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send an uploaded model to art review. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorItemModelSubmitAsync(String id, final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemModelSubmitAsync(String id, final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCreatorItemModelSubmitValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreatorItemModelResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorItemModelSubmitRequest {
+        private final String id;
+
+        private APIcreateCreatorItemModelSubmitRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createCreatorItemModelSubmit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorItemModelSubmitCall(id, _callback);
+        }
+
+        /**
+         * Execute createCreatorItemModelSubmit request
+         * @return CreatorItemModelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorItemModelResponse execute() throws ApiException {
+            ApiResponse<CreatorItemModelResponse> localVarResp = createCreatorItemModelSubmitWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorItemModelSubmit request with HTTP info returned
+         * @return ApiResponse&lt;CreatorItemModelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorItemModelResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorItemModelSubmitWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createCreatorItemModelSubmit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
+            return createCreatorItemModelSubmitAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorItemPreview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Send an uploaded model to art review.
+     * 
+     * @param id  (required)
+     * @return APIcreateCreatorItemModelSubmitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1621,7 +2587,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorItemPreviewCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorItemModelSubmitRequest createCreatorItemModelSubmit(String id) {
+        return new APIcreateCreatorItemModelSubmitRequest(id);
+    }
+    private okhttp3.Call createCreatorItemPreviewCall(CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1636,7 +2605,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorCardSetArtRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/items/previews";
@@ -1656,7 +2625,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1668,89 +2637,133 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorItemPreviewValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemPreviewValidateBeforeCall(CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCreatorItemPreviewCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemPreviewCall(createCreatorCardSetArtRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
-     * 
-     * @return CreateCreatorItemPreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCreatorItemPreviewResponse createCreatorItemPreview() throws ApiException {
-        ApiResponse<CreateCreatorItemPreviewResponse> localVarResp = createCreatorItemPreviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
-     * 
-     * @return ApiResponse&lt;CreateCreatorItemPreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCreatorItemPreviewResponse> createCreatorItemPreviewWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCreatorItemPreviewValidateBeforeCall(null);
+    private ApiResponse<CreateCreatorItemPreviewResponse> createCreatorItemPreviewWithHttpInfo(CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorItemPreviewValidateBeforeCall(createCreatorCardSetArtRequest, null);
         Type localVarReturnType = new TypeToken<CreateCreatorItemPreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorItemPreviewAsync(final ApiCallback<CreateCreatorItemPreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemPreviewAsync(CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest, final ApiCallback<CreateCreatorItemPreviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorItemPreviewValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemPreviewValidateBeforeCall(createCreatorCardSetArtRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCreatorItemPreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorItemPreviewRequest {
+        private CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest;
+
+        private APIcreateCreatorItemPreviewRequest() {
+        }
+
+        /**
+         * Set createCreatorCardSetArtRequest
+         * @param createCreatorCardSetArtRequest  (optional)
+         * @return APIcreateCreatorItemPreviewRequest
+         */
+        public APIcreateCreatorItemPreviewRequest createCreatorCardSetArtRequest(CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest) {
+            this.createCreatorCardSetArtRequest = createCreatorCardSetArtRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorItemPreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorItemPreviewCall(createCreatorCardSetArtRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorItemPreview request
+         * @return CreateCreatorItemPreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorItemPreviewResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorItemPreviewResponse> localVarResp = createCreatorItemPreviewWithHttpInfo(createCreatorCardSetArtRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorItemPreview request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorItemPreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorItemPreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorItemPreviewWithHttpInfo(createCreatorCardSetArtRequest);
+        }
+
+        /**
+         * Execute createCreatorItemPreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorItemPreviewResponse> _callback) throws ApiException {
+            return createCreatorItemPreviewAsync(createCreatorCardSetArtRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorItemWearable
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
+     * 
+     * @return APIcreateCreatorItemPreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1763,7 +2776,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorItemWearableCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorItemPreviewRequest createCreatorItemPreview() {
+        return new APIcreateCreatorItemPreviewRequest();
+    }
+    private okhttp3.Call createCreatorItemWearableCall(CreateCreatorItemWearableRequest createCreatorItemWearableRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1778,7 +2794,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorItemWearableRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/items/wearables";
@@ -1798,7 +2814,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1810,90 +2826,133 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorItemWearableValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemWearableValidateBeforeCall(CreateCreatorItemWearableRequest createCreatorItemWearableRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCreatorItemWearableCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemWearableCall(createCreatorItemWearableRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
-     * 
-     * @return CreatorItemWearableResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorItemWearableResponse createCreatorItemWearable() throws ApiException {
-        ApiResponse<CreatorItemWearableResponse> localVarResp = createCreatorItemWearableWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
-     * 
-     * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorItemWearableResponse> createCreatorItemWearableWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCreatorItemWearableValidateBeforeCall(null);
+    private ApiResponse<CreatorItemWearableResponse> createCreatorItemWearableWithHttpInfo(CreateCreatorItemWearableRequest createCreatorItemWearableRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorItemWearableValidateBeforeCall(createCreatorItemWearableRequest, null);
         Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorItemWearableAsync(final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemWearableAsync(CreateCreatorItemWearableRequest createCreatorItemWearableRequest, final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorItemWearableValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCreatorItemWearableValidateBeforeCall(createCreatorItemWearableRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorItemWearableRequest {
+        private CreateCreatorItemWearableRequest createCreatorItemWearableRequest;
+
+        private APIcreateCreatorItemWearableRequest() {
+        }
+
+        /**
+         * Set createCreatorItemWearableRequest
+         * @param createCreatorItemWearableRequest  (optional)
+         * @return APIcreateCreatorItemWearableRequest
+         */
+        public APIcreateCreatorItemWearableRequest createCreatorItemWearableRequest(CreateCreatorItemWearableRequest createCreatorItemWearableRequest) {
+            this.createCreatorItemWearableRequest = createCreatorItemWearableRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorItemWearable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorItemWearableCall(createCreatorItemWearableRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorItemWearable request
+         * @return CreatorItemWearableResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorItemWearableResponse execute() throws ApiException {
+            ApiResponse<CreatorItemWearableResponse> localVarResp = createCreatorItemWearableWithHttpInfo(createCreatorItemWearableRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorItemWearable request with HTTP info returned
+         * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorItemWearableResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorItemWearableWithHttpInfo(createCreatorItemWearableRequest);
+        }
+
+        /**
+         * Execute createCreatorItemWearable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+            return createCreatorItemWearableAsync(createCreatorItemWearableRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorItemWearableSubmit
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
+     * 
+     * @return APIcreateCreatorItemWearableRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1906,7 +2965,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorItemWearableSubmitCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorItemWearableRequest createCreatorItemWearable() {
+        return new APIcreateCreatorItemWearableRequest();
+    }
+    private okhttp3.Call createCreatorItemWearableSubmitCall(String id, CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1921,7 +2983,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorItemWearableSubmitRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/items/wearables/{id}/submit"
@@ -1942,7 +3004,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1954,7 +3016,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorItemWearableSubmitValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemWearableSubmitValidateBeforeCall(String id, CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1962,90 +3024,133 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = createCreatorItemWearableSubmitCall(id, _callback);
+        okhttp3.Call localVarCall = createCreatorItemWearableSubmitCall(id, createCreatorItemWearableSubmitRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
-     * 
-     * @param id  (required)
-     * @return CreatorItemWearableResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorItemWearableResponse createCreatorItemWearableSubmit(String id) throws ApiException {
-        ApiResponse<CreatorItemWearableResponse> localVarResp = createCreatorItemWearableSubmitWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorItemWearableResponse> createCreatorItemWearableSubmitWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createCreatorItemWearableSubmitValidateBeforeCall(id, null);
+    private ApiResponse<CreatorItemWearableResponse> createCreatorItemWearableSubmitWithHttpInfo(String id, CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorItemWearableSubmitValidateBeforeCall(id, createCreatorItemWearableSubmitRequest, null);
         Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorItemWearableSubmitAsync(String id, final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorItemWearableSubmitAsync(String id, CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest, final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorItemWearableSubmitValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createCreatorItemWearableSubmitValidateBeforeCall(id, createCreatorItemWearableSubmitRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorItemWearableSubmitRequest {
+        private final String id;
+        private CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest;
+
+        private APIcreateCreatorItemWearableSubmitRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createCreatorItemWearableSubmitRequest
+         * @param createCreatorItemWearableSubmitRequest  (optional)
+         * @return APIcreateCreatorItemWearableSubmitRequest
+         */
+        public APIcreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest(CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest) {
+            this.createCreatorItemWearableSubmitRequest = createCreatorItemWearableSubmitRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorItemWearableSubmit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorItemWearableSubmitCall(id, createCreatorItemWearableSubmitRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorItemWearableSubmit request
+         * @return CreatorItemWearableResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorItemWearableResponse execute() throws ApiException {
+            ApiResponse<CreatorItemWearableResponse> localVarResp = createCreatorItemWearableSubmitWithHttpInfo(id, createCreatorItemWearableSubmitRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorItemWearableSubmit request with HTTP info returned
+         * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorItemWearableResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorItemWearableSubmitWithHttpInfo(id, createCreatorItemWearableSubmitRequest);
+        }
+
+        /**
+         * Execute createCreatorItemWearableSubmit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+            return createCreatorItemWearableSubmitAsync(id, createCreatorItemWearableSubmitRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorReviewHide
-     * @param reviewId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
+     * 
+     * @param id  (required)
+     * @return APIcreateCreatorItemWearableSubmitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2058,7 +3163,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorReviewHideCall(String reviewId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmit(String id) {
+        return new APIcreateCreatorItemWearableSubmitRequest(id);
+    }
+    private okhttp3.Call createCreatorReviewHideCall(String reviewId, ReasonRequest2 reasonRequest2, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2073,7 +3181,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = reasonRequest2;
 
         // create path and map variables
         String localVarPath = "/v1/creator/reviews/{reviewId}/hide"
@@ -2094,7 +3202,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2106,7 +3214,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorReviewHideValidateBeforeCall(String reviewId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorReviewHideValidateBeforeCall(String reviewId, ReasonRequest2 reasonRequest2, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'reviewId' is set
         if (reviewId == null) {
@@ -2114,90 +3222,133 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = createCreatorReviewHideCall(reviewId, _callback);
+        okhttp3.Call localVarCall = createCreatorReviewHideCall(reviewId, reasonRequest2, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Hide a buyer review from your public page (it is kept, and its rating still counts).
-     * 
-     * @param reviewId  (required)
-     * @return CreatorReviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorReviewResponse createCreatorReviewHide(String reviewId) throws ApiException {
-        ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewHideWithHttpInfo(reviewId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Hide a buyer review from your public page (it is kept, and its rating still counts).
-     * 
-     * @param reviewId  (required)
-     * @return ApiResponse&lt;CreatorReviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorReviewResponse> createCreatorReviewHideWithHttpInfo(String reviewId) throws ApiException {
-        okhttp3.Call localVarCall = createCreatorReviewHideValidateBeforeCall(reviewId, null);
+    private ApiResponse<CreatorReviewResponse> createCreatorReviewHideWithHttpInfo(String reviewId, ReasonRequest2 reasonRequest2) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorReviewHideValidateBeforeCall(reviewId, reasonRequest2, null);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Hide a buyer review from your public page (it is kept, and its rating still counts). (asynchronously)
-     * 
-     * @param reviewId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorReviewHideAsync(String reviewId, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorReviewHideAsync(String reviewId, ReasonRequest2 reasonRequest2, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorReviewHideValidateBeforeCall(reviewId, _callback);
+        okhttp3.Call localVarCall = createCreatorReviewHideValidateBeforeCall(reviewId, reasonRequest2, _callback);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorReviewHideRequest {
+        private final String reviewId;
+        private ReasonRequest2 reasonRequest2;
+
+        private APIcreateCreatorReviewHideRequest(String reviewId) {
+            this.reviewId = reviewId;
+        }
+
+        /**
+         * Set reasonRequest2
+         * @param reasonRequest2  (optional)
+         * @return APIcreateCreatorReviewHideRequest
+         */
+        public APIcreateCreatorReviewHideRequest reasonRequest2(ReasonRequest2 reasonRequest2) {
+            this.reasonRequest2 = reasonRequest2;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorReviewHide
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorReviewHideCall(reviewId, reasonRequest2, _callback);
+        }
+
+        /**
+         * Execute createCreatorReviewHide request
+         * @return CreatorReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorReviewResponse execute() throws ApiException {
+            ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewHideWithHttpInfo(reviewId, reasonRequest2);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorReviewHide request with HTTP info returned
+         * @return ApiResponse&lt;CreatorReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorReviewResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorReviewHideWithHttpInfo(reviewId, reasonRequest2);
+        }
+
+        /**
+         * Execute createCreatorReviewHide request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+            return createCreatorReviewHideAsync(reviewId, reasonRequest2, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorReviewReply
+     * Hide a buyer review from your public page (it is kept, and its rating still counts).
+     * 
      * @param reviewId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateCreatorReviewHideRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2210,7 +3361,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorReviewReplyCall(String reviewId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorReviewHideRequest createCreatorReviewHide(String reviewId) {
+        return new APIcreateCreatorReviewHideRequest(reviewId);
+    }
+    private okhttp3.Call createCreatorReviewReplyCall(String reviewId, CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2225,7 +3379,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorReviewReplyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/reviews/{reviewId}/reply"
@@ -2246,7 +3400,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2258,7 +3412,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorReviewReplyValidateBeforeCall(String reviewId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorReviewReplyValidateBeforeCall(String reviewId, CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'reviewId' is set
         if (reviewId == null) {
@@ -2266,90 +3420,133 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = createCreatorReviewReplyCall(reviewId, _callback);
+        okhttp3.Call localVarCall = createCreatorReviewReplyCall(reviewId, createCreatorReviewReplyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Reply to a buyer review of your creation (or change your reply).
-     * 
-     * @param reviewId  (required)
-     * @return CreatorReviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorReviewResponse createCreatorReviewReply(String reviewId) throws ApiException {
-        ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewReplyWithHttpInfo(reviewId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reply to a buyer review of your creation (or change your reply).
-     * 
-     * @param reviewId  (required)
-     * @return ApiResponse&lt;CreatorReviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorReviewResponse> createCreatorReviewReplyWithHttpInfo(String reviewId) throws ApiException {
-        okhttp3.Call localVarCall = createCreatorReviewReplyValidateBeforeCall(reviewId, null);
+    private ApiResponse<CreatorReviewResponse> createCreatorReviewReplyWithHttpInfo(String reviewId, CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorReviewReplyValidateBeforeCall(reviewId, createCreatorReviewReplyRequest, null);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reply to a buyer review of your creation (or change your reply). (asynchronously)
-     * 
-     * @param reviewId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorReviewReplyAsync(String reviewId, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorReviewReplyAsync(String reviewId, CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorReviewReplyValidateBeforeCall(reviewId, _callback);
+        okhttp3.Call localVarCall = createCreatorReviewReplyValidateBeforeCall(reviewId, createCreatorReviewReplyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorReviewReplyRequest {
+        private final String reviewId;
+        private CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest;
+
+        private APIcreateCreatorReviewReplyRequest(String reviewId) {
+            this.reviewId = reviewId;
+        }
+
+        /**
+         * Set createCreatorReviewReplyRequest
+         * @param createCreatorReviewReplyRequest  (optional)
+         * @return APIcreateCreatorReviewReplyRequest
+         */
+        public APIcreateCreatorReviewReplyRequest createCreatorReviewReplyRequest(CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest) {
+            this.createCreatorReviewReplyRequest = createCreatorReviewReplyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorReviewReply
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorReviewReplyCall(reviewId, createCreatorReviewReplyRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorReviewReply request
+         * @return CreatorReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorReviewResponse execute() throws ApiException {
+            ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewReplyWithHttpInfo(reviewId, createCreatorReviewReplyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorReviewReply request with HTTP info returned
+         * @return ApiResponse&lt;CreatorReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorReviewResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorReviewReplyWithHttpInfo(reviewId, createCreatorReviewReplyRequest);
+        }
+
+        /**
+         * Execute createCreatorReviewReply request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+            return createCreatorReviewReplyAsync(reviewId, createCreatorReviewReplyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorReviewReport
+     * Reply to a buyer review of your creation (or change your reply).
+     * 
      * @param reviewId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateCreatorReviewReplyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2362,7 +3559,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorReviewReportCall(String reviewId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorReviewReplyRequest createCreatorReviewReply(String reviewId) {
+        return new APIcreateCreatorReviewReplyRequest(reviewId);
+    }
+    private okhttp3.Call createCreatorReviewReportCall(String reviewId, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2377,7 +3577,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = reasonRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/reviews/{reviewId}/report"
@@ -2398,7 +3598,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2410,7 +3610,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorReviewReportValidateBeforeCall(String reviewId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorReviewReportValidateBeforeCall(String reviewId, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'reviewId' is set
         if (reviewId == null) {
@@ -2418,90 +3618,133 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = createCreatorReviewReportCall(reviewId, _callback);
+        okhttp3.Call localVarCall = createCreatorReviewReportCall(reviewId, reasonRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Report a buyer review to Crossly (abuse, spam, not a real buyer).
-     * 
-     * @param reviewId  (required)
-     * @return CreatorReviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorReviewResponse createCreatorReviewReport(String reviewId) throws ApiException {
-        ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewReportWithHttpInfo(reviewId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Report a buyer review to Crossly (abuse, spam, not a real buyer).
-     * 
-     * @param reviewId  (required)
-     * @return ApiResponse&lt;CreatorReviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorReviewResponse> createCreatorReviewReportWithHttpInfo(String reviewId) throws ApiException {
-        okhttp3.Call localVarCall = createCreatorReviewReportValidateBeforeCall(reviewId, null);
+    private ApiResponse<CreatorReviewResponse> createCreatorReviewReportWithHttpInfo(String reviewId, ReasonRequest reasonRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorReviewReportValidateBeforeCall(reviewId, reasonRequest, null);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Report a buyer review to Crossly (abuse, spam, not a real buyer). (asynchronously)
-     * 
-     * @param reviewId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorReviewReportAsync(String reviewId, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorReviewReportAsync(String reviewId, ReasonRequest reasonRequest, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorReviewReportValidateBeforeCall(reviewId, _callback);
+        okhttp3.Call localVarCall = createCreatorReviewReportValidateBeforeCall(reviewId, reasonRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorReviewReportRequest {
+        private final String reviewId;
+        private ReasonRequest reasonRequest;
+
+        private APIcreateCreatorReviewReportRequest(String reviewId) {
+            this.reviewId = reviewId;
+        }
+
+        /**
+         * Set reasonRequest
+         * @param reasonRequest  (optional)
+         * @return APIcreateCreatorReviewReportRequest
+         */
+        public APIcreateCreatorReviewReportRequest reasonRequest(ReasonRequest reasonRequest) {
+            this.reasonRequest = reasonRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorReviewReport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorReviewReportCall(reviewId, reasonRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorReviewReport request
+         * @return CreatorReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorReviewResponse execute() throws ApiException {
+            ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewReportWithHttpInfo(reviewId, reasonRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorReviewReport request with HTTP info returned
+         * @return ApiResponse&lt;CreatorReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorReviewResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorReviewReportWithHttpInfo(reviewId, reasonRequest);
+        }
+
+        /**
+         * Execute createCreatorReviewReport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+            return createCreatorReviewReportAsync(reviewId, reasonRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorReviewUnhide
+     * Report a buyer review to Crossly (abuse, spam, not a real buyer).
+     * 
      * @param reviewId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateCreatorReviewReportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2514,7 +3757,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorReviewUnhideCall(String reviewId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorReviewReportRequest createCreatorReviewReport(String reviewId) {
+        return new APIcreateCreatorReviewReportRequest(reviewId);
+    }
+    private okhttp3.Call createCreatorReviewUnhideCall(String reviewId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2575,85 +3821,300 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Show a hidden buyer review on your page again.
-     * 
-     * @param reviewId  (required)
-     * @return CreatorReviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorReviewResponse createCreatorReviewUnhide(String reviewId) throws ApiException {
-        ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewUnhideWithHttpInfo(reviewId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Show a hidden buyer review on your page again.
-     * 
-     * @param reviewId  (required)
-     * @return ApiResponse&lt;CreatorReviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorReviewResponse> createCreatorReviewUnhideWithHttpInfo(String reviewId) throws ApiException {
+    private ApiResponse<CreatorReviewResponse> createCreatorReviewUnhideWithHttpInfo(String reviewId) throws ApiException {
         okhttp3.Call localVarCall = createCreatorReviewUnhideValidateBeforeCall(reviewId, null);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Show a hidden buyer review on your page again. (asynchronously)
-     * 
-     * @param reviewId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorReviewUnhideAsync(String reviewId, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorReviewUnhideAsync(String reviewId, final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCreatorReviewUnhideValidateBeforeCall(reviewId, _callback);
         Type localVarReturnType = new TypeToken<CreatorReviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorReviewUnhideRequest {
+        private final String reviewId;
+
+        private APIcreateCreatorReviewUnhideRequest(String reviewId) {
+            this.reviewId = reviewId;
+        }
+
+        /**
+         * Build call for createCreatorReviewUnhide
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorReviewUnhideCall(reviewId, _callback);
+        }
+
+        /**
+         * Execute createCreatorReviewUnhide request
+         * @return CreatorReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorReviewResponse execute() throws ApiException {
+            ApiResponse<CreatorReviewResponse> localVarResp = createCreatorReviewUnhideWithHttpInfo(reviewId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorReviewUnhide request with HTTP info returned
+         * @return ApiResponse&lt;CreatorReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorReviewResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorReviewUnhideWithHttpInfo(reviewId);
+        }
+
+        /**
+         * Execute createCreatorReviewUnhide request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorReviewResponse> _callback) throws ApiException {
+            return createCreatorReviewUnhideAsync(reviewId, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteCreatorCardSet
+     * Show a hidden buyer review on your page again.
+     * 
+     * @param reviewId  (required)
+     * @return APIcreateCreatorReviewUnhideRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateCreatorReviewUnhideRequest createCreatorReviewUnhide(String reviewId) {
+        return new APIcreateCreatorReviewUnhideRequest(reviewId);
+    }
+    private okhttp3.Call deleteCreatorCardGameCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/creator/cards/games/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteCreatorCardGameValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteCreatorCardGame(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteCreatorCardGameCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<Void> deleteCreatorCardGameWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteCreatorCardGameValidateBeforeCall(id, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call deleteCreatorCardGameAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteCreatorCardGameValidateBeforeCall(id, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteCreatorCardGameRequest {
+        private final String id;
+
+        private APIdeleteCreatorCardGameRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteCreatorCardGame
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteCreatorCardGameCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteCreatorCardGame request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteCreatorCardGameWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorCardGame request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteCreatorCardGameWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorCardGame request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteCreatorCardGameAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete a composed card game that was never published.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteCreatorCardGameRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2666,7 +4127,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteCreatorCardSetCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteCreatorCardGameRequest deleteCreatorCardGame(String id) {
+        return new APIdeleteCreatorCardGameRequest(id);
+    }
+    private okhttp3.Call deleteCreatorCardSetCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2727,81 +4191,113 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Delete a set draft that was never published.
-     * 
-     * @param id  (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public void deleteCreatorCardSet(String id) throws ApiException {
-        deleteCreatorCardSetWithHttpInfo(id);
-    }
 
-    /**
-     * Delete a set draft that was never published.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> deleteCreatorCardSetWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<Void> deleteCreatorCardSetWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteCreatorCardSetValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    /**
-     * Delete a set draft that was never published. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteCreatorCardSetAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteCreatorCardSetAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteCreatorCardSetValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteCreatorCardSetRequest {
+        private final String id;
+
+        private APIdeleteCreatorCardSetRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteCreatorCardSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteCreatorCardSetCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteCreatorCardSet request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteCreatorCardSetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorCardSet request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteCreatorCardSetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorCardSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteCreatorCardSetAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteCreatorItemModel
+     * Delete a set draft that was never published.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteCreatorCardSetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2814,7 +4310,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteCreatorItemModelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteCreatorCardSetRequest deleteCreatorCardSet(String id) {
+        return new APIdeleteCreatorCardSetRequest(id);
+    }
+    private okhttp3.Call deleteCreatorItemModelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2875,81 +4374,113 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Delete a draft or rejected model.
-     * 
-     * @param id  (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public void deleteCreatorItemModel(String id) throws ApiException {
-        deleteCreatorItemModelWithHttpInfo(id);
-    }
 
-    /**
-     * Delete a draft or rejected model.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> deleteCreatorItemModelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<Void> deleteCreatorItemModelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteCreatorItemModelValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    /**
-     * Delete a draft or rejected model. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteCreatorItemModelAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteCreatorItemModelAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteCreatorItemModelValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteCreatorItemModelRequest {
+        private final String id;
+
+        private APIdeleteCreatorItemModelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteCreatorItemModel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteCreatorItemModelCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteCreatorItemModel request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteCreatorItemModelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorItemModel request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteCreatorItemModelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorItemModel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteCreatorItemModelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteCreatorItemWearable
+     * Delete a draft or rejected model.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteCreatorItemModelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2962,7 +4493,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteCreatorItemWearableCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteCreatorItemModelRequest deleteCreatorItemModel(String id) {
+        return new APIdeleteCreatorItemModelRequest(id);
+    }
+    private okhttp3.Call deleteCreatorItemWearableCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3023,81 +4557,300 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Delete a draft wearable.
-     * 
-     * @param id  (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public void deleteCreatorItemWearable(String id) throws ApiException {
-        deleteCreatorItemWearableWithHttpInfo(id);
-    }
 
-    /**
-     * Delete a draft wearable.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> deleteCreatorItemWearableWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<Void> deleteCreatorItemWearableWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteCreatorItemWearableValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    /**
-     * Delete a draft wearable. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteCreatorItemWearableAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteCreatorItemWearableAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteCreatorItemWearableValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteCreatorItemWearableRequest {
+        private final String id;
+
+        private APIdeleteCreatorItemWearableRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteCreatorItemWearable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteCreatorItemWearableCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteCreatorItemWearable request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteCreatorItemWearableWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorItemWearable request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteCreatorItemWearableWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorItemWearable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteCreatorItemWearableAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorCardSet
+     * Delete a draft wearable.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteCreatorItemWearableRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteCreatorItemWearableRequest deleteCreatorItemWearable(String id) {
+        return new APIdeleteCreatorItemWearableRequest(id);
+    }
+    private okhttp3.Call getCreatorCardGameCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/creator/cards/games/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getCreatorCardGameValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getCreatorCardGame(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getCreatorCardGameCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreatorCardGameResponse> getCreatorCardGameWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getCreatorCardGameValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getCreatorCardGameAsync(String id, final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getCreatorCardGameValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetCreatorCardGameRequest {
+        private final String id;
+
+        private APIgetCreatorCardGameRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorCardGame
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorCardGameCall(id, _callback);
+        }
+
+        /**
+         * Execute getCreatorCardGame request
+         * @return CreatorCardGameResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardGameResponse execute() throws ApiException {
+            ApiResponse<CreatorCardGameResponse> localVarResp = getCreatorCardGameWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorCardGame request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardGameResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardGameResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorCardGameWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getCreatorCardGame request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
+            return getCreatorCardGameAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One composed card game with its check: issues by field and conformance problems.
+     * 
+     * @param id  (required)
+     * @return APIgetCreatorCardGameRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3110,7 +4863,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorCardSetCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorCardGameRequest getCreatorCardGame(String id) {
+        return new APIgetCreatorCardGameRequest(id);
+    }
+    private okhttp3.Call getCreatorCardSetCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3171,85 +4927,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * One set draft with its check: draft issues by field and tcgStaticConformance problems.
-     * 
-     * @param id  (required)
-     * @return CreatorCardSetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorCardSetResponse getCreatorCardSet(String id) throws ApiException {
-        ApiResponse<CreatorCardSetResponse> localVarResp = getCreatorCardSetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One set draft with its check: draft issues by field and tcgStaticConformance problems.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorCardSetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorCardSetResponse> getCreatorCardSetWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreatorCardSetResponse> getCreatorCardSetWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getCreatorCardSetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One set draft with its check: draft issues by field and tcgStaticConformance problems. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorCardSetAsync(String id, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorCardSetAsync(String id, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorCardSetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorCardSetRequest {
+        private final String id;
+
+        private APIgetCreatorCardSetRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorCardSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorCardSetCall(id, _callback);
+        }
+
+        /**
+         * Execute getCreatorCardSet request
+         * @return CreatorCardSetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardSetResponse execute() throws ApiException {
+            ApiResponse<CreatorCardSetResponse> localVarResp = getCreatorCardSetWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorCardSet request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardSetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardSetResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorCardSetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getCreatorCardSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+            return getCreatorCardSetAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorCardSetProgress
+     * One set draft with its check: draft issues by field and tcgStaticConformance problems.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCreatorCardSetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3262,7 +5050,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorCardSetProgressCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorCardSetRequest getCreatorCardSet(String id) {
+        return new APIgetCreatorCardSetRequest(id);
+    }
+    private okhttp3.Call getCreatorCardSetProgressCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3323,85 +5114,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
-     * 
-     * @param id  (required)
-     * @return GetCreatorCardSetProgressResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorCardSetProgressResponse getCreatorCardSetProgress(String id) throws ApiException {
-        ApiResponse<GetCreatorCardSetProgressResponse> localVarResp = getCreatorCardSetProgressWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetCreatorCardSetProgressResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorCardSetProgressResponse> getCreatorCardSetProgressWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetCreatorCardSetProgressResponse> getCreatorCardSetProgressWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getCreatorCardSetProgressValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetCreatorCardSetProgressResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorCardSetProgressAsync(String id, final ApiCallback<GetCreatorCardSetProgressResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorCardSetProgressAsync(String id, final ApiCallback<GetCreatorCardSetProgressResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorCardSetProgressValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorCardSetProgressResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorCardSetProgressRequest {
+        private final String id;
+
+        private APIgetCreatorCardSetProgressRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorCardSetProgress
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorCardSetProgressCall(id, _callback);
+        }
+
+        /**
+         * Execute getCreatorCardSetProgress request
+         * @return GetCreatorCardSetProgressResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorCardSetProgressResponse execute() throws ApiException {
+            ApiResponse<GetCreatorCardSetProgressResponse> localVarResp = getCreatorCardSetProgressWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorCardSetProgress request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorCardSetProgressResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorCardSetProgressResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorCardSetProgressWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getCreatorCardSetProgress request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorCardSetProgressResponse> _callback) throws ApiException {
+            return getCreatorCardSetProgressAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorCollection
-     * @param collectionId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
+     * 
+     * @param id  (required)
+     * @return APIgetCreatorCardSetProgressRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3414,7 +5237,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorCollectionCall(String collectionId, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorCardSetProgressRequest getCreatorCardSetProgress(String id) {
+        return new APIgetCreatorCardSetProgressRequest(id);
+    }
+    private okhttp3.Call getCreatorCollectionCall(String collectionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3475,85 +5301,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
-     * 
-     * @param collectionId  (required)
-     * @return GetCreatorCollectionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorCollectionResponse getCreatorCollection(String collectionId) throws ApiException {
-        ApiResponse<GetCreatorCollectionResponse> localVarResp = getCreatorCollectionWithHttpInfo(collectionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
-     * 
-     * @param collectionId  (required)
-     * @return ApiResponse&lt;GetCreatorCollectionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorCollectionResponse> getCreatorCollectionWithHttpInfo(String collectionId) throws ApiException {
+    private ApiResponse<GetCreatorCollectionResponse> getCreatorCollectionWithHttpInfo(String collectionId) throws ApiException {
         okhttp3.Call localVarCall = getCreatorCollectionValidateBeforeCall(collectionId, null);
         Type localVarReturnType = new TypeToken<GetCreatorCollectionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply. (asynchronously)
-     * 
-     * @param collectionId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorCollectionAsync(String collectionId, final ApiCallback<GetCreatorCollectionResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorCollectionAsync(String collectionId, final ApiCallback<GetCreatorCollectionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorCollectionValidateBeforeCall(collectionId, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorCollectionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorCollectionRequest {
+        private final String collectionId;
+
+        private APIgetCreatorCollectionRequest(String collectionId) {
+            this.collectionId = collectionId;
+        }
+
+        /**
+         * Build call for getCreatorCollection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorCollectionCall(collectionId, _callback);
+        }
+
+        /**
+         * Execute getCreatorCollection request
+         * @return GetCreatorCollectionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorCollectionResponse execute() throws ApiException {
+            ApiResponse<GetCreatorCollectionResponse> localVarResp = getCreatorCollectionWithHttpInfo(collectionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorCollection request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorCollectionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorCollectionResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorCollectionWithHttpInfo(collectionId);
+        }
+
+        /**
+         * Execute getCreatorCollection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorCollectionResponse> _callback) throws ApiException {
+            return getCreatorCollectionAsync(collectionId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorCollectionPerk
+     * One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
+     * 
      * @param collectionId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCreatorCollectionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3566,7 +5424,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorCollectionPerkCall(String collectionId, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorCollectionRequest getCreatorCollection(String collectionId) {
+        return new APIgetCreatorCollectionRequest(collectionId);
+    }
+    private okhttp3.Call getCreatorCollectionPerkCall(String collectionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3627,86 +5488,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * A collection&#39;s holder perks (percent off at your shop, early access, a World item, a loyalty tier), whether they can be edited, and why not (a card set not started yet, a contract claimed from elsewhere).
-     * 
-     * @param collectionId  (required)
-     * @return GetCreatorCollectionPerkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorCollectionPerkResponse getCreatorCollectionPerk(String collectionId) throws ApiException {
-        ApiResponse<GetCreatorCollectionPerkResponse> localVarResp = getCreatorCollectionPerkWithHttpInfo(collectionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A collection&#39;s holder perks (percent off at your shop, early access, a World item, a loyalty tier), whether they can be edited, and why not (a card set not started yet, a contract claimed from elsewhere).
-     * 
-     * @param collectionId  (required)
-     * @return ApiResponse&lt;GetCreatorCollectionPerkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorCollectionPerkResponse> getCreatorCollectionPerkWithHttpInfo(String collectionId) throws ApiException {
+    private ApiResponse<GetCreatorCollectionPerkResponse> getCreatorCollectionPerkWithHttpInfo(String collectionId) throws ApiException {
         okhttp3.Call localVarCall = getCreatorCollectionPerkValidateBeforeCall(collectionId, null);
         Type localVarReturnType = new TypeToken<GetCreatorCollectionPerkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A collection&#39;s holder perks (percent off at your shop, early access, a World item, a loyalty tier), whether they can be edited, and why not (a card set not started yet, a contract claimed from elsewhere). (asynchronously)
-     * 
-     * @param collectionId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorCollectionPerkAsync(String collectionId, final ApiCallback<GetCreatorCollectionPerkResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorCollectionPerkAsync(String collectionId, final ApiCallback<GetCreatorCollectionPerkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorCollectionPerkValidateBeforeCall(collectionId, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorCollectionPerkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorCollectionPerkRequest {
+        private final String collectionId;
+
+        private APIgetCreatorCollectionPerkRequest(String collectionId) {
+            this.collectionId = collectionId;
+        }
+
+        /**
+         * Build call for getCreatorCollectionPerk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorCollectionPerkCall(collectionId, _callback);
+        }
+
+        /**
+         * Execute getCreatorCollectionPerk request
+         * @return GetCreatorCollectionPerkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorCollectionPerkResponse execute() throws ApiException {
+            ApiResponse<GetCreatorCollectionPerkResponse> localVarResp = getCreatorCollectionPerkWithHttpInfo(collectionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorCollectionPerk request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorCollectionPerkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorCollectionPerkResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorCollectionPerkWithHttpInfo(collectionId);
+        }
+
+        /**
+         * Execute getCreatorCollectionPerk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorCollectionPerkResponse> _callback) throws ApiException {
+            return getCreatorCollectionPerkAsync(collectionId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorCreation
-     * @param format  (required)
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A collection&#39;s holder perks (percent off at your shop, early access, a World item, a loyalty tier), whether they can be edited, and why not (a card set not started yet, a contract claimed from elsewhere).
+     * 
+     * @param collectionId  (required)
+     * @return APIgetCreatorCollectionPerkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3719,7 +5611,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorCreationCall(String format, String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorCollectionPerkRequest getCreatorCollectionPerk(String collectionId) {
+        return new APIgetCreatorCollectionPerkRequest(collectionId);
+    }
+    private okhttp3.Call getCreatorCreationCall(String format, String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3786,89 +5681,120 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * One creation: its status timeline and review history, the files it uses, where it sells, its sales, its buyer reviews and its mint status.
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return GetCreatorCreationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorCreationResponse getCreatorCreation(String format, String id) throws ApiException {
-        ApiResponse<GetCreatorCreationResponse> localVarResp = getCreatorCreationWithHttpInfo(format, id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One creation: its status timeline and review history, the files it uses, where it sells, its sales, its buyer reviews and its mint status.
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return ApiResponse&lt;GetCreatorCreationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorCreationResponse> getCreatorCreationWithHttpInfo(String format, String id) throws ApiException {
+    private ApiResponse<GetCreatorCreationResponse> getCreatorCreationWithHttpInfo(String format, String id) throws ApiException {
         okhttp3.Call localVarCall = getCreatorCreationValidateBeforeCall(format, id, null);
         Type localVarReturnType = new TypeToken<GetCreatorCreationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One creation: its status timeline and review history, the files it uses, where it sells, its sales, its buyer reviews and its mint status. (asynchronously)
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorCreationAsync(String format, String id, final ApiCallback<GetCreatorCreationResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorCreationAsync(String format, String id, final ApiCallback<GetCreatorCreationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorCreationValidateBeforeCall(format, id, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorCreationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorCreationRequest {
+        private final String format;
+        private final String id;
+
+        private APIgetCreatorCreationRequest(String format, String id) {
+            this.format = format;
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorCreation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorCreationCall(format, id, _callback);
+        }
+
+        /**
+         * Execute getCreatorCreation request
+         * @return GetCreatorCreationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorCreationResponse execute() throws ApiException {
+            ApiResponse<GetCreatorCreationResponse> localVarResp = getCreatorCreationWithHttpInfo(format, id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorCreation request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorCreationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorCreationResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorCreationWithHttpInfo(format, id);
+        }
+
+        /**
+         * Execute getCreatorCreation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorCreationResponse> _callback) throws ApiException {
+            return getCreatorCreationAsync(format, id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorCreationStatus
+     * One creation: its status timeline and review history, the files it uses, where it sells, its sales, its buyer reviews and its mint status.
+     * 
      * @param format  (required)
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCreatorCreationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3881,7 +5807,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorCreationStatusCall(String format, String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorCreationRequest getCreatorCreation(String format, String id) {
+        return new APIgetCreatorCreationRequest(format, id);
+    }
+    private okhttp3.Call getCreatorCreationStatusCall(String format, String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3948,99 +5877,124 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Where one creation stands: its status, the reviewer&#39;s last note and its status timeline.
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return GetCreatorCreationStatusResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorCreationStatusResponse getCreatorCreationStatus(String format, String id) throws ApiException {
-        ApiResponse<GetCreatorCreationStatusResponse> localVarResp = getCreatorCreationStatusWithHttpInfo(format, id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Where one creation stands: its status, the reviewer&#39;s last note and its status timeline.
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return ApiResponse&lt;GetCreatorCreationStatusResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorCreationStatusResponse> getCreatorCreationStatusWithHttpInfo(String format, String id) throws ApiException {
+    private ApiResponse<GetCreatorCreationStatusResponse> getCreatorCreationStatusWithHttpInfo(String format, String id) throws ApiException {
         okhttp3.Call localVarCall = getCreatorCreationStatusValidateBeforeCall(format, id, null);
         Type localVarReturnType = new TypeToken<GetCreatorCreationStatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Where one creation stands: its status, the reviewer&#39;s last note and its status timeline. (asynchronously)
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorCreationStatusAsync(String format, String id, final ApiCallback<GetCreatorCreationStatusResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorCreationStatusAsync(String format, String id, final ApiCallback<GetCreatorCreationStatusResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorCreationStatusValidateBeforeCall(format, id, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorCreationStatusResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorCreationStatusRequest {
+        private final String format;
+        private final String id;
+
+        private APIgetCreatorCreationStatusRequest(String format, String id) {
+            this.format = format;
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorCreationStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorCreationStatusCall(format, id, _callback);
+        }
+
+        /**
+         * Execute getCreatorCreationStatus request
+         * @return GetCreatorCreationStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorCreationStatusResponse execute() throws ApiException {
+            ApiResponse<GetCreatorCreationStatusResponse> localVarResp = getCreatorCreationStatusWithHttpInfo(format, id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorCreationStatus request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorCreationStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorCreationStatusResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorCreationStatusWithHttpInfo(format, id);
+        }
+
+        /**
+         * Execute getCreatorCreationStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorCreationStatusResponse> _callback) throws ApiException {
+            return getCreatorCreationStatusAsync(format, id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorEarningExport
-     * @param format  (optional)
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param state  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Where one creation stands: its status, the reviewer&#39;s last note and its status timeline.
+     * 
+     * @param format  (required)
+     * @param id  (required)
+     * @return APIgetCreatorCreationStatusRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -4049,7 +6003,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorEarningExportCall(String format, String rail, String source, String state, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorCreationStatusRequest getCreatorCreationStatus(String format, String id) {
+        return new APIgetCreatorCreationStatusRequest(format, id);
+    }
+    private okhttp3.Call getCreatorEarningExportCall(String format, String rail, String source, String state, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4136,109 +6093,206 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Download your creator earnings: format&#x3D;csv (every ledger row for the filter) or format&#x3D;pdf (a statement with per-rail totals for the same filter: rail, source, group, gameId, state; period defaults to this month).
-     * 
-     * @param format  (optional)
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param state  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @return String
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public String getCreatorEarningExport(String format, String rail, String source, String state, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to) throws ApiException {
-        ApiResponse<String> localVarResp = getCreatorEarningExportWithHttpInfo(format, rail, source, state, group, gameId, from, to);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Download your creator earnings: format&#x3D;csv (every ledger row for the filter) or format&#x3D;pdf (a statement with per-rail totals for the same filter: rail, source, group, gameId, state; period defaults to this month).
-     * 
-     * @param format  (optional)
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param state  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @return ApiResponse&lt;String&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<String> getCreatorEarningExportWithHttpInfo(String format, String rail, String source, String state, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to) throws ApiException {
+    private ApiResponse<String> getCreatorEarningExportWithHttpInfo(String format, String rail, String source, String state, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to) throws ApiException {
         okhttp3.Call localVarCall = getCreatorEarningExportValidateBeforeCall(format, rail, source, state, group, gameId, from, to, null);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Download your creator earnings: format&#x3D;csv (every ledger row for the filter) or format&#x3D;pdf (a statement with per-rail totals for the same filter: rail, source, group, gameId, state; period defaults to this month). (asynchronously)
-     * 
-     * @param format  (optional)
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param state  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorEarningExportAsync(String format, String rail, String source, String state, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback<String> _callback) throws ApiException {
+    private okhttp3.Call getCreatorEarningExportAsync(String format, String rail, String source, String state, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback<String> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorEarningExportValidateBeforeCall(format, rail, source, state, group, gameId, from, to, _callback);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorEarningExportRequest {
+        private String format;
+        private String rail;
+        private String source;
+        private String state;
+        private String group;
+        private UUID gameId;
+        private OffsetDateTime from;
+        private OffsetDateTime to;
+
+        private APIgetCreatorEarningExportRequest() {
+        }
+
+        /**
+         * Set format
+         * @param format  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest format(String format) {
+            this.format = format;
+            return this;
+        }
+
+        /**
+         * Set rail
+         * @param rail  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest rail(String rail) {
+            this.rail = rail;
+            return this;
+        }
+
+        /**
+         * Set source
+         * @param source  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest source(String source) {
+            this.source = source;
+            return this;
+        }
+
+        /**
+         * Set state
+         * @param state  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest state(String state) {
+            this.state = state;
+            return this;
+        }
+
+        /**
+         * Set group
+         * @param group  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest group(String group) {
+            this.group = group;
+            return this;
+        }
+
+        /**
+         * Set gameId
+         * @param gameId  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest gameId(UUID gameId) {
+            this.gameId = gameId;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest from(OffsetDateTime from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIgetCreatorEarningExportRequest
+         */
+        public APIgetCreatorEarningExportRequest to(OffsetDateTime to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for getCreatorEarningExport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorEarningExportCall(format, rail, source, state, group, gameId, from, to, _callback);
+        }
+
+        /**
+         * Execute getCreatorEarningExport request
+         * @return String
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public String execute() throws ApiException {
+            ApiResponse<String> localVarResp = getCreatorEarningExportWithHttpInfo(format, rail, source, state, group, gameId, from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorEarningExport request with HTTP info returned
+         * @return ApiResponse&lt;String&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<String> executeWithHttpInfo() throws ApiException {
+            return getCreatorEarningExportWithHttpInfo(format, rail, source, state, group, gameId, from, to);
+        }
+
+        /**
+         * Execute getCreatorEarningExport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<String> _callback) throws ApiException {
+            return getCreatorEarningExportAsync(format, rail, source, state, group, gameId, from, to, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorEarningReconcile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Download your creator earnings: format&#x3D;csv (every ledger row for the filter) or format&#x3D;pdf (a statement with per-rail totals for the same filter: rail, source, group, gameId, state; period defaults to this month).
+     * 
+     * @return APIgetCreatorEarningExportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The file in the requested &#x60;format&#x60;: a CSV file or a PDF document. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -4247,7 +6301,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorEarningReconcileCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorEarningExportRequest getCreatorEarningExport() {
+        return new APIgetCreatorEarningExportRequest();
+    }
+    private okhttp3.Call getCreatorEarningReconcileCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4302,82 +6359,114 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Reconcile your creator earnings: every source recomputed directly from its own ledger, side by side with the earnings view. ok is true when every source matches.
-     * 
-     * @return GetCreatorEarningReconcileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorEarningReconcileResponse getCreatorEarningReconcile() throws ApiException {
-        ApiResponse<GetCreatorEarningReconcileResponse> localVarResp = getCreatorEarningReconcileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reconcile your creator earnings: every source recomputed directly from its own ledger, side by side with the earnings view. ok is true when every source matches.
-     * 
-     * @return ApiResponse&lt;GetCreatorEarningReconcileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorEarningReconcileResponse> getCreatorEarningReconcileWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCreatorEarningReconcileResponse> getCreatorEarningReconcileWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCreatorEarningReconcileValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCreatorEarningReconcileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reconcile your creator earnings: every source recomputed directly from its own ledger, side by side with the earnings view. ok is true when every source matches. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorEarningReconcileAsync(final ApiCallback<GetCreatorEarningReconcileResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorEarningReconcileAsync(final ApiCallback<GetCreatorEarningReconcileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorEarningReconcileValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCreatorEarningReconcileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorEarningReconcileRequest {
+
+        private APIgetCreatorEarningReconcileRequest() {
+        }
+
+        /**
+         * Build call for getCreatorEarningReconcile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorEarningReconcileCall(_callback);
+        }
+
+        /**
+         * Execute getCreatorEarningReconcile request
+         * @return GetCreatorEarningReconcileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorEarningReconcileResponse execute() throws ApiException {
+            ApiResponse<GetCreatorEarningReconcileResponse> localVarResp = getCreatorEarningReconcileWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorEarningReconcile request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorEarningReconcileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorEarningReconcileResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorEarningReconcileWithHttpInfo();
+        }
+
+        /**
+         * Execute getCreatorEarningReconcile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorEarningReconcileResponse> _callback) throws ApiException {
+            return getCreatorEarningReconcileAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorImport
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Reconcile your creator earnings: every source recomputed directly from its own ledger, side by side with the earnings view. ok is true when every source matches.
+     * 
+     * @return APIgetCreatorEarningReconcileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4390,7 +6479,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorImportCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorEarningReconcileRequest getCreatorEarningReconcile() {
+        return new APIgetCreatorEarningReconcileRequest();
+    }
+    private okhttp3.Call getCreatorImportCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4451,85 +6543,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * A stored template validation.
-     * 
-     * @param id  (required)
-     * @return GetCreatorImportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorImportResponse getCreatorImport(String id) throws ApiException {
-        ApiResponse<GetCreatorImportResponse> localVarResp = getCreatorImportWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A stored template validation.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetCreatorImportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorImportResponse> getCreatorImportWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetCreatorImportResponse> getCreatorImportWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getCreatorImportValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetCreatorImportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A stored template validation. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorImportAsync(String id, final ApiCallback<GetCreatorImportResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorImportAsync(String id, final ApiCallback<GetCreatorImportResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorImportValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorImportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorImportRequest {
+        private final String id;
+
+        private APIgetCreatorImportRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorImportCall(id, _callback);
+        }
+
+        /**
+         * Execute getCreatorImport request
+         * @return GetCreatorImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorImportResponse execute() throws ApiException {
+            ApiResponse<GetCreatorImportResponse> localVarResp = getCreatorImportWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorImport request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorImportResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorImportWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getCreatorImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorImportResponse> _callback) throws ApiException {
+            return getCreatorImportAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorItemModel
+     * A stored template validation.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCreatorImportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4542,7 +6666,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorItemModelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorImportRequest getCreatorImport(String id) {
+        return new APIgetCreatorImportRequest(id);
+    }
+    private okhttp3.Call getCreatorItemModelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4603,84 +6730,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * One of your models with its budget report.
-     * 
-     * @param id  (required)
-     * @return CreatorItemModelResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorItemModelResponse getCreatorItemModel(String id) throws ApiException {
-        ApiResponse<CreatorItemModelResponse> localVarResp = getCreatorItemModelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One of your models with its budget report.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorItemModelResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorItemModelResponse> getCreatorItemModelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreatorItemModelResponse> getCreatorItemModelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getCreatorItemModelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreatorItemModelResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One of your models with its budget report. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorItemModelAsync(String id, final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorItemModelAsync(String id, final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorItemModelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreatorItemModelResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorItemModelRequest {
+        private final String id;
+
+        private APIgetCreatorItemModelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorItemModel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorItemModelCall(id, _callback);
+        }
+
+        /**
+         * Execute getCreatorItemModel request
+         * @return CreatorItemModelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorItemModelResponse execute() throws ApiException {
+            ApiResponse<CreatorItemModelResponse> localVarResp = getCreatorItemModelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorItemModel request with HTTP info returned
+         * @return ApiResponse&lt;CreatorItemModelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorItemModelResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorItemModelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getCreatorItemModel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorItemModelResponse> _callback) throws ApiException {
+            return getCreatorItemModelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorItemTemplate
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One of your models with its budget report.
+     * 
+     * @param id  (required)
+     * @return APIgetCreatorItemModelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4693,7 +6853,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorItemTemplateCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorItemModelRequest getCreatorItemModel(String id) {
+        return new APIgetCreatorItemModelRequest(id);
+    }
+    private okhttp3.Call getCreatorItemTemplateCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4748,82 +6911,114 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Wearable templates: each garment the Crossly avatar wears, its recolourable panels, default colours and measured cost (triangles, draw calls, bones, bytes, phone LOD), plus the per-wearable budget.
-     * 
-     * @return GetCreatorItemTemplateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorItemTemplateResponse getCreatorItemTemplate() throws ApiException {
-        ApiResponse<GetCreatorItemTemplateResponse> localVarResp = getCreatorItemTemplateWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Wearable templates: each garment the Crossly avatar wears, its recolourable panels, default colours and measured cost (triangles, draw calls, bones, bytes, phone LOD), plus the per-wearable budget.
-     * 
-     * @return ApiResponse&lt;GetCreatorItemTemplateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorItemTemplateResponse> getCreatorItemTemplateWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCreatorItemTemplateResponse> getCreatorItemTemplateWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCreatorItemTemplateValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCreatorItemTemplateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Wearable templates: each garment the Crossly avatar wears, its recolourable panels, default colours and measured cost (triangles, draw calls, bones, bytes, phone LOD), plus the per-wearable budget. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorItemTemplateAsync(final ApiCallback<GetCreatorItemTemplateResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorItemTemplateAsync(final ApiCallback<GetCreatorItemTemplateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorItemTemplateValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCreatorItemTemplateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorItemTemplateRequest {
+
+        private APIgetCreatorItemTemplateRequest() {
+        }
+
+        /**
+         * Build call for getCreatorItemTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorItemTemplateCall(_callback);
+        }
+
+        /**
+         * Execute getCreatorItemTemplate request
+         * @return GetCreatorItemTemplateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorItemTemplateResponse execute() throws ApiException {
+            ApiResponse<GetCreatorItemTemplateResponse> localVarResp = getCreatorItemTemplateWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorItemTemplate request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorItemTemplateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorItemTemplateResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorItemTemplateWithHttpInfo();
+        }
+
+        /**
+         * Execute getCreatorItemTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorItemTemplateResponse> _callback) throws ApiException {
+            return getCreatorItemTemplateAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorItemWearable
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Wearable templates: each garment the Crossly avatar wears, its recolourable panels, default colours and measured cost (triangles, draw calls, bones, bytes, phone LOD), plus the per-wearable budget.
+     * 
+     * @return APIgetCreatorItemTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4836,7 +7031,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorItemWearableCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorItemTemplateRequest getCreatorItemTemplate() {
+        return new APIgetCreatorItemTemplateRequest();
+    }
+    private okhttp3.Call getCreatorItemWearableCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4897,84 +7095,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * One of your wearables with its checks, review state and note.
-     * 
-     * @param id  (required)
-     * @return CreatorItemWearableResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorItemWearableResponse getCreatorItemWearable(String id) throws ApiException {
-        ApiResponse<CreatorItemWearableResponse> localVarResp = getCreatorItemWearableWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One of your wearables with its checks, review state and note.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorItemWearableResponse> getCreatorItemWearableWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreatorItemWearableResponse> getCreatorItemWearableWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getCreatorItemWearableValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One of your wearables with its checks, review state and note. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorItemWearableAsync(String id, final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorItemWearableAsync(String id, final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorItemWearableValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorItemWearableRequest {
+        private final String id;
+
+        private APIgetCreatorItemWearableRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCreatorItemWearable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorItemWearableCall(id, _callback);
+        }
+
+        /**
+         * Execute getCreatorItemWearable request
+         * @return CreatorItemWearableResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorItemWearableResponse execute() throws ApiException {
+            ApiResponse<CreatorItemWearableResponse> localVarResp = getCreatorItemWearableWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorItemWearable request with HTTP info returned
+         * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorItemWearableResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorItemWearableWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getCreatorItemWearable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+            return getCreatorItemWearableAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorMinting
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One of your wearables with its checks, review state and note.
+     * 
+     * @param id  (required)
+     * @return APIgetCreatorItemWearableRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4987,7 +7218,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorMintingCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorItemWearableRequest getCreatorItemWearable(String id) {
+        return new APIgetCreatorItemWearableRequest(id);
+    }
+    private okhttp3.Call getCreatorMintingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5042,81 +7276,114 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Everything you take on chain as collection rows with a six-stage status (designed, eligible, drafted, deploying, live, ended): gettingReady and launched. Game items (source game_item: tradeable game products, NFT declarations for your games) carry href and gameId.
-     * 
-     * @return GetCreatorMintingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorMintingResponse getCreatorMinting() throws ApiException {
-        ApiResponse<GetCreatorMintingResponse> localVarResp = getCreatorMintingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Everything you take on chain as collection rows with a six-stage status (designed, eligible, drafted, deploying, live, ended): gettingReady and launched. Game items (source game_item: tradeable game products, NFT declarations for your games) carry href and gameId.
-     * 
-     * @return ApiResponse&lt;GetCreatorMintingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorMintingResponse> getCreatorMintingWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCreatorMintingResponse> getCreatorMintingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCreatorMintingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCreatorMintingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Everything you take on chain as collection rows with a six-stage status (designed, eligible, drafted, deploying, live, ended): gettingReady and launched. Game items (source game_item: tradeable game products, NFT declarations for your games) carry href and gameId. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorMintingAsync(final ApiCallback<GetCreatorMintingResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorMintingAsync(final ApiCallback<GetCreatorMintingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorMintingValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCreatorMintingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorMintingRequest {
+
+        private APIgetCreatorMintingRequest() {
+        }
+
+        /**
+         * Build call for getCreatorMinting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorMintingCall(_callback);
+        }
+
+        /**
+         * Execute getCreatorMinting request
+         * @return GetCreatorMintingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorMintingResponse execute() throws ApiException {
+            ApiResponse<GetCreatorMintingResponse> localVarResp = getCreatorMintingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorMinting request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorMintingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorMintingResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorMintingWithHttpInfo();
+        }
+
+        /**
+         * Execute getCreatorMinting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorMintingResponse> _callback) throws ApiException {
+            return getCreatorMintingAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorOverview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Everything you take on chain as collection rows with a six-stage status (designed, eligible, drafted, deploying, live, ended): gettingReady and launched. Game items (source game_item: tradeable game products, NFT declarations for your games) carry href and gameId.
+     * 
+     * @return APIgetCreatorMintingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5129,7 +7396,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorOverviewCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorMintingRequest getCreatorMinting() {
+        return new APIgetCreatorMintingRequest();
+    }
+    private okhttp3.Call getCreatorOverviewCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5184,82 +7454,114 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
-     * 
-     * @return GetCreatorOverviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorOverviewResponse getCreatorOverview() throws ApiException {
-        ApiResponse<GetCreatorOverviewResponse> localVarResp = getCreatorOverviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
-     * 
-     * @return ApiResponse&lt;GetCreatorOverviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorOverviewResponse> getCreatorOverviewWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCreatorOverviewResponse> getCreatorOverviewWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCreatorOverviewValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCreatorOverviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorOverviewAsync(final ApiCallback<GetCreatorOverviewResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorOverviewAsync(final ApiCallback<GetCreatorOverviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorOverviewValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCreatorOverviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorOverviewRequest {
+
+        private APIgetCreatorOverviewRequest() {
+        }
+
+        /**
+         * Build call for getCreatorOverview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorOverviewCall(_callback);
+        }
+
+        /**
+         * Execute getCreatorOverview request
+         * @return GetCreatorOverviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorOverviewResponse execute() throws ApiException {
+            ApiResponse<GetCreatorOverviewResponse> localVarResp = getCreatorOverviewWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorOverview request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorOverviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorOverviewResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorOverviewWithHttpInfo();
+        }
+
+        /**
+         * Execute getCreatorOverview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorOverviewResponse> _callback) throws ApiException {
+            return getCreatorOverviewAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorTemplate
-     * @param format  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
+     * 
+     * @return APIgetCreatorOverviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5272,7 +7574,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorTemplateCall(String format, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorOverviewRequest getCreatorOverview() {
+        return new APIgetCreatorOverviewRequest();
+    }
+    private okhttp3.Call getCreatorTemplateCall(String format, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5333,89 +7638,121 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
-     * 
-     * @param format  (required)
-     * @return GetCreatorTemplateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorTemplateResponse getCreatorTemplate(String format) throws ApiException {
-        ApiResponse<GetCreatorTemplateResponse> localVarResp = getCreatorTemplateWithHttpInfo(format);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
-     * 
-     * @param format  (required)
-     * @return ApiResponse&lt;GetCreatorTemplateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorTemplateResponse> getCreatorTemplateWithHttpInfo(String format) throws ApiException {
+    private ApiResponse<GetCreatorTemplateResponse> getCreatorTemplateWithHttpInfo(String format) throws ApiException {
         okhttp3.Call localVarCall = getCreatorTemplateValidateBeforeCall(format, null);
         Type localVarReturnType = new TypeToken<GetCreatorTemplateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README. (asynchronously)
-     * 
-     * @param format  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorTemplateAsync(String format, final ApiCallback<GetCreatorTemplateResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorTemplateAsync(String format, final ApiCallback<GetCreatorTemplateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorTemplateValidateBeforeCall(format, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorTemplateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorTemplateRequest {
+        private final String format;
+
+        private APIgetCreatorTemplateRequest(String format) {
+            this.format = format;
+        }
+
+        /**
+         * Build call for getCreatorTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorTemplateCall(format, _callback);
+        }
+
+        /**
+         * Execute getCreatorTemplate request
+         * @return GetCreatorTemplateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorTemplateResponse execute() throws ApiException {
+            ApiResponse<GetCreatorTemplateResponse> localVarResp = getCreatorTemplateWithHttpInfo(format);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorTemplate request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorTemplateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorTemplateResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorTemplateWithHttpInfo(format);
+        }
+
+        /**
+         * Execute getCreatorTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorTemplateResponse> _callback) throws ApiException {
+            return getCreatorTemplateAsync(format, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorTemplateZip
+     * The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
+     * 
      * @param format  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCreatorTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -5424,7 +7761,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorTemplateZipCall(String format, final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorTemplateRequest getCreatorTemplate(String format) {
+        return new APIgetCreatorTemplateRequest(format);
+    }
+    private okhttp3.Call getCreatorTemplateZipCall(String format, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5485,84 +7825,295 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
-     * 
-     * @param format  (required)
-     * @return File
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public File getCreatorTemplateZip(String format) throws ApiException {
-        ApiResponse<File> localVarResp = getCreatorTemplateZipWithHttpInfo(format);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
-     * 
-     * @param format  (required)
-     * @return ApiResponse&lt;File&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<File> getCreatorTemplateZipWithHttpInfo(String format) throws ApiException {
+    private ApiResponse<File> getCreatorTemplateZipWithHttpInfo(String format) throws ApiException {
         okhttp3.Call localVarCall = getCreatorTemplateZipValidateBeforeCall(format, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders). (asynchronously)
-     * 
-     * @param format  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorTemplateZipAsync(String format, final ApiCallback<File> _callback) throws ApiException {
+    private okhttp3.Call getCreatorTemplateZipAsync(String format, final ApiCallback<File> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorTemplateZipValidateBeforeCall(format, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorTemplateZipRequest {
+        private final String format;
+
+        private APIgetCreatorTemplateZipRequest(String format) {
+            this.format = format;
+        }
+
+        /**
+         * Build call for getCreatorTemplateZip
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorTemplateZipCall(format, _callback);
+        }
+
+        /**
+         * Execute getCreatorTemplateZip request
+         * @return File
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public File execute() throws ApiException {
+            ApiResponse<File> localVarResp = getCreatorTemplateZipWithHttpInfo(format);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorTemplateZip request with HTTP info returned
+         * @return ApiResponse&lt;File&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<File> executeWithHttpInfo() throws ApiException {
+            return getCreatorTemplateZipWithHttpInfo(format);
+        }
+
+        /**
+         * Execute getCreatorTemplateZip request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<File> _callback) throws ApiException {
+            return getCreatorTemplateZipAsync(format, _callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorCardSets
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
+     * 
+     * @param format  (required)
+     * @return APIgetCreatorTemplateZipRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A ZIP archive. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetCreatorTemplateZipRequest getCreatorTemplateZip(String format) {
+        return new APIgetCreatorTemplateZipRequest(format);
+    }
+    private okhttp3.Call listCreatorCardGamesCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/creator/cards/games";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listCreatorCardGamesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listCreatorCardGamesCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListCreatorCardGamesResponse> listCreatorCardGamesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listCreatorCardGamesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListCreatorCardGamesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listCreatorCardGamesAsync(final ApiCallback<ListCreatorCardGamesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listCreatorCardGamesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListCreatorCardGamesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistCreatorCardGamesRequest {
+
+        private APIlistCreatorCardGamesRequest() {
+        }
+
+        /**
+         * Build call for listCreatorCardGames
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorCardGamesCall(_callback);
+        }
+
+        /**
+         * Execute listCreatorCardGames request
+         * @return ListCreatorCardGamesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorCardGamesResponse execute() throws ApiException {
+            ApiResponse<ListCreatorCardGamesResponse> localVarResp = listCreatorCardGamesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorCardGames request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorCardGamesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorCardGamesResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorCardGamesWithHttpInfo();
+        }
+
+        /**
+         * Execute listCreatorCardGames request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorCardGamesResponse> _callback) throws ApiException {
+            return listCreatorCardGamesAsync(_callback);
+        }
+    }
+
+    /**
+     * Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+     * 
+     * @return APIlistCreatorCardGamesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5575,7 +8126,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorCardSetsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorCardGamesRequest listCreatorCardGames() {
+        return new APIlistCreatorCardGamesRequest();
+    }
+    private okhttp3.Call listCreatorCardSetsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5630,83 +8184,114 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
-     * 
-     * @return ListCreatorCardSetsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorCardSetsResponse listCreatorCardSets() throws ApiException {
-        ApiResponse<ListCreatorCardSetsResponse> localVarResp = listCreatorCardSetsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
-     * 
-     * @return ApiResponse&lt;ListCreatorCardSetsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorCardSetsResponse> listCreatorCardSetsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCreatorCardSetsResponse> listCreatorCardSetsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCreatorCardSetsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCreatorCardSetsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorCardSetsAsync(final ApiCallback<ListCreatorCardSetsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorCardSetsAsync(final ApiCallback<ListCreatorCardSetsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCreatorCardSetsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCreatorCardSetsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorCardSetsRequest {
+
+        private APIlistCreatorCardSetsRequest() {
+        }
+
+        /**
+         * Build call for listCreatorCardSets
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorCardSetsCall(_callback);
+        }
+
+        /**
+         * Execute listCreatorCardSets request
+         * @return ListCreatorCardSetsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorCardSetsResponse execute() throws ApiException {
+            ApiResponse<ListCreatorCardSetsResponse> localVarResp = listCreatorCardSetsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorCardSets request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorCardSetsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorCardSetsResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorCardSetsWithHttpInfo();
+        }
+
+        /**
+         * Execute listCreatorCardSets request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorCardSetsResponse> _callback) throws ApiException {
+            return listCreatorCardSetsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorCreationReviews
-     * @param format  (required)
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
+     * 
+     * @return APIlistCreatorCardSetsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5719,7 +8304,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorCreationReviewsCall(String format, String id, final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorCardSetsRequest listCreatorCardSets() {
+        return new APIlistCreatorCardSetsRequest();
+    }
+    private okhttp3.Call listCreatorCreationReviewsCall(String format, String id, String cursor, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5747,6 +8335,14 @@ public class CreatorStudioApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -5768,7 +8364,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCreatorCreationReviewsValidateBeforeCall(String format, String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCreatorCreationReviewsValidateBeforeCall(String format, String id, String cursor, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'format' is set
         if (format == null) {
@@ -5781,92 +8377,147 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = listCreatorCreationReviewsCall(format, id, _callback);
+        okhttp3.Call localVarCall = listCreatorCreationReviewsCall(format, id, cursor, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Buyer reviews of one creation, newest first (hidden ones included).
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return ListCreatorCreationReviewsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorCreationReviewsResponse listCreatorCreationReviews(String format, String id) throws ApiException {
-        ApiResponse<ListCreatorCreationReviewsResponse> localVarResp = listCreatorCreationReviewsWithHttpInfo(format, id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Buyer reviews of one creation, newest first (hidden ones included).
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @return ApiResponse&lt;ListCreatorCreationReviewsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorCreationReviewsResponse> listCreatorCreationReviewsWithHttpInfo(String format, String id) throws ApiException {
-        okhttp3.Call localVarCall = listCreatorCreationReviewsValidateBeforeCall(format, id, null);
+    private ApiResponse<ListCreatorCreationReviewsResponse> listCreatorCreationReviewsWithHttpInfo(String format, String id, String cursor, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listCreatorCreationReviewsValidateBeforeCall(format, id, cursor, limit, null);
         Type localVarReturnType = new TypeToken<ListCreatorCreationReviewsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Buyer reviews of one creation, newest first (hidden ones included). (asynchronously)
-     * 
-     * @param format  (required)
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorCreationReviewsAsync(String format, String id, final ApiCallback<ListCreatorCreationReviewsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorCreationReviewsAsync(String format, String id, String cursor, BigDecimal limit, final ApiCallback<ListCreatorCreationReviewsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCreatorCreationReviewsValidateBeforeCall(format, id, _callback);
+        okhttp3.Call localVarCall = listCreatorCreationReviewsValidateBeforeCall(format, id, cursor, limit, _callback);
         Type localVarReturnType = new TypeToken<ListCreatorCreationReviewsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorCreationReviewsRequest {
+        private final String format;
+        private final String id;
+        private String cursor;
+        private BigDecimal limit;
+
+        private APIlistCreatorCreationReviewsRequest(String format, String id) {
+            this.format = format;
+            this.id = id;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistCreatorCreationReviewsRequest
+         */
+        public APIlistCreatorCreationReviewsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistCreatorCreationReviewsRequest
+         */
+        public APIlistCreatorCreationReviewsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listCreatorCreationReviews
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorCreationReviewsCall(format, id, cursor, limit, _callback);
+        }
+
+        /**
+         * Execute listCreatorCreationReviews request
+         * @return ListCreatorCreationReviewsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorCreationReviewsResponse execute() throws ApiException {
+            ApiResponse<ListCreatorCreationReviewsResponse> localVarResp = listCreatorCreationReviewsWithHttpInfo(format, id, cursor, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorCreationReviews request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorCreationReviewsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorCreationReviewsResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorCreationReviewsWithHttpInfo(format, id, cursor, limit);
+        }
+
+        /**
+         * Execute listCreatorCreationReviews request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorCreationReviewsResponse> _callback) throws ApiException {
+            return listCreatorCreationReviewsAsync(format, id, cursor, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorCreations
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Buyer reviews of one creation, newest first (hidden ones included).
+     * 
+     * @param format  (required)
+     * @param id  (required)
+     * @return APIlistCreatorCreationReviewsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5879,7 +8530,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorCreationsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorCreationReviewsRequest listCreatorCreationReviews(String format, String id) {
+        return new APIlistCreatorCreationReviewsRequest(format, id);
+    }
+    private okhttp3.Call listCreatorCreationsCall(String kind, String format, String status, String collection, String q, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5905,6 +8559,26 @@ public class CreatorStudioApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (kind != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("kind", kind));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (collection != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("collection", collection));
+        }
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -5926,95 +8600,177 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCreatorCreationsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCreatorCreationsValidateBeforeCall(String kind, String format, String status, String collection, String q, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listCreatorCreationsCall(_callback);
+        okhttp3.Call localVarCall = listCreatorCreationsCall(kind, format, status, collection, q, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
-     * 
-     * @return ListCreatorCreationsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorCreationsResponse listCreatorCreations() throws ApiException {
-        ApiResponse<ListCreatorCreationsResponse> localVarResp = listCreatorCreationsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
-     * 
-     * @return ApiResponse&lt;ListCreatorCreationsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorCreationsResponse> listCreatorCreationsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCreatorCreationsValidateBeforeCall(null);
+    private ApiResponse<ListCreatorCreationsResponse> listCreatorCreationsWithHttpInfo(String kind, String format, String status, String collection, String q) throws ApiException {
+        okhttp3.Call localVarCall = listCreatorCreationsValidateBeforeCall(kind, format, status, collection, q, null);
         Type localVarReturnType = new TypeToken<ListCreatorCreationsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorCreationsAsync(final ApiCallback<ListCreatorCreationsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorCreationsAsync(String kind, String format, String status, String collection, String q, final ApiCallback<ListCreatorCreationsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCreatorCreationsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCreatorCreationsValidateBeforeCall(kind, format, status, collection, q, _callback);
         Type localVarReturnType = new TypeToken<ListCreatorCreationsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorCreationsRequest {
+        private String kind;
+        private String format;
+        private String status;
+        private String collection;
+        private String q;
+
+        private APIlistCreatorCreationsRequest() {
+        }
+
+        /**
+         * Set kind
+         * @param kind  (optional)
+         * @return APIlistCreatorCreationsRequest
+         */
+        public APIlistCreatorCreationsRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Set format
+         * @param format  (optional)
+         * @return APIlistCreatorCreationsRequest
+         */
+        public APIlistCreatorCreationsRequest format(String format) {
+            this.format = format;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistCreatorCreationsRequest
+         */
+        public APIlistCreatorCreationsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set collection
+         * @param collection  (optional)
+         * @return APIlistCreatorCreationsRequest
+         */
+        public APIlistCreatorCreationsRequest collection(String collection) {
+            this.collection = collection;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistCreatorCreationsRequest
+         */
+        public APIlistCreatorCreationsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Build call for listCreatorCreations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorCreationsCall(kind, format, status, collection, q, _callback);
+        }
+
+        /**
+         * Execute listCreatorCreations request
+         * @return ListCreatorCreationsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorCreationsResponse execute() throws ApiException {
+            ApiResponse<ListCreatorCreationsResponse> localVarResp = listCreatorCreationsWithHttpInfo(kind, format, status, collection, q);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorCreations request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorCreationsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorCreationsResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorCreationsWithHttpInfo(kind, format, status, collection, q);
+        }
+
+        /**
+         * Execute listCreatorCreations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorCreationsResponse> _callback) throws ApiException {
+            return listCreatorCreationsAsync(kind, format, status, collection, q, _callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorEarningTrend
-     * @param bucket  (optional)
-     * @param rail  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
+     * 
+     * @return APIlistCreatorCreationsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6027,7 +8783,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorEarningTrendCall(String bucket, String rail, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorCreationsRequest listCreatorCreations() {
+        return new APIlistCreatorCreationsRequest();
+    }
+    private okhttp3.Call listCreatorEarningTrendCall(String bucket, String rail, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6106,108 +8865,180 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Your creator earnings over time: net (available + paid) per day, week or month (UTC) and rail, for the same filter as the ledger. meta.totals holds the per-rail and per-source totals of that filter.
-     * 
-     * @param bucket  (optional)
-     * @param rail  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @return ListCreatorEarningTrendResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorEarningTrendResponse listCreatorEarningTrend(String bucket, String rail, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to) throws ApiException {
-        ApiResponse<ListCreatorEarningTrendResponse> localVarResp = listCreatorEarningTrendWithHttpInfo(bucket, rail, group, gameId, from, to);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your creator earnings over time: net (available + paid) per day, week or month (UTC) and rail, for the same filter as the ledger. meta.totals holds the per-rail and per-source totals of that filter.
-     * 
-     * @param bucket  (optional)
-     * @param rail  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @return ApiResponse&lt;ListCreatorEarningTrendResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorEarningTrendResponse> listCreatorEarningTrendWithHttpInfo(String bucket, String rail, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to) throws ApiException {
+    private ApiResponse<ListCreatorEarningTrendResponse> listCreatorEarningTrendWithHttpInfo(String bucket, String rail, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to) throws ApiException {
         okhttp3.Call localVarCall = listCreatorEarningTrendValidateBeforeCall(bucket, rail, group, gameId, from, to, null);
         Type localVarReturnType = new TypeToken<ListCreatorEarningTrendResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your creator earnings over time: net (available + paid) per day, week or month (UTC) and rail, for the same filter as the ledger. meta.totals holds the per-rail and per-source totals of that filter. (asynchronously)
-     * 
-     * @param bucket  (optional)
-     * @param rail  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorEarningTrendAsync(String bucket, String rail, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback<ListCreatorEarningTrendResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorEarningTrendAsync(String bucket, String rail, String group, UUID gameId, OffsetDateTime from, OffsetDateTime to, final ApiCallback<ListCreatorEarningTrendResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCreatorEarningTrendValidateBeforeCall(bucket, rail, group, gameId, from, to, _callback);
         Type localVarReturnType = new TypeToken<ListCreatorEarningTrendResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorEarningTrendRequest {
+        private String bucket;
+        private String rail;
+        private String group;
+        private UUID gameId;
+        private OffsetDateTime from;
+        private OffsetDateTime to;
+
+        private APIlistCreatorEarningTrendRequest() {
+        }
+
+        /**
+         * Set bucket
+         * @param bucket  (optional)
+         * @return APIlistCreatorEarningTrendRequest
+         */
+        public APIlistCreatorEarningTrendRequest bucket(String bucket) {
+            this.bucket = bucket;
+            return this;
+        }
+
+        /**
+         * Set rail
+         * @param rail  (optional)
+         * @return APIlistCreatorEarningTrendRequest
+         */
+        public APIlistCreatorEarningTrendRequest rail(String rail) {
+            this.rail = rail;
+            return this;
+        }
+
+        /**
+         * Set group
+         * @param group  (optional)
+         * @return APIlistCreatorEarningTrendRequest
+         */
+        public APIlistCreatorEarningTrendRequest group(String group) {
+            this.group = group;
+            return this;
+        }
+
+        /**
+         * Set gameId
+         * @param gameId  (optional)
+         * @return APIlistCreatorEarningTrendRequest
+         */
+        public APIlistCreatorEarningTrendRequest gameId(UUID gameId) {
+            this.gameId = gameId;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistCreatorEarningTrendRequest
+         */
+        public APIlistCreatorEarningTrendRequest from(OffsetDateTime from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistCreatorEarningTrendRequest
+         */
+        public APIlistCreatorEarningTrendRequest to(OffsetDateTime to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for listCreatorEarningTrend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorEarningTrendCall(bucket, rail, group, gameId, from, to, _callback);
+        }
+
+        /**
+         * Execute listCreatorEarningTrend request
+         * @return ListCreatorEarningTrendResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorEarningTrendResponse execute() throws ApiException {
+            ApiResponse<ListCreatorEarningTrendResponse> localVarResp = listCreatorEarningTrendWithHttpInfo(bucket, rail, group, gameId, from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorEarningTrend request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorEarningTrendResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorEarningTrendResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorEarningTrendWithHttpInfo(bucket, rail, group, gameId, from, to);
+        }
+
+        /**
+         * Execute listCreatorEarningTrend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorEarningTrendResponse> _callback) throws ApiException {
+            return listCreatorEarningTrendAsync(bucket, rail, group, gameId, from, to, _callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorEarnings
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param state  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your creator earnings over time: net (available + paid) per day, week or month (UTC) and rail, for the same filter as the ledger. meta.totals holds the per-rail and per-source totals of that filter.
+     * 
+     * @return APIlistCreatorEarningTrendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6220,7 +9051,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorEarningsCall(String rail, String source, String group, UUID gameId, String state, OffsetDateTime from, OffsetDateTime to, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorEarningTrendRequest listCreatorEarningTrend() {
+        return new APIlistCreatorEarningTrendRequest();
+    }
+    private okhttp3.Call listCreatorEarningsCall(String rail, String source, String group, UUID gameId, String state, OffsetDateTime from, OffsetDateTime to, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6311,108 +9145,213 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Your creator earnings ledger across every rail (cash, COSM, CBX), newest first. Each row names the source ledger row it is. meta.totals holds per-rail and per-source totals for the same filter; meta.nextCursor pages.
-     * 
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param state  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @return ListCreatorEarningsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorEarningsResponse listCreatorEarnings(String rail, String source, String group, UUID gameId, String state, OffsetDateTime from, OffsetDateTime to, String cursor, Integer limit) throws ApiException {
-        ApiResponse<ListCreatorEarningsResponse> localVarResp = listCreatorEarningsWithHttpInfo(rail, source, group, gameId, state, from, to, cursor, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your creator earnings ledger across every rail (cash, COSM, CBX), newest first. Each row names the source ledger row it is. meta.totals holds per-rail and per-source totals for the same filter; meta.nextCursor pages.
-     * 
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param state  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @return ApiResponse&lt;ListCreatorEarningsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorEarningsResponse> listCreatorEarningsWithHttpInfo(String rail, String source, String group, UUID gameId, String state, OffsetDateTime from, OffsetDateTime to, String cursor, Integer limit) throws ApiException {
+    private ApiResponse<ListCreatorEarningsResponse> listCreatorEarningsWithHttpInfo(String rail, String source, String group, UUID gameId, String state, OffsetDateTime from, OffsetDateTime to, String cursor, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listCreatorEarningsValidateBeforeCall(rail, source, group, gameId, state, from, to, cursor, limit, null);
         Type localVarReturnType = new TypeToken<ListCreatorEarningsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your creator earnings ledger across every rail (cash, COSM, CBX), newest first. Each row names the source ledger row it is. meta.totals holds per-rail and per-source totals for the same filter; meta.nextCursor pages. (asynchronously)
-     * 
-     * @param rail  (optional)
-     * @param source  (optional)
-     * @param group  (optional)
-     * @param gameId  (optional)
-     * @param state  (optional)
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorEarningsAsync(String rail, String source, String group, UUID gameId, String state, OffsetDateTime from, OffsetDateTime to, String cursor, Integer limit, final ApiCallback<ListCreatorEarningsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorEarningsAsync(String rail, String source, String group, UUID gameId, String state, OffsetDateTime from, OffsetDateTime to, String cursor, Integer limit, final ApiCallback<ListCreatorEarningsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCreatorEarningsValidateBeforeCall(rail, source, group, gameId, state, from, to, cursor, limit, _callback);
         Type localVarReturnType = new TypeToken<ListCreatorEarningsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorEarningsRequest {
+        private String rail;
+        private String source;
+        private String group;
+        private UUID gameId;
+        private String state;
+        private OffsetDateTime from;
+        private OffsetDateTime to;
+        private String cursor;
+        private Integer limit;
+
+        private APIlistCreatorEarningsRequest() {
+        }
+
+        /**
+         * Set rail
+         * @param rail  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest rail(String rail) {
+            this.rail = rail;
+            return this;
+        }
+
+        /**
+         * Set source
+         * @param source  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest source(String source) {
+            this.source = source;
+            return this;
+        }
+
+        /**
+         * Set group
+         * @param group  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest group(String group) {
+            this.group = group;
+            return this;
+        }
+
+        /**
+         * Set gameId
+         * @param gameId  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest gameId(UUID gameId) {
+            this.gameId = gameId;
+            return this;
+        }
+
+        /**
+         * Set state
+         * @param state  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest state(String state) {
+            this.state = state;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest from(OffsetDateTime from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest to(OffsetDateTime to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistCreatorEarningsRequest
+         */
+        public APIlistCreatorEarningsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listCreatorEarnings
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorEarningsCall(rail, source, group, gameId, state, from, to, cursor, limit, _callback);
+        }
+
+        /**
+         * Execute listCreatorEarnings request
+         * @return ListCreatorEarningsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorEarningsResponse execute() throws ApiException {
+            ApiResponse<ListCreatorEarningsResponse> localVarResp = listCreatorEarningsWithHttpInfo(rail, source, group, gameId, state, from, to, cursor, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorEarnings request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorEarningsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorEarningsResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorEarningsWithHttpInfo(rail, source, group, gameId, state, from, to, cursor, limit);
+        }
+
+        /**
+         * Execute listCreatorEarnings request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorEarningsResponse> _callback) throws ApiException {
+            return listCreatorEarningsAsync(rail, source, group, gameId, state, from, to, cursor, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorItemModels
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your creator earnings ledger across every rail (cash, COSM, CBX), newest first. Each row names the source ledger row it is. meta.totals holds per-rail and per-source totals for the same filter; meta.nextCursor pages.
+     * 
+     * @return APIlistCreatorEarningsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6425,7 +9364,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorItemModelsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorEarningsRequest listCreatorEarnings() {
+        return new APIlistCreatorEarningsRequest();
+    }
+    private okhttp3.Call listCreatorItemModelsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6480,81 +9422,114 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Your uploaded 3D models with their budget reports and review state.
-     * 
-     * @return ListCreatorItemModelsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorItemModelsResponse listCreatorItemModels() throws ApiException {
-        ApiResponse<ListCreatorItemModelsResponse> localVarResp = listCreatorItemModelsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your uploaded 3D models with their budget reports and review state.
-     * 
-     * @return ApiResponse&lt;ListCreatorItemModelsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorItemModelsResponse> listCreatorItemModelsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCreatorItemModelsResponse> listCreatorItemModelsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCreatorItemModelsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCreatorItemModelsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your uploaded 3D models with their budget reports and review state. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorItemModelsAsync(final ApiCallback<ListCreatorItemModelsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorItemModelsAsync(final ApiCallback<ListCreatorItemModelsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCreatorItemModelsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCreatorItemModelsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorItemModelsRequest {
+
+        private APIlistCreatorItemModelsRequest() {
+        }
+
+        /**
+         * Build call for listCreatorItemModels
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorItemModelsCall(_callback);
+        }
+
+        /**
+         * Execute listCreatorItemModels request
+         * @return ListCreatorItemModelsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorItemModelsResponse execute() throws ApiException {
+            ApiResponse<ListCreatorItemModelsResponse> localVarResp = listCreatorItemModelsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorItemModels request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorItemModelsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorItemModelsResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorItemModelsWithHttpInfo();
+        }
+
+        /**
+         * Execute listCreatorItemModels request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorItemModelsResponse> _callback) throws ApiException {
+            return listCreatorItemModelsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorItemWearables
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your uploaded 3D models with their budget reports and review state.
+     * 
+     * @return APIlistCreatorItemModelsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6567,7 +9542,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorItemWearablesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorItemModelsRequest listCreatorItemModels() {
+        return new APIlistCreatorItemModelsRequest();
+    }
+    private okhttp3.Call listCreatorItemWearablesCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6622,84 +9600,114 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
-     * 
-     * @return ListCreatorItemWearablesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorItemWearablesResponse listCreatorItemWearables() throws ApiException {
-        ApiResponse<ListCreatorItemWearablesResponse> localVarResp = listCreatorItemWearablesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
-     * 
-     * @return ApiResponse&lt;ListCreatorItemWearablesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorItemWearablesResponse> listCreatorItemWearablesWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCreatorItemWearablesResponse> listCreatorItemWearablesWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCreatorItemWearablesValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCreatorItemWearablesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorItemWearablesAsync(final ApiCallback<ListCreatorItemWearablesResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorItemWearablesAsync(final ApiCallback<ListCreatorItemWearablesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCreatorItemWearablesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCreatorItemWearablesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorItemWearablesRequest {
+
+        private APIlistCreatorItemWearablesRequest() {
+        }
+
+        /**
+         * Build call for listCreatorItemWearables
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorItemWearablesCall(_callback);
+        }
+
+        /**
+         * Execute listCreatorItemWearables request
+         * @return ListCreatorItemWearablesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorItemWearablesResponse execute() throws ApiException {
+            ApiResponse<ListCreatorItemWearablesResponse> localVarResp = listCreatorItemWearablesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorItemWearables request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorItemWearablesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorItemWearablesResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorItemWearablesWithHttpInfo();
+        }
+
+        /**
+         * Execute listCreatorItemWearables request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorItemWearablesResponse> _callback) throws ApiException {
+            return listCreatorItemWearablesAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorItems
-     * @param kind  (optional)
-     * @param status  (optional)
-     * @param rail  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
+     * 
+     * @return APIlistCreatorItemWearablesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6712,7 +9720,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorItemsCall(String kind, String status, String rail, final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorItemWearablesRequest listCreatorItemWearables() {
+        return new APIlistCreatorItemWearablesRequest();
+    }
+    private okhttp3.Call listCreatorItemsCall(String kind, String status, String rail, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6779,93 +9790,147 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
-     * 
-     * @param kind  (optional)
-     * @param status  (optional)
-     * @param rail  (optional)
-     * @return ListCreatorItemsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorItemsResponse listCreatorItems(String kind, String status, String rail) throws ApiException {
-        ApiResponse<ListCreatorItemsResponse> localVarResp = listCreatorItemsWithHttpInfo(kind, status, rail);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
-     * 
-     * @param kind  (optional)
-     * @param status  (optional)
-     * @param rail  (optional)
-     * @return ApiResponse&lt;ListCreatorItemsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorItemsResponse> listCreatorItemsWithHttpInfo(String kind, String status, String rail) throws ApiException {
+    private ApiResponse<ListCreatorItemsResponse> listCreatorItemsWithHttpInfo(String kind, String status, String rail) throws ApiException {
         okhttp3.Call localVarCall = listCreatorItemsValidateBeforeCall(kind, status, rail, null);
         Type localVarReturnType = new TypeToken<ListCreatorItemsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings. (asynchronously)
-     * 
-     * @param kind  (optional)
-     * @param status  (optional)
-     * @param rail  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorItemsAsync(String kind, String status, String rail, final ApiCallback<ListCreatorItemsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorItemsAsync(String kind, String status, String rail, final ApiCallback<ListCreatorItemsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCreatorItemsValidateBeforeCall(kind, status, rail, _callback);
         Type localVarReturnType = new TypeToken<ListCreatorItemsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorItemsRequest {
+        private String kind;
+        private String status;
+        private String rail;
+
+        private APIlistCreatorItemsRequest() {
+        }
+
+        /**
+         * Set kind
+         * @param kind  (optional)
+         * @return APIlistCreatorItemsRequest
+         */
+        public APIlistCreatorItemsRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistCreatorItemsRequest
+         */
+        public APIlistCreatorItemsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set rail
+         * @param rail  (optional)
+         * @return APIlistCreatorItemsRequest
+         */
+        public APIlistCreatorItemsRequest rail(String rail) {
+            this.rail = rail;
+            return this;
+        }
+
+        /**
+         * Build call for listCreatorItems
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorItemsCall(kind, status, rail, _callback);
+        }
+
+        /**
+         * Execute listCreatorItems request
+         * @return ListCreatorItemsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorItemsResponse execute() throws ApiException {
+            ApiResponse<ListCreatorItemsResponse> localVarResp = listCreatorItemsWithHttpInfo(kind, status, rail);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorItems request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorItemsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorItemsResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorItemsWithHttpInfo(kind, status, rail);
+        }
+
+        /**
+         * Execute listCreatorItems request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorItemsResponse> _callback) throws ApiException {
+            return listCreatorItemsAsync(kind, status, rail, _callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorReviews
-     * @param kind  (optional)
-     * @param state  (optional)
-     * @param limit  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
+     * 
+     * @return APIlistCreatorItemsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6878,7 +9943,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorReviewsCall(String kind, String state, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorItemsRequest listCreatorItems() {
+        return new APIlistCreatorItemsRequest();
+    }
+    private okhttp3.Call listCreatorReviewsCall(String kind, String state, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6945,91 +10013,147 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
-     * 
-     * @param kind  (optional)
-     * @param state  (optional)
-     * @param limit  (optional)
-     * @return ListCreatorReviewsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorReviewsResponse listCreatorReviews(String kind, String state, Integer limit) throws ApiException {
-        ApiResponse<ListCreatorReviewsResponse> localVarResp = listCreatorReviewsWithHttpInfo(kind, state, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
-     * 
-     * @param kind  (optional)
-     * @param state  (optional)
-     * @param limit  (optional)
-     * @return ApiResponse&lt;ListCreatorReviewsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorReviewsResponse> listCreatorReviewsWithHttpInfo(String kind, String state, Integer limit) throws ApiException {
+    private ApiResponse<ListCreatorReviewsResponse> listCreatorReviewsWithHttpInfo(String kind, String state, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listCreatorReviewsValidateBeforeCall(kind, state, limit, null);
         Type localVarReturnType = new TypeToken<ListCreatorReviewsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note. (asynchronously)
-     * 
-     * @param kind  (optional)
-     * @param state  (optional)
-     * @param limit  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCreatorReviewsAsync(String kind, String state, Integer limit, final ApiCallback<ListCreatorReviewsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCreatorReviewsAsync(String kind, String state, Integer limit, final ApiCallback<ListCreatorReviewsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCreatorReviewsValidateBeforeCall(kind, state, limit, _callback);
         Type localVarReturnType = new TypeToken<ListCreatorReviewsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCreatorReviewsRequest {
+        private String kind;
+        private String state;
+        private Integer limit;
+
+        private APIlistCreatorReviewsRequest() {
+        }
+
+        /**
+         * Set kind
+         * @param kind  (optional)
+         * @return APIlistCreatorReviewsRequest
+         */
+        public APIlistCreatorReviewsRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Set state
+         * @param state  (optional)
+         * @return APIlistCreatorReviewsRequest
+         */
+        public APIlistCreatorReviewsRequest state(String state) {
+            this.state = state;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistCreatorReviewsRequest
+         */
+        public APIlistCreatorReviewsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listCreatorReviews
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorReviewsCall(kind, state, limit, _callback);
+        }
+
+        /**
+         * Execute listCreatorReviews request
+         * @return ListCreatorReviewsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorReviewsResponse execute() throws ApiException {
+            ApiResponse<ListCreatorReviewsResponse> localVarResp = listCreatorReviewsWithHttpInfo(kind, state, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorReviews request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorReviewsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorReviewsResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorReviewsWithHttpInfo(kind, state, limit);
+        }
+
+        /**
+         * Execute listCreatorReviews request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorReviewsResponse> _callback) throws ApiException {
+            return listCreatorReviewsAsync(kind, state, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for updateCreatorCardSet
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
+     * 
+     * @return APIlistCreatorReviewsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7042,7 +10166,197 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCreatorCardSetCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistCreatorReviewsRequest listCreatorReviews() {
+        return new APIlistCreatorReviewsRequest();
+    }
+    private okhttp3.Call updateCreatorCardGameCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/creator/cards/games/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateCreatorCardGameValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateCreatorCardGame(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateCreatorCardGameCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreatorCardGameResponse> updateCreatorCardGameWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = updateCreatorCardGameValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateCreatorCardGameAsync(String id, final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateCreatorCardGameValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreatorCardGameResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateCreatorCardGameRequest {
+        private final String id;
+
+        private APIupdateCreatorCardGameRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for updateCreatorCardGame
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateCreatorCardGameCall(id, _callback);
+        }
+
+        /**
+         * Execute updateCreatorCardGame request
+         * @return CreatorCardGameResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardGameResponse execute() throws ApiException {
+            ApiResponse<CreatorCardGameResponse> localVarResp = updateCreatorCardGameWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateCreatorCardGame request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardGameResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardGameResponse> executeWithHttpInfo() throws ApiException {
+            return updateCreatorCardGameWithHttpInfo(id);
+        }
+
+        /**
+         * Execute updateCreatorCardGame request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardGameResponse> _callback) throws ApiException {
+            return updateCreatorCardGameAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+     * 
+     * @param id  (required)
+     * @return APIupdateCreatorCardGameRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateCreatorCardGameRequest updateCreatorCardGame(String id) {
+        return new APIupdateCreatorCardGameRequest(id);
+    }
+    private okhttp3.Call updateCreatorCardSetCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7103,85 +10417,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
-     * 
-     * @param id  (required)
-     * @return CreatorCardSetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorCardSetResponse updateCreatorCardSet(String id) throws ApiException {
-        ApiResponse<CreatorCardSetResponse> localVarResp = updateCreatorCardSetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorCardSetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorCardSetResponse> updateCreatorCardSetWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreatorCardSetResponse> updateCreatorCardSetWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = updateCreatorCardSetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateCreatorCardSetAsync(String id, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+    private okhttp3.Call updateCreatorCardSetAsync(String id, final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateCreatorCardSetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreatorCardSetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateCreatorCardSetRequest {
+        private final String id;
+
+        private APIupdateCreatorCardSetRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for updateCreatorCardSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateCreatorCardSetCall(id, _callback);
+        }
+
+        /**
+         * Execute updateCreatorCardSet request
+         * @return CreatorCardSetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorCardSetResponse execute() throws ApiException {
+            ApiResponse<CreatorCardSetResponse> localVarResp = updateCreatorCardSetWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateCreatorCardSet request with HTTP info returned
+         * @return ApiResponse&lt;CreatorCardSetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorCardSetResponse> executeWithHttpInfo() throws ApiException {
+            return updateCreatorCardSetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute updateCreatorCardSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorCardSetResponse> _callback) throws ApiException {
+            return updateCreatorCardSetAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for updateCreatorCollectionPerk
-     * @param collectionId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
+     * 
+     * @param id  (required)
+     * @return APIupdateCreatorCardSetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7194,7 +10540,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCreatorCollectionPerkCall(String collectionId, final ApiCallback _callback) throws ApiException {
+    public APIupdateCreatorCardSetRequest updateCreatorCardSet(String id) {
+        return new APIupdateCreatorCardSetRequest(id);
+    }
+    private okhttp3.Call updateCreatorCollectionPerkCall(String collectionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7255,85 +10604,117 @@ public class CreatorStudioApi {
 
     }
 
-    /**
-     * Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
-     * 
-     * @param collectionId  (required)
-     * @return GetCreatorCollectionPerkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorCollectionPerkResponse updateCreatorCollectionPerk(String collectionId) throws ApiException {
-        ApiResponse<GetCreatorCollectionPerkResponse> localVarResp = updateCreatorCollectionPerkWithHttpInfo(collectionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
-     * 
-     * @param collectionId  (required)
-     * @return ApiResponse&lt;GetCreatorCollectionPerkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorCollectionPerkResponse> updateCreatorCollectionPerkWithHttpInfo(String collectionId) throws ApiException {
+    private ApiResponse<GetCreatorCollectionPerkResponse> updateCreatorCollectionPerkWithHttpInfo(String collectionId) throws ApiException {
         okhttp3.Call localVarCall = updateCreatorCollectionPerkValidateBeforeCall(collectionId, null);
         Type localVarReturnType = new TypeToken<GetCreatorCollectionPerkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet. (asynchronously)
-     * 
-     * @param collectionId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateCreatorCollectionPerkAsync(String collectionId, final ApiCallback<GetCreatorCollectionPerkResponse> _callback) throws ApiException {
+    private okhttp3.Call updateCreatorCollectionPerkAsync(String collectionId, final ApiCallback<GetCreatorCollectionPerkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateCreatorCollectionPerkValidateBeforeCall(collectionId, _callback);
         Type localVarReturnType = new TypeToken<GetCreatorCollectionPerkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateCreatorCollectionPerkRequest {
+        private final String collectionId;
+
+        private APIupdateCreatorCollectionPerkRequest(String collectionId) {
+            this.collectionId = collectionId;
+        }
+
+        /**
+         * Build call for updateCreatorCollectionPerk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateCreatorCollectionPerkCall(collectionId, _callback);
+        }
+
+        /**
+         * Execute updateCreatorCollectionPerk request
+         * @return GetCreatorCollectionPerkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorCollectionPerkResponse execute() throws ApiException {
+            ApiResponse<GetCreatorCollectionPerkResponse> localVarResp = updateCreatorCollectionPerkWithHttpInfo(collectionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateCreatorCollectionPerk request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorCollectionPerkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorCollectionPerkResponse> executeWithHttpInfo() throws ApiException {
+            return updateCreatorCollectionPerkWithHttpInfo(collectionId);
+        }
+
+        /**
+         * Execute updateCreatorCollectionPerk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorCollectionPerkResponse> _callback) throws ApiException {
+            return updateCreatorCollectionPerkAsync(collectionId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateCreatorItemWearable
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
+     * 
+     * @param collectionId  (required)
+     * @return APIupdateCreatorCollectionPerkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7346,7 +10727,10 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCreatorItemWearableCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateCreatorCollectionPerkRequest updateCreatorCollectionPerk(String collectionId) {
+        return new APIupdateCreatorCollectionPerkRequest(collectionId);
+    }
+    private okhttp3.Call updateCreatorItemWearableCall(String id, UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7361,7 +10745,7 @@ public class CreatorStudioApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateCreatorItemWearableRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/items/wearables/{id}"
@@ -7382,7 +10766,7 @@ public class CreatorStudioApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -7394,7 +10778,7 @@ public class CreatorStudioApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateCreatorItemWearableValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateCreatorItemWearableValidateBeforeCall(String id, UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -7402,65 +10786,133 @@ public class CreatorStudioApi {
         }
         
 
-        okhttp3.Call localVarCall = updateCreatorItemWearableCall(id, _callback);
+        okhttp3.Call localVarCall = updateCreatorItemWearableCall(id, updateCreatorItemWearableRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
-     * 
-     * @param id  (required)
-     * @return CreatorItemWearableResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatorItemWearableResponse updateCreatorItemWearable(String id) throws ApiException {
-        ApiResponse<CreatorItemWearableResponse> localVarResp = updateCreatorItemWearableWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatorItemWearableResponse> updateCreatorItemWearableWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateCreatorItemWearableValidateBeforeCall(id, null);
+    private ApiResponse<CreatorItemWearableResponse> updateCreatorItemWearableWithHttpInfo(String id, UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateCreatorItemWearableValidateBeforeCall(id, updateCreatorItemWearableRequest, null);
         Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateCreatorItemWearableAsync(String id, UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest, final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateCreatorItemWearableValidateBeforeCall(id, updateCreatorItemWearableRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateCreatorItemWearableRequest {
+        private final String id;
+        private UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest;
+
+        private APIupdateCreatorItemWearableRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateCreatorItemWearableRequest
+         * @param updateCreatorItemWearableRequest  (optional)
+         * @return APIupdateCreatorItemWearableRequest
+         */
+        public APIupdateCreatorItemWearableRequest updateCreatorItemWearableRequest(UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest) {
+            this.updateCreatorItemWearableRequest = updateCreatorItemWearableRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateCreatorItemWearable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateCreatorItemWearableCall(id, updateCreatorItemWearableRequest, _callback);
+        }
+
+        /**
+         * Execute updateCreatorItemWearable request
+         * @return CreatorItemWearableResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatorItemWearableResponse execute() throws ApiException {
+            ApiResponse<CreatorItemWearableResponse> localVarResp = updateCreatorItemWearableWithHttpInfo(id, updateCreatorItemWearableRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateCreatorItemWearable request with HTTP info returned
+         * @return ApiResponse&lt;CreatorItemWearableResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatorItemWearableResponse> executeWithHttpInfo() throws ApiException {
+            return updateCreatorItemWearableWithHttpInfo(id, updateCreatorItemWearableRequest);
+        }
+
+        /**
+         * Execute updateCreatorItemWearable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
+            return updateCreatorItemWearableAsync(id, updateCreatorItemWearableRequest, _callback);
+        }
+    }
+
     /**
-     * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen. (asynchronously)
+     * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateCreatorItemWearableRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7473,11 +10925,7 @@ public class CreatorStudioApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCreatorItemWearableAsync(String id, final ApiCallback<CreatorItemWearableResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateCreatorItemWearableValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreatorItemWearableResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateCreatorItemWearableRequest updateCreatorItemWearable(String id) {
+        return new APIupdateCreatorItemWearableRequest(id);
     }
 }

@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createCreatorExperienceKey"></a>
 # **createCreatorExperienceKey**
-> CreateCreatorExperienceKeyResponse createCreatorExperienceKey()
+> CreateCreatorExperienceKeyResponse createCreatorExperienceKey().createCreatorExperienceKeyRequest(createCreatorExperienceKeyRequest).execute();
 
 Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
 
@@ -37,8 +37,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorApi apiInstance = new CreatorApi(defaultClient);
+    CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest = new CreateCreatorExperienceKeyRequest(); // CreateCreatorExperienceKeyRequest | 
     try {
-      CreateCreatorExperienceKeyResponse result = apiInstance.createCreatorExperienceKey();
+      CreateCreatorExperienceKeyResponse result = apiInstance.createCreatorExperienceKey()
+            .createCreatorExperienceKeyRequest(createCreatorExperienceKeyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorApi#createCreatorExperienceKey");
@@ -52,7 +55,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorExperienceKeyRequest** | **CreateCreatorExperienceKeyRequest**|  | [optional]
 
 ### Return type
 
@@ -64,7 +70,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -81,7 +87,7 @@ This endpoint does not need any parameter.
 
 <a name="createCreatorExperienceKeyRotate"></a>
 # **createCreatorExperienceKeyRotate**
-> CreateCreatorExperienceKeyRotateResponse createCreatorExperienceKeyRotate(id)
+> CreateCreatorExperienceKeyRotateResponse createCreatorExperienceKeyRotate(id).createCreatorExperienceKeyRotateRequest(createCreatorExperienceKeyRotateRequest).execute();
 
 Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
 
@@ -106,8 +112,11 @@ public class Example {
 
     CreatorApi apiInstance = new CreatorApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest = new CreateCreatorExperienceKeyRotateRequest(); // CreateCreatorExperienceKeyRotateRequest | 
     try {
-      CreateCreatorExperienceKeyRotateResponse result = apiInstance.createCreatorExperienceKeyRotate(id);
+      CreateCreatorExperienceKeyRotateResponse result = apiInstance.createCreatorExperienceKeyRotate(id)
+            .createCreatorExperienceKeyRotateRequest(createCreatorExperienceKeyRotateRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorApi#createCreatorExperienceKeyRotate");
@@ -125,6 +134,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createCreatorExperienceKeyRotateRequest** | **CreateCreatorExperienceKeyRotateRequest**|  | [optional]
 
 ### Return type
 
@@ -136,7 +146,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -153,7 +163,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteCreatorExperienceKey"></a>
 # **deleteCreatorExperienceKey**
-> DeleteCreatorExperienceKeyResponse deleteCreatorExperienceKey(id)
+> DeleteCreatorExperienceKeyResponse deleteCreatorExperienceKey(id).execute();
 
 Revoke an experience key now. Never needs a plan: a credential must always be revocable.
 
@@ -179,7 +189,8 @@ public class Example {
     CreatorApi apiInstance = new CreatorApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteCreatorExperienceKeyResponse result = apiInstance.deleteCreatorExperienceKey(id);
+      DeleteCreatorExperienceKeyResponse result = apiInstance.deleteCreatorExperienceKey(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorApi#deleteCreatorExperienceKey");
@@ -224,7 +235,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorEntitlement"></a>
 # **getCreatorEntitlement**
-> GetCreatorEntitlementResponse getCreatorEntitlement()
+> GetCreatorEntitlementResponse getCreatorEntitlement().execute();
 
 What you can do in Creator Studio: your plan, whether you can author, grandfathering, and every limit with used and remaining. Read by web, apps, SDK and MCP alike.
 
@@ -249,7 +260,8 @@ public class Example {
 
     CreatorApi apiInstance = new CreatorApi(defaultClient);
     try {
-      GetCreatorEntitlementResponse result = apiInstance.getCreatorEntitlement();
+      GetCreatorEntitlementResponse result = apiInstance.getCreatorEntitlement()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorApi#getCreatorEntitlement");
@@ -291,7 +303,7 @@ This endpoint does not need any parameter.
 
 <a name="listCreatorExperienceKeys"></a>
 # **listCreatorExperienceKeys**
-> ListCreatorExperienceKeysResponse listCreatorExperienceKeys()
+> ListCreatorExperienceKeysResponse listCreatorExperienceKeys().includeRevoked(includeRevoked).experienceId(experienceId).execute();
 
 Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
 
@@ -315,8 +327,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorApi apiInstance = new CreatorApi(defaultClient);
+    Boolean includeRevoked = true; // Boolean | 
+    String experienceId = "experienceId_example"; // String | 
     try {
-      ListCreatorExperienceKeysResponse result = apiInstance.listCreatorExperienceKeys();
+      ListCreatorExperienceKeysResponse result = apiInstance.listCreatorExperienceKeys()
+            .includeRevoked(includeRevoked)
+            .experienceId(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorApi#listCreatorExperienceKeys");
@@ -330,7 +347,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeRevoked** | **Boolean**|  | [optional]
+ **experienceId** | **String**|  | [optional]
 
 ### Return type
 

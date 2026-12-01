@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -77,25 +77,7 @@ public class AppsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for getApp
-     * @param clientId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAppCall(String clientId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAppCall(String clientId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -156,85 +138,117 @@ public class AppsApi {
 
     }
 
-    /**
-     * Get one listed app by client id or profile slug. 404 if it is not in the directory.
-     * 
-     * @param clientId  (required)
-     * @return ListAppsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListAppsItem getApp(String clientId) throws ApiException {
-        ApiResponse<ListAppsItem> localVarResp = getAppWithHttpInfo(clientId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one listed app by client id or profile slug. 404 if it is not in the directory.
-     * 
-     * @param clientId  (required)
-     * @return ApiResponse&lt;ListAppsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListAppsItem> getAppWithHttpInfo(String clientId) throws ApiException {
+    private ApiResponse<ListAppsItem> getAppWithHttpInfo(String clientId) throws ApiException {
         okhttp3.Call localVarCall = getAppValidateBeforeCall(clientId, null);
         Type localVarReturnType = new TypeToken<ListAppsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one listed app by client id or profile slug. 404 if it is not in the directory. (asynchronously)
-     * 
-     * @param clientId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAppAsync(String clientId, final ApiCallback<ListAppsItem> _callback) throws ApiException {
+    private okhttp3.Call getAppAsync(String clientId, final ApiCallback<ListAppsItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAppValidateBeforeCall(clientId, _callback);
         Type localVarReturnType = new TypeToken<ListAppsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAppRequest {
+        private final String clientId;
+
+        private APIgetAppRequest(String clientId) {
+            this.clientId = clientId;
+        }
+
+        /**
+         * Build call for getApp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAppCall(clientId, _callback);
+        }
+
+        /**
+         * Execute getApp request
+         * @return ListAppsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListAppsItem execute() throws ApiException {
+            ApiResponse<ListAppsItem> localVarResp = getAppWithHttpInfo(clientId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getApp request with HTTP info returned
+         * @return ApiResponse&lt;ListAppsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListAppsItem> executeWithHttpInfo() throws ApiException {
+            return getAppWithHttpInfo(clientId);
+        }
+
+        /**
+         * Execute getApp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListAppsItem> _callback) throws ApiException {
+            return getAppAsync(clientId, _callback);
+        }
+    }
+
     /**
-     * Build call for getAppEarning
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get one listed app by client id or profile slug. 404 if it is not in the directory.
+     * 
+     * @param clientId  (required)
+     * @return APIgetAppRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -247,7 +261,10 @@ public class AppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAppEarningCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetAppRequest getApp(String clientId) {
+        return new APIgetAppRequest(clientId);
+    }
+    private okhttp3.Call getAppEarningCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -308,85 +325,117 @@ public class AppsApi {
 
     }
 
-    /**
-     * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
-     * 
-     * @param id  (required)
-     * @return GetAppEarningResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAppEarningResponse getAppEarning(UUID id) throws ApiException {
-        ApiResponse<GetAppEarningResponse> localVarResp = getAppEarningWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetAppEarningResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAppEarningResponse> getAppEarningWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetAppEarningResponse> getAppEarningWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getAppEarningValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetAppEarningResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAppEarningAsync(UUID id, final ApiCallback<GetAppEarningResponse> _callback) throws ApiException {
+    private okhttp3.Call getAppEarningAsync(UUID id, final ApiCallback<GetAppEarningResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAppEarningValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetAppEarningResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAppEarningRequest {
+        private final UUID id;
+
+        private APIgetAppEarningRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAppEarning
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAppEarningCall(id, _callback);
+        }
+
+        /**
+         * Execute getAppEarning request
+         * @return GetAppEarningResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAppEarningResponse execute() throws ApiException {
+            ApiResponse<GetAppEarningResponse> localVarResp = getAppEarningWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAppEarning request with HTTP info returned
+         * @return ApiResponse&lt;GetAppEarningResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAppEarningResponse> executeWithHttpInfo() throws ApiException {
+            return getAppEarningWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAppEarning request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAppEarningResponse> _callback) throws ApiException {
+            return getAppEarningAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getAppListingAllowance
+     * Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetAppEarningRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -399,7 +448,10 @@ public class AppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAppListingAllowanceCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetAppEarningRequest getAppEarning(UUID id) {
+        return new APIgetAppEarningRequest(id);
+    }
+    private okhttp3.Call getAppListingAllowanceCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -460,91 +512,117 @@ public class AppsApi {
 
     }
 
-    /**
-     * Your OAuth app&#39;s listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
-     * 
-     * @param id  (required)
-     * @return GetAppListingAllowanceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAppListingAllowanceResponse getAppListingAllowance(UUID id) throws ApiException {
-        ApiResponse<GetAppListingAllowanceResponse> localVarResp = getAppListingAllowanceWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your OAuth app&#39;s listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetAppListingAllowanceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAppListingAllowanceResponse> getAppListingAllowanceWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetAppListingAllowanceResponse> getAppListingAllowanceWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getAppListingAllowanceValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetAppListingAllowanceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your OAuth app&#39;s listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAppListingAllowanceAsync(UUID id, final ApiCallback<GetAppListingAllowanceResponse> _callback) throws ApiException {
+    private okhttp3.Call getAppListingAllowanceAsync(UUID id, final ApiCallback<GetAppListingAllowanceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAppListingAllowanceValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetAppListingAllowanceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAppListingAllowanceRequest {
+        private final UUID id;
+
+        private APIgetAppListingAllowanceRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAppListingAllowance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAppListingAllowanceCall(id, _callback);
+        }
+
+        /**
+         * Execute getAppListingAllowance request
+         * @return GetAppListingAllowanceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAppListingAllowanceResponse execute() throws ApiException {
+            ApiResponse<GetAppListingAllowanceResponse> localVarResp = getAppListingAllowanceWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAppListingAllowance request with HTTP info returned
+         * @return ApiResponse&lt;GetAppListingAllowanceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAppListingAllowanceResponse> executeWithHttpInfo() throws ApiException {
+            return getAppListingAllowanceWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAppListingAllowance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAppListingAllowanceResponse> _callback) throws ApiException {
+            return getAppListingAllowanceAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listApps
-     * @param directory  (optional)
-     * @param sort  (optional)
-     * @param featured  (optional)
-     * @param category  (optional)
-     * @param q  (optional)
-     * @param limit  (optional)
-     * @param cursor  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your OAuth app&#39;s listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
+     * 
+     * @param id  (required)
+     * @return APIgetAppListingAllowanceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -557,7 +635,10 @@ public class AppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listAppsCall(String directory, String sort, String featured, String category, String q, Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
+    public APIgetAppListingAllowanceRequest getAppListingAllowance(UUID id) {
+        return new APIgetAppListingAllowanceRequest(id);
+    }
+    private okhttp3.Call listAppsCall(String directory, String sort, String featured, String category, String q, Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -640,78 +721,191 @@ public class AppsApi {
 
     }
 
-    /**
-     * Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
-     * 
-     * @param directory  (optional)
-     * @param sort  (optional)
-     * @param featured  (optional)
-     * @param category  (optional)
-     * @param q  (optional)
-     * @param limit  (optional)
-     * @param cursor  (optional)
-     * @return ListAppsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListAppsResponse listApps(String directory, String sort, String featured, String category, String q, Integer limit, String cursor) throws ApiException {
-        ApiResponse<ListAppsResponse> localVarResp = listAppsWithHttpInfo(directory, sort, featured, category, q, limit, cursor);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
-     * 
-     * @param directory  (optional)
-     * @param sort  (optional)
-     * @param featured  (optional)
-     * @param category  (optional)
-     * @param q  (optional)
-     * @param limit  (optional)
-     * @param cursor  (optional)
-     * @return ApiResponse&lt;ListAppsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListAppsResponse> listAppsWithHttpInfo(String directory, String sort, String featured, String category, String q, Integer limit, String cursor) throws ApiException {
+    private ApiResponse<ListAppsResponse> listAppsWithHttpInfo(String directory, String sort, String featured, String category, String q, Integer limit, String cursor) throws ApiException {
         okhttp3.Call localVarCall = listAppsValidateBeforeCall(directory, sort, featured, category, q, limit, cursor, null);
         Type localVarReturnType = new TypeToken<ListAppsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listAppsAsync(String directory, String sort, String featured, String category, String q, Integer limit, String cursor, final ApiCallback<ListAppsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listAppsValidateBeforeCall(directory, sort, featured, category, q, limit, cursor, _callback);
+        Type localVarReturnType = new TypeToken<ListAppsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistAppsRequest {
+        private String directory;
+        private String sort;
+        private String featured;
+        private String category;
+        private String q;
+        private Integer limit;
+        private String cursor;
+
+        private APIlistAppsRequest() {
+        }
+
+        /**
+         * Set directory
+         * @param directory  (optional)
+         * @return APIlistAppsRequest
+         */
+        public APIlistAppsRequest directory(String directory) {
+            this.directory = directory;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort  (optional)
+         * @return APIlistAppsRequest
+         */
+        public APIlistAppsRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set featured
+         * @param featured  (optional)
+         * @return APIlistAppsRequest
+         */
+        public APIlistAppsRequest featured(String featured) {
+            this.featured = featured;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category  (optional)
+         * @return APIlistAppsRequest
+         */
+        public APIlistAppsRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistAppsRequest
+         */
+        public APIlistAppsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistAppsRequest
+         */
+        public APIlistAppsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistAppsRequest
+         */
+        public APIlistAppsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Build call for listApps
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAppsCall(directory, sort, featured, category, q, limit, cursor, _callback);
+        }
+
+        /**
+         * Execute listApps request
+         * @return ListAppsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListAppsResponse execute() throws ApiException {
+            ApiResponse<ListAppsResponse> localVarResp = listAppsWithHttpInfo(directory, sort, featured, category, q, limit, cursor);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listApps request with HTTP info returned
+         * @return ApiResponse&lt;ListAppsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListAppsResponse> executeWithHttpInfo() throws ApiException {
+            return listAppsWithHttpInfo(directory, sort, featured, category, q, limit, cursor);
+        }
+
+        /**
+         * Execute listApps request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListAppsResponse> _callback) throws ApiException {
+            return listAppsAsync(directory, sort, featured, category, q, limit, cursor, _callback);
+        }
+    }
+
     /**
-     * Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging). (asynchronously)
+     * Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
      * 
-     * @param directory  (optional)
-     * @param sort  (optional)
-     * @param featured  (optional)
-     * @param category  (optional)
-     * @param q  (optional)
-     * @param limit  (optional)
-     * @param cursor  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistAppsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -724,11 +918,7 @@ public class AppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listAppsAsync(String directory, String sort, String featured, String category, String q, Integer limit, String cursor, final ApiCallback<ListAppsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listAppsValidateBeforeCall(directory, sort, featured, category, q, limit, cursor, _callback);
-        Type localVarReturnType = new TypeToken<ListAppsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistAppsRequest listApps() {
+        return new APIlistAppsRequest();
     }
 }

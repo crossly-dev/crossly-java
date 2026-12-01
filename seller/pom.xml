@@ -5,7 +5,7 @@
     <artifactId>crossly</artifactId>
     <packaging>jar</packaging>
     <name>Crossly Java SDK (seller)</name>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <description>Official Java client for the Crossly seller API (listings, crossposting, orders, analytics), generated from the public OpenAPI spec, with retries, auto-pagination and the webhook verifier.</description>
     <url>https://github.com/crossly-dev/crossly-java</url>
     <scm>

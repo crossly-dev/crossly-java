@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetProductionDesignPrefResponsePrefs
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetProductionDesignPrefResponsePrefs {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -45,13 +45,13 @@ public class GetProductionDesignPrefResponsePrefs {
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   private OffsetDateTime updatedAt;
 
-  public static final String SERIALIZED_NAME_COSMETIC_ID = "cosmeticId";
-  @SerializedName(SERIALIZED_NAME_COSMETIC_ID)
-  private String cosmeticId;
-
   public static final String SERIALIZED_NAME_MERCHANT_ID = "merchantId";
   @SerializedName(SERIALIZED_NAME_MERCHANT_ID)
   private String merchantId;
+
+  public static final String SERIALIZED_NAME_COSMETIC_ID = "cosmeticId";
+  @SerializedName(SERIALIZED_NAME_COSMETIC_ID)
+  private String cosmeticId;
 
   public static final String SERIALIZED_NAME_CREATOR_SUBJECT_ID = "creatorSubjectId";
   @SerializedName(SERIALIZED_NAME_CREATOR_SUBJECT_ID)
@@ -145,29 +145,6 @@ public class GetProductionDesignPrefResponsePrefs {
   }
 
 
-  public GetProductionDesignPrefResponsePrefs cosmeticId(String cosmeticId) {
-    
-    this.cosmeticId = cosmeticId;
-    return this;
-  }
-
-   /**
-   * Get cosmeticId
-   * @return cosmeticId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getCosmeticId() {
-    return cosmeticId;
-  }
-
-
-  public void setCosmeticId(String cosmeticId) {
-    this.cosmeticId = cosmeticId;
-  }
-
-
   public GetProductionDesignPrefResponsePrefs merchantId(String merchantId) {
     
     this.merchantId = merchantId;
@@ -188,6 +165,29 @@ public class GetProductionDesignPrefResponsePrefs {
 
   public void setMerchantId(String merchantId) {
     this.merchantId = merchantId;
+  }
+
+
+  public GetProductionDesignPrefResponsePrefs cosmeticId(String cosmeticId) {
+    
+    this.cosmeticId = cosmeticId;
+    return this;
+  }
+
+   /**
+   * Get cosmeticId
+   * @return cosmeticId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getCosmeticId() {
+    return cosmeticId;
+  }
+
+
+  public void setCosmeticId(String cosmeticId) {
+    this.cosmeticId = cosmeticId;
   }
 
 
@@ -318,8 +318,8 @@ public class GetProductionDesignPrefResponsePrefs {
     return Objects.equals(this.id, getProductionDesignPrefResponsePrefs.id) &&
         Objects.equals(this.createdAt, getProductionDesignPrefResponsePrefs.createdAt) &&
         Objects.equals(this.updatedAt, getProductionDesignPrefResponsePrefs.updatedAt) &&
-        Objects.equals(this.cosmeticId, getProductionDesignPrefResponsePrefs.cosmeticId) &&
         Objects.equals(this.merchantId, getProductionDesignPrefResponsePrefs.merchantId) &&
+        Objects.equals(this.cosmeticId, getProductionDesignPrefResponsePrefs.cosmeticId) &&
         Objects.equals(this.creatorSubjectId, getProductionDesignPrefResponsePrefs.creatorSubjectId) &&
         Objects.equals(this.spec, getProductionDesignPrefResponsePrefs.spec) &&
         Objects.equals(this.physicalOptOut, getProductionDesignPrefResponsePrefs.physicalOptOut) &&
@@ -333,7 +333,7 @@ public class GetProductionDesignPrefResponsePrefs {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, cosmeticId, merchantId, creatorSubjectId, spec, physicalOptOut, brief, physicalLineAt);
+    return Objects.hash(id, createdAt, updatedAt, merchantId, cosmeticId, creatorSubjectId, spec, physicalOptOut, brief, physicalLineAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -350,8 +350,8 @@ public class GetProductionDesignPrefResponsePrefs {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
-    sb.append("    cosmeticId: ").append(toIndentedString(cosmeticId)).append("\n");
     sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
+    sb.append("    cosmeticId: ").append(toIndentedString(cosmeticId)).append("\n");
     sb.append("    creatorSubjectId: ").append(toIndentedString(creatorSubjectId)).append("\n");
     sb.append("    spec: ").append(toIndentedString(spec)).append("\n");
     sb.append("    physicalOptOut: ").append(toIndentedString(physicalOptOut)).append("\n");

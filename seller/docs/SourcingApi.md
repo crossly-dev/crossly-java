@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="createSourcingReceipt"></a>
 # **createSourcingReceipt**
-> CreateSourcingReceiptResponse createSourcingReceipt()
+> CreateSourcingReceiptResponse createSourcingReceipt(createSourcingReceiptRequest).execute();
 
 Append a parsed receipt to the sourcing ledger.
 
@@ -36,8 +36,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SourcingApi apiInstance = new SourcingApi(defaultClient);
+    CreateSourcingReceiptRequest createSourcingReceiptRequest = new CreateSourcingReceiptRequest(); // CreateSourcingReceiptRequest | 
     try {
-      CreateSourcingReceiptResponse result = apiInstance.createSourcingReceipt();
+      CreateSourcingReceiptResponse result = apiInstance.createSourcingReceipt(createSourcingReceiptRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourcingApi#createSourcingReceipt");
@@ -51,7 +53,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSourcingReceiptRequest** | **CreateSourcingReceiptRequest**|  |
 
 ### Return type
 
@@ -63,7 +68,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -79,7 +84,7 @@ This endpoint does not need any parameter.
 
 <a name="getSourcingReceipt"></a>
 # **getSourcingReceipt**
-> GetSourcingReceiptResponse getSourcingReceipt()
+> GetSourcingReceiptResponse getSourcingReceipt().execute();
 
 List parsed sourcing receipts in this user&#39;s ledger.
 
@@ -104,7 +109,8 @@ public class Example {
 
     SourcingApi apiInstance = new SourcingApi(defaultClient);
     try {
-      GetSourcingReceiptResponse result = apiInstance.getSourcingReceipt();
+      GetSourcingReceiptResponse result = apiInstance.getSourcingReceipt()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourcingApi#getSourcingReceipt");
@@ -146,7 +152,7 @@ This endpoint does not need any parameter.
 
 <a name="listSourcingDemand"></a>
 # **listSourcingDemand**
-> ListSourcingDemandResponse listSourcingDemand(days, minLooks, limit)
+> ListSourcingDemandResponse listSourcingDemand().days(days).minLooks(minLooks).limit(limit).execute();
 
 Items buyers looked for on other sites that Crossly did not have.
 
@@ -176,7 +182,11 @@ public class Example {
     Integer minLooks = 3; // Integer | 
     Integer limit = 50; // Integer | 
     try {
-      ListSourcingDemandResponse result = apiInstance.listSourcingDemand(days, minLooks, limit);
+      ListSourcingDemandResponse result = apiInstance.listSourcingDemand()
+            .days(days)
+            .minLooks(minLooks)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourcingApi#listSourcingDemand");
@@ -223,7 +233,7 @@ Name | Type | Description  | Notes
 
 <a name="listSourcingDemandMine"></a>
 # **listSourcingDemandMine**
-> ListSourcingDemandMineResponse listSourcingDemandMine(days, minLookers, limit)
+> ListSourcingDemandMineResponse listSourcingDemandMine().days(days).minLookers(minLookers).limit(limit).execute();
 
 Unmet buyer demand for items you hold or have sold before.
 
@@ -251,7 +261,11 @@ public class Example {
     Integer minLookers = 2; // Integer | 
     Integer limit = 25; // Integer | 
     try {
-      ListSourcingDemandMineResponse result = apiInstance.listSourcingDemandMine(days, minLookers, limit);
+      ListSourcingDemandMineResponse result = apiInstance.listSourcingDemandMine()
+            .days(days)
+            .minLookers(minLookers)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourcingApi#listSourcingDemandMine");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,7 +35,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetWorkflowRunNodeItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorkflowRunNodeItem {
   /**
    * Gets or Sets status
@@ -46,15 +46,15 @@ public class GetWorkflowRunNodeItem {
     
     FAILED("failed"),
     
+    PINNED("pinned"),
+    
     RUNNING("running"),
     
     WAITING("waiting"),
     
     SUCCEEDED("succeeded"),
     
-    DRY("dry"),
-    
-    PINNED("pinned");
+    DRY("dry");
 
     private String value;
 
@@ -98,6 +98,10 @@ public class GetWorkflowRunNodeItem {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private StatusEnum status;
 
+  public static final String SERIALIZED_NAME_ERROR = "error";
+  @SerializedName(SERIALIZED_NAME_ERROR)
+  private GetWorkflowRunNodeItemError error;
+
   public static final String SERIALIZED_NAME_STARTED_AT = "startedAt";
   @SerializedName(SERIALIZED_NAME_STARTED_AT)
   private String startedAt;
@@ -105,10 +109,6 @@ public class GetWorkflowRunNodeItem {
   public static final String SERIALIZED_NAME_FINISHED_AT = "finishedAt";
   @SerializedName(SERIALIZED_NAME_FINISHED_AT)
   private String finishedAt;
-
-  public static final String SERIALIZED_NAME_ERROR = "error";
-  @SerializedName(SERIALIZED_NAME_ERROR)
-  private GetWorkflowRunNodeItemError error;
 
   public static final String SERIALIZED_NAME_NODE_ID = "nodeId";
   @SerializedName(SERIALIZED_NAME_NODE_ID)
@@ -184,6 +184,29 @@ public class GetWorkflowRunNodeItem {
   }
 
 
+  public GetWorkflowRunNodeItem error(GetWorkflowRunNodeItemError error) {
+    
+    this.error = error;
+    return this;
+  }
+
+   /**
+   * Get error
+   * @return error
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetWorkflowRunNodeItemError getError() {
+    return error;
+  }
+
+
+  public void setError(GetWorkflowRunNodeItemError error) {
+    this.error = error;
+  }
+
+
   public GetWorkflowRunNodeItem startedAt(String startedAt) {
     
     this.startedAt = startedAt;
@@ -227,29 +250,6 @@ public class GetWorkflowRunNodeItem {
 
   public void setFinishedAt(String finishedAt) {
     this.finishedAt = finishedAt;
-  }
-
-
-  public GetWorkflowRunNodeItem error(GetWorkflowRunNodeItemError error) {
-    
-    this.error = error;
-    return this;
-  }
-
-   /**
-   * Get error
-   * @return error
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public GetWorkflowRunNodeItemError getError() {
-    return error;
-  }
-
-
-  public void setError(GetWorkflowRunNodeItemError error) {
-    this.error = error;
   }
 
 
@@ -560,9 +560,9 @@ public class GetWorkflowRunNodeItem {
     }
     GetWorkflowRunNodeItem getWorkflowRunNodeItem = (GetWorkflowRunNodeItem) o;
     return Objects.equals(this.status, getWorkflowRunNodeItem.status) &&
+        Objects.equals(this.error, getWorkflowRunNodeItem.error) &&
         Objects.equals(this.startedAt, getWorkflowRunNodeItem.startedAt) &&
         Objects.equals(this.finishedAt, getWorkflowRunNodeItem.finishedAt) &&
-        Objects.equals(this.error, getWorkflowRunNodeItem.error) &&
         Objects.equals(this.nodeId, getWorkflowRunNodeItem.nodeId) &&
         Objects.equals(this.attempt, getWorkflowRunNodeItem.attempt) &&
         Objects.equals(this.truncated, getWorkflowRunNodeItem.truncated) &&
@@ -583,7 +583,7 @@ public class GetWorkflowRunNodeItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, startedAt, finishedAt, error, nodeId, attempt, truncated, id, seq, nodeType, inputCount, outputCounts, durationMs, input, output, pruned);
+    return Objects.hash(status, error, startedAt, finishedAt, nodeId, attempt, truncated, id, seq, nodeType, inputCount, outputCounts, durationMs, input, output, pruned);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -598,9 +598,9 @@ public class GetWorkflowRunNodeItem {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetWorkflowRunNodeItem {\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    startedAt: ").append(toIndentedString(startedAt)).append("\n");
     sb.append("    finishedAt: ").append(toIndentedString(finishedAt)).append("\n");
-    sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    nodeId: ").append(toIndentedString(nodeId)).append("\n");
     sb.append("    attempt: ").append(toIndentedString(attempt)).append("\n");
     sb.append("    truncated: ").append(toIndentedString(truncated)).append("\n");

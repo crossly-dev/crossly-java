@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,21 +27,45 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.ai.CreateAiCategorizeRequest;
 import net.crossly.model.ai.CreateAiCategorizeResponse;
+import net.crossly.model.ai.CreateAiCopyRequest;
+import net.crossly.model.ai.CreateAiCopyResponse;
+import net.crossly.model.ai.CreateAiEnhanceDescriptionRequest;
 import net.crossly.model.ai.CreateAiEnhanceDescriptionResponse;
+import net.crossly.model.ai.CreateAiEnhanceListingRequest;
 import net.crossly.model.ai.CreateAiEnhanceListingResponse;
+import net.crossly.model.ai.CreateAiEnhanceTitleRequest;
 import net.crossly.model.ai.CreateAiEnhanceTitleResponse;
+import net.crossly.model.ai.CreateAiExtractReceiptRequest;
 import net.crossly.model.ai.CreateAiExtractReceiptResponse;
+import net.crossly.model.ai.CreateAiGenerateListingRequest;
+import net.crossly.model.ai.CreateAiHelpRequest;
 import net.crossly.model.ai.CreateAiHelpResponse;
+import net.crossly.model.ai.CreateAiKeyRequest;
+import net.crossly.model.ai.CreateAiKeyResponse;
+import net.crossly.model.ai.CreateAiKeyTestRequest;
+import net.crossly.model.ai.CreateAiKeyTestResponse;
+import net.crossly.model.ai.CreateAiMagicListingRequest;
 import net.crossly.model.ai.CreateAiMagicListingResponse;
 import net.crossly.model.ai.CreateAiTestKeyResponse;
+import net.crossly.model.listing.CreateListingAiImagePromptRequest;
 import net.crossly.model.listing.CreateListingAiImagePromptResponse;
+import net.crossly.model.listing.CreateListingAiImageRequest;
 import net.crossly.model.listing.CreateListingAiImageResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.ai.GetAiKeyResolutionResponse;
+import net.crossly.model.ai.GetAiKeyResponse;
 import net.crossly.model.ai.GetAiProviderResponse;
+import net.crossly.model.ai.GetAiRoutingResponse;
 import net.crossly.model.ai.GetAiStatusResponse;
 import net.crossly.model.common.SuccessResponse;
+import net.crossly.model.ai.UpdateAiImageConfigRequest;
 import net.crossly.model.ai.UpdateAiImageConfigResponse;
+import net.crossly.model.ai.UpdateAiKeyByIdRequest;
+import net.crossly.model.ai.UpdateAiKeyRequest;
+import net.crossly.model.ai.UpdateAiRoutingRequest;
+import net.crossly.model.ai.UpdateAiRoutingResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -86,24 +110,7 @@ public class AiApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createAiCategorize
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiCategorizeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiCategorizeCall(CreateAiCategorizeRequest createAiCategorizeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -118,7 +125,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiCategorizeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/categorize";
@@ -138,7 +145,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -150,89 +157,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiCategorizeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiCategorizeValidateBeforeCall(CreateAiCategorizeRequest createAiCategorizeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiCategorizeRequest' is set
+        if (createAiCategorizeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiCategorizeRequest' when calling createAiCategorize(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiCategorizeCall(_callback);
+        okhttp3.Call localVarCall = createAiCategorizeCall(createAiCategorizeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Taxonomy guess from a single image URL.
-     * 
-     * @return CreateAiCategorizeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiCategorizeResponse createAiCategorize() throws ApiException {
-        ApiResponse<CreateAiCategorizeResponse> localVarResp = createAiCategorizeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Taxonomy guess from a single image URL.
-     * 
-     * @return ApiResponse&lt;CreateAiCategorizeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiCategorizeResponse> createAiCategorizeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiCategorizeValidateBeforeCall(null);
+    private ApiResponse<CreateAiCategorizeResponse> createAiCategorizeWithHttpInfo(CreateAiCategorizeRequest createAiCategorizeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiCategorizeValidateBeforeCall(createAiCategorizeRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiCategorizeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Taxonomy guess from a single image URL. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiCategorizeAsync(final ApiCallback<CreateAiCategorizeResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiCategorizeAsync(CreateAiCategorizeRequest createAiCategorizeRequest, final ApiCallback<CreateAiCategorizeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiCategorizeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiCategorizeValidateBeforeCall(createAiCategorizeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiCategorizeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiCategorizeRequest {
+        private final CreateAiCategorizeRequest createAiCategorizeRequest;
+
+        private APIcreateAiCategorizeRequest(CreateAiCategorizeRequest createAiCategorizeRequest) {
+            this.createAiCategorizeRequest = createAiCategorizeRequest;
+        }
+
+        /**
+         * Build call for createAiCategorize
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiCategorizeCall(createAiCategorizeRequest, _callback);
+        }
+
+        /**
+         * Execute createAiCategorize request
+         * @return CreateAiCategorizeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiCategorizeResponse execute() throws ApiException {
+            ApiResponse<CreateAiCategorizeResponse> localVarResp = createAiCategorizeWithHttpInfo(createAiCategorizeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiCategorize request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiCategorizeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiCategorizeResponse> executeWithHttpInfo() throws ApiException {
+            return createAiCategorizeWithHttpInfo(createAiCategorizeRequest);
+        }
+
+        /**
+         * Execute createAiCategorize request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiCategorizeResponse> _callback) throws ApiException {
+            return createAiCategorizeAsync(createAiCategorizeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiCategorizeFromImage
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Taxonomy guess from a single image URL.
+     * 
+     * @param createAiCategorizeRequest  (required)
+     * @return APIcreateAiCategorizeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -245,7 +293,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiCategorizeFromImageCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiCategorizeRequest createAiCategorize(CreateAiCategorizeRequest createAiCategorizeRequest) {
+        return new APIcreateAiCategorizeRequest(createAiCategorizeRequest);
+    }
+    private okhttp3.Call createAiCategorizeFromImageCall(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -260,7 +311,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiExtractReceiptRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/categorize-from-image";
@@ -280,7 +331,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -292,89 +343,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiCategorizeFromImageValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiCategorizeFromImageValidateBeforeCall(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiExtractReceiptRequest' is set
+        if (createAiExtractReceiptRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiExtractReceiptRequest' when calling createAiCategorizeFromImage(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiCategorizeFromImageCall(_callback);
+        okhttp3.Call localVarCall = createAiCategorizeFromImageCall(createAiExtractReceiptRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Taxonomy guess from a single base64 image.
-     * 
-     * @return CreateAiCategorizeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiCategorizeResponse createAiCategorizeFromImage() throws ApiException {
-        ApiResponse<CreateAiCategorizeResponse> localVarResp = createAiCategorizeFromImageWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Taxonomy guess from a single base64 image.
-     * 
-     * @return ApiResponse&lt;CreateAiCategorizeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiCategorizeResponse> createAiCategorizeFromImageWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiCategorizeFromImageValidateBeforeCall(null);
+    private ApiResponse<CreateAiCategorizeResponse> createAiCategorizeFromImageWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiCategorizeFromImageValidateBeforeCall(createAiExtractReceiptRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiCategorizeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Taxonomy guess from a single base64 image. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiCategorizeFromImageAsync(final ApiCallback<CreateAiCategorizeResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiCategorizeFromImageAsync(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, final ApiCallback<CreateAiCategorizeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiCategorizeFromImageValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiCategorizeFromImageValidateBeforeCall(createAiExtractReceiptRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiCategorizeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiCategorizeFromImageRequest {
+        private final CreateAiExtractReceiptRequest createAiExtractReceiptRequest;
+
+        private APIcreateAiCategorizeFromImageRequest(CreateAiExtractReceiptRequest createAiExtractReceiptRequest) {
+            this.createAiExtractReceiptRequest = createAiExtractReceiptRequest;
+        }
+
+        /**
+         * Build call for createAiCategorizeFromImage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiCategorizeFromImageCall(createAiExtractReceiptRequest, _callback);
+        }
+
+        /**
+         * Execute createAiCategorizeFromImage request
+         * @return CreateAiCategorizeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiCategorizeResponse execute() throws ApiException {
+            ApiResponse<CreateAiCategorizeResponse> localVarResp = createAiCategorizeFromImageWithHttpInfo(createAiExtractReceiptRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiCategorizeFromImage request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiCategorizeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiCategorizeResponse> executeWithHttpInfo() throws ApiException {
+            return createAiCategorizeFromImageWithHttpInfo(createAiExtractReceiptRequest);
+        }
+
+        /**
+         * Execute createAiCategorizeFromImage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiCategorizeResponse> _callback) throws ApiException {
+            return createAiCategorizeFromImageAsync(createAiExtractReceiptRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiEnhanceDescription
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Taxonomy guess from a single base64 image.
+     * 
+     * @param createAiExtractReceiptRequest  (required)
+     * @return APIcreateAiCategorizeFromImageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -387,7 +479,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiEnhanceDescriptionCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiCategorizeFromImageRequest createAiCategorizeFromImage(CreateAiExtractReceiptRequest createAiExtractReceiptRequest) {
+        return new APIcreateAiCategorizeFromImageRequest(createAiExtractReceiptRequest);
+    }
+    private okhttp3.Call createAiCopyCall(CreateAiCopyRequest createAiCopyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -402,7 +497,196 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiCopyRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/copy";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAiCopyValidateBeforeCall(CreateAiCopyRequest createAiCopyRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createAiCopyCall(createAiCopyRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAiCopyResponse> createAiCopyWithHttpInfo(CreateAiCopyRequest createAiCopyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiCopyValidateBeforeCall(createAiCopyRequest, null);
+        Type localVarReturnType = new TypeToken<CreateAiCopyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAiCopyAsync(CreateAiCopyRequest createAiCopyRequest, final ApiCallback<CreateAiCopyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAiCopyValidateBeforeCall(createAiCopyRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateAiCopyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAiCopyRequest {
+        private CreateAiCopyRequest createAiCopyRequest;
+
+        private APIcreateAiCopyRequest() {
+        }
+
+        /**
+         * Set createAiCopyRequest
+         * @param createAiCopyRequest  (optional)
+         * @return APIcreateAiCopyRequest
+         */
+        public APIcreateAiCopyRequest createAiCopyRequest(CreateAiCopyRequest createAiCopyRequest) {
+            this.createAiCopyRequest = createAiCopyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createAiCopy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiCopyCall(createAiCopyRequest, _callback);
+        }
+
+        /**
+         * Execute createAiCopy request
+         * @return CreateAiCopyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiCopyResponse execute() throws ApiException {
+            ApiResponse<CreateAiCopyResponse> localVarResp = createAiCopyWithHttpInfo(createAiCopyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiCopy request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiCopyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiCopyResponse> executeWithHttpInfo() throws ApiException {
+            return createAiCopyWithHttpInfo(createAiCopyRequest);
+        }
+
+        /**
+         * Execute createAiCopy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiCopyResponse> _callback) throws ApiException {
+            return createAiCopyAsync(createAiCopyRequest, _callback);
+        }
+    }
+
+    /**
+     * Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+     * 
+     * @return APIcreateAiCopyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateAiCopyRequest createAiCopy() {
+        return new APIcreateAiCopyRequest();
+    }
+    private okhttp3.Call createAiEnhanceDescriptionCall(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAiEnhanceDescriptionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/enhance-description";
@@ -422,7 +706,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -434,89 +718,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiEnhanceDescriptionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiEnhanceDescriptionValidateBeforeCall(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiEnhanceDescriptionRequest' is set
+        if (createAiEnhanceDescriptionRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiEnhanceDescriptionRequest' when calling createAiEnhanceDescription(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiEnhanceDescriptionCall(_callback);
+        okhttp3.Call localVarCall = createAiEnhanceDescriptionCall(createAiEnhanceDescriptionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * SEO-rewrite a listing description.
-     * 
-     * @return CreateAiEnhanceDescriptionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiEnhanceDescriptionResponse createAiEnhanceDescription() throws ApiException {
-        ApiResponse<CreateAiEnhanceDescriptionResponse> localVarResp = createAiEnhanceDescriptionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * SEO-rewrite a listing description.
-     * 
-     * @return ApiResponse&lt;CreateAiEnhanceDescriptionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiEnhanceDescriptionResponse> createAiEnhanceDescriptionWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiEnhanceDescriptionValidateBeforeCall(null);
+    private ApiResponse<CreateAiEnhanceDescriptionResponse> createAiEnhanceDescriptionWithHttpInfo(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiEnhanceDescriptionValidateBeforeCall(createAiEnhanceDescriptionRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiEnhanceDescriptionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * SEO-rewrite a listing description. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiEnhanceDescriptionAsync(final ApiCallback<CreateAiEnhanceDescriptionResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiEnhanceDescriptionAsync(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest, final ApiCallback<CreateAiEnhanceDescriptionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiEnhanceDescriptionValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiEnhanceDescriptionValidateBeforeCall(createAiEnhanceDescriptionRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiEnhanceDescriptionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiEnhanceDescriptionRequest {
+        private final CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest;
+
+        private APIcreateAiEnhanceDescriptionRequest(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest) {
+            this.createAiEnhanceDescriptionRequest = createAiEnhanceDescriptionRequest;
+        }
+
+        /**
+         * Build call for createAiEnhanceDescription
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiEnhanceDescriptionCall(createAiEnhanceDescriptionRequest, _callback);
+        }
+
+        /**
+         * Execute createAiEnhanceDescription request
+         * @return CreateAiEnhanceDescriptionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiEnhanceDescriptionResponse execute() throws ApiException {
+            ApiResponse<CreateAiEnhanceDescriptionResponse> localVarResp = createAiEnhanceDescriptionWithHttpInfo(createAiEnhanceDescriptionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiEnhanceDescription request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiEnhanceDescriptionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiEnhanceDescriptionResponse> executeWithHttpInfo() throws ApiException {
+            return createAiEnhanceDescriptionWithHttpInfo(createAiEnhanceDescriptionRequest);
+        }
+
+        /**
+         * Execute createAiEnhanceDescription request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiEnhanceDescriptionResponse> _callback) throws ApiException {
+            return createAiEnhanceDescriptionAsync(createAiEnhanceDescriptionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiEnhanceListing
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * SEO-rewrite a listing description.
+     * 
+     * @param createAiEnhanceDescriptionRequest  (required)
+     * @return APIcreateAiEnhanceDescriptionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -529,7 +854,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiEnhanceListingCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiEnhanceDescriptionRequest createAiEnhanceDescription(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest) {
+        return new APIcreateAiEnhanceDescriptionRequest(createAiEnhanceDescriptionRequest);
+    }
+    private okhttp3.Call createAiEnhanceListingCall(CreateAiEnhanceListingRequest createAiEnhanceListingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -544,7 +872,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiEnhanceListingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/enhance-listing";
@@ -564,7 +892,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -576,89 +904,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiEnhanceListingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiEnhanceListingValidateBeforeCall(CreateAiEnhanceListingRequest createAiEnhanceListingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiEnhanceListingRequest' is set
+        if (createAiEnhanceListingRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiEnhanceListingRequest' when calling createAiEnhanceListing(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiEnhanceListingCall(_callback);
+        okhttp3.Call localVarCall = createAiEnhanceListingCall(createAiEnhanceListingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rewrite title + description + tags in one call.
-     * 
-     * @return CreateAiEnhanceListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiEnhanceListingResponse createAiEnhanceListing() throws ApiException {
-        ApiResponse<CreateAiEnhanceListingResponse> localVarResp = createAiEnhanceListingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rewrite title + description + tags in one call.
-     * 
-     * @return ApiResponse&lt;CreateAiEnhanceListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiEnhanceListingResponse> createAiEnhanceListingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiEnhanceListingValidateBeforeCall(null);
+    private ApiResponse<CreateAiEnhanceListingResponse> createAiEnhanceListingWithHttpInfo(CreateAiEnhanceListingRequest createAiEnhanceListingRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiEnhanceListingValidateBeforeCall(createAiEnhanceListingRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiEnhanceListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Rewrite title + description + tags in one call. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiEnhanceListingAsync(final ApiCallback<CreateAiEnhanceListingResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiEnhanceListingAsync(CreateAiEnhanceListingRequest createAiEnhanceListingRequest, final ApiCallback<CreateAiEnhanceListingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiEnhanceListingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiEnhanceListingValidateBeforeCall(createAiEnhanceListingRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiEnhanceListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiEnhanceListingRequest {
+        private final CreateAiEnhanceListingRequest createAiEnhanceListingRequest;
+
+        private APIcreateAiEnhanceListingRequest(CreateAiEnhanceListingRequest createAiEnhanceListingRequest) {
+            this.createAiEnhanceListingRequest = createAiEnhanceListingRequest;
+        }
+
+        /**
+         * Build call for createAiEnhanceListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiEnhanceListingCall(createAiEnhanceListingRequest, _callback);
+        }
+
+        /**
+         * Execute createAiEnhanceListing request
+         * @return CreateAiEnhanceListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiEnhanceListingResponse execute() throws ApiException {
+            ApiResponse<CreateAiEnhanceListingResponse> localVarResp = createAiEnhanceListingWithHttpInfo(createAiEnhanceListingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiEnhanceListing request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiEnhanceListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiEnhanceListingResponse> executeWithHttpInfo() throws ApiException {
+            return createAiEnhanceListingWithHttpInfo(createAiEnhanceListingRequest);
+        }
+
+        /**
+         * Execute createAiEnhanceListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiEnhanceListingResponse> _callback) throws ApiException {
+            return createAiEnhanceListingAsync(createAiEnhanceListingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiEnhanceTitle
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Rewrite title + description + tags in one call.
+     * 
+     * @param createAiEnhanceListingRequest  (required)
+     * @return APIcreateAiEnhanceListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -671,7 +1040,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiEnhanceTitleCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiEnhanceListingRequest createAiEnhanceListing(CreateAiEnhanceListingRequest createAiEnhanceListingRequest) {
+        return new APIcreateAiEnhanceListingRequest(createAiEnhanceListingRequest);
+    }
+    private okhttp3.Call createAiEnhanceTitleCall(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -686,7 +1058,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiEnhanceTitleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/enhance-title";
@@ -706,7 +1078,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -718,89 +1090,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiEnhanceTitleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiEnhanceTitleValidateBeforeCall(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiEnhanceTitleRequest' is set
+        if (createAiEnhanceTitleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiEnhanceTitleRequest' when calling createAiEnhanceTitle(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiEnhanceTitleCall(_callback);
+        okhttp3.Call localVarCall = createAiEnhanceTitleCall(createAiEnhanceTitleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * SEO-rewrite a listing title.
-     * 
-     * @return CreateAiEnhanceTitleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiEnhanceTitleResponse createAiEnhanceTitle() throws ApiException {
-        ApiResponse<CreateAiEnhanceTitleResponse> localVarResp = createAiEnhanceTitleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * SEO-rewrite a listing title.
-     * 
-     * @return ApiResponse&lt;CreateAiEnhanceTitleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiEnhanceTitleResponse> createAiEnhanceTitleWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiEnhanceTitleValidateBeforeCall(null);
+    private ApiResponse<CreateAiEnhanceTitleResponse> createAiEnhanceTitleWithHttpInfo(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiEnhanceTitleValidateBeforeCall(createAiEnhanceTitleRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiEnhanceTitleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * SEO-rewrite a listing title. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiEnhanceTitleAsync(final ApiCallback<CreateAiEnhanceTitleResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiEnhanceTitleAsync(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest, final ApiCallback<CreateAiEnhanceTitleResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiEnhanceTitleValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiEnhanceTitleValidateBeforeCall(createAiEnhanceTitleRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiEnhanceTitleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiEnhanceTitleRequest {
+        private final CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest;
+
+        private APIcreateAiEnhanceTitleRequest(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest) {
+            this.createAiEnhanceTitleRequest = createAiEnhanceTitleRequest;
+        }
+
+        /**
+         * Build call for createAiEnhanceTitle
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiEnhanceTitleCall(createAiEnhanceTitleRequest, _callback);
+        }
+
+        /**
+         * Execute createAiEnhanceTitle request
+         * @return CreateAiEnhanceTitleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiEnhanceTitleResponse execute() throws ApiException {
+            ApiResponse<CreateAiEnhanceTitleResponse> localVarResp = createAiEnhanceTitleWithHttpInfo(createAiEnhanceTitleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiEnhanceTitle request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiEnhanceTitleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiEnhanceTitleResponse> executeWithHttpInfo() throws ApiException {
+            return createAiEnhanceTitleWithHttpInfo(createAiEnhanceTitleRequest);
+        }
+
+        /**
+         * Execute createAiEnhanceTitle request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiEnhanceTitleResponse> _callback) throws ApiException {
+            return createAiEnhanceTitleAsync(createAiEnhanceTitleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiExtractReceipt
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * SEO-rewrite a listing title.
+     * 
+     * @param createAiEnhanceTitleRequest  (required)
+     * @return APIcreateAiEnhanceTitleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -813,7 +1226,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiExtractReceiptCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiEnhanceTitleRequest createAiEnhanceTitle(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest) {
+        return new APIcreateAiEnhanceTitleRequest(createAiEnhanceTitleRequest);
+    }
+    private okhttp3.Call createAiExtractReceiptCall(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -828,7 +1244,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiExtractReceiptRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/extract-receipt";
@@ -848,7 +1264,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -860,89 +1276,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiExtractReceiptValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiExtractReceiptValidateBeforeCall(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiExtractReceiptRequest' is set
+        if (createAiExtractReceiptRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiExtractReceiptRequest' when calling createAiExtractReceipt(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiExtractReceiptCall(_callback);
+        okhttp3.Call localVarCall = createAiExtractReceiptCall(createAiExtractReceiptRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Structured data extraction from a receipt photo.
-     * 
-     * @return CreateAiExtractReceiptResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiExtractReceiptResponse createAiExtractReceipt() throws ApiException {
-        ApiResponse<CreateAiExtractReceiptResponse> localVarResp = createAiExtractReceiptWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Structured data extraction from a receipt photo.
-     * 
-     * @return ApiResponse&lt;CreateAiExtractReceiptResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiExtractReceiptResponse> createAiExtractReceiptWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiExtractReceiptValidateBeforeCall(null);
+    private ApiResponse<CreateAiExtractReceiptResponse> createAiExtractReceiptWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiExtractReceiptValidateBeforeCall(createAiExtractReceiptRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiExtractReceiptResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Structured data extraction from a receipt photo. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiExtractReceiptAsync(final ApiCallback<CreateAiExtractReceiptResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiExtractReceiptAsync(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, final ApiCallback<CreateAiExtractReceiptResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiExtractReceiptValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiExtractReceiptValidateBeforeCall(createAiExtractReceiptRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiExtractReceiptResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiExtractReceiptRequest {
+        private final CreateAiExtractReceiptRequest createAiExtractReceiptRequest;
+
+        private APIcreateAiExtractReceiptRequest(CreateAiExtractReceiptRequest createAiExtractReceiptRequest) {
+            this.createAiExtractReceiptRequest = createAiExtractReceiptRequest;
+        }
+
+        /**
+         * Build call for createAiExtractReceipt
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiExtractReceiptCall(createAiExtractReceiptRequest, _callback);
+        }
+
+        /**
+         * Execute createAiExtractReceipt request
+         * @return CreateAiExtractReceiptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiExtractReceiptResponse execute() throws ApiException {
+            ApiResponse<CreateAiExtractReceiptResponse> localVarResp = createAiExtractReceiptWithHttpInfo(createAiExtractReceiptRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiExtractReceipt request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiExtractReceiptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiExtractReceiptResponse> executeWithHttpInfo() throws ApiException {
+            return createAiExtractReceiptWithHttpInfo(createAiExtractReceiptRequest);
+        }
+
+        /**
+         * Execute createAiExtractReceipt request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiExtractReceiptResponse> _callback) throws ApiException {
+            return createAiExtractReceiptAsync(createAiExtractReceiptRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiGenerateListing
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Structured data extraction from a receipt photo.
+     * 
+     * @param createAiExtractReceiptRequest  (required)
+     * @return APIcreateAiExtractReceiptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -955,7 +1412,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiGenerateListingCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiExtractReceiptRequest createAiExtractReceipt(CreateAiExtractReceiptRequest createAiExtractReceiptRequest) {
+        return new APIcreateAiExtractReceiptRequest(createAiExtractReceiptRequest);
+    }
+    private okhttp3.Call createAiGenerateListingCall(CreateAiGenerateListingRequest createAiGenerateListingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -970,7 +1430,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiGenerateListingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/generate-listing";
@@ -990,7 +1450,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1002,89 +1462,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiGenerateListingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiGenerateListingValidateBeforeCall(CreateAiGenerateListingRequest createAiGenerateListingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiGenerateListingRequest' is set
+        if (createAiGenerateListingRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiGenerateListingRequest' when calling createAiGenerateListing(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiGenerateListingCall(_callback);
+        okhttp3.Call localVarCall = createAiGenerateListingCall(createAiGenerateListingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Generate full listing fields from up to 4 image URLs.
-     * 
-     * @return CreateAiMagicListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiMagicListingResponse createAiGenerateListing() throws ApiException {
-        ApiResponse<CreateAiMagicListingResponse> localVarResp = createAiGenerateListingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Generate full listing fields from up to 4 image URLs.
-     * 
-     * @return ApiResponse&lt;CreateAiMagicListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiMagicListingResponse> createAiGenerateListingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiGenerateListingValidateBeforeCall(null);
+    private ApiResponse<CreateAiMagicListingResponse> createAiGenerateListingWithHttpInfo(CreateAiGenerateListingRequest createAiGenerateListingRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiGenerateListingValidateBeforeCall(createAiGenerateListingRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiMagicListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Generate full listing fields from up to 4 image URLs. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiGenerateListingAsync(final ApiCallback<CreateAiMagicListingResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiGenerateListingAsync(CreateAiGenerateListingRequest createAiGenerateListingRequest, final ApiCallback<CreateAiMagicListingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiGenerateListingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiGenerateListingValidateBeforeCall(createAiGenerateListingRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiMagicListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiGenerateListingRequest {
+        private final CreateAiGenerateListingRequest createAiGenerateListingRequest;
+
+        private APIcreateAiGenerateListingRequest(CreateAiGenerateListingRequest createAiGenerateListingRequest) {
+            this.createAiGenerateListingRequest = createAiGenerateListingRequest;
+        }
+
+        /**
+         * Build call for createAiGenerateListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiGenerateListingCall(createAiGenerateListingRequest, _callback);
+        }
+
+        /**
+         * Execute createAiGenerateListing request
+         * @return CreateAiMagicListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiMagicListingResponse execute() throws ApiException {
+            ApiResponse<CreateAiMagicListingResponse> localVarResp = createAiGenerateListingWithHttpInfo(createAiGenerateListingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiGenerateListing request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiMagicListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiMagicListingResponse> executeWithHttpInfo() throws ApiException {
+            return createAiGenerateListingWithHttpInfo(createAiGenerateListingRequest);
+        }
+
+        /**
+         * Execute createAiGenerateListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiMagicListingResponse> _callback) throws ApiException {
+            return createAiGenerateListingAsync(createAiGenerateListingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiHelp
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Generate full listing fields from up to 4 image URLs.
+     * 
+     * @param createAiGenerateListingRequest  (required)
+     * @return APIcreateAiGenerateListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1097,7 +1598,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiHelpCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiGenerateListingRequest createAiGenerateListing(CreateAiGenerateListingRequest createAiGenerateListingRequest) {
+        return new APIcreateAiGenerateListingRequest(createAiGenerateListingRequest);
+    }
+    private okhttp3.Call createAiHelpCall(CreateAiHelpRequest createAiHelpRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1112,7 +1616,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAiHelpRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/help";
@@ -1132,7 +1636,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1144,89 +1648,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiHelpValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiHelpValidateBeforeCall(CreateAiHelpRequest createAiHelpRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiHelpRequest' is set
+        if (createAiHelpRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiHelpRequest' when calling createAiHelp(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiHelpCall(_callback);
+        okhttp3.Call localVarCall = createAiHelpCall(createAiHelpRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * In-app help Q&amp;A grounded in supplied docs.
-     * 
-     * @return CreateAiHelpResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiHelpResponse createAiHelp() throws ApiException {
-        ApiResponse<CreateAiHelpResponse> localVarResp = createAiHelpWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * In-app help Q&amp;A grounded in supplied docs.
-     * 
-     * @return ApiResponse&lt;CreateAiHelpResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiHelpResponse> createAiHelpWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiHelpValidateBeforeCall(null);
+    private ApiResponse<CreateAiHelpResponse> createAiHelpWithHttpInfo(CreateAiHelpRequest createAiHelpRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiHelpValidateBeforeCall(createAiHelpRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiHelpResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * In-app help Q&amp;A grounded in supplied docs. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiHelpAsync(final ApiCallback<CreateAiHelpResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiHelpAsync(CreateAiHelpRequest createAiHelpRequest, final ApiCallback<CreateAiHelpResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiHelpValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiHelpValidateBeforeCall(createAiHelpRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiHelpResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiHelpRequest {
+        private final CreateAiHelpRequest createAiHelpRequest;
+
+        private APIcreateAiHelpRequest(CreateAiHelpRequest createAiHelpRequest) {
+            this.createAiHelpRequest = createAiHelpRequest;
+        }
+
+        /**
+         * Build call for createAiHelp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiHelpCall(createAiHelpRequest, _callback);
+        }
+
+        /**
+         * Execute createAiHelp request
+         * @return CreateAiHelpResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiHelpResponse execute() throws ApiException {
+            ApiResponse<CreateAiHelpResponse> localVarResp = createAiHelpWithHttpInfo(createAiHelpRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiHelp request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiHelpResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiHelpResponse> executeWithHttpInfo() throws ApiException {
+            return createAiHelpWithHttpInfo(createAiHelpRequest);
+        }
+
+        /**
+         * Execute createAiHelp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiHelpResponse> _callback) throws ApiException {
+            return createAiHelpAsync(createAiHelpRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiMagicListing
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * In-app help Q&amp;A grounded in supplied docs.
+     * 
+     * @param createAiHelpRequest  (required)
+     * @return APIcreateAiHelpRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1239,7 +1784,388 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiMagicListingCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiHelpRequest createAiHelp(CreateAiHelpRequest createAiHelpRequest) {
+        return new APIcreateAiHelpRequest(createAiHelpRequest);
+    }
+    private okhttp3.Call createAiKeyCall(CreateAiKeyRequest createAiKeyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAiKeyRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/keys";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAiKeyValidateBeforeCall(CreateAiKeyRequest createAiKeyRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createAiKeyCall(createAiKeyRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAiKeyResponse> createAiKeyWithHttpInfo(CreateAiKeyRequest createAiKeyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiKeyValidateBeforeCall(createAiKeyRequest, null);
+        Type localVarReturnType = new TypeToken<CreateAiKeyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAiKeyAsync(CreateAiKeyRequest createAiKeyRequest, final ApiCallback<CreateAiKeyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAiKeyValidateBeforeCall(createAiKeyRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateAiKeyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAiKeyRequest {
+        private CreateAiKeyRequest createAiKeyRequest;
+
+        private APIcreateAiKeyRequest() {
+        }
+
+        /**
+         * Set createAiKeyRequest
+         * @param createAiKeyRequest  (optional)
+         * @return APIcreateAiKeyRequest
+         */
+        public APIcreateAiKeyRequest createAiKeyRequest(CreateAiKeyRequest createAiKeyRequest) {
+            this.createAiKeyRequest = createAiKeyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createAiKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiKeyCall(createAiKeyRequest, _callback);
+        }
+
+        /**
+         * Execute createAiKey request
+         * @return CreateAiKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiKeyResponse execute() throws ApiException {
+            ApiResponse<CreateAiKeyResponse> localVarResp = createAiKeyWithHttpInfo(createAiKeyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiKey request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiKeyResponse> executeWithHttpInfo() throws ApiException {
+            return createAiKeyWithHttpInfo(createAiKeyRequest);
+        }
+
+        /**
+         * Execute createAiKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiKeyResponse> _callback) throws ApiException {
+            return createAiKeyAsync(createAiKeyRequest, _callback);
+        }
+    }
+
+    /**
+     * Connect an AI provider key to the store, with scopes and priority.
+     * 
+     * @return APIcreateAiKeyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateAiKeyRequest createAiKey() {
+        return new APIcreateAiKeyRequest();
+    }
+    private okhttp3.Call createAiKeyTestCall(CreateAiKeyTestRequest createAiKeyTestRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAiKeyTestRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/keys/test";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAiKeyTestValidateBeforeCall(CreateAiKeyTestRequest createAiKeyTestRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createAiKeyTestCall(createAiKeyTestRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAiKeyTestResponse> createAiKeyTestWithHttpInfo(CreateAiKeyTestRequest createAiKeyTestRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiKeyTestValidateBeforeCall(createAiKeyTestRequest, null);
+        Type localVarReturnType = new TypeToken<CreateAiKeyTestResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAiKeyTestAsync(CreateAiKeyTestRequest createAiKeyTestRequest, final ApiCallback<CreateAiKeyTestResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAiKeyTestValidateBeforeCall(createAiKeyTestRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateAiKeyTestResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAiKeyTestRequest {
+        private CreateAiKeyTestRequest createAiKeyTestRequest;
+
+        private APIcreateAiKeyTestRequest() {
+        }
+
+        /**
+         * Set createAiKeyTestRequest
+         * @param createAiKeyTestRequest  (optional)
+         * @return APIcreateAiKeyTestRequest
+         */
+        public APIcreateAiKeyTestRequest createAiKeyTestRequest(CreateAiKeyTestRequest createAiKeyTestRequest) {
+            this.createAiKeyTestRequest = createAiKeyTestRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createAiKeyTest
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiKeyTestCall(createAiKeyTestRequest, _callback);
+        }
+
+        /**
+         * Execute createAiKeyTest request
+         * @return CreateAiKeyTestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiKeyTestResponse execute() throws ApiException {
+            ApiResponse<CreateAiKeyTestResponse> localVarResp = createAiKeyTestWithHttpInfo(createAiKeyTestRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiKeyTest request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiKeyTestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiKeyTestResponse> executeWithHttpInfo() throws ApiException {
+            return createAiKeyTestWithHttpInfo(createAiKeyTestRequest);
+        }
+
+        /**
+         * Execute createAiKeyTest request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiKeyTestResponse> _callback) throws ApiException {
+            return createAiKeyTestAsync(createAiKeyTestRequest, _callback);
+        }
+    }
+
+    /**
+     * Test an AI provider key before saving it.
+     * 
+     * @return APIcreateAiKeyTestRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateAiKeyTestRequest createAiKeyTest() {
+        return new APIcreateAiKeyTestRequest();
+    }
+    private okhttp3.Call createAiKeyTestByIdCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1255,6 +2181,193 @@ public class AiApi {
         }
 
         Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/keys/{id}/test"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAiKeyTestByIdValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createAiKeyTestById(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createAiKeyTestByIdCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAiKeyTestResponse> createAiKeyTestByIdWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = createAiKeyTestByIdValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateAiKeyTestResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAiKeyTestByIdAsync(String id, final ApiCallback<CreateAiKeyTestResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAiKeyTestByIdValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateAiKeyTestResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAiKeyTestByIdRequest {
+        private final String id;
+
+        private APIcreateAiKeyTestByIdRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createAiKeyTestById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiKeyTestByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute createAiKeyTestById request
+         * @return CreateAiKeyTestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiKeyTestResponse execute() throws ApiException {
+            ApiResponse<CreateAiKeyTestResponse> localVarResp = createAiKeyTestByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiKeyTestById request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiKeyTestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiKeyTestResponse> executeWithHttpInfo() throws ApiException {
+            return createAiKeyTestByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createAiKeyTestById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiKeyTestResponse> _callback) throws ApiException {
+            return createAiKeyTestByIdAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Re-test a saved AI key.
+     * 
+     * @param id  (required)
+     * @return APIcreateAiKeyTestByIdRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateAiKeyTestByIdRequest createAiKeyTestById(String id) {
+        return new APIcreateAiKeyTestByIdRequest(id);
+    }
+    private okhttp3.Call createAiMagicListingCall(CreateAiMagicListingRequest createAiMagicListingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAiMagicListingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/magic-listing";
@@ -1274,7 +2387,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1286,89 +2399,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiMagicListingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiMagicListingValidateBeforeCall(CreateAiMagicListingRequest createAiMagicListingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAiMagicListingRequest' is set
+        if (createAiMagicListingRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAiMagicListingRequest' when calling createAiMagicListing(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiMagicListingCall(_callback);
+        okhttp3.Call localVarCall = createAiMagicListingCall(createAiMagicListingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Generate full listing fields from base64 photos.
-     * 
-     * @return CreateAiMagicListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiMagicListingResponse createAiMagicListing() throws ApiException {
-        ApiResponse<CreateAiMagicListingResponse> localVarResp = createAiMagicListingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Generate full listing fields from base64 photos.
-     * 
-     * @return ApiResponse&lt;CreateAiMagicListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiMagicListingResponse> createAiMagicListingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiMagicListingValidateBeforeCall(null);
+    private ApiResponse<CreateAiMagicListingResponse> createAiMagicListingWithHttpInfo(CreateAiMagicListingRequest createAiMagicListingRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiMagicListingValidateBeforeCall(createAiMagicListingRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiMagicListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Generate full listing fields from base64 photos. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiMagicListingAsync(final ApiCallback<CreateAiMagicListingResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiMagicListingAsync(CreateAiMagicListingRequest createAiMagicListingRequest, final ApiCallback<CreateAiMagicListingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiMagicListingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiMagicListingValidateBeforeCall(createAiMagicListingRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiMagicListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiMagicListingRequest {
+        private final CreateAiMagicListingRequest createAiMagicListingRequest;
+
+        private APIcreateAiMagicListingRequest(CreateAiMagicListingRequest createAiMagicListingRequest) {
+            this.createAiMagicListingRequest = createAiMagicListingRequest;
+        }
+
+        /**
+         * Build call for createAiMagicListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiMagicListingCall(createAiMagicListingRequest, _callback);
+        }
+
+        /**
+         * Execute createAiMagicListing request
+         * @return CreateAiMagicListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiMagicListingResponse execute() throws ApiException {
+            ApiResponse<CreateAiMagicListingResponse> localVarResp = createAiMagicListingWithHttpInfo(createAiMagicListingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiMagicListing request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiMagicListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiMagicListingResponse> executeWithHttpInfo() throws ApiException {
+            return createAiMagicListingWithHttpInfo(createAiMagicListingRequest);
+        }
+
+        /**
+         * Execute createAiMagicListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiMagicListingResponse> _callback) throws ApiException {
+            return createAiMagicListingAsync(createAiMagicListingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAiTestKey
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Generate full listing fields from base64 photos.
+     * 
+     * @param createAiMagicListingRequest  (required)
+     * @return APIcreateAiMagicListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1381,7 +2535,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAiTestKeyCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiMagicListingRequest createAiMagicListing(CreateAiMagicListingRequest createAiMagicListingRequest) {
+        return new APIcreateAiMagicListingRequest(createAiMagicListingRequest);
+    }
+    private okhttp3.Call createAiTestKeyCall(UpdateAiKeyRequest updateAiKeyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1396,7 +2553,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateAiKeyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/test-key";
@@ -1416,7 +2573,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1428,89 +2585,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAiTestKeyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAiTestKeyValidateBeforeCall(UpdateAiKeyRequest updateAiKeyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateAiKeyRequest' is set
+        if (updateAiKeyRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateAiKeyRequest' when calling createAiTestKey(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAiTestKeyCall(_callback);
+        okhttp3.Call localVarCall = createAiTestKeyCall(updateAiKeyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Live-ping a candidate BYO-key.
-     * 
-     * @return CreateAiTestKeyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAiTestKeyResponse createAiTestKey() throws ApiException {
-        ApiResponse<CreateAiTestKeyResponse> localVarResp = createAiTestKeyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Live-ping a candidate BYO-key.
-     * 
-     * @return ApiResponse&lt;CreateAiTestKeyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAiTestKeyResponse> createAiTestKeyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAiTestKeyValidateBeforeCall(null);
+    private ApiResponse<CreateAiTestKeyResponse> createAiTestKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAiTestKeyValidateBeforeCall(updateAiKeyRequest, null);
         Type localVarReturnType = new TypeToken<CreateAiTestKeyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Live-ping a candidate BYO-key. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAiTestKeyAsync(final ApiCallback<CreateAiTestKeyResponse> _callback) throws ApiException {
+    private okhttp3.Call createAiTestKeyAsync(UpdateAiKeyRequest updateAiKeyRequest, final ApiCallback<CreateAiTestKeyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAiTestKeyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAiTestKeyValidateBeforeCall(updateAiKeyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAiTestKeyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAiTestKeyRequest {
+        private final UpdateAiKeyRequest updateAiKeyRequest;
+
+        private APIcreateAiTestKeyRequest(UpdateAiKeyRequest updateAiKeyRequest) {
+            this.updateAiKeyRequest = updateAiKeyRequest;
+        }
+
+        /**
+         * Build call for createAiTestKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAiTestKeyCall(updateAiKeyRequest, _callback);
+        }
+
+        /**
+         * Execute createAiTestKey request
+         * @return CreateAiTestKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiTestKeyResponse execute() throws ApiException {
+            ApiResponse<CreateAiTestKeyResponse> localVarResp = createAiTestKeyWithHttpInfo(updateAiKeyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAiTestKey request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiTestKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiTestKeyResponse> executeWithHttpInfo() throws ApiException {
+            return createAiTestKeyWithHttpInfo(updateAiKeyRequest);
+        }
+
+        /**
+         * Execute createAiTestKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiTestKeyResponse> _callback) throws ApiException {
+            return createAiTestKeyAsync(updateAiKeyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingAiImage
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Live-ping a candidate BYO-key.
+     * 
+     * @param updateAiKeyRequest  (required)
+     * @return APIcreateAiTestKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1523,7 +2721,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingAiImageCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAiTestKeyRequest createAiTestKey(UpdateAiKeyRequest updateAiKeyRequest) {
+        return new APIcreateAiTestKeyRequest(updateAiKeyRequest);
+    }
+    private okhttp3.Call createListingAiImageCall(CreateListingAiImageRequest createListingAiImageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1538,7 +2739,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingAiImageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listings/ai-image";
@@ -1558,7 +2759,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1570,89 +2771,133 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingAiImageValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingAiImageValidateBeforeCall(CreateListingAiImageRequest createListingAiImageRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createListingAiImageCall(_callback);
+        okhttp3.Call localVarCall = createListingAiImageCall(createListingAiImageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
-     * 
-     * @return CreateListingAiImageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingAiImageResponse createListingAiImage() throws ApiException {
-        ApiResponse<CreateListingAiImageResponse> localVarResp = createListingAiImageWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
-     * 
-     * @return ApiResponse&lt;CreateListingAiImageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingAiImageResponse> createListingAiImageWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createListingAiImageValidateBeforeCall(null);
+    private ApiResponse<CreateListingAiImageResponse> createListingAiImageWithHttpInfo(CreateListingAiImageRequest createListingAiImageRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingAiImageValidateBeforeCall(createListingAiImageRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingAiImageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingAiImageAsync(final ApiCallback<CreateListingAiImageResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingAiImageAsync(CreateListingAiImageRequest createListingAiImageRequest, final ApiCallback<CreateListingAiImageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingAiImageValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createListingAiImageValidateBeforeCall(createListingAiImageRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingAiImageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingAiImageRequest {
+        private CreateListingAiImageRequest createListingAiImageRequest;
+
+        private APIcreateListingAiImageRequest() {
+        }
+
+        /**
+         * Set createListingAiImageRequest
+         * @param createListingAiImageRequest  (optional)
+         * @return APIcreateListingAiImageRequest
+         */
+        public APIcreateListingAiImageRequest createListingAiImageRequest(CreateListingAiImageRequest createListingAiImageRequest) {
+            this.createListingAiImageRequest = createListingAiImageRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createListingAiImage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingAiImageCall(createListingAiImageRequest, _callback);
+        }
+
+        /**
+         * Execute createListingAiImage request
+         * @return CreateListingAiImageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingAiImageResponse execute() throws ApiException {
+            ApiResponse<CreateListingAiImageResponse> localVarResp = createListingAiImageWithHttpInfo(createListingAiImageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingAiImage request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingAiImageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingAiImageResponse> executeWithHttpInfo() throws ApiException {
+            return createListingAiImageWithHttpInfo(createListingAiImageRequest);
+        }
+
+        /**
+         * Execute createListingAiImage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingAiImageResponse> _callback) throws ApiException {
+            return createListingAiImageAsync(createListingAiImageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingAiImagePrompt
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
+     * 
+     * @return APIcreateListingAiImageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1665,7 +2910,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingAiImagePromptCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateListingAiImageRequest createListingAiImage() {
+        return new APIcreateListingAiImageRequest();
+    }
+    private okhttp3.Call createListingAiImagePromptCall(CreateListingAiImagePromptRequest createListingAiImagePromptRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1680,7 +2928,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingAiImagePromptRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listings/ai-image/prompt";
@@ -1700,7 +2948,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1712,89 +2960,133 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingAiImagePromptValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingAiImagePromptValidateBeforeCall(CreateListingAiImagePromptRequest createListingAiImagePromptRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createListingAiImagePromptCall(_callback);
+        okhttp3.Call localVarCall = createListingAiImagePromptCall(createListingAiImagePromptRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Build the AI product-photo prompt for a listing (no image is generated).
-     * 
-     * @return CreateListingAiImagePromptResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingAiImagePromptResponse createListingAiImagePrompt() throws ApiException {
-        ApiResponse<CreateListingAiImagePromptResponse> localVarResp = createListingAiImagePromptWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Build the AI product-photo prompt for a listing (no image is generated).
-     * 
-     * @return ApiResponse&lt;CreateListingAiImagePromptResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingAiImagePromptResponse> createListingAiImagePromptWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createListingAiImagePromptValidateBeforeCall(null);
+    private ApiResponse<CreateListingAiImagePromptResponse> createListingAiImagePromptWithHttpInfo(CreateListingAiImagePromptRequest createListingAiImagePromptRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingAiImagePromptValidateBeforeCall(createListingAiImagePromptRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingAiImagePromptResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Build the AI product-photo prompt for a listing (no image is generated). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingAiImagePromptAsync(final ApiCallback<CreateListingAiImagePromptResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingAiImagePromptAsync(CreateListingAiImagePromptRequest createListingAiImagePromptRequest, final ApiCallback<CreateListingAiImagePromptResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingAiImagePromptValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createListingAiImagePromptValidateBeforeCall(createListingAiImagePromptRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingAiImagePromptResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingAiImagePromptRequest {
+        private CreateListingAiImagePromptRequest createListingAiImagePromptRequest;
+
+        private APIcreateListingAiImagePromptRequest() {
+        }
+
+        /**
+         * Set createListingAiImagePromptRequest
+         * @param createListingAiImagePromptRequest  (optional)
+         * @return APIcreateListingAiImagePromptRequest
+         */
+        public APIcreateListingAiImagePromptRequest createListingAiImagePromptRequest(CreateListingAiImagePromptRequest createListingAiImagePromptRequest) {
+            this.createListingAiImagePromptRequest = createListingAiImagePromptRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createListingAiImagePrompt
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingAiImagePromptCall(createListingAiImagePromptRequest, _callback);
+        }
+
+        /**
+         * Execute createListingAiImagePrompt request
+         * @return CreateListingAiImagePromptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingAiImagePromptResponse execute() throws ApiException {
+            ApiResponse<CreateListingAiImagePromptResponse> localVarResp = createListingAiImagePromptWithHttpInfo(createListingAiImagePromptRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingAiImagePrompt request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingAiImagePromptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingAiImagePromptResponse> executeWithHttpInfo() throws ApiException {
+            return createListingAiImagePromptWithHttpInfo(createListingAiImagePromptRequest);
+        }
+
+        /**
+         * Execute createListingAiImagePrompt request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingAiImagePromptResponse> _callback) throws ApiException {
+            return createListingAiImagePromptAsync(createListingAiImagePromptRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteAiKey
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Build the AI product-photo prompt for a listing (no image is generated).
+     * 
+     * @return APIcreateListingAiImagePromptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1807,7 +3099,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteAiKeyCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateListingAiImagePromptRequest createListingAiImagePrompt() {
+        return new APIcreateListingAiImagePromptRequest();
+    }
+    private okhttp3.Call deleteAiKeyCall(String provider, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1826,6 +3121,200 @@ public class AiApi {
 
         // create path and map variables
         String localVarPath = "/v1/ai/key";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (provider != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("provider", provider));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteAiKeyValidateBeforeCall(String provider, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = deleteAiKeyCall(provider, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<SuccessResponse> deleteAiKeyWithHttpInfo(String provider) throws ApiException {
+        okhttp3.Call localVarCall = deleteAiKeyValidateBeforeCall(provider, null);
+        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteAiKeyAsync(String provider, final ApiCallback<SuccessResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteAiKeyValidateBeforeCall(provider, _callback);
+        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteAiKeyRequest {
+        private String provider;
+
+        private APIdeleteAiKeyRequest() {
+        }
+
+        /**
+         * Set provider
+         * @param provider  (optional)
+         * @return APIdeleteAiKeyRequest
+         */
+        public APIdeleteAiKeyRequest provider(String provider) {
+            this.provider = provider;
+            return this;
+        }
+
+        /**
+         * Build call for deleteAiKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAiKeyCall(provider, _callback);
+        }
+
+        /**
+         * Execute deleteAiKey request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp = deleteAiKeyWithHttpInfo(provider);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAiKey request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAiKeyWithHttpInfo(provider);
+        }
+
+        /**
+         * Execute deleteAiKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback) throws ApiException {
+            return deleteAiKeyAsync(provider, _callback);
+        }
+    }
+
+    /**
+     * Remove the store&#39;s BYO-key for a provider.
+     * 
+     * @return APIdeleteAiKeyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteAiKeyRequest deleteAiKey() {
+        return new APIdeleteAiKeyRequest();
+    }
+    private okhttp3.Call deleteAiKeyByIdCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/keys/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1854,89 +3343,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteAiKeyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteAiKeyByIdValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteAiKeyById(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = deleteAiKeyCall(_callback);
+        okhttp3.Call localVarCall = deleteAiKeyByIdCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Remove the BYO-key for a provider.
-     * 
-     * @return SuccessResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SuccessResponse deleteAiKey() throws ApiException {
-        ApiResponse<SuccessResponse> localVarResp = deleteAiKeyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove the BYO-key for a provider.
-     * 
-     * @return ApiResponse&lt;SuccessResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SuccessResponse> deleteAiKeyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = deleteAiKeyValidateBeforeCall(null);
+    private ApiResponse<SuccessResponse> deleteAiKeyByIdWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteAiKeyByIdValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove the BYO-key for a provider. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteAiKeyAsync(final ApiCallback<SuccessResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteAiKeyByIdAsync(String id, final ApiCallback<SuccessResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteAiKeyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = deleteAiKeyByIdValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteAiKeyByIdRequest {
+        private final String id;
+
+        private APIdeleteAiKeyByIdRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteAiKeyById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAiKeyByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteAiKeyById request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp = deleteAiKeyByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAiKeyById request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAiKeyByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteAiKeyById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback) throws ApiException {
+            return deleteAiKeyByIdAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getAiProvider
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Disconnect an AI provider key.
+     * 
+     * @param id  (required)
+     * @return APIdeleteAiKeyByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1949,7 +3479,366 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAiProviderCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteAiKeyByIdRequest deleteAiKeyById(String id) {
+        return new APIdeleteAiKeyByIdRequest(id);
+    }
+    private okhttp3.Call getAiKeyCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/keys";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAiKeyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAiKeyCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAiKeyResponse> getAiKeyWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAiKeyValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAiKeyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAiKeyAsync(final ApiCallback<GetAiKeyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAiKeyValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAiKeyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAiKeyRequest {
+
+        private APIgetAiKeyRequest() {
+        }
+
+        /**
+         * Build call for getAiKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAiKeyCall(_callback);
+        }
+
+        /**
+         * Execute getAiKey request
+         * @return GetAiKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAiKeyResponse execute() throws ApiException {
+            ApiResponse<GetAiKeyResponse> localVarResp = getAiKeyWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAiKey request with HTTP info returned
+         * @return ApiResponse&lt;GetAiKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAiKeyResponse> executeWithHttpInfo() throws ApiException {
+            return getAiKeyWithHttpInfo();
+        }
+
+        /**
+         * Execute getAiKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAiKeyResponse> _callback) throws ApiException {
+            return getAiKeyAsync(_callback);
+        }
+    }
+
+    /**
+     * The store&#39;s AI provider keys with their scopes and priority (never the key).
+     * 
+     * @return APIgetAiKeyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAiKeyRequest getAiKey() {
+        return new APIgetAiKeyRequest();
+    }
+    private okhttp3.Call getAiKeyResolutionCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/keys/resolution";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAiKeyResolutionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAiKeyResolutionCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAiKeyResolutionResponse> getAiKeyResolutionWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAiKeyResolutionValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAiKeyResolutionResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAiKeyResolutionAsync(final ApiCallback<GetAiKeyResolutionResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAiKeyResolutionValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAiKeyResolutionResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAiKeyResolutionRequest {
+
+        private APIgetAiKeyResolutionRequest() {
+        }
+
+        /**
+         * Build call for getAiKeyResolution
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAiKeyResolutionCall(_callback);
+        }
+
+        /**
+         * Execute getAiKeyResolution request
+         * @return GetAiKeyResolutionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAiKeyResolutionResponse execute() throws ApiException {
+            ApiResponse<GetAiKeyResolutionResponse> localVarResp = getAiKeyResolutionWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAiKeyResolution request with HTTP info returned
+         * @return ApiResponse&lt;GetAiKeyResolutionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAiKeyResolutionResponse> executeWithHttpInfo() throws ApiException {
+            return getAiKeyResolutionWithHttpInfo();
+        }
+
+        /**
+         * Execute getAiKeyResolution request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAiKeyResolutionResponse> _callback) throws ApiException {
+            return getAiKeyResolutionAsync(_callback);
+        }
+    }
+
+    /**
+     * Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+     * 
+     * @return APIgetAiKeyResolutionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAiKeyResolutionRequest getAiKeyResolution() {
+        return new APIgetAiKeyResolutionRequest();
+    }
+    private okhttp3.Call getAiProviderCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2004,81 +3893,114 @@ public class AiApi {
 
     }
 
-    /**
-     * Static catalog of supported AI providers.
-     * 
-     * @return GetAiProviderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAiProviderResponse getAiProvider() throws ApiException {
-        ApiResponse<GetAiProviderResponse> localVarResp = getAiProviderWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Static catalog of supported AI providers.
-     * 
-     * @return ApiResponse&lt;GetAiProviderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAiProviderResponse> getAiProviderWithHttpInfo() throws ApiException {
+    private ApiResponse<GetAiProviderResponse> getAiProviderWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getAiProviderValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetAiProviderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Static catalog of supported AI providers. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAiProviderAsync(final ApiCallback<GetAiProviderResponse> _callback) throws ApiException {
+    private okhttp3.Call getAiProviderAsync(final ApiCallback<GetAiProviderResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAiProviderValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetAiProviderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAiProviderRequest {
+
+        private APIgetAiProviderRequest() {
+        }
+
+        /**
+         * Build call for getAiProvider
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAiProviderCall(_callback);
+        }
+
+        /**
+         * Execute getAiProvider request
+         * @return GetAiProviderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAiProviderResponse execute() throws ApiException {
+            ApiResponse<GetAiProviderResponse> localVarResp = getAiProviderWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAiProvider request with HTTP info returned
+         * @return ApiResponse&lt;GetAiProviderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAiProviderResponse> executeWithHttpInfo() throws ApiException {
+            return getAiProviderWithHttpInfo();
+        }
+
+        /**
+         * Execute getAiProvider request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAiProviderResponse> _callback) throws ApiException {
+            return getAiProviderAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getAiStatus
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Static catalog of supported AI providers.
+     * 
+     * @return APIgetAiProviderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2091,7 +4013,188 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAiStatusCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAiProviderRequest getAiProvider() {
+        return new APIgetAiProviderRequest();
+    }
+    private okhttp3.Call getAiRoutingCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/routing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAiRoutingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAiRoutingCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAiRoutingResponse> getAiRoutingWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAiRoutingValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAiRoutingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAiRoutingAsync(final ApiCallback<GetAiRoutingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAiRoutingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAiRoutingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAiRoutingRequest {
+
+        private APIgetAiRoutingRequest() {
+        }
+
+        /**
+         * Build call for getAiRouting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAiRoutingCall(_callback);
+        }
+
+        /**
+         * Execute getAiRouting request
+         * @return GetAiRoutingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAiRoutingResponse execute() throws ApiException {
+            ApiResponse<GetAiRoutingResponse> localVarResp = getAiRoutingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAiRouting request with HTTP info returned
+         * @return ApiResponse&lt;GetAiRoutingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAiRoutingResponse> executeWithHttpInfo() throws ApiException {
+            return getAiRoutingWithHttpInfo();
+        }
+
+        /**
+         * Execute getAiRouting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAiRoutingResponse> _callback) throws ApiException {
+            return getAiRoutingAsync(_callback);
+        }
+    }
+
+    /**
+     * Which AI provider serves each feature of the store, in order, and whether it is on.
+     * 
+     * @return APIgetAiRoutingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAiRoutingRequest getAiRouting() {
+        return new APIgetAiRoutingRequest();
+    }
+    private okhttp3.Call getAiStatusCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2146,81 +4249,114 @@ public class AiApi {
 
     }
 
-    /**
-     * BYO-key state for the calling user.
-     * 
-     * @return GetAiStatusResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAiStatusResponse getAiStatus() throws ApiException {
-        ApiResponse<GetAiStatusResponse> localVarResp = getAiStatusWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * BYO-key state for the calling user.
-     * 
-     * @return ApiResponse&lt;GetAiStatusResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAiStatusResponse> getAiStatusWithHttpInfo() throws ApiException {
+    private ApiResponse<GetAiStatusResponse> getAiStatusWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getAiStatusValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetAiStatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * BYO-key state for the calling user. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAiStatusAsync(final ApiCallback<GetAiStatusResponse> _callback) throws ApiException {
+    private okhttp3.Call getAiStatusAsync(final ApiCallback<GetAiStatusResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAiStatusValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetAiStatusResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAiStatusRequest {
+
+        private APIgetAiStatusRequest() {
+        }
+
+        /**
+         * Build call for getAiStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAiStatusCall(_callback);
+        }
+
+        /**
+         * Execute getAiStatus request
+         * @return GetAiStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAiStatusResponse execute() throws ApiException {
+            ApiResponse<GetAiStatusResponse> localVarResp = getAiStatusWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAiStatus request with HTTP info returned
+         * @return ApiResponse&lt;GetAiStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAiStatusResponse> executeWithHttpInfo() throws ApiException {
+            return getAiStatusWithHttpInfo();
+        }
+
+        /**
+         * Execute getAiStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAiStatusResponse> _callback) throws ApiException {
+            return getAiStatusAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateAiImageConfig
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * BYO-key state for the calling user.
+     * 
+     * @return APIgetAiStatusRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2233,7 +4369,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAiImageConfigCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAiStatusRequest getAiStatus() {
+        return new APIgetAiStatusRequest();
+    }
+    private okhttp3.Call updateAiImageConfigCall(UpdateAiImageConfigRequest updateAiImageConfigRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2248,7 +4387,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateAiImageConfigRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/image-config";
@@ -2268,7 +4407,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2280,89 +4419,133 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateAiImageConfigValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateAiImageConfigValidateBeforeCall(UpdateAiImageConfigRequest updateAiImageConfigRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateAiImageConfigCall(_callback);
+        okhttp3.Call localVarCall = updateAiImageConfigCall(updateAiImageConfigRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Choose the AI image provider/model, independently of the text provider.
-     * 
-     * @return UpdateAiImageConfigResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateAiImageConfigResponse updateAiImageConfig() throws ApiException {
-        ApiResponse<UpdateAiImageConfigResponse> localVarResp = updateAiImageConfigWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Choose the AI image provider/model, independently of the text provider.
-     * 
-     * @return ApiResponse&lt;UpdateAiImageConfigResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateAiImageConfigResponse> updateAiImageConfigWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateAiImageConfigValidateBeforeCall(null);
+    private ApiResponse<UpdateAiImageConfigResponse> updateAiImageConfigWithHttpInfo(UpdateAiImageConfigRequest updateAiImageConfigRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAiImageConfigValidateBeforeCall(updateAiImageConfigRequest, null);
         Type localVarReturnType = new TypeToken<UpdateAiImageConfigResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Choose the AI image provider/model, independently of the text provider. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateAiImageConfigAsync(final ApiCallback<UpdateAiImageConfigResponse> _callback) throws ApiException {
+    private okhttp3.Call updateAiImageConfigAsync(UpdateAiImageConfigRequest updateAiImageConfigRequest, final ApiCallback<UpdateAiImageConfigResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateAiImageConfigValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateAiImageConfigValidateBeforeCall(updateAiImageConfigRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateAiImageConfigResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateAiImageConfigRequest {
+        private UpdateAiImageConfigRequest updateAiImageConfigRequest;
+
+        private APIupdateAiImageConfigRequest() {
+        }
+
+        /**
+         * Set updateAiImageConfigRequest
+         * @param updateAiImageConfigRequest  (optional)
+         * @return APIupdateAiImageConfigRequest
+         */
+        public APIupdateAiImageConfigRequest updateAiImageConfigRequest(UpdateAiImageConfigRequest updateAiImageConfigRequest) {
+            this.updateAiImageConfigRequest = updateAiImageConfigRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateAiImageConfig
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAiImageConfigCall(updateAiImageConfigRequest, _callback);
+        }
+
+        /**
+         * Execute updateAiImageConfig request
+         * @return UpdateAiImageConfigResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateAiImageConfigResponse execute() throws ApiException {
+            ApiResponse<UpdateAiImageConfigResponse> localVarResp = updateAiImageConfigWithHttpInfo(updateAiImageConfigRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAiImageConfig request with HTTP info returned
+         * @return ApiResponse&lt;UpdateAiImageConfigResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateAiImageConfigResponse> executeWithHttpInfo() throws ApiException {
+            return updateAiImageConfigWithHttpInfo(updateAiImageConfigRequest);
+        }
+
+        /**
+         * Execute updateAiImageConfig request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateAiImageConfigResponse> _callback) throws ApiException {
+            return updateAiImageConfigAsync(updateAiImageConfigRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateAiKey
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Choose the AI image provider/model, independently of the text provider.
+     * 
+     * @return APIupdateAiImageConfigRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2375,7 +4558,10 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAiKeyCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateAiImageConfigRequest updateAiImageConfig() {
+        return new APIupdateAiImageConfigRequest();
+    }
+    private okhttp3.Call updateAiKeyCall(UpdateAiKeyRequest updateAiKeyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2390,7 +4576,7 @@ public class AiApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateAiKeyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ai/key";
@@ -2410,7 +4596,7 @@ public class AiApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2422,65 +4608,130 @@ public class AiApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateAiKeyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateAiKeyValidateBeforeCall(UpdateAiKeyRequest updateAiKeyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateAiKeyRequest' is set
+        if (updateAiKeyRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateAiKeyRequest' when calling updateAiKey(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateAiKeyCall(_callback);
+        okhttp3.Call localVarCall = updateAiKeyCall(updateAiKeyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Save an encrypted BYO-key for an AI provider.
-     * 
-     * @return SuccessResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SuccessResponse updateAiKey() throws ApiException {
-        ApiResponse<SuccessResponse> localVarResp = updateAiKeyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save an encrypted BYO-key for an AI provider.
-     * 
-     * @return ApiResponse&lt;SuccessResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SuccessResponse> updateAiKeyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateAiKeyValidateBeforeCall(null);
+    private ApiResponse<SuccessResponse> updateAiKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAiKeyValidateBeforeCall(updateAiKeyRequest, null);
         Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateAiKeyAsync(UpdateAiKeyRequest updateAiKeyRequest, final ApiCallback<SuccessResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAiKeyValidateBeforeCall(updateAiKeyRequest, _callback);
+        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAiKeyRequest {
+        private final UpdateAiKeyRequest updateAiKeyRequest;
+
+        private APIupdateAiKeyRequest(UpdateAiKeyRequest updateAiKeyRequest) {
+            this.updateAiKeyRequest = updateAiKeyRequest;
+        }
+
+        /**
+         * Build call for updateAiKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAiKeyCall(updateAiKeyRequest, _callback);
+        }
+
+        /**
+         * Execute updateAiKey request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp = updateAiKeyWithHttpInfo(updateAiKeyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAiKey request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return updateAiKeyWithHttpInfo(updateAiKeyRequest);
+        }
+
+        /**
+         * Execute updateAiKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback) throws ApiException {
+            return updateAiKeyAsync(updateAiKeyRequest, _callback);
+        }
+    }
+
     /**
-     * Save an encrypted BYO-key for an AI provider. (asynchronously)
+     * Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateAiKeyRequest  (required)
+     * @return APIupdateAiKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2493,11 +4744,403 @@ public class AiApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAiKeyAsync(final ApiCallback<SuccessResponse> _callback) throws ApiException {
+    public APIupdateAiKeyRequest updateAiKey(UpdateAiKeyRequest updateAiKeyRequest) {
+        return new APIupdateAiKeyRequest(updateAiKeyRequest);
+    }
+    private okhttp3.Call updateAiKeyByIdCall(String id, UpdateAiKeyByIdRequest updateAiKeyByIdRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = updateAiKeyValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAiKeyByIdRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/keys/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAiKeyByIdValidateBeforeCall(String id, UpdateAiKeyByIdRequest updateAiKeyByIdRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateAiKeyById(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateAiKeyByIdCall(id, updateAiKeyByIdRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAiKeyResponse> updateAiKeyByIdWithHttpInfo(String id, UpdateAiKeyByIdRequest updateAiKeyByIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAiKeyByIdValidateBeforeCall(id, updateAiKeyByIdRequest, null);
+        Type localVarReturnType = new TypeToken<CreateAiKeyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAiKeyByIdAsync(String id, UpdateAiKeyByIdRequest updateAiKeyByIdRequest, final ApiCallback<CreateAiKeyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAiKeyByIdValidateBeforeCall(id, updateAiKeyByIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateAiKeyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateAiKeyByIdRequest {
+        private final String id;
+        private UpdateAiKeyByIdRequest updateAiKeyByIdRequest;
+
+        private APIupdateAiKeyByIdRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateAiKeyByIdRequest
+         * @param updateAiKeyByIdRequest  (optional)
+         * @return APIupdateAiKeyByIdRequest
+         */
+        public APIupdateAiKeyByIdRequest updateAiKeyByIdRequest(UpdateAiKeyByIdRequest updateAiKeyByIdRequest) {
+            this.updateAiKeyByIdRequest = updateAiKeyByIdRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateAiKeyById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAiKeyByIdCall(id, updateAiKeyByIdRequest, _callback);
+        }
+
+        /**
+         * Execute updateAiKeyById request
+         * @return CreateAiKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAiKeyResponse execute() throws ApiException {
+            ApiResponse<CreateAiKeyResponse> localVarResp = updateAiKeyByIdWithHttpInfo(id, updateAiKeyByIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAiKeyById request with HTTP info returned
+         * @return ApiResponse&lt;CreateAiKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAiKeyResponse> executeWithHttpInfo() throws ApiException {
+            return updateAiKeyByIdWithHttpInfo(id, updateAiKeyByIdRequest);
+        }
+
+        /**
+         * Execute updateAiKeyById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAiKeyResponse> _callback) throws ApiException {
+            return updateAiKeyByIdAsync(id, updateAiKeyByIdRequest, _callback);
+        }
+    }
+
+    /**
+     * Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+     * 
+     * @param id  (required)
+     * @return APIupdateAiKeyByIdRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateAiKeyByIdRequest updateAiKeyById(String id) {
+        return new APIupdateAiKeyByIdRequest(id);
+    }
+    private okhttp3.Call updateAiRoutingCall(String scope, UpdateAiRoutingRequest updateAiRoutingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAiRoutingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/ai/routing/{scope}"
+            .replaceAll("\\{" + "scope" + "\\}", localVarApiClient.escapeString(scope.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAiRoutingValidateBeforeCall(String scope, UpdateAiRoutingRequest updateAiRoutingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling updateAiRouting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateAiRoutingCall(scope, updateAiRoutingRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateAiRoutingResponse> updateAiRoutingWithHttpInfo(String scope, UpdateAiRoutingRequest updateAiRoutingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAiRoutingValidateBeforeCall(scope, updateAiRoutingRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateAiRoutingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAiRoutingAsync(String scope, UpdateAiRoutingRequest updateAiRoutingRequest, final ApiCallback<UpdateAiRoutingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAiRoutingValidateBeforeCall(scope, updateAiRoutingRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateAiRoutingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAiRoutingRequest {
+        private final String scope;
+        private UpdateAiRoutingRequest updateAiRoutingRequest;
+
+        private APIupdateAiRoutingRequest(String scope) {
+            this.scope = scope;
+        }
+
+        /**
+         * Set updateAiRoutingRequest
+         * @param updateAiRoutingRequest  (optional)
+         * @return APIupdateAiRoutingRequest
+         */
+        public APIupdateAiRoutingRequest updateAiRoutingRequest(UpdateAiRoutingRequest updateAiRoutingRequest) {
+            this.updateAiRoutingRequest = updateAiRoutingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateAiRouting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAiRoutingCall(scope, updateAiRoutingRequest, _callback);
+        }
+
+        /**
+         * Execute updateAiRouting request
+         * @return UpdateAiRoutingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateAiRoutingResponse execute() throws ApiException {
+            ApiResponse<UpdateAiRoutingResponse> localVarResp = updateAiRoutingWithHttpInfo(scope, updateAiRoutingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAiRouting request with HTTP info returned
+         * @return ApiResponse&lt;UpdateAiRoutingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateAiRoutingResponse> executeWithHttpInfo() throws ApiException {
+            return updateAiRoutingWithHttpInfo(scope, updateAiRoutingRequest);
+        }
+
+        /**
+         * Execute updateAiRouting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateAiRoutingResponse> _callback) throws ApiException {
+            return updateAiRoutingAsync(scope, updateAiRoutingRequest, _callback);
+        }
+    }
+
+    /**
+     * Set one AI feature&#39;s provider chain, model or on/off.
+     * 
+     * @param scope  (required)
+     * @return APIupdateAiRoutingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateAiRoutingRequest updateAiRouting(String scope) {
+        return new APIupdateAiRoutingRequest(scope);
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,7 +34,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * UpdateStorefrontProfileResponseDataProfile
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateStorefrontProfileResponseDataProfile {
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
@@ -79,6 +79,10 @@ public class UpdateStorefrontProfileResponseDataProfile {
   public static final String SERIALIZED_NAME_LINK_WEBSITE = "linkWebsite";
   @SerializedName(SERIALIZED_NAME_LINK_WEBSITE)
   private Boolean linkWebsite;
+
+  public static final String SERIALIZED_NAME_USE_SITE_TRACKING = "useSiteTracking";
+  @SerializedName(SERIALIZED_NAME_USE_SITE_TRACKING)
+  private Boolean useSiteTracking;
 
   public UpdateStorefrontProfileResponseDataProfile() { 
   }
@@ -346,6 +350,29 @@ public class UpdateStorefrontProfileResponseDataProfile {
   }
 
 
+  public UpdateStorefrontProfileResponseDataProfile useSiteTracking(Boolean useSiteTracking) {
+    
+    this.useSiteTracking = useSiteTracking;
+    return this;
+  }
+
+   /**
+   * Load the published website&#39;s pixels (and its cookie banner) on this Crossly Shop page too. Off by default.
+   * @return useSiteTracking
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Load the published website's pixels (and its cookie banner) on this Crossly Shop page too. Off by default.")
+
+  public Boolean getUseSiteTracking() {
+    return useSiteTracking;
+  }
+
+
+  public void setUseSiteTracking(Boolean useSiteTracking) {
+    this.useSiteTracking = useSiteTracking;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -365,7 +392,8 @@ public class UpdateStorefrontProfileResponseDataProfile {
         Objects.equals(this.shelves, updateStorefrontProfileResponseDataProfile.shelves) &&
         Objects.equals(this.blocks, updateStorefrontProfileResponseDataProfile.blocks) &&
         Objects.equals(this.allItems, updateStorefrontProfileResponseDataProfile.allItems) &&
-        Objects.equals(this.linkWebsite, updateStorefrontProfileResponseDataProfile.linkWebsite);
+        Objects.equals(this.linkWebsite, updateStorefrontProfileResponseDataProfile.linkWebsite) &&
+        Objects.equals(this.useSiteTracking, updateStorefrontProfileResponseDataProfile.useSiteTracking);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -374,7 +402,7 @@ public class UpdateStorefrontProfileResponseDataProfile {
 
   @Override
   public int hashCode() {
-    return Objects.hash(version, bannerImageUrl, logoImageUrl, tagline, bio, accent, announcement, shelves, blocks, allItems, linkWebsite);
+    return Objects.hash(version, bannerImageUrl, logoImageUrl, tagline, bio, accent, announcement, shelves, blocks, allItems, linkWebsite, useSiteTracking);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -399,6 +427,7 @@ public class UpdateStorefrontProfileResponseDataProfile {
     sb.append("    blocks: ").append(toIndentedString(blocks)).append("\n");
     sb.append("    allItems: ").append(toIndentedString(allItems)).append("\n");
     sb.append("    linkWebsite: ").append(toIndentedString(linkWebsite)).append("\n");
+    sb.append("    useSiteTracking: ").append(toIndentedString(useSiteTracking)).append("\n");
     sb.append("}");
     return sb.toString();
   }

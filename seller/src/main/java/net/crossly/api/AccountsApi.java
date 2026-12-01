@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,31 +27,62 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.account.CreateAccountRequest;
 import net.crossly.model.account.CreateAccountResponse;
 import net.crossly.model.connection.CreateConnectionCardnexusApiKeyResponse;
+import net.crossly.model.connection.CreateConnectionEmailCheckResponse;
+import net.crossly.model.connection.CreateConnectionEmailImapRequest;
 import net.crossly.model.connection.CreateConnectionEmailImapResponse;
+import net.crossly.model.connection.CreateConnectionEmailImapTestRequest;
 import net.crossly.model.connection.CreateConnectionEmailImapTestResponse;
 import net.crossly.model.connection.CreateConnectionLightspeedXTokenRequest;
 import net.crossly.model.connection.CreateConnectionLightspeedXTokenResponse;
+import net.crossly.model.connection.CreateConnectionSettingActionResponse;
+import net.crossly.model.connection.CreateConnectionStoreAttachRequest;
+import net.crossly.model.connection.CreateConnectionStoreAttachResponse;
+import net.crossly.model.connection.CreateConnectionStoreCopyRequest;
+import net.crossly.model.connection.CreateConnectionStoreCopyResponse;
+import net.crossly.model.connection.CreateConnectionStoreDetachResponse;
+import net.crossly.model.platform.CreatePlatformAccountConnectRequest;
 import net.crossly.model.platform.CreatePlatformAccountConnectResponse;
 import net.crossly.model.platform.CreatePlatformAccountDisconnectResponse;
 import net.crossly.model.platform.CreatePlatformAccountHistoryImportRequest;
 import net.crossly.model.platform.CreatePlatformAccountHistoryImportResponse;
 import net.crossly.model.platform.CreatePlatformAccountRefreshStatusResponse;
+import net.crossly.model.connection.DeleteConnectionEmailResponse;
+import net.crossly.model.connection.DeleteConnectionOwnAppResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.channel.GetChannelAccountHistoryImportResponse;
 import net.crossly.model.connection.GetConnectionEmailResponse;
 import net.crossly.model.connection.GetConnectionExtensionOnlineResponse;
 import net.crossly.model.connection.GetConnectionPolicyManagementOptionResponse;
+import net.crossly.model.connection.GetConnectionSettingResponse;
+import net.crossly.model.connection.GetConnectionStoreResponse;
 import net.crossly.model.common.GetOauthInitResponse;
 import net.crossly.model.platform.GetPlatformLimitResponse;
 import net.crossly.model.account.ListAccountsResponse;
+import net.crossly.model.connection.ListConnectionEmailEmailsResponse;
+import net.crossly.model.connection.ListConnectionEmailResponse;
+import net.crossly.model.connection.ListConnectionHealthResponse;
+import net.crossly.model.connection.ListConnectionOwnAppsResponse;
 import net.crossly.model.connection.ListConnectionPolicyManagementItem;
 import net.crossly.model.connection.ListConnectionPolicyManagementResponse;
 import net.crossly.model.connection.ListConnectionsResponse;
+import net.crossly.model.platform.ListPlatformsResponse;
+import org.threeten.bp.LocalDate;
 import net.crossly.model.common.OkResponse;
 import net.crossly.model.common.SuccessResponse;
 import java.util.UUID;
+import net.crossly.model.channel.UpdateChannelAccountHistoryImportRequest;
+import net.crossly.model.channel.UpdateChannelAccountHistoryImportResponse;
+import net.crossly.model.connection.UpdateConnectionEmailImapRequest;
+import net.crossly.model.connection.UpdateConnectionEmailResponse;
+import net.crossly.model.connection.UpdateConnectionOwnAppRequest;
+import net.crossly.model.connection.UpdateConnectionOwnAppResponse;
+import net.crossly.model.connection.UpdateConnectionPolicyManagementRequest;
+import net.crossly.model.platform.UpdatePlatformPreferenceRequest;
 import net.crossly.model.platform.UpdatePlatformPreferenceResponse;
+import net.crossly.model.web3.UpdateWeb3MarketplaceKeyRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -96,24 +127,7 @@ public class AccountsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createAccount
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAccountCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAccountCall(CreateAccountRequest createAccountRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -128,7 +142,7 @@ public class AccountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAccountRequest;
 
         // create path and map variables
         String localVarPath = "/v1/accounts";
@@ -148,7 +162,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -160,89 +174,130 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAccountValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAccountValidateBeforeCall(CreateAccountRequest createAccountRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAccountRequest' is set
+        if (createAccountRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAccountRequest' when calling createAccount(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAccountCall(_callback);
+        okhttp3.Call localVarCall = createAccountCall(createAccountRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Connect a new platform account (kicks off OAuth or extension handshake).
-     * 
-     * @return CreateAccountResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAccountResponse createAccount() throws ApiException {
-        ApiResponse<CreateAccountResponse> localVarResp = createAccountWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Connect a new platform account (kicks off OAuth or extension handshake).
-     * 
-     * @return ApiResponse&lt;CreateAccountResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAccountResponse> createAccountWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAccountValidateBeforeCall(null);
+    private ApiResponse<CreateAccountResponse> createAccountWithHttpInfo(CreateAccountRequest createAccountRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAccountValidateBeforeCall(createAccountRequest, null);
         Type localVarReturnType = new TypeToken<CreateAccountResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Connect a new platform account (kicks off OAuth or extension handshake). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAccountAsync(final ApiCallback<CreateAccountResponse> _callback) throws ApiException {
+    private okhttp3.Call createAccountAsync(CreateAccountRequest createAccountRequest, final ApiCallback<CreateAccountResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAccountValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAccountValidateBeforeCall(createAccountRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAccountResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAccountRequest {
+        private final CreateAccountRequest createAccountRequest;
+
+        private APIcreateAccountRequest(CreateAccountRequest createAccountRequest) {
+            this.createAccountRequest = createAccountRequest;
+        }
+
+        /**
+         * Build call for createAccount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAccountCall(createAccountRequest, _callback);
+        }
+
+        /**
+         * Execute createAccount request
+         * @return CreateAccountResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAccountResponse execute() throws ApiException {
+            ApiResponse<CreateAccountResponse> localVarResp = createAccountWithHttpInfo(createAccountRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAccount request with HTTP info returned
+         * @return ApiResponse&lt;CreateAccountResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAccountResponse> executeWithHttpInfo() throws ApiException {
+            return createAccountWithHttpInfo(createAccountRequest);
+        }
+
+        /**
+         * Execute createAccount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAccountResponse> _callback) throws ApiException {
+            return createAccountAsync(createAccountRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createConnectionCardnexusApiKey
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Connect a new platform account (kicks off OAuth or extension handshake).
+     * 
+     * @param createAccountRequest  (required)
+     * @return APIcreateAccountRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -255,7 +310,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createConnectionCardnexusApiKeyCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAccountRequest createAccount(CreateAccountRequest createAccountRequest) {
+        return new APIcreateAccountRequest(createAccountRequest);
+    }
+    private okhttp3.Call createConnectionCardnexusApiKeyCall(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -270,7 +328,7 @@ public class AccountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWeb3MarketplaceKeyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/connections/cardnexus/api-key";
@@ -290,7 +348,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -302,89 +360,130 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createConnectionCardnexusApiKeyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createConnectionCardnexusApiKeyValidateBeforeCall(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateWeb3MarketplaceKeyRequest' is set
+        if (updateWeb3MarketplaceKeyRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateWeb3MarketplaceKeyRequest' when calling createConnectionCardnexusApiKey(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createConnectionCardnexusApiKeyCall(_callback);
+        okhttp3.Call localVarCall = createConnectionCardnexusApiKeyCall(updateWeb3MarketplaceKeyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Connect CardNexus with a personal API key (validated live before it is stored).
-     * 
-     * @return CreateConnectionCardnexusApiKeyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateConnectionCardnexusApiKeyResponse createConnectionCardnexusApiKey() throws ApiException {
-        ApiResponse<CreateConnectionCardnexusApiKeyResponse> localVarResp = createConnectionCardnexusApiKeyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Connect CardNexus with a personal API key (validated live before it is stored).
-     * 
-     * @return ApiResponse&lt;CreateConnectionCardnexusApiKeyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateConnectionCardnexusApiKeyResponse> createConnectionCardnexusApiKeyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createConnectionCardnexusApiKeyValidateBeforeCall(null);
+    private ApiResponse<CreateConnectionCardnexusApiKeyResponse> createConnectionCardnexusApiKeyWithHttpInfo(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionCardnexusApiKeyValidateBeforeCall(updateWeb3MarketplaceKeyRequest, null);
         Type localVarReturnType = new TypeToken<CreateConnectionCardnexusApiKeyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Connect CardNexus with a personal API key (validated live before it is stored). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createConnectionCardnexusApiKeyAsync(final ApiCallback<CreateConnectionCardnexusApiKeyResponse> _callback) throws ApiException {
+    private okhttp3.Call createConnectionCardnexusApiKeyAsync(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest, final ApiCallback<CreateConnectionCardnexusApiKeyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createConnectionCardnexusApiKeyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createConnectionCardnexusApiKeyValidateBeforeCall(updateWeb3MarketplaceKeyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateConnectionCardnexusApiKeyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateConnectionCardnexusApiKeyRequest {
+        private final UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest;
+
+        private APIcreateConnectionCardnexusApiKeyRequest(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest) {
+            this.updateWeb3MarketplaceKeyRequest = updateWeb3MarketplaceKeyRequest;
+        }
+
+        /**
+         * Build call for createConnectionCardnexusApiKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionCardnexusApiKeyCall(updateWeb3MarketplaceKeyRequest, _callback);
+        }
+
+        /**
+         * Execute createConnectionCardnexusApiKey request
+         * @return CreateConnectionCardnexusApiKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionCardnexusApiKeyResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionCardnexusApiKeyResponse> localVarResp = createConnectionCardnexusApiKeyWithHttpInfo(updateWeb3MarketplaceKeyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionCardnexusApiKey request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionCardnexusApiKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionCardnexusApiKeyResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionCardnexusApiKeyWithHttpInfo(updateWeb3MarketplaceKeyRequest);
+        }
+
+        /**
+         * Execute createConnectionCardnexusApiKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionCardnexusApiKeyResponse> _callback) throws ApiException {
+            return createConnectionCardnexusApiKeyAsync(updateWeb3MarketplaceKeyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createConnectionEmailImap
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Connect CardNexus with a personal API key (validated live before it is stored).
+     * 
+     * @param updateWeb3MarketplaceKeyRequest  (required)
+     * @return APIcreateConnectionCardnexusApiKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -397,7 +496,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createConnectionEmailImapCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateConnectionCardnexusApiKeyRequest createConnectionCardnexusApiKey(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest) {
+        return new APIcreateConnectionCardnexusApiKeyRequest(updateWeb3MarketplaceKeyRequest);
+    }
+    private okhttp3.Call createConnectionEmailCheckCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -413,6 +515,193 @@ public class AccountsApi {
         }
 
         Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/email/{id}/check"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createConnectionEmailCheckValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createConnectionEmailCheck(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createConnectionEmailCheckCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateConnectionEmailCheckResponse> createConnectionEmailCheckWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionEmailCheckValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateConnectionEmailCheckResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createConnectionEmailCheckAsync(UUID id, final ApiCallback<CreateConnectionEmailCheckResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createConnectionEmailCheckValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateConnectionEmailCheckResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateConnectionEmailCheckRequest {
+        private final UUID id;
+
+        private APIcreateConnectionEmailCheckRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createConnectionEmailCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionEmailCheckCall(id, _callback);
+        }
+
+        /**
+         * Execute createConnectionEmailCheck request
+         * @return CreateConnectionEmailCheckResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionEmailCheckResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionEmailCheckResponse> localVarResp = createConnectionEmailCheckWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionEmailCheck request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionEmailCheckResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionEmailCheckResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionEmailCheckWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createConnectionEmailCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionEmailCheckResponse> _callback) throws ApiException {
+            return createConnectionEmailCheckAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+     * 
+     * @param id  (required)
+     * @return APIcreateConnectionEmailCheckRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateConnectionEmailCheckRequest createConnectionEmailCheck(UUID id) {
+        return new APIcreateConnectionEmailCheckRequest(id);
+    }
+    private okhttp3.Call createConnectionEmailImapCall(CreateConnectionEmailImapRequest createConnectionEmailImapRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createConnectionEmailImapRequest;
 
         // create path and map variables
         String localVarPath = "/v1/connections/email/imap";
@@ -432,7 +721,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -444,89 +733,130 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createConnectionEmailImapValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createConnectionEmailImapValidateBeforeCall(CreateConnectionEmailImapRequest createConnectionEmailImapRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createConnectionEmailImapRequest' is set
+        if (createConnectionEmailImapRequest == null) {
+            throw new ApiException("Missing the required parameter 'createConnectionEmailImapRequest' when calling createConnectionEmailImap(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createConnectionEmailImapCall(_callback);
+        okhttp3.Call localVarCall = createConnectionEmailImapCall(createConnectionEmailImapRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add an IMAP mailbox connection.
-     * 
-     * @return CreateConnectionEmailImapResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateConnectionEmailImapResponse createConnectionEmailImap() throws ApiException {
-        ApiResponse<CreateConnectionEmailImapResponse> localVarResp = createConnectionEmailImapWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add an IMAP mailbox connection.
-     * 
-     * @return ApiResponse&lt;CreateConnectionEmailImapResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateConnectionEmailImapResponse> createConnectionEmailImapWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createConnectionEmailImapValidateBeforeCall(null);
+    private ApiResponse<CreateConnectionEmailImapResponse> createConnectionEmailImapWithHttpInfo(CreateConnectionEmailImapRequest createConnectionEmailImapRequest) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionEmailImapValidateBeforeCall(createConnectionEmailImapRequest, null);
         Type localVarReturnType = new TypeToken<CreateConnectionEmailImapResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add an IMAP mailbox connection. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createConnectionEmailImapAsync(final ApiCallback<CreateConnectionEmailImapResponse> _callback) throws ApiException {
+    private okhttp3.Call createConnectionEmailImapAsync(CreateConnectionEmailImapRequest createConnectionEmailImapRequest, final ApiCallback<CreateConnectionEmailImapResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createConnectionEmailImapValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createConnectionEmailImapValidateBeforeCall(createConnectionEmailImapRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateConnectionEmailImapResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateConnectionEmailImapRequest {
+        private final CreateConnectionEmailImapRequest createConnectionEmailImapRequest;
+
+        private APIcreateConnectionEmailImapRequest(CreateConnectionEmailImapRequest createConnectionEmailImapRequest) {
+            this.createConnectionEmailImapRequest = createConnectionEmailImapRequest;
+        }
+
+        /**
+         * Build call for createConnectionEmailImap
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionEmailImapCall(createConnectionEmailImapRequest, _callback);
+        }
+
+        /**
+         * Execute createConnectionEmailImap request
+         * @return CreateConnectionEmailImapResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionEmailImapResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionEmailImapResponse> localVarResp = createConnectionEmailImapWithHttpInfo(createConnectionEmailImapRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionEmailImap request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionEmailImapResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionEmailImapResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionEmailImapWithHttpInfo(createConnectionEmailImapRequest);
+        }
+
+        /**
+         * Execute createConnectionEmailImap request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionEmailImapResponse> _callback) throws ApiException {
+            return createConnectionEmailImapAsync(createConnectionEmailImapRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createConnectionEmailImapTest
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
+     * 
+     * @param createConnectionEmailImapRequest  (required)
+     * @return APIcreateConnectionEmailImapRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -539,7 +869,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createConnectionEmailImapTestCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateConnectionEmailImapRequest createConnectionEmailImap(CreateConnectionEmailImapRequest createConnectionEmailImapRequest) {
+        return new APIcreateConnectionEmailImapRequest(createConnectionEmailImapRequest);
+    }
+    private okhttp3.Call createConnectionEmailImapTestCall(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -554,7 +887,7 @@ public class AccountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createConnectionEmailImapTestRequest;
 
         // create path and map variables
         String localVarPath = "/v1/connections/email/imap/test";
@@ -574,7 +907,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -586,90 +919,130 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createConnectionEmailImapTestValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createConnectionEmailImapTestValidateBeforeCall(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createConnectionEmailImapTestRequest' is set
+        if (createConnectionEmailImapTestRequest == null) {
+            throw new ApiException("Missing the required parameter 'createConnectionEmailImapTestRequest' when calling createConnectionEmailImapTest(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createConnectionEmailImapTestCall(_callback);
+        okhttp3.Call localVarCall = createConnectionEmailImapTestCall(createConnectionEmailImapTestRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Validate IMAP credentials without persisting.
-     * 
-     * @return CreateConnectionEmailImapTestResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateConnectionEmailImapTestResponse createConnectionEmailImapTest() throws ApiException {
-        ApiResponse<CreateConnectionEmailImapTestResponse> localVarResp = createConnectionEmailImapTestWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Validate IMAP credentials without persisting.
-     * 
-     * @return ApiResponse&lt;CreateConnectionEmailImapTestResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateConnectionEmailImapTestResponse> createConnectionEmailImapTestWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createConnectionEmailImapTestValidateBeforeCall(null);
+    private ApiResponse<CreateConnectionEmailImapTestResponse> createConnectionEmailImapTestWithHttpInfo(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionEmailImapTestValidateBeforeCall(createConnectionEmailImapTestRequest, null);
         Type localVarReturnType = new TypeToken<CreateConnectionEmailImapTestResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Validate IMAP credentials without persisting. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createConnectionEmailImapTestAsync(final ApiCallback<CreateConnectionEmailImapTestResponse> _callback) throws ApiException {
+    private okhttp3.Call createConnectionEmailImapTestAsync(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest, final ApiCallback<CreateConnectionEmailImapTestResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createConnectionEmailImapTestValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createConnectionEmailImapTestValidateBeforeCall(createConnectionEmailImapTestRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateConnectionEmailImapTestResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateConnectionEmailImapTestRequest {
+        private final CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest;
+
+        private APIcreateConnectionEmailImapTestRequest(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest) {
+            this.createConnectionEmailImapTestRequest = createConnectionEmailImapTestRequest;
+        }
+
+        /**
+         * Build call for createConnectionEmailImapTest
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionEmailImapTestCall(createConnectionEmailImapTestRequest, _callback);
+        }
+
+        /**
+         * Execute createConnectionEmailImapTest request
+         * @return CreateConnectionEmailImapTestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionEmailImapTestResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionEmailImapTestResponse> localVarResp = createConnectionEmailImapTestWithHttpInfo(createConnectionEmailImapTestRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionEmailImapTest request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionEmailImapTestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionEmailImapTestResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionEmailImapTestWithHttpInfo(createConnectionEmailImapTestRequest);
+        }
+
+        /**
+         * Execute createConnectionEmailImapTest request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionEmailImapTestResponse> _callback) throws ApiException {
+            return createConnectionEmailImapTestAsync(createConnectionEmailImapTestRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createConnectionLightspeedXToken
-     * @param createConnectionLightspeedXTokenRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
+     * 
+     * @param createConnectionEmailImapTestRequest  (required)
+     * @return APIcreateConnectionEmailImapTestRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -682,7 +1055,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createConnectionLightspeedXTokenCall(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateConnectionEmailImapTestRequest createConnectionEmailImapTest(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest) {
+        return new APIcreateConnectionEmailImapTestRequest(createConnectionEmailImapTestRequest);
+    }
+    private okhttp3.Call createConnectionLightspeedXTokenCall(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -742,85 +1118,117 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
-     * 
-     * @param createConnectionLightspeedXTokenRequest  (required)
-     * @return CreateConnectionLightspeedXTokenResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateConnectionLightspeedXTokenResponse createConnectionLightspeedXToken(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest) throws ApiException {
-        ApiResponse<CreateConnectionLightspeedXTokenResponse> localVarResp = createConnectionLightspeedXTokenWithHttpInfo(createConnectionLightspeedXTokenRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
-     * 
-     * @param createConnectionLightspeedXTokenRequest  (required)
-     * @return ApiResponse&lt;CreateConnectionLightspeedXTokenResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateConnectionLightspeedXTokenResponse> createConnectionLightspeedXTokenWithHttpInfo(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest) throws ApiException {
+    private ApiResponse<CreateConnectionLightspeedXTokenResponse> createConnectionLightspeedXTokenWithHttpInfo(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest) throws ApiException {
         okhttp3.Call localVarCall = createConnectionLightspeedXTokenValidateBeforeCall(createConnectionLightspeedXTokenRequest, null);
         Type localVarReturnType = new TypeToken<CreateConnectionLightspeedXTokenResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix. (asynchronously)
-     * 
-     * @param createConnectionLightspeedXTokenRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createConnectionLightspeedXTokenAsync(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest, final ApiCallback<CreateConnectionLightspeedXTokenResponse> _callback) throws ApiException {
+    private okhttp3.Call createConnectionLightspeedXTokenAsync(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest, final ApiCallback<CreateConnectionLightspeedXTokenResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createConnectionLightspeedXTokenValidateBeforeCall(createConnectionLightspeedXTokenRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateConnectionLightspeedXTokenResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateConnectionLightspeedXTokenRequest {
+        private final CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest;
+
+        private APIcreateConnectionLightspeedXTokenRequest(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest) {
+            this.createConnectionLightspeedXTokenRequest = createConnectionLightspeedXTokenRequest;
+        }
+
+        /**
+         * Build call for createConnectionLightspeedXToken
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionLightspeedXTokenCall(createConnectionLightspeedXTokenRequest, _callback);
+        }
+
+        /**
+         * Execute createConnectionLightspeedXToken request
+         * @return CreateConnectionLightspeedXTokenResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionLightspeedXTokenResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionLightspeedXTokenResponse> localVarResp = createConnectionLightspeedXTokenWithHttpInfo(createConnectionLightspeedXTokenRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionLightspeedXToken request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionLightspeedXTokenResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionLightspeedXTokenResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionLightspeedXTokenWithHttpInfo(createConnectionLightspeedXTokenRequest);
+        }
+
+        /**
+         * Execute createConnectionLightspeedXToken request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionLightspeedXTokenResponse> _callback) throws ApiException {
+            return createConnectionLightspeedXTokenAsync(createConnectionLightspeedXTokenRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createConnectionRequest
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
+     * 
+     * @param createConnectionLightspeedXTokenRequest  (required)
+     * @return APIcreateConnectionLightspeedXTokenRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -833,7 +1241,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createConnectionRequestCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateConnectionLightspeedXTokenRequest createConnectionLightspeedXToken(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest) {
+        return new APIcreateConnectionLightspeedXTokenRequest(createConnectionLightspeedXTokenRequest);
+    }
+    private okhttp3.Call createConnectionSettingActionCall(UUID accountId, String panelId, String actionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -851,8 +1262,10 @@ public class AccountsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/connections/{platform}/request"
-            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()));
+        String localVarPath = "/v1/connections/{accountId}/settings/{panelId}/actions/{actionId}"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()))
+            .replaceAll("\\{" + "panelId" + "\\}", localVarApiClient.escapeString(panelId.toString()))
+            .replaceAll("\\{" + "actionId" + "\\}", localVarApiClient.escapeString(actionId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -881,98 +1294,146 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createConnectionRequestValidateBeforeCall(String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createConnectionSettingActionValidateBeforeCall(UUID accountId, String panelId, String actionId, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'platform' is set
-        if (platform == null) {
-            throw new ApiException("Missing the required parameter 'platform' when calling createConnectionRequest(Async)");
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling createConnectionSettingAction(Async)");
+        }
+        
+        // verify the required parameter 'panelId' is set
+        if (panelId == null) {
+            throw new ApiException("Missing the required parameter 'panelId' when calling createConnectionSettingAction(Async)");
+        }
+        
+        // verify the required parameter 'actionId' is set
+        if (actionId == null) {
+            throw new ApiException("Missing the required parameter 'actionId' when calling createConnectionSettingAction(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createConnectionRequestCall(platform, _callback);
+        okhttp3.Call localVarCall = createConnectionSettingActionCall(accountId, panelId, actionId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Express interest in a request_only platform.
-     * 
-     * @param platform  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createConnectionRequest(String platform) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createConnectionRequestWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Express interest in a request_only platform.
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createConnectionRequestWithHttpInfo(String platform) throws ApiException {
-        okhttp3.Call localVarCall = createConnectionRequestValidateBeforeCall(platform, null);
-        Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
+    private ApiResponse<CreateConnectionSettingActionResponse> createConnectionSettingActionWithHttpInfo(UUID accountId, String panelId, String actionId) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionSettingActionValidateBeforeCall(accountId, panelId, actionId, null);
+        Type localVarReturnType = new TypeToken<CreateConnectionSettingActionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Express interest in a request_only platform. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createConnectionRequestAsync(String platform, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createConnectionSettingActionAsync(UUID accountId, String panelId, String actionId, final ApiCallback<CreateConnectionSettingActionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createConnectionRequestValidateBeforeCall(platform, _callback);
-        Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
+        okhttp3.Call localVarCall = createConnectionSettingActionValidateBeforeCall(accountId, panelId, actionId, _callback);
+        Type localVarReturnType = new TypeToken<CreateConnectionSettingActionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateConnectionSettingActionRequest {
+        private final UUID accountId;
+        private final String panelId;
+        private final String actionId;
+
+        private APIcreateConnectionSettingActionRequest(UUID accountId, String panelId, String actionId) {
+            this.accountId = accountId;
+            this.panelId = panelId;
+            this.actionId = actionId;
+        }
+
+        /**
+         * Build call for createConnectionSettingAction
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionSettingActionCall(accountId, panelId, actionId, _callback);
+        }
+
+        /**
+         * Execute createConnectionSettingAction request
+         * @return CreateConnectionSettingActionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionSettingActionResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionSettingActionResponse> localVarResp = createConnectionSettingActionWithHttpInfo(accountId, panelId, actionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionSettingAction request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionSettingActionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionSettingActionResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionSettingActionWithHttpInfo(accountId, panelId, actionId);
+        }
+
+        /**
+         * Execute createConnectionSettingAction request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionSettingActionResponse> _callback) throws ApiException {
+            return createConnectionSettingActionAsync(accountId, panelId, actionId, _callback);
+        }
+    }
+
     /**
-     * Build call for createPlatformAccountConnect
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
+     * 
+     * @param accountId A marketplace account id (browser-session account or OAuth / key connection). (required)
+     * @param panelId The settings panel; which ones an account has depends on its marketplace. (required)
+     * @param actionId  (required)
+     * @return APIcreateConnectionSettingActionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -985,7 +1446,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPlatformAccountConnectCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateConnectionSettingActionRequest createConnectionSettingAction(UUID accountId, String panelId, String actionId) {
+        return new APIcreateConnectionSettingActionRequest(accountId, panelId, actionId);
+    }
+    private okhttp3.Call createConnectionStoreAttachCall(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1000,7 +1464,574 @@ public class AccountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createConnectionStoreAttachRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/stores/attach";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createConnectionStoreAttachValidateBeforeCall(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createConnectionStoreAttachCall(createConnectionStoreAttachRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateConnectionStoreAttachResponse> createConnectionStoreAttachWithHttpInfo(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionStoreAttachValidateBeforeCall(createConnectionStoreAttachRequest, null);
+        Type localVarReturnType = new TypeToken<CreateConnectionStoreAttachResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createConnectionStoreAttachAsync(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, final ApiCallback<CreateConnectionStoreAttachResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createConnectionStoreAttachValidateBeforeCall(createConnectionStoreAttachRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateConnectionStoreAttachResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateConnectionStoreAttachRequest {
+        private CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest;
+
+        private APIcreateConnectionStoreAttachRequest() {
+        }
+
+        /**
+         * Set createConnectionStoreAttachRequest
+         * @param createConnectionStoreAttachRequest  (optional)
+         * @return APIcreateConnectionStoreAttachRequest
+         */
+        public APIcreateConnectionStoreAttachRequest createConnectionStoreAttachRequest(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest) {
+            this.createConnectionStoreAttachRequest = createConnectionStoreAttachRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createConnectionStoreAttach
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionStoreAttachCall(createConnectionStoreAttachRequest, _callback);
+        }
+
+        /**
+         * Execute createConnectionStoreAttach request
+         * @return CreateConnectionStoreAttachResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionStoreAttachResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionStoreAttachResponse> localVarResp = createConnectionStoreAttachWithHttpInfo(createConnectionStoreAttachRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionStoreAttach request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionStoreAttachResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionStoreAttachResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionStoreAttachWithHttpInfo(createConnectionStoreAttachRequest);
+        }
+
+        /**
+         * Execute createConnectionStoreAttach request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionStoreAttachResponse> _callback) throws ApiException {
+            return createConnectionStoreAttachAsync(createConnectionStoreAttachRequest, _callback);
+        }
+    }
+
+    /**
+     * Let this store (X-Storefront-Id) use one of your marketplace accounts.
+     * 
+     * @return APIcreateConnectionStoreAttachRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateConnectionStoreAttachRequest createConnectionStoreAttach() {
+        return new APIcreateConnectionStoreAttachRequest();
+    }
+    private okhttp3.Call createConnectionStoreCopyCall(CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createConnectionStoreCopyRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/stores/copy";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createConnectionStoreCopyValidateBeforeCall(CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createConnectionStoreCopyCall(createConnectionStoreCopyRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateConnectionStoreCopyResponse> createConnectionStoreCopyWithHttpInfo(CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionStoreCopyValidateBeforeCall(createConnectionStoreCopyRequest, null);
+        Type localVarReturnType = new TypeToken<CreateConnectionStoreCopyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createConnectionStoreCopyAsync(CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest, final ApiCallback<CreateConnectionStoreCopyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createConnectionStoreCopyValidateBeforeCall(createConnectionStoreCopyRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateConnectionStoreCopyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateConnectionStoreCopyRequest {
+        private CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest;
+
+        private APIcreateConnectionStoreCopyRequest() {
+        }
+
+        /**
+         * Set createConnectionStoreCopyRequest
+         * @param createConnectionStoreCopyRequest  (optional)
+         * @return APIcreateConnectionStoreCopyRequest
+         */
+        public APIcreateConnectionStoreCopyRequest createConnectionStoreCopyRequest(CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest) {
+            this.createConnectionStoreCopyRequest = createConnectionStoreCopyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createConnectionStoreCopy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionStoreCopyCall(createConnectionStoreCopyRequest, _callback);
+        }
+
+        /**
+         * Execute createConnectionStoreCopy request
+         * @return CreateConnectionStoreCopyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionStoreCopyResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionStoreCopyResponse> localVarResp = createConnectionStoreCopyWithHttpInfo(createConnectionStoreCopyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionStoreCopy request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionStoreCopyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionStoreCopyResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionStoreCopyWithHttpInfo(createConnectionStoreCopyRequest);
+        }
+
+        /**
+         * Execute createConnectionStoreCopy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionStoreCopyResponse> _callback) throws ApiException {
+            return createConnectionStoreCopyAsync(createConnectionStoreCopyRequest, _callback);
+        }
+    }
+
+    /**
+     * Let several of your stores use a marketplace account at once.
+     * 
+     * @return APIcreateConnectionStoreCopyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateConnectionStoreCopyRequest createConnectionStoreCopy() {
+        return new APIcreateConnectionStoreCopyRequest();
+    }
+    private okhttp3.Call createConnectionStoreDetachCall(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createConnectionStoreAttachRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/stores/detach";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createConnectionStoreDetachValidateBeforeCall(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createConnectionStoreDetachCall(createConnectionStoreAttachRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateConnectionStoreDetachResponse> createConnectionStoreDetachWithHttpInfo(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest) throws ApiException {
+        okhttp3.Call localVarCall = createConnectionStoreDetachValidateBeforeCall(createConnectionStoreAttachRequest, null);
+        Type localVarReturnType = new TypeToken<CreateConnectionStoreDetachResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createConnectionStoreDetachAsync(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, final ApiCallback<CreateConnectionStoreDetachResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createConnectionStoreDetachValidateBeforeCall(createConnectionStoreAttachRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateConnectionStoreDetachResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateConnectionStoreDetachRequest {
+        private CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest;
+
+        private APIcreateConnectionStoreDetachRequest() {
+        }
+
+        /**
+         * Set createConnectionStoreAttachRequest
+         * @param createConnectionStoreAttachRequest  (optional)
+         * @return APIcreateConnectionStoreDetachRequest
+         */
+        public APIcreateConnectionStoreDetachRequest createConnectionStoreAttachRequest(CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest) {
+            this.createConnectionStoreAttachRequest = createConnectionStoreAttachRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createConnectionStoreDetach
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConnectionStoreDetachCall(createConnectionStoreAttachRequest, _callback);
+        }
+
+        /**
+         * Execute createConnectionStoreDetach request
+         * @return CreateConnectionStoreDetachResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConnectionStoreDetachResponse execute() throws ApiException {
+            ApiResponse<CreateConnectionStoreDetachResponse> localVarResp = createConnectionStoreDetachWithHttpInfo(createConnectionStoreAttachRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConnectionStoreDetach request with HTTP info returned
+         * @return ApiResponse&lt;CreateConnectionStoreDetachResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConnectionStoreDetachResponse> executeWithHttpInfo() throws ApiException {
+            return createConnectionStoreDetachWithHttpInfo(createConnectionStoreAttachRequest);
+        }
+
+        /**
+         * Execute createConnectionStoreDetach request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConnectionStoreDetachResponse> _callback) throws ApiException {
+            return createConnectionStoreDetachAsync(createConnectionStoreAttachRequest, _callback);
+        }
+    }
+
+    /**
+     * Stop this store using a marketplace account. The account stays connected for your other stores.
+     * 
+     * @return APIcreateConnectionStoreDetachRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateConnectionStoreDetachRequest createConnectionStoreDetach() {
+        return new APIcreateConnectionStoreDetachRequest();
+    }
+    private okhttp3.Call createPlatformAccountConnectCall(String platform, CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createPlatformAccountConnectRequest;
 
         // create path and map variables
         String localVarPath = "/v1/platform-accounts/{platform}/connect"
@@ -1021,7 +2052,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1033,7 +2064,7 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createPlatformAccountConnectValidateBeforeCall(String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPlatformAccountConnectValidateBeforeCall(String platform, CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -1041,90 +2072,133 @@ public class AccountsApi {
         }
         
 
-        okhttp3.Call localVarCall = createPlatformAccountConnectCall(platform, _callback);
+        okhttp3.Call localVarCall = createPlatformAccountConnectCall(platform, createPlatformAccountConnectRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Revive or initiate connection for a cookie platform.
-     * 
-     * @param platform  (required)
-     * @return CreatePlatformAccountConnectResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePlatformAccountConnectResponse createPlatformAccountConnect(String platform) throws ApiException {
-        ApiResponse<CreatePlatformAccountConnectResponse> localVarResp = createPlatformAccountConnectWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Revive or initiate connection for a cookie platform.
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreatePlatformAccountConnectResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePlatformAccountConnectResponse> createPlatformAccountConnectWithHttpInfo(String platform) throws ApiException {
-        okhttp3.Call localVarCall = createPlatformAccountConnectValidateBeforeCall(platform, null);
+    private ApiResponse<CreatePlatformAccountConnectResponse> createPlatformAccountConnectWithHttpInfo(String platform, CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPlatformAccountConnectValidateBeforeCall(platform, createPlatformAccountConnectRequest, null);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountConnectResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Revive or initiate connection for a cookie platform. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPlatformAccountConnectAsync(String platform, final ApiCallback<CreatePlatformAccountConnectResponse> _callback) throws ApiException {
+    private okhttp3.Call createPlatformAccountConnectAsync(String platform, CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest, final ApiCallback<CreatePlatformAccountConnectResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createPlatformAccountConnectValidateBeforeCall(platform, _callback);
+        okhttp3.Call localVarCall = createPlatformAccountConnectValidateBeforeCall(platform, createPlatformAccountConnectRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountConnectResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePlatformAccountConnectRequest {
+        private final String platform;
+        private CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest;
+
+        private APIcreatePlatformAccountConnectRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set createPlatformAccountConnectRequest
+         * @param createPlatformAccountConnectRequest  (optional)
+         * @return APIcreatePlatformAccountConnectRequest
+         */
+        public APIcreatePlatformAccountConnectRequest createPlatformAccountConnectRequest(CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest) {
+            this.createPlatformAccountConnectRequest = createPlatformAccountConnectRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createPlatformAccountConnect
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPlatformAccountConnectCall(platform, createPlatformAccountConnectRequest, _callback);
+        }
+
+        /**
+         * Execute createPlatformAccountConnect request
+         * @return CreatePlatformAccountConnectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePlatformAccountConnectResponse execute() throws ApiException {
+            ApiResponse<CreatePlatformAccountConnectResponse> localVarResp = createPlatformAccountConnectWithHttpInfo(platform, createPlatformAccountConnectRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPlatformAccountConnect request with HTTP info returned
+         * @return ApiResponse&lt;CreatePlatformAccountConnectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePlatformAccountConnectResponse> executeWithHttpInfo() throws ApiException {
+            return createPlatformAccountConnectWithHttpInfo(platform, createPlatformAccountConnectRequest);
+        }
+
+        /**
+         * Execute createPlatformAccountConnect request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePlatformAccountConnectResponse> _callback) throws ApiException {
+            return createPlatformAccountConnectAsync(platform, createPlatformAccountConnectRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createPlatformAccountDisconnect
+     * Revive or initiate connection for a cookie platform.
+     * 
      * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreatePlatformAccountConnectRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1137,7 +2211,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPlatformAccountDisconnectCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreatePlatformAccountConnectRequest createPlatformAccountConnect(String platform) {
+        return new APIcreatePlatformAccountConnectRequest(platform);
+    }
+    private okhttp3.Call createPlatformAccountDisconnectCall(String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1198,86 +2275,117 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Disconnect every account of a platform (archives the rows and deletes their stored sessions).
-     * 
-     * @param platform  (required)
-     * @return CreatePlatformAccountDisconnectResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePlatformAccountDisconnectResponse createPlatformAccountDisconnect(String platform) throws ApiException {
-        ApiResponse<CreatePlatformAccountDisconnectResponse> localVarResp = createPlatformAccountDisconnectWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Disconnect every account of a platform (archives the rows and deletes their stored sessions).
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreatePlatformAccountDisconnectResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePlatformAccountDisconnectResponse> createPlatformAccountDisconnectWithHttpInfo(String platform) throws ApiException {
+    private ApiResponse<CreatePlatformAccountDisconnectResponse> createPlatformAccountDisconnectWithHttpInfo(String platform) throws ApiException {
         okhttp3.Call localVarCall = createPlatformAccountDisconnectValidateBeforeCall(platform, null);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountDisconnectResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Disconnect every account of a platform (archives the rows and deletes their stored sessions). (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPlatformAccountDisconnectAsync(String platform, final ApiCallback<CreatePlatformAccountDisconnectResponse> _callback) throws ApiException {
+    private okhttp3.Call createPlatformAccountDisconnectAsync(String platform, final ApiCallback<CreatePlatformAccountDisconnectResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createPlatformAccountDisconnectValidateBeforeCall(platform, _callback);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountDisconnectResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePlatformAccountDisconnectRequest {
+        private final String platform;
+
+        private APIcreatePlatformAccountDisconnectRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for createPlatformAccountDisconnect
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPlatformAccountDisconnectCall(platform, _callback);
+        }
+
+        /**
+         * Execute createPlatformAccountDisconnect request
+         * @return CreatePlatformAccountDisconnectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePlatformAccountDisconnectResponse execute() throws ApiException {
+            ApiResponse<CreatePlatformAccountDisconnectResponse> localVarResp = createPlatformAccountDisconnectWithHttpInfo(platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPlatformAccountDisconnect request with HTTP info returned
+         * @return ApiResponse&lt;CreatePlatformAccountDisconnectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePlatformAccountDisconnectResponse> executeWithHttpInfo() throws ApiException {
+            return createPlatformAccountDisconnectWithHttpInfo(platform);
+        }
+
+        /**
+         * Execute createPlatformAccountDisconnect request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePlatformAccountDisconnectResponse> _callback) throws ApiException {
+            return createPlatformAccountDisconnectAsync(platform, _callback);
+        }
+    }
+
     /**
-     * Build call for createPlatformAccountHistoryImport
+     * Disconnect every account of a platform (archives the rows and deletes their stored sessions).
+     * 
      * @param platform  (required)
-     * @param createPlatformAccountHistoryImportRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreatePlatformAccountDisconnectRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1290,7 +2398,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPlatformAccountHistoryImportCall(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreatePlatformAccountDisconnectRequest createPlatformAccountDisconnect(String platform) {
+        return new APIcreatePlatformAccountDisconnectRequest(platform);
+    }
+    private okhttp3.Call createPlatformAccountHistoryImportCall(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1356,87 +2467,120 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Set how far back to backfill order history + active listings for a platform, and run it now.
-     * 
-     * @param platform  (required)
-     * @param createPlatformAccountHistoryImportRequest  (required)
-     * @return CreatePlatformAccountHistoryImportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePlatformAccountHistoryImportResponse createPlatformAccountHistoryImport(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest) throws ApiException {
-        ApiResponse<CreatePlatformAccountHistoryImportResponse> localVarResp = createPlatformAccountHistoryImportWithHttpInfo(platform, createPlatformAccountHistoryImportRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set how far back to backfill order history + active listings for a platform, and run it now.
-     * 
-     * @param platform  (required)
-     * @param createPlatformAccountHistoryImportRequest  (required)
-     * @return ApiResponse&lt;CreatePlatformAccountHistoryImportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePlatformAccountHistoryImportResponse> createPlatformAccountHistoryImportWithHttpInfo(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest) throws ApiException {
+    private ApiResponse<CreatePlatformAccountHistoryImportResponse> createPlatformAccountHistoryImportWithHttpInfo(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest) throws ApiException {
         okhttp3.Call localVarCall = createPlatformAccountHistoryImportValidateBeforeCall(platform, createPlatformAccountHistoryImportRequest, null);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountHistoryImportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set how far back to backfill order history + active listings for a platform, and run it now. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param createPlatformAccountHistoryImportRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPlatformAccountHistoryImportAsync(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest, final ApiCallback<CreatePlatformAccountHistoryImportResponse> _callback) throws ApiException {
+    private okhttp3.Call createPlatformAccountHistoryImportAsync(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest, final ApiCallback<CreatePlatformAccountHistoryImportResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createPlatformAccountHistoryImportValidateBeforeCall(platform, createPlatformAccountHistoryImportRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountHistoryImportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePlatformAccountHistoryImportRequest {
+        private final String platform;
+        private final CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest;
+
+        private APIcreatePlatformAccountHistoryImportRequest(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest) {
+            this.platform = platform;
+            this.createPlatformAccountHistoryImportRequest = createPlatformAccountHistoryImportRequest;
+        }
+
+        /**
+         * Build call for createPlatformAccountHistoryImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPlatformAccountHistoryImportCall(platform, createPlatformAccountHistoryImportRequest, _callback);
+        }
+
+        /**
+         * Execute createPlatformAccountHistoryImport request
+         * @return CreatePlatformAccountHistoryImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePlatformAccountHistoryImportResponse execute() throws ApiException {
+            ApiResponse<CreatePlatformAccountHistoryImportResponse> localVarResp = createPlatformAccountHistoryImportWithHttpInfo(platform, createPlatformAccountHistoryImportRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPlatformAccountHistoryImport request with HTTP info returned
+         * @return ApiResponse&lt;CreatePlatformAccountHistoryImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePlatformAccountHistoryImportResponse> executeWithHttpInfo() throws ApiException {
+            return createPlatformAccountHistoryImportWithHttpInfo(platform, createPlatformAccountHistoryImportRequest);
+        }
+
+        /**
+         * Execute createPlatformAccountHistoryImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePlatformAccountHistoryImportResponse> _callback) throws ApiException {
+            return createPlatformAccountHistoryImportAsync(platform, createPlatformAccountHistoryImportRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createPlatformAccountRefreshStatus
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
+     * 
+     * @param platform  (required)
+     * @param createPlatformAccountHistoryImportRequest  (required)
+     * @return APIcreatePlatformAccountHistoryImportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1449,7 +2593,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPlatformAccountRefreshStatusCall(final ApiCallback _callback) throws ApiException {
+    public APIcreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImport(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest) {
+        return new APIcreatePlatformAccountHistoryImportRequest(platform, createPlatformAccountHistoryImportRequest);
+    }
+    private okhttp3.Call createPlatformAccountRefreshStatusCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1504,82 +2651,114 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Run on-demand healthchecks across cookie accounts.
-     * 
-     * @return CreatePlatformAccountRefreshStatusResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePlatformAccountRefreshStatusResponse createPlatformAccountRefreshStatus() throws ApiException {
-        ApiResponse<CreatePlatformAccountRefreshStatusResponse> localVarResp = createPlatformAccountRefreshStatusWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Run on-demand healthchecks across cookie accounts.
-     * 
-     * @return ApiResponse&lt;CreatePlatformAccountRefreshStatusResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePlatformAccountRefreshStatusResponse> createPlatformAccountRefreshStatusWithHttpInfo() throws ApiException {
+    private ApiResponse<CreatePlatformAccountRefreshStatusResponse> createPlatformAccountRefreshStatusWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createPlatformAccountRefreshStatusValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountRefreshStatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Run on-demand healthchecks across cookie accounts. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPlatformAccountRefreshStatusAsync(final ApiCallback<CreatePlatformAccountRefreshStatusResponse> _callback) throws ApiException {
+    private okhttp3.Call createPlatformAccountRefreshStatusAsync(final ApiCallback<CreatePlatformAccountRefreshStatusResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createPlatformAccountRefreshStatusValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreatePlatformAccountRefreshStatusResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePlatformAccountRefreshStatusRequest {
+
+        private APIcreatePlatformAccountRefreshStatusRequest() {
+        }
+
+        /**
+         * Build call for createPlatformAccountRefreshStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPlatformAccountRefreshStatusCall(_callback);
+        }
+
+        /**
+         * Execute createPlatformAccountRefreshStatus request
+         * @return CreatePlatformAccountRefreshStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePlatformAccountRefreshStatusResponse execute() throws ApiException {
+            ApiResponse<CreatePlatformAccountRefreshStatusResponse> localVarResp = createPlatformAccountRefreshStatusWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPlatformAccountRefreshStatus request with HTTP info returned
+         * @return ApiResponse&lt;CreatePlatformAccountRefreshStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePlatformAccountRefreshStatusResponse> executeWithHttpInfo() throws ApiException {
+            return createPlatformAccountRefreshStatusWithHttpInfo();
+        }
+
+        /**
+         * Execute createPlatformAccountRefreshStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePlatformAccountRefreshStatusResponse> _callback) throws ApiException {
+            return createPlatformAccountRefreshStatusAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for deleteAccount
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Run on-demand healthchecks across cookie accounts.
+     * 
+     * @return APIcreatePlatformAccountRefreshStatusRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1592,7 +2771,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteAccountCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreatePlatformAccountRefreshStatusRequest createPlatformAccountRefreshStatus() {
+        return new APIcreatePlatformAccountRefreshStatusRequest();
+    }
+    private okhttp3.Call deleteAccountCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1653,85 +2835,117 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Disconnect a platform account.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteAccount(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteAccountWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Disconnect a platform account.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteAccountWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteAccountWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteAccountValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Disconnect a platform account. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteAccountAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteAccountAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteAccountValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteAccountRequest {
+        private final UUID id;
+
+        private APIdeleteAccountRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteAccount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAccountCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteAccount request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteAccountWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAccount request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAccountWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteAccount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteAccountAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteConnectionById
+     * Disconnect a platform account.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteAccountRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1744,7 +2958,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteConnectionByIdCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteAccountRequest deleteAccount(UUID id) {
+        return new APIdeleteAccountRequest(id);
+    }
+    private okhttp3.Call deleteConnectionByIdCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1805,85 +3022,117 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Disconnect a specific OAuth connection by id.
-     * 
-     * @param id  (required)
-     * @return SuccessResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SuccessResponse deleteConnectionById(UUID id) throws ApiException {
-        ApiResponse<SuccessResponse> localVarResp = deleteConnectionByIdWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Disconnect a specific OAuth connection by id.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;SuccessResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SuccessResponse> deleteConnectionByIdWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<SuccessResponse> deleteConnectionByIdWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteConnectionByIdValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Disconnect a specific OAuth connection by id. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteConnectionByIdAsync(UUID id, final ApiCallback<SuccessResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteConnectionByIdAsync(UUID id, final ApiCallback<SuccessResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteConnectionByIdValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteConnectionByIdRequest {
+        private final UUID id;
+
+        private APIdeleteConnectionByIdRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteConnectionById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteConnectionByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteConnectionById request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp = deleteConnectionByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteConnectionById request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return deleteConnectionByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteConnectionById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback) throws ApiException {
+            return deleteConnectionByIdAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteConnectionEmailImap
+     * Disconnect a specific OAuth connection by id.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteConnectionByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1896,7 +3145,197 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteConnectionEmailImapCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteConnectionByIdRequest deleteConnectionById(UUID id) {
+        return new APIdeleteConnectionByIdRequest(id);
+    }
+    private okhttp3.Call deleteConnectionEmailCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/email/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteConnectionEmailValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteConnectionEmail(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteConnectionEmailCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteConnectionEmailResponse> deleteConnectionEmailWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = deleteConnectionEmailValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteConnectionEmailResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteConnectionEmailAsync(UUID id, final ApiCallback<DeleteConnectionEmailResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteConnectionEmailValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteConnectionEmailResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteConnectionEmailRequest {
+        private final UUID id;
+
+        private APIdeleteConnectionEmailRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteConnectionEmail
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteConnectionEmailCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteConnectionEmail request
+         * @return DeleteConnectionEmailResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteConnectionEmailResponse execute() throws ApiException {
+            ApiResponse<DeleteConnectionEmailResponse> localVarResp = deleteConnectionEmailWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteConnectionEmail request with HTTP info returned
+         * @return ApiResponse&lt;DeleteConnectionEmailResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteConnectionEmailResponse> executeWithHttpInfo() throws ApiException {
+            return deleteConnectionEmailWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteConnectionEmail request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteConnectionEmailResponse> _callback) throws ApiException {
+            return deleteConnectionEmailAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Disconnect an email connection.
+     * 
+     * @param id  (required)
+     * @return APIdeleteConnectionEmailRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteConnectionEmailRequest deleteConnectionEmail(UUID id) {
+        return new APIdeleteConnectionEmailRequest(id);
+    }
+    private okhttp3.Call deleteConnectionEmailImapCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1957,84 +3396,117 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Remove an IMAP mailbox connection.
-     * 
-     * @param id  (required)
-     * @return SuccessResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SuccessResponse deleteConnectionEmailImap(UUID id) throws ApiException {
-        ApiResponse<SuccessResponse> localVarResp = deleteConnectionEmailImapWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove an IMAP mailbox connection.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;SuccessResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SuccessResponse> deleteConnectionEmailImapWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<DeleteConnectionEmailResponse> deleteConnectionEmailImapWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteConnectionEmailImapValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteConnectionEmailResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove an IMAP mailbox connection. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteConnectionEmailImapAsync(UUID id, final ApiCallback<SuccessResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteConnectionEmailImapAsync(UUID id, final ApiCallback<DeleteConnectionEmailResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteConnectionEmailImapValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteConnectionEmailResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteConnectionEmailImapRequest {
+        private final UUID id;
+
+        private APIdeleteConnectionEmailImapRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteConnectionEmailImap
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteConnectionEmailImapCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteConnectionEmailImap request
+         * @return DeleteConnectionEmailResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteConnectionEmailResponse execute() throws ApiException {
+            ApiResponse<DeleteConnectionEmailResponse> localVarResp = deleteConnectionEmailImapWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteConnectionEmailImap request with HTTP info returned
+         * @return ApiResponse&lt;DeleteConnectionEmailResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteConnectionEmailResponse> executeWithHttpInfo() throws ApiException {
+            return deleteConnectionEmailImapWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteConnectionEmailImap request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteConnectionEmailResponse> _callback) throws ApiException {
+            return deleteConnectionEmailImapAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getConnectionEmail
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Disconnect an email connection.
+     * 
+     * @param id  (required)
+     * @return APIdeleteConnectionEmailImapRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2047,7 +3519,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getConnectionEmailCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteConnectionEmailImapRequest deleteConnectionEmailImap(UUID id) {
+        return new APIdeleteConnectionEmailImapRequest(id);
+    }
+    private okhttp3.Call deleteConnectionOwnAppCall(String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2065,7 +3540,195 @@ public class AccountsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/connections/email";
+        String localVarPath = "/v1/connections/own-apps/{platform}"
+            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteConnectionOwnAppValidateBeforeCall(String platform, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling deleteConnectionOwnApp(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteConnectionOwnAppCall(platform, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteConnectionOwnAppResponse> deleteConnectionOwnAppWithHttpInfo(String platform) throws ApiException {
+        okhttp3.Call localVarCall = deleteConnectionOwnAppValidateBeforeCall(platform, null);
+        Type localVarReturnType = new TypeToken<DeleteConnectionOwnAppResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteConnectionOwnAppAsync(String platform, final ApiCallback<DeleteConnectionOwnAppResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteConnectionOwnAppValidateBeforeCall(platform, _callback);
+        Type localVarReturnType = new TypeToken<DeleteConnectionOwnAppResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteConnectionOwnAppRequest {
+        private final String platform;
+
+        private APIdeleteConnectionOwnAppRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for deleteConnectionOwnApp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteConnectionOwnAppCall(platform, _callback);
+        }
+
+        /**
+         * Execute deleteConnectionOwnApp request
+         * @return DeleteConnectionOwnAppResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteConnectionOwnAppResponse execute() throws ApiException {
+            ApiResponse<DeleteConnectionOwnAppResponse> localVarResp = deleteConnectionOwnAppWithHttpInfo(platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteConnectionOwnApp request with HTTP info returned
+         * @return ApiResponse&lt;DeleteConnectionOwnAppResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteConnectionOwnAppResponse> executeWithHttpInfo() throws ApiException {
+            return deleteConnectionOwnAppWithHttpInfo(platform);
+        }
+
+        /**
+         * Execute deleteConnectionOwnApp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteConnectionOwnAppResponse> _callback) throws ApiException {
+            return deleteConnectionOwnAppAsync(platform, _callback);
+        }
+    }
+
+    /**
+     * Remove your own developer app for a marketplace; the connections it authorized are switched off.
+     * 
+     * @param platform  (required)
+     * @return APIdeleteConnectionOwnAppRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteConnectionOwnAppRequest deleteConnectionOwnApp(String platform) {
+        return new APIdeleteConnectionOwnAppRequest(platform);
+    }
+    private okhttp3.Call getChannelAccountHistoryImportCall(UUID accountId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts/{accountId}/history-import"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2094,41 +3757,130 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getConnectionEmailValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getChannelAccountHistoryImportValidateBeforeCall(UUID accountId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling getChannelAccountHistoryImport(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getConnectionEmailCall(_callback);
+        okhttp3.Call localVarCall = getChannelAccountHistoryImportCall(accountId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List IMAP and email-OAuth connections.
-     * 
-     * @return GetConnectionEmailResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetConnectionEmailResponse getConnectionEmail() throws ApiException {
-        ApiResponse<GetConnectionEmailResponse> localVarResp = getConnectionEmailWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<GetChannelAccountHistoryImportResponse> getChannelAccountHistoryImportWithHttpInfo(UUID accountId) throws ApiException {
+        okhttp3.Call localVarCall = getChannelAccountHistoryImportValidateBeforeCall(accountId, null);
+        Type localVarReturnType = new TypeToken<GetChannelAccountHistoryImportResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getChannelAccountHistoryImportAsync(UUID accountId, final ApiCallback<GetChannelAccountHistoryImportResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getChannelAccountHistoryImportValidateBeforeCall(accountId, _callback);
+        Type localVarReturnType = new TypeToken<GetChannelAccountHistoryImportResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetChannelAccountHistoryImportRequest {
+        private final UUID accountId;
+
+        private APIgetChannelAccountHistoryImportRequest(UUID accountId) {
+            this.accountId = accountId;
+        }
+
+        /**
+         * Build call for getChannelAccountHistoryImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getChannelAccountHistoryImportCall(accountId, _callback);
+        }
+
+        /**
+         * Execute getChannelAccountHistoryImport request
+         * @return GetChannelAccountHistoryImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetChannelAccountHistoryImportResponse execute() throws ApiException {
+            ApiResponse<GetChannelAccountHistoryImportResponse> localVarResp = getChannelAccountHistoryImportWithHttpInfo(accountId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getChannelAccountHistoryImport request with HTTP info returned
+         * @return ApiResponse&lt;GetChannelAccountHistoryImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetChannelAccountHistoryImportResponse> executeWithHttpInfo() throws ApiException {
+            return getChannelAccountHistoryImportWithHttpInfo(accountId);
+        }
+
+        /**
+         * Execute getChannelAccountHistoryImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetChannelAccountHistoryImportResponse> _callback) throws ApiException {
+            return getChannelAccountHistoryImportAsync(accountId, _callback);
+        }
     }
 
     /**
-     * List IMAP and email-OAuth connections.
+     * Get one platform account&#39;s order-history import window (how far back its past sales and active listings import): days null &#x3D; All time, 0 &#x3D; None, N &#x3D; the last N days; chosen&#x3D;false &#x3D; never chosen.
      * 
-     * @return ApiResponse&lt;GetConnectionEmailResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @param accountId  (required)
+     * @return APIgetChannelAccountHistoryImportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2141,42 +3893,181 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<GetConnectionEmailResponse> getConnectionEmailWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getConnectionEmailValidateBeforeCall(null);
+    public APIgetChannelAccountHistoryImportRequest getChannelAccountHistoryImport(UUID accountId) {
+        return new APIgetChannelAccountHistoryImportRequest(accountId);
+    }
+    private okhttp3.Call getConnectionEmailCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/email/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getConnectionEmailValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getConnectionEmail(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getConnectionEmailCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetConnectionEmailResponse> getConnectionEmailWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = getConnectionEmailValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetConnectionEmailResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List IMAP and email-OAuth connections. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getConnectionEmailAsync(final ApiCallback<GetConnectionEmailResponse> _callback) throws ApiException {
+    private okhttp3.Call getConnectionEmailAsync(UUID id, final ApiCallback<GetConnectionEmailResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getConnectionEmailValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getConnectionEmailValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetConnectionEmailResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetConnectionEmailRequest {
+        private final UUID id;
+
+        private APIgetConnectionEmailRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getConnectionEmail
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getConnectionEmailCall(id, _callback);
+        }
+
+        /**
+         * Execute getConnectionEmail request
+         * @return GetConnectionEmailResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetConnectionEmailResponse execute() throws ApiException {
+            ApiResponse<GetConnectionEmailResponse> localVarResp = getConnectionEmailWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getConnectionEmail request with HTTP info returned
+         * @return ApiResponse&lt;GetConnectionEmailResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetConnectionEmailResponse> executeWithHttpInfo() throws ApiException {
+            return getConnectionEmailWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getConnectionEmail request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetConnectionEmailResponse> _callback) throws ApiException {
+            return getConnectionEmailAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getConnectionExtensionOnline
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
+     * 
+     * @param id  (required)
+     * @return APIgetConnectionEmailRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2189,7 +4080,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getConnectionExtensionOnlineCall(final ApiCallback _callback) throws ApiException {
+    public APIgetConnectionEmailRequest getConnectionEmail(UUID id) {
+        return new APIgetConnectionEmailRequest(id);
+    }
+    private okhttp3.Call getConnectionExtensionOnlineCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2244,83 +4138,114 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Check if the browser extension is online.
-     * 
-     * @return GetConnectionExtensionOnlineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetConnectionExtensionOnlineResponse getConnectionExtensionOnline() throws ApiException {
-        ApiResponse<GetConnectionExtensionOnlineResponse> localVarResp = getConnectionExtensionOnlineWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Check if the browser extension is online.
-     * 
-     * @return ApiResponse&lt;GetConnectionExtensionOnlineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetConnectionExtensionOnlineResponse> getConnectionExtensionOnlineWithHttpInfo() throws ApiException {
+    private ApiResponse<GetConnectionExtensionOnlineResponse> getConnectionExtensionOnlineWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getConnectionExtensionOnlineValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetConnectionExtensionOnlineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Check if the browser extension is online. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getConnectionExtensionOnlineAsync(final ApiCallback<GetConnectionExtensionOnlineResponse> _callback) throws ApiException {
+    private okhttp3.Call getConnectionExtensionOnlineAsync(final ApiCallback<GetConnectionExtensionOnlineResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getConnectionExtensionOnlineValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetConnectionExtensionOnlineResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetConnectionExtensionOnlineRequest {
+
+        private APIgetConnectionExtensionOnlineRequest() {
+        }
+
+        /**
+         * Build call for getConnectionExtensionOnline
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getConnectionExtensionOnlineCall(_callback);
+        }
+
+        /**
+         * Execute getConnectionExtensionOnline request
+         * @return GetConnectionExtensionOnlineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetConnectionExtensionOnlineResponse execute() throws ApiException {
+            ApiResponse<GetConnectionExtensionOnlineResponse> localVarResp = getConnectionExtensionOnlineWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getConnectionExtensionOnline request with HTTP info returned
+         * @return ApiResponse&lt;GetConnectionExtensionOnlineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetConnectionExtensionOnlineResponse> executeWithHttpInfo() throws ApiException {
+            return getConnectionExtensionOnlineWithHttpInfo();
+        }
+
+        /**
+         * Execute getConnectionExtensionOnline request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetConnectionExtensionOnlineResponse> _callback) throws ApiException {
+            return getConnectionExtensionOnlineAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getConnectionPolicyManagementOption
-     * @param connectionId  (required)
-     * @param source  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Check if the browser extension is online.
+     * 
+     * @return APIgetConnectionExtensionOnlineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2333,7 +4258,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getConnectionPolicyManagementOptionCall(String connectionId, String source, final ApiCallback _callback) throws ApiException {
+    public APIgetConnectionExtensionOnlineRequest getConnectionExtensionOnline() {
+        return new APIgetConnectionExtensionOnlineRequest();
+    }
+    private okhttp3.Call getConnectionPolicyManagementOptionCall(String connectionId, String source, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2400,91 +4328,120 @@ public class AccountsApi {
 
     }
 
-    /**
-     * List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
-     * For one of your managed connections, the choices a preset&#39;s &#x60;platformFields&#x60; picker offers, from the marketplace (&#x60;source&#x60; is the field&#39;s &#x60;optionsSource&#x60;, e.g. &#x60;delivery-methods&#x60;). An unknown connection or source is a 404.
-     * @param connectionId  (required)
-     * @param source  (required)
-     * @return GetConnectionPolicyManagementOptionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetConnectionPolicyManagementOptionResponse getConnectionPolicyManagementOption(String connectionId, String source) throws ApiException {
-        ApiResponse<GetConnectionPolicyManagementOptionResponse> localVarResp = getConnectionPolicyManagementOptionWithHttpInfo(connectionId, source);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
-     * For one of your managed connections, the choices a preset&#39;s &#x60;platformFields&#x60; picker offers, from the marketplace (&#x60;source&#x60; is the field&#39;s &#x60;optionsSource&#x60;, e.g. &#x60;delivery-methods&#x60;). An unknown connection or source is a 404.
-     * @param connectionId  (required)
-     * @param source  (required)
-     * @return ApiResponse&lt;GetConnectionPolicyManagementOptionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetConnectionPolicyManagementOptionResponse> getConnectionPolicyManagementOptionWithHttpInfo(String connectionId, String source) throws ApiException {
+    private ApiResponse<GetConnectionPolicyManagementOptionResponse> getConnectionPolicyManagementOptionWithHttpInfo(String connectionId, String source) throws ApiException {
         okhttp3.Call localVarCall = getConnectionPolicyManagementOptionValidateBeforeCall(connectionId, source, null);
         Type localVarReturnType = new TypeToken<GetConnectionPolicyManagementOptionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List the live options a marketplace policy field offers (e.g. Allegro delivery methods). (asynchronously)
-     * For one of your managed connections, the choices a preset&#39;s &#x60;platformFields&#x60; picker offers, from the marketplace (&#x60;source&#x60; is the field&#39;s &#x60;optionsSource&#x60;, e.g. &#x60;delivery-methods&#x60;). An unknown connection or source is a 404.
-     * @param connectionId  (required)
-     * @param source  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getConnectionPolicyManagementOptionAsync(String connectionId, String source, final ApiCallback<GetConnectionPolicyManagementOptionResponse> _callback) throws ApiException {
+    private okhttp3.Call getConnectionPolicyManagementOptionAsync(String connectionId, String source, final ApiCallback<GetConnectionPolicyManagementOptionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getConnectionPolicyManagementOptionValidateBeforeCall(connectionId, source, _callback);
         Type localVarReturnType = new TypeToken<GetConnectionPolicyManagementOptionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetConnectionPolicyManagementOptionRequest {
+        private final String connectionId;
+        private final String source;
+
+        private APIgetConnectionPolicyManagementOptionRequest(String connectionId, String source) {
+            this.connectionId = connectionId;
+            this.source = source;
+        }
+
+        /**
+         * Build call for getConnectionPolicyManagementOption
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getConnectionPolicyManagementOptionCall(connectionId, source, _callback);
+        }
+
+        /**
+         * Execute getConnectionPolicyManagementOption request
+         * @return GetConnectionPolicyManagementOptionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetConnectionPolicyManagementOptionResponse execute() throws ApiException {
+            ApiResponse<GetConnectionPolicyManagementOptionResponse> localVarResp = getConnectionPolicyManagementOptionWithHttpInfo(connectionId, source);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getConnectionPolicyManagementOption request with HTTP info returned
+         * @return ApiResponse&lt;GetConnectionPolicyManagementOptionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetConnectionPolicyManagementOptionResponse> executeWithHttpInfo() throws ApiException {
+            return getConnectionPolicyManagementOptionWithHttpInfo(connectionId, source);
+        }
+
+        /**
+         * Execute getConnectionPolicyManagementOption request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetConnectionPolicyManagementOptionResponse> _callback) throws ApiException {
+            return getConnectionPolicyManagementOptionAsync(connectionId, source, _callback);
+        }
+    }
+
     /**
-     * Build call for getOauthInit
-     * @param platform  (required)
-     * @param shop  (optional)
-     * @param region  (optional)
-     * @param siteUrl  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+     * For one of your managed connections, the choices a preset&#39;s &#x60;platformFields&#x60; picker offers, from the marketplace (&#x60;source&#x60; is the field&#39;s &#x60;optionsSource&#x60;, e.g. &#x60;delivery-methods&#x60;). An unknown connection or source is a 404.
+     * @param connectionId  (required)
+     * @param source  (required)
+     * @return APIgetConnectionPolicyManagementOptionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2497,7 +4454,384 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getOauthInitCall(String platform, String shop, String region, String siteUrl, final ApiCallback _callback) throws ApiException {
+    public APIgetConnectionPolicyManagementOptionRequest getConnectionPolicyManagementOption(String connectionId, String source) {
+        return new APIgetConnectionPolicyManagementOptionRequest(connectionId, source);
+    }
+    private okhttp3.Call getConnectionSettingCall(UUID accountId, String panelId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/{accountId}/settings/{panelId}"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()))
+            .replaceAll("\\{" + "panelId" + "\\}", localVarApiClient.escapeString(panelId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getConnectionSettingValidateBeforeCall(UUID accountId, String panelId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling getConnectionSetting(Async)");
+        }
+        
+        // verify the required parameter 'panelId' is set
+        if (panelId == null) {
+            throw new ApiException("Missing the required parameter 'panelId' when calling getConnectionSetting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getConnectionSettingCall(accountId, panelId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetConnectionSettingResponse> getConnectionSettingWithHttpInfo(UUID accountId, String panelId) throws ApiException {
+        okhttp3.Call localVarCall = getConnectionSettingValidateBeforeCall(accountId, panelId, null);
+        Type localVarReturnType = new TypeToken<GetConnectionSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getConnectionSettingAsync(UUID accountId, String panelId, final ApiCallback<GetConnectionSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getConnectionSettingValidateBeforeCall(accountId, panelId, _callback);
+        Type localVarReturnType = new TypeToken<GetConnectionSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetConnectionSettingRequest {
+        private final UUID accountId;
+        private final String panelId;
+
+        private APIgetConnectionSettingRequest(UUID accountId, String panelId) {
+            this.accountId = accountId;
+            this.panelId = panelId;
+        }
+
+        /**
+         * Build call for getConnectionSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getConnectionSettingCall(accountId, panelId, _callback);
+        }
+
+        /**
+         * Execute getConnectionSetting request
+         * @return GetConnectionSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetConnectionSettingResponse execute() throws ApiException {
+            ApiResponse<GetConnectionSettingResponse> localVarResp = getConnectionSettingWithHttpInfo(accountId, panelId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getConnectionSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetConnectionSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetConnectionSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getConnectionSettingWithHttpInfo(accountId, panelId);
+        }
+
+        /**
+         * Execute getConnectionSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetConnectionSettingResponse> _callback) throws ApiException {
+            return getConnectionSettingAsync(accountId, panelId, _callback);
+        }
+    }
+
+    /**
+     * One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
+     * 
+     * @param accountId A marketplace account id (browser-session account or OAuth / key connection). (required)
+     * @param panelId The settings panel; which ones an account has depends on its marketplace. (required)
+     * @return APIgetConnectionSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetConnectionSettingRequest getConnectionSetting(UUID accountId, String panelId) {
+        return new APIgetConnectionSettingRequest(accountId, panelId);
+    }
+    private okhttp3.Call getConnectionStoreCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/stores";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getConnectionStoreValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getConnectionStoreCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetConnectionStoreResponse> getConnectionStoreWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getConnectionStoreValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetConnectionStoreResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getConnectionStoreAsync(final ApiCallback<GetConnectionStoreResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getConnectionStoreValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetConnectionStoreResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetConnectionStoreRequest {
+
+        private APIgetConnectionStoreRequest() {
+        }
+
+        /**
+         * Build call for getConnectionStore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getConnectionStoreCall(_callback);
+        }
+
+        /**
+         * Execute getConnectionStore request
+         * @return GetConnectionStoreResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetConnectionStoreResponse execute() throws ApiException {
+            ApiResponse<GetConnectionStoreResponse> localVarResp = getConnectionStoreWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getConnectionStore request with HTTP info returned
+         * @return ApiResponse&lt;GetConnectionStoreResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetConnectionStoreResponse> executeWithHttpInfo() throws ApiException {
+            return getConnectionStoreWithHttpInfo();
+        }
+
+        /**
+         * Execute getConnectionStore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetConnectionStoreResponse> _callback) throws ApiException {
+            return getConnectionStoreAsync(_callback);
+        }
+    }
+
+    /**
+     * Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+     * 
+     * @return APIgetConnectionStoreRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetConnectionStoreRequest getConnectionStore() {
+        return new APIgetConnectionStoreRequest();
+    }
+    private okhttp3.Call getOauthInitCall(String platform, String shop, String region, String siteUrl, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2570,93 +4904,150 @@ public class AccountsApi {
 
     }
 
-    /**
-     * Return the OAuth authorize URL for an API-track platform.
-     * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart returns &#x60;{ status: \&quot;request_only\&quot;, requestUrl, message }&#x60; instead of a URL because per-seller OAuth needs Solution Provider approval.
-     * @param platform  (required)
-     * @param shop  (optional)
-     * @param region  (optional)
-     * @param siteUrl  (optional)
-     * @return GetOauthInitResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetOauthInitResponse getOauthInit(String platform, String shop, String region, String siteUrl) throws ApiException {
-        ApiResponse<GetOauthInitResponse> localVarResp = getOauthInitWithHttpInfo(platform, shop, region, siteUrl);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Return the OAuth authorize URL for an API-track platform.
-     * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart returns &#x60;{ status: \&quot;request_only\&quot;, requestUrl, message }&#x60; instead of a URL because per-seller OAuth needs Solution Provider approval.
-     * @param platform  (required)
-     * @param shop  (optional)
-     * @param region  (optional)
-     * @param siteUrl  (optional)
-     * @return ApiResponse&lt;GetOauthInitResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetOauthInitResponse> getOauthInitWithHttpInfo(String platform, String shop, String region, String siteUrl) throws ApiException {
+    private ApiResponse<GetOauthInitResponse> getOauthInitWithHttpInfo(String platform, String shop, String region, String siteUrl) throws ApiException {
         okhttp3.Call localVarCall = getOauthInitValidateBeforeCall(platform, shop, region, siteUrl, null);
         Type localVarReturnType = new TypeToken<GetOauthInitResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Return the OAuth authorize URL for an API-track platform. (asynchronously)
-     * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart returns &#x60;{ status: \&quot;request_only\&quot;, requestUrl, message }&#x60; instead of a URL because per-seller OAuth needs Solution Provider approval.
-     * @param platform  (required)
-     * @param shop  (optional)
-     * @param region  (optional)
-     * @param siteUrl  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getOauthInitAsync(String platform, String shop, String region, String siteUrl, final ApiCallback<GetOauthInitResponse> _callback) throws ApiException {
+    private okhttp3.Call getOauthInitAsync(String platform, String shop, String region, String siteUrl, final ApiCallback<GetOauthInitResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getOauthInitValidateBeforeCall(platform, shop, region, siteUrl, _callback);
         Type localVarReturnType = new TypeToken<GetOauthInitResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetOauthInitRequest {
+        private final String platform;
+        private String shop;
+        private String region;
+        private String siteUrl;
+
+        private APIgetOauthInitRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set shop
+         * @param shop  (optional)
+         * @return APIgetOauthInitRequest
+         */
+        public APIgetOauthInitRequest shop(String shop) {
+            this.shop = shop;
+            return this;
+        }
+
+        /**
+         * Set region
+         * @param region  (optional)
+         * @return APIgetOauthInitRequest
+         */
+        public APIgetOauthInitRequest region(String region) {
+            this.region = region;
+            return this;
+        }
+
+        /**
+         * Set siteUrl
+         * @param siteUrl  (optional)
+         * @return APIgetOauthInitRequest
+         */
+        public APIgetOauthInitRequest siteUrl(String siteUrl) {
+            this.siteUrl = siteUrl;
+            return this;
+        }
+
+        /**
+         * Build call for getOauthInit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getOauthInitCall(platform, shop, region, siteUrl, _callback);
+        }
+
+        /**
+         * Execute getOauthInit request
+         * @return GetOauthInitResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetOauthInitResponse execute() throws ApiException {
+            ApiResponse<GetOauthInitResponse> localVarResp = getOauthInitWithHttpInfo(platform, shop, region, siteUrl);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getOauthInit request with HTTP info returned
+         * @return ApiResponse&lt;GetOauthInitResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetOauthInitResponse> executeWithHttpInfo() throws ApiException {
+            return getOauthInitWithHttpInfo(platform, shop, region, siteUrl);
+        }
+
+        /**
+         * Execute getOauthInit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetOauthInitResponse> _callback) throws ApiException {
+            return getOauthInitAsync(platform, shop, region, siteUrl, _callback);
+        }
+    }
+
     /**
-     * Build call for getPlatformLimit
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Return the OAuth authorize URL for an API-track platform.
+     * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart (and CardNexus before its approval link) returns &#x60;{ status: \&quot;own_credentials\&quot;, connectWith, docsUrl, message }&#x60;: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.
+     * @param platform  (required)
+     * @return APIgetOauthInitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2669,7 +5060,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPlatformLimitCall(final ApiCallback _callback) throws ApiException {
+    public APIgetOauthInitRequest getOauthInit(String platform) {
+        return new APIgetOauthInitRequest(platform);
+    }
+    private okhttp3.Call getPlatformLimitCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2724,81 +5118,114 @@ public class AccountsApi {
 
     }
 
-    /**
-     * eBay free-tier + Etsy fees aggregate.
-     * 
-     * @return GetPlatformLimitResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPlatformLimitResponse getPlatformLimit() throws ApiException {
-        ApiResponse<GetPlatformLimitResponse> localVarResp = getPlatformLimitWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * eBay free-tier + Etsy fees aggregate.
-     * 
-     * @return ApiResponse&lt;GetPlatformLimitResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPlatformLimitResponse> getPlatformLimitWithHttpInfo() throws ApiException {
+    private ApiResponse<GetPlatformLimitResponse> getPlatformLimitWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getPlatformLimitValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetPlatformLimitResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * eBay free-tier + Etsy fees aggregate. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPlatformLimitAsync(final ApiCallback<GetPlatformLimitResponse> _callback) throws ApiException {
+    private okhttp3.Call getPlatformLimitAsync(final ApiCallback<GetPlatformLimitResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPlatformLimitValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetPlatformLimitResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPlatformLimitRequest {
+
+        private APIgetPlatformLimitRequest() {
+        }
+
+        /**
+         * Build call for getPlatformLimit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPlatformLimitCall(_callback);
+        }
+
+        /**
+         * Execute getPlatformLimit request
+         * @return GetPlatformLimitResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPlatformLimitResponse execute() throws ApiException {
+            ApiResponse<GetPlatformLimitResponse> localVarResp = getPlatformLimitWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPlatformLimit request with HTTP info returned
+         * @return ApiResponse&lt;GetPlatformLimitResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPlatformLimitResponse> executeWithHttpInfo() throws ApiException {
+            return getPlatformLimitWithHttpInfo();
+        }
+
+        /**
+         * Execute getPlatformLimit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPlatformLimitResponse> _callback) throws ApiException {
+            return getPlatformLimitAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listAccounts
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * eBay free-tier + Etsy fees aggregate.
+     * 
+     * @return APIgetPlatformLimitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2811,7 +5238,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listAccountsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetPlatformLimitRequest getPlatformLimit() {
+        return new APIgetPlatformLimitRequest();
+    }
+    private okhttp3.Call listAccountsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2866,81 +5296,114 @@ public class AccountsApi {
 
     }
 
-    /**
-     * List your connected platform accounts.
-     * 
-     * @return ListAccountsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListAccountsResponse listAccounts() throws ApiException {
-        ApiResponse<ListAccountsResponse> localVarResp = listAccountsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List your connected platform accounts.
-     * 
-     * @return ApiResponse&lt;ListAccountsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListAccountsResponse> listAccountsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListAccountsResponse> listAccountsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listAccountsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListAccountsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List your connected platform accounts. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listAccountsAsync(final ApiCallback<ListAccountsResponse> _callback) throws ApiException {
+    private okhttp3.Call listAccountsAsync(final ApiCallback<ListAccountsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listAccountsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListAccountsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistAccountsRequest {
+
+        private APIlistAccountsRequest() {
+        }
+
+        /**
+         * Build call for listAccounts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAccountsCall(_callback);
+        }
+
+        /**
+         * Execute listAccounts request
+         * @return ListAccountsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListAccountsResponse execute() throws ApiException {
+            ApiResponse<ListAccountsResponse> localVarResp = listAccountsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAccounts request with HTTP info returned
+         * @return ApiResponse&lt;ListAccountsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListAccountsResponse> executeWithHttpInfo() throws ApiException {
+            return listAccountsWithHttpInfo();
+        }
+
+        /**
+         * Execute listAccounts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListAccountsResponse> _callback) throws ApiException {
+            return listAccountsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listConnectionPolicyManagement
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List your connected platform accounts.
+     * 
+     * @return APIlistAccountsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2953,7 +5416,851 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listConnectionPolicyManagementCall(final ApiCallback _callback) throws ApiException {
+    public APIlistAccountsRequest listAccounts() {
+        return new APIlistAccountsRequest();
+    }
+    private okhttp3.Call listConnectionEmailCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/email";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listConnectionEmailValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listConnectionEmailCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListConnectionEmailResponse> listConnectionEmailWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listConnectionEmailValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListConnectionEmailResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listConnectionEmailAsync(final ApiCallback<ListConnectionEmailResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listConnectionEmailValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListConnectionEmailResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistConnectionEmailRequest {
+
+        private APIlistConnectionEmailRequest() {
+        }
+
+        /**
+         * Build call for listConnectionEmail
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConnectionEmailCall(_callback);
+        }
+
+        /**
+         * Execute listConnectionEmail request
+         * @return ListConnectionEmailResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConnectionEmailResponse execute() throws ApiException {
+            ApiResponse<ListConnectionEmailResponse> localVarResp = listConnectionEmailWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConnectionEmail request with HTTP info returned
+         * @return ApiResponse&lt;ListConnectionEmailResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConnectionEmailResponse> executeWithHttpInfo() throws ApiException {
+            return listConnectionEmailWithHttpInfo();
+        }
+
+        /**
+         * Execute listConnectionEmail request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConnectionEmailResponse> _callback) throws ApiException {
+            return listConnectionEmailAsync(_callback);
+        }
+    }
+
+    /**
+     * List email connections (mailboxes Crossly reads marketplace email from).
+     * 
+     * @return APIlistConnectionEmailRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistConnectionEmailRequest listConnectionEmail() {
+        return new APIlistConnectionEmailRequest();
+    }
+    private okhttp3.Call listConnectionEmailEmailsCall(UUID id, String q, String platform, String type, String match, LocalDate from, LocalDate to, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/email/{id}/emails"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (platform != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platform", platform));
+        }
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        if (match != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("match", match));
+        }
+
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listConnectionEmailEmailsValidateBeforeCall(UUID id, String q, String platform, String type, String match, LocalDate from, LocalDate to, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling listConnectionEmailEmails(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = listConnectionEmailEmailsCall(id, q, platform, type, match, from, to, cursor, limit, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListConnectionEmailEmailsResponse> listConnectionEmailEmailsWithHttpInfo(UUID id, String q, String platform, String type, String match, LocalDate from, LocalDate to, String cursor, Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = listConnectionEmailEmailsValidateBeforeCall(id, q, platform, type, match, from, to, cursor, limit, null);
+        Type localVarReturnType = new TypeToken<ListConnectionEmailEmailsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listConnectionEmailEmailsAsync(UUID id, String q, String platform, String type, String match, LocalDate from, LocalDate to, String cursor, Integer limit, final ApiCallback<ListConnectionEmailEmailsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listConnectionEmailEmailsValidateBeforeCall(id, q, platform, type, match, from, to, cursor, limit, _callback);
+        Type localVarReturnType = new TypeToken<ListConnectionEmailEmailsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistConnectionEmailEmailsRequest {
+        private final UUID id;
+        private String q;
+        private String platform;
+        private String type;
+        private String match;
+        private LocalDate from;
+        private LocalDate to;
+        private String cursor;
+        private Integer limit;
+
+        private APIlistConnectionEmailEmailsRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set type
+         * @param type  (optional)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest type(String type) {
+            this.type = type;
+            return this;
+        }
+
+        /**
+         * Set match
+         * @param match  (optional)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest match(String match) {
+            this.match = match;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest from(LocalDate from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest to(LocalDate to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistConnectionEmailEmailsRequest
+         */
+        public APIlistConnectionEmailEmailsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listConnectionEmailEmails
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConnectionEmailEmailsCall(id, q, platform, type, match, from, to, cursor, limit, _callback);
+        }
+
+        /**
+         * Execute listConnectionEmailEmails request
+         * @return ListConnectionEmailEmailsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConnectionEmailEmailsResponse execute() throws ApiException {
+            ApiResponse<ListConnectionEmailEmailsResponse> localVarResp = listConnectionEmailEmailsWithHttpInfo(id, q, platform, type, match, from, to, cursor, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConnectionEmailEmails request with HTTP info returned
+         * @return ApiResponse&lt;ListConnectionEmailEmailsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConnectionEmailEmailsResponse> executeWithHttpInfo() throws ApiException {
+            return listConnectionEmailEmailsWithHttpInfo(id, q, platform, type, match, from, to, cursor, limit);
+        }
+
+        /**
+         * Execute listConnectionEmailEmails request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConnectionEmailEmailsResponse> _callback) throws ApiException {
+            return listConnectionEmailEmailsAsync(id, q, platform, type, match, from, to, cursor, limit, _callback);
+        }
+    }
+
+    /**
+     * An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+     * 
+     * @param id  (required)
+     * @return APIlistConnectionEmailEmailsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistConnectionEmailEmailsRequest listConnectionEmailEmails(UUID id) {
+        return new APIlistConnectionEmailEmailsRequest(id);
+    }
+    private okhttp3.Call listConnectionHealthCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/health";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listConnectionHealthValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listConnectionHealthCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListConnectionHealthResponse> listConnectionHealthWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listConnectionHealthValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListConnectionHealthResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listConnectionHealthAsync(final ApiCallback<ListConnectionHealthResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listConnectionHealthValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListConnectionHealthResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistConnectionHealthRequest {
+
+        private APIlistConnectionHealthRequest() {
+        }
+
+        /**
+         * Build call for listConnectionHealth
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConnectionHealthCall(_callback);
+        }
+
+        /**
+         * Execute listConnectionHealth request
+         * @return ListConnectionHealthResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConnectionHealthResponse execute() throws ApiException {
+            ApiResponse<ListConnectionHealthResponse> localVarResp = listConnectionHealthWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConnectionHealth request with HTTP info returned
+         * @return ApiResponse&lt;ListConnectionHealthResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConnectionHealthResponse> executeWithHttpInfo() throws ApiException {
+            return listConnectionHealthWithHttpInfo();
+        }
+
+        /**
+         * Execute listConnectionHealth request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConnectionHealthResponse> _callback) throws ApiException {
+            return listConnectionHealthAsync(_callback);
+        }
+    }
+
+    /**
+     * Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+     * 
+     * @return APIlistConnectionHealthRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistConnectionHealthRequest listConnectionHealth() {
+        return new APIlistConnectionHealthRequest();
+    }
+    private okhttp3.Call listConnectionOwnAppsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/own-apps";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listConnectionOwnAppsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listConnectionOwnAppsCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListConnectionOwnAppsResponse> listConnectionOwnAppsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listConnectionOwnAppsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListConnectionOwnAppsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listConnectionOwnAppsAsync(final ApiCallback<ListConnectionOwnAppsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listConnectionOwnAppsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListConnectionOwnAppsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistConnectionOwnAppsRequest {
+
+        private APIlistConnectionOwnAppsRequest() {
+        }
+
+        /**
+         * Build call for listConnectionOwnApps
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConnectionOwnAppsCall(_callback);
+        }
+
+        /**
+         * Execute listConnectionOwnApps request
+         * @return ListConnectionOwnAppsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConnectionOwnAppsResponse execute() throws ApiException {
+            ApiResponse<ListConnectionOwnAppsResponse> localVarResp = listConnectionOwnAppsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConnectionOwnApps request with HTTP info returned
+         * @return ApiResponse&lt;ListConnectionOwnAppsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConnectionOwnAppsResponse> executeWithHttpInfo() throws ApiException {
+            return listConnectionOwnAppsWithHttpInfo();
+        }
+
+        /**
+         * Execute listConnectionOwnApps request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConnectionOwnAppsResponse> _callback) throws ApiException {
+            return listConnectionOwnAppsAsync(_callback);
+        }
+    }
+
+    /**
+     * List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
+     * 
+     * @return APIlistConnectionOwnAppsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistConnectionOwnAppsRequest listConnectionOwnApps() {
+        return new APIlistConnectionOwnAppsRequest();
+    }
+    private okhttp3.Call listConnectionPolicyManagementCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3008,81 +6315,114 @@ public class AccountsApi {
 
     }
 
-    /**
-     * List eBay and Etsy accounts with whether Crossly manages their policies.
-     * One row per connected eBay or Etsy account: &#x60;eligible&#x60; (eBay only on EBAY_US), &#x60;managed&#x60; (Crossly keeps its policies / shipping profiles in step with your default presets) and sync &#x60;notes&#x60;.
-     * @return ListConnectionPolicyManagementResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListConnectionPolicyManagementResponse listConnectionPolicyManagement() throws ApiException {
-        ApiResponse<ListConnectionPolicyManagementResponse> localVarResp = listConnectionPolicyManagementWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List eBay and Etsy accounts with whether Crossly manages their policies.
-     * One row per connected eBay or Etsy account: &#x60;eligible&#x60; (eBay only on EBAY_US), &#x60;managed&#x60; (Crossly keeps its policies / shipping profiles in step with your default presets) and sync &#x60;notes&#x60;.
-     * @return ApiResponse&lt;ListConnectionPolicyManagementResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListConnectionPolicyManagementResponse> listConnectionPolicyManagementWithHttpInfo() throws ApiException {
+    private ApiResponse<ListConnectionPolicyManagementResponse> listConnectionPolicyManagementWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listConnectionPolicyManagementValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListConnectionPolicyManagementResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List eBay and Etsy accounts with whether Crossly manages their policies. (asynchronously)
-     * One row per connected eBay or Etsy account: &#x60;eligible&#x60; (eBay only on EBAY_US), &#x60;managed&#x60; (Crossly keeps its policies / shipping profiles in step with your default presets) and sync &#x60;notes&#x60;.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listConnectionPolicyManagementAsync(final ApiCallback<ListConnectionPolicyManagementResponse> _callback) throws ApiException {
+    private okhttp3.Call listConnectionPolicyManagementAsync(final ApiCallback<ListConnectionPolicyManagementResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listConnectionPolicyManagementValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListConnectionPolicyManagementResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistConnectionPolicyManagementRequest {
+
+        private APIlistConnectionPolicyManagementRequest() {
+        }
+
+        /**
+         * Build call for listConnectionPolicyManagement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConnectionPolicyManagementCall(_callback);
+        }
+
+        /**
+         * Execute listConnectionPolicyManagement request
+         * @return ListConnectionPolicyManagementResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConnectionPolicyManagementResponse execute() throws ApiException {
+            ApiResponse<ListConnectionPolicyManagementResponse> localVarResp = listConnectionPolicyManagementWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConnectionPolicyManagement request with HTTP info returned
+         * @return ApiResponse&lt;ListConnectionPolicyManagementResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConnectionPolicyManagementResponse> executeWithHttpInfo() throws ApiException {
+            return listConnectionPolicyManagementWithHttpInfo();
+        }
+
+        /**
+         * Execute listConnectionPolicyManagement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConnectionPolicyManagementResponse> _callback) throws ApiException {
+            return listConnectionPolicyManagementAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listConnections
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List eBay and Etsy accounts with whether Crossly manages their policies.
+     * One row per connected eBay or Etsy account: &#x60;eligible&#x60; (eBay only on EBAY_US), &#x60;managed&#x60; (Crossly keeps its policies / shipping profiles in step with your default presets) and sync &#x60;notes&#x60;.
+     * @return APIlistConnectionPolicyManagementRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3095,7 +6435,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listConnectionsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistConnectionPolicyManagementRequest listConnectionPolicyManagement() {
+        return new APIlistConnectionPolicyManagementRequest();
+    }
+    private okhttp3.Call listConnectionsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3150,82 +6493,114 @@ public class AccountsApi {
 
     }
 
-    /**
-     * List OAuth-connected API platforms.
-     * 
-     * @return ListConnectionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListConnectionsResponse listConnections() throws ApiException {
-        ApiResponse<ListConnectionsResponse> localVarResp = listConnectionsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List OAuth-connected API platforms.
-     * 
-     * @return ApiResponse&lt;ListConnectionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListConnectionsResponse> listConnectionsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListConnectionsResponse> listConnectionsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listConnectionsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListConnectionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List OAuth-connected API platforms. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listConnectionsAsync(final ApiCallback<ListConnectionsResponse> _callback) throws ApiException {
+    private okhttp3.Call listConnectionsAsync(final ApiCallback<ListConnectionsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listConnectionsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListConnectionsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistConnectionsRequest {
+
+        private APIlistConnectionsRequest() {
+        }
+
+        /**
+         * Build call for listConnections
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConnectionsCall(_callback);
+        }
+
+        /**
+         * Execute listConnections request
+         * @return ListConnectionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConnectionsResponse execute() throws ApiException {
+            ApiResponse<ListConnectionsResponse> localVarResp = listConnectionsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConnections request with HTTP info returned
+         * @return ApiResponse&lt;ListConnectionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConnectionsResponse> executeWithHttpInfo() throws ApiException {
+            return listConnectionsWithHttpInfo();
+        }
+
+        /**
+         * Execute listConnections request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConnectionsResponse> _callback) throws ApiException {
+            return listConnectionsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateConnectionEmailImap
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
+     * 
+     * @return APIlistConnectionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3238,7 +6613,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateConnectionEmailImapCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistConnectionsRequest listConnections() {
+        return new APIlistConnectionsRequest();
+    }
+    private okhttp3.Call listPlatformsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3254,6 +6632,574 @@ public class AccountsApi {
         }
 
         Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/platforms";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listPlatformsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listPlatformsCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListPlatformsResponse> listPlatformsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listPlatformsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListPlatformsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listPlatformsAsync(final ApiCallback<ListPlatformsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listPlatformsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListPlatformsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistPlatformsRequest {
+
+        private APIlistPlatformsRequest() {
+        }
+
+        /**
+         * Build call for listPlatforms
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPlatformsCall(_callback);
+        }
+
+        /**
+         * Execute listPlatforms request
+         * @return ListPlatformsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPlatformsResponse execute() throws ApiException {
+            ApiResponse<ListPlatformsResponse> localVarResp = listPlatformsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPlatforms request with HTTP info returned
+         * @return ApiResponse&lt;ListPlatformsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPlatformsResponse> executeWithHttpInfo() throws ApiException {
+            return listPlatformsWithHttpInfo();
+        }
+
+        /**
+         * Execute listPlatforms request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPlatformsResponse> _callback) throws ApiException {
+            return listPlatformsAsync(_callback);
+        }
+    }
+
+    /**
+     * List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
+     * 
+     * @return APIlistPlatformsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistPlatformsRequest listPlatforms() {
+        return new APIlistPlatformsRequest();
+    }
+    private okhttp3.Call updateChannelAccountHistoryImportCall(UUID accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateChannelAccountHistoryImportRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts/{accountId}/history-import"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateChannelAccountHistoryImportValidateBeforeCall(UUID accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling updateChannelAccountHistoryImport(Async)");
+        }
+        
+        // verify the required parameter 'updateChannelAccountHistoryImportRequest' is set
+        if (updateChannelAccountHistoryImportRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateChannelAccountHistoryImportRequest' when calling updateChannelAccountHistoryImport(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateChannelAccountHistoryImportCall(accountId, updateChannelAccountHistoryImportRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateChannelAccountHistoryImportResponse> updateChannelAccountHistoryImportWithHttpInfo(UUID accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateChannelAccountHistoryImportValidateBeforeCall(accountId, updateChannelAccountHistoryImportRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateChannelAccountHistoryImportResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateChannelAccountHistoryImportAsync(UUID accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest, final ApiCallback<UpdateChannelAccountHistoryImportResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateChannelAccountHistoryImportValidateBeforeCall(accountId, updateChannelAccountHistoryImportRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateChannelAccountHistoryImportResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateChannelAccountHistoryImportRequest {
+        private final UUID accountId;
+        private final UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest;
+
+        private APIupdateChannelAccountHistoryImportRequest(UUID accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest) {
+            this.accountId = accountId;
+            this.updateChannelAccountHistoryImportRequest = updateChannelAccountHistoryImportRequest;
+        }
+
+        /**
+         * Build call for updateChannelAccountHistoryImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateChannelAccountHistoryImportCall(accountId, updateChannelAccountHistoryImportRequest, _callback);
+        }
+
+        /**
+         * Execute updateChannelAccountHistoryImport request
+         * @return UpdateChannelAccountHistoryImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateChannelAccountHistoryImportResponse execute() throws ApiException {
+            ApiResponse<UpdateChannelAccountHistoryImportResponse> localVarResp = updateChannelAccountHistoryImportWithHttpInfo(accountId, updateChannelAccountHistoryImportRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateChannelAccountHistoryImport request with HTTP info returned
+         * @return ApiResponse&lt;UpdateChannelAccountHistoryImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateChannelAccountHistoryImportResponse> executeWithHttpInfo() throws ApiException {
+            return updateChannelAccountHistoryImportWithHttpInfo(accountId, updateChannelAccountHistoryImportRequest);
+        }
+
+        /**
+         * Execute updateChannelAccountHistoryImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateChannelAccountHistoryImportResponse> _callback) throws ApiException {
+            return updateChannelAccountHistoryImportAsync(accountId, updateChannelAccountHistoryImportRequest, _callback);
+        }
+    }
+
+    /**
+     * Set one platform account&#39;s order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+     * 
+     * @param accountId  (required)
+     * @param updateChannelAccountHistoryImportRequest  (required)
+     * @return APIupdateChannelAccountHistoryImportRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImport(UUID accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest) {
+        return new APIupdateChannelAccountHistoryImportRequest(accountId, updateChannelAccountHistoryImportRequest);
+    }
+    private okhttp3.Call updateConnectionEmailCall(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateConnectionEmailImapRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/email/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateConnectionEmailValidateBeforeCall(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateConnectionEmail(Async)");
+        }
+        
+        // verify the required parameter 'updateConnectionEmailImapRequest' is set
+        if (updateConnectionEmailImapRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateConnectionEmailImapRequest' when calling updateConnectionEmail(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateConnectionEmailCall(id, updateConnectionEmailImapRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateConnectionEmailResponse> updateConnectionEmailWithHttpInfo(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateConnectionEmailValidateBeforeCall(id, updateConnectionEmailImapRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateConnectionEmailResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateConnectionEmailAsync(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, final ApiCallback<UpdateConnectionEmailResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateConnectionEmailValidateBeforeCall(id, updateConnectionEmailImapRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateConnectionEmailResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateConnectionEmailRequest {
+        private final UUID id;
+        private final UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest;
+
+        private APIupdateConnectionEmailRequest(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest) {
+            this.id = id;
+            this.updateConnectionEmailImapRequest = updateConnectionEmailImapRequest;
+        }
+
+        /**
+         * Build call for updateConnectionEmail
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateConnectionEmailCall(id, updateConnectionEmailImapRequest, _callback);
+        }
+
+        /**
+         * Execute updateConnectionEmail request
+         * @return UpdateConnectionEmailResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateConnectionEmailResponse execute() throws ApiException {
+            ApiResponse<UpdateConnectionEmailResponse> localVarResp = updateConnectionEmailWithHttpInfo(id, updateConnectionEmailImapRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateConnectionEmail request with HTTP info returned
+         * @return ApiResponse&lt;UpdateConnectionEmailResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateConnectionEmailResponse> executeWithHttpInfo() throws ApiException {
+            return updateConnectionEmailWithHttpInfo(id, updateConnectionEmailImapRequest);
+        }
+
+        /**
+         * Execute updateConnectionEmail request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateConnectionEmailResponse> _callback) throws ApiException {
+            return updateConnectionEmailAsync(id, updateConnectionEmailImapRequest, _callback);
+        }
+    }
+
+    /**
+     * Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+     * 
+     * @param id  (required)
+     * @param updateConnectionEmailImapRequest  (required)
+     * @return APIupdateConnectionEmailRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateConnectionEmailRequest updateConnectionEmail(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest) {
+        return new APIupdateConnectionEmailRequest(id, updateConnectionEmailImapRequest);
+    }
+    private okhttp3.Call updateConnectionEmailImapCall(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateConnectionEmailImapRequest;
 
         // create path and map variables
         String localVarPath = "/v1/connections/email/imap/{id}"
@@ -3274,7 +7220,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3286,98 +7232,138 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateConnectionEmailImapValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateConnectionEmailImapValidateBeforeCall(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateConnectionEmailImap(Async)");
         }
         
+        // verify the required parameter 'updateConnectionEmailImapRequest' is set
+        if (updateConnectionEmailImapRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateConnectionEmailImapRequest' when calling updateConnectionEmailImap(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateConnectionEmailImapCall(id, _callback);
+        okhttp3.Call localVarCall = updateConnectionEmailImapCall(id, updateConnectionEmailImapRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit an IMAP mailbox connection.
-     * 
-     * @param id  (required)
-     * @return SuccessResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SuccessResponse updateConnectionEmailImap(UUID id) throws ApiException {
-        ApiResponse<SuccessResponse> localVarResp = updateConnectionEmailImapWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit an IMAP mailbox connection.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;SuccessResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SuccessResponse> updateConnectionEmailImapWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateConnectionEmailImapValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+    private ApiResponse<UpdateConnectionEmailResponse> updateConnectionEmailImapWithHttpInfo(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateConnectionEmailImapValidateBeforeCall(id, updateConnectionEmailImapRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateConnectionEmailResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit an IMAP mailbox connection. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateConnectionEmailImapAsync(UUID id, final ApiCallback<SuccessResponse> _callback) throws ApiException {
+    private okhttp3.Call updateConnectionEmailImapAsync(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, final ApiCallback<UpdateConnectionEmailResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateConnectionEmailImapValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
+        okhttp3.Call localVarCall = updateConnectionEmailImapValidateBeforeCall(id, updateConnectionEmailImapRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateConnectionEmailResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateConnectionEmailImapRequest {
+        private final UUID id;
+        private final UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest;
+
+        private APIupdateConnectionEmailImapRequest(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest) {
+            this.id = id;
+            this.updateConnectionEmailImapRequest = updateConnectionEmailImapRequest;
+        }
+
+        /**
+         * Build call for updateConnectionEmailImap
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateConnectionEmailImapCall(id, updateConnectionEmailImapRequest, _callback);
+        }
+
+        /**
+         * Execute updateConnectionEmailImap request
+         * @return UpdateConnectionEmailResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateConnectionEmailResponse execute() throws ApiException {
+            ApiResponse<UpdateConnectionEmailResponse> localVarResp = updateConnectionEmailImapWithHttpInfo(id, updateConnectionEmailImapRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateConnectionEmailImap request with HTTP info returned
+         * @return ApiResponse&lt;UpdateConnectionEmailResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateConnectionEmailResponse> executeWithHttpInfo() throws ApiException {
+            return updateConnectionEmailImapWithHttpInfo(id, updateConnectionEmailImapRequest);
+        }
+
+        /**
+         * Execute updateConnectionEmailImap request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateConnectionEmailResponse> _callback) throws ApiException {
+            return updateConnectionEmailImapAsync(id, updateConnectionEmailImapRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateConnectionPolicyManagement
-     * @param connectionId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+     * 
+     * @param id  (required)
+     * @param updateConnectionEmailImapRequest  (required)
+     * @return APIupdateConnectionEmailImapRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3390,7 +7376,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateConnectionPolicyManagementCall(String connectionId, final ApiCallback _callback) throws ApiException {
+    public APIupdateConnectionEmailImapRequest updateConnectionEmailImap(UUID id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest) {
+        return new APIupdateConnectionEmailImapRequest(id, updateConnectionEmailImapRequest);
+    }
+    private okhttp3.Call updateConnectionOwnAppCall(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3405,7 +7394,202 @@ public class AccountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateConnectionOwnAppRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/own-apps/{platform}"
+            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateConnectionOwnAppValidateBeforeCall(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling updateConnectionOwnApp(Async)");
+        }
+        
+        // verify the required parameter 'updateConnectionOwnAppRequest' is set
+        if (updateConnectionOwnAppRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateConnectionOwnAppRequest' when calling updateConnectionOwnApp(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateConnectionOwnAppCall(platform, updateConnectionOwnAppRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateConnectionOwnAppResponse> updateConnectionOwnAppWithHttpInfo(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateConnectionOwnAppValidateBeforeCall(platform, updateConnectionOwnAppRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateConnectionOwnAppResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateConnectionOwnAppAsync(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest, final ApiCallback<UpdateConnectionOwnAppResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateConnectionOwnAppValidateBeforeCall(platform, updateConnectionOwnAppRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateConnectionOwnAppResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateConnectionOwnAppRequest {
+        private final String platform;
+        private final UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest;
+
+        private APIupdateConnectionOwnAppRequest(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest) {
+            this.platform = platform;
+            this.updateConnectionOwnAppRequest = updateConnectionOwnAppRequest;
+        }
+
+        /**
+         * Build call for updateConnectionOwnApp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateConnectionOwnAppCall(platform, updateConnectionOwnAppRequest, _callback);
+        }
+
+        /**
+         * Execute updateConnectionOwnApp request
+         * @return UpdateConnectionOwnAppResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateConnectionOwnAppResponse execute() throws ApiException {
+            ApiResponse<UpdateConnectionOwnAppResponse> localVarResp = updateConnectionOwnAppWithHttpInfo(platform, updateConnectionOwnAppRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateConnectionOwnApp request with HTTP info returned
+         * @return ApiResponse&lt;UpdateConnectionOwnAppResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateConnectionOwnAppResponse> executeWithHttpInfo() throws ApiException {
+            return updateConnectionOwnAppWithHttpInfo(platform, updateConnectionOwnAppRequest);
+        }
+
+        /**
+         * Execute updateConnectionOwnApp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateConnectionOwnAppResponse> _callback) throws ApiException {
+            return updateConnectionOwnAppAsync(platform, updateConnectionOwnAppRequest, _callback);
+        }
+    }
+
+    /**
+     * Save your own developer app for a marketplace (client id, secret and any required parameters).
+     * 
+     * @param platform  (required)
+     * @param updateConnectionOwnAppRequest  (required)
+     * @return APIupdateConnectionOwnAppRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateConnectionOwnAppRequest updateConnectionOwnApp(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest) {
+        return new APIupdateConnectionOwnAppRequest(platform, updateConnectionOwnAppRequest);
+    }
+    private okhttp3.Call updateConnectionPolicyManagementCall(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateConnectionPolicyManagementRequest;
 
         // create path and map variables
         String localVarPath = "/v1/connections/policy-management/{connectionId}"
@@ -3426,7 +7610,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3438,99 +7622,138 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateConnectionPolicyManagementValidateBeforeCall(String connectionId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateConnectionPolicyManagementValidateBeforeCall(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'connectionId' is set
         if (connectionId == null) {
             throw new ApiException("Missing the required parameter 'connectionId' when calling updateConnectionPolicyManagement(Async)");
         }
         
+        // verify the required parameter 'updateConnectionPolicyManagementRequest' is set
+        if (updateConnectionPolicyManagementRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateConnectionPolicyManagementRequest' when calling updateConnectionPolicyManagement(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateConnectionPolicyManagementCall(connectionId, _callback);
+        okhttp3.Call localVarCall = updateConnectionPolicyManagementCall(connectionId, updateConnectionPolicyManagementRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Turn Crossly policy management on or off for one eBay or Etsy account.
-     * Body &#x60;{ managed: boolean }&#x60;. On: Crossly may overwrite that account&#39;s own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
-     * @param connectionId  (required)
-     * @return ListConnectionPolicyManagementItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListConnectionPolicyManagementItem updateConnectionPolicyManagement(String connectionId) throws ApiException {
-        ApiResponse<ListConnectionPolicyManagementItem> localVarResp = updateConnectionPolicyManagementWithHttpInfo(connectionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn Crossly policy management on or off for one eBay or Etsy account.
-     * Body &#x60;{ managed: boolean }&#x60;. On: Crossly may overwrite that account&#39;s own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
-     * @param connectionId  (required)
-     * @return ApiResponse&lt;ListConnectionPolicyManagementItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListConnectionPolicyManagementItem> updateConnectionPolicyManagementWithHttpInfo(String connectionId) throws ApiException {
-        okhttp3.Call localVarCall = updateConnectionPolicyManagementValidateBeforeCall(connectionId, null);
+    private ApiResponse<ListConnectionPolicyManagementItem> updateConnectionPolicyManagementWithHttpInfo(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateConnectionPolicyManagementValidateBeforeCall(connectionId, updateConnectionPolicyManagementRequest, null);
         Type localVarReturnType = new TypeToken<ListConnectionPolicyManagementItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Turn Crossly policy management on or off for one eBay or Etsy account. (asynchronously)
-     * Body &#x60;{ managed: boolean }&#x60;. On: Crossly may overwrite that account&#39;s own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
-     * @param connectionId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateConnectionPolicyManagementAsync(String connectionId, final ApiCallback<ListConnectionPolicyManagementItem> _callback) throws ApiException {
+    private okhttp3.Call updateConnectionPolicyManagementAsync(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest, final ApiCallback<ListConnectionPolicyManagementItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateConnectionPolicyManagementValidateBeforeCall(connectionId, _callback);
+        okhttp3.Call localVarCall = updateConnectionPolicyManagementValidateBeforeCall(connectionId, updateConnectionPolicyManagementRequest, _callback);
         Type localVarReturnType = new TypeToken<ListConnectionPolicyManagementItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateConnectionPolicyManagementRequest {
+        private final String connectionId;
+        private final UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest;
+
+        private APIupdateConnectionPolicyManagementRequest(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest) {
+            this.connectionId = connectionId;
+            this.updateConnectionPolicyManagementRequest = updateConnectionPolicyManagementRequest;
+        }
+
+        /**
+         * Build call for updateConnectionPolicyManagement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateConnectionPolicyManagementCall(connectionId, updateConnectionPolicyManagementRequest, _callback);
+        }
+
+        /**
+         * Execute updateConnectionPolicyManagement request
+         * @return ListConnectionPolicyManagementItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConnectionPolicyManagementItem execute() throws ApiException {
+            ApiResponse<ListConnectionPolicyManagementItem> localVarResp = updateConnectionPolicyManagementWithHttpInfo(connectionId, updateConnectionPolicyManagementRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateConnectionPolicyManagement request with HTTP info returned
+         * @return ApiResponse&lt;ListConnectionPolicyManagementItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConnectionPolicyManagementItem> executeWithHttpInfo() throws ApiException {
+            return updateConnectionPolicyManagementWithHttpInfo(connectionId, updateConnectionPolicyManagementRequest);
+        }
+
+        /**
+         * Execute updateConnectionPolicyManagement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConnectionPolicyManagementItem> _callback) throws ApiException {
+            return updateConnectionPolicyManagementAsync(connectionId, updateConnectionPolicyManagementRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updatePlatformPreference
-     * @param platform  (required)
-     * @param connectionId  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Turn Crossly policy management on or off for one eBay or Etsy account.
+     * Body &#x60;{ managed: boolean }&#x60;. On: Crossly may overwrite that account&#39;s own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
+     * @param connectionId  (required)
+     * @param updateConnectionPolicyManagementRequest  (required)
+     * @return APIupdateConnectionPolicyManagementRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3543,7 +7766,10 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePlatformPreferenceCall(String platform, UUID connectionId, final ApiCallback _callback) throws ApiException {
+    public APIupdateConnectionPolicyManagementRequest updateConnectionPolicyManagement(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest) {
+        return new APIupdateConnectionPolicyManagementRequest(connectionId, updateConnectionPolicyManagementRequest);
+    }
+    private okhttp3.Call updateConnectionSettingCall(UUID accountId, String panelId, Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3558,7 +7784,211 @@ public class AccountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = requestBody;
+
+        // create path and map variables
+        String localVarPath = "/v1/connections/{accountId}/settings/{panelId}"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()))
+            .replaceAll("\\{" + "panelId" + "\\}", localVarApiClient.escapeString(panelId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateConnectionSettingValidateBeforeCall(UUID accountId, String panelId, Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling updateConnectionSetting(Async)");
+        }
+        
+        // verify the required parameter 'panelId' is set
+        if (panelId == null) {
+            throw new ApiException("Missing the required parameter 'panelId' when calling updateConnectionSetting(Async)");
+        }
+        
+        // verify the required parameter 'requestBody' is set
+        if (requestBody == null) {
+            throw new ApiException("Missing the required parameter 'requestBody' when calling updateConnectionSetting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateConnectionSettingCall(accountId, panelId, requestBody, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetConnectionSettingResponse> updateConnectionSettingWithHttpInfo(UUID accountId, String panelId, Map<String, Object> requestBody) throws ApiException {
+        okhttp3.Call localVarCall = updateConnectionSettingValidateBeforeCall(accountId, panelId, requestBody, null);
+        Type localVarReturnType = new TypeToken<GetConnectionSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateConnectionSettingAsync(UUID accountId, String panelId, Map<String, Object> requestBody, final ApiCallback<GetConnectionSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateConnectionSettingValidateBeforeCall(accountId, panelId, requestBody, _callback);
+        Type localVarReturnType = new TypeToken<GetConnectionSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateConnectionSettingRequest {
+        private final UUID accountId;
+        private final String panelId;
+        private final Map<String, Object> requestBody;
+
+        private APIupdateConnectionSettingRequest(UUID accountId, String panelId, Map<String, Object> requestBody) {
+            this.accountId = accountId;
+            this.panelId = panelId;
+            this.requestBody = requestBody;
+        }
+
+        /**
+         * Build call for updateConnectionSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateConnectionSettingCall(accountId, panelId, requestBody, _callback);
+        }
+
+        /**
+         * Execute updateConnectionSetting request
+         * @return GetConnectionSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetConnectionSettingResponse execute() throws ApiException {
+            ApiResponse<GetConnectionSettingResponse> localVarResp = updateConnectionSettingWithHttpInfo(accountId, panelId, requestBody);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateConnectionSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetConnectionSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetConnectionSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateConnectionSettingWithHttpInfo(accountId, panelId, requestBody);
+        }
+
+        /**
+         * Execute updateConnectionSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetConnectionSettingResponse> _callback) throws ApiException {
+            return updateConnectionSettingAsync(accountId, panelId, requestBody, _callback);
+        }
+    }
+
+    /**
+     * Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
+     * 
+     * @param accountId A marketplace account id (browser-session account or OAuth / key connection). (required)
+     * @param panelId The settings panel; which ones an account has depends on its marketplace. (required)
+     * @param requestBody  (required)
+     * @return APIupdateConnectionSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateConnectionSettingRequest updateConnectionSetting(UUID accountId, String panelId, Map<String, Object> requestBody) {
+        return new APIupdateConnectionSettingRequest(accountId, panelId, requestBody);
+    }
+    private okhttp3.Call updatePlatformPreferenceCall(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, UUID connectionId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updatePlatformPreferenceRequest;
 
         // create path and map variables
         String localVarPath = "/v1/platforms/{platform}/preferences"
@@ -3583,7 +8013,7 @@ public class AccountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3595,76 +8025,149 @@ public class AccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updatePlatformPreferenceValidateBeforeCall(String platform, UUID connectionId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updatePlatformPreferenceValidateBeforeCall(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, UUID connectionId, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
             throw new ApiException("Missing the required parameter 'platform' when calling updatePlatformPreference(Async)");
         }
         
+        // verify the required parameter 'updatePlatformPreferenceRequest' is set
+        if (updatePlatformPreferenceRequest == null) {
+            throw new ApiException("Missing the required parameter 'updatePlatformPreferenceRequest' when calling updatePlatformPreference(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updatePlatformPreferenceCall(platform, connectionId, _callback);
+        okhttp3.Call localVarCall = updatePlatformPreferenceCall(platform, updatePlatformPreferenceRequest, connectionId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update per-platform connection preferences.
-     * 
-     * @param platform  (required)
-     * @param connectionId  (optional)
-     * @return UpdatePlatformPreferenceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdatePlatformPreferenceResponse updatePlatformPreference(String platform, UUID connectionId) throws ApiException {
-        ApiResponse<UpdatePlatformPreferenceResponse> localVarResp = updatePlatformPreferenceWithHttpInfo(platform, connectionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update per-platform connection preferences.
-     * 
-     * @param platform  (required)
-     * @param connectionId  (optional)
-     * @return ApiResponse&lt;UpdatePlatformPreferenceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdatePlatformPreferenceResponse> updatePlatformPreferenceWithHttpInfo(String platform, UUID connectionId) throws ApiException {
-        okhttp3.Call localVarCall = updatePlatformPreferenceValidateBeforeCall(platform, connectionId, null);
+    private ApiResponse<UpdatePlatformPreferenceResponse> updatePlatformPreferenceWithHttpInfo(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, UUID connectionId) throws ApiException {
+        okhttp3.Call localVarCall = updatePlatformPreferenceValidateBeforeCall(platform, updatePlatformPreferenceRequest, connectionId, null);
         Type localVarReturnType = new TypeToken<UpdatePlatformPreferenceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updatePlatformPreferenceAsync(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, UUID connectionId, final ApiCallback<UpdatePlatformPreferenceResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePlatformPreferenceValidateBeforeCall(platform, updatePlatformPreferenceRequest, connectionId, _callback);
+        Type localVarReturnType = new TypeToken<UpdatePlatformPreferenceResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdatePlatformPreferenceRequest {
+        private final String platform;
+        private final UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest;
+        private UUID connectionId;
+
+        private APIupdatePlatformPreferenceRequest(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest) {
+            this.platform = platform;
+            this.updatePlatformPreferenceRequest = updatePlatformPreferenceRequest;
+        }
+
+        /**
+         * Set connectionId
+         * @param connectionId  (optional)
+         * @return APIupdatePlatformPreferenceRequest
+         */
+        public APIupdatePlatformPreferenceRequest connectionId(UUID connectionId) {
+            this.connectionId = connectionId;
+            return this;
+        }
+
+        /**
+         * Build call for updatePlatformPreference
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePlatformPreferenceCall(platform, updatePlatformPreferenceRequest, connectionId, _callback);
+        }
+
+        /**
+         * Execute updatePlatformPreference request
+         * @return UpdatePlatformPreferenceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdatePlatformPreferenceResponse execute() throws ApiException {
+            ApiResponse<UpdatePlatformPreferenceResponse> localVarResp = updatePlatformPreferenceWithHttpInfo(platform, updatePlatformPreferenceRequest, connectionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePlatformPreference request with HTTP info returned
+         * @return ApiResponse&lt;UpdatePlatformPreferenceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdatePlatformPreferenceResponse> executeWithHttpInfo() throws ApiException {
+            return updatePlatformPreferenceWithHttpInfo(platform, updatePlatformPreferenceRequest, connectionId);
+        }
+
+        /**
+         * Execute updatePlatformPreference request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdatePlatformPreferenceResponse> _callback) throws ApiException {
+            return updatePlatformPreferenceAsync(platform, updatePlatformPreferenceRequest, connectionId, _callback);
+        }
+    }
+
     /**
-     * Update per-platform connection preferences. (asynchronously)
+     * Update per-platform connection preferences.
      * 
      * @param platform  (required)
-     * @param connectionId  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updatePlatformPreferenceRequest  (required)
+     * @return APIupdatePlatformPreferenceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3677,11 +8180,7 @@ public class AccountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePlatformPreferenceAsync(String platform, UUID connectionId, final ApiCallback<UpdatePlatformPreferenceResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updatePlatformPreferenceValidateBeforeCall(platform, connectionId, _callback);
-        Type localVarReturnType = new TypeToken<UpdatePlatformPreferenceResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdatePlatformPreferenceRequest updatePlatformPreference(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest) {
+        return new APIupdatePlatformPreferenceRequest(platform, updatePlatformPreferenceRequest);
     }
 }

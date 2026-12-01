@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,13 +26,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.listing.CreateListingBulkResponseDataError;
+import net.crossly.model.listing.CreateListingBulkDuplicateResponseResultsError;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateListingBulkResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateListingBulkResponseData {
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
@@ -117,7 +117,7 @@ public class CreateListingBulkResponseData {
 
   public static final String SERIALIZED_NAME_ERROR = "error";
   @SerializedName(SERIALIZED_NAME_ERROR)
-  private CreateListingBulkResponseDataError error;
+  private CreateListingBulkDuplicateResponseResultsError error;
 
   public CreateListingBulkResponseData() { 
   }
@@ -330,7 +330,7 @@ public class CreateListingBulkResponseData {
   }
 
 
-  public CreateListingBulkResponseData error(CreateListingBulkResponseDataError error) {
+  public CreateListingBulkResponseData error(CreateListingBulkDuplicateResponseResultsError error) {
     
     this.error = error;
     return this;
@@ -343,12 +343,12 @@ public class CreateListingBulkResponseData {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public CreateListingBulkResponseDataError getError() {
+  public CreateListingBulkDuplicateResponseResultsError getError() {
     return error;
   }
 
 
-  public void setError(CreateListingBulkResponseDataError error) {
+  public void setError(CreateListingBulkDuplicateResponseResultsError error) {
     this.error = error;
   }
 

@@ -27,7 +27,7 @@ Method | HTTP request | Description
 
 <a name="createWorldCollaborationAccept"></a>
 # **createWorldCollaborationAccept**
-> CreateWorldCollaborationAcceptResponse createWorldCollaborationAccept(experienceId)
+> CreateWorldCollaborationAcceptResponse createWorldCollaborationAccept(experienceId).execute();
 
 Accept an invitation.
 
@@ -53,7 +53,8 @@ public class Example {
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      CreateWorldCollaborationAcceptResponse result = apiInstance.createWorldCollaborationAccept(experienceId);
+      CreateWorldCollaborationAcceptResponse result = apiInstance.createWorldCollaborationAccept(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#createWorldCollaborationAccept");
@@ -98,7 +99,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldCollaborationDecline"></a>
 # **createWorldCollaborationDecline**
-> CreateWorldCollaborationDeclineResponse createWorldCollaborationDecline(experienceId)
+> CreateWorldCollaborationDeclineResponse createWorldCollaborationDecline(experienceId).execute();
 
 Decline an invitation.
 
@@ -124,7 +125,8 @@ public class Example {
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      CreateWorldCollaborationDeclineResponse result = apiInstance.createWorldCollaborationDecline(experienceId);
+      CreateWorldCollaborationDeclineResponse result = apiInstance.createWorldCollaborationDecline(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#createWorldCollaborationDecline");
@@ -169,7 +171,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceActivityRevert"></a>
 # **createWorldExperienceActivityRevert**
-> CreateWorldExperienceActivityRevertResponse createWorldExperienceActivityRevert(experienceId, activityId)
+> CreateWorldExperienceActivityRevertResponse createWorldExperienceActivityRevert(experienceId, activityId).execute();
 
 Revert an instance change: its undo is applied as a new edit by you; anything changed since by others is left alone.
 
@@ -196,7 +198,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String activityId = "activityId_example"; // String | 
     try {
-      CreateWorldExperienceActivityRevertResponse result = apiInstance.createWorldExperienceActivityRevert(experienceId, activityId);
+      CreateWorldExperienceActivityRevertResponse result = apiInstance.createWorldExperienceActivityRevert(experienceId, activityId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#createWorldExperienceActivityRevert");
@@ -242,7 +245,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceCollaborator"></a>
 # **createWorldExperienceCollaborator**
-> CreateWorldExperienceCollaboratorResponse createWorldExperienceCollaborator(experienceId)
+> CreateWorldExperienceCollaboratorResponse createWorldExperienceCollaborator(experienceId).createWorldExperienceCollaboratorRequest(createWorldExperienceCollaboratorRequest).execute();
 
 Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner&#39;s plan cap.
 
@@ -267,8 +270,11 @@ public class Example {
 
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceCollaboratorRequest createWorldExperienceCollaboratorRequest = new CreateWorldExperienceCollaboratorRequest(); // CreateWorldExperienceCollaboratorRequest | 
     try {
-      CreateWorldExperienceCollaboratorResponse result = apiInstance.createWorldExperienceCollaborator(experienceId);
+      CreateWorldExperienceCollaboratorResponse result = apiInstance.createWorldExperienceCollaborator(experienceId)
+            .createWorldExperienceCollaboratorRequest(createWorldExperienceCollaboratorRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#createWorldExperienceCollaborator");
@@ -286,6 +292,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceCollaboratorRequest** | **CreateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -297,7 +304,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -313,7 +320,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperiencePlaceCollabOp"></a>
 # **createWorldExperiencePlaceCollabOp**
-> CreateWorldExperiencePlaceCollabOpResponse createWorldExperiencePlaceCollabOp(experienceId, placeId)
+> CreateWorldExperiencePlaceCollabOpResponse createWorldExperiencePlaceCollabOp(experienceId, placeId).createWorldExperiencePlaceCollabOpRequest(createWorldExperiencePlaceCollabOpRequest).execute();
 
 Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
 
@@ -339,8 +346,11 @@ public class Example {
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
+    CreateWorldExperiencePlaceCollabOpRequest createWorldExperiencePlaceCollabOpRequest = new CreateWorldExperiencePlaceCollabOpRequest(); // CreateWorldExperiencePlaceCollabOpRequest | 
     try {
-      CreateWorldExperiencePlaceCollabOpResponse result = apiInstance.createWorldExperiencePlaceCollabOp(experienceId, placeId);
+      CreateWorldExperiencePlaceCollabOpResponse result = apiInstance.createWorldExperiencePlaceCollabOp(experienceId, placeId)
+            .createWorldExperiencePlaceCollabOpRequest(createWorldExperiencePlaceCollabOpRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#createWorldExperiencePlaceCollabOp");
@@ -359,6 +369,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **placeId** | **String**|  |
+ **createWorldExperiencePlaceCollabOpRequest** | **CreateWorldExperiencePlaceCollabOpRequest**|  | [optional]
 
 ### Return type
 
@@ -370,7 +381,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -386,7 +397,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperiencePlaceCollabSave"></a>
 # **createWorldExperiencePlaceCollabSave**
-> CreateWorldExperiencePlaceCollabSaveResponse createWorldExperiencePlaceCollabSave(experienceId, placeId)
+> CreateWorldExperiencePlaceCollabSaveResponse createWorldExperiencePlaceCollabSave(experienceId, placeId).execute();
 
 Write the session into the place draft now (publishing and cloud tests do this themselves).
 
@@ -413,7 +424,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     try {
-      CreateWorldExperiencePlaceCollabSaveResponse result = apiInstance.createWorldExperiencePlaceCollabSave(experienceId, placeId);
+      CreateWorldExperiencePlaceCollabSaveResponse result = apiInstance.createWorldExperiencePlaceCollabSave(experienceId, placeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#createWorldExperiencePlaceCollabSave");
@@ -459,7 +471,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperiencePlaceCollabScriptCommit"></a>
 # **createWorldExperiencePlaceCollabScriptCommit**
-> CreateWorldExperiencePlaceCollabScriptCommitResponse createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId)
+> CreateWorldExperiencePlaceCollabScriptCommitResponse createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId).createWorldExperiencePlaceCollabScriptCommitRequest(createWorldExperiencePlaceCollabScriptCommitRequest).execute();
 
 Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
 
@@ -486,8 +498,11 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     String nodeId = "nodeId_example"; // String | 
+    CreateWorldExperiencePlaceCollabScriptCommitRequest createWorldExperiencePlaceCollabScriptCommitRequest = new CreateWorldExperiencePlaceCollabScriptCommitRequest(); // CreateWorldExperiencePlaceCollabScriptCommitRequest | 
     try {
-      CreateWorldExperiencePlaceCollabScriptCommitResponse result = apiInstance.createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId);
+      CreateWorldExperiencePlaceCollabScriptCommitResponse result = apiInstance.createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId)
+            .createWorldExperiencePlaceCollabScriptCommitRequest(createWorldExperiencePlaceCollabScriptCommitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#createWorldExperiencePlaceCollabScriptCommit");
@@ -507,6 +522,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  |
  **placeId** | **String**|  |
  **nodeId** | **String**|  |
+ **createWorldExperiencePlaceCollabScriptCommitRequest** | **CreateWorldExperiencePlaceCollabScriptCommitRequest**|  | [optional]
 
 ### Return type
 
@@ -518,7 +534,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -534,7 +550,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceCollaborator"></a>
 # **deleteWorldExperienceCollaborator**
-> DeleteSpatialSceneGrantResponse deleteWorldExperienceCollaborator(experienceId, userId)
+> DeleteSpatialSceneGrantResponse deleteWorldExperienceCollaborator(experienceId, userId).execute();
 
 Remove a collaborator, or leave (your own user id). Their revenue share returns to the owner from next month.
 
@@ -561,7 +577,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String userId = "userId_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceCollaborator(experienceId, userId);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceCollaborator(experienceId, userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#deleteWorldExperienceCollaborator");
@@ -607,7 +624,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperiencePlaceCollabScript"></a>
 # **deleteWorldExperiencePlaceCollabScript**
-> DeleteWorldExperiencePlaceCollabScriptResponse deleteWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId)
+> DeleteWorldExperiencePlaceCollabScriptResponse deleteWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId).execute();
 
 Discard your draft of a script.
 
@@ -635,7 +652,8 @@ public class Example {
     String placeId = "placeId_example"; // String | 
     String nodeId = "nodeId_example"; // String | 
     try {
-      DeleteWorldExperiencePlaceCollabScriptResponse result = apiInstance.deleteWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId);
+      DeleteWorldExperiencePlaceCollabScriptResponse result = apiInstance.deleteWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#deleteWorldExperiencePlaceCollabScript");
@@ -682,7 +700,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperiencePlaceCollab"></a>
 # **getWorldExperiencePlaceCollab**
-> GetWorldExperiencePlaceCollabResponse getWorldExperiencePlaceCollab(experienceId, placeId)
+> GetWorldExperiencePlaceCollabResponse getWorldExperiencePlaceCollab(experienceId, placeId).execute();
 
 The live co-editing document of a place (node ids every editor shares), its op sequence and your role.
 
@@ -709,7 +727,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     try {
-      GetWorldExperiencePlaceCollabResponse result = apiInstance.getWorldExperiencePlaceCollab(experienceId, placeId);
+      GetWorldExperiencePlaceCollabResponse result = apiInstance.getWorldExperiencePlaceCollab(experienceId, placeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#getWorldExperiencePlaceCollab");
@@ -755,7 +774,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperiencePlaceCollabOp"></a>
 # **getWorldExperiencePlaceCollabOp**
-> GetWorldExperiencePlaceCollabOpResponse getWorldExperiencePlaceCollabOp(experienceId, placeId)
+> GetWorldExperiencePlaceCollabOpResponse getWorldExperiencePlaceCollabOp(experienceId, placeId, since).execute();
 
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
 
@@ -781,8 +800,10 @@ public class Example {
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
+    BigDecimal since = new BigDecimal(78); // BigDecimal | 
     try {
-      GetWorldExperiencePlaceCollabOpResponse result = apiInstance.getWorldExperiencePlaceCollabOp(experienceId, placeId);
+      GetWorldExperiencePlaceCollabOpResponse result = apiInstance.getWorldExperiencePlaceCollabOp(experienceId, placeId, since)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#getWorldExperiencePlaceCollabOp");
@@ -801,6 +822,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **placeId** | **String**|  |
+ **since** | **BigDecimal**|  |
 
 ### Return type
 
@@ -828,7 +850,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceSplit"></a>
 # **getWorldExperienceSplit**
-> GetWorldExperienceSplitResponse getWorldExperienceSplit(experienceId)
+> GetWorldExperienceSplitResponse getWorldExperienceSplit(experienceId).execute();
 
 Revenue split of the creator share: current, scheduled, history.
 
@@ -854,7 +876,8 @@ public class Example {
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceSplitResponse result = apiInstance.getWorldExperienceSplit(experienceId);
+      GetWorldExperienceSplitResponse result = apiInstance.getWorldExperienceSplit(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#getWorldExperienceSplit");
@@ -899,7 +922,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceTeam"></a>
 # **getWorldExperienceTeam**
-> GetWorldExperienceTeamResponse getWorldExperienceTeam(experienceId)
+> GetWorldExperienceTeamResponse getWorldExperienceTeam(experienceId).execute();
 
 The team: owner, collaborators with roles (owner, admin, editor, scripter, builder, tester, analyst), your role and permissions, the plan cap.
 
@@ -925,7 +948,8 @@ public class Example {
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceTeamResponse result = apiInstance.getWorldExperienceTeam(experienceId);
+      GetWorldExperienceTeamResponse result = apiInstance.getWorldExperienceTeam(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#getWorldExperienceTeam");
@@ -970,7 +994,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldCollaborations"></a>
 # **listWorldCollaborations**
-> ListWorldCollaborationsResponse listWorldCollaborations()
+> ListWorldCollaborationsResponse listWorldCollaborations().execute();
 
 Experiences you are invited to or work on, with your role.
 
@@ -995,7 +1019,8 @@ public class Example {
 
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     try {
-      ListWorldCollaborationsResponse result = apiInstance.listWorldCollaborations();
+      ListWorldCollaborationsResponse result = apiInstance.listWorldCollaborations()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#listWorldCollaborations");
@@ -1037,7 +1062,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldExperienceActivity"></a>
 # **listWorldExperienceActivity**
-> ListWorldExperienceActivityResponse listWorldExperienceActivity(experienceId)
+> ListWorldExperienceActivityResponse listWorldExperienceActivity(experienceId).cursor(cursor).limit(limit).placeId(placeId).execute();
 
 Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
 
@@ -1062,8 +1087,15 @@ public class Example {
 
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
+    String placeId = "placeId_example"; // String | 
     try {
-      ListWorldExperienceActivityResponse result = apiInstance.listWorldExperienceActivity(experienceId);
+      ListWorldExperienceActivityResponse result = apiInstance.listWorldExperienceActivity(experienceId)
+            .cursor(cursor)
+            .limit(limit)
+            .placeId(placeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#listWorldExperienceActivity");
@@ -1081,6 +1113,9 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
+ **placeId** | **String**|  | [optional]
 
 ### Return type
 
@@ -1108,7 +1143,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperiencePlaceCollabScripts"></a>
 # **listWorldExperiencePlaceCollabScripts**
-> ListWorldExperiencePlaceCollabScriptsResponse listWorldExperiencePlaceCollabScripts(experienceId, placeId)
+> ListWorldExperiencePlaceCollabScriptsResponse listWorldExperiencePlaceCollabScripts(experienceId, placeId).execute();
 
 Your script drafts in this place, with whether someone committed since you started.
 
@@ -1135,7 +1170,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     try {
-      ListWorldExperiencePlaceCollabScriptsResponse result = apiInstance.listWorldExperiencePlaceCollabScripts(experienceId, placeId);
+      ListWorldExperiencePlaceCollabScriptsResponse result = apiInstance.listWorldExperiencePlaceCollabScripts(experienceId, placeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#listWorldExperiencePlaceCollabScripts");
@@ -1181,7 +1217,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceCollaborator"></a>
 # **updateWorldExperienceCollaborator**
-> CreateWorldExperienceCollaboratorResponse updateWorldExperienceCollaborator(experienceId, userId)
+> CreateWorldExperienceCollaboratorResponse updateWorldExperienceCollaborator(experienceId, userId).updateWorldExperienceCollaboratorRequest(updateWorldExperienceCollaboratorRequest).execute();
 
 Change a collaborator&#39;s role.
 
@@ -1207,8 +1243,11 @@ public class Example {
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String userId = "userId_example"; // String | 
+    UpdateWorldExperienceCollaboratorRequest updateWorldExperienceCollaboratorRequest = new UpdateWorldExperienceCollaboratorRequest(); // UpdateWorldExperienceCollaboratorRequest | 
     try {
-      CreateWorldExperienceCollaboratorResponse result = apiInstance.updateWorldExperienceCollaborator(experienceId, userId);
+      CreateWorldExperienceCollaboratorResponse result = apiInstance.updateWorldExperienceCollaborator(experienceId, userId)
+            .updateWorldExperienceCollaboratorRequest(updateWorldExperienceCollaboratorRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#updateWorldExperienceCollaborator");
@@ -1227,6 +1266,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **userId** | **String**|  |
+ **updateWorldExperienceCollaboratorRequest** | **UpdateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -1238,7 +1278,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1254,7 +1294,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperiencePlaceCollabScript"></a>
 # **updateWorldExperiencePlaceCollabScript**
-> UpdateWorldExperiencePlaceCollabScriptResponse updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId)
+> UpdateWorldExperiencePlaceCollabScriptResponse updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId).updateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest).execute();
 
 Save your own draft of a script (needs edit scripts).
 
@@ -1281,8 +1321,11 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     String nodeId = "nodeId_example"; // String | 
+    UpdateWorldInteractiveDesignDraftRequest updateWorldInteractiveDesignDraftRequest = new UpdateWorldInteractiveDesignDraftRequest(); // UpdateWorldInteractiveDesignDraftRequest | 
     try {
-      UpdateWorldExperiencePlaceCollabScriptResponse result = apiInstance.updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId);
+      UpdateWorldExperiencePlaceCollabScriptResponse result = apiInstance.updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId)
+            .updateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#updateWorldExperiencePlaceCollabScript");
@@ -1302,6 +1345,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  |
  **placeId** | **String**|  |
  **nodeId** | **String**|  |
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -1313,7 +1357,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1329,7 +1373,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceSplit"></a>
 # **updateWorldExperienceSplit**
-> GetWorldExperienceSplitResponse updateWorldExperienceSplit(experienceId)
+> GetWorldExperienceSplitResponse updateWorldExperienceSplit(experienceId).updateWorldExperienceSplitRequest(updateWorldExperienceSplitRequest).execute();
 
 Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
 
@@ -1354,8 +1398,11 @@ public class Example {
 
     WorldsTeamApi apiInstance = new WorldsTeamApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    UpdateWorldExperienceSplitRequest updateWorldExperienceSplitRequest = new UpdateWorldExperienceSplitRequest(); // UpdateWorldExperienceSplitRequest | 
     try {
-      GetWorldExperienceSplitResponse result = apiInstance.updateWorldExperienceSplit(experienceId);
+      GetWorldExperienceSplitResponse result = apiInstance.updateWorldExperienceSplit(experienceId)
+            .updateWorldExperienceSplitRequest(updateWorldExperienceSplitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsTeamApi#updateWorldExperienceSplit");
@@ -1373,6 +1420,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **updateWorldExperienceSplitRequest** | **UpdateWorldExperienceSplitRequest**|  | [optional]
 
 ### Return type
 
@@ -1384,7 +1432,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

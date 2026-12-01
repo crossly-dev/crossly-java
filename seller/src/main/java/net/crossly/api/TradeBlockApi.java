@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,8 +28,12 @@ import java.io.IOException;
 
 
 import net.crossly.model.trade.CreateTradeBlockEvolutionClaimResponse;
+import net.crossly.model.trade.CreateTradeBlockEvolutionRecipeRequest;
 import net.crossly.model.trade.CreateTradeBlockEvolutionRecipeResponse;
+import net.crossly.model.trade.CreateTradeBlockOfferRespondRequest;
 import net.crossly.model.trade.CreateTradeBlockOfferRespondResponse;
+import net.crossly.model.trade.CreateTradeBlockPostOfferRequest;
+import net.crossly.model.trade.CreateTradeBlockSetRecipeRequest;
 import net.crossly.model.trade.CreateTradeBlockSetRecipeResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.trade.GetTradeBlockEvolutionResponse;
@@ -82,25 +86,7 @@ public class TradeBlockApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createTradeBlockEvolutionClaim
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTradeBlockEvolutionClaimCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockEvolutionClaimCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -161,84 +147,117 @@ public class TradeBlockApi {
 
     }
 
-    /**
-     * Burn COSM and mint the evolved (or set-master) NFT for one of your unlocks.
-     * 
-     * @param id  (required)
-     * @return CreateTradeBlockEvolutionClaimResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTradeBlockEvolutionClaimResponse createTradeBlockEvolutionClaim(String id) throws ApiException {
-        ApiResponse<CreateTradeBlockEvolutionClaimResponse> localVarResp = createTradeBlockEvolutionClaimWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Burn COSM and mint the evolved (or set-master) NFT for one of your unlocks.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateTradeBlockEvolutionClaimResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTradeBlockEvolutionClaimResponse> createTradeBlockEvolutionClaimWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateTradeBlockEvolutionClaimResponse> createTradeBlockEvolutionClaimWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createTradeBlockEvolutionClaimValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateTradeBlockEvolutionClaimResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Burn COSM and mint the evolved (or set-master) NFT for one of your unlocks. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTradeBlockEvolutionClaimAsync(String id, final ApiCallback<CreateTradeBlockEvolutionClaimResponse> _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockEvolutionClaimAsync(String id, final ApiCallback<CreateTradeBlockEvolutionClaimResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTradeBlockEvolutionClaimValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateTradeBlockEvolutionClaimResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTradeBlockEvolutionClaimRequest {
+        private final String id;
+
+        private APIcreateTradeBlockEvolutionClaimRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createTradeBlockEvolutionClaim
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTradeBlockEvolutionClaimCall(id, _callback);
+        }
+
+        /**
+         * Execute createTradeBlockEvolutionClaim request
+         * @return CreateTradeBlockEvolutionClaimResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTradeBlockEvolutionClaimResponse execute() throws ApiException {
+            ApiResponse<CreateTradeBlockEvolutionClaimResponse> localVarResp = createTradeBlockEvolutionClaimWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTradeBlockEvolutionClaim request with HTTP info returned
+         * @return ApiResponse&lt;CreateTradeBlockEvolutionClaimResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTradeBlockEvolutionClaimResponse> executeWithHttpInfo() throws ApiException {
+            return createTradeBlockEvolutionClaimWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createTradeBlockEvolutionClaim request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTradeBlockEvolutionClaimResponse> _callback) throws ApiException {
+            return createTradeBlockEvolutionClaimAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createTradeBlockEvolutionRecipe
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Burn COSM and mint the evolved (or set-master) NFT for one of your unlocks.
+     * 
+     * @param id  (required)
+     * @return APIcreateTradeBlockEvolutionClaimRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -251,7 +270,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTradeBlockEvolutionRecipeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateTradeBlockEvolutionClaimRequest createTradeBlockEvolutionClaim(String id) {
+        return new APIcreateTradeBlockEvolutionClaimRequest(id);
+    }
+    private okhttp3.Call createTradeBlockEvolutionRecipeCall(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -266,7 +288,7 @@ public class TradeBlockApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTradeBlockEvolutionRecipeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/trade-block/evolution-recipes";
@@ -286,7 +308,7 @@ public class TradeBlockApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -298,90 +320,130 @@ public class TradeBlockApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTradeBlockEvolutionRecipeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockEvolutionRecipeValidateBeforeCall(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTradeBlockEvolutionRecipeRequest' is set
+        if (createTradeBlockEvolutionRecipeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTradeBlockEvolutionRecipeRequest' when calling createTradeBlockEvolutionRecipe(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createTradeBlockEvolutionRecipeCall(_callback);
+        okhttp3.Call localVarCall = createTradeBlockEvolutionRecipeCall(createTradeBlockEvolutionRecipeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
-     * 
-     * @return CreateTradeBlockEvolutionRecipeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTradeBlockEvolutionRecipeResponse createTradeBlockEvolutionRecipe() throws ApiException {
-        ApiResponse<CreateTradeBlockEvolutionRecipeResponse> localVarResp = createTradeBlockEvolutionRecipeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
-     * 
-     * @return ApiResponse&lt;CreateTradeBlockEvolutionRecipeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTradeBlockEvolutionRecipeResponse> createTradeBlockEvolutionRecipeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createTradeBlockEvolutionRecipeValidateBeforeCall(null);
+    private ApiResponse<CreateTradeBlockEvolutionRecipeResponse> createTradeBlockEvolutionRecipeWithHttpInfo(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTradeBlockEvolutionRecipeValidateBeforeCall(createTradeBlockEvolutionRecipeRequest, null);
         Type localVarReturnType = new TypeToken<CreateTradeBlockEvolutionRecipeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTradeBlockEvolutionRecipeAsync(final ApiCallback<CreateTradeBlockEvolutionRecipeResponse> _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockEvolutionRecipeAsync(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest, final ApiCallback<CreateTradeBlockEvolutionRecipeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTradeBlockEvolutionRecipeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createTradeBlockEvolutionRecipeValidateBeforeCall(createTradeBlockEvolutionRecipeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateTradeBlockEvolutionRecipeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTradeBlockEvolutionRecipeRequest {
+        private final CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest;
+
+        private APIcreateTradeBlockEvolutionRecipeRequest(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest) {
+            this.createTradeBlockEvolutionRecipeRequest = createTradeBlockEvolutionRecipeRequest;
+        }
+
+        /**
+         * Build call for createTradeBlockEvolutionRecipe
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTradeBlockEvolutionRecipeCall(createTradeBlockEvolutionRecipeRequest, _callback);
+        }
+
+        /**
+         * Execute createTradeBlockEvolutionRecipe request
+         * @return CreateTradeBlockEvolutionRecipeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTradeBlockEvolutionRecipeResponse execute() throws ApiException {
+            ApiResponse<CreateTradeBlockEvolutionRecipeResponse> localVarResp = createTradeBlockEvolutionRecipeWithHttpInfo(createTradeBlockEvolutionRecipeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTradeBlockEvolutionRecipe request with HTTP info returned
+         * @return ApiResponse&lt;CreateTradeBlockEvolutionRecipeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTradeBlockEvolutionRecipeResponse> executeWithHttpInfo() throws ApiException {
+            return createTradeBlockEvolutionRecipeWithHttpInfo(createTradeBlockEvolutionRecipeRequest);
+        }
+
+        /**
+         * Execute createTradeBlockEvolutionRecipe request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTradeBlockEvolutionRecipeResponse> _callback) throws ApiException {
+            return createTradeBlockEvolutionRecipeAsync(createTradeBlockEvolutionRecipeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createTradeBlockOfferRespond
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
+     * 
+     * @param createTradeBlockEvolutionRecipeRequest  (required)
+     * @return APIcreateTradeBlockEvolutionRecipeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -394,7 +456,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTradeBlockOfferRespondCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipe(CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest) {
+        return new APIcreateTradeBlockEvolutionRecipeRequest(createTradeBlockEvolutionRecipeRequest);
+    }
+    private okhttp3.Call createTradeBlockOfferRespondCall(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -409,7 +474,7 @@ public class TradeBlockApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTradeBlockOfferRespondRequest;
 
         // create path and map variables
         String localVarPath = "/v1/trade-block/offers/{id}/respond"
@@ -430,7 +495,7 @@ public class TradeBlockApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -442,98 +507,138 @@ public class TradeBlockApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTradeBlockOfferRespondValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockOfferRespondValidateBeforeCall(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createTradeBlockOfferRespond(Async)");
         }
         
+        // verify the required parameter 'createTradeBlockOfferRespondRequest' is set
+        if (createTradeBlockOfferRespondRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTradeBlockOfferRespondRequest' when calling createTradeBlockOfferRespond(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createTradeBlockOfferRespondCall(id, _callback);
+        okhttp3.Call localVarCall = createTradeBlockOfferRespondCall(id, createTradeBlockOfferRespondRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Accept, decline, counter, or withdraw a Trade Block offer.
-     * 
-     * @param id  (required)
-     * @return CreateTradeBlockOfferRespondResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTradeBlockOfferRespondResponse createTradeBlockOfferRespond(String id) throws ApiException {
-        ApiResponse<CreateTradeBlockOfferRespondResponse> localVarResp = createTradeBlockOfferRespondWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Accept, decline, counter, or withdraw a Trade Block offer.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateTradeBlockOfferRespondResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTradeBlockOfferRespondResponse> createTradeBlockOfferRespondWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createTradeBlockOfferRespondValidateBeforeCall(id, null);
+    private ApiResponse<CreateTradeBlockOfferRespondResponse> createTradeBlockOfferRespondWithHttpInfo(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTradeBlockOfferRespondValidateBeforeCall(id, createTradeBlockOfferRespondRequest, null);
         Type localVarReturnType = new TypeToken<CreateTradeBlockOfferRespondResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Accept, decline, counter, or withdraw a Trade Block offer. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTradeBlockOfferRespondAsync(String id, final ApiCallback<CreateTradeBlockOfferRespondResponse> _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockOfferRespondAsync(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest, final ApiCallback<CreateTradeBlockOfferRespondResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTradeBlockOfferRespondValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createTradeBlockOfferRespondValidateBeforeCall(id, createTradeBlockOfferRespondRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateTradeBlockOfferRespondResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTradeBlockOfferRespondRequest {
+        private final String id;
+        private final CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest;
+
+        private APIcreateTradeBlockOfferRespondRequest(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest) {
+            this.id = id;
+            this.createTradeBlockOfferRespondRequest = createTradeBlockOfferRespondRequest;
+        }
+
+        /**
+         * Build call for createTradeBlockOfferRespond
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTradeBlockOfferRespondCall(id, createTradeBlockOfferRespondRequest, _callback);
+        }
+
+        /**
+         * Execute createTradeBlockOfferRespond request
+         * @return CreateTradeBlockOfferRespondResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTradeBlockOfferRespondResponse execute() throws ApiException {
+            ApiResponse<CreateTradeBlockOfferRespondResponse> localVarResp = createTradeBlockOfferRespondWithHttpInfo(id, createTradeBlockOfferRespondRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTradeBlockOfferRespond request with HTTP info returned
+         * @return ApiResponse&lt;CreateTradeBlockOfferRespondResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTradeBlockOfferRespondResponse> executeWithHttpInfo() throws ApiException {
+            return createTradeBlockOfferRespondWithHttpInfo(id, createTradeBlockOfferRespondRequest);
+        }
+
+        /**
+         * Execute createTradeBlockOfferRespond request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTradeBlockOfferRespondResponse> _callback) throws ApiException {
+            return createTradeBlockOfferRespondAsync(id, createTradeBlockOfferRespondRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createTradeBlockPostClose
+     * Accept, decline, counter, or withdraw a Trade Block offer.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createTradeBlockOfferRespondRequest  (required)
+     * @return APIcreateTradeBlockOfferRespondRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -546,7 +651,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTradeBlockPostCloseCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateTradeBlockOfferRespondRequest createTradeBlockOfferRespond(String id, CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest) {
+        return new APIcreateTradeBlockOfferRespondRequest(id, createTradeBlockOfferRespondRequest);
+    }
+    private okhttp3.Call createTradeBlockPostCloseCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -607,85 +715,117 @@ public class TradeBlockApi {
 
     }
 
-    /**
-     * Close one of your posts so it stops taking offers.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createTradeBlockPostClose(String id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createTradeBlockPostCloseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Close one of your posts so it stops taking offers.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createTradeBlockPostCloseWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<OkResponse> createTradeBlockPostCloseWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createTradeBlockPostCloseValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Close one of your posts so it stops taking offers. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTradeBlockPostCloseAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockPostCloseAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTradeBlockPostCloseValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTradeBlockPostCloseRequest {
+        private final String id;
+
+        private APIcreateTradeBlockPostCloseRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createTradeBlockPostClose
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTradeBlockPostCloseCall(id, _callback);
+        }
+
+        /**
+         * Execute createTradeBlockPostClose request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = createTradeBlockPostCloseWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTradeBlockPostClose request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return createTradeBlockPostCloseWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createTradeBlockPostClose request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return createTradeBlockPostCloseAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createTradeBlockPostOffer
+     * Close one of your posts so it stops taking offers.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateTradeBlockPostCloseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -698,7 +838,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTradeBlockPostOfferCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateTradeBlockPostCloseRequest createTradeBlockPostClose(String id) {
+        return new APIcreateTradeBlockPostCloseRequest(id);
+    }
+    private okhttp3.Call createTradeBlockPostOfferCall(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -713,7 +856,7 @@ public class TradeBlockApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTradeBlockPostOfferRequest;
 
         // create path and map variables
         String localVarPath = "/v1/trade-block/posts/{id}/offers"
@@ -734,7 +877,7 @@ public class TradeBlockApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -746,97 +889,138 @@ public class TradeBlockApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTradeBlockPostOfferValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockPostOfferValidateBeforeCall(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createTradeBlockPostOffer(Async)");
         }
         
+        // verify the required parameter 'createTradeBlockPostOfferRequest' is set
+        if (createTradeBlockPostOfferRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTradeBlockPostOfferRequest' when calling createTradeBlockPostOffer(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createTradeBlockPostOfferCall(id, _callback);
+        okhttp3.Call localVarCall = createTradeBlockPostOfferCall(id, createTradeBlockPostOfferRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
-     * 
-     * @param id  (required)
-     * @return IdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public IdResponse createTradeBlockPostOffer(String id) throws ApiException {
-        ApiResponse<IdResponse> localVarResp = createTradeBlockPostOfferWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;IdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<IdResponse> createTradeBlockPostOfferWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createTradeBlockPostOfferValidateBeforeCall(id, null);
+    private ApiResponse<IdResponse> createTradeBlockPostOfferWithHttpInfo(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTradeBlockPostOfferValidateBeforeCall(id, createTradeBlockPostOfferRequest, null);
         Type localVarReturnType = new TypeToken<IdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Respond to a post with a concrete swap: items on each side (0..N), optional cash. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTradeBlockPostOfferAsync(String id, final ApiCallback<IdResponse> _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockPostOfferAsync(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest, final ApiCallback<IdResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTradeBlockPostOfferValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createTradeBlockPostOfferValidateBeforeCall(id, createTradeBlockPostOfferRequest, _callback);
         Type localVarReturnType = new TypeToken<IdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTradeBlockPostOfferRequest {
+        private final String id;
+        private final CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest;
+
+        private APIcreateTradeBlockPostOfferRequest(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest) {
+            this.id = id;
+            this.createTradeBlockPostOfferRequest = createTradeBlockPostOfferRequest;
+        }
+
+        /**
+         * Build call for createTradeBlockPostOffer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTradeBlockPostOfferCall(id, createTradeBlockPostOfferRequest, _callback);
+        }
+
+        /**
+         * Execute createTradeBlockPostOffer request
+         * @return IdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public IdResponse execute() throws ApiException {
+            ApiResponse<IdResponse> localVarResp = createTradeBlockPostOfferWithHttpInfo(id, createTradeBlockPostOfferRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTradeBlockPostOffer request with HTTP info returned
+         * @return ApiResponse&lt;IdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<IdResponse> executeWithHttpInfo() throws ApiException {
+            return createTradeBlockPostOfferWithHttpInfo(id, createTradeBlockPostOfferRequest);
+        }
+
+        /**
+         * Execute createTradeBlockPostOffer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<IdResponse> _callback) throws ApiException {
+            return createTradeBlockPostOfferAsync(id, createTradeBlockPostOfferRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createTradeBlockSetRecipe
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
+     * 
+     * @param id  (required)
+     * @param createTradeBlockPostOfferRequest  (required)
+     * @return APIcreateTradeBlockPostOfferRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -849,7 +1033,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTradeBlockSetRecipeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateTradeBlockPostOfferRequest createTradeBlockPostOffer(String id, CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest) {
+        return new APIcreateTradeBlockPostOfferRequest(id, createTradeBlockPostOfferRequest);
+    }
+    private okhttp3.Call createTradeBlockSetRecipeCall(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -864,7 +1051,7 @@ public class TradeBlockApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTradeBlockSetRecipeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/trade-block/set-recipes";
@@ -884,7 +1071,7 @@ public class TradeBlockApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -896,89 +1083,130 @@ public class TradeBlockApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTradeBlockSetRecipeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockSetRecipeValidateBeforeCall(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTradeBlockSetRecipeRequest' is set
+        if (createTradeBlockSetRecipeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTradeBlockSetRecipeRequest' when calling createTradeBlockSetRecipe(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createTradeBlockSetRecipeCall(_callback);
+        okhttp3.Call localVarCall = createTradeBlockSetRecipeCall(createTradeBlockSetRecipeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
-     * 
-     * @return CreateTradeBlockSetRecipeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTradeBlockSetRecipeResponse createTradeBlockSetRecipe() throws ApiException {
-        ApiResponse<CreateTradeBlockSetRecipeResponse> localVarResp = createTradeBlockSetRecipeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
-     * 
-     * @return ApiResponse&lt;CreateTradeBlockSetRecipeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTradeBlockSetRecipeResponse> createTradeBlockSetRecipeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createTradeBlockSetRecipeValidateBeforeCall(null);
+    private ApiResponse<CreateTradeBlockSetRecipeResponse> createTradeBlockSetRecipeWithHttpInfo(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTradeBlockSetRecipeValidateBeforeCall(createTradeBlockSetRecipeRequest, null);
         Type localVarReturnType = new TypeToken<CreateTradeBlockSetRecipeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTradeBlockSetRecipeAsync(final ApiCallback<CreateTradeBlockSetRecipeResponse> _callback) throws ApiException {
+    private okhttp3.Call createTradeBlockSetRecipeAsync(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest, final ApiCallback<CreateTradeBlockSetRecipeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTradeBlockSetRecipeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createTradeBlockSetRecipeValidateBeforeCall(createTradeBlockSetRecipeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateTradeBlockSetRecipeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTradeBlockSetRecipeRequest {
+        private final CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest;
+
+        private APIcreateTradeBlockSetRecipeRequest(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest) {
+            this.createTradeBlockSetRecipeRequest = createTradeBlockSetRecipeRequest;
+        }
+
+        /**
+         * Build call for createTradeBlockSetRecipe
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTradeBlockSetRecipeCall(createTradeBlockSetRecipeRequest, _callback);
+        }
+
+        /**
+         * Execute createTradeBlockSetRecipe request
+         * @return CreateTradeBlockSetRecipeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTradeBlockSetRecipeResponse execute() throws ApiException {
+            ApiResponse<CreateTradeBlockSetRecipeResponse> localVarResp = createTradeBlockSetRecipeWithHttpInfo(createTradeBlockSetRecipeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTradeBlockSetRecipe request with HTTP info returned
+         * @return ApiResponse&lt;CreateTradeBlockSetRecipeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTradeBlockSetRecipeResponse> executeWithHttpInfo() throws ApiException {
+            return createTradeBlockSetRecipeWithHttpInfo(createTradeBlockSetRecipeRequest);
+        }
+
+        /**
+         * Execute createTradeBlockSetRecipe request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTradeBlockSetRecipeResponse> _callback) throws ApiException {
+            return createTradeBlockSetRecipeAsync(createTradeBlockSetRecipeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getTradeBlockEvolution
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
+     * 
+     * @param createTradeBlockSetRecipeRequest  (required)
+     * @return APIcreateTradeBlockSetRecipeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -991,7 +1219,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTradeBlockEvolutionCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateTradeBlockSetRecipeRequest createTradeBlockSetRecipe(CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest) {
+        return new APIcreateTradeBlockSetRecipeRequest(createTradeBlockSetRecipeRequest);
+    }
+    private okhttp3.Call getTradeBlockEvolutionCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1046,88 +1277,114 @@ public class TradeBlockApi {
 
     }
 
-    /**
-     * List your Trade Evolution unlocks — completed swaps that unlocked an evolved or set-master NFT you can mint by burning COSM.
-     * 
-     * @return GetTradeBlockEvolutionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTradeBlockEvolutionResponse getTradeBlockEvolution() throws ApiException {
-        ApiResponse<GetTradeBlockEvolutionResponse> localVarResp = getTradeBlockEvolutionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List your Trade Evolution unlocks — completed swaps that unlocked an evolved or set-master NFT you can mint by burning COSM.
-     * 
-     * @return ApiResponse&lt;GetTradeBlockEvolutionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTradeBlockEvolutionResponse> getTradeBlockEvolutionWithHttpInfo() throws ApiException {
+    private ApiResponse<GetTradeBlockEvolutionResponse> getTradeBlockEvolutionWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getTradeBlockEvolutionValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetTradeBlockEvolutionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List your Trade Evolution unlocks — completed swaps that unlocked an evolved or set-master NFT you can mint by burning COSM. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTradeBlockEvolutionAsync(final ApiCallback<GetTradeBlockEvolutionResponse> _callback) throws ApiException {
+    private okhttp3.Call getTradeBlockEvolutionAsync(final ApiCallback<GetTradeBlockEvolutionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTradeBlockEvolutionValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetTradeBlockEvolutionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTradeBlockEvolutionRequest {
+
+        private APIgetTradeBlockEvolutionRequest() {
+        }
+
+        /**
+         * Build call for getTradeBlockEvolution
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTradeBlockEvolutionCall(_callback);
+        }
+
+        /**
+         * Execute getTradeBlockEvolution request
+         * @return GetTradeBlockEvolutionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTradeBlockEvolutionResponse execute() throws ApiException {
+            ApiResponse<GetTradeBlockEvolutionResponse> localVarResp = getTradeBlockEvolutionWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTradeBlockEvolution request with HTTP info returned
+         * @return ApiResponse&lt;GetTradeBlockEvolutionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTradeBlockEvolutionResponse> executeWithHttpInfo() throws ApiException {
+            return getTradeBlockEvolutionWithHttpInfo();
+        }
+
+        /**
+         * Execute getTradeBlockEvolution request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTradeBlockEvolutionResponse> _callback) throws ApiException {
+            return getTradeBlockEvolutionAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getTradeBlockPost
-     * @param kind Filter to wants or offers. (optional)
-     * @param categorySlug Filter to a market category. (optional)
-     * @param brand Filter to posts with a product of this brand (case-insensitive). (optional)
-     * @param model Filter to posts with a product of this catalogue model (case-insensitive). (optional)
-     * @param q Search title + want text. (optional)
-     * @param limit  (optional, default to 40)
-     * @param offset  (optional, default to 0)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List your Trade Evolution unlocks — completed swaps that unlocked an evolved or set-master NFT you can mint by burning COSM.
+     * 
+     * @return APIgetTradeBlockEvolutionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1140,7 +1397,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTradeBlockPostCall(String kind, String categorySlug, String brand, String model, String q, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public APIgetTradeBlockEvolutionRequest getTradeBlockEvolution() {
+        return new APIgetTradeBlockEvolutionRequest();
+    }
+    private okhttp3.Call getTradeBlockPostCall(String kind, String categorySlug, String brand, String model, String q, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1223,103 +1483,191 @@ public class TradeBlockApi {
 
     }
 
-    /**
-     * Browse open Trade Block posts (wants + offers) on the Crossly Market.
-     * 
-     * @param kind Filter to wants or offers. (optional)
-     * @param categorySlug Filter to a market category. (optional)
-     * @param brand Filter to posts with a product of this brand (case-insensitive). (optional)
-     * @param model Filter to posts with a product of this catalogue model (case-insensitive). (optional)
-     * @param q Search title + want text. (optional)
-     * @param limit  (optional, default to 40)
-     * @param offset  (optional, default to 0)
-     * @return GetTradeBlockPostResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTradeBlockPostResponse getTradeBlockPost(String kind, String categorySlug, String brand, String model, String q, Integer limit, Integer offset) throws ApiException {
-        ApiResponse<GetTradeBlockPostResponse> localVarResp = getTradeBlockPostWithHttpInfo(kind, categorySlug, brand, model, q, limit, offset);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Browse open Trade Block posts (wants + offers) on the Crossly Market.
-     * 
-     * @param kind Filter to wants or offers. (optional)
-     * @param categorySlug Filter to a market category. (optional)
-     * @param brand Filter to posts with a product of this brand (case-insensitive). (optional)
-     * @param model Filter to posts with a product of this catalogue model (case-insensitive). (optional)
-     * @param q Search title + want text. (optional)
-     * @param limit  (optional, default to 40)
-     * @param offset  (optional, default to 0)
-     * @return ApiResponse&lt;GetTradeBlockPostResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTradeBlockPostResponse> getTradeBlockPostWithHttpInfo(String kind, String categorySlug, String brand, String model, String q, Integer limit, Integer offset) throws ApiException {
+    private ApiResponse<GetTradeBlockPostResponse> getTradeBlockPostWithHttpInfo(String kind, String categorySlug, String brand, String model, String q, Integer limit, Integer offset) throws ApiException {
         okhttp3.Call localVarCall = getTradeBlockPostValidateBeforeCall(kind, categorySlug, brand, model, q, limit, offset, null);
         Type localVarReturnType = new TypeToken<GetTradeBlockPostResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Browse open Trade Block posts (wants + offers) on the Crossly Market. (asynchronously)
-     * 
-     * @param kind Filter to wants or offers. (optional)
-     * @param categorySlug Filter to a market category. (optional)
-     * @param brand Filter to posts with a product of this brand (case-insensitive). (optional)
-     * @param model Filter to posts with a product of this catalogue model (case-insensitive). (optional)
-     * @param q Search title + want text. (optional)
-     * @param limit  (optional, default to 40)
-     * @param offset  (optional, default to 0)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTradeBlockPostAsync(String kind, String categorySlug, String brand, String model, String q, Integer limit, Integer offset, final ApiCallback<GetTradeBlockPostResponse> _callback) throws ApiException {
+    private okhttp3.Call getTradeBlockPostAsync(String kind, String categorySlug, String brand, String model, String q, Integer limit, Integer offset, final ApiCallback<GetTradeBlockPostResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTradeBlockPostValidateBeforeCall(kind, categorySlug, brand, model, q, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<GetTradeBlockPostResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTradeBlockPostRequest {
+        private String kind;
+        private String categorySlug;
+        private String brand;
+        private String model;
+        private String q;
+        private Integer limit;
+        private Integer offset;
+
+        private APIgetTradeBlockPostRequest() {
+        }
+
+        /**
+         * Set kind
+         * @param kind Filter to wants or offers. (optional)
+         * @return APIgetTradeBlockPostRequest
+         */
+        public APIgetTradeBlockPostRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Set categorySlug
+         * @param categorySlug Filter to a market category. (optional)
+         * @return APIgetTradeBlockPostRequest
+         */
+        public APIgetTradeBlockPostRequest categorySlug(String categorySlug) {
+            this.categorySlug = categorySlug;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Filter to posts with a product of this brand (case-insensitive). (optional)
+         * @return APIgetTradeBlockPostRequest
+         */
+        public APIgetTradeBlockPostRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set model
+         * @param model Filter to posts with a product of this catalogue model (case-insensitive). (optional)
+         * @return APIgetTradeBlockPostRequest
+         */
+        public APIgetTradeBlockPostRequest model(String model) {
+            this.model = model;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q Search title + want text. (optional)
+         * @return APIgetTradeBlockPostRequest
+         */
+        public APIgetTradeBlockPostRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 40)
+         * @return APIgetTradeBlockPostRequest
+         */
+        public APIgetTradeBlockPostRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set offset
+         * @param offset  (optional, default to 0)
+         * @return APIgetTradeBlockPostRequest
+         */
+        public APIgetTradeBlockPostRequest offset(Integer offset) {
+            this.offset = offset;
+            return this;
+        }
+
+        /**
+         * Build call for getTradeBlockPost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTradeBlockPostCall(kind, categorySlug, brand, model, q, limit, offset, _callback);
+        }
+
+        /**
+         * Execute getTradeBlockPost request
+         * @return GetTradeBlockPostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTradeBlockPostResponse execute() throws ApiException {
+            ApiResponse<GetTradeBlockPostResponse> localVarResp = getTradeBlockPostWithHttpInfo(kind, categorySlug, brand, model, q, limit, offset);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTradeBlockPost request with HTTP info returned
+         * @return ApiResponse&lt;GetTradeBlockPostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTradeBlockPostResponse> executeWithHttpInfo() throws ApiException {
+            return getTradeBlockPostWithHttpInfo(kind, categorySlug, brand, model, q, limit, offset);
+        }
+
+        /**
+         * Execute getTradeBlockPost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTradeBlockPostResponse> _callback) throws ApiException {
+            return getTradeBlockPostAsync(kind, categorySlug, brand, model, q, limit, offset, _callback);
+        }
+    }
+
     /**
-     * Build call for getTradeBlockPostById
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Browse open Trade Block posts (wants + offers) on the Crossly Market.
+     * 
+     * @return APIgetTradeBlockPostRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1332,7 +1680,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTradeBlockPostByIdCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetTradeBlockPostRequest getTradeBlockPost() {
+        return new APIgetTradeBlockPostRequest();
+    }
+    private okhttp3.Call getTradeBlockPostByIdCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1393,84 +1744,117 @@ public class TradeBlockApi {
 
     }
 
-    /**
-     * Get one Trade Block post with its items and open-offer count.
-     * 
-     * @param id  (required)
-     * @return GetTradeBlockPostByIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTradeBlockPostByIdResponse getTradeBlockPostById(String id) throws ApiException {
-        ApiResponse<GetTradeBlockPostByIdResponse> localVarResp = getTradeBlockPostByIdWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one Trade Block post with its items and open-offer count.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetTradeBlockPostByIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTradeBlockPostByIdResponse> getTradeBlockPostByIdWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetTradeBlockPostByIdResponse> getTradeBlockPostByIdWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getTradeBlockPostByIdValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetTradeBlockPostByIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one Trade Block post with its items and open-offer count. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTradeBlockPostByIdAsync(String id, final ApiCallback<GetTradeBlockPostByIdResponse> _callback) throws ApiException {
+    private okhttp3.Call getTradeBlockPostByIdAsync(String id, final ApiCallback<GetTradeBlockPostByIdResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTradeBlockPostByIdValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetTradeBlockPostByIdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTradeBlockPostByIdRequest {
+        private final String id;
+
+        private APIgetTradeBlockPostByIdRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTradeBlockPostById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTradeBlockPostByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute getTradeBlockPostById request
+         * @return GetTradeBlockPostByIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTradeBlockPostByIdResponse execute() throws ApiException {
+            ApiResponse<GetTradeBlockPostByIdResponse> localVarResp = getTradeBlockPostByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTradeBlockPostById request with HTTP info returned
+         * @return ApiResponse&lt;GetTradeBlockPostByIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTradeBlockPostByIdResponse> executeWithHttpInfo() throws ApiException {
+            return getTradeBlockPostByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTradeBlockPostById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTradeBlockPostByIdResponse> _callback) throws ApiException {
+            return getTradeBlockPostByIdAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getTradeBlockTrade
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get one Trade Block post with its items and open-offer count.
+     * 
+     * @param id  (required)
+     * @return APIgetTradeBlockPostByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1483,7 +1867,10 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTradeBlockTradeCall(final ApiCallback _callback) throws ApiException {
+    public APIgetTradeBlockPostByIdRequest getTradeBlockPostById(String id) {
+        return new APIgetTradeBlockPostByIdRequest(id);
+    }
+    private okhttp3.Call getTradeBlockTradeCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1538,57 +1925,114 @@ public class TradeBlockApi {
 
     }
 
-    /**
-     * List the trades you are a party to, newest first.
-     * 
-     * @return GetTradeBlockTradeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTradeBlockTradeResponse getTradeBlockTrade() throws ApiException {
-        ApiResponse<GetTradeBlockTradeResponse> localVarResp = getTradeBlockTradeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the trades you are a party to, newest first.
-     * 
-     * @return ApiResponse&lt;GetTradeBlockTradeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTradeBlockTradeResponse> getTradeBlockTradeWithHttpInfo() throws ApiException {
+    private ApiResponse<GetTradeBlockTradeResponse> getTradeBlockTradeWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getTradeBlockTradeValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetTradeBlockTradeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call getTradeBlockTradeAsync(final ApiCallback<GetTradeBlockTradeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTradeBlockTradeValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetTradeBlockTradeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTradeBlockTradeRequest {
+
+        private APIgetTradeBlockTradeRequest() {
+        }
+
+        /**
+         * Build call for getTradeBlockTrade
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTradeBlockTradeCall(_callback);
+        }
+
+        /**
+         * Execute getTradeBlockTrade request
+         * @return GetTradeBlockTradeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTradeBlockTradeResponse execute() throws ApiException {
+            ApiResponse<GetTradeBlockTradeResponse> localVarResp = getTradeBlockTradeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTradeBlockTrade request with HTTP info returned
+         * @return ApiResponse&lt;GetTradeBlockTradeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTradeBlockTradeResponse> executeWithHttpInfo() throws ApiException {
+            return getTradeBlockTradeWithHttpInfo();
+        }
+
+        /**
+         * Execute getTradeBlockTrade request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTradeBlockTradeResponse> _callback) throws ApiException {
+            return getTradeBlockTradeAsync(_callback);
+        }
+    }
+
     /**
-     * List the trades you are a party to, newest first. (asynchronously)
+     * List the trades you are a party to, newest first.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIgetTradeBlockTradeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1601,11 +2045,7 @@ public class TradeBlockApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTradeBlockTradeAsync(final ApiCallback<GetTradeBlockTradeResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = getTradeBlockTradeValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<GetTradeBlockTradeResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIgetTradeBlockTradeRequest getTradeBlockTrade() {
+        return new APIgetTradeBlockTradeRequest();
     }
 }

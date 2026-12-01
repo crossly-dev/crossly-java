@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,27 +27,75 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.common.BodyRequest;
+import net.crossly.model.common.CreateSaleBulkDeleteRequest;
+import net.crossly.model.storefront.CreateStorefrontConsignmentConsignorAgreementRequest;
+import net.crossly.model.storefront.CreateStorefrontConsignmentConsignorAgreementResponse;
+import net.crossly.model.storefront.CreateStorefrontConsignmentConsignorPayoutRequest;
+import net.crossly.model.storefront.CreateStorefrontConsignmentConsignorPayoutResponse;
+import net.crossly.model.storefront.CreateStorefrontConsignmentConsignorRequest;
+import net.crossly.model.storefront.CreateStorefrontConsignmentConsignorResponse;
+import net.crossly.model.storefront.CreateStorefrontConsignmentIntakeAcceptRequest;
+import net.crossly.model.storefront.CreateStorefrontConsignmentIntakeAcceptResponse;
+import net.crossly.model.storefront.CreateStorefrontConsignmentIntakeDeclineRequest;
+import net.crossly.model.storefront.CreateStorefrontConsignmentIntakeDeclineResponse;
+import net.crossly.model.storefront.CreateStorefrontConsignmentItemResolveRequest;
+import net.crossly.model.storefront.CreateStorefrontConsignmentItemResolveResponse;
+import net.crossly.model.storefront.CreateStorefrontHighlightItemRequest;
+import net.crossly.model.storefront.CreateStorefrontHighlightRequest;
 import net.crossly.model.storefront.CreateStorefrontHighlightResponse;
 import net.crossly.model.storefront.CreateStorefrontProfileSuggestShelveResponse;
+import net.crossly.model.storefront.CreateStorefrontReviewImportRequest;
+import net.crossly.model.storefront.CreateStorefrontReviewImportResponse;
+import net.crossly.model.storefront.CreateStorefrontReviewSuggestReplyRequest;
+import net.crossly.model.storefront.CreateStorefrontReviewSuggestReplyResponse;
+import net.crossly.model.storefront.CreateStorefrontSectionRequest;
+import net.crossly.model.storefront.CreateStorefrontSitePostRequest;
 import net.crossly.model.storefront.CreateStorefrontSitePreviewResponse;
 import net.crossly.model.storefront.CreateStorefrontSiteResolveResponse;
 import net.crossly.model.storefront.CreateStorefrontSiteSuggestResponse;
-import net.crossly.model.common.DeleteStoryResponse;
+import net.crossly.model.storefront.CreateStorefrontTradeSitePublishRequest;
+import net.crossly.model.storefront.CreateStorefrontTradeSiteResolveRequest;
+import net.crossly.model.storefront.CreateStorefrontTradeSiteStarterRequest;
+import net.crossly.model.live.DeleteLiveClipResponse;
+import net.crossly.model.story.DeleteStoryResponse;
+import net.crossly.model.common.EnabledRequest;
 import net.crossly.model.common.Error;
+import net.crossly.model.storefront.GetStorefrontConsignmentConsignorResponse;
+import net.crossly.model.storefront.GetStorefrontConsignmentConsignorStatementResponse;
+import net.crossly.model.storefront.GetStorefrontConsignmentNeedsYouResponse;
+import net.crossly.model.storefront.GetStorefrontConsignmentSettingResponse;
 import net.crossly.model.storefront.GetStorefrontMerchResponse;
 import net.crossly.model.storefront.GetStorefrontProfileResponse;
 import net.crossly.model.storefront.GetStorefrontResponse;
+import net.crossly.model.storefront.GetStorefrontReviewSummaryResponse;
 import net.crossly.model.storefront.GetStorefrontShippingResponse;
+import net.crossly.model.storefront.ListStorefrontConsignmentConsignorsResponse;
+import net.crossly.model.storefront.ListStorefrontConsignmentIntakesResponse;
 import net.crossly.model.storefront.ListStorefrontHighlightsResponse;
+import net.crossly.model.storefront.ListStorefrontReviewsResponse;
+import net.crossly.model.storefront.ListStorefrontSitePostsResponse;
 import net.crossly.model.storefront.ListStorefrontSiteVersionsResponse;
 import net.crossly.model.storefront.ListStorefrontStoryArchiveResponse;
+import net.crossly.model.vault.ListVaultMarketSupplyDeclaredValuesItem;
 import net.crossly.model.common.StorefrontHighlightResponse;
 import net.crossly.model.common.StorefrontResponse2;
 import net.crossly.model.common.StorefrontResponse3;
 import net.crossly.model.common.StorefrontResponse4;
 import net.crossly.model.common.StorefrontSectionResponse;
-import net.crossly.model.group.UpdateGroupBuyResponse;
+import net.crossly.model.common.StorefrontSitePostResponse;
+import net.crossly.model.storefront.UpdateStorefrontConsignmentConsignorRequest;
+import net.crossly.model.storefront.UpdateStorefrontConsignmentSettingRequest;
+import net.crossly.model.storefront.UpdateStorefrontHighlightRequest;
 import net.crossly.model.storefront.UpdateStorefrontProfileResponse;
+import net.crossly.model.storefront.UpdateStorefrontRequest;
+import net.crossly.model.storefront.UpdateStorefrontReviewRequest;
+import net.crossly.model.storefront.UpdateStorefrontReviewResponse;
+import net.crossly.model.storefront.UpdateStorefrontSectionRequest;
+import net.crossly.model.storefront.UpdateStorefrontShippingRequest;
+import net.crossly.model.storefront.UpdateStorefrontTradeSiteDraftRequest;
+import net.crossly.model.storefront.UpdateStorefrontTradeSiteGatingRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -92,24 +140,7 @@ public class StorefrontApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createStorefrontHighlight
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontHighlightCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStorefrontConsignmentConsignorCall(CreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -124,7 +155,1384 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createStorefrontConsignmentConsignorRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontConsignmentConsignorValidateBeforeCall(CreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignorRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorCall(createStorefrontConsignmentConsignorRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontConsignmentConsignorResponse> createStorefrontConsignmentConsignorWithHttpInfo(CreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignorRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorValidateBeforeCall(createStorefrontConsignmentConsignorRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontConsignmentConsignorAsync(CreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignorRequest, final ApiCallback<CreateStorefrontConsignmentConsignorResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorValidateBeforeCall(createStorefrontConsignmentConsignorRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontConsignmentConsignorRequest {
+        private CreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignorRequest;
+
+        private APIcreateStorefrontConsignmentConsignorRequest() {
+        }
+
+        /**
+         * Set createStorefrontConsignmentConsignorRequest
+         * @param createStorefrontConsignmentConsignorRequest  (optional)
+         * @return APIcreateStorefrontConsignmentConsignorRequest
+         */
+        public APIcreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignorRequest(CreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignorRequest) {
+            this.createStorefrontConsignmentConsignorRequest = createStorefrontConsignmentConsignorRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontConsignmentConsignor
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorCall(createStorefrontConsignmentConsignorRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignor request
+         * @return CreateStorefrontConsignmentConsignorResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontConsignmentConsignorResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontConsignmentConsignorResponse> localVarResp = createStorefrontConsignmentConsignorWithHttpInfo(createStorefrontConsignmentConsignorRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignor request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontConsignmentConsignorResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontConsignmentConsignorResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontConsignmentConsignorWithHttpInfo(createStorefrontConsignmentConsignorRequest);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignor request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontConsignmentConsignorResponse> _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorAsync(createStorefrontConsignmentConsignorRequest, _callback);
+        }
+    }
+
+    /**
+     * Add a consignor and their first agreement (the store’s default terms unless &#x60;agreement&#x60; is sent). A Stripe Connect payout method needs their &#x60;stripeAccountId&#x60;.
+     * 
+     * @return APIcreateStorefrontConsignmentConsignorRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontConsignmentConsignorRequest createStorefrontConsignmentConsignor() {
+        return new APIcreateStorefrontConsignmentConsignorRequest();
+    }
+    private okhttp3.Call createStorefrontConsignmentConsignorAgreementCall(String id, CreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreementRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontConsignmentConsignorAgreementRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors/{id}/agreements"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontConsignmentConsignorAgreementValidateBeforeCall(String id, CreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreementRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontConsignmentConsignorAgreement(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorAgreementCall(id, createStorefrontConsignmentConsignorAgreementRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontConsignmentConsignorAgreementResponse> createStorefrontConsignmentConsignorAgreementWithHttpInfo(String id, CreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreementRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorAgreementValidateBeforeCall(id, createStorefrontConsignmentConsignorAgreementRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorAgreementResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontConsignmentConsignorAgreementAsync(String id, CreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreementRequest, final ApiCallback<CreateStorefrontConsignmentConsignorAgreementResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorAgreementValidateBeforeCall(id, createStorefrontConsignmentConsignorAgreementRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorAgreementResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontConsignmentConsignorAgreementRequest {
+        private final String id;
+        private CreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreementRequest;
+
+        private APIcreateStorefrontConsignmentConsignorAgreementRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontConsignmentConsignorAgreementRequest
+         * @param createStorefrontConsignmentConsignorAgreementRequest  (optional)
+         * @return APIcreateStorefrontConsignmentConsignorAgreementRequest
+         */
+        public APIcreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreementRequest(CreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreementRequest) {
+            this.createStorefrontConsignmentConsignorAgreementRequest = createStorefrontConsignmentConsignorAgreementRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontConsignmentConsignorAgreement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorAgreementCall(id, createStorefrontConsignmentConsignorAgreementRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorAgreement request
+         * @return CreateStorefrontConsignmentConsignorAgreementResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontConsignmentConsignorAgreementResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontConsignmentConsignorAgreementResponse> localVarResp = createStorefrontConsignmentConsignorAgreementWithHttpInfo(id, createStorefrontConsignmentConsignorAgreementRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorAgreement request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontConsignmentConsignorAgreementResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontConsignmentConsignorAgreementResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontConsignmentConsignorAgreementWithHttpInfo(id, createStorefrontConsignmentConsignorAgreementRequest);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorAgreement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontConsignmentConsignorAgreementResponse> _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorAgreementAsync(id, createStorefrontConsignmentConsignorAgreementRequest, _callback);
+        }
+    }
+
+    /**
+     * A new agreement for a consignor (new terms, or their signature: &#x60;signed&#x60; + &#x60;signatureName&#x60;). Items taken in from now on use it; items already in keep the split they came in on.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontConsignmentConsignorAgreementRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontConsignmentConsignorAgreementRequest createStorefrontConsignmentConsignorAgreement(String id) {
+        return new APIcreateStorefrontConsignmentConsignorAgreementRequest(id);
+    }
+    private okhttp3.Call createStorefrontConsignmentConsignorItemCall(String id, ListVaultMarketSupplyDeclaredValuesItem listVaultMarketSupplyDeclaredValuesItem, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = listVaultMarketSupplyDeclaredValuesItem;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors/{id}/items"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontConsignmentConsignorItemValidateBeforeCall(String id, ListVaultMarketSupplyDeclaredValuesItem listVaultMarketSupplyDeclaredValuesItem, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontConsignmentConsignorItem(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorItemCall(id, listVaultMarketSupplyDeclaredValuesItem, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteLiveClipResponse> createStorefrontConsignmentConsignorItemWithHttpInfo(String id, ListVaultMarketSupplyDeclaredValuesItem listVaultMarketSupplyDeclaredValuesItem) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorItemValidateBeforeCall(id, listVaultMarketSupplyDeclaredValuesItem, null);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontConsignmentConsignorItemAsync(String id, ListVaultMarketSupplyDeclaredValuesItem listVaultMarketSupplyDeclaredValuesItem, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorItemValidateBeforeCall(id, listVaultMarketSupplyDeclaredValuesItem, _callback);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontConsignmentConsignorItemRequest {
+        private final String id;
+        private ListVaultMarketSupplyDeclaredValuesItem listVaultMarketSupplyDeclaredValuesItem;
+
+        private APIcreateStorefrontConsignmentConsignorItemRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set listVaultMarketSupplyDeclaredValuesItem
+         * @param listVaultMarketSupplyDeclaredValuesItem  (optional)
+         * @return APIcreateStorefrontConsignmentConsignorItemRequest
+         */
+        public APIcreateStorefrontConsignmentConsignorItemRequest listVaultMarketSupplyDeclaredValuesItem(ListVaultMarketSupplyDeclaredValuesItem listVaultMarketSupplyDeclaredValuesItem) {
+            this.listVaultMarketSupplyDeclaredValuesItem = listVaultMarketSupplyDeclaredValuesItem;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontConsignmentConsignorItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorItemCall(id, listVaultMarketSupplyDeclaredValuesItem, _callback);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorItem request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = createStorefrontConsignmentConsignorItemWithHttpInfo(id, listVaultMarketSupplyDeclaredValuesItem);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorItem request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontConsignmentConsignorItemWithHttpInfo(id, listVaultMarketSupplyDeclaredValuesItem);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorItemAsync(id, listVaultMarketSupplyDeclaredValuesItem, _callback);
+        }
+    }
+
+    /**
+     * Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontConsignmentConsignorItemRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontConsignmentConsignorItemRequest createStorefrontConsignmentConsignorItem(String id) {
+        return new APIcreateStorefrontConsignmentConsignorItemRequest(id);
+    }
+    private okhttp3.Call createStorefrontConsignmentConsignorPayoutCall(String id, CreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayoutRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontConsignmentConsignorPayoutRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors/{id}/payouts"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontConsignmentConsignorPayoutValidateBeforeCall(String id, CreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayoutRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontConsignmentConsignorPayout(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorPayoutCall(id, createStorefrontConsignmentConsignorPayoutRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontConsignmentConsignorPayoutResponse> createStorefrontConsignmentConsignorPayoutWithHttpInfo(String id, CreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayoutRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorPayoutValidateBeforeCall(id, createStorefrontConsignmentConsignorPayoutRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorPayoutResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontConsignmentConsignorPayoutAsync(String id, CreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayoutRequest, final ApiCallback<CreateStorefrontConsignmentConsignorPayoutResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentConsignorPayoutValidateBeforeCall(id, createStorefrontConsignmentConsignorPayoutRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorPayoutResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontConsignmentConsignorPayoutRequest {
+        private final String id;
+        private CreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayoutRequest;
+
+        private APIcreateStorefrontConsignmentConsignorPayoutRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontConsignmentConsignorPayoutRequest
+         * @param createStorefrontConsignmentConsignorPayoutRequest  (optional)
+         * @return APIcreateStorefrontConsignmentConsignorPayoutRequest
+         */
+        public APIcreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayoutRequest(CreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayoutRequest) {
+            this.createStorefrontConsignmentConsignorPayoutRequest = createStorefrontConsignmentConsignorPayoutRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontConsignmentConsignorPayout
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorPayoutCall(id, createStorefrontConsignmentConsignorPayoutRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorPayout request
+         * @return CreateStorefrontConsignmentConsignorPayoutResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontConsignmentConsignorPayoutResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontConsignmentConsignorPayoutResponse> localVarResp = createStorefrontConsignmentConsignorPayoutWithHttpInfo(id, createStorefrontConsignmentConsignorPayoutRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorPayout request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontConsignmentConsignorPayoutResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontConsignmentConsignorPayoutResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontConsignmentConsignorPayoutWithHttpInfo(id, createStorefrontConsignmentConsignorPayoutRequest);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentConsignorPayout request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontConsignmentConsignorPayoutResponse> _callback) throws ApiException {
+            return createStorefrontConsignmentConsignorPayoutAsync(id, createStorefrontConsignmentConsignorPayoutRequest, _callback);
+        }
+    }
+
+    /**
+     * Mark money paid to a consignor (&#x60;amountCents&#x60;, at most what is owed). &#x60;method&#x60; manual (default) or stripe_connect_transfer with the &#x60;stripeTransferId&#x60; you made.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontConsignmentConsignorPayoutRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontConsignmentConsignorPayoutRequest createStorefrontConsignmentConsignorPayout(String id) {
+        return new APIcreateStorefrontConsignmentConsignorPayoutRequest(id);
+    }
+    private okhttp3.Call createStorefrontConsignmentIntakeAcceptCall(String id, CreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAcceptRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontConsignmentIntakeAcceptRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/intakes/{id}/accept"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontConsignmentIntakeAcceptValidateBeforeCall(String id, CreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAcceptRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontConsignmentIntakeAccept(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentIntakeAcceptCall(id, createStorefrontConsignmentIntakeAcceptRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontConsignmentIntakeAcceptResponse> createStorefrontConsignmentIntakeAcceptWithHttpInfo(String id, CreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAcceptRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontConsignmentIntakeAcceptValidateBeforeCall(id, createStorefrontConsignmentIntakeAcceptRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentIntakeAcceptResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontConsignmentIntakeAcceptAsync(String id, CreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAcceptRequest, final ApiCallback<CreateStorefrontConsignmentIntakeAcceptResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentIntakeAcceptValidateBeforeCall(id, createStorefrontConsignmentIntakeAcceptRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentIntakeAcceptResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontConsignmentIntakeAcceptRequest {
+        private final String id;
+        private CreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAcceptRequest;
+
+        private APIcreateStorefrontConsignmentIntakeAcceptRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontConsignmentIntakeAcceptRequest
+         * @param createStorefrontConsignmentIntakeAcceptRequest  (optional)
+         * @return APIcreateStorefrontConsignmentIntakeAcceptRequest
+         */
+        public APIcreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAcceptRequest(CreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAcceptRequest) {
+            this.createStorefrontConsignmentIntakeAcceptRequest = createStorefrontConsignmentIntakeAcceptRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontConsignmentIntakeAccept
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontConsignmentIntakeAcceptCall(id, createStorefrontConsignmentIntakeAcceptRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentIntakeAccept request
+         * @return CreateStorefrontConsignmentIntakeAcceptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontConsignmentIntakeAcceptResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontConsignmentIntakeAcceptResponse> localVarResp = createStorefrontConsignmentIntakeAcceptWithHttpInfo(id, createStorefrontConsignmentIntakeAcceptRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontConsignmentIntakeAccept request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontConsignmentIntakeAcceptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontConsignmentIntakeAcceptResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontConsignmentIntakeAcceptWithHttpInfo(id, createStorefrontConsignmentIntakeAcceptRequest);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentIntakeAccept request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontConsignmentIntakeAcceptResponse> _callback) throws ApiException {
+            return createStorefrontConsignmentIntakeAcceptAsync(id, createStorefrontConsignmentIntakeAcceptRequest, _callback);
+        }
+    }
+
+    /**
+     * Accept a lot into inventory: one item per &#x60;items&#x60; entry (else &#x60;itemCount&#x60; items from the description), for &#x60;consignorId&#x60; or a new consignor from the sender. Items with photos get a Magic List AI draft (&#x60;magicDraft&#x60;, default true); nothing is published.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontConsignmentIntakeAcceptRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontConsignmentIntakeAcceptRequest createStorefrontConsignmentIntakeAccept(String id) {
+        return new APIcreateStorefrontConsignmentIntakeAcceptRequest(id);
+    }
+    private okhttp3.Call createStorefrontConsignmentIntakeDeclineCall(String id, CreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDeclineRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontConsignmentIntakeDeclineRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/intakes/{id}/decline"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontConsignmentIntakeDeclineValidateBeforeCall(String id, CreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDeclineRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontConsignmentIntakeDecline(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentIntakeDeclineCall(id, createStorefrontConsignmentIntakeDeclineRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontConsignmentIntakeDeclineResponse> createStorefrontConsignmentIntakeDeclineWithHttpInfo(String id, CreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDeclineRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontConsignmentIntakeDeclineValidateBeforeCall(id, createStorefrontConsignmentIntakeDeclineRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentIntakeDeclineResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontConsignmentIntakeDeclineAsync(String id, CreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDeclineRequest, final ApiCallback<CreateStorefrontConsignmentIntakeDeclineResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentIntakeDeclineValidateBeforeCall(id, createStorefrontConsignmentIntakeDeclineRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentIntakeDeclineResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontConsignmentIntakeDeclineRequest {
+        private final String id;
+        private CreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDeclineRequest;
+
+        private APIcreateStorefrontConsignmentIntakeDeclineRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontConsignmentIntakeDeclineRequest
+         * @param createStorefrontConsignmentIntakeDeclineRequest  (optional)
+         * @return APIcreateStorefrontConsignmentIntakeDeclineRequest
+         */
+        public APIcreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDeclineRequest(CreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDeclineRequest) {
+            this.createStorefrontConsignmentIntakeDeclineRequest = createStorefrontConsignmentIntakeDeclineRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontConsignmentIntakeDecline
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontConsignmentIntakeDeclineCall(id, createStorefrontConsignmentIntakeDeclineRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentIntakeDecline request
+         * @return CreateStorefrontConsignmentIntakeDeclineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontConsignmentIntakeDeclineResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontConsignmentIntakeDeclineResponse> localVarResp = createStorefrontConsignmentIntakeDeclineWithHttpInfo(id, createStorefrontConsignmentIntakeDeclineRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontConsignmentIntakeDecline request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontConsignmentIntakeDeclineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontConsignmentIntakeDeclineResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontConsignmentIntakeDeclineWithHttpInfo(id, createStorefrontConsignmentIntakeDeclineRequest);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentIntakeDecline request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontConsignmentIntakeDeclineResponse> _callback) throws ApiException {
+            return createStorefrontConsignmentIntakeDeclineAsync(id, createStorefrontConsignmentIntakeDeclineRequest, _callback);
+        }
+    }
+
+    /**
+     * Decline a lot, with an optional &#x60;reason&#x60;.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontConsignmentIntakeDeclineRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontConsignmentIntakeDeclineRequest createStorefrontConsignmentIntakeDecline(String id) {
+        return new APIcreateStorefrontConsignmentIntakeDeclineRequest(id);
+    }
+    private okhttp3.Call createStorefrontConsignmentItemResolveCall(String id, CreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolveRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontConsignmentItemResolveRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/items/{id}/resolve"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontConsignmentItemResolveValidateBeforeCall(String id, CreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolveRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontConsignmentItemResolve(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentItemResolveCall(id, createStorefrontConsignmentItemResolveRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontConsignmentItemResolveResponse> createStorefrontConsignmentItemResolveWithHttpInfo(String id, CreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontConsignmentItemResolveValidateBeforeCall(id, createStorefrontConsignmentItemResolveRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentItemResolveResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontConsignmentItemResolveAsync(String id, CreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolveRequest, final ApiCallback<CreateStorefrontConsignmentItemResolveResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontConsignmentItemResolveValidateBeforeCall(id, createStorefrontConsignmentItemResolveRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentItemResolveResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontConsignmentItemResolveRequest {
+        private final String id;
+        private CreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolveRequest;
+
+        private APIcreateStorefrontConsignmentItemResolveRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontConsignmentItemResolveRequest
+         * @param createStorefrontConsignmentItemResolveRequest  (optional)
+         * @return APIcreateStorefrontConsignmentItemResolveRequest
+         */
+        public APIcreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolveRequest(CreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolveRequest) {
+            this.createStorefrontConsignmentItemResolveRequest = createStorefrontConsignmentItemResolveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontConsignmentItemResolve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontConsignmentItemResolveCall(id, createStorefrontConsignmentItemResolveRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentItemResolve request
+         * @return CreateStorefrontConsignmentItemResolveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontConsignmentItemResolveResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontConsignmentItemResolveResponse> localVarResp = createStorefrontConsignmentItemResolveWithHttpInfo(id, createStorefrontConsignmentItemResolveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontConsignmentItemResolve request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontConsignmentItemResolveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontConsignmentItemResolveResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontConsignmentItemResolveWithHttpInfo(id, createStorefrontConsignmentItemResolveRequest);
+        }
+
+        /**
+         * Execute createStorefrontConsignmentItemResolve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontConsignmentItemResolveResponse> _callback) throws ApiException {
+            return createStorefrontConsignmentItemResolveAsync(id, createStorefrontConsignmentItemResolveRequest, _callback);
+        }
+    }
+
+    /**
+     * Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontConsignmentItemResolveRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontConsignmentItemResolveRequest createStorefrontConsignmentItemResolve(String id) {
+        return new APIcreateStorefrontConsignmentItemResolveRequest(id);
+    }
+    private okhttp3.Call createStorefrontHighlightCall(CreateStorefrontHighlightRequest createStorefrontHighlightRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontHighlightRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/highlights";
@@ -144,7 +1552,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -156,90 +1564,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createStorefrontHighlightValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStorefrontHighlightValidateBeforeCall(CreateStorefrontHighlightRequest createStorefrontHighlightRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createStorefrontHighlightCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontHighlightCall(createStorefrontHighlightRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
-     * 
-     * @return CreateStorefrontHighlightResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStorefrontHighlightResponse createStorefrontHighlight() throws ApiException {
-        ApiResponse<CreateStorefrontHighlightResponse> localVarResp = createStorefrontHighlightWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
-     * 
-     * @return ApiResponse&lt;CreateStorefrontHighlightResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStorefrontHighlightResponse> createStorefrontHighlightWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createStorefrontHighlightValidateBeforeCall(null);
+    private ApiResponse<CreateStorefrontHighlightResponse> createStorefrontHighlightWithHttpInfo(CreateStorefrontHighlightRequest createStorefrontHighlightRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontHighlightValidateBeforeCall(createStorefrontHighlightRequest, null);
         Type localVarReturnType = new TypeToken<CreateStorefrontHighlightResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontHighlightAsync(final ApiCallback<CreateStorefrontHighlightResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontHighlightAsync(CreateStorefrontHighlightRequest createStorefrontHighlightRequest, final ApiCallback<CreateStorefrontHighlightResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createStorefrontHighlightValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontHighlightValidateBeforeCall(createStorefrontHighlightRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateStorefrontHighlightResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontHighlightRequest {
+        private CreateStorefrontHighlightRequest createStorefrontHighlightRequest;
+
+        private APIcreateStorefrontHighlightRequest() {
+        }
+
+        /**
+         * Set createStorefrontHighlightRequest
+         * @param createStorefrontHighlightRequest  (optional)
+         * @return APIcreateStorefrontHighlightRequest
+         */
+        public APIcreateStorefrontHighlightRequest createStorefrontHighlightRequest(CreateStorefrontHighlightRequest createStorefrontHighlightRequest) {
+            this.createStorefrontHighlightRequest = createStorefrontHighlightRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontHighlight
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontHighlightCall(createStorefrontHighlightRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontHighlight request
+         * @return CreateStorefrontHighlightResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontHighlightResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontHighlightResponse> localVarResp = createStorefrontHighlightWithHttpInfo(createStorefrontHighlightRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontHighlight request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontHighlightResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontHighlightResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontHighlightWithHttpInfo(createStorefrontHighlightRequest);
+        }
+
+        /**
+         * Execute createStorefrontHighlight request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontHighlightResponse> _callback) throws ApiException {
+            return createStorefrontHighlightAsync(createStorefrontHighlightRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontHighlightItem
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
+     * 
+     * @return APIcreateStorefrontHighlightRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -252,7 +1703,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontHighlightItemCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontHighlightRequest createStorefrontHighlight() {
+        return new APIcreateStorefrontHighlightRequest();
+    }
+    private okhttp3.Call createStorefrontHighlightItemCall(String id, CreateStorefrontHighlightItemRequest createStorefrontHighlightItemRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -267,7 +1721,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createStorefrontHighlightItemRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/highlights/{id}/items"
@@ -288,7 +1742,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -300,7 +1754,7 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createStorefrontHighlightItemValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStorefrontHighlightItemValidateBeforeCall(String id, CreateStorefrontHighlightItemRequest createStorefrontHighlightItemRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -308,89 +1762,133 @@ public class StorefrontApi {
         }
         
 
-        okhttp3.Call localVarCall = createStorefrontHighlightItemCall(id, _callback);
+        okhttp3.Call localVarCall = createStorefrontHighlightItemCall(id, createStorefrontHighlightItemRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
-     * 
-     * @param id  (required)
-     * @return StorefrontHighlightResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontHighlightResponse createStorefrontHighlightItem(String id) throws ApiException {
-        ApiResponse<StorefrontHighlightResponse> localVarResp = createStorefrontHighlightItemWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontHighlightResponse> createStorefrontHighlightItemWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createStorefrontHighlightItemValidateBeforeCall(id, null);
+    private ApiResponse<StorefrontHighlightResponse> createStorefrontHighlightItemWithHttpInfo(String id, CreateStorefrontHighlightItemRequest createStorefrontHighlightItemRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontHighlightItemValidateBeforeCall(id, createStorefrontHighlightItemRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontHighlightItemAsync(String id, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontHighlightItemAsync(String id, CreateStorefrontHighlightItemRequest createStorefrontHighlightItemRequest, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createStorefrontHighlightItemValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createStorefrontHighlightItemValidateBeforeCall(id, createStorefrontHighlightItemRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontHighlightItemRequest {
+        private final String id;
+        private CreateStorefrontHighlightItemRequest createStorefrontHighlightItemRequest;
+
+        private APIcreateStorefrontHighlightItemRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontHighlightItemRequest
+         * @param createStorefrontHighlightItemRequest  (optional)
+         * @return APIcreateStorefrontHighlightItemRequest
+         */
+        public APIcreateStorefrontHighlightItemRequest createStorefrontHighlightItemRequest(CreateStorefrontHighlightItemRequest createStorefrontHighlightItemRequest) {
+            this.createStorefrontHighlightItemRequest = createStorefrontHighlightItemRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontHighlightItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontHighlightItemCall(id, createStorefrontHighlightItemRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontHighlightItem request
+         * @return StorefrontHighlightResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontHighlightResponse execute() throws ApiException {
+            ApiResponse<StorefrontHighlightResponse> localVarResp = createStorefrontHighlightItemWithHttpInfo(id, createStorefrontHighlightItemRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontHighlightItem request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontHighlightResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontHighlightItemWithHttpInfo(id, createStorefrontHighlightItemRequest);
+        }
+
+        /**
+         * Execute createStorefrontHighlightItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+            return createStorefrontHighlightItemAsync(id, createStorefrontHighlightItemRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontProfileSuggestShelve
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontHighlightItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -403,7 +1901,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontProfileSuggestShelveCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontHighlightItemRequest createStorefrontHighlightItem(String id) {
+        return new APIcreateStorefrontHighlightItemRequest(id);
+    }
+    private okhttp3.Call createStorefrontProfileSuggestShelveCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -458,81 +1959,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Profile shelves proposed from your top tags and categories (not saved).
-     * 
-     * @return CreateStorefrontProfileSuggestShelveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStorefrontProfileSuggestShelveResponse createStorefrontProfileSuggestShelve() throws ApiException {
-        ApiResponse<CreateStorefrontProfileSuggestShelveResponse> localVarResp = createStorefrontProfileSuggestShelveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Profile shelves proposed from your top tags and categories (not saved).
-     * 
-     * @return ApiResponse&lt;CreateStorefrontProfileSuggestShelveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStorefrontProfileSuggestShelveResponse> createStorefrontProfileSuggestShelveWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateStorefrontProfileSuggestShelveResponse> createStorefrontProfileSuggestShelveWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStorefrontProfileSuggestShelveValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateStorefrontProfileSuggestShelveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Profile shelves proposed from your top tags and categories (not saved). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontProfileSuggestShelveAsync(final ApiCallback<CreateStorefrontProfileSuggestShelveResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontProfileSuggestShelveAsync(final ApiCallback<CreateStorefrontProfileSuggestShelveResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontProfileSuggestShelveValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateStorefrontProfileSuggestShelveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontProfileSuggestShelveRequest {
+
+        private APIcreateStorefrontProfileSuggestShelveRequest() {
+        }
+
+        /**
+         * Build call for createStorefrontProfileSuggestShelve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontProfileSuggestShelveCall(_callback);
+        }
+
+        /**
+         * Execute createStorefrontProfileSuggestShelve request
+         * @return CreateStorefrontProfileSuggestShelveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontProfileSuggestShelveResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontProfileSuggestShelveResponse> localVarResp = createStorefrontProfileSuggestShelveWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontProfileSuggestShelve request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontProfileSuggestShelveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontProfileSuggestShelveResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontProfileSuggestShelveWithHttpInfo();
+        }
+
+        /**
+         * Execute createStorefrontProfileSuggestShelve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontProfileSuggestShelveResponse> _callback) throws ApiException {
+            return createStorefrontProfileSuggestShelveAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontSection
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Profile shelves proposed from your top tags and categories (not saved).
+     * 
+     * @return APIcreateStorefrontProfileSuggestShelveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -545,7 +2079,973 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontSectionCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontProfileSuggestShelveRequest createStorefrontProfileSuggestShelve() {
+        return new APIcreateStorefrontProfileSuggestShelveRequest();
+    }
+    private okhttp3.Call createStorefrontReviewImportCall(CreateStorefrontReviewImportRequest createStorefrontReviewImportRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontReviewImportRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/reviews/import";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontReviewImportValidateBeforeCall(CreateStorefrontReviewImportRequest createStorefrontReviewImportRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createStorefrontReviewImportCall(createStorefrontReviewImportRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontReviewImportResponse> createStorefrontReviewImportWithHttpInfo(CreateStorefrontReviewImportRequest createStorefrontReviewImportRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontReviewImportValidateBeforeCall(createStorefrontReviewImportRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontReviewImportResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontReviewImportAsync(CreateStorefrontReviewImportRequest createStorefrontReviewImportRequest, final ApiCallback<CreateStorefrontReviewImportResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontReviewImportValidateBeforeCall(createStorefrontReviewImportRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontReviewImportResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontReviewImportRequest {
+        private CreateStorefrontReviewImportRequest createStorefrontReviewImportRequest;
+
+        private APIcreateStorefrontReviewImportRequest() {
+        }
+
+        /**
+         * Set createStorefrontReviewImportRequest
+         * @param createStorefrontReviewImportRequest  (optional)
+         * @return APIcreateStorefrontReviewImportRequest
+         */
+        public APIcreateStorefrontReviewImportRequest createStorefrontReviewImportRequest(CreateStorefrontReviewImportRequest createStorefrontReviewImportRequest) {
+            this.createStorefrontReviewImportRequest = createStorefrontReviewImportRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontReviewImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontReviewImportCall(createStorefrontReviewImportRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontReviewImport request
+         * @return CreateStorefrontReviewImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontReviewImportResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontReviewImportResponse> localVarResp = createStorefrontReviewImportWithHttpInfo(createStorefrontReviewImportRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontReviewImport request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontReviewImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontReviewImportResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontReviewImportWithHttpInfo(createStorefrontReviewImportRequest);
+        }
+
+        /**
+         * Execute createStorefrontReviewImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontReviewImportResponse> _callback) throws ApiException {
+            return createStorefrontReviewImportAsync(createStorefrontReviewImportRequest, _callback);
+        }
+    }
+
+    /**
+     * Copy new feedback from eBay and Etsy now (or just &#x60;platform&#x60;). Each result says how many were added and updated, or why it did not run (not connected, already running).
+     * 
+     * @return APIcreateStorefrontReviewImportRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontReviewImportRequest createStorefrontReviewImport() {
+        return new APIcreateStorefrontReviewImportRequest();
+    }
+    private okhttp3.Call createStorefrontReviewReplyCall(String id, BodyRequest bodyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = bodyRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/reviews/{id}/reply"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontReviewReplyValidateBeforeCall(String id, BodyRequest bodyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontReviewReply(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontReviewReplyCall(id, bodyRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateStorefrontReviewResponse> createStorefrontReviewReplyWithHttpInfo(String id, BodyRequest bodyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontReviewReplyValidateBeforeCall(id, bodyRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateStorefrontReviewResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontReviewReplyAsync(String id, BodyRequest bodyRequest, final ApiCallback<UpdateStorefrontReviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontReviewReplyValidateBeforeCall(id, bodyRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateStorefrontReviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontReviewReplyRequest {
+        private final String id;
+        private BodyRequest bodyRequest;
+
+        private APIcreateStorefrontReviewReplyRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set bodyRequest
+         * @param bodyRequest  (optional)
+         * @return APIcreateStorefrontReviewReplyRequest
+         */
+        public APIcreateStorefrontReviewReplyRequest bodyRequest(BodyRequest bodyRequest) {
+            this.bodyRequest = bodyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontReviewReply
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontReviewReplyCall(id, bodyRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontReviewReply request
+         * @return UpdateStorefrontReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateStorefrontReviewResponse execute() throws ApiException {
+            ApiResponse<UpdateStorefrontReviewResponse> localVarResp = createStorefrontReviewReplyWithHttpInfo(id, bodyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontReviewReply request with HTTP info returned
+         * @return ApiResponse&lt;UpdateStorefrontReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateStorefrontReviewResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontReviewReplyWithHttpInfo(id, bodyRequest);
+        }
+
+        /**
+         * Execute createStorefrontReviewReply request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateStorefrontReviewResponse> _callback) throws ApiException {
+            return createStorefrontReviewReplyAsync(id, bodyRequest, _callback);
+        }
+    }
+
+    /**
+     * Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontReviewReplyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontReviewReplyRequest createStorefrontReviewReply(String id) {
+        return new APIcreateStorefrontReviewReplyRequest(id);
+    }
+    private okhttp3.Call createStorefrontReviewSuggestReplyCall(String id, CreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReplyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontReviewSuggestReplyRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/reviews/{id}/suggest-reply"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontReviewSuggestReplyValidateBeforeCall(String id, CreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReplyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontReviewSuggestReply(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontReviewSuggestReplyCall(id, createStorefrontReviewSuggestReplyRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontReviewSuggestReplyResponse> createStorefrontReviewSuggestReplyWithHttpInfo(String id, CreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReplyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontReviewSuggestReplyValidateBeforeCall(id, createStorefrontReviewSuggestReplyRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontReviewSuggestReplyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontReviewSuggestReplyAsync(String id, CreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReplyRequest, final ApiCallback<CreateStorefrontReviewSuggestReplyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontReviewSuggestReplyValidateBeforeCall(id, createStorefrontReviewSuggestReplyRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontReviewSuggestReplyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontReviewSuggestReplyRequest {
+        private final String id;
+        private CreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReplyRequest;
+
+        private APIcreateStorefrontReviewSuggestReplyRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontReviewSuggestReplyRequest
+         * @param createStorefrontReviewSuggestReplyRequest  (optional)
+         * @return APIcreateStorefrontReviewSuggestReplyRequest
+         */
+        public APIcreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReplyRequest(CreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReplyRequest) {
+            this.createStorefrontReviewSuggestReplyRequest = createStorefrontReviewSuggestReplyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontReviewSuggestReply
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontReviewSuggestReplyCall(id, createStorefrontReviewSuggestReplyRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontReviewSuggestReply request
+         * @return CreateStorefrontReviewSuggestReplyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontReviewSuggestReplyResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontReviewSuggestReplyResponse> localVarResp = createStorefrontReviewSuggestReplyWithHttpInfo(id, createStorefrontReviewSuggestReplyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontReviewSuggestReply request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontReviewSuggestReplyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontReviewSuggestReplyResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontReviewSuggestReplyWithHttpInfo(id, createStorefrontReviewSuggestReplyRequest);
+        }
+
+        /**
+         * Execute createStorefrontReviewSuggestReply request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontReviewSuggestReplyResponse> _callback) throws ApiException {
+            return createStorefrontReviewSuggestReplyAsync(id, createStorefrontReviewSuggestReplyRequest, _callback);
+        }
+    }
+
+    /**
+     * Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontReviewSuggestReplyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontReviewSuggestReplyRequest createStorefrontReviewSuggestReply(String id) {
+        return new APIcreateStorefrontReviewSuggestReplyRequest(id);
+    }
+    private okhttp3.Call createStorefrontSectionCall(CreateStorefrontSectionRequest createStorefrontSectionRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontSectionRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/sections";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontSectionValidateBeforeCall(CreateStorefrontSectionRequest createStorefrontSectionRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createStorefrontSectionCall(createStorefrontSectionRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<StorefrontSectionResponse> createStorefrontSectionWithHttpInfo(CreateStorefrontSectionRequest createStorefrontSectionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontSectionValidateBeforeCall(createStorefrontSectionRequest, null);
+        Type localVarReturnType = new TypeToken<StorefrontSectionResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontSectionAsync(CreateStorefrontSectionRequest createStorefrontSectionRequest, final ApiCallback<StorefrontSectionResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontSectionValidateBeforeCall(createStorefrontSectionRequest, _callback);
+        Type localVarReturnType = new TypeToken<StorefrontSectionResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontSectionRequest {
+        private CreateStorefrontSectionRequest createStorefrontSectionRequest;
+
+        private APIcreateStorefrontSectionRequest() {
+        }
+
+        /**
+         * Set createStorefrontSectionRequest
+         * @param createStorefrontSectionRequest  (optional)
+         * @return APIcreateStorefrontSectionRequest
+         */
+        public APIcreateStorefrontSectionRequest createStorefrontSectionRequest(CreateStorefrontSectionRequest createStorefrontSectionRequest) {
+            this.createStorefrontSectionRequest = createStorefrontSectionRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontSection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSectionCall(createStorefrontSectionRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontSection request
+         * @return StorefrontSectionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontSectionResponse execute() throws ApiException {
+            ApiResponse<StorefrontSectionResponse> localVarResp = createStorefrontSectionWithHttpInfo(createStorefrontSectionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSection request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontSectionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontSectionResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSectionWithHttpInfo(createStorefrontSectionRequest);
+        }
+
+        /**
+         * Execute createStorefrontSection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontSectionResponse> _callback) throws ApiException {
+            return createStorefrontSectionAsync(createStorefrontSectionRequest, _callback);
+        }
+    }
+
+    /**
+     * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
+     * 
+     * @return APIcreateStorefrontSectionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontSectionRequest createStorefrontSection() {
+        return new APIcreateStorefrontSectionRequest();
+    }
+    private okhttp3.Call createStorefrontSitePostCall(CreateStorefrontSitePostRequest createStorefrontSitePostRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createStorefrontSitePostRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/site/posts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontSitePostValidateBeforeCall(CreateStorefrontSitePostRequest createStorefrontSitePostRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createStorefrontSitePostCall(createStorefrontSitePostRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<StorefrontSitePostResponse> createStorefrontSitePostWithHttpInfo(CreateStorefrontSitePostRequest createStorefrontSitePostRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontSitePostValidateBeforeCall(createStorefrontSitePostRequest, null);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontSitePostAsync(CreateStorefrontSitePostRequest createStorefrontSitePostRequest, final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontSitePostValidateBeforeCall(createStorefrontSitePostRequest, _callback);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontSitePostRequest {
+        private CreateStorefrontSitePostRequest createStorefrontSitePostRequest;
+
+        private APIcreateStorefrontSitePostRequest() {
+        }
+
+        /**
+         * Set createStorefrontSitePostRequest
+         * @param createStorefrontSitePostRequest  (optional)
+         * @return APIcreateStorefrontSitePostRequest
+         */
+        public APIcreateStorefrontSitePostRequest createStorefrontSitePostRequest(CreateStorefrontSitePostRequest createStorefrontSitePostRequest) {
+            this.createStorefrontSitePostRequest = createStorefrontSitePostRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontSitePost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSitePostCall(createStorefrontSitePostRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontSitePost request
+         * @return StorefrontSitePostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontSitePostResponse execute() throws ApiException {
+            ApiResponse<StorefrontSitePostResponse> localVarResp = createStorefrontSitePostWithHttpInfo(createStorefrontSitePostRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSitePost request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontSitePostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontSitePostResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSitePostWithHttpInfo(createStorefrontSitePostRequest);
+        }
+
+        /**
+         * Execute createStorefrontSitePost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+            return createStorefrontSitePostAsync(createStorefrontSitePostRequest, _callback);
+        }
+    }
+
+    /**
+     * Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+     * 
+     * @return APIcreateStorefrontSitePostRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontSitePostRequest createStorefrontSitePost() {
+        return new APIcreateStorefrontSitePostRequest();
+    }
+    private okhttp3.Call createStorefrontSitePostPublishCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -563,7 +3063,8 @@ public class StorefrontApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/storefront/sections";
+        String localVarPath = "/v1/storefront/site/posts/{id}/publish"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -592,89 +3093,130 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createStorefrontSectionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSitePostPublishValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontSitePostPublish(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createStorefrontSectionCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontSitePostPublishCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
-     * 
-     * @return StorefrontSectionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontSectionResponse createStorefrontSection() throws ApiException {
-        ApiResponse<StorefrontSectionResponse> localVarResp = createStorefrontSectionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
-     * 
-     * @return ApiResponse&lt;StorefrontSectionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontSectionResponse> createStorefrontSectionWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createStorefrontSectionValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<StorefrontSectionResponse>(){}.getType();
+    private ApiResponse<StorefrontSitePostResponse> createStorefrontSitePostPublishWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontSitePostPublishValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontSectionAsync(final ApiCallback<StorefrontSectionResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSitePostPublishAsync(String id, final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createStorefrontSectionValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<StorefrontSectionResponse>(){}.getType();
+        okhttp3.Call localVarCall = createStorefrontSitePostPublishValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontSitePostPublishRequest {
+        private final String id;
+
+        private APIcreateStorefrontSitePostPublishRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createStorefrontSitePostPublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSitePostPublishCall(id, _callback);
+        }
+
+        /**
+         * Execute createStorefrontSitePostPublish request
+         * @return StorefrontSitePostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontSitePostResponse execute() throws ApiException {
+            ApiResponse<StorefrontSitePostResponse> localVarResp = createStorefrontSitePostPublishWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSitePostPublish request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontSitePostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontSitePostResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSitePostPublishWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createStorefrontSitePostPublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+            return createStorefrontSitePostPublishAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontSitePreview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontSitePostPublishRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -687,7 +3229,197 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontSitePreviewCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontSitePostPublishRequest createStorefrontSitePostPublish(String id) {
+        return new APIcreateStorefrontSitePostPublishRequest(id);
+    }
+    private okhttp3.Call createStorefrontSitePostUnpublishCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/site/posts/{id}/unpublish"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createStorefrontSitePostUnpublishValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createStorefrontSitePostUnpublish(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createStorefrontSitePostUnpublishCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<StorefrontSitePostResponse> createStorefrontSitePostUnpublishWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontSitePostUnpublishValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createStorefrontSitePostUnpublishAsync(String id, final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createStorefrontSitePostUnpublishValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateStorefrontSitePostUnpublishRequest {
+        private final String id;
+
+        private APIcreateStorefrontSitePostUnpublishRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createStorefrontSitePostUnpublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSitePostUnpublishCall(id, _callback);
+        }
+
+        /**
+         * Execute createStorefrontSitePostUnpublish request
+         * @return StorefrontSitePostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontSitePostResponse execute() throws ApiException {
+            ApiResponse<StorefrontSitePostResponse> localVarResp = createStorefrontSitePostUnpublishWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSitePostUnpublish request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontSitePostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontSitePostResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSitePostUnpublishWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createStorefrontSitePostUnpublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+            return createStorefrontSitePostUnpublishAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Take a Journal post down (its draft is kept).
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontSitePostUnpublishRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateStorefrontSitePostUnpublishRequest createStorefrontSitePostUnpublish(String id) {
+        return new APIcreateStorefrontSitePostUnpublishRequest(id);
+    }
+    private okhttp3.Call createStorefrontSitePreviewCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -742,81 +3474,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Resolve an unsaved design page like the live site would: every section with its listings and extras (preview: true).
-     * 
-     * @return CreateStorefrontSitePreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStorefrontSitePreviewResponse createStorefrontSitePreview() throws ApiException {
-        ApiResponse<CreateStorefrontSitePreviewResponse> localVarResp = createStorefrontSitePreviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Resolve an unsaved design page like the live site would: every section with its listings and extras (preview: true).
-     * 
-     * @return ApiResponse&lt;CreateStorefrontSitePreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStorefrontSitePreviewResponse> createStorefrontSitePreviewWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateStorefrontSitePreviewResponse> createStorefrontSitePreviewWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStorefrontSitePreviewValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateStorefrontSitePreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Resolve an unsaved design page like the live site would: every section with its listings and extras (preview: true). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontSitePreviewAsync(final ApiCallback<CreateStorefrontSitePreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSitePreviewAsync(final ApiCallback<CreateStorefrontSitePreviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontSitePreviewValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateStorefrontSitePreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontSitePreviewRequest {
+
+        private APIcreateStorefrontSitePreviewRequest() {
+        }
+
+        /**
+         * Build call for createStorefrontSitePreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSitePreviewCall(_callback);
+        }
+
+        /**
+         * Execute createStorefrontSitePreview request
+         * @return CreateStorefrontSitePreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontSitePreviewResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontSitePreviewResponse> localVarResp = createStorefrontSitePreviewWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSitePreview request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontSitePreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontSitePreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSitePreviewWithHttpInfo();
+        }
+
+        /**
+         * Execute createStorefrontSitePreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontSitePreviewResponse> _callback) throws ApiException {
+            return createStorefrontSitePreviewAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontSitePublish
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Resolve an unsaved design page like the live site would: every section with its listings and extras (preview: true).
+     * 
+     * @return APIcreateStorefrontSitePreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -829,7 +3594,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontSitePublishCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontSitePreviewRequest createStorefrontSitePreview() {
+        return new APIcreateStorefrontSitePreviewRequest();
+    }
+    private okhttp3.Call createStorefrontSitePublishCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -884,81 +3652,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Publish the draft: it becomes the live site and a publish version is kept (the last 30 versions are kept).
-     * 
-     * @return StorefrontResponse2
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse2 createStorefrontSitePublish() throws ApiException {
-        ApiResponse<StorefrontResponse2> localVarResp = createStorefrontSitePublishWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Publish the draft: it becomes the live site and a publish version is kept (the last 30 versions are kept).
-     * 
-     * @return ApiResponse&lt;StorefrontResponse2&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse2> createStorefrontSitePublishWithHttpInfo() throws ApiException {
+    private ApiResponse<StorefrontResponse2> createStorefrontSitePublishWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStorefrontSitePublishValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Publish the draft: it becomes the live site and a publish version is kept (the last 30 versions are kept). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontSitePublishAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSitePublishAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontSitePublishValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontSitePublishRequest {
+
+        private APIcreateStorefrontSitePublishRequest() {
+        }
+
+        /**
+         * Build call for createStorefrontSitePublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSitePublishCall(_callback);
+        }
+
+        /**
+         * Execute createStorefrontSitePublish request
+         * @return StorefrontResponse2
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse2 execute() throws ApiException {
+            ApiResponse<StorefrontResponse2> localVarResp = createStorefrontSitePublishWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSitePublish request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse2&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse2> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSitePublishWithHttpInfo();
+        }
+
+        /**
+         * Execute createStorefrontSitePublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+            return createStorefrontSitePublishAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontSiteResolve
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Publish the draft: it becomes the live site and a publish version is kept (the last 30 versions are kept).
+     * 
+     * @return APIcreateStorefrontSitePublishRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -971,7 +3772,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontSiteResolveCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontSitePublishRequest createStorefrontSitePublish() {
+        return new APIcreateStorefrontSitePublishRequest();
+    }
+    private okhttp3.Call createStorefrontSiteResolveCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1026,81 +3830,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * The live listings a ListingSource (manual, tags, category, smart rule or all) selects from your store, and how many match.
-     * 
-     * @return CreateStorefrontSiteResolveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStorefrontSiteResolveResponse createStorefrontSiteResolve() throws ApiException {
-        ApiResponse<CreateStorefrontSiteResolveResponse> localVarResp = createStorefrontSiteResolveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The live listings a ListingSource (manual, tags, category, smart rule or all) selects from your store, and how many match.
-     * 
-     * @return ApiResponse&lt;CreateStorefrontSiteResolveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStorefrontSiteResolveResponse> createStorefrontSiteResolveWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateStorefrontSiteResolveResponse> createStorefrontSiteResolveWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStorefrontSiteResolveValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteResolveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The live listings a ListingSource (manual, tags, category, smart rule or all) selects from your store, and how many match. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontSiteResolveAsync(final ApiCallback<CreateStorefrontSiteResolveResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSiteResolveAsync(final ApiCallback<CreateStorefrontSiteResolveResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontSiteResolveValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteResolveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontSiteResolveRequest {
+
+        private APIcreateStorefrontSiteResolveRequest() {
+        }
+
+        /**
+         * Build call for createStorefrontSiteResolve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSiteResolveCall(_callback);
+        }
+
+        /**
+         * Execute createStorefrontSiteResolve request
+         * @return CreateStorefrontSiteResolveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontSiteResolveResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontSiteResolveResponse> localVarResp = createStorefrontSiteResolveWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSiteResolve request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontSiteResolveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontSiteResolveResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSiteResolveWithHttpInfo();
+        }
+
+        /**
+         * Execute createStorefrontSiteResolve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontSiteResolveResponse> _callback) throws ApiException {
+            return createStorefrontSiteResolveAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontSiteStarter
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The live listings a ListingSource (manual, tags, category, smart rule or all) selects from your store, and how many match.
+     * 
+     * @return APIcreateStorefrontSiteResolveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1113,7 +3950,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontSiteStarterCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontSiteResolveRequest createStorefrontSiteResolve() {
+        return new APIcreateStorefrontSiteResolveRequest();
+    }
+    private okhttp3.Call createStorefrontSiteStarterCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1168,81 +4008,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Replace the draft with a starter site (vintage, sneakers, streetwear, collectibles, boutique, home, minimal, drop, general). The current draft is kept as a version first.
-     * 
-     * @return StorefrontResponse2
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse2 createStorefrontSiteStarter() throws ApiException {
-        ApiResponse<StorefrontResponse2> localVarResp = createStorefrontSiteStarterWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace the draft with a starter site (vintage, sneakers, streetwear, collectibles, boutique, home, minimal, drop, general). The current draft is kept as a version first.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse2&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse2> createStorefrontSiteStarterWithHttpInfo() throws ApiException {
+    private ApiResponse<StorefrontResponse2> createStorefrontSiteStarterWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStorefrontSiteStarterValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Replace the draft with a starter site (vintage, sneakers, streetwear, collectibles, boutique, home, minimal, drop, general). The current draft is kept as a version first. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontSiteStarterAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSiteStarterAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontSiteStarterValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontSiteStarterRequest {
+
+        private APIcreateStorefrontSiteStarterRequest() {
+        }
+
+        /**
+         * Build call for createStorefrontSiteStarter
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSiteStarterCall(_callback);
+        }
+
+        /**
+         * Execute createStorefrontSiteStarter request
+         * @return StorefrontResponse2
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse2 execute() throws ApiException {
+            ApiResponse<StorefrontResponse2> localVarResp = createStorefrontSiteStarterWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSiteStarter request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse2&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse2> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSiteStarterWithHttpInfo();
+        }
+
+        /**
+         * Execute createStorefrontSiteStarter request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+            return createStorefrontSiteStarterAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontSiteSuggest
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Replace the draft with a starter site (vintage, sneakers, streetwear, collectibles, boutique, home, minimal, drop, general). The current draft is kept as a version first.
+     * 
+     * @return APIcreateStorefrontSiteStarterRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1255,7 +4128,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontSiteSuggestCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontSiteStarterRequest createStorefrontSiteStarter() {
+        return new APIcreateStorefrontSiteStarterRequest();
+    }
+    private okhttp3.Call createStorefrontSiteSuggestCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1310,82 +4186,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Auto-build: website sections proposed from your top tags and categories (not saved).
-     * 
-     * @return CreateStorefrontSiteSuggestResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStorefrontSiteSuggestResponse createStorefrontSiteSuggest() throws ApiException {
-        ApiResponse<CreateStorefrontSiteSuggestResponse> localVarResp = createStorefrontSiteSuggestWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Auto-build: website sections proposed from your top tags and categories (not saved).
-     * 
-     * @return ApiResponse&lt;CreateStorefrontSiteSuggestResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStorefrontSiteSuggestResponse> createStorefrontSiteSuggestWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateStorefrontSiteSuggestResponse> createStorefrontSiteSuggestWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStorefrontSiteSuggestValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteSuggestResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Auto-build: website sections proposed from your top tags and categories (not saved). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontSiteSuggestAsync(final ApiCallback<CreateStorefrontSiteSuggestResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSiteSuggestAsync(final ApiCallback<CreateStorefrontSiteSuggestResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontSiteSuggestValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteSuggestResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontSiteSuggestRequest {
+
+        private APIcreateStorefrontSiteSuggestRequest() {
+        }
+
+        /**
+         * Build call for createStorefrontSiteSuggest
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSiteSuggestCall(_callback);
+        }
+
+        /**
+         * Execute createStorefrontSiteSuggest request
+         * @return CreateStorefrontSiteSuggestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontSiteSuggestResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontSiteSuggestResponse> localVarResp = createStorefrontSiteSuggestWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSiteSuggest request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontSiteSuggestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontSiteSuggestResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSiteSuggestWithHttpInfo();
+        }
+
+        /**
+         * Execute createStorefrontSiteSuggest request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontSiteSuggestResponse> _callback) throws ApiException {
+            return createStorefrontSiteSuggestAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontSiteVersionRestore
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Auto-build: website sections proposed from your top tags and categories (not saved).
+     * 
+     * @return APIcreateStorefrontSiteSuggestRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1398,7 +4306,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontSiteVersionRestoreCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontSiteSuggestRequest createStorefrontSiteSuggest() {
+        return new APIcreateStorefrontSiteSuggestRequest();
+    }
+    private okhttp3.Call createStorefrontSiteVersionRestoreCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1459,84 +4370,117 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Copy a saved version into the draft (the current draft is kept as a version first). Publish to make it live.
-     * 
-     * @param id  (required)
-     * @return StorefrontResponse3
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse3 createStorefrontSiteVersionRestore(String id) throws ApiException {
-        ApiResponse<StorefrontResponse3> localVarResp = createStorefrontSiteVersionRestoreWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Copy a saved version into the draft (the current draft is kept as a version first). Publish to make it live.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;StorefrontResponse3&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse3> createStorefrontSiteVersionRestoreWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<StorefrontResponse3> createStorefrontSiteVersionRestoreWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createStorefrontSiteVersionRestoreValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Copy a saved version into the draft (the current draft is kept as a version first). Publish to make it live. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontSiteVersionRestoreAsync(String id, final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontSiteVersionRestoreAsync(String id, final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontSiteVersionRestoreValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontSiteVersionRestoreRequest {
+        private final String id;
+
+        private APIcreateStorefrontSiteVersionRestoreRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createStorefrontSiteVersionRestore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontSiteVersionRestoreCall(id, _callback);
+        }
+
+        /**
+         * Execute createStorefrontSiteVersionRestore request
+         * @return StorefrontResponse3
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse3 execute() throws ApiException {
+            ApiResponse<StorefrontResponse3> localVarResp = createStorefrontSiteVersionRestoreWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontSiteVersionRestore request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse3&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse3> executeWithHttpInfo() throws ApiException {
+            return createStorefrontSiteVersionRestoreWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createStorefrontSiteVersionRestore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+            return createStorefrontSiteVersionRestoreAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontTradeSitePublish
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Copy a saved version into the draft (the current draft is kept as a version first). Publish to make it live.
+     * 
+     * @param id  (required)
+     * @return APIcreateStorefrontSiteVersionRestoreRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1549,7 +4493,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontTradeSitePublishCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontSiteVersionRestoreRequest createStorefrontSiteVersionRestore(String id) {
+        return new APIcreateStorefrontSiteVersionRestoreRequest(id);
+    }
+    private okhttp3.Call createStorefrontTradeSitePublishCall(CreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublishRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1564,7 +4511,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createStorefrontTradeSitePublishRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/trade-site/publish";
@@ -1584,7 +4531,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1596,89 +4543,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createStorefrontTradeSitePublishValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStorefrontTradeSitePublishValidateBeforeCall(CreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublishRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createStorefrontTradeSitePublishCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontTradeSitePublishCall(createStorefrontTradeSitePublishRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Publish the trade site draft (a version is kept).
-     * 
-     * @return StorefrontResponse2
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse2 createStorefrontTradeSitePublish() throws ApiException {
-        ApiResponse<StorefrontResponse2> localVarResp = createStorefrontTradeSitePublishWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Publish the trade site draft (a version is kept).
-     * 
-     * @return ApiResponse&lt;StorefrontResponse2&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse2> createStorefrontTradeSitePublishWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createStorefrontTradeSitePublishValidateBeforeCall(null);
+    private ApiResponse<StorefrontResponse2> createStorefrontTradeSitePublishWithHttpInfo(CreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublishRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontTradeSitePublishValidateBeforeCall(createStorefrontTradeSitePublishRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Publish the trade site draft (a version is kept). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontTradeSitePublishAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontTradeSitePublishAsync(CreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublishRequest, final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createStorefrontTradeSitePublishValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontTradeSitePublishValidateBeforeCall(createStorefrontTradeSitePublishRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontTradeSitePublishRequest {
+        private CreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublishRequest;
+
+        private APIcreateStorefrontTradeSitePublishRequest() {
+        }
+
+        /**
+         * Set createStorefrontTradeSitePublishRequest
+         * @param createStorefrontTradeSitePublishRequest  (optional)
+         * @return APIcreateStorefrontTradeSitePublishRequest
+         */
+        public APIcreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublishRequest(CreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublishRequest) {
+            this.createStorefrontTradeSitePublishRequest = createStorefrontTradeSitePublishRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontTradeSitePublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontTradeSitePublishCall(createStorefrontTradeSitePublishRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontTradeSitePublish request
+         * @return StorefrontResponse2
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse2 execute() throws ApiException {
+            ApiResponse<StorefrontResponse2> localVarResp = createStorefrontTradeSitePublishWithHttpInfo(createStorefrontTradeSitePublishRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontTradeSitePublish request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse2&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse2> executeWithHttpInfo() throws ApiException {
+            return createStorefrontTradeSitePublishWithHttpInfo(createStorefrontTradeSitePublishRequest);
+        }
+
+        /**
+         * Execute createStorefrontTradeSitePublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+            return createStorefrontTradeSitePublishAsync(createStorefrontTradeSitePublishRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontTradeSiteResolve
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Publish the trade site draft (a version is kept).
+     * 
+     * @return APIcreateStorefrontTradeSitePublishRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1691,7 +4682,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontTradeSiteResolveCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontTradeSitePublishRequest createStorefrontTradeSitePublish() {
+        return new APIcreateStorefrontTradeSitePublishRequest();
+    }
+    private okhttp3.Call createStorefrontTradeSiteResolveCall(CreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1706,7 +4700,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createStorefrontTradeSiteResolveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/trade-site/resolve";
@@ -1726,7 +4720,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1738,89 +4732,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createStorefrontTradeSiteResolveValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStorefrontTradeSiteResolveValidateBeforeCall(CreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolveRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createStorefrontTradeSiteResolveCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontTradeSiteResolveCall(createStorefrontTradeSiteResolveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
-     * 
-     * @return CreateStorefrontSiteResolveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStorefrontSiteResolveResponse createStorefrontTradeSiteResolve() throws ApiException {
-        ApiResponse<CreateStorefrontSiteResolveResponse> localVarResp = createStorefrontTradeSiteResolveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
-     * 
-     * @return ApiResponse&lt;CreateStorefrontSiteResolveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStorefrontSiteResolveResponse> createStorefrontTradeSiteResolveWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createStorefrontTradeSiteResolveValidateBeforeCall(null);
+    private ApiResponse<CreateStorefrontSiteResolveResponse> createStorefrontTradeSiteResolveWithHttpInfo(CreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontTradeSiteResolveValidateBeforeCall(createStorefrontTradeSiteResolveRequest, null);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteResolveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontTradeSiteResolveAsync(final ApiCallback<CreateStorefrontSiteResolveResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontTradeSiteResolveAsync(CreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolveRequest, final ApiCallback<CreateStorefrontSiteResolveResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createStorefrontTradeSiteResolveValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontTradeSiteResolveValidateBeforeCall(createStorefrontTradeSiteResolveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteResolveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontTradeSiteResolveRequest {
+        private CreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolveRequest;
+
+        private APIcreateStorefrontTradeSiteResolveRequest() {
+        }
+
+        /**
+         * Set createStorefrontTradeSiteResolveRequest
+         * @param createStorefrontTradeSiteResolveRequest  (optional)
+         * @return APIcreateStorefrontTradeSiteResolveRequest
+         */
+        public APIcreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolveRequest(CreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolveRequest) {
+            this.createStorefrontTradeSiteResolveRequest = createStorefrontTradeSiteResolveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontTradeSiteResolve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontTradeSiteResolveCall(createStorefrontTradeSiteResolveRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteResolve request
+         * @return CreateStorefrontSiteResolveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontSiteResolveResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontSiteResolveResponse> localVarResp = createStorefrontTradeSiteResolveWithHttpInfo(createStorefrontTradeSiteResolveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteResolve request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontSiteResolveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontSiteResolveResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontTradeSiteResolveWithHttpInfo(createStorefrontTradeSiteResolveRequest);
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteResolve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontSiteResolveResponse> _callback) throws ApiException {
+            return createStorefrontTradeSiteResolveAsync(createStorefrontTradeSiteResolveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontTradeSiteStarter
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
+     * 
+     * @return APIcreateStorefrontTradeSiteResolveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1833,7 +4871,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontTradeSiteStarterCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontTradeSiteResolveRequest createStorefrontTradeSiteResolve() {
+        return new APIcreateStorefrontTradeSiteResolveRequest();
+    }
+    private okhttp3.Call createStorefrontTradeSiteStarterCall(CreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarterRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1848,7 +4889,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createStorefrontTradeSiteStarterRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/trade-site/starter";
@@ -1868,7 +4909,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1880,89 +4921,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createStorefrontTradeSiteStarterValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStorefrontTradeSiteStarterValidateBeforeCall(CreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarterRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createStorefrontTradeSiteStarterCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontTradeSiteStarterCall(createStorefrontTradeSiteStarterRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
-     * 
-     * @return StorefrontResponse2
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse2 createStorefrontTradeSiteStarter() throws ApiException {
-        ApiResponse<StorefrontResponse2> localVarResp = createStorefrontTradeSiteStarterWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse2&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse2> createStorefrontTradeSiteStarterWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createStorefrontTradeSiteStarterValidateBeforeCall(null);
+    private ApiResponse<StorefrontResponse2> createStorefrontTradeSiteStarterWithHttpInfo(CreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarterRequest) throws ApiException {
+        okhttp3.Call localVarCall = createStorefrontTradeSiteStarterValidateBeforeCall(createStorefrontTradeSiteStarterRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontTradeSiteStarterAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontTradeSiteStarterAsync(CreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarterRequest, final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createStorefrontTradeSiteStarterValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createStorefrontTradeSiteStarterValidateBeforeCall(createStorefrontTradeSiteStarterRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontTradeSiteStarterRequest {
+        private CreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarterRequest;
+
+        private APIcreateStorefrontTradeSiteStarterRequest() {
+        }
+
+        /**
+         * Set createStorefrontTradeSiteStarterRequest
+         * @param createStorefrontTradeSiteStarterRequest  (optional)
+         * @return APIcreateStorefrontTradeSiteStarterRequest
+         */
+        public APIcreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarterRequest(CreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarterRequest) {
+            this.createStorefrontTradeSiteStarterRequest = createStorefrontTradeSiteStarterRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createStorefrontTradeSiteStarter
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontTradeSiteStarterCall(createStorefrontTradeSiteStarterRequest, _callback);
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteStarter request
+         * @return StorefrontResponse2
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse2 execute() throws ApiException {
+            ApiResponse<StorefrontResponse2> localVarResp = createStorefrontTradeSiteStarterWithHttpInfo(createStorefrontTradeSiteStarterRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteStarter request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse2&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse2> executeWithHttpInfo() throws ApiException {
+            return createStorefrontTradeSiteStarterWithHttpInfo(createStorefrontTradeSiteStarterRequest);
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteStarter request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+            return createStorefrontTradeSiteStarterAsync(createStorefrontTradeSiteStarterRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createStorefrontTradeSiteSuggest
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
+     * 
+     * @return APIcreateStorefrontTradeSiteStarterRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1975,7 +5060,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStorefrontTradeSiteSuggestCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontTradeSiteStarterRequest createStorefrontTradeSiteStarter() {
+        return new APIcreateStorefrontTradeSiteStarterRequest();
+    }
+    private okhttp3.Call createStorefrontTradeSiteSuggestCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2030,82 +5118,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Trade Auto-build: trade site sections proposed from your wholesale catalogs (a spotlight, a rail per catalog, terms, apply banner). Not saved.
-     * 
-     * @return CreateStorefrontSiteSuggestResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStorefrontSiteSuggestResponse createStorefrontTradeSiteSuggest() throws ApiException {
-        ApiResponse<CreateStorefrontSiteSuggestResponse> localVarResp = createStorefrontTradeSiteSuggestWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Trade Auto-build: trade site sections proposed from your wholesale catalogs (a spotlight, a rail per catalog, terms, apply banner). Not saved.
-     * 
-     * @return ApiResponse&lt;CreateStorefrontSiteSuggestResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStorefrontSiteSuggestResponse> createStorefrontTradeSiteSuggestWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateStorefrontSiteSuggestResponse> createStorefrontTradeSiteSuggestWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStorefrontTradeSiteSuggestValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteSuggestResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Trade Auto-build: trade site sections proposed from your wholesale catalogs (a spotlight, a rail per catalog, terms, apply banner). Not saved. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStorefrontTradeSiteSuggestAsync(final ApiCallback<CreateStorefrontSiteSuggestResponse> _callback) throws ApiException {
+    private okhttp3.Call createStorefrontTradeSiteSuggestAsync(final ApiCallback<CreateStorefrontSiteSuggestResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStorefrontTradeSiteSuggestValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateStorefrontSiteSuggestResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStorefrontTradeSiteSuggestRequest {
+
+        private APIcreateStorefrontTradeSiteSuggestRequest() {
+        }
+
+        /**
+         * Build call for createStorefrontTradeSiteSuggest
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStorefrontTradeSiteSuggestCall(_callback);
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteSuggest request
+         * @return CreateStorefrontSiteSuggestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontSiteSuggestResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontSiteSuggestResponse> localVarResp = createStorefrontTradeSiteSuggestWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteSuggest request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontSiteSuggestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontSiteSuggestResponse> executeWithHttpInfo() throws ApiException {
+            return createStorefrontTradeSiteSuggestWithHttpInfo();
+        }
+
+        /**
+         * Execute createStorefrontTradeSiteSuggest request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontSiteSuggestResponse> _callback) throws ApiException {
+            return createStorefrontTradeSiteSuggestAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for deleteStorefrontHighlight
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Trade Auto-build: trade site sections proposed from your wholesale catalogs (a spotlight, a rail per catalog, terms, apply banner). Not saved.
+     * 
+     * @return APIcreateStorefrontTradeSiteSuggestRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2118,7 +5238,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteStorefrontHighlightCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateStorefrontTradeSiteSuggestRequest createStorefrontTradeSiteSuggest() {
+        return new APIcreateStorefrontTradeSiteSuggestRequest();
+    }
+    private okhttp3.Call deleteStorefrontHighlightCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2179,86 +5302,117 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Delete a highlight and its saved stories. The original stories are unaffected.
-     * 
-     * @param id  (required)
-     * @return DeleteStoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteStoryResponse deleteStorefrontHighlight(String id) throws ApiException {
-        ApiResponse<DeleteStoryResponse> localVarResp = deleteStorefrontHighlightWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a highlight and its saved stories. The original stories are unaffected.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteStoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteStoryResponse> deleteStorefrontHighlightWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteStoryResponse> deleteStorefrontHighlightWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteStorefrontHighlightValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a highlight and its saved stories. The original stories are unaffected. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteStorefrontHighlightAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteStorefrontHighlightAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteStorefrontHighlightValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteStorefrontHighlightRequest {
+        private final String id;
+
+        private APIdeleteStorefrontHighlightRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteStorefrontHighlight
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteStorefrontHighlightCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteStorefrontHighlight request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteStorefrontHighlightWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteStorefrontHighlight request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteStorefrontHighlightWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteStorefrontHighlight request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteStorefrontHighlightAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteStorefrontHighlightItem
+     * Delete a highlight and its saved stories. The original stories are unaffected.
+     * 
      * @param id  (required)
-     * @param itemId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteStorefrontHighlightRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2271,7 +5425,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteStorefrontHighlightItemCall(String id, String itemId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteStorefrontHighlightRequest deleteStorefrontHighlight(String id) {
+        return new APIdeleteStorefrontHighlightRequest(id);
+    }
+    private okhttp3.Call deleteStorefrontHighlightItemCall(String id, String itemId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2338,88 +5495,120 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Remove one saved story from a highlight.
-     * 
-     * @param id  (required)
-     * @param itemId  (required)
-     * @return StorefrontHighlightResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontHighlightResponse deleteStorefrontHighlightItem(String id, String itemId) throws ApiException {
-        ApiResponse<StorefrontHighlightResponse> localVarResp = deleteStorefrontHighlightItemWithHttpInfo(id, itemId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove one saved story from a highlight.
-     * 
-     * @param id  (required)
-     * @param itemId  (required)
-     * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontHighlightResponse> deleteStorefrontHighlightItemWithHttpInfo(String id, String itemId) throws ApiException {
+    private ApiResponse<StorefrontHighlightResponse> deleteStorefrontHighlightItemWithHttpInfo(String id, String itemId) throws ApiException {
         okhttp3.Call localVarCall = deleteStorefrontHighlightItemValidateBeforeCall(id, itemId, null);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove one saved story from a highlight. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param itemId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteStorefrontHighlightItemAsync(String id, String itemId, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteStorefrontHighlightItemAsync(String id, String itemId, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteStorefrontHighlightItemValidateBeforeCall(id, itemId, _callback);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteStorefrontHighlightItemRequest {
+        private final String id;
+        private final String itemId;
+
+        private APIdeleteStorefrontHighlightItemRequest(String id, String itemId) {
+            this.id = id;
+            this.itemId = itemId;
+        }
+
+        /**
+         * Build call for deleteStorefrontHighlightItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteStorefrontHighlightItemCall(id, itemId, _callback);
+        }
+
+        /**
+         * Execute deleteStorefrontHighlightItem request
+         * @return StorefrontHighlightResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontHighlightResponse execute() throws ApiException {
+            ApiResponse<StorefrontHighlightResponse> localVarResp = deleteStorefrontHighlightItemWithHttpInfo(id, itemId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteStorefrontHighlightItem request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontHighlightResponse> executeWithHttpInfo() throws ApiException {
+            return deleteStorefrontHighlightItemWithHttpInfo(id, itemId);
+        }
+
+        /**
+         * Execute deleteStorefrontHighlightItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+            return deleteStorefrontHighlightItemAsync(id, itemId, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteStorefrontSection
+     * Remove one saved story from a highlight.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param itemId  (required)
+     * @return APIdeleteStorefrontHighlightItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2432,7 +5621,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteStorefrontSectionCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteStorefrontHighlightItemRequest deleteStorefrontHighlightItem(String id, String itemId) {
+        return new APIdeleteStorefrontHighlightItemRequest(id, itemId);
+    }
+    private okhttp3.Call deleteStorefrontSectionCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2493,84 +5685,117 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Remove a section. Listings on a removed shelf stay live.
-     * 
-     * @param id  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse deleteStorefrontSection(String id) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = deleteStorefrontSectionWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove a section. Listings on a removed shelf stay live.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> deleteStorefrontSectionWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteLiveClipResponse> deleteStorefrontSectionWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteStorefrontSectionValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove a section. Listings on a removed shelf stay live. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteStorefrontSectionAsync(String id, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteStorefrontSectionAsync(String id, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteStorefrontSectionValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteStorefrontSectionRequest {
+        private final String id;
+
+        private APIdeleteStorefrontSectionRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteStorefrontSection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteStorefrontSectionCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteStorefrontSection request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteStorefrontSectionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteStorefrontSection request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteStorefrontSectionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteStorefrontSection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteStorefrontSectionAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getStorefront
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Remove a section. Listings on a removed shelf stay live.
+     * 
+     * @param id  (required)
+     * @return APIdeleteStorefrontSectionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2583,7 +5808,197 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStorefrontCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteStorefrontSectionRequest deleteStorefrontSection(String id) {
+        return new APIdeleteStorefrontSectionRequest(id);
+    }
+    private okhttp3.Call deleteStorefrontSitePostCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/site/posts/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteStorefrontSitePostValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteStorefrontSitePost(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteStorefrontSitePostCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteLiveClipResponse> deleteStorefrontSitePostWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteStorefrontSitePostValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteStorefrontSitePostAsync(String id, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteStorefrontSitePostValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteStorefrontSitePostRequest {
+        private final String id;
+
+        private APIdeleteStorefrontSitePostRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteStorefrontSitePost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteStorefrontSitePostCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteStorefrontSitePost request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteStorefrontSitePostWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteStorefrontSitePost request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteStorefrontSitePostWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteStorefrontSitePost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteStorefrontSitePostAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete a Journal post.
+     * 
+     * @param id  (required)
+     * @return APIdeleteStorefrontSitePostRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteStorefrontSitePostRequest deleteStorefrontSitePost(String id) {
+        return new APIdeleteStorefrontSitePostRequest(id);
+    }
+    private okhttp3.Call getStorefrontCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2638,81 +6053,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
-     * 
-     * @return GetStorefrontResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStorefrontResponse getStorefront() throws ApiException {
-        ApiResponse<GetStorefrontResponse> localVarResp = getStorefrontWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
-     * 
-     * @return ApiResponse&lt;GetStorefrontResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStorefrontResponse> getStorefrontWithHttpInfo() throws ApiException {
+    private ApiResponse<GetStorefrontResponse> getStorefrontWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getStorefrontValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetStorefrontResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStorefrontAsync(final ApiCallback<GetStorefrontResponse> _callback) throws ApiException {
+    private okhttp3.Call getStorefrontAsync(final ApiCallback<GetStorefrontResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStorefrontValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetStorefrontResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStorefrontRequest {
+
+        private APIgetStorefrontRequest() {
+        }
+
+        /**
+         * Build call for getStorefront
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontCall(_callback);
+        }
+
+        /**
+         * Execute getStorefront request
+         * @return GetStorefrontResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontResponse> localVarResp = getStorefrontWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefront request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefront request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontResponse> _callback) throws ApiException {
+            return getStorefrontAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getStorefrontMerch
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
+     * 
+     * @return APIgetStorefrontRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2725,7 +6173,767 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStorefrontMerchCall(final ApiCallback _callback) throws ApiException {
+    public APIgetStorefrontRequest getStorefront() {
+        return new APIgetStorefrontRequest();
+    }
+    private okhttp3.Call getStorefrontConsignmentConsignorCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStorefrontConsignmentConsignorValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getStorefrontConsignmentConsignor(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentConsignorCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetStorefrontConsignmentConsignorResponse> getStorefrontConsignmentConsignorWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getStorefrontConsignmentConsignorValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentConsignorResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getStorefrontConsignmentConsignorAsync(String id, final ApiCallback<GetStorefrontConsignmentConsignorResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentConsignorValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentConsignorResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetStorefrontConsignmentConsignorRequest {
+        private final String id;
+
+        private APIgetStorefrontConsignmentConsignorRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getStorefrontConsignmentConsignor
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontConsignmentConsignorCall(id, _callback);
+        }
+
+        /**
+         * Execute getStorefrontConsignmentConsignor request
+         * @return GetStorefrontConsignmentConsignorResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontConsignmentConsignorResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontConsignmentConsignorResponse> localVarResp = getStorefrontConsignmentConsignorWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontConsignmentConsignor request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontConsignmentConsignorResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontConsignmentConsignorResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontConsignmentConsignorWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getStorefrontConsignmentConsignor request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontConsignmentConsignorResponse> _callback) throws ApiException {
+            return getStorefrontConsignmentConsignorAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One consignor: their agreements (newest &#x3D; current), items (active, sold, ended, with share and due date) and payouts.
+     * 
+     * @param id  (required)
+     * @return APIgetStorefrontConsignmentConsignorRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetStorefrontConsignmentConsignorRequest getStorefrontConsignmentConsignor(String id) {
+        return new APIgetStorefrontConsignmentConsignorRequest(id);
+    }
+    private okhttp3.Call getStorefrontConsignmentConsignorStatementCall(String id, String month, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors/{id}/statement"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (month != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("month", month));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStorefrontConsignmentConsignorStatementValidateBeforeCall(String id, String month, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getStorefrontConsignmentConsignorStatement(Async)");
+        }
+        
+        // verify the required parameter 'month' is set
+        if (month == null) {
+            throw new ApiException("Missing the required parameter 'month' when calling getStorefrontConsignmentConsignorStatement(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentConsignorStatementCall(id, month, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetStorefrontConsignmentConsignorStatementResponse> getStorefrontConsignmentConsignorStatementWithHttpInfo(String id, String month) throws ApiException {
+        okhttp3.Call localVarCall = getStorefrontConsignmentConsignorStatementValidateBeforeCall(id, month, null);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentConsignorStatementResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getStorefrontConsignmentConsignorStatementAsync(String id, String month, final ApiCallback<GetStorefrontConsignmentConsignorStatementResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentConsignorStatementValidateBeforeCall(id, month, _callback);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentConsignorStatementResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetStorefrontConsignmentConsignorStatementRequest {
+        private final String id;
+        private final String month;
+
+        private APIgetStorefrontConsignmentConsignorStatementRequest(String id, String month) {
+            this.id = id;
+            this.month = month;
+        }
+
+        /**
+         * Build call for getStorefrontConsignmentConsignorStatement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontConsignmentConsignorStatementCall(id, month, _callback);
+        }
+
+        /**
+         * Execute getStorefrontConsignmentConsignorStatement request
+         * @return GetStorefrontConsignmentConsignorStatementResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontConsignmentConsignorStatementResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontConsignmentConsignorStatementResponse> localVarResp = getStorefrontConsignmentConsignorStatementWithHttpInfo(id, month);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontConsignmentConsignorStatement request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontConsignmentConsignorStatementResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontConsignmentConsignorStatementResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontConsignmentConsignorStatementWithHttpInfo(id, month);
+        }
+
+        /**
+         * Execute getStorefrontConsignmentConsignorStatement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontConsignmentConsignorStatementResponse> _callback) throws ApiException {
+            return getStorefrontConsignmentConsignorStatementAsync(id, month, _callback);
+        }
+    }
+
+    /**
+     * A consignor’s statement for &#x60;month&#x60; (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+     * 
+     * @param id  (required)
+     * @param month  (required)
+     * @return APIgetStorefrontConsignmentConsignorStatementRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetStorefrontConsignmentConsignorStatementRequest getStorefrontConsignmentConsignorStatement(String id, String month) {
+        return new APIgetStorefrontConsignmentConsignorStatementRequest(id, month);
+    }
+    private okhttp3.Call getStorefrontConsignmentNeedsYouCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/needs-you";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStorefrontConsignmentNeedsYouValidateBeforeCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentNeedsYouCall(limit, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetStorefrontConsignmentNeedsYouResponse> getStorefrontConsignmentNeedsYouWithHttpInfo(BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = getStorefrontConsignmentNeedsYouValidateBeforeCall(limit, null);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentNeedsYouResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getStorefrontConsignmentNeedsYouAsync(BigDecimal limit, final ApiCallback<GetStorefrontConsignmentNeedsYouResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentNeedsYouValidateBeforeCall(limit, _callback);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentNeedsYouResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetStorefrontConsignmentNeedsYouRequest {
+        private BigDecimal limit;
+
+        private APIgetStorefrontConsignmentNeedsYouRequest() {
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIgetStorefrontConsignmentNeedsYouRequest
+         */
+        public APIgetStorefrontConsignmentNeedsYouRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for getStorefrontConsignmentNeedsYou
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontConsignmentNeedsYouCall(limit, _callback);
+        }
+
+        /**
+         * Execute getStorefrontConsignmentNeedsYou request
+         * @return GetStorefrontConsignmentNeedsYouResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontConsignmentNeedsYouResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontConsignmentNeedsYouResponse> localVarResp = getStorefrontConsignmentNeedsYouWithHttpInfo(limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontConsignmentNeedsYou request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontConsignmentNeedsYouResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontConsignmentNeedsYouResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontConsignmentNeedsYouWithHttpInfo(limit);
+        }
+
+        /**
+         * Execute getStorefrontConsignmentNeedsYou request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontConsignmentNeedsYouResponse> _callback) throws ApiException {
+            return getStorefrontConsignmentNeedsYouAsync(limit, _callback);
+        }
+    }
+
+    /**
+     * What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+     * 
+     * @return APIgetStorefrontConsignmentNeedsYouRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetStorefrontConsignmentNeedsYouRequest getStorefrontConsignmentNeedsYou() {
+        return new APIgetStorefrontConsignmentNeedsYouRequest();
+    }
+    private okhttp3.Call getStorefrontConsignmentSettingCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/settings";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStorefrontConsignmentSettingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentSettingCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetStorefrontConsignmentSettingResponse> getStorefrontConsignmentSettingWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getStorefrontConsignmentSettingValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getStorefrontConsignmentSettingAsync(final ApiCallback<GetStorefrontConsignmentSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStorefrontConsignmentSettingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetStorefrontConsignmentSettingRequest {
+
+        private APIgetStorefrontConsignmentSettingRequest() {
+        }
+
+        /**
+         * Build call for getStorefrontConsignmentSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontConsignmentSettingCall(_callback);
+        }
+
+        /**
+         * Execute getStorefrontConsignmentSetting request
+         * @return GetStorefrontConsignmentSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontConsignmentSettingResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontConsignmentSettingResponse> localVarResp = getStorefrontConsignmentSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontConsignmentSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontConsignmentSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontConsignmentSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontConsignmentSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefrontConsignmentSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontConsignmentSettingResponse> _callback) throws ApiException {
+            return getStorefrontConsignmentSettingAsync(_callback);
+        }
+    }
+
+    /**
+     * Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+     * 
+     * @return APIgetStorefrontConsignmentSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetStorefrontConsignmentSettingRequest getStorefrontConsignmentSetting() {
+        return new APIgetStorefrontConsignmentSettingRequest();
+    }
+    private okhttp3.Call getStorefrontMerchCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2780,81 +6988,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
-     * 
-     * @return GetStorefrontMerchResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStorefrontMerchResponse getStorefrontMerch() throws ApiException {
-        ApiResponse<GetStorefrontMerchResponse> localVarResp = getStorefrontMerchWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
-     * 
-     * @return ApiResponse&lt;GetStorefrontMerchResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStorefrontMerchResponse> getStorefrontMerchWithHttpInfo() throws ApiException {
+    private ApiResponse<GetStorefrontMerchResponse> getStorefrontMerchWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getStorefrontMerchValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetStorefrontMerchResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStorefrontMerchAsync(final ApiCallback<GetStorefrontMerchResponse> _callback) throws ApiException {
+    private okhttp3.Call getStorefrontMerchAsync(final ApiCallback<GetStorefrontMerchResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStorefrontMerchValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetStorefrontMerchResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStorefrontMerchRequest {
+
+        private APIgetStorefrontMerchRequest() {
+        }
+
+        /**
+         * Build call for getStorefrontMerch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontMerchCall(_callback);
+        }
+
+        /**
+         * Execute getStorefrontMerch request
+         * @return GetStorefrontMerchResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontMerchResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontMerchResponse> localVarResp = getStorefrontMerchWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontMerch request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontMerchResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontMerchResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontMerchWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefrontMerch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontMerchResponse> _callback) throws ApiException {
+            return getStorefrontMerchAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getStorefrontProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
+     * 
+     * @return APIgetStorefrontMerchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2867,7 +7108,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStorefrontProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIgetStorefrontMerchRequest getStorefrontMerch() {
+        return new APIgetStorefrontMerchRequest();
+    }
+    private okhttp3.Call getStorefrontProfileCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2922,81 +7166,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
-     * 
-     * @return GetStorefrontProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStorefrontProfileResponse getStorefrontProfile() throws ApiException {
-        ApiResponse<GetStorefrontProfileResponse> localVarResp = getStorefrontProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
-     * 
-     * @return ApiResponse&lt;GetStorefrontProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStorefrontProfileResponse> getStorefrontProfileWithHttpInfo() throws ApiException {
+    private ApiResponse<GetStorefrontProfileResponse> getStorefrontProfileWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getStorefrontProfileValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetStorefrontProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStorefrontProfileAsync(final ApiCallback<GetStorefrontProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call getStorefrontProfileAsync(final ApiCallback<GetStorefrontProfileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStorefrontProfileValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetStorefrontProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStorefrontProfileRequest {
+
+        private APIgetStorefrontProfileRequest() {
+        }
+
+        /**
+         * Build call for getStorefrontProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontProfileCall(_callback);
+        }
+
+        /**
+         * Execute getStorefrontProfile request
+         * @return GetStorefrontProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontProfileResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontProfileResponse> localVarResp = getStorefrontProfileWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontProfile request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontProfileResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontProfileWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefrontProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontProfileResponse> _callback) throws ApiException {
+            return getStorefrontProfileAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getStorefrontShipping
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
+     * 
+     * @return APIgetStorefrontProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3009,7 +7286,188 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStorefrontShippingCall(final ApiCallback _callback) throws ApiException {
+    public APIgetStorefrontProfileRequest getStorefrontProfile() {
+        return new APIgetStorefrontProfileRequest();
+    }
+    private okhttp3.Call getStorefrontReviewSummaryCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/reviews/summary";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStorefrontReviewSummaryValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getStorefrontReviewSummaryCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetStorefrontReviewSummaryResponse> getStorefrontReviewSummaryWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getStorefrontReviewSummaryValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetStorefrontReviewSummaryResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getStorefrontReviewSummaryAsync(final ApiCallback<GetStorefrontReviewSummaryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStorefrontReviewSummaryValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetStorefrontReviewSummaryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetStorefrontReviewSummaryRequest {
+
+        private APIgetStorefrontReviewSummaryRequest() {
+        }
+
+        /**
+         * Build call for getStorefrontReviewSummary
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontReviewSummaryCall(_callback);
+        }
+
+        /**
+         * Execute getStorefrontReviewSummary request
+         * @return GetStorefrontReviewSummaryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontReviewSummaryResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontReviewSummaryResponse> localVarResp = getStorefrontReviewSummaryWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontReviewSummary request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontReviewSummaryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontReviewSummaryResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontReviewSummaryWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefrontReviewSummary request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontReviewSummaryResponse> _callback) throws ApiException {
+            return getStorefrontReviewSummaryAsync(_callback);
+        }
+    }
+
+    /**
+     * The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+     * 
+     * @return APIgetStorefrontReviewSummaryRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetStorefrontReviewSummaryRequest getStorefrontReviewSummary() {
+        return new APIgetStorefrontReviewSummaryRequest();
+    }
+    private okhttp3.Call getStorefrontShippingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3064,81 +7522,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
-     * 
-     * @return GetStorefrontShippingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStorefrontShippingResponse getStorefrontShipping() throws ApiException {
-        ApiResponse<GetStorefrontShippingResponse> localVarResp = getStorefrontShippingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
-     * 
-     * @return ApiResponse&lt;GetStorefrontShippingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStorefrontShippingResponse> getStorefrontShippingWithHttpInfo() throws ApiException {
+    private ApiResponse<GetStorefrontShippingResponse> getStorefrontShippingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getStorefrontShippingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetStorefrontShippingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStorefrontShippingAsync(final ApiCallback<GetStorefrontShippingResponse> _callback) throws ApiException {
+    private okhttp3.Call getStorefrontShippingAsync(final ApiCallback<GetStorefrontShippingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStorefrontShippingValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetStorefrontShippingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStorefrontShippingRequest {
+
+        private APIgetStorefrontShippingRequest() {
+        }
+
+        /**
+         * Build call for getStorefrontShipping
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontShippingCall(_callback);
+        }
+
+        /**
+         * Execute getStorefrontShipping request
+         * @return GetStorefrontShippingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontShippingResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontShippingResponse> localVarResp = getStorefrontShippingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontShipping request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontShippingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontShippingResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontShippingWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefrontShipping request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontShippingResponse> _callback) throws ApiException {
+            return getStorefrontShippingAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getStorefrontSite
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
+     * 
+     * @return APIgetStorefrontShippingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3151,7 +7642,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStorefrontSiteCall(final ApiCallback _callback) throws ApiException {
+    public APIgetStorefrontShippingRequest getStorefrontShipping() {
+        return new APIgetStorefrontShippingRequest();
+    }
+    private okhttp3.Call getStorefrontSiteCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3206,81 +7700,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
-     * 
-     * @return StorefrontResponse3
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse3 getStorefrontSite() throws ApiException {
-        ApiResponse<StorefrontResponse3> localVarResp = getStorefrontSiteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse3&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse3> getStorefrontSiteWithHttpInfo() throws ApiException {
+    private ApiResponse<StorefrontResponse3> getStorefrontSiteWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getStorefrontSiteValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStorefrontSiteAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+    private okhttp3.Call getStorefrontSiteAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStorefrontSiteValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStorefrontSiteRequest {
+
+        private APIgetStorefrontSiteRequest() {
+        }
+
+        /**
+         * Build call for getStorefrontSite
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontSiteCall(_callback);
+        }
+
+        /**
+         * Execute getStorefrontSite request
+         * @return StorefrontResponse3
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse3 execute() throws ApiException {
+            ApiResponse<StorefrontResponse3> localVarResp = getStorefrontSiteWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontSite request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse3&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse3> executeWithHttpInfo() throws ApiException {
+            return getStorefrontSiteWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefrontSite request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+            return getStorefrontSiteAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getStorefrontTradeSite
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
+     * 
+     * @return APIgetStorefrontSiteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3293,7 +7820,197 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStorefrontTradeSiteCall(final ApiCallback _callback) throws ApiException {
+    public APIgetStorefrontSiteRequest getStorefrontSite() {
+        return new APIgetStorefrontSiteRequest();
+    }
+    private okhttp3.Call getStorefrontSitePostCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/site/posts/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStorefrontSitePostValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getStorefrontSitePost(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getStorefrontSitePostCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<StorefrontSitePostResponse> getStorefrontSitePostWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getStorefrontSitePostValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getStorefrontSitePostAsync(String id, final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStorefrontSitePostValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetStorefrontSitePostRequest {
+        private final String id;
+
+        private APIgetStorefrontSitePostRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getStorefrontSitePost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontSitePostCall(id, _callback);
+        }
+
+        /**
+         * Execute getStorefrontSitePost request
+         * @return StorefrontSitePostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontSitePostResponse execute() throws ApiException {
+            ApiResponse<StorefrontSitePostResponse> localVarResp = getStorefrontSitePostWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontSitePost request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontSitePostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontSitePostResponse> executeWithHttpInfo() throws ApiException {
+            return getStorefrontSitePostWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getStorefrontSitePost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+            return getStorefrontSitePostAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One Journal post: its draft, what is live, status and dates.
+     * 
+     * @param id  (required)
+     * @return APIgetStorefrontSitePostRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetStorefrontSitePostRequest getStorefrontSitePost(String id) {
+        return new APIgetStorefrontSitePostRequest(id);
+    }
+    private okhttp3.Call getStorefrontTradeSiteCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3348,81 +8065,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
-     * 
-     * @return StorefrontResponse3
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse3 getStorefrontTradeSite() throws ApiException {
-        ApiResponse<StorefrontResponse3> localVarResp = getStorefrontTradeSiteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
-     * 
-     * @return ApiResponse&lt;StorefrontResponse3&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse3> getStorefrontTradeSiteWithHttpInfo() throws ApiException {
+    private ApiResponse<StorefrontResponse3> getStorefrontTradeSiteWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getStorefrontTradeSiteValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStorefrontTradeSiteAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+    private okhttp3.Call getStorefrontTradeSiteAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStorefrontTradeSiteValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStorefrontTradeSiteRequest {
+
+        private APIgetStorefrontTradeSiteRequest() {
+        }
+
+        /**
+         * Build call for getStorefrontTradeSite
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStorefrontTradeSiteCall(_callback);
+        }
+
+        /**
+         * Execute getStorefrontTradeSite request
+         * @return StorefrontResponse3
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse3 execute() throws ApiException {
+            ApiResponse<StorefrontResponse3> localVarResp = getStorefrontTradeSiteWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStorefrontTradeSite request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse3&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse3> executeWithHttpInfo() throws ApiException {
+            return getStorefrontTradeSiteWithHttpInfo();
+        }
+
+        /**
+         * Execute getStorefrontTradeSite request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+            return getStorefrontTradeSiteAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listStorefrontHighlights
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
+     * 
+     * @return APIgetStorefrontTradeSiteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3435,7 +8185,486 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStorefrontHighlightsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetStorefrontTradeSiteRequest getStorefrontTradeSite() {
+        return new APIgetStorefrontTradeSiteRequest();
+    }
+    private okhttp3.Call listStorefrontConsignmentConsignorsCall(String q, String status, String owed, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (owed != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("owed", owed));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listStorefrontConsignmentConsignorsValidateBeforeCall(String q, String status, String owed, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listStorefrontConsignmentConsignorsCall(q, status, owed, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListStorefrontConsignmentConsignorsResponse> listStorefrontConsignmentConsignorsWithHttpInfo(String q, String status, String owed, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listStorefrontConsignmentConsignorsValidateBeforeCall(q, status, owed, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListStorefrontConsignmentConsignorsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listStorefrontConsignmentConsignorsAsync(String q, String status, String owed, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListStorefrontConsignmentConsignorsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listStorefrontConsignmentConsignorsValidateBeforeCall(q, status, owed, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListStorefrontConsignmentConsignorsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistStorefrontConsignmentConsignorsRequest {
+        private String q;
+        private String status;
+        private String owed;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistStorefrontConsignmentConsignorsRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistStorefrontConsignmentConsignorsRequest
+         */
+        public APIlistStorefrontConsignmentConsignorsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistStorefrontConsignmentConsignorsRequest
+         */
+        public APIlistStorefrontConsignmentConsignorsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set owed
+         * @param owed owed &#x3D; something is owed to them right now. (optional)
+         * @return APIlistStorefrontConsignmentConsignorsRequest
+         */
+        public APIlistStorefrontConsignmentConsignorsRequest owed(String owed) {
+            this.owed = owed;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistStorefrontConsignmentConsignorsRequest
+         */
+        public APIlistStorefrontConsignmentConsignorsRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistStorefrontConsignmentConsignorsRequest
+         */
+        public APIlistStorefrontConsignmentConsignorsRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listStorefrontConsignmentConsignors
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontConsignmentConsignorsCall(q, status, owed, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listStorefrontConsignmentConsignors request
+         * @return ListStorefrontConsignmentConsignorsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontConsignmentConsignorsResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontConsignmentConsignorsResponse> localVarResp = listStorefrontConsignmentConsignorsWithHttpInfo(q, status, owed, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontConsignmentConsignors request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontConsignmentConsignorsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontConsignmentConsignorsResponse> executeWithHttpInfo() throws ApiException {
+            return listStorefrontConsignmentConsignorsWithHttpInfo(q, status, owed, page, pageSize);
+        }
+
+        /**
+         * Execute listStorefrontConsignmentConsignors request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontConsignmentConsignorsResponse> _callback) throws ApiException {
+            return listStorefrontConsignmentConsignorsAsync(q, status, owed, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * Your consignors with items, sold and owed (cents). Filters: &#x60;q&#x60; (name, email, phone), &#x60;status&#x60; (active | archived | all), &#x60;owed&#x60; (owed | all), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+     * 
+     * @return APIlistStorefrontConsignmentConsignorsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistStorefrontConsignmentConsignorsRequest listStorefrontConsignmentConsignors() {
+        return new APIlistStorefrontConsignmentConsignorsRequest();
+    }
+    private okhttp3.Call listStorefrontConsignmentIntakesCall(String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/intakes";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listStorefrontConsignmentIntakesValidateBeforeCall(String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listStorefrontConsignmentIntakesCall(status, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListStorefrontConsignmentIntakesResponse> listStorefrontConsignmentIntakesWithHttpInfo(String status, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listStorefrontConsignmentIntakesValidateBeforeCall(status, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListStorefrontConsignmentIntakesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listStorefrontConsignmentIntakesAsync(String status, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListStorefrontConsignmentIntakesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listStorefrontConsignmentIntakesValidateBeforeCall(status, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListStorefrontConsignmentIntakesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistStorefrontConsignmentIntakesRequest {
+        private String status;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistStorefrontConsignmentIntakesRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistStorefrontConsignmentIntakesRequest
+         */
+        public APIlistStorefrontConsignmentIntakesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistStorefrontConsignmentIntakesRequest
+         */
+        public APIlistStorefrontConsignmentIntakesRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistStorefrontConsignmentIntakesRequest
+         */
+        public APIlistStorefrontConsignmentIntakesRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listStorefrontConsignmentIntakes
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontConsignmentIntakesCall(status, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listStorefrontConsignmentIntakes request
+         * @return ListStorefrontConsignmentIntakesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontConsignmentIntakesResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontConsignmentIntakesResponse> localVarResp = listStorefrontConsignmentIntakesWithHttpInfo(status, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontConsignmentIntakes request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontConsignmentIntakesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontConsignmentIntakesResponse> executeWithHttpInfo() throws ApiException {
+            return listStorefrontConsignmentIntakesWithHttpInfo(status, page, pageSize);
+        }
+
+        /**
+         * Execute listStorefrontConsignmentIntakes request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontConsignmentIntakesResponse> _callback) throws ApiException {
+            return listStorefrontConsignmentIntakesAsync(status, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * Lots sent through your public Consign with us page. &#x60;status&#x60; pending (default) | accepted | declined | all, &#x60;page&#x60;, &#x60;pageSize&#x60;.
+     * 
+     * @return APIlistStorefrontConsignmentIntakesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistStorefrontConsignmentIntakesRequest listStorefrontConsignmentIntakes() {
+        return new APIlistStorefrontConsignmentIntakesRequest();
+    }
+    private okhttp3.Call listStorefrontHighlightsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3490,81 +8719,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
-     * 
-     * @return ListStorefrontHighlightsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStorefrontHighlightsResponse listStorefrontHighlights() throws ApiException {
-        ApiResponse<ListStorefrontHighlightsResponse> localVarResp = listStorefrontHighlightsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
-     * 
-     * @return ApiResponse&lt;ListStorefrontHighlightsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStorefrontHighlightsResponse> listStorefrontHighlightsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListStorefrontHighlightsResponse> listStorefrontHighlightsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listStorefrontHighlightsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListStorefrontHighlightsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStorefrontHighlightsAsync(final ApiCallback<ListStorefrontHighlightsResponse> _callback) throws ApiException {
+    private okhttp3.Call listStorefrontHighlightsAsync(final ApiCallback<ListStorefrontHighlightsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listStorefrontHighlightsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListStorefrontHighlightsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStorefrontHighlightsRequest {
+
+        private APIlistStorefrontHighlightsRequest() {
+        }
+
+        /**
+         * Build call for listStorefrontHighlights
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontHighlightsCall(_callback);
+        }
+
+        /**
+         * Execute listStorefrontHighlights request
+         * @return ListStorefrontHighlightsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontHighlightsResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontHighlightsResponse> localVarResp = listStorefrontHighlightsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontHighlights request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontHighlightsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontHighlightsResponse> executeWithHttpInfo() throws ApiException {
+            return listStorefrontHighlightsWithHttpInfo();
+        }
+
+        /**
+         * Execute listStorefrontHighlights request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontHighlightsResponse> _callback) throws ApiException {
+            return listStorefrontHighlightsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listStorefrontSections
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
+     * 
+     * @return APIlistStorefrontHighlightsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3577,7 +8839,308 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStorefrontSectionsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistStorefrontHighlightsRequest listStorefrontHighlights() {
+        return new APIlistStorefrontHighlightsRequest();
+    }
+    private okhttp3.Call listStorefrontReviewsCall(String q, String source, String rating, String reply, String visibility, String sort, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/reviews";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (source != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("source", source));
+        }
+
+        if (rating != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("rating", rating));
+        }
+
+        if (reply != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reply", reply));
+        }
+
+        if (visibility != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("visibility", visibility));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listStorefrontReviewsValidateBeforeCall(String q, String source, String rating, String reply, String visibility, String sort, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listStorefrontReviewsCall(q, source, rating, reply, visibility, sort, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListStorefrontReviewsResponse> listStorefrontReviewsWithHttpInfo(String q, String source, String rating, String reply, String visibility, String sort, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listStorefrontReviewsValidateBeforeCall(q, source, rating, reply, visibility, sort, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListStorefrontReviewsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listStorefrontReviewsAsync(String q, String source, String rating, String reply, String visibility, String sort, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListStorefrontReviewsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listStorefrontReviewsValidateBeforeCall(q, source, rating, reply, visibility, sort, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListStorefrontReviewsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistStorefrontReviewsRequest {
+        private String q;
+        private String source;
+        private String rating;
+        private String reply;
+        private String visibility;
+        private String sort;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistStorefrontReviewsRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set source
+         * @param source REVIEW_SOURCES, or all. (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest source(String source) {
+            this.source = source;
+            return this;
+        }
+
+        /**
+         * Set rating
+         * @param rating  (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest rating(String rating) {
+            this.rating = rating;
+            return this;
+        }
+
+        /**
+         * Set reply
+         * @param reply needs &#x3D; no reply yet; replied &#x3D; has one. (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest reply(String reply) {
+            this.reply = reply;
+            return this;
+        }
+
+        /**
+         * Set visibility
+         * @param visibility shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned. (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest visibility(String visibility) {
+            this.visibility = visibility;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort  (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistStorefrontReviewsRequest
+         */
+        public APIlistStorefrontReviewsRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listStorefrontReviews
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontReviewsCall(q, source, rating, reply, visibility, sort, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listStorefrontReviews request
+         * @return ListStorefrontReviewsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontReviewsResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontReviewsResponse> localVarResp = listStorefrontReviewsWithHttpInfo(q, source, rating, reply, visibility, sort, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontReviews request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontReviewsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontReviewsResponse> executeWithHttpInfo() throws ApiException {
+            return listStorefrontReviewsWithHttpInfo(q, source, rating, reply, visibility, sort, page, pageSize);
+        }
+
+        /**
+         * Execute listStorefrontReviews request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontReviewsResponse> _callback) throws ApiException {
+            return listStorefrontReviewsAsync(q, source, rating, reply, visibility, sort, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: &#x60;q&#x60; (text or item), &#x60;source&#x60; (crossly | ebay | etsy | all), &#x60;rating&#x60; (1-5 | all), &#x60;reply&#x60; (needs | replied | all), &#x60;visibility&#x60; (shown | hidden | featured | all), &#x60;sort&#x60; (newest | oldest | lowest | highest), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+     * 
+     * @return APIlistStorefrontReviewsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistStorefrontReviewsRequest listStorefrontReviews() {
+        return new APIlistStorefrontReviewsRequest();
+    }
+    private okhttp3.Call listStorefrontSectionsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3632,81 +9195,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
-     * 
-     * @return StorefrontResponse4
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse4 listStorefrontSections() throws ApiException {
-        ApiResponse<StorefrontResponse4> localVarResp = listStorefrontSectionsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse4&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse4> listStorefrontSectionsWithHttpInfo() throws ApiException {
+    private ApiResponse<StorefrontResponse4> listStorefrontSectionsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listStorefrontSectionsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<StorefrontResponse4>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStorefrontSectionsAsync(final ApiCallback<StorefrontResponse4> _callback) throws ApiException {
+    private okhttp3.Call listStorefrontSectionsAsync(final ApiCallback<StorefrontResponse4> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listStorefrontSectionsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse4>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStorefrontSectionsRequest {
+
+        private APIlistStorefrontSectionsRequest() {
+        }
+
+        /**
+         * Build call for listStorefrontSections
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontSectionsCall(_callback);
+        }
+
+        /**
+         * Execute listStorefrontSections request
+         * @return StorefrontResponse4
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse4 execute() throws ApiException {
+            ApiResponse<StorefrontResponse4> localVarResp = listStorefrontSectionsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontSections request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse4&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse4> executeWithHttpInfo() throws ApiException {
+            return listStorefrontSectionsWithHttpInfo();
+        }
+
+        /**
+         * Execute listStorefrontSections request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse4> _callback) throws ApiException {
+            return listStorefrontSectionsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listStorefrontSiteVersions
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
+     * 
+     * @return APIlistStorefrontSectionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3719,7 +9315,188 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStorefrontSiteVersionsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistStorefrontSectionsRequest listStorefrontSections() {
+        return new APIlistStorefrontSectionsRequest();
+    }
+    private okhttp3.Call listStorefrontSitePostsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/site/posts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listStorefrontSitePostsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listStorefrontSitePostsCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListStorefrontSitePostsResponse> listStorefrontSitePostsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listStorefrontSitePostsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListStorefrontSitePostsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listStorefrontSitePostsAsync(final ApiCallback<ListStorefrontSitePostsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listStorefrontSitePostsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListStorefrontSitePostsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistStorefrontSitePostsRequest {
+
+        private APIlistStorefrontSitePostsRequest() {
+        }
+
+        /**
+         * Build call for listStorefrontSitePosts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontSitePostsCall(_callback);
+        }
+
+        /**
+         * Execute listStorefrontSitePosts request
+         * @return ListStorefrontSitePostsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontSitePostsResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontSitePostsResponse> localVarResp = listStorefrontSitePostsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontSitePosts request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontSitePostsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontSitePostsResponse> executeWithHttpInfo() throws ApiException {
+            return listStorefrontSitePostsWithHttpInfo();
+        }
+
+        /**
+         * Execute listStorefrontSitePosts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontSitePostsResponse> _callback) throws ApiException {
+            return listStorefrontSitePostsAsync(_callback);
+        }
+    }
+
+    /**
+     * Your website&#39;s Journal posts (drafts and published), newest change first.
+     * 
+     * @return APIlistStorefrontSitePostsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistStorefrontSitePostsRequest listStorefrontSitePosts() {
+        return new APIlistStorefrontSitePostsRequest();
+    }
+    private okhttp3.Call listStorefrontSiteVersionsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3774,81 +9551,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Saved versions of the website, newest first (publish, restore and template points; up to 30).
-     * 
-     * @return ListStorefrontSiteVersionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStorefrontSiteVersionsResponse listStorefrontSiteVersions() throws ApiException {
-        ApiResponse<ListStorefrontSiteVersionsResponse> localVarResp = listStorefrontSiteVersionsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Saved versions of the website, newest first (publish, restore and template points; up to 30).
-     * 
-     * @return ApiResponse&lt;ListStorefrontSiteVersionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStorefrontSiteVersionsResponse> listStorefrontSiteVersionsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListStorefrontSiteVersionsResponse> listStorefrontSiteVersionsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listStorefrontSiteVersionsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListStorefrontSiteVersionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Saved versions of the website, newest first (publish, restore and template points; up to 30). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStorefrontSiteVersionsAsync(final ApiCallback<ListStorefrontSiteVersionsResponse> _callback) throws ApiException {
+    private okhttp3.Call listStorefrontSiteVersionsAsync(final ApiCallback<ListStorefrontSiteVersionsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listStorefrontSiteVersionsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListStorefrontSiteVersionsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStorefrontSiteVersionsRequest {
+
+        private APIlistStorefrontSiteVersionsRequest() {
+        }
+
+        /**
+         * Build call for listStorefrontSiteVersions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontSiteVersionsCall(_callback);
+        }
+
+        /**
+         * Execute listStorefrontSiteVersions request
+         * @return ListStorefrontSiteVersionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontSiteVersionsResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontSiteVersionsResponse> localVarResp = listStorefrontSiteVersionsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontSiteVersions request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontSiteVersionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontSiteVersionsResponse> executeWithHttpInfo() throws ApiException {
+            return listStorefrontSiteVersionsWithHttpInfo();
+        }
+
+        /**
+         * Execute listStorefrontSiteVersions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontSiteVersionsResponse> _callback) throws ApiException {
+            return listStorefrontSiteVersionsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listStorefrontStoryArchive
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Saved versions of the website, newest first (publish, restore and template points; up to 30).
+     * 
+     * @return APIlistStorefrontSiteVersionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3861,7 +9671,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStorefrontStoryArchiveCall(final ApiCallback _callback) throws ApiException {
+    public APIlistStorefrontSiteVersionsRequest listStorefrontSiteVersions() {
+        return new APIlistStorefrontSiteVersionsRequest();
+    }
+    private okhttp3.Call listStorefrontStoryArchiveCall(String before, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3887,6 +9700,14 @@ public class StorefrontApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (before != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("before", before));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3908,89 +9729,144 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listStorefrontStoryArchiveValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listStorefrontStoryArchiveValidateBeforeCall(String before, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listStorefrontStoryArchiveCall(_callback);
+        okhttp3.Call localVarCall = listStorefrontStoryArchiveCall(before, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
-     * 
-     * @return ListStorefrontStoryArchiveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStorefrontStoryArchiveResponse listStorefrontStoryArchive() throws ApiException {
-        ApiResponse<ListStorefrontStoryArchiveResponse> localVarResp = listStorefrontStoryArchiveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
-     * 
-     * @return ApiResponse&lt;ListStorefrontStoryArchiveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStorefrontStoryArchiveResponse> listStorefrontStoryArchiveWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listStorefrontStoryArchiveValidateBeforeCall(null);
+    private ApiResponse<ListStorefrontStoryArchiveResponse> listStorefrontStoryArchiveWithHttpInfo(String before, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listStorefrontStoryArchiveValidateBeforeCall(before, limit, null);
         Type localVarReturnType = new TypeToken<ListStorefrontStoryArchiveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStorefrontStoryArchiveAsync(final ApiCallback<ListStorefrontStoryArchiveResponse> _callback) throws ApiException {
+    private okhttp3.Call listStorefrontStoryArchiveAsync(String before, BigDecimal limit, final ApiCallback<ListStorefrontStoryArchiveResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listStorefrontStoryArchiveValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listStorefrontStoryArchiveValidateBeforeCall(before, limit, _callback);
         Type localVarReturnType = new TypeToken<ListStorefrontStoryArchiveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStorefrontStoryArchiveRequest {
+        private String before;
+        private BigDecimal limit;
+
+        private APIlistStorefrontStoryArchiveRequest() {
+        }
+
+        /**
+         * Set before
+         * @param before  (optional)
+         * @return APIlistStorefrontStoryArchiveRequest
+         */
+        public APIlistStorefrontStoryArchiveRequest before(String before) {
+            this.before = before;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistStorefrontStoryArchiveRequest
+         */
+        public APIlistStorefrontStoryArchiveRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listStorefrontStoryArchive
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStorefrontStoryArchiveCall(before, limit, _callback);
+        }
+
+        /**
+         * Execute listStorefrontStoryArchive request
+         * @return ListStorefrontStoryArchiveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontStoryArchiveResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontStoryArchiveResponse> localVarResp = listStorefrontStoryArchiveWithHttpInfo(before, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStorefrontStoryArchive request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontStoryArchiveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontStoryArchiveResponse> executeWithHttpInfo() throws ApiException {
+            return listStorefrontStoryArchiveWithHttpInfo(before, limit);
+        }
+
+        /**
+         * Execute listStorefrontStoryArchive request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontStoryArchiveResponse> _callback) throws ApiException {
+            return listStorefrontStoryArchiveAsync(before, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefront
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
+     * 
+     * @return APIlistStorefrontStoryArchiveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4003,7 +9879,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontCall(final ApiCallback _callback) throws ApiException {
+    public APIlistStorefrontStoryArchiveRequest listStorefrontStoryArchive() {
+        return new APIlistStorefrontStoryArchiveRequest();
+    }
+    private okhttp3.Call updateStorefrontCall(UpdateStorefrontRequest updateStorefrontRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4018,7 +9897,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateStorefrontRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront";
@@ -4038,7 +9917,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4050,90 +9929,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontValidateBeforeCall(UpdateStorefrontRequest updateStorefrontRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateStorefrontCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontCall(updateStorefrontRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
-     * 
-     * @return GetStorefrontResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStorefrontResponse updateStorefront() throws ApiException {
-        ApiResponse<GetStorefrontResponse> localVarResp = updateStorefrontWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
-     * 
-     * @return ApiResponse&lt;GetStorefrontResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStorefrontResponse> updateStorefrontWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontValidateBeforeCall(null);
+    private ApiResponse<GetStorefrontResponse> updateStorefrontWithHttpInfo(UpdateStorefrontRequest updateStorefrontRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontValidateBeforeCall(updateStorefrontRequest, null);
         Type localVarReturnType = new TypeToken<GetStorefrontResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontAsync(final ApiCallback<GetStorefrontResponse> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontAsync(UpdateStorefrontRequest updateStorefrontRequest, final ApiCallback<GetStorefrontResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontValidateBeforeCall(updateStorefrontRequest, _callback);
         Type localVarReturnType = new TypeToken<GetStorefrontResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontRequest {
+        private UpdateStorefrontRequest updateStorefrontRequest;
+
+        private APIupdateStorefrontRequest() {
+        }
+
+        /**
+         * Set updateStorefrontRequest
+         * @param updateStorefrontRequest  (optional)
+         * @return APIupdateStorefrontRequest
+         */
+        public APIupdateStorefrontRequest updateStorefrontRequest(UpdateStorefrontRequest updateStorefrontRequest) {
+            this.updateStorefrontRequest = updateStorefrontRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefront
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontCall(updateStorefrontRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefront request
+         * @return GetStorefrontResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontResponse> localVarResp = updateStorefrontWithHttpInfo(updateStorefrontRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefront request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontWithHttpInfo(updateStorefrontRequest);
+        }
+
+        /**
+         * Execute updateStorefront request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontResponse> _callback) throws ApiException {
+            return updateStorefrontAsync(updateStorefrontRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontHighlight
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
+     * 
+     * @return APIupdateStorefrontRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4146,7 +10068,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontHighlightCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontRequest updateStorefront() {
+        return new APIupdateStorefrontRequest();
+    }
+    private okhttp3.Call updateStorefrontConsignmentConsignorCall(String id, UpdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4161,7 +10086,394 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateStorefrontConsignmentConsignorRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/consignors/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateStorefrontConsignmentConsignorValidateBeforeCall(String id, UpdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignorRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateStorefrontConsignmentConsignor(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateStorefrontConsignmentConsignorCall(id, updateStorefrontConsignmentConsignorRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateStorefrontConsignmentConsignorResponse> updateStorefrontConsignmentConsignorWithHttpInfo(String id, UpdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignorRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontConsignmentConsignorValidateBeforeCall(id, updateStorefrontConsignmentConsignorRequest, null);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateStorefrontConsignmentConsignorAsync(String id, UpdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignorRequest, final ApiCallback<CreateStorefrontConsignmentConsignorResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateStorefrontConsignmentConsignorValidateBeforeCall(id, updateStorefrontConsignmentConsignorRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStorefrontConsignmentConsignorResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateStorefrontConsignmentConsignorRequest {
+        private final String id;
+        private UpdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignorRequest;
+
+        private APIupdateStorefrontConsignmentConsignorRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateStorefrontConsignmentConsignorRequest
+         * @param updateStorefrontConsignmentConsignorRequest  (optional)
+         * @return APIupdateStorefrontConsignmentConsignorRequest
+         */
+        public APIupdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignorRequest(UpdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignorRequest) {
+            this.updateStorefrontConsignmentConsignorRequest = updateStorefrontConsignmentConsignorRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontConsignmentConsignor
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontConsignmentConsignorCall(id, updateStorefrontConsignmentConsignorRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontConsignmentConsignor request
+         * @return CreateStorefrontConsignmentConsignorResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStorefrontConsignmentConsignorResponse execute() throws ApiException {
+            ApiResponse<CreateStorefrontConsignmentConsignorResponse> localVarResp = updateStorefrontConsignmentConsignorWithHttpInfo(id, updateStorefrontConsignmentConsignorRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontConsignmentConsignor request with HTTP info returned
+         * @return ApiResponse&lt;CreateStorefrontConsignmentConsignorResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStorefrontConsignmentConsignorResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontConsignmentConsignorWithHttpInfo(id, updateStorefrontConsignmentConsignorRequest);
+        }
+
+        /**
+         * Execute updateStorefrontConsignmentConsignor request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStorefrontConsignmentConsignorResponse> _callback) throws ApiException {
+            return updateStorefrontConsignmentConsignorAsync(id, updateStorefrontConsignmentConsignorRequest, _callback);
+        }
+    }
+
+    /**
+     * Change a consignor’s contact, payout method, notes or default split, or archive them (&#x60;archived: true&#x60;).
+     * 
+     * @param id  (required)
+     * @return APIupdateStorefrontConsignmentConsignorRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateStorefrontConsignmentConsignorRequest updateStorefrontConsignmentConsignor(String id) {
+        return new APIupdateStorefrontConsignmentConsignorRequest(id);
+    }
+    private okhttp3.Call updateStorefrontConsignmentSettingCall(UpdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSettingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateStorefrontConsignmentSettingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/consignment/settings";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateStorefrontConsignmentSettingValidateBeforeCall(UpdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSettingRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = updateStorefrontConsignmentSettingCall(updateStorefrontConsignmentSettingRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetStorefrontConsignmentSettingResponse> updateStorefrontConsignmentSettingWithHttpInfo(UpdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSettingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontConsignmentSettingValidateBeforeCall(updateStorefrontConsignmentSettingRequest, null);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateStorefrontConsignmentSettingAsync(UpdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSettingRequest, final ApiCallback<GetStorefrontConsignmentSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateStorefrontConsignmentSettingValidateBeforeCall(updateStorefrontConsignmentSettingRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetStorefrontConsignmentSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateStorefrontConsignmentSettingRequest {
+        private UpdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSettingRequest;
+
+        private APIupdateStorefrontConsignmentSettingRequest() {
+        }
+
+        /**
+         * Set updateStorefrontConsignmentSettingRequest
+         * @param updateStorefrontConsignmentSettingRequest  (optional)
+         * @return APIupdateStorefrontConsignmentSettingRequest
+         */
+        public APIupdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSettingRequest(UpdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSettingRequest) {
+            this.updateStorefrontConsignmentSettingRequest = updateStorefrontConsignmentSettingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontConsignmentSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontConsignmentSettingCall(updateStorefrontConsignmentSettingRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontConsignmentSetting request
+         * @return GetStorefrontConsignmentSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontConsignmentSettingResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontConsignmentSettingResponse> localVarResp = updateStorefrontConsignmentSettingWithHttpInfo(updateStorefrontConsignmentSettingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontConsignmentSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontConsignmentSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontConsignmentSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontConsignmentSettingWithHttpInfo(updateStorefrontConsignmentSettingRequest);
+        }
+
+        /**
+         * Execute updateStorefrontConsignmentSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontConsignmentSettingResponse> _callback) throws ApiException {
+            return updateStorefrontConsignmentSettingAsync(updateStorefrontConsignmentSettingRequest, _callback);
+        }
+    }
+
+    /**
+     * Change the consignment settings: &#x60;accepting&#x60;, &#x60;showOnProfile&#x60;, &#x60;intro&#x60;, &#x60;terms&#x60; { splitBps, minPriceCents, durationDays, unsoldAction }.
+     * 
+     * @return APIupdateStorefrontConsignmentSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateStorefrontConsignmentSettingRequest updateStorefrontConsignmentSetting() {
+        return new APIupdateStorefrontConsignmentSettingRequest();
+    }
+    private okhttp3.Call updateStorefrontHighlightCall(String id, UpdateStorefrontHighlightRequest updateStorefrontHighlightRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateStorefrontHighlightRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/highlights/{id}"
@@ -4182,7 +10494,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4194,7 +10506,7 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontHighlightValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontHighlightValidateBeforeCall(String id, UpdateStorefrontHighlightRequest updateStorefrontHighlightRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -4202,90 +10514,133 @@ public class StorefrontApi {
         }
         
 
-        okhttp3.Call localVarCall = updateStorefrontHighlightCall(id, _callback);
+        okhttp3.Call localVarCall = updateStorefrontHighlightCall(id, updateStorefrontHighlightRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
-     * 
-     * @param id  (required)
-     * @return StorefrontHighlightResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontHighlightResponse updateStorefrontHighlight(String id) throws ApiException {
-        ApiResponse<StorefrontHighlightResponse> localVarResp = updateStorefrontHighlightWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontHighlightResponse> updateStorefrontHighlightWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontHighlightValidateBeforeCall(id, null);
+    private ApiResponse<StorefrontHighlightResponse> updateStorefrontHighlightWithHttpInfo(String id, UpdateStorefrontHighlightRequest updateStorefrontHighlightRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontHighlightValidateBeforeCall(id, updateStorefrontHighlightRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontHighlightAsync(String id, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontHighlightAsync(String id, UpdateStorefrontHighlightRequest updateStorefrontHighlightRequest, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontHighlightValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateStorefrontHighlightValidateBeforeCall(id, updateStorefrontHighlightRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontHighlightRequest {
+        private final String id;
+        private UpdateStorefrontHighlightRequest updateStorefrontHighlightRequest;
+
+        private APIupdateStorefrontHighlightRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateStorefrontHighlightRequest
+         * @param updateStorefrontHighlightRequest  (optional)
+         * @return APIupdateStorefrontHighlightRequest
+         */
+        public APIupdateStorefrontHighlightRequest updateStorefrontHighlightRequest(UpdateStorefrontHighlightRequest updateStorefrontHighlightRequest) {
+            this.updateStorefrontHighlightRequest = updateStorefrontHighlightRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontHighlight
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontHighlightCall(id, updateStorefrontHighlightRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontHighlight request
+         * @return StorefrontHighlightResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontHighlightResponse execute() throws ApiException {
+            ApiResponse<StorefrontHighlightResponse> localVarResp = updateStorefrontHighlightWithHttpInfo(id, updateStorefrontHighlightRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontHighlight request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontHighlightResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontHighlightWithHttpInfo(id, updateStorefrontHighlightRequest);
+        }
+
+        /**
+         * Execute updateStorefrontHighlight request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+            return updateStorefrontHighlightAsync(id, updateStorefrontHighlightRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontHighlightItemOrder
+     * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateStorefrontHighlightRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4298,7 +10653,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontHighlightItemOrderCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontHighlightRequest updateStorefrontHighlight(String id) {
+        return new APIupdateStorefrontHighlightRequest(id);
+    }
+    private okhttp3.Call updateStorefrontHighlightItemOrderCall(String id, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4313,7 +10671,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSaleBulkDeleteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/highlights/{id}/items/order"
@@ -4334,7 +10692,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4346,7 +10704,7 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontHighlightItemOrderValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontHighlightItemOrderValidateBeforeCall(String id, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -4354,89 +10712,133 @@ public class StorefrontApi {
         }
         
 
-        okhttp3.Call localVarCall = updateStorefrontHighlightItemOrderCall(id, _callback);
+        okhttp3.Call localVarCall = updateStorefrontHighlightItemOrderCall(id, createSaleBulkDeleteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the order of a highlight’s saved stories: every item id, first to last.
-     * 
-     * @param id  (required)
-     * @return StorefrontHighlightResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontHighlightResponse updateStorefrontHighlightItemOrder(String id) throws ApiException {
-        ApiResponse<StorefrontHighlightResponse> localVarResp = updateStorefrontHighlightItemOrderWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the order of a highlight’s saved stories: every item id, first to last.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontHighlightResponse> updateStorefrontHighlightItemOrderWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontHighlightItemOrderValidateBeforeCall(id, null);
+    private ApiResponse<StorefrontHighlightResponse> updateStorefrontHighlightItemOrderWithHttpInfo(String id, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontHighlightItemOrderValidateBeforeCall(id, createSaleBulkDeleteRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the order of a highlight’s saved stories: every item id, first to last. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontHighlightItemOrderAsync(String id, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontHighlightItemOrderAsync(String id, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontHighlightItemOrderValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateStorefrontHighlightItemOrderValidateBeforeCall(id, createSaleBulkDeleteRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontHighlightResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontHighlightItemOrderRequest {
+        private final String id;
+        private CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest;
+
+        private APIupdateStorefrontHighlightItemOrderRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createSaleBulkDeleteRequest
+         * @param createSaleBulkDeleteRequest  (optional)
+         * @return APIupdateStorefrontHighlightItemOrderRequest
+         */
+        public APIupdateStorefrontHighlightItemOrderRequest createSaleBulkDeleteRequest(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) {
+            this.createSaleBulkDeleteRequest = createSaleBulkDeleteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontHighlightItemOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontHighlightItemOrderCall(id, createSaleBulkDeleteRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontHighlightItemOrder request
+         * @return StorefrontHighlightResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontHighlightResponse execute() throws ApiException {
+            ApiResponse<StorefrontHighlightResponse> localVarResp = updateStorefrontHighlightItemOrderWithHttpInfo(id, createSaleBulkDeleteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontHighlightItemOrder request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontHighlightResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontHighlightResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontHighlightItemOrderWithHttpInfo(id, createSaleBulkDeleteRequest);
+        }
+
+        /**
+         * Execute updateStorefrontHighlightItemOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontHighlightResponse> _callback) throws ApiException {
+            return updateStorefrontHighlightItemOrderAsync(id, createSaleBulkDeleteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontHighlightOrder
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set the order of a highlight’s saved stories: every item id, first to last.
+     * 
+     * @param id  (required)
+     * @return APIupdateStorefrontHighlightItemOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4449,7 +10851,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontHighlightOrderCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontHighlightItemOrderRequest updateStorefrontHighlightItemOrder(String id) {
+        return new APIupdateStorefrontHighlightItemOrderRequest(id);
+    }
+    private okhttp3.Call updateStorefrontHighlightOrderCall(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4464,7 +10869,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSaleBulkDeleteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/highlights/order";
@@ -4484,7 +10889,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4496,89 +10901,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontHighlightOrderValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontHighlightOrderValidateBeforeCall(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateStorefrontHighlightOrderCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontHighlightOrderCall(createSaleBulkDeleteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the highlight order in one call: every highlight id, first to last.
-     * 
-     * @return ListStorefrontHighlightsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStorefrontHighlightsResponse updateStorefrontHighlightOrder() throws ApiException {
-        ApiResponse<ListStorefrontHighlightsResponse> localVarResp = updateStorefrontHighlightOrderWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the highlight order in one call: every highlight id, first to last.
-     * 
-     * @return ApiResponse&lt;ListStorefrontHighlightsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStorefrontHighlightsResponse> updateStorefrontHighlightOrderWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontHighlightOrderValidateBeforeCall(null);
+    private ApiResponse<ListStorefrontHighlightsResponse> updateStorefrontHighlightOrderWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontHighlightOrderValidateBeforeCall(createSaleBulkDeleteRequest, null);
         Type localVarReturnType = new TypeToken<ListStorefrontHighlightsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the highlight order in one call: every highlight id, first to last. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontHighlightOrderAsync(final ApiCallback<ListStorefrontHighlightsResponse> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontHighlightOrderAsync(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback<ListStorefrontHighlightsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontHighlightOrderValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontHighlightOrderValidateBeforeCall(createSaleBulkDeleteRequest, _callback);
         Type localVarReturnType = new TypeToken<ListStorefrontHighlightsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontHighlightOrderRequest {
+        private CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest;
+
+        private APIupdateStorefrontHighlightOrderRequest() {
+        }
+
+        /**
+         * Set createSaleBulkDeleteRequest
+         * @param createSaleBulkDeleteRequest  (optional)
+         * @return APIupdateStorefrontHighlightOrderRequest
+         */
+        public APIupdateStorefrontHighlightOrderRequest createSaleBulkDeleteRequest(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) {
+            this.createSaleBulkDeleteRequest = createSaleBulkDeleteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontHighlightOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontHighlightOrderCall(createSaleBulkDeleteRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontHighlightOrder request
+         * @return ListStorefrontHighlightsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStorefrontHighlightsResponse execute() throws ApiException {
+            ApiResponse<ListStorefrontHighlightsResponse> localVarResp = updateStorefrontHighlightOrderWithHttpInfo(createSaleBulkDeleteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontHighlightOrder request with HTTP info returned
+         * @return ApiResponse&lt;ListStorefrontHighlightsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStorefrontHighlightsResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontHighlightOrderWithHttpInfo(createSaleBulkDeleteRequest);
+        }
+
+        /**
+         * Execute updateStorefrontHighlightOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStorefrontHighlightsResponse> _callback) throws ApiException {
+            return updateStorefrontHighlightOrderAsync(createSaleBulkDeleteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set the highlight order in one call: every highlight id, first to last.
+     * 
+     * @return APIupdateStorefrontHighlightOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4591,7 +11040,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontHighlightOrderRequest updateStorefrontHighlightOrder() {
+        return new APIupdateStorefrontHighlightOrderRequest();
+    }
+    private okhttp3.Call updateStorefrontProfileCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4646,82 +11098,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Replace your shop profile (a complete ShopProfile). Saved straight away.
-     * 
-     * @return UpdateStorefrontProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateStorefrontProfileResponse updateStorefrontProfile() throws ApiException {
-        ApiResponse<UpdateStorefrontProfileResponse> localVarResp = updateStorefrontProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace your shop profile (a complete ShopProfile). Saved straight away.
-     * 
-     * @return ApiResponse&lt;UpdateStorefrontProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateStorefrontProfileResponse> updateStorefrontProfileWithHttpInfo() throws ApiException {
+    private ApiResponse<UpdateStorefrontProfileResponse> updateStorefrontProfileWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = updateStorefrontProfileValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<UpdateStorefrontProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Replace your shop profile (a complete ShopProfile). Saved straight away. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontProfileAsync(final ApiCallback<UpdateStorefrontProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontProfileAsync(final ApiCallback<UpdateStorefrontProfileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateStorefrontProfileValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<UpdateStorefrontProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontProfileRequest {
+
+        private APIupdateStorefrontProfileRequest() {
+        }
+
+        /**
+         * Build call for updateStorefrontProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontProfileCall(_callback);
+        }
+
+        /**
+         * Execute updateStorefrontProfile request
+         * @return UpdateStorefrontProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateStorefrontProfileResponse execute() throws ApiException {
+            ApiResponse<UpdateStorefrontProfileResponse> localVarResp = updateStorefrontProfileWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontProfile request with HTTP info returned
+         * @return ApiResponse&lt;UpdateStorefrontProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateStorefrontProfileResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontProfileWithHttpInfo();
+        }
+
+        /**
+         * Execute updateStorefrontProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateStorefrontProfileResponse> _callback) throws ApiException {
+            return updateStorefrontProfileAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontSection
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Replace your shop profile (a complete ShopProfile). Saved straight away.
+     * 
+     * @return APIupdateStorefrontProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4734,7 +11218,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontSectionCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontProfileRequest updateStorefrontProfile() {
+        return new APIupdateStorefrontProfileRequest();
+    }
+    private okhttp3.Call updateStorefrontReviewCall(String id, UpdateStorefrontReviewRequest updateStorefrontReviewRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4749,7 +11236,205 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateStorefrontReviewRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/reviews/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateStorefrontReviewValidateBeforeCall(String id, UpdateStorefrontReviewRequest updateStorefrontReviewRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateStorefrontReview(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateStorefrontReviewCall(id, updateStorefrontReviewRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateStorefrontReviewResponse> updateStorefrontReviewWithHttpInfo(String id, UpdateStorefrontReviewRequest updateStorefrontReviewRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontReviewValidateBeforeCall(id, updateStorefrontReviewRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateStorefrontReviewResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateStorefrontReviewAsync(String id, UpdateStorefrontReviewRequest updateStorefrontReviewRequest, final ApiCallback<UpdateStorefrontReviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateStorefrontReviewValidateBeforeCall(id, updateStorefrontReviewRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateStorefrontReviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateStorefrontReviewRequest {
+        private final String id;
+        private UpdateStorefrontReviewRequest updateStorefrontReviewRequest;
+
+        private APIupdateStorefrontReviewRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateStorefrontReviewRequest
+         * @param updateStorefrontReviewRequest  (optional)
+         * @return APIupdateStorefrontReviewRequest
+         */
+        public APIupdateStorefrontReviewRequest updateStorefrontReviewRequest(UpdateStorefrontReviewRequest updateStorefrontReviewRequest) {
+            this.updateStorefrontReviewRequest = updateStorefrontReviewRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontReview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontReviewCall(id, updateStorefrontReviewRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontReview request
+         * @return UpdateStorefrontReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateStorefrontReviewResponse execute() throws ApiException {
+            ApiResponse<UpdateStorefrontReviewResponse> localVarResp = updateStorefrontReviewWithHttpInfo(id, updateStorefrontReviewRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontReview request with HTTP info returned
+         * @return ApiResponse&lt;UpdateStorefrontReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateStorefrontReviewResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontReviewWithHttpInfo(id, updateStorefrontReviewRequest);
+        }
+
+        /**
+         * Execute updateStorefrontReview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateStorefrontReviewResponse> _callback) throws ApiException {
+            return updateStorefrontReviewAsync(id, updateStorefrontReviewRequest, _callback);
+        }
+    }
+
+    /**
+     * Take a review off your showcase (&#x60;hidden&#x60;) or pin it to its front (&#x60;featured&#x60;). Hiding never removes a review from your public list or your rating.
+     * 
+     * @param id  (required)
+     * @return APIupdateStorefrontReviewRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateStorefrontReviewRequest updateStorefrontReview(String id) {
+        return new APIupdateStorefrontReviewRequest(id);
+    }
+    private okhttp3.Call updateStorefrontSectionCall(String id, UpdateStorefrontSectionRequest updateStorefrontSectionRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateStorefrontSectionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/sections/{id}"
@@ -4770,7 +11455,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4782,7 +11467,7 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontSectionValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontSectionValidateBeforeCall(String id, UpdateStorefrontSectionRequest updateStorefrontSectionRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -4790,89 +11475,133 @@ public class StorefrontApi {
         }
         
 
-        okhttp3.Call localVarCall = updateStorefrontSectionCall(id, _callback);
+        okhttp3.Call localVarCall = updateStorefrontSectionCall(id, updateStorefrontSectionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rename, show/hide, refill (listings shelves) or reconfigure a section.
-     * 
-     * @param id  (required)
-     * @return StorefrontSectionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontSectionResponse updateStorefrontSection(String id) throws ApiException {
-        ApiResponse<StorefrontSectionResponse> localVarResp = updateStorefrontSectionWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rename, show/hide, refill (listings shelves) or reconfigure a section.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;StorefrontSectionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontSectionResponse> updateStorefrontSectionWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontSectionValidateBeforeCall(id, null);
+    private ApiResponse<StorefrontSectionResponse> updateStorefrontSectionWithHttpInfo(String id, UpdateStorefrontSectionRequest updateStorefrontSectionRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontSectionValidateBeforeCall(id, updateStorefrontSectionRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontSectionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Rename, show/hide, refill (listings shelves) or reconfigure a section. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontSectionAsync(String id, final ApiCallback<StorefrontSectionResponse> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontSectionAsync(String id, UpdateStorefrontSectionRequest updateStorefrontSectionRequest, final ApiCallback<StorefrontSectionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontSectionValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateStorefrontSectionValidateBeforeCall(id, updateStorefrontSectionRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontSectionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontSectionRequest {
+        private final String id;
+        private UpdateStorefrontSectionRequest updateStorefrontSectionRequest;
+
+        private APIupdateStorefrontSectionRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateStorefrontSectionRequest
+         * @param updateStorefrontSectionRequest  (optional)
+         * @return APIupdateStorefrontSectionRequest
+         */
+        public APIupdateStorefrontSectionRequest updateStorefrontSectionRequest(UpdateStorefrontSectionRequest updateStorefrontSectionRequest) {
+            this.updateStorefrontSectionRequest = updateStorefrontSectionRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontSection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontSectionCall(id, updateStorefrontSectionRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontSection request
+         * @return StorefrontSectionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontSectionResponse execute() throws ApiException {
+            ApiResponse<StorefrontSectionResponse> localVarResp = updateStorefrontSectionWithHttpInfo(id, updateStorefrontSectionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontSection request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontSectionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontSectionResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontSectionWithHttpInfo(id, updateStorefrontSectionRequest);
+        }
+
+        /**
+         * Execute updateStorefrontSection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontSectionResponse> _callback) throws ApiException {
+            return updateStorefrontSectionAsync(id, updateStorefrontSectionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontSectionReorder
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Rename, show/hide, refill (listings shelves) or reconfigure a section.
+     * 
+     * @param id  (required)
+     * @return APIupdateStorefrontSectionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4885,7 +11614,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontSectionReorderCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontSectionRequest updateStorefrontSection(String id) {
+        return new APIupdateStorefrontSectionRequest(id);
+    }
+    private okhttp3.Call updateStorefrontSectionReorderCall(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4900,7 +11632,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSaleBulkDeleteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/sections/reorder";
@@ -4920,7 +11652,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4932,89 +11664,130 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontSectionReorderValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontSectionReorderValidateBeforeCall(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSaleBulkDeleteRequest' is set
+        if (createSaleBulkDeleteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSaleBulkDeleteRequest' when calling updateStorefrontSectionReorder(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateStorefrontSectionReorderCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontSectionReorderCall(createSaleBulkDeleteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the section order in one atomic call: every section id, top to bottom.
-     * 
-     * @return StorefrontResponse4
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse4 updateStorefrontSectionReorder() throws ApiException {
-        ApiResponse<StorefrontResponse4> localVarResp = updateStorefrontSectionReorderWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the section order in one atomic call: every section id, top to bottom.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse4&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse4> updateStorefrontSectionReorderWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontSectionReorderValidateBeforeCall(null);
+    private ApiResponse<StorefrontResponse4> updateStorefrontSectionReorderWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontSectionReorderValidateBeforeCall(createSaleBulkDeleteRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontResponse4>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the section order in one atomic call: every section id, top to bottom. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontSectionReorderAsync(final ApiCallback<StorefrontResponse4> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontSectionReorderAsync(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback<StorefrontResponse4> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontSectionReorderValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontSectionReorderValidateBeforeCall(createSaleBulkDeleteRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse4>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontSectionReorderRequest {
+        private final CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest;
+
+        private APIupdateStorefrontSectionReorderRequest(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) {
+            this.createSaleBulkDeleteRequest = createSaleBulkDeleteRequest;
+        }
+
+        /**
+         * Build call for updateStorefrontSectionReorder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontSectionReorderCall(createSaleBulkDeleteRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontSectionReorder request
+         * @return StorefrontResponse4
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse4 execute() throws ApiException {
+            ApiResponse<StorefrontResponse4> localVarResp = updateStorefrontSectionReorderWithHttpInfo(createSaleBulkDeleteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontSectionReorder request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse4&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse4> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontSectionReorderWithHttpInfo(createSaleBulkDeleteRequest);
+        }
+
+        /**
+         * Execute updateStorefrontSectionReorder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse4> _callback) throws ApiException {
+            return updateStorefrontSectionReorderAsync(createSaleBulkDeleteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontShipping
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set the section order in one atomic call: every section id, top to bottom.
+     * 
+     * @param createSaleBulkDeleteRequest  (required)
+     * @return APIupdateStorefrontSectionReorderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5027,7 +11800,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontShippingCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontSectionReorderRequest updateStorefrontSectionReorder(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) {
+        return new APIupdateStorefrontSectionReorderRequest(createSaleBulkDeleteRequest);
+    }
+    private okhttp3.Call updateStorefrontShippingCall(UpdateStorefrontShippingRequest updateStorefrontShippingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5042,7 +11818,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateStorefrontShippingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/shipping";
@@ -5062,7 +11838,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5074,89 +11850,130 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontShippingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontShippingValidateBeforeCall(UpdateStorefrontShippingRequest updateStorefrontShippingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateStorefrontShippingRequest' is set
+        if (updateStorefrontShippingRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateStorefrontShippingRequest' when calling updateStorefrontShipping(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateStorefrontShippingCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontShippingCall(updateStorefrontShippingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
-     * 
-     * @return GetStorefrontShippingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStorefrontShippingResponse updateStorefrontShipping() throws ApiException {
-        ApiResponse<GetStorefrontShippingResponse> localVarResp = updateStorefrontShippingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
-     * 
-     * @return ApiResponse&lt;GetStorefrontShippingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStorefrontShippingResponse> updateStorefrontShippingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontShippingValidateBeforeCall(null);
+    private ApiResponse<GetStorefrontShippingResponse> updateStorefrontShippingWithHttpInfo(UpdateStorefrontShippingRequest updateStorefrontShippingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontShippingValidateBeforeCall(updateStorefrontShippingRequest, null);
         Type localVarReturnType = new TypeToken<GetStorefrontShippingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontShippingAsync(final ApiCallback<GetStorefrontShippingResponse> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontShippingAsync(UpdateStorefrontShippingRequest updateStorefrontShippingRequest, final ApiCallback<GetStorefrontShippingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontShippingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontShippingValidateBeforeCall(updateStorefrontShippingRequest, _callback);
         Type localVarReturnType = new TypeToken<GetStorefrontShippingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontShippingRequest {
+        private final UpdateStorefrontShippingRequest updateStorefrontShippingRequest;
+
+        private APIupdateStorefrontShippingRequest(UpdateStorefrontShippingRequest updateStorefrontShippingRequest) {
+            this.updateStorefrontShippingRequest = updateStorefrontShippingRequest;
+        }
+
+        /**
+         * Build call for updateStorefrontShipping
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontShippingCall(updateStorefrontShippingRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontShipping request
+         * @return GetStorefrontShippingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStorefrontShippingResponse execute() throws ApiException {
+            ApiResponse<GetStorefrontShippingResponse> localVarResp = updateStorefrontShippingWithHttpInfo(updateStorefrontShippingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontShipping request with HTTP info returned
+         * @return ApiResponse&lt;GetStorefrontShippingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStorefrontShippingResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontShippingWithHttpInfo(updateStorefrontShippingRequest);
+        }
+
+        /**
+         * Execute updateStorefrontShipping request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStorefrontShippingResponse> _callback) throws ApiException {
+            return updateStorefrontShippingAsync(updateStorefrontShippingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontSiteDraft
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
+     * 
+     * @param updateStorefrontShippingRequest  (required)
+     * @return APIupdateStorefrontShippingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5169,7 +11986,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontSiteDraftCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontShippingRequest updateStorefrontShipping(UpdateStorefrontShippingRequest updateStorefrontShippingRequest) {
+        return new APIupdateStorefrontShippingRequest(updateStorefrontShippingRequest);
+    }
+    private okhttp3.Call updateStorefrontSiteDraftCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5224,81 +12044,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
-     * 
-     * @return StorefrontResponse2
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse2 updateStorefrontSiteDraft() throws ApiException {
-        ApiResponse<StorefrontResponse2> localVarResp = updateStorefrontSiteDraftWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse2&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse2> updateStorefrontSiteDraftWithHttpInfo() throws ApiException {
+    private ApiResponse<StorefrontResponse2> updateStorefrontSiteDraftWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = updateStorefrontSiteDraftValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontSiteDraftAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontSiteDraftAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateStorefrontSiteDraftValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontSiteDraftRequest {
+
+        private APIupdateStorefrontSiteDraftRequest() {
+        }
+
+        /**
+         * Build call for updateStorefrontSiteDraft
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontSiteDraftCall(_callback);
+        }
+
+        /**
+         * Execute updateStorefrontSiteDraft request
+         * @return StorefrontResponse2
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse2 execute() throws ApiException {
+            ApiResponse<StorefrontResponse2> localVarResp = updateStorefrontSiteDraftWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontSiteDraft request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse2&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse2> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontSiteDraftWithHttpInfo();
+        }
+
+        /**
+         * Execute updateStorefrontSiteDraft request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+            return updateStorefrontSiteDraftAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontSiteEnabled
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
+     * 
+     * @return APIupdateStorefrontSiteDraftRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5311,7 +12164,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontSiteEnabledCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontSiteDraftRequest updateStorefrontSiteDraft() {
+        return new APIupdateStorefrontSiteDraftRequest();
+    }
+    private okhttp3.Call updateStorefrontSiteEnabledCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5366,81 +12222,114 @@ public class StorefrontApi {
 
     }
 
-    /**
-     * Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
-     * 
-     * @return StorefrontResponse3
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse3 updateStorefrontSiteEnabled() throws ApiException {
-        ApiResponse<StorefrontResponse3> localVarResp = updateStorefrontSiteEnabledWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse3&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse3> updateStorefrontSiteEnabledWithHttpInfo() throws ApiException {
+    private ApiResponse<StorefrontResponse3> updateStorefrontSiteEnabledWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = updateStorefrontSiteEnabledValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontSiteEnabledAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontSiteEnabledAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateStorefrontSiteEnabledValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontSiteEnabledRequest {
+
+        private APIupdateStorefrontSiteEnabledRequest() {
+        }
+
+        /**
+         * Build call for updateStorefrontSiteEnabled
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontSiteEnabledCall(_callback);
+        }
+
+        /**
+         * Execute updateStorefrontSiteEnabled request
+         * @return StorefrontResponse3
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse3 execute() throws ApiException {
+            ApiResponse<StorefrontResponse3> localVarResp = updateStorefrontSiteEnabledWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontSiteEnabled request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse3&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse3> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontSiteEnabledWithHttpInfo();
+        }
+
+        /**
+         * Execute updateStorefrontSiteEnabled request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+            return updateStorefrontSiteEnabledAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontTradeSiteDraft
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
+     * 
+     * @return APIupdateStorefrontSiteEnabledRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5453,7 +12342,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontTradeSiteDraftCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontSiteEnabledRequest updateStorefrontSiteEnabled() {
+        return new APIupdateStorefrontSiteEnabledRequest();
+    }
+    private okhttp3.Call updateStorefrontSitePostCall(String id, CreateStorefrontSitePostRequest createStorefrontSitePostRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5468,7 +12360,205 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createStorefrontSitePostRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/storefront/site/posts/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateStorefrontSitePostValidateBeforeCall(String id, CreateStorefrontSitePostRequest createStorefrontSitePostRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateStorefrontSitePost(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateStorefrontSitePostCall(id, createStorefrontSitePostRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<StorefrontSitePostResponse> updateStorefrontSitePostWithHttpInfo(String id, CreateStorefrontSitePostRequest createStorefrontSitePostRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontSitePostValidateBeforeCall(id, createStorefrontSitePostRequest, null);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateStorefrontSitePostAsync(String id, CreateStorefrontSitePostRequest createStorefrontSitePostRequest, final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateStorefrontSitePostValidateBeforeCall(id, createStorefrontSitePostRequest, _callback);
+        Type localVarReturnType = new TypeToken<StorefrontSitePostResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateStorefrontSitePostRequest {
+        private final String id;
+        private CreateStorefrontSitePostRequest createStorefrontSitePostRequest;
+
+        private APIupdateStorefrontSitePostRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createStorefrontSitePostRequest
+         * @param createStorefrontSitePostRequest  (optional)
+         * @return APIupdateStorefrontSitePostRequest
+         */
+        public APIupdateStorefrontSitePostRequest createStorefrontSitePostRequest(CreateStorefrontSitePostRequest createStorefrontSitePostRequest) {
+            this.createStorefrontSitePostRequest = createStorefrontSitePostRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontSitePost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontSitePostCall(id, createStorefrontSitePostRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontSitePost request
+         * @return StorefrontSitePostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontSitePostResponse execute() throws ApiException {
+            ApiResponse<StorefrontSitePostResponse> localVarResp = updateStorefrontSitePostWithHttpInfo(id, createStorefrontSitePostRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontSitePost request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontSitePostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontSitePostResponse> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontSitePostWithHttpInfo(id, createStorefrontSitePostRequest);
+        }
+
+        /**
+         * Execute updateStorefrontSitePost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontSitePostResponse> _callback) throws ApiException {
+            return updateStorefrontSitePostAsync(id, createStorefrontSitePostRequest, _callback);
+        }
+    }
+
+    /**
+     * Save a Journal post&#39;s draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+     * 
+     * @param id  (required)
+     * @return APIupdateStorefrontSitePostRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateStorefrontSitePostRequest updateStorefrontSitePost(String id) {
+        return new APIupdateStorefrontSitePostRequest(id);
+    }
+    private okhttp3.Call updateStorefrontTradeSiteDraftCall(UpdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraftRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateStorefrontTradeSiteDraftRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/trade-site/draft";
@@ -5488,7 +12578,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5500,89 +12590,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontTradeSiteDraftValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontTradeSiteDraftValidateBeforeCall(UpdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraftRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteDraftCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteDraftCall(updateStorefrontTradeSiteDraftRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
-     * 
-     * @return StorefrontResponse2
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse2 updateStorefrontTradeSiteDraft() throws ApiException {
-        ApiResponse<StorefrontResponse2> localVarResp = updateStorefrontTradeSiteDraftWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse2&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse2> updateStorefrontTradeSiteDraftWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteDraftValidateBeforeCall(null);
+    private ApiResponse<StorefrontResponse2> updateStorefrontTradeSiteDraftWithHttpInfo(UpdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraftRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteDraftValidateBeforeCall(updateStorefrontTradeSiteDraftRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontTradeSiteDraftAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontTradeSiteDraftAsync(UpdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraftRequest, final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteDraftValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteDraftValidateBeforeCall(updateStorefrontTradeSiteDraftRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontTradeSiteDraftRequest {
+        private UpdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraftRequest;
+
+        private APIupdateStorefrontTradeSiteDraftRequest() {
+        }
+
+        /**
+         * Set updateStorefrontTradeSiteDraftRequest
+         * @param updateStorefrontTradeSiteDraftRequest  (optional)
+         * @return APIupdateStorefrontTradeSiteDraftRequest
+         */
+        public APIupdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraftRequest(UpdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraftRequest) {
+            this.updateStorefrontTradeSiteDraftRequest = updateStorefrontTradeSiteDraftRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontTradeSiteDraft
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontTradeSiteDraftCall(updateStorefrontTradeSiteDraftRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteDraft request
+         * @return StorefrontResponse2
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse2 execute() throws ApiException {
+            ApiResponse<StorefrontResponse2> localVarResp = updateStorefrontTradeSiteDraftWithHttpInfo(updateStorefrontTradeSiteDraftRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteDraft request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse2&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse2> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontTradeSiteDraftWithHttpInfo(updateStorefrontTradeSiteDraftRequest);
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteDraft request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse2> _callback) throws ApiException {
+            return updateStorefrontTradeSiteDraftAsync(updateStorefrontTradeSiteDraftRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontTradeSiteEnabled
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
+     * 
+     * @return APIupdateStorefrontTradeSiteDraftRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5595,7 +12729,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontTradeSiteEnabledCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontTradeSiteDraftRequest updateStorefrontTradeSiteDraft() {
+        return new APIupdateStorefrontTradeSiteDraftRequest();
+    }
+    private okhttp3.Call updateStorefrontTradeSiteEnabledCall(EnabledRequest enabledRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5610,7 +12747,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = enabledRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/trade-site/enabled";
@@ -5630,7 +12767,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5642,89 +12779,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontTradeSiteEnabledValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontTradeSiteEnabledValidateBeforeCall(EnabledRequest enabledRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteEnabledCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteEnabledCall(enabledRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Switch the trade site on (needs a publish first) or off.
-     * 
-     * @return StorefrontResponse3
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse3 updateStorefrontTradeSiteEnabled() throws ApiException {
-        ApiResponse<StorefrontResponse3> localVarResp = updateStorefrontTradeSiteEnabledWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Switch the trade site on (needs a publish first) or off.
-     * 
-     * @return ApiResponse&lt;StorefrontResponse3&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse3> updateStorefrontTradeSiteEnabledWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteEnabledValidateBeforeCall(null);
+    private ApiResponse<StorefrontResponse3> updateStorefrontTradeSiteEnabledWithHttpInfo(EnabledRequest enabledRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteEnabledValidateBeforeCall(enabledRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Switch the trade site on (needs a publish first) or off. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateStorefrontTradeSiteEnabledAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontTradeSiteEnabledAsync(EnabledRequest enabledRequest, final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteEnabledValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteEnabledValidateBeforeCall(enabledRequest, _callback);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateStorefrontTradeSiteEnabledRequest {
+        private EnabledRequest enabledRequest;
+
+        private APIupdateStorefrontTradeSiteEnabledRequest() {
+        }
+
+        /**
+         * Set enabledRequest
+         * @param enabledRequest  (optional)
+         * @return APIupdateStorefrontTradeSiteEnabledRequest
+         */
+        public APIupdateStorefrontTradeSiteEnabledRequest enabledRequest(EnabledRequest enabledRequest) {
+            this.enabledRequest = enabledRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontTradeSiteEnabled
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontTradeSiteEnabledCall(enabledRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteEnabled request
+         * @return StorefrontResponse3
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse3 execute() throws ApiException {
+            ApiResponse<StorefrontResponse3> localVarResp = updateStorefrontTradeSiteEnabledWithHttpInfo(enabledRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteEnabled request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse3&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse3> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontTradeSiteEnabledWithHttpInfo(enabledRequest);
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteEnabled request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+            return updateStorefrontTradeSiteEnabledAsync(enabledRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStorefrontTradeSiteGating
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Switch the trade site on (needs a publish first) or off.
+     * 
+     * @return APIupdateStorefrontTradeSiteEnabledRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5737,7 +12918,10 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontTradeSiteGatingCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateStorefrontTradeSiteEnabledRequest updateStorefrontTradeSiteEnabled() {
+        return new APIupdateStorefrontTradeSiteEnabledRequest();
+    }
+    private okhttp3.Call updateStorefrontTradeSiteGatingCall(UpdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGatingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5752,7 +12936,7 @@ public class StorefrontApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateStorefrontTradeSiteGatingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/storefront/trade-site/gating";
@@ -5772,7 +12956,7 @@ public class StorefrontApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5784,65 +12968,133 @@ public class StorefrontApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStorefrontTradeSiteGatingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStorefrontTradeSiteGatingValidateBeforeCall(UpdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGatingRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteGatingCall(_callback);
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteGatingCall(updateStorefrontTradeSiteGatingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
-     * 
-     * @return StorefrontResponse3
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StorefrontResponse3 updateStorefrontTradeSiteGating() throws ApiException {
-        ApiResponse<StorefrontResponse3> localVarResp = updateStorefrontTradeSiteGatingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
-     * 
-     * @return ApiResponse&lt;StorefrontResponse3&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StorefrontResponse3> updateStorefrontTradeSiteGatingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteGatingValidateBeforeCall(null);
+    private ApiResponse<StorefrontResponse3> updateStorefrontTradeSiteGatingWithHttpInfo(UpdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGatingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteGatingValidateBeforeCall(updateStorefrontTradeSiteGatingRequest, null);
         Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateStorefrontTradeSiteGatingAsync(UpdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGatingRequest, final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateStorefrontTradeSiteGatingValidateBeforeCall(updateStorefrontTradeSiteGatingRequest, _callback);
+        Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateStorefrontTradeSiteGatingRequest {
+        private UpdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGatingRequest;
+
+        private APIupdateStorefrontTradeSiteGatingRequest() {
+        }
+
+        /**
+         * Set updateStorefrontTradeSiteGatingRequest
+         * @param updateStorefrontTradeSiteGatingRequest  (optional)
+         * @return APIupdateStorefrontTradeSiteGatingRequest
+         */
+        public APIupdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGatingRequest(UpdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGatingRequest) {
+            this.updateStorefrontTradeSiteGatingRequest = updateStorefrontTradeSiteGatingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStorefrontTradeSiteGating
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStorefrontTradeSiteGatingCall(updateStorefrontTradeSiteGatingRequest, _callback);
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteGating request
+         * @return StorefrontResponse3
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StorefrontResponse3 execute() throws ApiException {
+            ApiResponse<StorefrontResponse3> localVarResp = updateStorefrontTradeSiteGatingWithHttpInfo(updateStorefrontTradeSiteGatingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteGating request with HTTP info returned
+         * @return ApiResponse&lt;StorefrontResponse3&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StorefrontResponse3> executeWithHttpInfo() throws ApiException {
+            return updateStorefrontTradeSiteGatingWithHttpInfo(updateStorefrontTradeSiteGatingRequest);
+        }
+
+        /**
+         * Execute updateStorefrontTradeSiteGating request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
+            return updateStorefrontTradeSiteGatingAsync(updateStorefrontTradeSiteGatingRequest, _callback);
+        }
+    }
+
     /**
-     * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page). (asynchronously)
+     * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateStorefrontTradeSiteGatingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5855,11 +13107,7 @@ public class StorefrontApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStorefrontTradeSiteGatingAsync(final ApiCallback<StorefrontResponse3> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateStorefrontTradeSiteGatingValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<StorefrontResponse3>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateStorefrontTradeSiteGatingRequest updateStorefrontTradeSiteGating() {
+        return new APIupdateStorefrontTradeSiteGatingRequest();
     }
 }

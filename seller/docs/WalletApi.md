@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="deleteWalletDefault"></a>
 # **deleteWalletDefault**
-> WalletResponse deleteWalletDefault()
+> WalletResponse deleteWalletDefault().execute();
 
 Clear a default (the purpose falls back to your only wallet, or none) or one override (&#x60;refKind&#x60; + &#x60;refKey&#x60;).
 
@@ -36,7 +36,8 @@ public class Example {
 
     WalletApi apiInstance = new WalletApi(defaultClient);
     try {
-      WalletResponse result = apiInstance.deleteWalletDefault();
+      WalletResponse result = apiInstance.deleteWalletDefault()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WalletApi#deleteWalletDefault");
@@ -78,7 +79,7 @@ This endpoint does not need any parameter.
 
 <a name="listWalletDefaults"></a>
 # **listWalletDefaults**
-> WalletResponse listWalletDefaults()
+> WalletResponse listWalletDefaults().execute();
 
 Your default wallet per purpose (royalties, deploys, drops, game rewards, staking, CBX withdrawals), with per-collection and per-game overrides and what each resolves to today.
 
@@ -103,7 +104,8 @@ public class Example {
 
     WalletApi apiInstance = new WalletApi(defaultClient);
     try {
-      WalletResponse result = apiInstance.listWalletDefaults();
+      WalletResponse result = apiInstance.listWalletDefaults()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WalletApi#listWalletDefaults");
@@ -145,7 +147,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWalletDefault"></a>
 # **updateWalletDefault**
-> WalletResponse updateWalletDefault()
+> WalletResponse updateWalletDefault().execute();
 
 Set the default wallet for a purpose, or an override for one collection (&#x60;ref: { kind: \&quot;collection\&quot;, chain, contract }&#x60;) or game (&#x60;ref: { kind: \&quot;game\&quot;, experienceId }&#x60;). The wallet must be yours, verified, and on a network the purpose accepts.
 
@@ -170,7 +172,8 @@ public class Example {
 
     WalletApi apiInstance = new WalletApi(defaultClient);
     try {
-      WalletResponse result = apiInstance.updateWalletDefault();
+      WalletResponse result = apiInstance.updateWalletDefault()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WalletApi#updateWalletDefault");

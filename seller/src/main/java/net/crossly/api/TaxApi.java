@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,18 +27,27 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import net.crossly.model.common.CreateMileageResponse;
+import java.math.BigDecimal;
+import net.crossly.model.mileage.CreateMileageFromSourcingRequest;
+import net.crossly.model.mileage.CreateMileageFromSourcingResponse;
+import net.crossly.model.mileage.CreateMileagePlaceRequest;
+import net.crossly.model.mileage.CreateMileageRequest;
+import net.crossly.model.mileage.CreateMileageResponse;
 import net.crossly.model.common.Error;
-import net.crossly.model.book.GetBookTaxProfileResponse;
-import net.crossly.model.common.GetMileageSummaryResponse;
-import net.crossly.model.order.GetOrderSalesTaxResponse;
+import net.crossly.model.mileage.GetMileagePlaceRouteResponse;
+import net.crossly.model.mileage.GetMileageSummaryResponse;
 import net.crossly.model.tax.GetTaxSalesTaxResponse;
 import net.crossly.model.tax.GetTaxScheduleCResponse;
-import net.crossly.model.common.ListMileageResponse;
+import net.crossly.model.mileage.ListMileagePlacesItem;
+import net.crossly.model.mileage.ListMileagePlacesResponse;
+import net.crossly.model.mileage.ListMileageResponse;
 import net.crossly.model.tax.ListTaxCrosslyCollectsResponse;
 import net.crossly.model.tax.ListTaxSalesTaxNotCollectedResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
+import net.crossly.model.mileage.UpdateMileagePlaceRequest;
+import net.crossly.model.mileage.UpdateMileageRequest;
+import net.crossly.model.mileage.UpdateMileageResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -83,24 +92,7 @@ public class TaxApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createMileage
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMileageCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMileageCall(CreateMileageRequest createMileageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -115,7 +107,7 @@ public class TaxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMileageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/mileage";
@@ -135,7 +127,7 @@ public class TaxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -147,90 +139,130 @@ public class TaxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMileageValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMileageValidateBeforeCall(CreateMileageRequest createMileageRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createMileageRequest' is set
+        if (createMileageRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMileageRequest' when calling createMileage(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createMileageCall(_callback);
+        okhttp3.Call localVarCall = createMileageCall(createMileageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a mileage entry.
-     * 
-     * @return CreateMileageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMileageResponse createMileage() throws ApiException {
-        ApiResponse<CreateMileageResponse> localVarResp = createMileageWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a mileage entry.
-     * 
-     * @return ApiResponse&lt;CreateMileageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMileageResponse> createMileageWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createMileageValidateBeforeCall(null);
+    private ApiResponse<CreateMileageResponse> createMileageWithHttpInfo(CreateMileageRequest createMileageRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMileageValidateBeforeCall(createMileageRequest, null);
         Type localVarReturnType = new TypeToken<CreateMileageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a mileage entry. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMileageAsync(final ApiCallback<CreateMileageResponse> _callback) throws ApiException {
+    private okhttp3.Call createMileageAsync(CreateMileageRequest createMileageRequest, final ApiCallback<CreateMileageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMileageValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createMileageValidateBeforeCall(createMileageRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateMileageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMileageRequest {
+        private final CreateMileageRequest createMileageRequest;
+
+        private APIcreateMileageRequest(CreateMileageRequest createMileageRequest) {
+            this.createMileageRequest = createMileageRequest;
+        }
+
+        /**
+         * Build call for createMileage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMileageCall(createMileageRequest, _callback);
+        }
+
+        /**
+         * Execute createMileage request
+         * @return CreateMileageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMileageResponse execute() throws ApiException {
+            ApiResponse<CreateMileageResponse> localVarResp = createMileageWithHttpInfo(createMileageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMileage request with HTTP info returned
+         * @return ApiResponse&lt;CreateMileageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMileageResponse> executeWithHttpInfo() throws ApiException {
+            return createMileageWithHttpInfo(createMileageRequest);
+        }
+
+        /**
+         * Execute createMileage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMileageResponse> _callback) throws ApiException {
+            return createMileageAsync(createMileageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteMileage
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
+     * 
+     * @param createMileageRequest  (required)
+     * @return APIcreateMileageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -243,7 +275,385 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteMileageCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateMileageRequest createMileage(CreateMileageRequest createMileageRequest) {
+        return new APIcreateMileageRequest(createMileageRequest);
+    }
+    private okhttp3.Call createMileageFromSourcingCall(CreateMileageFromSourcingRequest createMileageFromSourcingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createMileageFromSourcingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/mileage/from-sourcing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMileageFromSourcingValidateBeforeCall(CreateMileageFromSourcingRequest createMileageFromSourcingRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createMileageFromSourcingCall(createMileageFromSourcingRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateMileageFromSourcingResponse> createMileageFromSourcingWithHttpInfo(CreateMileageFromSourcingRequest createMileageFromSourcingRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMileageFromSourcingValidateBeforeCall(createMileageFromSourcingRequest, null);
+        Type localVarReturnType = new TypeToken<CreateMileageFromSourcingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createMileageFromSourcingAsync(CreateMileageFromSourcingRequest createMileageFromSourcingRequest, final ApiCallback<CreateMileageFromSourcingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMileageFromSourcingValidateBeforeCall(createMileageFromSourcingRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateMileageFromSourcingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateMileageFromSourcingRequest {
+        private CreateMileageFromSourcingRequest createMileageFromSourcingRequest;
+
+        private APIcreateMileageFromSourcingRequest() {
+        }
+
+        /**
+         * Set createMileageFromSourcingRequest
+         * @param createMileageFromSourcingRequest  (optional)
+         * @return APIcreateMileageFromSourcingRequest
+         */
+        public APIcreateMileageFromSourcingRequest createMileageFromSourcingRequest(CreateMileageFromSourcingRequest createMileageFromSourcingRequest) {
+            this.createMileageFromSourcingRequest = createMileageFromSourcingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createMileageFromSourcing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMileageFromSourcingCall(createMileageFromSourcingRequest, _callback);
+        }
+
+        /**
+         * Execute createMileageFromSourcing request
+         * @return CreateMileageFromSourcingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMileageFromSourcingResponse execute() throws ApiException {
+            ApiResponse<CreateMileageFromSourcingResponse> localVarResp = createMileageFromSourcingWithHttpInfo(createMileageFromSourcingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMileageFromSourcing request with HTTP info returned
+         * @return ApiResponse&lt;CreateMileageFromSourcingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMileageFromSourcingResponse> executeWithHttpInfo() throws ApiException {
+            return createMileageFromSourcingWithHttpInfo(createMileageFromSourcingRequest);
+        }
+
+        /**
+         * Execute createMileageFromSourcing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMileageFromSourcingResponse> _callback) throws ApiException {
+            return createMileageFromSourcingAsync(createMileageFromSourcingRequest, _callback);
+        }
+    }
+
+    /**
+     * Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+     * 
+     * @return APIcreateMileageFromSourcingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateMileageFromSourcingRequest createMileageFromSourcing() {
+        return new APIcreateMileageFromSourcingRequest();
+    }
+    private okhttp3.Call createMileagePlaceCall(CreateMileagePlaceRequest createMileagePlaceRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createMileagePlaceRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/mileage/places";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMileagePlaceValidateBeforeCall(CreateMileagePlaceRequest createMileagePlaceRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createMileagePlaceRequest' is set
+        if (createMileagePlaceRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMileagePlaceRequest' when calling createMileagePlace(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createMileagePlaceCall(createMileagePlaceRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListMileagePlacesItem> createMileagePlaceWithHttpInfo(CreateMileagePlaceRequest createMileagePlaceRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMileagePlaceValidateBeforeCall(createMileagePlaceRequest, null);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesItem>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createMileagePlaceAsync(CreateMileagePlaceRequest createMileagePlaceRequest, final ApiCallback<ListMileagePlacesItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMileagePlaceValidateBeforeCall(createMileagePlaceRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateMileagePlaceRequest {
+        private final CreateMileagePlaceRequest createMileagePlaceRequest;
+
+        private APIcreateMileagePlaceRequest(CreateMileagePlaceRequest createMileagePlaceRequest) {
+            this.createMileagePlaceRequest = createMileagePlaceRequest;
+        }
+
+        /**
+         * Build call for createMileagePlace
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMileagePlaceCall(createMileagePlaceRequest, _callback);
+        }
+
+        /**
+         * Execute createMileagePlace request
+         * @return ListMileagePlacesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMileagePlacesItem execute() throws ApiException {
+            ApiResponse<ListMileagePlacesItem> localVarResp = createMileagePlaceWithHttpInfo(createMileagePlaceRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMileagePlace request with HTTP info returned
+         * @return ApiResponse&lt;ListMileagePlacesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMileagePlacesItem> executeWithHttpInfo() throws ApiException {
+            return createMileagePlaceWithHttpInfo(createMileagePlaceRequest);
+        }
+
+        /**
+         * Execute createMileagePlace request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMileagePlacesItem> _callback) throws ApiException {
+            return createMileagePlaceAsync(createMileagePlaceRequest, _callback);
+        }
+    }
+
+    /**
+     * Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+     * 
+     * @param createMileagePlaceRequest  (required)
+     * @return APIcreateMileagePlaceRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateMileagePlaceRequest createMileagePlace(CreateMileagePlaceRequest createMileagePlaceRequest) {
+        return new APIcreateMileagePlaceRequest(createMileagePlaceRequest);
+    }
+    private okhttp3.Call deleteMileageCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -304,84 +714,117 @@ public class TaxApi {
 
     }
 
-    /**
-     * Delete a mileage entry.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteMileage(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteMileageWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a mileage entry.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteMileageWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteMileageWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteMileageValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a mileage entry. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteMileageAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteMileageAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteMileageValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteMileageRequest {
+        private final UUID id;
+
+        private APIdeleteMileageRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteMileage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteMileageCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteMileage request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteMileageWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteMileage request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteMileageWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteMileage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteMileageAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getBookTaxProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete a mileage entry.
+     * 
+     * @param id  (required)
+     * @return APIdeleteMileageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -394,7 +837,10 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBookTaxProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteMileageRequest deleteMileage(UUID id) {
+        return new APIdeleteMileageRequest(id);
+    }
+    private okhttp3.Call deleteMileagePlaceCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -412,7 +858,195 @@ public class TaxApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/books/tax-profile";
+        String localVarPath = "/v1/mileage/places/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteMileagePlaceValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteMileagePlace(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteMileagePlaceCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<OkResponse> deleteMileagePlaceWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = deleteMileagePlaceValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteMileagePlaceAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteMileagePlaceValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteMileagePlaceRequest {
+        private final UUID id;
+
+        private APIdeleteMileagePlaceRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteMileagePlace
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteMileagePlaceCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteMileagePlace request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteMileagePlaceWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteMileagePlace request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteMileagePlaceWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteMileagePlace request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteMileagePlaceAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete a saved mileage place.
+     * 
+     * @param id  (required)
+     * @return APIdeleteMileagePlaceRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteMileagePlaceRequest deleteMileagePlace(UUID id) {
+        return new APIdeleteMileagePlaceRequest(id);
+    }
+    private okhttp3.Call getMileagePlaceCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/mileage/places/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -441,90 +1075,130 @@ public class TaxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getBookTaxProfileValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getMileagePlaceValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getMileagePlace(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getBookTaxProfileCall(_callback);
+        okhttp3.Call localVarCall = getMileagePlaceCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-     * 
-     * @return GetBookTaxProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBookTaxProfileResponse getBookTaxProfile() throws ApiException {
-        ApiResponse<GetBookTaxProfileResponse> localVarResp = getBookTaxProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-     * 
-     * @return ApiResponse&lt;GetBookTaxProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBookTaxProfileResponse> getBookTaxProfileWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getBookTaxProfileValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
+    private ApiResponse<ListMileagePlacesItem> getMileagePlaceWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = getMileagePlaceValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBookTaxProfileAsync(final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call getMileagePlaceAsync(UUID id, final ApiCallback<ListMileagePlacesItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getBookTaxProfileValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
+        okhttp3.Call localVarCall = getMileagePlaceValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMileagePlaceRequest {
+        private final UUID id;
+
+        private APIgetMileagePlaceRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getMileagePlace
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMileagePlaceCall(id, _callback);
+        }
+
+        /**
+         * Execute getMileagePlace request
+         * @return ListMileagePlacesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMileagePlacesItem execute() throws ApiException {
+            ApiResponse<ListMileagePlacesItem> localVarResp = getMileagePlaceWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMileagePlace request with HTTP info returned
+         * @return ApiResponse&lt;ListMileagePlacesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMileagePlacesItem> executeWithHttpInfo() throws ApiException {
+            return getMileagePlaceWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getMileagePlace request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMileagePlacesItem> _callback) throws ApiException {
+            return getMileagePlaceAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getMileageSummary
-     * @param year Calendar tax year. Default the current year. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One saved mileage place.
+     * 
+     * @param id  (required)
+     * @return APIgetMileagePlaceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -537,7 +1211,212 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMileageSummaryCall(Integer year, final ApiCallback _callback) throws ApiException {
+    public APIgetMileagePlaceRequest getMileagePlace(UUID id) {
+        return new APIgetMileagePlaceRequest(id);
+    }
+    private okhttp3.Call getMileagePlaceRouteCall(UUID fromPlaceId, UUID toPlaceId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/mileage/places/route";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (fromPlaceId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("fromPlaceId", fromPlaceId));
+        }
+
+        if (toPlaceId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("toPlaceId", toPlaceId));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getMileagePlaceRouteValidateBeforeCall(UUID fromPlaceId, UUID toPlaceId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'fromPlaceId' is set
+        if (fromPlaceId == null) {
+            throw new ApiException("Missing the required parameter 'fromPlaceId' when calling getMileagePlaceRoute(Async)");
+        }
+        
+        // verify the required parameter 'toPlaceId' is set
+        if (toPlaceId == null) {
+            throw new ApiException("Missing the required parameter 'toPlaceId' when calling getMileagePlaceRoute(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getMileagePlaceRouteCall(fromPlaceId, toPlaceId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetMileagePlaceRouteResponse> getMileagePlaceRouteWithHttpInfo(UUID fromPlaceId, UUID toPlaceId) throws ApiException {
+        okhttp3.Call localVarCall = getMileagePlaceRouteValidateBeforeCall(fromPlaceId, toPlaceId, null);
+        Type localVarReturnType = new TypeToken<GetMileagePlaceRouteResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getMileagePlaceRouteAsync(UUID fromPlaceId, UUID toPlaceId, final ApiCallback<GetMileagePlaceRouteResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getMileagePlaceRouteValidateBeforeCall(fromPlaceId, toPlaceId, _callback);
+        Type localVarReturnType = new TypeToken<GetMileagePlaceRouteResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetMileagePlaceRouteRequest {
+        private final UUID fromPlaceId;
+        private final UUID toPlaceId;
+
+        private APIgetMileagePlaceRouteRequest(UUID fromPlaceId, UUID toPlaceId) {
+            this.fromPlaceId = fromPlaceId;
+            this.toPlaceId = toPlaceId;
+        }
+
+        /**
+         * Build call for getMileagePlaceRoute
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMileagePlaceRouteCall(fromPlaceId, toPlaceId, _callback);
+        }
+
+        /**
+         * Execute getMileagePlaceRoute request
+         * @return GetMileagePlaceRouteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMileagePlaceRouteResponse execute() throws ApiException {
+            ApiResponse<GetMileagePlaceRouteResponse> localVarResp = getMileagePlaceRouteWithHttpInfo(fromPlaceId, toPlaceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMileagePlaceRoute request with HTTP info returned
+         * @return ApiResponse&lt;GetMileagePlaceRouteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMileagePlaceRouteResponse> executeWithHttpInfo() throws ApiException {
+            return getMileagePlaceRouteWithHttpInfo(fromPlaceId, toPlaceId);
+        }
+
+        /**
+         * Execute getMileagePlaceRoute request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMileagePlaceRouteResponse> _callback) throws ApiException {
+            return getMileagePlaceRouteAsync(fromPlaceId, toPlaceId, _callback);
+        }
+    }
+
+    /**
+     * The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+     * 
+     * @param fromPlaceId  (required)
+     * @param toPlaceId  (required)
+     * @return APIgetMileagePlaceRouteRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetMileagePlaceRouteRequest getMileagePlaceRoute(UUID fromPlaceId, UUID toPlaceId) {
+        return new APIgetMileagePlaceRouteRequest(fromPlaceId, toPlaceId);
+    }
+    private okhttp3.Call getMileageSummaryCall(Integer year, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -596,164 +1475,125 @@ public class TaxApi {
 
     }
 
-    /**
-     * Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
-     * 
-     * @param year Calendar tax year. Default the current year. (optional)
-     * @return GetMileageSummaryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMileageSummaryResponse getMileageSummary(Integer year) throws ApiException {
-        ApiResponse<GetMileageSummaryResponse> localVarResp = getMileageSummaryWithHttpInfo(year);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
-     * 
-     * @param year Calendar tax year. Default the current year. (optional)
-     * @return ApiResponse&lt;GetMileageSummaryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMileageSummaryResponse> getMileageSummaryWithHttpInfo(Integer year) throws ApiException {
+    private ApiResponse<GetMileageSummaryResponse> getMileageSummaryWithHttpInfo(Integer year) throws ApiException {
         okhttp3.Call localVarCall = getMileageSummaryValidateBeforeCall(year, null);
         Type localVarReturnType = new TypeToken<GetMileageSummaryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate. (asynchronously)
-     * 
-     * @param year Calendar tax year. Default the current year. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMileageSummaryAsync(Integer year, final ApiCallback<GetMileageSummaryResponse> _callback) throws ApiException {
+    private okhttp3.Call getMileageSummaryAsync(Integer year, final ApiCallback<GetMileageSummaryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMileageSummaryValidateBeforeCall(year, _callback);
         Type localVarReturnType = new TypeToken<GetMileageSummaryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
-    /**
-     * Build call for getOrderSalesTax
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getOrderSalesTaxCall(UUID id, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
 
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
+    public class APIgetMileageSummaryRequest {
+        private Integer year;
 
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
+        private APIgetMileageSummaryRequest() {
         }
 
-        Object localVarPostBody = null;
-
-        // create path and map variables
-        String localVarPath = "/v1/orders/{id}/sales-tax"
-            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
+        /**
+         * Set year
+         * @param year Calendar tax year. Default the current year. (optional)
+         * @return APIgetMileageSummaryRequest
+         */
+        public APIgetMileageSummaryRequest year(Integer year) {
+            this.year = year;
+            return this;
         }
 
-        final String[] localVarContentTypes = {
-            
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
+        /**
+         * Build call for getMileageSummary
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMileageSummaryCall(year, _callback);
         }
 
-        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+        /**
+         * Execute getMileageSummary request
+         * @return GetMileageSummaryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMileageSummaryResponse execute() throws ApiException {
+            ApiResponse<GetMileageSummaryResponse> localVarResp = getMileageSummaryWithHttpInfo(year);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMileageSummary request with HTTP info returned
+         * @return ApiResponse&lt;GetMileageSummaryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMileageSummaryResponse> executeWithHttpInfo() throws ApiException {
+            return getMileageSummaryWithHttpInfo(year);
+        }
+
+        /**
+         * Execute getMileageSummary request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMileageSummaryResponse> _callback) throws ApiException {
+            return getMileageSummaryAsync(year, _callback);
+        }
     }
 
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call getOrderSalesTaxValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
-        
-        // verify the required parameter 'id' is set
-        if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling getOrderSalesTax(Async)");
-        }
-        
-
-        okhttp3.Call localVarCall = getOrderSalesTaxCall(id, _callback);
-        return localVarCall;
-
-    }
-
     /**
-     * Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
+     * Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
      * 
-     * @param id  (required)
-     * @return GetOrderSalesTaxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @return APIgetMileageSummaryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -766,81 +1606,10 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public GetOrderSalesTaxResponse getOrderSalesTax(UUID id) throws ApiException {
-        ApiResponse<GetOrderSalesTaxResponse> localVarResp = getOrderSalesTaxWithHttpInfo(id);
-        return localVarResp.getData();
+    public APIgetMileageSummaryRequest getMileageSummary() {
+        return new APIgetMileageSummaryRequest();
     }
-
-    /**
-     * Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetOrderSalesTaxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetOrderSalesTaxResponse> getOrderSalesTaxWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = getOrderSalesTaxValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<GetOrderSalesTaxResponse>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Who collected sales tax on one Crossly marketplace order, where, and the seller notice. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getOrderSalesTaxAsync(UUID id, final ApiCallback<GetOrderSalesTaxResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = getOrderSalesTaxValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<GetOrderSalesTaxResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for getTaxSalesTax
-     * @param from YYYY-MM-DD, inclusive. Default 1 January this year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Default now. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTaxSalesTaxCall(String from, String to, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getTaxSalesTaxCall(String from, String to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -903,87 +1672,136 @@ public class TaxApi {
 
     }
 
-    /**
-     * Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
-     * 
-     * @param from YYYY-MM-DD, inclusive. Default 1 January this year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Default now. (optional)
-     * @return GetTaxSalesTaxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTaxSalesTaxResponse getTaxSalesTax(String from, String to) throws ApiException {
-        ApiResponse<GetTaxSalesTaxResponse> localVarResp = getTaxSalesTaxWithHttpInfo(from, to);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
-     * 
-     * @param from YYYY-MM-DD, inclusive. Default 1 January this year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Default now. (optional)
-     * @return ApiResponse&lt;GetTaxSalesTaxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTaxSalesTaxResponse> getTaxSalesTaxWithHttpInfo(String from, String to) throws ApiException {
+    private ApiResponse<GetTaxSalesTaxResponse> getTaxSalesTaxWithHttpInfo(String from, String to) throws ApiException {
         okhttp3.Call localVarCall = getTaxSalesTaxValidateBeforeCall(from, to, null);
         Type localVarReturnType = new TypeToken<GetTaxSalesTaxResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction. (asynchronously)
-     * 
-     * @param from YYYY-MM-DD, inclusive. Default 1 January this year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Default now. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTaxSalesTaxAsync(String from, String to, final ApiCallback<GetTaxSalesTaxResponse> _callback) throws ApiException {
+    private okhttp3.Call getTaxSalesTaxAsync(String from, String to, final ApiCallback<GetTaxSalesTaxResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTaxSalesTaxValidateBeforeCall(from, to, _callback);
         Type localVarReturnType = new TypeToken<GetTaxSalesTaxResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTaxSalesTaxRequest {
+        private String from;
+        private String to;
+
+        private APIgetTaxSalesTaxRequest() {
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive. Default 1 January this year. (optional)
+         * @return APIgetTaxSalesTaxRequest
+         */
+        public APIgetTaxSalesTaxRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive. Default now. (optional)
+         * @return APIgetTaxSalesTaxRequest
+         */
+        public APIgetTaxSalesTaxRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxSalesTax
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxSalesTaxCall(from, to, _callback);
+        }
+
+        /**
+         * Execute getTaxSalesTax request
+         * @return GetTaxSalesTaxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTaxSalesTaxResponse execute() throws ApiException {
+            ApiResponse<GetTaxSalesTaxResponse> localVarResp = getTaxSalesTaxWithHttpInfo(from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxSalesTax request with HTTP info returned
+         * @return ApiResponse&lt;GetTaxSalesTaxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTaxSalesTaxResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxSalesTaxWithHttpInfo(from, to);
+        }
+
+        /**
+         * Execute getTaxSalesTax request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTaxSalesTaxResponse> _callback) throws ApiException {
+            return getTaxSalesTaxAsync(from, to, _callback);
+        }
+    }
+
     /**
-     * Build call for getTaxScheduleC
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
+     * 
+     * @return APIgetTaxSalesTaxRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -996,7 +1814,10 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTaxScheduleCCall(final ApiCallback _callback) throws ApiException {
+    public APIgetTaxSalesTaxRequest getTaxSalesTax() {
+        return new APIgetTaxSalesTaxRequest();
+    }
+    private okhttp3.Call getTaxScheduleCCall(BigDecimal year, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1022,6 +1843,10 @@ public class TaxApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (year != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("year", year));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1043,94 +1868,133 @@ public class TaxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getTaxScheduleCValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getTaxScheduleCValidateBeforeCall(BigDecimal year, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getTaxScheduleCCall(_callback);
+        okhttp3.Call localVarCall = getTaxScheduleCCall(year, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
-     * 
-     * @return GetTaxScheduleCResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTaxScheduleCResponse getTaxScheduleC() throws ApiException {
-        ApiResponse<GetTaxScheduleCResponse> localVarResp = getTaxScheduleCWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
-     * 
-     * @return ApiResponse&lt;GetTaxScheduleCResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTaxScheduleCResponse> getTaxScheduleCWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getTaxScheduleCValidateBeforeCall(null);
+    private ApiResponse<GetTaxScheduleCResponse> getTaxScheduleCWithHttpInfo(BigDecimal year) throws ApiException {
+        okhttp3.Call localVarCall = getTaxScheduleCValidateBeforeCall(year, null);
         Type localVarReturnType = new TypeToken<GetTaxScheduleCResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTaxScheduleCAsync(final ApiCallback<GetTaxScheduleCResponse> _callback) throws ApiException {
+    private okhttp3.Call getTaxScheduleCAsync(BigDecimal year, final ApiCallback<GetTaxScheduleCResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getTaxScheduleCValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getTaxScheduleCValidateBeforeCall(year, _callback);
         Type localVarReturnType = new TypeToken<GetTaxScheduleCResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTaxScheduleCRequest {
+        private BigDecimal year;
+
+        private APIgetTaxScheduleCRequest() {
+        }
+
+        /**
+         * Set year
+         * @param year  (optional)
+         * @return APIgetTaxScheduleCRequest
+         */
+        public APIgetTaxScheduleCRequest year(BigDecimal year) {
+            this.year = year;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxScheduleC
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxScheduleCCall(year, _callback);
+        }
+
+        /**
+         * Execute getTaxScheduleC request
+         * @return GetTaxScheduleCResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTaxScheduleCResponse execute() throws ApiException {
+            ApiResponse<GetTaxScheduleCResponse> localVarResp = getTaxScheduleCWithHttpInfo(year);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxScheduleC request with HTTP info returned
+         * @return ApiResponse&lt;GetTaxScheduleCResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTaxScheduleCResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxScheduleCWithHttpInfo(year);
+        }
+
+        /**
+         * Execute getTaxScheduleC request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTaxScheduleCResponse> _callback) throws ApiException {
+            return getTaxScheduleCAsync(year, _callback);
+        }
+    }
+
     /**
-     * Build call for listMileage
-     * @param year Only trips dated in this calendar year. (optional)
-     * @param from YYYY-MM-DD, inclusive. Only trips on or after this date. Combines with year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Only trips on or before this date; from &lt;&#x3D; to. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param limit Rows per page, default 100, clamped to 500. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
+     * 
+     * @return APIgetTaxScheduleCRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1143,7 +2007,10 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMileageCall(Integer year, String from, String to, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIgetTaxScheduleCRequest getTaxScheduleC() {
+        return new APIgetTaxScheduleCRequest();
+    }
+    private okhttp3.Call listMileageCall(Integer year, String from, String to, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1218,96 +2085,169 @@ public class TaxApi {
 
     }
 
-    /**
-     * List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
-     * 
-     * @param year Only trips dated in this calendar year. (optional)
-     * @param from YYYY-MM-DD, inclusive. Only trips on or after this date. Combines with year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Only trips on or before this date; from &lt;&#x3D; to. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param limit Rows per page, default 100, clamped to 500. (optional)
-     * @return ListMileageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMileageResponse listMileage(Integer year, String from, String to, Integer page, Integer limit) throws ApiException {
-        ApiResponse<ListMileageResponse> localVarResp = listMileageWithHttpInfo(year, from, to, page, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
-     * 
-     * @param year Only trips dated in this calendar year. (optional)
-     * @param from YYYY-MM-DD, inclusive. Only trips on or after this date. Combines with year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Only trips on or before this date; from &lt;&#x3D; to. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param limit Rows per page, default 100, clamped to 500. (optional)
-     * @return ApiResponse&lt;ListMileageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMileageResponse> listMileageWithHttpInfo(Integer year, String from, String to, Integer page, Integer limit) throws ApiException {
+    private ApiResponse<ListMileageResponse> listMileageWithHttpInfo(Integer year, String from, String to, Integer page, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listMileageValidateBeforeCall(year, from, to, page, limit, null);
         Type localVarReturnType = new TypeToken<ListMileageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range. (asynchronously)
-     * 
-     * @param year Only trips dated in this calendar year. (optional)
-     * @param from YYYY-MM-DD, inclusive. Only trips on or after this date. Combines with year. (optional)
-     * @param to YYYY-MM-DD, inclusive. Only trips on or before this date; from &lt;&#x3D; to. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param limit Rows per page, default 100, clamped to 500. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMileageAsync(Integer year, String from, String to, Integer page, Integer limit, final ApiCallback<ListMileageResponse> _callback) throws ApiException {
+    private okhttp3.Call listMileageAsync(Integer year, String from, String to, Integer page, Integer limit, final ApiCallback<ListMileageResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMileageValidateBeforeCall(year, from, to, page, limit, _callback);
         Type localVarReturnType = new TypeToken<ListMileageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMileageRequest {
+        private Integer year;
+        private String from;
+        private String to;
+        private Integer page;
+        private Integer limit;
+
+        private APIlistMileageRequest() {
+        }
+
+        /**
+         * Set year
+         * @param year Only trips dated in this calendar year. (optional)
+         * @return APIlistMileageRequest
+         */
+        public APIlistMileageRequest year(Integer year) {
+            this.year = year;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive. Only trips on or after this date. Combines with year. (optional)
+         * @return APIlistMileageRequest
+         */
+        public APIlistMileageRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive. Only trips on or before this date; from &lt;&#x3D; to. (optional)
+         * @return APIlistMileageRequest
+         */
+        public APIlistMileageRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page 1-indexed page. Default 1. (optional)
+         * @return APIlistMileageRequest
+         */
+        public APIlistMileageRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit Rows per page, default 100, clamped to 500. (optional)
+         * @return APIlistMileageRequest
+         */
+        public APIlistMileageRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listMileage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMileageCall(year, from, to, page, limit, _callback);
+        }
+
+        /**
+         * Execute listMileage request
+         * @return ListMileageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMileageResponse execute() throws ApiException {
+            ApiResponse<ListMileageResponse> localVarResp = listMileageWithHttpInfo(year, from, to, page, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMileage request with HTTP info returned
+         * @return ApiResponse&lt;ListMileageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMileageResponse> executeWithHttpInfo() throws ApiException {
+            return listMileageWithHttpInfo(year, from, to, page, limit);
+        }
+
+        /**
+         * Execute listMileage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMileageResponse> _callback) throws ApiException {
+            return listMileageAsync(year, from, to, page, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listTaxCrosslyCollects
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
+     * 
+     * @return APIlistMileageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1320,7 +2260,188 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTaxCrosslyCollectsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistMileageRequest listMileage() {
+        return new APIlistMileageRequest();
+    }
+    private okhttp3.Call listMileagePlacesCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/mileage/places";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listMileagePlacesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listMileagePlacesCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListMileagePlacesResponse> listMileagePlacesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listMileagePlacesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listMileagePlacesAsync(final ApiCallback<ListMileagePlacesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listMileagePlacesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistMileagePlacesRequest {
+
+        private APIlistMileagePlacesRequest() {
+        }
+
+        /**
+         * Build call for listMileagePlaces
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMileagePlacesCall(_callback);
+        }
+
+        /**
+         * Execute listMileagePlaces request
+         * @return ListMileagePlacesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMileagePlacesResponse execute() throws ApiException {
+            ApiResponse<ListMileagePlacesResponse> localVarResp = listMileagePlacesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMileagePlaces request with HTTP info returned
+         * @return ApiResponse&lt;ListMileagePlacesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMileagePlacesResponse> executeWithHttpInfo() throws ApiException {
+            return listMileagePlacesWithHttpInfo();
+        }
+
+        /**
+         * Execute listMileagePlaces request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMileagePlacesResponse> _callback) throws ApiException {
+            return listMileagePlacesAsync(_callback);
+        }
+    }
+
+    /**
+     * List saved mileage places (home first).
+     * 
+     * @return APIlistMileagePlacesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistMileagePlacesRequest listMileagePlaces() {
+        return new APIlistMileagePlacesRequest();
+    }
+    private okhttp3.Call listTaxCrosslyCollectsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1375,85 +2496,114 @@ public class TaxApi {
 
     }
 
-    /**
-     * Where Crossly collects sales tax today (its active Stripe Tax registrations).
-     * 
-     * @return ListTaxCrosslyCollectsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListTaxCrosslyCollectsResponse listTaxCrosslyCollects() throws ApiException {
-        ApiResponse<ListTaxCrosslyCollectsResponse> localVarResp = listTaxCrosslyCollectsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Where Crossly collects sales tax today (its active Stripe Tax registrations).
-     * 
-     * @return ApiResponse&lt;ListTaxCrosslyCollectsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListTaxCrosslyCollectsResponse> listTaxCrosslyCollectsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListTaxCrosslyCollectsResponse> listTaxCrosslyCollectsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listTaxCrosslyCollectsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListTaxCrosslyCollectsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Where Crossly collects sales tax today (its active Stripe Tax registrations). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listTaxCrosslyCollectsAsync(final ApiCallback<ListTaxCrosslyCollectsResponse> _callback) throws ApiException {
+    private okhttp3.Call listTaxCrosslyCollectsAsync(final ApiCallback<ListTaxCrosslyCollectsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listTaxCrosslyCollectsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListTaxCrosslyCollectsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistTaxCrosslyCollectsRequest {
+
+        private APIlistTaxCrosslyCollectsRequest() {
+        }
+
+        /**
+         * Build call for listTaxCrosslyCollects
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxCrosslyCollectsCall(_callback);
+        }
+
+        /**
+         * Execute listTaxCrosslyCollects request
+         * @return ListTaxCrosslyCollectsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTaxCrosslyCollectsResponse execute() throws ApiException {
+            ApiResponse<ListTaxCrosslyCollectsResponse> localVarResp = listTaxCrosslyCollectsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxCrosslyCollects request with HTTP info returned
+         * @return ApiResponse&lt;ListTaxCrosslyCollectsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTaxCrosslyCollectsResponse> executeWithHttpInfo() throws ApiException {
+            return listTaxCrosslyCollectsWithHttpInfo();
+        }
+
+        /**
+         * Execute listTaxCrosslyCollects request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTaxCrosslyCollectsResponse> _callback) throws ApiException {
+            return listTaxCrosslyCollectsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listTaxSalesTaxNotCollected
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Where Crossly collects sales tax today (its active Stripe Tax registrations).
+     * 
+     * @return APIlistTaxCrosslyCollectsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1466,7 +2616,10 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTaxSalesTaxNotCollectedCall(String from, String to, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistTaxCrosslyCollectsRequest listTaxCrosslyCollects() {
+        return new APIlistTaxCrosslyCollectsRequest();
+    }
+    private okhttp3.Call listTaxSalesTaxNotCollectedCall(String from, String to, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1537,93 +2690,158 @@ public class TaxApi {
 
     }
 
-    /**
-     * The individual Crossly sales Crossly did not collect sales tax on, newest first.
-     * 
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @return ListTaxSalesTaxNotCollectedResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListTaxSalesTaxNotCollectedResponse listTaxSalesTaxNotCollected(String from, String to, Integer page, Integer limit) throws ApiException {
-        ApiResponse<ListTaxSalesTaxNotCollectedResponse> localVarResp = listTaxSalesTaxNotCollectedWithHttpInfo(from, to, page, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The individual Crossly sales Crossly did not collect sales tax on, newest first.
-     * 
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @return ApiResponse&lt;ListTaxSalesTaxNotCollectedResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListTaxSalesTaxNotCollectedResponse> listTaxSalesTaxNotCollectedWithHttpInfo(String from, String to, Integer page, Integer limit) throws ApiException {
+    private ApiResponse<ListTaxSalesTaxNotCollectedResponse> listTaxSalesTaxNotCollectedWithHttpInfo(String from, String to, Integer page, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listTaxSalesTaxNotCollectedValidateBeforeCall(from, to, page, limit, null);
         Type localVarReturnType = new TypeToken<ListTaxSalesTaxNotCollectedResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The individual Crossly sales Crossly did not collect sales tax on, newest first. (asynchronously)
-     * 
-     * @param from  (optional)
-     * @param to  (optional)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listTaxSalesTaxNotCollectedAsync(String from, String to, Integer page, Integer limit, final ApiCallback<ListTaxSalesTaxNotCollectedResponse> _callback) throws ApiException {
+    private okhttp3.Call listTaxSalesTaxNotCollectedAsync(String from, String to, Integer page, Integer limit, final ApiCallback<ListTaxSalesTaxNotCollectedResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listTaxSalesTaxNotCollectedValidateBeforeCall(from, to, page, limit, _callback);
         Type localVarReturnType = new TypeToken<ListTaxSalesTaxNotCollectedResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistTaxSalesTaxNotCollectedRequest {
+        private String from;
+        private String to;
+        private Integer page;
+        private Integer limit;
+
+        private APIlistTaxSalesTaxNotCollectedRequest() {
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistTaxSalesTaxNotCollectedRequest
+         */
+        public APIlistTaxSalesTaxNotCollectedRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistTaxSalesTaxNotCollectedRequest
+         */
+        public APIlistTaxSalesTaxNotCollectedRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistTaxSalesTaxNotCollectedRequest
+         */
+        public APIlistTaxSalesTaxNotCollectedRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistTaxSalesTaxNotCollectedRequest
+         */
+        public APIlistTaxSalesTaxNotCollectedRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listTaxSalesTaxNotCollected
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxSalesTaxNotCollectedCall(from, to, page, limit, _callback);
+        }
+
+        /**
+         * Execute listTaxSalesTaxNotCollected request
+         * @return ListTaxSalesTaxNotCollectedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTaxSalesTaxNotCollectedResponse execute() throws ApiException {
+            ApiResponse<ListTaxSalesTaxNotCollectedResponse> localVarResp = listTaxSalesTaxNotCollectedWithHttpInfo(from, to, page, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxSalesTaxNotCollected request with HTTP info returned
+         * @return ApiResponse&lt;ListTaxSalesTaxNotCollectedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTaxSalesTaxNotCollectedResponse> executeWithHttpInfo() throws ApiException {
+            return listTaxSalesTaxNotCollectedWithHttpInfo(from, to, page, limit);
+        }
+
+        /**
+         * Execute listTaxSalesTaxNotCollected request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTaxSalesTaxNotCollectedResponse> _callback) throws ApiException {
+            return listTaxSalesTaxNotCollectedAsync(from, to, page, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBookTaxProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The individual Crossly sales Crossly did not collect sales tax on, newest first.
+     * 
+     * @return APIlistTaxSalesTaxNotCollectedRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1636,7 +2854,10 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBookTaxProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIlistTaxSalesTaxNotCollectedRequest listTaxSalesTaxNotCollected() {
+        return new APIlistTaxSalesTaxNotCollectedRequest();
+    }
+    private okhttp3.Call updateMileageCall(UUID id, UpdateMileageRequest updateMileageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1651,150 +2872,7 @@ public class TaxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
-
-        // create path and map variables
-        String localVarPath = "/v1/books/tax-profile";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBookTaxProfileValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        
-
-        okhttp3.Call localVarCall = updateBookTaxProfileCall(_callback);
-        return localVarCall;
-
-    }
-
-    /**
-     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-     * 
-     * @return GetBookTaxProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBookTaxProfileResponse updateBookTaxProfile() throws ApiException {
-        ApiResponse<GetBookTaxProfileResponse> localVarResp = updateBookTaxProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
-
-    /**
-     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-     * 
-     * @return ApiResponse&lt;GetBookTaxProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBookTaxProfileResponse> updateBookTaxProfileWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateBookTaxProfileValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateBookTaxProfileAsync(final ApiCallback<GetBookTaxProfileResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateBookTaxProfileValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<GetBookTaxProfileResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for updateMileage
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateMileageCall(UUID id, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateMileageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/mileage/{id}"
@@ -1815,7 +2893,7 @@ public class TaxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1827,73 +2905,138 @@ public class TaxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateMileageValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateMileageValidateBeforeCall(UUID id, UpdateMileageRequest updateMileageRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateMileage(Async)");
         }
         
+        // verify the required parameter 'updateMileageRequest' is set
+        if (updateMileageRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateMileageRequest' when calling updateMileage(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateMileageCall(id, _callback);
+        okhttp3.Call localVarCall = updateMileageCall(id, updateMileageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a mileage entry.
-     * 
-     * @param id  (required)
-     * @return CreateMileageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMileageResponse updateMileage(UUID id) throws ApiException {
-        ApiResponse<CreateMileageResponse> localVarResp = updateMileageWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a mileage entry.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateMileageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMileageResponse> updateMileageWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateMileageValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<CreateMileageResponse>(){}.getType();
+    private ApiResponse<UpdateMileageResponse> updateMileageWithHttpInfo(UUID id, UpdateMileageRequest updateMileageRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateMileageValidateBeforeCall(id, updateMileageRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateMileageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateMileageAsync(UUID id, UpdateMileageRequest updateMileageRequest, final ApiCallback<UpdateMileageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateMileageValidateBeforeCall(id, updateMileageRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateMileageResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateMileageRequest {
+        private final UUID id;
+        private final UpdateMileageRequest updateMileageRequest;
+
+        private APIupdateMileageRequest(UUID id, UpdateMileageRequest updateMileageRequest) {
+            this.id = id;
+            this.updateMileageRequest = updateMileageRequest;
+        }
+
+        /**
+         * Build call for updateMileage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateMileageCall(id, updateMileageRequest, _callback);
+        }
+
+        /**
+         * Execute updateMileage request
+         * @return UpdateMileageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateMileageResponse execute() throws ApiException {
+            ApiResponse<UpdateMileageResponse> localVarResp = updateMileageWithHttpInfo(id, updateMileageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateMileage request with HTTP info returned
+         * @return ApiResponse&lt;UpdateMileageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateMileageResponse> executeWithHttpInfo() throws ApiException {
+            return updateMileageWithHttpInfo(id, updateMileageRequest);
+        }
+
+        /**
+         * Execute updateMileage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateMileageResponse> _callback) throws ApiException {
+            return updateMileageAsync(id, updateMileageRequest, _callback);
+        }
+    }
+
     /**
-     * Update a mileage entry. (asynchronously)
+     * Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateMileageRequest  (required)
+     * @return APIupdateMileageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1906,11 +3049,202 @@ public class TaxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateMileageAsync(UUID id, final ApiCallback<CreateMileageResponse> _callback) throws ApiException {
+    public APIupdateMileageRequest updateMileage(UUID id, UpdateMileageRequest updateMileageRequest) {
+        return new APIupdateMileageRequest(id, updateMileageRequest);
+    }
+    private okhttp3.Call updateMileagePlaceCall(UUID id, UpdateMileagePlaceRequest updateMileagePlaceRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = updateMileageValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateMileageResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateMileagePlaceRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/mileage/places/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateMileagePlaceValidateBeforeCall(UUID id, UpdateMileagePlaceRequest updateMileagePlaceRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateMileagePlace(Async)");
+        }
+        
+        // verify the required parameter 'updateMileagePlaceRequest' is set
+        if (updateMileagePlaceRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateMileagePlaceRequest' when calling updateMileagePlace(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateMileagePlaceCall(id, updateMileagePlaceRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListMileagePlacesItem> updateMileagePlaceWithHttpInfo(UUID id, UpdateMileagePlaceRequest updateMileagePlaceRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateMileagePlaceValidateBeforeCall(id, updateMileagePlaceRequest, null);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesItem>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateMileagePlaceAsync(UUID id, UpdateMileagePlaceRequest updateMileagePlaceRequest, final ApiCallback<ListMileagePlacesItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateMileagePlaceValidateBeforeCall(id, updateMileagePlaceRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListMileagePlacesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateMileagePlaceRequest {
+        private final UUID id;
+        private final UpdateMileagePlaceRequest updateMileagePlaceRequest;
+
+        private APIupdateMileagePlaceRequest(UUID id, UpdateMileagePlaceRequest updateMileagePlaceRequest) {
+            this.id = id;
+            this.updateMileagePlaceRequest = updateMileagePlaceRequest;
+        }
+
+        /**
+         * Build call for updateMileagePlace
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateMileagePlaceCall(id, updateMileagePlaceRequest, _callback);
+        }
+
+        /**
+         * Execute updateMileagePlace request
+         * @return ListMileagePlacesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMileagePlacesItem execute() throws ApiException {
+            ApiResponse<ListMileagePlacesItem> localVarResp = updateMileagePlaceWithHttpInfo(id, updateMileagePlaceRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateMileagePlace request with HTTP info returned
+         * @return ApiResponse&lt;ListMileagePlacesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMileagePlacesItem> executeWithHttpInfo() throws ApiException {
+            return updateMileagePlaceWithHttpInfo(id, updateMileagePlaceRequest);
+        }
+
+        /**
+         * Execute updateMileagePlace request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMileagePlacesItem> _callback) throws ApiException {
+            return updateMileagePlaceAsync(id, updateMileagePlaceRequest, _callback);
+        }
+    }
+
+    /**
+     * Update a saved mileage place.
+     * 
+     * @param id  (required)
+     * @param updateMileagePlaceRequest  (required)
+     * @return APIupdateMileagePlaceRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateMileagePlaceRequest updateMileagePlace(UUID id, UpdateMileagePlaceRequest updateMileagePlaceRequest) {
+        return new APIupdateMileagePlaceRequest(id, updateMileagePlaceRequest);
     }
 }

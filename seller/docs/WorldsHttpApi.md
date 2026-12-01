@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceHttpDomain"></a>
 # **createWorldExperienceHttpDomain**
-> CreateWorldExperienceHttpDomainResponse createWorldExperienceHttpDomain(experienceId)
+> CreateWorldExperienceHttpDomainResponse createWorldExperienceHttpDomain(experienceId).createWorldExperienceHttpDomainRequest(createWorldExperienceHttpDomainRequest).execute();
 
 Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
 
@@ -38,8 +38,11 @@ public class Example {
 
     WorldsHttpApi apiInstance = new WorldsHttpApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest = new CreateWorldExperienceHttpDomainRequest(); // CreateWorldExperienceHttpDomainRequest | 
     try {
-      CreateWorldExperienceHttpDomainResponse result = apiInstance.createWorldExperienceHttpDomain(experienceId);
+      CreateWorldExperienceHttpDomainResponse result = apiInstance.createWorldExperienceHttpDomain(experienceId)
+            .createWorldExperienceHttpDomainRequest(createWorldExperienceHttpDomainRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsHttpApi#createWorldExperienceHttpDomain");
@@ -57,6 +60,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceHttpDomainRequest** | **CreateWorldExperienceHttpDomainRequest**|  | [optional]
 
 ### Return type
 
@@ -68,7 +72,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -84,7 +88,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceHttpDomain"></a>
 # **deleteWorldExperienceHttpDomain**
-> DeleteSpatialSceneGrantResponse deleteWorldExperienceHttpDomain(experienceId, domainId)
+> DeleteSpatialSceneGrantResponse deleteWorldExperienceHttpDomain(experienceId, domainId).execute();
 
 Remove a domain: scripts lose access at once.
 
@@ -111,7 +115,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String domainId = "domainId_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceHttpDomain(experienceId, domainId);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceHttpDomain(experienceId, domainId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsHttpApi#deleteWorldExperienceHttpDomain");
@@ -157,7 +162,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceHttpSecret"></a>
 # **deleteWorldExperienceHttpSecret**
-> DeleteSpatialSceneGrantResponse deleteWorldExperienceHttpSecret(experienceId, name)
+> DeleteSpatialSceneGrantResponse deleteWorldExperienceHttpSecret(experienceId, name).execute();
 
 Delete a secret.
 
@@ -184,7 +189,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String name = "name_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceHttpSecret(experienceId, name);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceHttpSecret(experienceId, name)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsHttpApi#deleteWorldExperienceHttpSecret");
@@ -230,7 +236,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceHttp"></a>
 # **getWorldExperienceHttp**
-> GetWorldExperienceHttpResponse getWorldExperienceHttp(experienceId)
+> GetWorldExperienceHttpResponse getWorldExperienceHttp(experienceId).execute();
 
 Http settings: declared domains with their review state, secret names (never values), limits and rules.
 
@@ -256,7 +262,8 @@ public class Example {
     WorldsHttpApi apiInstance = new WorldsHttpApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceHttpResponse result = apiInstance.getWorldExperienceHttp(experienceId);
+      GetWorldExperienceHttpResponse result = apiInstance.getWorldExperienceHttp(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsHttpApi#getWorldExperienceHttp");
@@ -301,7 +308,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceHttpSecret"></a>
 # **updateWorldExperienceHttpSecret**
-> UpdateWorldExperienceHttpSecretResponse updateWorldExperienceHttpSecret(experienceId, name)
+> UpdateWorldExperienceHttpSecretResponse updateWorldExperienceHttpSecret(experienceId, name).updateWorldExperienceHttpSecretRequest(updateWorldExperienceHttpSecretRequest).execute();
 
 Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\&quot;NAME\&quot;); the value is never returned.
 
@@ -327,8 +334,11 @@ public class Example {
     WorldsHttpApi apiInstance = new WorldsHttpApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String name = "name_example"; // String | 
+    UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest = new UpdateWorldExperienceHttpSecretRequest(); // UpdateWorldExperienceHttpSecretRequest | 
     try {
-      UpdateWorldExperienceHttpSecretResponse result = apiInstance.updateWorldExperienceHttpSecret(experienceId, name);
+      UpdateWorldExperienceHttpSecretResponse result = apiInstance.updateWorldExperienceHttpSecret(experienceId, name)
+            .updateWorldExperienceHttpSecretRequest(updateWorldExperienceHttpSecretRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsHttpApi#updateWorldExperienceHttpSecret");
@@ -347,6 +357,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **name** | **String**|  |
+ **updateWorldExperienceHttpSecretRequest** | **UpdateWorldExperienceHttpSecretRequest**|  | [optional]
 
 ### Return type
 
@@ -358,7 +369,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

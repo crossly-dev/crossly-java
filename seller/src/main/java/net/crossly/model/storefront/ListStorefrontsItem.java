@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListStorefrontsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListStorefrontsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -121,6 +121,10 @@ public class ListStorefrontsItem {
   public static final String SERIALIZED_NAME_ONBOARDED_AT = "onboardedAt";
   @SerializedName(SERIALIZED_NAME_ONBOARDED_AT)
   private OffsetDateTime onboardedAt;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private String currency;
 
   public ListStorefrontsItem() { 
   }
@@ -355,6 +359,29 @@ public class ListStorefrontsItem {
   }
 
 
+  public ListStorefrontsItem currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * Get currency
+   * @return currency
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -373,7 +400,8 @@ public class ListStorefrontsItem {
         Objects.equals(this.ownerUserId, listStorefrontsItem.ownerUserId) &&
         Objects.equals(this.slug, listStorefrontsItem.slug) &&
         Objects.equals(this.nameAuto, listStorefrontsItem.nameAuto) &&
-        Objects.equals(this.onboardedAt, listStorefrontsItem.onboardedAt);
+        Objects.equals(this.onboardedAt, listStorefrontsItem.onboardedAt) &&
+        Objects.equals(this.currency, listStorefrontsItem.currency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -382,7 +410,7 @@ public class ListStorefrontsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, createdAt, updatedAt, status, isDefault, ownerUserId, slug, nameAuto, onboardedAt);
+    return Objects.hash(id, name, createdAt, updatedAt, status, isDefault, ownerUserId, slug, nameAuto, onboardedAt, currency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -406,6 +434,7 @@ public class ListStorefrontsItem {
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("    nameAuto: ").append(toIndentedString(nameAuto)).append("\n");
     sb.append("    onboardedAt: ").append(toIndentedString(onboardedAt)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

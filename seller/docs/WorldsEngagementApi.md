@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceExperienceEvent"></a>
 # **createWorldExperienceExperienceEvent**
-> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEvent(experienceId)
+> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEvent(experienceId).createWorldExperienceExperienceEventRequest(createWorldExperienceExperienceEventRequest).execute();
 
 Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
 
@@ -49,8 +49,11 @@ public class Example {
 
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest = new CreateWorldExperienceExperienceEventRequest(); // CreateWorldExperienceExperienceEventRequest | 
     try {
-      WorldExperienceExperienceEventResponse result = apiInstance.createWorldExperienceExperienceEvent(experienceId);
+      WorldExperienceExperienceEventResponse result = apiInstance.createWorldExperienceExperienceEvent(experienceId)
+            .createWorldExperienceExperienceEventRequest(createWorldExperienceExperienceEventRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#createWorldExperienceExperienceEvent");
@@ -68,6 +71,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceExperienceEventRequest** | **CreateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -79,7 +83,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -95,7 +99,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceExperienceEventCancel"></a>
 # **createWorldExperienceExperienceEventCancel**
-> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventCancel(experienceId, eventId)
+> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventCancel(experienceId, eventId).execute();
 
 Cancel an event (it disappears from the game&#39;s card; no reminder goes out).
 
@@ -122,7 +126,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String eventId = "eventId_example"; // String | 
     try {
-      WorldExperienceExperienceEventResponse result = apiInstance.createWorldExperienceExperienceEventCancel(experienceId, eventId);
+      WorldExperienceExperienceEventResponse result = apiInstance.createWorldExperienceExperienceEventCancel(experienceId, eventId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#createWorldExperienceExperienceEventCancel");
@@ -168,7 +173,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceExperienceEventRsvp"></a>
 # **createWorldExperienceExperienceEventRsvp**
-> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventRsvp(experienceId, eventId)
+> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventRsvp(experienceId, eventId).createWorldExperienceExperienceEventRsvpRequest(createWorldExperienceExperienceEventRsvpRequest).execute();
 
 RSVP (going: true) or take it back. remind: true also turns the experience&#39;s notifications on, so the 15-minute reminder can reach you.
 
@@ -194,8 +199,11 @@ public class Example {
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String eventId = "eventId_example"; // String | 
+    CreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest = new CreateWorldExperienceExperienceEventRsvpRequest(); // CreateWorldExperienceExperienceEventRsvpRequest | 
     try {
-      WorldExperienceExperienceEventResponse result = apiInstance.createWorldExperienceExperienceEventRsvp(experienceId, eventId);
+      WorldExperienceExperienceEventResponse result = apiInstance.createWorldExperienceExperienceEventRsvp(experienceId, eventId)
+            .createWorldExperienceExperienceEventRsvpRequest(createWorldExperienceExperienceEventRsvpRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#createWorldExperienceExperienceEventRsvp");
@@ -214,6 +222,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **eventId** | **String**|  |
+ **createWorldExperienceExperienceEventRsvpRequest** | **CreateWorldExperienceExperienceEventRsvpRequest**|  | [optional]
 
 ### Return type
 
@@ -225,7 +234,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -241,7 +250,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceNotification"></a>
 # **createWorldExperienceNotification**
-> CreateWorldExperienceNotificationResponse createWorldExperienceNotification(experienceId)
+> CreateWorldExperienceNotificationResponse createWorldExperienceNotification(experienceId).createWorldExperienceNotificationRequest(createWorldExperienceNotificationRequest).execute();
 
 Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
 
@@ -266,8 +275,11 @@ public class Example {
 
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest = new CreateWorldExperienceNotificationRequest(); // CreateWorldExperienceNotificationRequest | 
     try {
-      CreateWorldExperienceNotificationResponse result = apiInstance.createWorldExperienceNotification(experienceId);
+      CreateWorldExperienceNotificationResponse result = apiInstance.createWorldExperienceNotification(experienceId)
+            .createWorldExperienceNotificationRequest(createWorldExperienceNotificationRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#createWorldExperienceNotification");
@@ -285,6 +297,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceNotificationRequest** | **CreateWorldExperienceNotificationRequest**|  | [optional]
 
 ### Return type
 
@@ -296,7 +309,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -312,7 +325,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceNotificationTemplateRetire"></a>
 # **createWorldExperienceNotificationTemplateRetire**
-> UpdateWorldExperienceNotificationTemplateResponse createWorldExperienceNotificationTemplateRetire(experienceId, key)
+> UpdateWorldExperienceNotificationTemplateResponse createWorldExperienceNotificationTemplateRetire(experienceId, key).execute();
 
 Retire a template: sends by its key stop.
 
@@ -339,7 +352,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      UpdateWorldExperienceNotificationTemplateResponse result = apiInstance.createWorldExperienceNotificationTemplateRetire(experienceId, key);
+      UpdateWorldExperienceNotificationTemplateResponse result = apiInstance.createWorldExperienceNotificationTemplateRetire(experienceId, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#createWorldExperienceNotificationTemplateRetire");
@@ -385,7 +399,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceNotificationOptIn"></a>
 # **getWorldExperienceNotificationOptIn**
-> GetWorldExperienceNotificationOptInResponse getWorldExperienceNotificationOptIn(experienceId)
+> GetWorldExperienceNotificationOptInResponse getWorldExperienceNotificationOptIn(experienceId).execute();
 
 Whether you turned this experience&#39;s notifications on.
 
@@ -411,7 +425,8 @@ public class Example {
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceNotificationOptInResponse result = apiInstance.getWorldExperienceNotificationOptIn(experienceId);
+      GetWorldExperienceNotificationOptInResponse result = apiInstance.getWorldExperienceNotificationOptIn(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#getWorldExperienceNotificationOptIn");
@@ -456,7 +471,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceNotificationReport"></a>
 # **getWorldExperienceNotificationReport**
-> GetWorldExperienceNotificationReportResponse getWorldExperienceNotificationReport(experienceId)
+> GetWorldExperienceNotificationReportResponse getWorldExperienceNotificationReport(experienceId).days(days).execute();
 
 Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
 
@@ -481,8 +496,11 @@ public class Example {
 
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    BigDecimal days = new BigDecimal(78); // BigDecimal | 
     try {
-      GetWorldExperienceNotificationReportResponse result = apiInstance.getWorldExperienceNotificationReport(experienceId);
+      GetWorldExperienceNotificationReportResponse result = apiInstance.getWorldExperienceNotificationReport(experienceId)
+            .days(days)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#getWorldExperienceNotificationReport");
@@ -500,6 +518,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **days** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -527,7 +546,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceEventUpcoming"></a>
 # **listWorldExperienceEventUpcoming**
-> ListWorldExperienceEventUpcomingResponse listWorldExperienceEventUpcoming()
+> ListWorldExperienceEventUpcomingResponse listWorldExperienceEventUpcoming().limit(limit).execute();
 
 Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
 
@@ -551,8 +570,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListWorldExperienceEventUpcomingResponse result = apiInstance.listWorldExperienceEventUpcoming();
+      ListWorldExperienceEventUpcomingResponse result = apiInstance.listWorldExperienceEventUpcoming()
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#listWorldExperienceEventUpcoming");
@@ -566,7 +588,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -594,7 +619,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldExperienceExperienceEventUpcoming"></a>
 # **listWorldExperienceExperienceEventUpcoming**
-> ListWorldExperienceExperienceEventsResponse listWorldExperienceExperienceEventUpcoming(experienceId)
+> ListWorldExperienceExperienceEventsResponse listWorldExperienceExperienceEventUpcoming(experienceId).execute();
 
 An experience&#39;s upcoming and live events as players see them, with whether you are going.
 
@@ -620,7 +645,8 @@ public class Example {
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      ListWorldExperienceExperienceEventsResponse result = apiInstance.listWorldExperienceExperienceEventUpcoming(experienceId);
+      ListWorldExperienceExperienceEventsResponse result = apiInstance.listWorldExperienceExperienceEventUpcoming(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#listWorldExperienceExperienceEventUpcoming");
@@ -665,7 +691,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceExperienceEvents"></a>
 # **listWorldExperienceExperienceEvents**
-> ListWorldExperienceExperienceEventsResponse listWorldExperienceExperienceEvents(experienceId)
+> ListWorldExperienceExperienceEventsResponse listWorldExperienceExperienceEvents(experienceId).execute();
 
 Your scheduled Experience Events (upcoming, live and the last 30 days) with RSVP counts.
 
@@ -691,7 +717,8 @@ public class Example {
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      ListWorldExperienceExperienceEventsResponse result = apiInstance.listWorldExperienceExperienceEvents(experienceId);
+      ListWorldExperienceExperienceEventsResponse result = apiInstance.listWorldExperienceExperienceEvents(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#listWorldExperienceExperienceEvents");
@@ -736,7 +763,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceNotificationTemplates"></a>
 # **listWorldExperienceNotificationTemplates**
-> ListWorldExperienceNotificationTemplatesResponse listWorldExperienceNotificationTemplates(experienceId)
+> ListWorldExperienceNotificationTemplatesResponse listWorldExperienceNotificationTemplates(experienceId).execute();
 
 Notification templates: key, title and body with {placeholders}, review status (approved ones can be sent).
 
@@ -762,7 +789,8 @@ public class Example {
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      ListWorldExperienceNotificationTemplatesResponse result = apiInstance.listWorldExperienceNotificationTemplates(experienceId);
+      ListWorldExperienceNotificationTemplatesResponse result = apiInstance.listWorldExperienceNotificationTemplates(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#listWorldExperienceNotificationTemplates");
@@ -807,7 +835,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldMeExperienceEvents"></a>
 # **listWorldMeExperienceEvents**
-> ListWorldMeExperienceEventsResponse listWorldMeExperienceEvents()
+> ListWorldMeExperienceEventsResponse listWorldMeExperienceEvents().execute();
 
 Events you are going to that have not ended.
 
@@ -832,7 +860,8 @@ public class Example {
 
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     try {
-      ListWorldMeExperienceEventsResponse result = apiInstance.listWorldMeExperienceEvents();
+      ListWorldMeExperienceEventsResponse result = apiInstance.listWorldMeExperienceEvents()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#listWorldMeExperienceEvents");
@@ -874,7 +903,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldMeNotificationOptIns"></a>
 # **listWorldMeNotificationOptIns**
-> ListWorldMeNotificationOptInsResponse listWorldMeNotificationOptIns()
+> ListWorldMeNotificationOptInsResponse listWorldMeNotificationOptIns().execute();
 
 Every experience whose notifications you turned on.
 
@@ -899,7 +928,8 @@ public class Example {
 
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     try {
-      ListWorldMeNotificationOptInsResponse result = apiInstance.listWorldMeNotificationOptIns();
+      ListWorldMeNotificationOptInsResponse result = apiInstance.listWorldMeNotificationOptIns()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#listWorldMeNotificationOptIns");
@@ -941,7 +971,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldExperienceExperienceEvent"></a>
 # **updateWorldExperienceExperienceEvent**
-> WorldExperienceExperienceEventResponse updateWorldExperienceExperienceEvent(experienceId, eventId)
+> WorldExperienceExperienceEventResponse updateWorldExperienceExperienceEvent(experienceId, eventId).updateWorldExperienceExperienceEventRequest(updateWorldExperienceExperienceEventRequest).execute();
 
 Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
 
@@ -967,8 +997,11 @@ public class Example {
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String eventId = "eventId_example"; // String | 
+    UpdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest = new UpdateWorldExperienceExperienceEventRequest(); // UpdateWorldExperienceExperienceEventRequest | 
     try {
-      WorldExperienceExperienceEventResponse result = apiInstance.updateWorldExperienceExperienceEvent(experienceId, eventId);
+      WorldExperienceExperienceEventResponse result = apiInstance.updateWorldExperienceExperienceEvent(experienceId, eventId)
+            .updateWorldExperienceExperienceEventRequest(updateWorldExperienceExperienceEventRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#updateWorldExperienceExperienceEvent");
@@ -987,6 +1020,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **eventId** | **String**|  |
+ **updateWorldExperienceExperienceEventRequest** | **UpdateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -998,7 +1032,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1014,7 +1048,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceNotificationOptIn"></a>
 # **updateWorldExperienceNotificationOptIn**
-> GetWorldExperienceNotificationOptInResponse updateWorldExperienceNotificationOptIn(experienceId)
+> GetWorldExperienceNotificationOptInResponse updateWorldExperienceNotificationOptIn(experienceId).updateWorldExperienceNotificationOptInRequest(updateWorldExperienceNotificationOptInRequest).execute();
 
 Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
 
@@ -1039,8 +1073,11 @@ public class Example {
 
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    UpdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest = new UpdateWorldExperienceNotificationOptInRequest(); // UpdateWorldExperienceNotificationOptInRequest | 
     try {
-      GetWorldExperienceNotificationOptInResponse result = apiInstance.updateWorldExperienceNotificationOptIn(experienceId);
+      GetWorldExperienceNotificationOptInResponse result = apiInstance.updateWorldExperienceNotificationOptIn(experienceId)
+            .updateWorldExperienceNotificationOptInRequest(updateWorldExperienceNotificationOptInRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#updateWorldExperienceNotificationOptIn");
@@ -1058,6 +1095,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **updateWorldExperienceNotificationOptInRequest** | **UpdateWorldExperienceNotificationOptInRequest**|  | [optional]
 
 ### Return type
 
@@ -1069,7 +1107,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1085,7 +1123,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceNotificationTemplate"></a>
 # **updateWorldExperienceNotificationTemplate**
-> UpdateWorldExperienceNotificationTemplateResponse updateWorldExperienceNotificationTemplate(experienceId, key)
+> UpdateWorldExperienceNotificationTemplateResponse updateWorldExperienceNotificationTemplate(experienceId, key).createGroupBuyMessageRequest(createGroupBuyMessageRequest).execute();
 
 Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
 
@@ -1111,8 +1149,11 @@ public class Example {
     WorldsEngagementApi apiInstance = new WorldsEngagementApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String key = "key_example"; // String | 
+    CreateGroupBuyMessageRequest createGroupBuyMessageRequest = new CreateGroupBuyMessageRequest(); // CreateGroupBuyMessageRequest | 
     try {
-      UpdateWorldExperienceNotificationTemplateResponse result = apiInstance.updateWorldExperienceNotificationTemplate(experienceId, key);
+      UpdateWorldExperienceNotificationTemplateResponse result = apiInstance.updateWorldExperienceNotificationTemplate(experienceId, key)
+            .createGroupBuyMessageRequest(createGroupBuyMessageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsEngagementApi#updateWorldExperienceNotificationTemplate");
@@ -1131,6 +1172,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **key** | **String**|  |
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -1142,7 +1184,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

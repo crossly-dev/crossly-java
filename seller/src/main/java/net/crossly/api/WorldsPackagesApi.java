@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,9 +27,14 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.world.CreateWorldExperiencePlacePackageRequest;
 import net.crossly.model.world.CreateWorldExperiencePlacePackageResponse;
+import net.crossly.model.world.CreateWorldExperiencePlacePackageUpdateRequest;
 import net.crossly.model.world.CreateWorldExperiencePlacePackageUpdateResponse;
+import net.crossly.model.world.CreateWorldPackageRequest;
+import net.crossly.model.world.CreateWorldPackageToolboxRequest;
 import net.crossly.model.world.CreateWorldPackageToolboxResponse;
+import net.crossly.model.world.CreateWorldPackageVersionRequest;
 import net.crossly.model.world.CreateWorldPackageVersionResponse;
 import net.crossly.model.world.DeleteWorldPackageResponse;
 import net.crossly.model.common.Error;
@@ -37,7 +42,9 @@ import net.crossly.model.world.GetWorldPackageResponse;
 import net.crossly.model.world.GetWorldPackageVersionResponse;
 import net.crossly.model.world.ListWorldExperiencePlacePackagesResponse;
 import net.crossly.model.world.ListWorldPackagesResponse;
+import net.crossly.model.world.UpdateWorldExperiencePlacePackageRequest;
 import net.crossly.model.world.UpdateWorldExperiencePlacePackageResponse;
+import net.crossly.model.world.UpdateWorldPackageRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -82,26 +89,7 @@ public class WorldsPackagesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createWorldExperiencePlacePackage
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperiencePlacePackageCall(String experienceId, String placeId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperiencePlacePackageCall(String experienceId, String placeId, CreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -116,7 +104,7 @@ public class WorldsPackagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperiencePlacePackageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/packages"
@@ -138,7 +126,7 @@ public class WorldsPackagesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -150,7 +138,7 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperiencePlacePackageValidateBeforeCall(String experienceId, String placeId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperiencePlacePackageValidateBeforeCall(String experienceId, String placeId, CreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -163,95 +151,136 @@ public class WorldsPackagesApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperiencePlacePackageCall(experienceId, placeId, _callback);
+        okhttp3.Call localVarCall = createWorldExperiencePlacePackageCall(experienceId, placeId, createWorldExperiencePlacePackageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Insert a copy of a package (default: the newest version, auto-update on).
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @return CreateWorldExperiencePlacePackageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldExperiencePlacePackageResponse createWorldExperiencePlacePackage(String experienceId, String placeId) throws ApiException {
-        ApiResponse<CreateWorldExperiencePlacePackageResponse> localVarResp = createWorldExperiencePlacePackageWithHttpInfo(experienceId, placeId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Insert a copy of a package (default: the newest version, auto-update on).
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @return ApiResponse&lt;CreateWorldExperiencePlacePackageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldExperiencePlacePackageResponse> createWorldExperiencePlacePackageWithHttpInfo(String experienceId, String placeId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, null);
+    private ApiResponse<CreateWorldExperiencePlacePackageResponse> createWorldExperiencePlacePackageWithHttpInfo(String experienceId, String placeId, CreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, createWorldExperiencePlacePackageRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldExperiencePlacePackageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Insert a copy of a package (default: the newest version, auto-update on). (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperiencePlacePackageAsync(String experienceId, String placeId, final ApiCallback<CreateWorldExperiencePlacePackageResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperiencePlacePackageAsync(String experienceId, String placeId, CreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest, final ApiCallback<CreateWorldExperiencePlacePackageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, _callback);
+        okhttp3.Call localVarCall = createWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, createWorldExperiencePlacePackageRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldExperiencePlacePackageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperiencePlacePackageRequest {
+        private final String experienceId;
+        private final String placeId;
+        private CreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest;
+
+        private APIcreateWorldExperiencePlacePackageRequest(String experienceId, String placeId) {
+            this.experienceId = experienceId;
+            this.placeId = placeId;
+        }
+
+        /**
+         * Set createWorldExperiencePlacePackageRequest
+         * @param createWorldExperiencePlacePackageRequest  (optional)
+         * @return APIcreateWorldExperiencePlacePackageRequest
+         */
+        public APIcreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest(CreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest) {
+            this.createWorldExperiencePlacePackageRequest = createWorldExperiencePlacePackageRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperiencePlacePackage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperiencePlacePackageCall(experienceId, placeId, createWorldExperiencePlacePackageRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperiencePlacePackage request
+         * @return CreateWorldExperiencePlacePackageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldExperiencePlacePackageResponse execute() throws ApiException {
+            ApiResponse<CreateWorldExperiencePlacePackageResponse> localVarResp = createWorldExperiencePlacePackageWithHttpInfo(experienceId, placeId, createWorldExperiencePlacePackageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperiencePlacePackage request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldExperiencePlacePackageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldExperiencePlacePackageResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperiencePlacePackageWithHttpInfo(experienceId, placeId, createWorldExperiencePlacePackageRequest);
+        }
+
+        /**
+         * Execute createWorldExperiencePlacePackage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldExperiencePlacePackageResponse> _callback) throws ApiException {
+            return createWorldExperiencePlacePackageAsync(experienceId, placeId, createWorldExperiencePlacePackageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldExperiencePlacePackageUpdate
+     * Insert a copy of a package (default: the newest version, auto-update on).
+     * 
      * @param experienceId  (required)
      * @param placeId  (required)
-     * @param nodeId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldExperiencePlacePackageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -264,7 +293,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldExperiencePlacePackageUpdateCall(String experienceId, String placeId, String nodeId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackage(String experienceId, String placeId) {
+        return new APIcreateWorldExperiencePlacePackageRequest(experienceId, placeId);
+    }
+    private okhttp3.Call createWorldExperiencePlacePackageUpdateCall(String experienceId, String placeId, String nodeId, CreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -279,7 +311,7 @@ public class WorldsPackagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperiencePlacePackageUpdateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/packages/{nodeId}/update"
@@ -302,7 +334,7 @@ public class WorldsPackagesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -314,7 +346,7 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperiencePlacePackageUpdateValidateBeforeCall(String experienceId, String placeId, String nodeId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperiencePlacePackageUpdateValidateBeforeCall(String experienceId, String placeId, String nodeId, CreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -332,95 +364,139 @@ public class WorldsPackagesApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperiencePlacePackageUpdateCall(experienceId, placeId, nodeId, _callback);
+        okhttp3.Call localVarCall = createWorldExperiencePlacePackageUpdateCall(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param nodeId  (required)
-     * @return CreateWorldExperiencePlacePackageUpdateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldExperiencePlacePackageUpdateResponse createWorldExperiencePlacePackageUpdate(String experienceId, String placeId, String nodeId) throws ApiException {
-        ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse> localVarResp = createWorldExperiencePlacePackageUpdateWithHttpInfo(experienceId, placeId, nodeId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param nodeId  (required)
-     * @return ApiResponse&lt;CreateWorldExperiencePlacePackageUpdateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse> createWorldExperiencePlacePackageUpdateWithHttpInfo(String experienceId, String placeId, String nodeId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperiencePlacePackageUpdateValidateBeforeCall(experienceId, placeId, nodeId, null);
+    private ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse> createWorldExperiencePlacePackageUpdateWithHttpInfo(String experienceId, String placeId, String nodeId, CreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperiencePlacePackageUpdateValidateBeforeCall(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldExperiencePlacePackageUpdateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced). (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param nodeId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperiencePlacePackageUpdateAsync(String experienceId, String placeId, String nodeId, final ApiCallback<CreateWorldExperiencePlacePackageUpdateResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperiencePlacePackageUpdateAsync(String experienceId, String placeId, String nodeId, CreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest, final ApiCallback<CreateWorldExperiencePlacePackageUpdateResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperiencePlacePackageUpdateValidateBeforeCall(experienceId, placeId, nodeId, _callback);
+        okhttp3.Call localVarCall = createWorldExperiencePlacePackageUpdateValidateBeforeCall(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldExperiencePlacePackageUpdateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperiencePlacePackageUpdateRequest {
+        private final String experienceId;
+        private final String placeId;
+        private final String nodeId;
+        private CreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest;
+
+        private APIcreateWorldExperiencePlacePackageUpdateRequest(String experienceId, String placeId, String nodeId) {
+            this.experienceId = experienceId;
+            this.placeId = placeId;
+            this.nodeId = nodeId;
+        }
+
+        /**
+         * Set createWorldExperiencePlacePackageUpdateRequest
+         * @param createWorldExperiencePlacePackageUpdateRequest  (optional)
+         * @return APIcreateWorldExperiencePlacePackageUpdateRequest
+         */
+        public APIcreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest(CreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest) {
+            this.createWorldExperiencePlacePackageUpdateRequest = createWorldExperiencePlacePackageUpdateRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperiencePlacePackageUpdate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperiencePlacePackageUpdateCall(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperiencePlacePackageUpdate request
+         * @return CreateWorldExperiencePlacePackageUpdateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldExperiencePlacePackageUpdateResponse execute() throws ApiException {
+            ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse> localVarResp = createWorldExperiencePlacePackageUpdateWithHttpInfo(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperiencePlacePackageUpdate request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldExperiencePlacePackageUpdateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperiencePlacePackageUpdateWithHttpInfo(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest);
+        }
+
+        /**
+         * Execute createWorldExperiencePlacePackageUpdate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldExperiencePlacePackageUpdateResponse> _callback) throws ApiException {
+            return createWorldExperiencePlacePackageUpdateAsync(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldPackage
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
+     * 
+     * @param experienceId  (required)
+     * @param placeId  (required)
+     * @param nodeId  (required)
+     * @return APIcreateWorldExperiencePlacePackageUpdateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -433,7 +509,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldPackageCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdate(String experienceId, String placeId, String nodeId) {
+        return new APIcreateWorldExperiencePlacePackageUpdateRequest(experienceId, placeId, nodeId);
+    }
+    private okhttp3.Call createWorldPackageCall(CreateWorldPackageRequest createWorldPackageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -448,7 +527,7 @@ public class WorldsPackagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldPackageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/packages";
@@ -468,7 +547,7 @@ public class WorldsPackagesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -480,90 +559,133 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldPackageValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldPackageValidateBeforeCall(CreateWorldPackageRequest createWorldPackageRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createWorldPackageCall(_callback);
+        okhttp3.Call localVarCall = createWorldPackageCall(createWorldPackageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
-     * 
-     * @return GetWorldPackageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldPackageResponse createWorldPackage() throws ApiException {
-        ApiResponse<GetWorldPackageResponse> localVarResp = createWorldPackageWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
-     * 
-     * @return ApiResponse&lt;GetWorldPackageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldPackageResponse> createWorldPackageWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWorldPackageValidateBeforeCall(null);
+    private ApiResponse<GetWorldPackageResponse> createWorldPackageWithHttpInfo(CreateWorldPackageRequest createWorldPackageRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldPackageValidateBeforeCall(createWorldPackageRequest, null);
         Type localVarReturnType = new TypeToken<GetWorldPackageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldPackageAsync(final ApiCallback<GetWorldPackageResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldPackageAsync(CreateWorldPackageRequest createWorldPackageRequest, final ApiCallback<GetWorldPackageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldPackageValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createWorldPackageValidateBeforeCall(createWorldPackageRequest, _callback);
         Type localVarReturnType = new TypeToken<GetWorldPackageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldPackageRequest {
+        private CreateWorldPackageRequest createWorldPackageRequest;
+
+        private APIcreateWorldPackageRequest() {
+        }
+
+        /**
+         * Set createWorldPackageRequest
+         * @param createWorldPackageRequest  (optional)
+         * @return APIcreateWorldPackageRequest
+         */
+        public APIcreateWorldPackageRequest createWorldPackageRequest(CreateWorldPackageRequest createWorldPackageRequest) {
+            this.createWorldPackageRequest = createWorldPackageRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldPackage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldPackageCall(createWorldPackageRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldPackage request
+         * @return GetWorldPackageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldPackageResponse execute() throws ApiException {
+            ApiResponse<GetWorldPackageResponse> localVarResp = createWorldPackageWithHttpInfo(createWorldPackageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldPackage request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldPackageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldPackageResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldPackageWithHttpInfo(createWorldPackageRequest);
+        }
+
+        /**
+         * Execute createWorldPackage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldPackageResponse> _callback) throws ApiException {
+            return createWorldPackageAsync(createWorldPackageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldPackageToolbox
-     * @param packageId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
+     * 
+     * @return APIcreateWorldPackageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -576,7 +698,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldPackageToolboxCall(String packageId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldPackageRequest createWorldPackage() {
+        return new APIcreateWorldPackageRequest();
+    }
+    private okhttp3.Call createWorldPackageToolboxCall(String packageId, CreateWorldPackageToolboxRequest createWorldPackageToolboxRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -591,7 +716,7 @@ public class WorldsPackagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldPackageToolboxRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/packages/{packageId}/toolbox"
@@ -612,7 +737,7 @@ public class WorldsPackagesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -624,7 +749,7 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldPackageToolboxValidateBeforeCall(String packageId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldPackageToolboxValidateBeforeCall(String packageId, CreateWorldPackageToolboxRequest createWorldPackageToolboxRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'packageId' is set
         if (packageId == null) {
@@ -632,90 +757,133 @@ public class WorldsPackagesApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldPackageToolboxCall(packageId, _callback);
+        okhttp3.Call localVarCall = createWorldPackageToolboxCall(packageId, createWorldPackageToolboxRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
-     * 
-     * @param packageId  (required)
-     * @return CreateWorldPackageToolboxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldPackageToolboxResponse createWorldPackageToolbox(String packageId) throws ApiException {
-        ApiResponse<CreateWorldPackageToolboxResponse> localVarResp = createWorldPackageToolboxWithHttpInfo(packageId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
-     * 
-     * @param packageId  (required)
-     * @return ApiResponse&lt;CreateWorldPackageToolboxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldPackageToolboxResponse> createWorldPackageToolboxWithHttpInfo(String packageId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldPackageToolboxValidateBeforeCall(packageId, null);
+    private ApiResponse<CreateWorldPackageToolboxResponse> createWorldPackageToolboxWithHttpInfo(String packageId, CreateWorldPackageToolboxRequest createWorldPackageToolboxRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldPackageToolboxValidateBeforeCall(packageId, createWorldPackageToolboxRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldPackageToolboxResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply). (asynchronously)
-     * 
-     * @param packageId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldPackageToolboxAsync(String packageId, final ApiCallback<CreateWorldPackageToolboxResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldPackageToolboxAsync(String packageId, CreateWorldPackageToolboxRequest createWorldPackageToolboxRequest, final ApiCallback<CreateWorldPackageToolboxResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldPackageToolboxValidateBeforeCall(packageId, _callback);
+        okhttp3.Call localVarCall = createWorldPackageToolboxValidateBeforeCall(packageId, createWorldPackageToolboxRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldPackageToolboxResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldPackageToolboxRequest {
+        private final String packageId;
+        private CreateWorldPackageToolboxRequest createWorldPackageToolboxRequest;
+
+        private APIcreateWorldPackageToolboxRequest(String packageId) {
+            this.packageId = packageId;
+        }
+
+        /**
+         * Set createWorldPackageToolboxRequest
+         * @param createWorldPackageToolboxRequest  (optional)
+         * @return APIcreateWorldPackageToolboxRequest
+         */
+        public APIcreateWorldPackageToolboxRequest createWorldPackageToolboxRequest(CreateWorldPackageToolboxRequest createWorldPackageToolboxRequest) {
+            this.createWorldPackageToolboxRequest = createWorldPackageToolboxRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldPackageToolbox
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldPackageToolboxCall(packageId, createWorldPackageToolboxRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldPackageToolbox request
+         * @return CreateWorldPackageToolboxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldPackageToolboxResponse execute() throws ApiException {
+            ApiResponse<CreateWorldPackageToolboxResponse> localVarResp = createWorldPackageToolboxWithHttpInfo(packageId, createWorldPackageToolboxRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldPackageToolbox request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldPackageToolboxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldPackageToolboxResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldPackageToolboxWithHttpInfo(packageId, createWorldPackageToolboxRequest);
+        }
+
+        /**
+         * Execute createWorldPackageToolbox request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldPackageToolboxResponse> _callback) throws ApiException {
+            return createWorldPackageToolboxAsync(packageId, createWorldPackageToolboxRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldPackageVersion
+     * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
+     * 
      * @param packageId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldPackageToolboxRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -728,7 +896,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldPackageVersionCall(String packageId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldPackageToolboxRequest createWorldPackageToolbox(String packageId) {
+        return new APIcreateWorldPackageToolboxRequest(packageId);
+    }
+    private okhttp3.Call createWorldPackageVersionCall(String packageId, CreateWorldPackageVersionRequest createWorldPackageVersionRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -743,7 +914,7 @@ public class WorldsPackagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldPackageVersionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/packages/{packageId}/versions"
@@ -764,7 +935,7 @@ public class WorldsPackagesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -776,7 +947,7 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldPackageVersionValidateBeforeCall(String packageId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldPackageVersionValidateBeforeCall(String packageId, CreateWorldPackageVersionRequest createWorldPackageVersionRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'packageId' is set
         if (packageId == null) {
@@ -784,90 +955,133 @@ public class WorldsPackagesApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldPackageVersionCall(packageId, _callback);
+        okhttp3.Call localVarCall = createWorldPackageVersionCall(packageId, createWorldPackageVersionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
-     * 
-     * @param packageId  (required)
-     * @return CreateWorldPackageVersionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldPackageVersionResponse createWorldPackageVersion(String packageId) throws ApiException {
-        ApiResponse<CreateWorldPackageVersionResponse> localVarResp = createWorldPackageVersionWithHttpInfo(packageId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
-     * 
-     * @param packageId  (required)
-     * @return ApiResponse&lt;CreateWorldPackageVersionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldPackageVersionResponse> createWorldPackageVersionWithHttpInfo(String packageId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldPackageVersionValidateBeforeCall(packageId, null);
+    private ApiResponse<CreateWorldPackageVersionResponse> createWorldPackageVersionWithHttpInfo(String packageId, CreateWorldPackageVersionRequest createWorldPackageVersionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldPackageVersionValidateBeforeCall(packageId, createWorldPackageVersionRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldPackageVersionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place. (asynchronously)
-     * 
-     * @param packageId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldPackageVersionAsync(String packageId, final ApiCallback<CreateWorldPackageVersionResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldPackageVersionAsync(String packageId, CreateWorldPackageVersionRequest createWorldPackageVersionRequest, final ApiCallback<CreateWorldPackageVersionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldPackageVersionValidateBeforeCall(packageId, _callback);
+        okhttp3.Call localVarCall = createWorldPackageVersionValidateBeforeCall(packageId, createWorldPackageVersionRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldPackageVersionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldPackageVersionRequest {
+        private final String packageId;
+        private CreateWorldPackageVersionRequest createWorldPackageVersionRequest;
+
+        private APIcreateWorldPackageVersionRequest(String packageId) {
+            this.packageId = packageId;
+        }
+
+        /**
+         * Set createWorldPackageVersionRequest
+         * @param createWorldPackageVersionRequest  (optional)
+         * @return APIcreateWorldPackageVersionRequest
+         */
+        public APIcreateWorldPackageVersionRequest createWorldPackageVersionRequest(CreateWorldPackageVersionRequest createWorldPackageVersionRequest) {
+            this.createWorldPackageVersionRequest = createWorldPackageVersionRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldPackageVersion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldPackageVersionCall(packageId, createWorldPackageVersionRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldPackageVersion request
+         * @return CreateWorldPackageVersionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldPackageVersionResponse execute() throws ApiException {
+            ApiResponse<CreateWorldPackageVersionResponse> localVarResp = createWorldPackageVersionWithHttpInfo(packageId, createWorldPackageVersionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldPackageVersion request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldPackageVersionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldPackageVersionResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldPackageVersionWithHttpInfo(packageId, createWorldPackageVersionRequest);
+        }
+
+        /**
+         * Execute createWorldPackageVersion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldPackageVersionResponse> _callback) throws ApiException {
+            return createWorldPackageVersionAsync(packageId, createWorldPackageVersionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWorldPackage
+     * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
+     * 
      * @param packageId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldPackageVersionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -880,7 +1094,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWorldPackageCall(String packageId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldPackageVersionRequest createWorldPackageVersion(String packageId) {
+        return new APIcreateWorldPackageVersionRequest(packageId);
+    }
+    private okhttp3.Call deleteWorldPackageCall(String packageId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -941,85 +1158,117 @@ public class WorldsPackagesApi {
 
     }
 
-    /**
-     * Archive a package. Copies in places keep working; they just stop receiving updates.
-     * 
-     * @param packageId  (required)
-     * @return DeleteWorldPackageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteWorldPackageResponse deleteWorldPackage(String packageId) throws ApiException {
-        ApiResponse<DeleteWorldPackageResponse> localVarResp = deleteWorldPackageWithHttpInfo(packageId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Archive a package. Copies in places keep working; they just stop receiving updates.
-     * 
-     * @param packageId  (required)
-     * @return ApiResponse&lt;DeleteWorldPackageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteWorldPackageResponse> deleteWorldPackageWithHttpInfo(String packageId) throws ApiException {
+    private ApiResponse<DeleteWorldPackageResponse> deleteWorldPackageWithHttpInfo(String packageId) throws ApiException {
         okhttp3.Call localVarCall = deleteWorldPackageValidateBeforeCall(packageId, null);
         Type localVarReturnType = new TypeToken<DeleteWorldPackageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Archive a package. Copies in places keep working; they just stop receiving updates. (asynchronously)
-     * 
-     * @param packageId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWorldPackageAsync(String packageId, final ApiCallback<DeleteWorldPackageResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWorldPackageAsync(String packageId, final ApiCallback<DeleteWorldPackageResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWorldPackageValidateBeforeCall(packageId, _callback);
         Type localVarReturnType = new TypeToken<DeleteWorldPackageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWorldPackageRequest {
+        private final String packageId;
+
+        private APIdeleteWorldPackageRequest(String packageId) {
+            this.packageId = packageId;
+        }
+
+        /**
+         * Build call for deleteWorldPackage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWorldPackageCall(packageId, _callback);
+        }
+
+        /**
+         * Execute deleteWorldPackage request
+         * @return DeleteWorldPackageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteWorldPackageResponse execute() throws ApiException {
+            ApiResponse<DeleteWorldPackageResponse> localVarResp = deleteWorldPackageWithHttpInfo(packageId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWorldPackage request with HTTP info returned
+         * @return ApiResponse&lt;DeleteWorldPackageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteWorldPackageResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWorldPackageWithHttpInfo(packageId);
+        }
+
+        /**
+         * Execute deleteWorldPackage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteWorldPackageResponse> _callback) throws ApiException {
+            return deleteWorldPackageAsync(packageId, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldPackage
+     * Archive a package. Copies in places keep working; they just stop receiving updates.
+     * 
      * @param packageId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteWorldPackageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1032,7 +1281,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldPackageCall(String packageId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWorldPackageRequest deleteWorldPackage(String packageId) {
+        return new APIdeleteWorldPackageRequest(packageId);
+    }
+    private okhttp3.Call getWorldPackageCall(String packageId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1093,86 +1345,117 @@ public class WorldsPackagesApi {
 
     }
 
-    /**
-     * A package with its versions.
-     * 
-     * @param packageId  (required)
-     * @return GetWorldPackageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldPackageResponse getWorldPackage(String packageId) throws ApiException {
-        ApiResponse<GetWorldPackageResponse> localVarResp = getWorldPackageWithHttpInfo(packageId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A package with its versions.
-     * 
-     * @param packageId  (required)
-     * @return ApiResponse&lt;GetWorldPackageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldPackageResponse> getWorldPackageWithHttpInfo(String packageId) throws ApiException {
+    private ApiResponse<GetWorldPackageResponse> getWorldPackageWithHttpInfo(String packageId) throws ApiException {
         okhttp3.Call localVarCall = getWorldPackageValidateBeforeCall(packageId, null);
         Type localVarReturnType = new TypeToken<GetWorldPackageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A package with its versions. (asynchronously)
-     * 
-     * @param packageId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldPackageAsync(String packageId, final ApiCallback<GetWorldPackageResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldPackageAsync(String packageId, final ApiCallback<GetWorldPackageResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldPackageValidateBeforeCall(packageId, _callback);
         Type localVarReturnType = new TypeToken<GetWorldPackageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldPackageRequest {
+        private final String packageId;
+
+        private APIgetWorldPackageRequest(String packageId) {
+            this.packageId = packageId;
+        }
+
+        /**
+         * Build call for getWorldPackage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldPackageCall(packageId, _callback);
+        }
+
+        /**
+         * Execute getWorldPackage request
+         * @return GetWorldPackageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldPackageResponse execute() throws ApiException {
+            ApiResponse<GetWorldPackageResponse> localVarResp = getWorldPackageWithHttpInfo(packageId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldPackage request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldPackageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldPackageResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldPackageWithHttpInfo(packageId);
+        }
+
+        /**
+         * Execute getWorldPackage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldPackageResponse> _callback) throws ApiException {
+            return getWorldPackageAsync(packageId, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldPackageVersion
+     * A package with its versions.
+     * 
      * @param packageId  (required)
-     * @param number  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWorldPackageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1185,7 +1468,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldPackageVersionCall(String packageId, String number, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldPackageRequest getWorldPackage(String packageId) {
+        return new APIgetWorldPackageRequest(packageId);
+    }
+    private okhttp3.Call getWorldPackageVersionCall(String packageId, String number, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1252,89 +1538,120 @@ public class WorldsPackagesApi {
 
     }
 
-    /**
-     * One version, with its payload (one root node in place JSON).
-     * 
-     * @param packageId  (required)
-     * @param number  (required)
-     * @return GetWorldPackageVersionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldPackageVersionResponse getWorldPackageVersion(String packageId, String number) throws ApiException {
-        ApiResponse<GetWorldPackageVersionResponse> localVarResp = getWorldPackageVersionWithHttpInfo(packageId, number);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One version, with its payload (one root node in place JSON).
-     * 
-     * @param packageId  (required)
-     * @param number  (required)
-     * @return ApiResponse&lt;GetWorldPackageVersionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldPackageVersionResponse> getWorldPackageVersionWithHttpInfo(String packageId, String number) throws ApiException {
+    private ApiResponse<GetWorldPackageVersionResponse> getWorldPackageVersionWithHttpInfo(String packageId, String number) throws ApiException {
         okhttp3.Call localVarCall = getWorldPackageVersionValidateBeforeCall(packageId, number, null);
         Type localVarReturnType = new TypeToken<GetWorldPackageVersionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One version, with its payload (one root node in place JSON). (asynchronously)
-     * 
-     * @param packageId  (required)
-     * @param number  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldPackageVersionAsync(String packageId, String number, final ApiCallback<GetWorldPackageVersionResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldPackageVersionAsync(String packageId, String number, final ApiCallback<GetWorldPackageVersionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldPackageVersionValidateBeforeCall(packageId, number, _callback);
         Type localVarReturnType = new TypeToken<GetWorldPackageVersionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldPackageVersionRequest {
+        private final String packageId;
+        private final String number;
+
+        private APIgetWorldPackageVersionRequest(String packageId, String number) {
+            this.packageId = packageId;
+            this.number = number;
+        }
+
+        /**
+         * Build call for getWorldPackageVersion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldPackageVersionCall(packageId, number, _callback);
+        }
+
+        /**
+         * Execute getWorldPackageVersion request
+         * @return GetWorldPackageVersionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldPackageVersionResponse execute() throws ApiException {
+            ApiResponse<GetWorldPackageVersionResponse> localVarResp = getWorldPackageVersionWithHttpInfo(packageId, number);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldPackageVersion request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldPackageVersionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldPackageVersionResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldPackageVersionWithHttpInfo(packageId, number);
+        }
+
+        /**
+         * Execute getWorldPackageVersion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldPackageVersionResponse> _callback) throws ApiException {
+            return getWorldPackageVersionAsync(packageId, number, _callback);
+        }
+    }
+
     /**
-     * Build call for listWorldExperiencePlacePackages
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One version, with its payload (one root node in place JSON).
+     * 
+     * @param packageId  (required)
+     * @param number  (required)
+     * @return APIgetWorldPackageVersionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1347,7 +1664,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldExperiencePlacePackagesCall(String experienceId, String placeId, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldPackageVersionRequest getWorldPackageVersion(String packageId, String number) {
+        return new APIgetWorldPackageVersionRequest(packageId, number);
+    }
+    private okhttp3.Call listWorldExperiencePlacePackagesCall(String experienceId, String placeId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1414,87 +1734,120 @@ public class WorldsPackagesApi {
 
     }
 
-    /**
-     * Package copies in a place: version, newest version, modified, auto-update.
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @return ListWorldExperiencePlacePackagesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldExperiencePlacePackagesResponse listWorldExperiencePlacePackages(String experienceId, String placeId) throws ApiException {
-        ApiResponse<ListWorldExperiencePlacePackagesResponse> localVarResp = listWorldExperiencePlacePackagesWithHttpInfo(experienceId, placeId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Package copies in a place: version, newest version, modified, auto-update.
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @return ApiResponse&lt;ListWorldExperiencePlacePackagesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldExperiencePlacePackagesResponse> listWorldExperiencePlacePackagesWithHttpInfo(String experienceId, String placeId) throws ApiException {
+    private ApiResponse<ListWorldExperiencePlacePackagesResponse> listWorldExperiencePlacePackagesWithHttpInfo(String experienceId, String placeId) throws ApiException {
         okhttp3.Call localVarCall = listWorldExperiencePlacePackagesValidateBeforeCall(experienceId, placeId, null);
         Type localVarReturnType = new TypeToken<ListWorldExperiencePlacePackagesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Package copies in a place: version, newest version, modified, auto-update. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldExperiencePlacePackagesAsync(String experienceId, String placeId, final ApiCallback<ListWorldExperiencePlacePackagesResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldExperiencePlacePackagesAsync(String experienceId, String placeId, final ApiCallback<ListWorldExperiencePlacePackagesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWorldExperiencePlacePackagesValidateBeforeCall(experienceId, placeId, _callback);
         Type localVarReturnType = new TypeToken<ListWorldExperiencePlacePackagesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldExperiencePlacePackagesRequest {
+        private final String experienceId;
+        private final String placeId;
+
+        private APIlistWorldExperiencePlacePackagesRequest(String experienceId, String placeId) {
+            this.experienceId = experienceId;
+            this.placeId = placeId;
+        }
+
+        /**
+         * Build call for listWorldExperiencePlacePackages
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldExperiencePlacePackagesCall(experienceId, placeId, _callback);
+        }
+
+        /**
+         * Execute listWorldExperiencePlacePackages request
+         * @return ListWorldExperiencePlacePackagesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldExperiencePlacePackagesResponse execute() throws ApiException {
+            ApiResponse<ListWorldExperiencePlacePackagesResponse> localVarResp = listWorldExperiencePlacePackagesWithHttpInfo(experienceId, placeId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldExperiencePlacePackages request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldExperiencePlacePackagesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldExperiencePlacePackagesResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldExperiencePlacePackagesWithHttpInfo(experienceId, placeId);
+        }
+
+        /**
+         * Execute listWorldExperiencePlacePackages request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldExperiencePlacePackagesResponse> _callback) throws ApiException {
+            return listWorldExperiencePlacePackagesAsync(experienceId, placeId, _callback);
+        }
+    }
+
     /**
-     * Build call for listWorldPackages
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Package copies in a place: version, newest version, modified, auto-update.
+     * 
+     * @param experienceId  (required)
+     * @param placeId  (required)
+     * @return APIlistWorldExperiencePlacePackagesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1507,7 +1860,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldPackagesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWorldExperiencePlacePackagesRequest listWorldExperiencePlacePackages(String experienceId, String placeId) {
+        return new APIlistWorldExperiencePlacePackagesRequest(experienceId, placeId);
+    }
+    private okhttp3.Call listWorldPackagesCall(Boolean archived, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1533,6 +1889,10 @@ public class WorldsPackagesApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (archived != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("archived", archived));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1554,92 +1914,133 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listWorldPackagesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listWorldPackagesValidateBeforeCall(Boolean archived, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listWorldPackagesCall(_callback);
+        okhttp3.Call localVarCall = listWorldPackagesCall(archived, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your package library: reusable models and modules, newest first, with how many places hold copies.
-     * 
-     * @return ListWorldPackagesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldPackagesResponse listWorldPackages() throws ApiException {
-        ApiResponse<ListWorldPackagesResponse> localVarResp = listWorldPackagesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your package library: reusable models and modules, newest first, with how many places hold copies.
-     * 
-     * @return ApiResponse&lt;ListWorldPackagesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldPackagesResponse> listWorldPackagesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listWorldPackagesValidateBeforeCall(null);
+    private ApiResponse<ListWorldPackagesResponse> listWorldPackagesWithHttpInfo(Boolean archived) throws ApiException {
+        okhttp3.Call localVarCall = listWorldPackagesValidateBeforeCall(archived, null);
         Type localVarReturnType = new TypeToken<ListWorldPackagesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your package library: reusable models and modules, newest first, with how many places hold copies. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldPackagesAsync(final ApiCallback<ListWorldPackagesResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldPackagesAsync(Boolean archived, final ApiCallback<ListWorldPackagesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listWorldPackagesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listWorldPackagesValidateBeforeCall(archived, _callback);
         Type localVarReturnType = new TypeToken<ListWorldPackagesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldPackagesRequest {
+        private Boolean archived;
+
+        private APIlistWorldPackagesRequest() {
+        }
+
+        /**
+         * Set archived
+         * @param archived  (optional)
+         * @return APIlistWorldPackagesRequest
+         */
+        public APIlistWorldPackagesRequest archived(Boolean archived) {
+            this.archived = archived;
+            return this;
+        }
+
+        /**
+         * Build call for listWorldPackages
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldPackagesCall(archived, _callback);
+        }
+
+        /**
+         * Execute listWorldPackages request
+         * @return ListWorldPackagesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldPackagesResponse execute() throws ApiException {
+            ApiResponse<ListWorldPackagesResponse> localVarResp = listWorldPackagesWithHttpInfo(archived);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldPackages request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldPackagesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldPackagesResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldPackagesWithHttpInfo(archived);
+        }
+
+        /**
+         * Execute listWorldPackages request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldPackagesResponse> _callback) throws ApiException {
+            return listWorldPackagesAsync(archived, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperiencePlacePackage
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param nodeId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your package library: reusable models and modules, newest first, with how many places hold copies.
+     * 
+     * @return APIlistWorldPackagesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1652,7 +2053,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperiencePlacePackageCall(String experienceId, String placeId, String nodeId, final ApiCallback _callback) throws ApiException {
+    public APIlistWorldPackagesRequest listWorldPackages() {
+        return new APIlistWorldPackagesRequest();
+    }
+    private okhttp3.Call updateWorldExperiencePlacePackageCall(String experienceId, String placeId, String nodeId, UpdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1667,7 +2071,7 @@ public class WorldsPackagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperiencePlacePackageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/places/{placeId}/packages/{nodeId}"
@@ -1690,7 +2094,7 @@ public class WorldsPackagesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1702,7 +2106,7 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperiencePlacePackageValidateBeforeCall(String experienceId, String placeId, String nodeId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperiencePlacePackageValidateBeforeCall(String experienceId, String placeId, String nodeId, UpdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -1720,96 +2124,139 @@ public class WorldsPackagesApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperiencePlacePackageCall(experienceId, placeId, nodeId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperiencePlacePackageCall(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Turn auto-update on or off for one copy.
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param nodeId  (required)
-     * @return UpdateWorldExperiencePlacePackageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWorldExperiencePlacePackageResponse updateWorldExperiencePlacePackage(String experienceId, String placeId, String nodeId) throws ApiException {
-        ApiResponse<UpdateWorldExperiencePlacePackageResponse> localVarResp = updateWorldExperiencePlacePackageWithHttpInfo(experienceId, placeId, nodeId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn auto-update on or off for one copy.
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param nodeId  (required)
-     * @return ApiResponse&lt;UpdateWorldExperiencePlacePackageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWorldExperiencePlacePackageResponse> updateWorldExperiencePlacePackageWithHttpInfo(String experienceId, String placeId, String nodeId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, nodeId, null);
+    private ApiResponse<UpdateWorldExperiencePlacePackageResponse> updateWorldExperiencePlacePackageWithHttpInfo(String experienceId, String placeId, String nodeId, UpdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWorldExperiencePlacePackageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Turn auto-update on or off for one copy. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param placeId  (required)
-     * @param nodeId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWorldExperiencePlacePackageAsync(String experienceId, String placeId, String nodeId, final ApiCallback<UpdateWorldExperiencePlacePackageResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperiencePlacePackageAsync(String experienceId, String placeId, String nodeId, UpdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest, final ApiCallback<UpdateWorldExperiencePlacePackageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, nodeId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperiencePlacePackageValidateBeforeCall(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWorldExperiencePlacePackageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWorldExperiencePlacePackageRequest {
+        private final String experienceId;
+        private final String placeId;
+        private final String nodeId;
+        private UpdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest;
+
+        private APIupdateWorldExperiencePlacePackageRequest(String experienceId, String placeId, String nodeId) {
+            this.experienceId = experienceId;
+            this.placeId = placeId;
+            this.nodeId = nodeId;
+        }
+
+        /**
+         * Set updateWorldExperiencePlacePackageRequest
+         * @param updateWorldExperiencePlacePackageRequest  (optional)
+         * @return APIupdateWorldExperiencePlacePackageRequest
+         */
+        public APIupdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest(UpdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest) {
+            this.updateWorldExperiencePlacePackageRequest = updateWorldExperiencePlacePackageRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperiencePlacePackage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperiencePlacePackageCall(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperiencePlacePackage request
+         * @return UpdateWorldExperiencePlacePackageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWorldExperiencePlacePackageResponse execute() throws ApiException {
+            ApiResponse<UpdateWorldExperiencePlacePackageResponse> localVarResp = updateWorldExperiencePlacePackageWithHttpInfo(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperiencePlacePackage request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWorldExperiencePlacePackageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWorldExperiencePlacePackageResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperiencePlacePackageWithHttpInfo(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest);
+        }
+
+        /**
+         * Execute updateWorldExperiencePlacePackage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWorldExperiencePlacePackageResponse> _callback) throws ApiException {
+            return updateWorldExperiencePlacePackageAsync(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldPackage
-     * @param packageId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Turn auto-update on or off for one copy.
+     * 
+     * @param experienceId  (required)
+     * @param placeId  (required)
+     * @param nodeId  (required)
+     * @return APIupdateWorldExperiencePlacePackageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1822,7 +2269,10 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldPackageCall(String packageId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackage(String experienceId, String placeId, String nodeId) {
+        return new APIupdateWorldExperiencePlacePackageRequest(experienceId, placeId, nodeId);
+    }
+    private okhttp3.Call updateWorldPackageCall(String packageId, UpdateWorldPackageRequest updateWorldPackageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1837,7 +2287,7 @@ public class WorldsPackagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldPackageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/packages/{packageId}"
@@ -1858,7 +2308,7 @@ public class WorldsPackagesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1870,7 +2320,7 @@ public class WorldsPackagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldPackageValidateBeforeCall(String packageId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldPackageValidateBeforeCall(String packageId, UpdateWorldPackageRequest updateWorldPackageRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'packageId' is set
         if (packageId == null) {
@@ -1878,65 +2328,133 @@ public class WorldsPackagesApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldPackageCall(packageId, _callback);
+        okhttp3.Call localVarCall = updateWorldPackageCall(packageId, updateWorldPackageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rename a package or change its description.
-     * 
-     * @param packageId  (required)
-     * @return DeleteWorldPackageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteWorldPackageResponse updateWorldPackage(String packageId) throws ApiException {
-        ApiResponse<DeleteWorldPackageResponse> localVarResp = updateWorldPackageWithHttpInfo(packageId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rename a package or change its description.
-     * 
-     * @param packageId  (required)
-     * @return ApiResponse&lt;DeleteWorldPackageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteWorldPackageResponse> updateWorldPackageWithHttpInfo(String packageId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldPackageValidateBeforeCall(packageId, null);
+    private ApiResponse<DeleteWorldPackageResponse> updateWorldPackageWithHttpInfo(String packageId, UpdateWorldPackageRequest updateWorldPackageRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldPackageValidateBeforeCall(packageId, updateWorldPackageRequest, null);
         Type localVarReturnType = new TypeToken<DeleteWorldPackageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateWorldPackageAsync(String packageId, UpdateWorldPackageRequest updateWorldPackageRequest, final ApiCallback<DeleteWorldPackageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateWorldPackageValidateBeforeCall(packageId, updateWorldPackageRequest, _callback);
+        Type localVarReturnType = new TypeToken<DeleteWorldPackageResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateWorldPackageRequest {
+        private final String packageId;
+        private UpdateWorldPackageRequest updateWorldPackageRequest;
+
+        private APIupdateWorldPackageRequest(String packageId) {
+            this.packageId = packageId;
+        }
+
+        /**
+         * Set updateWorldPackageRequest
+         * @param updateWorldPackageRequest  (optional)
+         * @return APIupdateWorldPackageRequest
+         */
+        public APIupdateWorldPackageRequest updateWorldPackageRequest(UpdateWorldPackageRequest updateWorldPackageRequest) {
+            this.updateWorldPackageRequest = updateWorldPackageRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldPackage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldPackageCall(packageId, updateWorldPackageRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldPackage request
+         * @return DeleteWorldPackageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteWorldPackageResponse execute() throws ApiException {
+            ApiResponse<DeleteWorldPackageResponse> localVarResp = updateWorldPackageWithHttpInfo(packageId, updateWorldPackageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldPackage request with HTTP info returned
+         * @return ApiResponse&lt;DeleteWorldPackageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteWorldPackageResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldPackageWithHttpInfo(packageId, updateWorldPackageRequest);
+        }
+
+        /**
+         * Execute updateWorldPackage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteWorldPackageResponse> _callback) throws ApiException {
+            return updateWorldPackageAsync(packageId, updateWorldPackageRequest, _callback);
+        }
+    }
+
     /**
-     * Rename a package or change its description. (asynchronously)
+     * Rename a package or change its description.
      * 
      * @param packageId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateWorldPackageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1949,11 +2467,7 @@ public class WorldsPackagesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldPackageAsync(String packageId, final ApiCallback<DeleteWorldPackageResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateWorldPackageValidateBeforeCall(packageId, _callback);
-        Type localVarReturnType = new TypeToken<DeleteWorldPackageResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateWorldPackageRequest updateWorldPackage(String packageId) {
+        return new APIupdateWorldPackageRequest(packageId);
     }
 }

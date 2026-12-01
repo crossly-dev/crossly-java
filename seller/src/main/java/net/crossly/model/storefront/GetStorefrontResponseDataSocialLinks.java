@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,8 +28,12 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetStorefrontResponseDataSocialLinks
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetStorefrontResponseDataSocialLinks {
+  public static final String SERIALIZED_NAME_FACEBOOK = "facebook";
+  @SerializedName(SERIALIZED_NAME_FACEBOOK)
+  private String facebook;
+
   public static final String SERIALIZED_NAME_WEBSITE = "website";
   @SerializedName(SERIALIZED_NAME_WEBSITE)
   private String website;
@@ -38,17 +42,13 @@ public class GetStorefrontResponseDataSocialLinks {
   @SerializedName(SERIALIZED_NAME_X)
   private String x;
 
-  public static final String SERIALIZED_NAME_FACEBOOK = "facebook";
-  @SerializedName(SERIALIZED_NAME_FACEBOOK)
-  private String facebook;
+  public static final String SERIALIZED_NAME_INSTAGRAM = "instagram";
+  @SerializedName(SERIALIZED_NAME_INSTAGRAM)
+  private String instagram;
 
   public static final String SERIALIZED_NAME_TIKTOK = "tiktok";
   @SerializedName(SERIALIZED_NAME_TIKTOK)
   private String tiktok;
-
-  public static final String SERIALIZED_NAME_INSTAGRAM = "instagram";
-  @SerializedName(SERIALIZED_NAME_INSTAGRAM)
-  private String instagram;
 
   public static final String SERIALIZED_NAME_YOUTUBE = "youtube";
   @SerializedName(SERIALIZED_NAME_YOUTUBE)
@@ -60,6 +60,29 @@ public class GetStorefrontResponseDataSocialLinks {
 
   public GetStorefrontResponseDataSocialLinks() { 
   }
+
+  public GetStorefrontResponseDataSocialLinks facebook(String facebook) {
+    
+    this.facebook = facebook;
+    return this;
+  }
+
+   /**
+   * Get facebook
+   * @return facebook
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getFacebook() {
+    return facebook;
+  }
+
+
+  public void setFacebook(String facebook) {
+    this.facebook = facebook;
+  }
+
 
   public GetStorefrontResponseDataSocialLinks website(String website) {
     
@@ -107,26 +130,26 @@ public class GetStorefrontResponseDataSocialLinks {
   }
 
 
-  public GetStorefrontResponseDataSocialLinks facebook(String facebook) {
+  public GetStorefrontResponseDataSocialLinks instagram(String instagram) {
     
-    this.facebook = facebook;
+    this.instagram = instagram;
     return this;
   }
 
    /**
-   * Get facebook
-   * @return facebook
+   * Get instagram
+   * @return instagram
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public String getFacebook() {
-    return facebook;
+  public String getInstagram() {
+    return instagram;
   }
 
 
-  public void setFacebook(String facebook) {
-    this.facebook = facebook;
+  public void setInstagram(String instagram) {
+    this.instagram = instagram;
   }
 
 
@@ -150,29 +173,6 @@ public class GetStorefrontResponseDataSocialLinks {
 
   public void setTiktok(String tiktok) {
     this.tiktok = tiktok;
-  }
-
-
-  public GetStorefrontResponseDataSocialLinks instagram(String instagram) {
-    
-    this.instagram = instagram;
-    return this;
-  }
-
-   /**
-   * Get instagram
-   * @return instagram
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getInstagram() {
-    return instagram;
-  }
-
-
-  public void setInstagram(String instagram) {
-    this.instagram = instagram;
   }
 
 
@@ -231,11 +231,11 @@ public class GetStorefrontResponseDataSocialLinks {
       return false;
     }
     GetStorefrontResponseDataSocialLinks getStorefrontResponseDataSocialLinks = (GetStorefrontResponseDataSocialLinks) o;
-    return Objects.equals(this.website, getStorefrontResponseDataSocialLinks.website) &&
+    return Objects.equals(this.facebook, getStorefrontResponseDataSocialLinks.facebook) &&
+        Objects.equals(this.website, getStorefrontResponseDataSocialLinks.website) &&
         Objects.equals(this.x, getStorefrontResponseDataSocialLinks.x) &&
-        Objects.equals(this.facebook, getStorefrontResponseDataSocialLinks.facebook) &&
-        Objects.equals(this.tiktok, getStorefrontResponseDataSocialLinks.tiktok) &&
         Objects.equals(this.instagram, getStorefrontResponseDataSocialLinks.instagram) &&
+        Objects.equals(this.tiktok, getStorefrontResponseDataSocialLinks.tiktok) &&
         Objects.equals(this.youtube, getStorefrontResponseDataSocialLinks.youtube) &&
         Objects.equals(this.pinterest, getStorefrontResponseDataSocialLinks.pinterest);
   }
@@ -246,7 +246,7 @@ public class GetStorefrontResponseDataSocialLinks {
 
   @Override
   public int hashCode() {
-    return Objects.hash(website, x, facebook, tiktok, instagram, youtube, pinterest);
+    return Objects.hash(facebook, website, x, instagram, tiktok, youtube, pinterest);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -260,11 +260,11 @@ public class GetStorefrontResponseDataSocialLinks {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetStorefrontResponseDataSocialLinks {\n");
+    sb.append("    facebook: ").append(toIndentedString(facebook)).append("\n");
     sb.append("    website: ").append(toIndentedString(website)).append("\n");
     sb.append("    x: ").append(toIndentedString(x)).append("\n");
-    sb.append("    facebook: ").append(toIndentedString(facebook)).append("\n");
-    sb.append("    tiktok: ").append(toIndentedString(tiktok)).append("\n");
     sb.append("    instagram: ").append(toIndentedString(instagram)).append("\n");
+    sb.append("    tiktok: ").append(toIndentedString(tiktok)).append("\n");
     sb.append("    youtube: ").append(toIndentedString(youtube)).append("\n");
     sb.append("    pinterest: ").append(toIndentedString(pinterest)).append("\n");
     sb.append("}");

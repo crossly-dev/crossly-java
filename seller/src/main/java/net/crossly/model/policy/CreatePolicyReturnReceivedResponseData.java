@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,15 +24,20 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreatePolicyReturnReceivedResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreatePolicyReturnReceivedResponseData {
   public static final String SERIALIZED_NAME_REFUND_CENTS = "refundCents";
   @SerializedName(SERIALIZED_NAME_REFUND_CENTS)
   private BigDecimal refundCents;
+
+  public static final String SERIALIZED_NAME_STORE_CREDIT_CENTS = "storeCreditCents";
+  @SerializedName(SERIALIZED_NAME_STORE_CREDIT_CENTS)
+  private BigDecimal storeCreditCents;
 
   public CreatePolicyReturnReceivedResponseData() { 
   }
@@ -60,6 +65,29 @@ public class CreatePolicyReturnReceivedResponseData {
   }
 
 
+  public CreatePolicyReturnReceivedResponseData storeCreditCents(BigDecimal storeCreditCents) {
+    
+    this.storeCreditCents = storeCreditCents;
+    return this;
+  }
+
+   /**
+   * Get storeCreditCents
+   * @return storeCreditCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getStoreCreditCents() {
+    return storeCreditCents;
+  }
+
+
+  public void setStoreCreditCents(BigDecimal storeCreditCents) {
+    this.storeCreditCents = storeCreditCents;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -69,12 +97,24 @@ public class CreatePolicyReturnReceivedResponseData {
       return false;
     }
     CreatePolicyReturnReceivedResponseData createPolicyReturnReceivedResponseData = (CreatePolicyReturnReceivedResponseData) o;
-    return Objects.equals(this.refundCents, createPolicyReturnReceivedResponseData.refundCents);
+    return Objects.equals(this.refundCents, createPolicyReturnReceivedResponseData.refundCents) &&
+        Objects.equals(this.storeCreditCents, createPolicyReturnReceivedResponseData.storeCreditCents);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(refundCents);
+    return Objects.hash(refundCents, storeCreditCents);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -82,6 +122,7 @@ public class CreatePolicyReturnReceivedResponseData {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreatePolicyReturnReceivedResponseData {\n");
     sb.append("    refundCents: ").append(toIndentedString(refundCents)).append("\n");
+    sb.append("    storeCreditCents: ").append(toIndentedString(storeCreditCents)).append("\n");
     sb.append("}");
     return sb.toString();
   }

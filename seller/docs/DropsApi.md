@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 <a name="createDrop"></a>
 # **createDrop**
-> CreateDropResponse createDrop()
+> CreateDropResponse createDrop().execute();
 
 Set up a drop: { title, listingIds (1-10 of your live Crossly listings), units (at most their stock), opensLineAt, releaseAt (ISO), eligibility: \&quot;signed_in\&quot; | \&quot;verified\&quot; }. The line opens at opensLineAt with a published seed commitment; the draw runs at releaseAt.
 
@@ -39,7 +39,8 @@ public class Example {
 
     DropsApi apiInstance = new DropsApi(defaultClient);
     try {
-      CreateDropResponse result = apiInstance.createDrop();
+      CreateDropResponse result = apiInstance.createDrop()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#createDrop");
@@ -81,7 +82,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteDrop"></a>
 # **deleteDrop**
-> DeleteDropResponse deleteDrop(id)
+> DeleteDropResponse deleteDrop(id).execute();
 
 Call a drop off before its line opens.
 
@@ -107,7 +108,8 @@ public class Example {
     DropsApi apiInstance = new DropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      DeleteDropResponse result = apiInstance.deleteDrop(id);
+      DeleteDropResponse result = apiInstance.deleteDrop(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#deleteDrop");
@@ -152,7 +154,7 @@ Name | Type | Description  | Notes
 
 <a name="getDrop"></a>
 # **getDrop**
-> GetDropResponse getDrop(id)
+> GetDropResponse getDrop(id).execute();
 
 A drop: its listings, units, times, eligibility, the sha256 seed commitment and the entry count. After release also the revealed seed, the sorted entry ids and the draw order (recompute it with drawWinners(seed, dropId, entryIds, units)).
 
@@ -178,7 +180,8 @@ public class Example {
     DropsApi apiInstance = new DropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetDropResponse result = apiInstance.getDrop(id);
+      GetDropResponse result = apiInstance.getDrop(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#getDrop");
@@ -223,7 +226,7 @@ Name | Type | Description  | Notes
 
 <a name="listDropMine"></a>
 # **listDropMine**
-> ListDropMineResponse listDropMine()
+> ListDropMineResponse listDropMine().execute();
 
 Your drops, latest release first, with entries, winners, claims, the waitlist and expired holds.
 
@@ -248,7 +251,8 @@ public class Example {
 
     DropsApi apiInstance = new DropsApi(defaultClient);
     try {
-      ListDropMineResponse result = apiInstance.listDropMine();
+      ListDropMineResponse result = apiInstance.listDropMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#listDropMine");
@@ -290,7 +294,7 @@ This endpoint does not need any parameter.
 
 <a name="listStreetDrops"></a>
 # **listStreetDrops**
-> ListStreetDropsResponse listStreetDrops(slug)
+> ListStreetDropsResponse listStreetDrops(slug).execute();
 
 Upcoming, open and just-released drops on a Crossly World street, one per shop, soonest first, with the plot (or live stall spot) each line forms at.
 
@@ -316,7 +320,8 @@ public class Example {
     DropsApi apiInstance = new DropsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListStreetDropsResponse result = apiInstance.listStreetDrops(slug);
+      ListStreetDropsResponse result = apiInstance.listStreetDrops(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#listStreetDrops");
@@ -361,7 +366,7 @@ Name | Type | Description  | Notes
 
 <a name="updateDrop"></a>
 # **updateDrop**
-> CreateDropResponse updateDrop(id)
+> CreateDropResponse updateDrop(id).execute();
 
 Change a drop before its line opens (any of the set-up fields).
 
@@ -387,7 +392,8 @@ public class Example {
     DropsApi apiInstance = new DropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateDropResponse result = apiInstance.updateDrop(id);
+      CreateDropResponse result = apiInstance.updateDrop(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#updateDrop");

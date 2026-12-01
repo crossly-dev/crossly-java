@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,39 +23,23 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import net.crossly.model.connection.GetConnectionEmailResponseData;
-import net.crossly.model.connection.GetConnectionEmailResponseOauth;
 
 /**
  * GetConnectionEmailResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetConnectionEmailResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
-  private List<GetConnectionEmailResponseData> data = new ArrayList<GetConnectionEmailResponseData>();
-
-  public static final String SERIALIZED_NAME_IMAP = "imap";
-  @SerializedName(SERIALIZED_NAME_IMAP)
-  private List<GetConnectionEmailResponseData> imap = new ArrayList<GetConnectionEmailResponseData>();
-
-  public static final String SERIALIZED_NAME_OAUTH = "oauth";
-  @SerializedName(SERIALIZED_NAME_OAUTH)
-  private List<GetConnectionEmailResponseOauth> oauth = new ArrayList<GetConnectionEmailResponseOauth>();
+  private GetConnectionEmailResponseData data;
 
   public GetConnectionEmailResponse() { 
   }
 
-  public GetConnectionEmailResponse data(List<GetConnectionEmailResponseData> data) {
+  public GetConnectionEmailResponse data(GetConnectionEmailResponseData data) {
     
     this.data = data;
-    return this;
-  }
-
-  public GetConnectionEmailResponse addDataItem(GetConnectionEmailResponseData dataItem) {
-    this.data.add(dataItem);
     return this;
   }
 
@@ -66,69 +50,13 @@ public class GetConnectionEmailResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<GetConnectionEmailResponseData> getData() {
+  public GetConnectionEmailResponseData getData() {
     return data;
   }
 
 
-  public void setData(List<GetConnectionEmailResponseData> data) {
+  public void setData(GetConnectionEmailResponseData data) {
     this.data = data;
-  }
-
-
-  public GetConnectionEmailResponse imap(List<GetConnectionEmailResponseData> imap) {
-    
-    this.imap = imap;
-    return this;
-  }
-
-  public GetConnectionEmailResponse addImapItem(GetConnectionEmailResponseData imapItem) {
-    this.imap.add(imapItem);
-    return this;
-  }
-
-   /**
-   * Get imap
-   * @return imap
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public List<GetConnectionEmailResponseData> getImap() {
-    return imap;
-  }
-
-
-  public void setImap(List<GetConnectionEmailResponseData> imap) {
-    this.imap = imap;
-  }
-
-
-  public GetConnectionEmailResponse oauth(List<GetConnectionEmailResponseOauth> oauth) {
-    
-    this.oauth = oauth;
-    return this;
-  }
-
-  public GetConnectionEmailResponse addOauthItem(GetConnectionEmailResponseOauth oauthItem) {
-    this.oauth.add(oauthItem);
-    return this;
-  }
-
-   /**
-   * Get oauth
-   * @return oauth
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public List<GetConnectionEmailResponseOauth> getOauth() {
-    return oauth;
-  }
-
-
-  public void setOauth(List<GetConnectionEmailResponseOauth> oauth) {
-    this.oauth = oauth;
   }
 
 
@@ -141,14 +69,12 @@ public class GetConnectionEmailResponse {
       return false;
     }
     GetConnectionEmailResponse getConnectionEmailResponse = (GetConnectionEmailResponse) o;
-    return Objects.equals(this.data, getConnectionEmailResponse.data) &&
-        Objects.equals(this.imap, getConnectionEmailResponse.imap) &&
-        Objects.equals(this.oauth, getConnectionEmailResponse.oauth);
+    return Objects.equals(this.data, getConnectionEmailResponse.data);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, imap, oauth);
+    return Objects.hash(data);
   }
 
   @Override
@@ -156,8 +82,6 @@ public class GetConnectionEmailResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetConnectionEmailResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    imap: ").append(toIndentedString(imap)).append("\n");
-    sb.append("    oauth: ").append(toIndentedString(oauth)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListLookbookCampaignRecipientsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListLookbookCampaignRecipientsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -48,13 +48,13 @@ public class ListLookbookCampaignRecipientsItem {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
-  public static final String SERIALIZED_NAME_SENT_AT = "sentAt";
-  @SerializedName(SERIALIZED_NAME_SENT_AT)
-  private OffsetDateTime sentAt;
-
   public static final String SERIALIZED_NAME_ERROR = "error";
   @SerializedName(SERIALIZED_NAME_ERROR)
   private String error;
+
+  public static final String SERIALIZED_NAME_SENT_AT = "sentAt";
+  @SerializedName(SERIALIZED_NAME_SENT_AT)
+  private OffsetDateTime sentAt;
 
   public static final String SERIALIZED_NAME_ATTEMPTS = "attempts";
   @SerializedName(SERIALIZED_NAME_ATTEMPTS)
@@ -203,29 +203,6 @@ public class ListLookbookCampaignRecipientsItem {
   }
 
 
-  public ListLookbookCampaignRecipientsItem sentAt(OffsetDateTime sentAt) {
-    
-    this.sentAt = sentAt;
-    return this;
-  }
-
-   /**
-   * Get sentAt
-   * @return sentAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getSentAt() {
-    return sentAt;
-  }
-
-
-  public void setSentAt(OffsetDateTime sentAt) {
-    this.sentAt = sentAt;
-  }
-
-
   public ListLookbookCampaignRecipientsItem error(String error) {
     
     this.error = error;
@@ -246,6 +223,29 @@ public class ListLookbookCampaignRecipientsItem {
 
   public void setError(String error) {
     this.error = error;
+  }
+
+
+  public ListLookbookCampaignRecipientsItem sentAt(OffsetDateTime sentAt) {
+    
+    this.sentAt = sentAt;
+    return this;
+  }
+
+   /**
+   * Get sentAt
+   * @return sentAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getSentAt() {
+    return sentAt;
+  }
+
+
+  public void setSentAt(OffsetDateTime sentAt) {
+    this.sentAt = sentAt;
   }
 
 
@@ -561,8 +561,8 @@ public class ListLookbookCampaignRecipientsItem {
         Objects.equals(this.name, listLookbookCampaignRecipientsItem.name) &&
         Objects.equals(this.createdAt, listLookbookCampaignRecipientsItem.createdAt) &&
         Objects.equals(this.status, listLookbookCampaignRecipientsItem.status) &&
-        Objects.equals(this.sentAt, listLookbookCampaignRecipientsItem.sentAt) &&
         Objects.equals(this.error, listLookbookCampaignRecipientsItem.error) &&
+        Objects.equals(this.sentAt, listLookbookCampaignRecipientsItem.sentAt) &&
         Objects.equals(this.attempts, listLookbookCampaignRecipientsItem.attempts) &&
         Objects.equals(this.emailLower, listLookbookCampaignRecipientsItem.emailLower) &&
         Objects.equals(this.handleLower, listLookbookCampaignRecipientsItem.handleLower) &&
@@ -584,7 +584,7 @@ public class ListLookbookCampaignRecipientsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, createdAt, status, sentAt, error, attempts, emailLower, handleLower, campaignId, skipReason, providerMessageId, firstOpenedAt, openCount, firstClickedAt, clickCount, bouncedAt, complainedAt, unsubscribedAt);
+    return Objects.hash(id, name, createdAt, status, error, sentAt, attempts, emailLower, handleLower, campaignId, skipReason, providerMessageId, firstOpenedAt, openCount, firstClickedAt, clickCount, bouncedAt, complainedAt, unsubscribedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -602,8 +602,8 @@ public class ListLookbookCampaignRecipientsItem {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    sentAt: ").append(toIndentedString(sentAt)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    sentAt: ").append(toIndentedString(sentAt)).append("\n");
     sb.append("    attempts: ").append(toIndentedString(attempts)).append("\n");
     sb.append("    emailLower: ").append(toIndentedString(emailLower)).append("\n");
     sb.append("    handleLower: ").append(toIndentedString(handleLower)).append("\n");

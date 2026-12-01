@@ -36,7 +36,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBuyerSellerLoyaltyResponseDataMember
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerSellerLoyaltyResponseDataMember {
   public static final String SERIALIZED_NAME_STANDING = "standing";
   @SerializedName(SERIALIZED_NAME_STANDING)
@@ -69,6 +69,10 @@ public class GetBuyerSellerLoyaltyResponseDataMember {
   public static final String SERIALIZED_NAME_HISTORY = "history";
   @SerializedName(SERIALIZED_NAME_HISTORY)
   private List<GetBuyerSellerLoyaltyResponseDataMemberHistory> history = new ArrayList<GetBuyerSellerLoyaltyResponseDataMemberHistory>();
+
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  private String id;
 
   public GetBuyerSellerLoyaltyResponseDataMember() { 
   }
@@ -267,6 +271,29 @@ public class GetBuyerSellerLoyaltyResponseDataMember {
   }
 
 
+  public GetBuyerSellerLoyaltyResponseDataMember id(String id) {
+    
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Get id
+   * @return id
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getId() {
+    return id;
+  }
+
+
+  public void setId(String id) {
+    this.id = id;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -283,7 +310,8 @@ public class GetBuyerSellerLoyaltyResponseDataMember {
         Objects.equals(this.graceUntil, getBuyerSellerLoyaltyResponseDataMember.graceUntil) &&
         Objects.equals(this.joinedAt, getBuyerSellerLoyaltyResponseDataMember.joinedAt) &&
         Objects.equals(this.perks, getBuyerSellerLoyaltyResponseDataMember.perks) &&
-        Objects.equals(this.history, getBuyerSellerLoyaltyResponseDataMember.history);
+        Objects.equals(this.history, getBuyerSellerLoyaltyResponseDataMember.history) &&
+        Objects.equals(this.id, getBuyerSellerLoyaltyResponseDataMember.id);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -292,7 +320,7 @@ public class GetBuyerSellerLoyaltyResponseDataMember {
 
   @Override
   public int hashCode() {
-    return Objects.hash(standing, value, tier, next, graceUntil, joinedAt, perks, history);
+    return Objects.hash(standing, value, tier, next, graceUntil, joinedAt, perks, history, id);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -314,6 +342,7 @@ public class GetBuyerSellerLoyaltyResponseDataMember {
     sb.append("    joinedAt: ").append(toIndentedString(joinedAt)).append("\n");
     sb.append("    perks: ").append(toIndentedString(perks)).append("\n");
     sb.append("    history: ").append(toIndentedString(history)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -9,21 +9,26 @@ Method | HTTP request | Description
 [**createAccountLogoutAll**](AccountApi.md#createAccountLogoutAll) | **POST** /v1/account/logout-all | Revoke every browser auth session for this user.
 [**createAccountReconfirmDeletion**](AccountApi.md#createAccountReconfirmDeletion) | **POST** /v1/account/reconfirm-deletion | Confirm again a deletion paused because the account was in use.
 [**createAccountRequestDeletion**](AccountApi.md#createAccountRequestDeletion) | **POST** /v1/account/request-deletion | Schedule account deletion after a grace period. Requires confirmEmail.
+[**createAuthSessionSignOut**](AccountApi.md#createAuthSessionSignOut) | **POST** /v1/auth/sessions/sign-out | Sign out several sessions at once.
 [**deleteAuthSession**](AccountApi.md#deleteAuthSession) | **DELETE** /v1/auth/sessions | Revoke all active browser sessions.
 [**deleteAuthSessionBySessionId**](AccountApi.md#deleteAuthSessionBySessionId) | **DELETE** /v1/auth/sessions/{sessionId} | Revoke a single browser session by id.
 [**deleteConnectedApp**](AccountApi.md#deleteConnectedApp) | **DELETE** /v1/connected-apps/{grantId} | Disconnect a third-party app. Its tokens stop working immediately.
 [**getAccountClosureChecklist**](AccountApi.md#getAccountClosureChecklist) | **GET** /v1/account/closure-checklist | What closing the account will and will not do, before you request it.
 [**getAccountDeletionStatus**](AccountApi.md#getAccountDeletionStatus) | **GET** /v1/account/deletion-status | Get the currently-pending deletion request, if any.
 [**getAccountIdentityVerification**](AccountApi.md#getAccountIdentityVerification) | **GET** /v1/account/identity-verification | Your identity verification: one status for the whole account, read by every feature that needs ID.
+[**getAccountNotificationPreference**](AccountApi.md#getAccountNotificationPreference) | **GET** /v1/account/notification-preferences | Which notifications reach you, per event and channel (email, push, in-app).
+[**getAccountSignInIdentity**](AccountApi.md#getAccountSignInIdentity) | **GET** /v1/account/sign-in-identity | How you sign in (Atlas): linked providers, password, passkeys, two-step.
 [**getMe**](AccountApi.md#getMe) | **GET** /v1/me | Identity check — authenticated user + PAT scopes + account state.
 [**getMembership**](AccountApi.md#getMembership) | **GET** /v1/membership | The caller&#39;s Crossly One membership status and benefits.
-[**listAuthSessions**](AccountApi.md#listAuthSessions) | **GET** /v1/auth/sessions | List active browser auth sessions.
-[**listConnectedApps**](AccountApi.md#listConnectedApps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account.
+[**listAuthSessions**](AccountApi.md#listAuthSessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
+[**listConnectedApps**](AccountApi.md#listConnectedApps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
+[**updateAccountNotificationPreference**](AccountApi.md#updateAccountNotificationPreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+[**updateAccountNotificationPreference2**](AccountApi.md#updateAccountNotificationPreference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 
 
 <a name="createAccountCancelDeletion"></a>
 # **createAccountCancelDeletion**
-> CreateAccountCancelDeletionResponse createAccountCancelDeletion()
+> CreateAccountCancelDeletionResponse createAccountCancelDeletion().execute();
 
 Cancel a pending account deletion.
 
@@ -48,7 +53,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      CreateAccountCancelDeletionResponse result = apiInstance.createAccountCancelDeletion();
+      CreateAccountCancelDeletionResponse result = apiInstance.createAccountCancelDeletion()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#createAccountCancelDeletion");
@@ -90,7 +96,7 @@ This endpoint does not need any parameter.
 
 <a name="createAccountIdentityVerificationStart"></a>
 # **createAccountIdentityVerificationStart**
-> CreateWorldMatureVerifyResponse createAccountIdentityVerificationStart(createAccountIdentityVerificationStartRequest)
+> CreateWorldMatureVerifyResponse createAccountIdentityVerificationStart(createAccountIdentityVerificationStartRequest).execute();
 
 Start the identity check (photo ID + selfie). Returns a Stripe-hosted URL the person completes.
 
@@ -118,7 +124,8 @@ public class Example {
     AccountApi apiInstance = new AccountApi(defaultClient);
     CreateAccountIdentityVerificationStartRequest createAccountIdentityVerificationStartRequest = new CreateAccountIdentityVerificationStartRequest(); // CreateAccountIdentityVerificationStartRequest | 
     try {
-      CreateWorldMatureVerifyResponse result = apiInstance.createAccountIdentityVerificationStart(createAccountIdentityVerificationStartRequest);
+      CreateWorldMatureVerifyResponse result = apiInstance.createAccountIdentityVerificationStart(createAccountIdentityVerificationStartRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#createAccountIdentityVerificationStart");
@@ -163,7 +170,7 @@ Name | Type | Description  | Notes
 
 <a name="createAccountLogoutAll"></a>
 # **createAccountLogoutAll**
-> CreateAccountLogoutAllResponse createAccountLogoutAll()
+> CreateAccountLogoutAllResponse createAccountLogoutAll().execute();
 
 Revoke every browser auth session for this user.
 
@@ -188,7 +195,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      CreateAccountLogoutAllResponse result = apiInstance.createAccountLogoutAll();
+      CreateAccountLogoutAllResponse result = apiInstance.createAccountLogoutAll()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#createAccountLogoutAll");
@@ -230,7 +238,7 @@ This endpoint does not need any parameter.
 
 <a name="createAccountReconfirmDeletion"></a>
 # **createAccountReconfirmDeletion**
-> CreateAccountReconfirmDeletionResponse createAccountReconfirmDeletion()
+> CreateAccountReconfirmDeletionResponse createAccountReconfirmDeletion().createAccountReconfirmDeletionRequest(createAccountReconfirmDeletionRequest).execute();
 
 Confirm again a deletion paused because the account was in use.
 
@@ -254,8 +262,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     AccountApi apiInstance = new AccountApi(defaultClient);
+    CreateAccountReconfirmDeletionRequest createAccountReconfirmDeletionRequest = new CreateAccountReconfirmDeletionRequest(); // CreateAccountReconfirmDeletionRequest | 
     try {
-      CreateAccountReconfirmDeletionResponse result = apiInstance.createAccountReconfirmDeletion();
+      CreateAccountReconfirmDeletionResponse result = apiInstance.createAccountReconfirmDeletion()
+            .createAccountReconfirmDeletionRequest(createAccountReconfirmDeletionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#createAccountReconfirmDeletion");
@@ -269,7 +280,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountReconfirmDeletionRequest** | **CreateAccountReconfirmDeletionRequest**|  | [optional]
 
 ### Return type
 
@@ -281,7 +295,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -297,7 +311,7 @@ This endpoint does not need any parameter.
 
 <a name="createAccountRequestDeletion"></a>
 # **createAccountRequestDeletion**
-> CreateAccountRequestDeletionResponse createAccountRequestDeletion()
+> CreateAccountRequestDeletionResponse createAccountRequestDeletion().createAccountRequestDeletionRequest(createAccountRequestDeletionRequest).execute();
 
 Schedule account deletion after a grace period. Requires confirmEmail.
 
@@ -321,8 +335,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     AccountApi apiInstance = new AccountApi(defaultClient);
+    CreateAccountRequestDeletionRequest createAccountRequestDeletionRequest = new CreateAccountRequestDeletionRequest(); // CreateAccountRequestDeletionRequest | 
     try {
-      CreateAccountRequestDeletionResponse result = apiInstance.createAccountRequestDeletion();
+      CreateAccountRequestDeletionResponse result = apiInstance.createAccountRequestDeletion()
+            .createAccountRequestDeletionRequest(createAccountRequestDeletionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#createAccountRequestDeletion");
@@ -336,7 +353,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountRequestDeletionRequest** | **CreateAccountRequestDeletionRequest**|  | [optional]
 
 ### Return type
 
@@ -348,7 +368,79 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createAuthSessionSignOut"></a>
+# **createAuthSessionSignOut**
+> CreateAuthSessionSignOutResponse createAuthSessionSignOut(createAuthSessionSignOutRequest).execute();
+
+Sign out several sessions at once.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.AccountApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    AccountApi apiInstance = new AccountApi(defaultClient);
+    CreateAuthSessionSignOutRequest createAuthSessionSignOutRequest = new CreateAuthSessionSignOutRequest(); // CreateAuthSessionSignOutRequest | 
+    try {
+      CreateAuthSessionSignOutResponse result = apiInstance.createAuthSessionSignOut(createAuthSessionSignOutRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AccountApi#createAuthSessionSignOut");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAuthSessionSignOutRequest** | **CreateAuthSessionSignOutRequest**|  |
+
+### Return type
+
+**CreateAuthSessionSignOutResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -364,7 +456,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteAuthSession"></a>
 # **deleteAuthSession**
-> DeleteAuthSessionResponse deleteAuthSession()
+> DeleteAuthSessionResponse deleteAuthSession().execute();
 
 Revoke all active browser sessions.
 
@@ -389,7 +481,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      DeleteAuthSessionResponse result = apiInstance.deleteAuthSession();
+      DeleteAuthSessionResponse result = apiInstance.deleteAuthSession()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#deleteAuthSession");
@@ -431,7 +524,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteAuthSessionBySessionId"></a>
 # **deleteAuthSessionBySessionId**
-> SuccessResponse deleteAuthSessionBySessionId(sessionId)
+> SuccessResponse deleteAuthSessionBySessionId(sessionId).execute();
 
 Revoke a single browser session by id.
 
@@ -457,7 +550,8 @@ public class Example {
     AccountApi apiInstance = new AccountApi(defaultClient);
     String sessionId = "sessionId_example"; // String | 
     try {
-      SuccessResponse result = apiInstance.deleteAuthSessionBySessionId(sessionId);
+      SuccessResponse result = apiInstance.deleteAuthSessionBySessionId(sessionId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#deleteAuthSessionBySessionId");
@@ -502,7 +596,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteConnectedApp"></a>
 # **deleteConnectedApp**
-> OkResponse deleteConnectedApp(grantId)
+> OkResponse deleteConnectedApp(grantId).execute();
 
 Disconnect a third-party app. Its tokens stop working immediately.
 
@@ -528,7 +622,8 @@ public class Example {
     AccountApi apiInstance = new AccountApi(defaultClient);
     String grantId = "grantId_example"; // String | 
     try {
-      OkResponse result = apiInstance.deleteConnectedApp(grantId);
+      OkResponse result = apiInstance.deleteConnectedApp(grantId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#deleteConnectedApp");
@@ -573,7 +668,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccountClosureChecklist"></a>
 # **getAccountClosureChecklist**
-> GetAccountClosureChecklistResponse getAccountClosureChecklist()
+> GetAccountClosureChecklistResponse getAccountClosureChecklist().execute();
 
 What closing the account will and will not do, before you request it.
 
@@ -598,7 +693,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      GetAccountClosureChecklistResponse result = apiInstance.getAccountClosureChecklist();
+      GetAccountClosureChecklistResponse result = apiInstance.getAccountClosureChecklist()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#getAccountClosureChecklist");
@@ -640,7 +736,7 @@ This endpoint does not need any parameter.
 
 <a name="getAccountDeletionStatus"></a>
 # **getAccountDeletionStatus**
-> GetAccountDeletionStatusResponse getAccountDeletionStatus()
+> GetAccountDeletionStatusResponse getAccountDeletionStatus().execute();
 
 Get the currently-pending deletion request, if any.
 
@@ -665,7 +761,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      GetAccountDeletionStatusResponse result = apiInstance.getAccountDeletionStatus();
+      GetAccountDeletionStatusResponse result = apiInstance.getAccountDeletionStatus()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#getAccountDeletionStatus");
@@ -707,7 +804,7 @@ This endpoint does not need any parameter.
 
 <a name="getAccountIdentityVerification"></a>
 # **getAccountIdentityVerification**
-> GetAccountIdentityVerificationResponse getAccountIdentityVerification()
+> GetAccountIdentityVerificationResponse getAccountIdentityVerification().execute();
 
 Your identity verification: one status for the whole account, read by every feature that needs ID.
 
@@ -734,7 +831,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      GetAccountIdentityVerificationResponse result = apiInstance.getAccountIdentityVerification();
+      GetAccountIdentityVerificationResponse result = apiInstance.getAccountIdentityVerification()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#getAccountIdentityVerification");
@@ -774,9 +872,145 @@ This endpoint does not need any parameter.
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getAccountNotificationPreference"></a>
+# **getAccountNotificationPreference**
+> GetAccountNotificationPreferenceResponse getAccountNotificationPreference().execute();
+
+Which notifications reach you, per event and channel (email, push, in-app).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.AccountApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    AccountApi apiInstance = new AccountApi(defaultClient);
+    try {
+      GetAccountNotificationPreferenceResponse result = apiInstance.getAccountNotificationPreference()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AccountApi#getAccountNotificationPreference");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="getAccountSignInIdentity"></a>
+# **getAccountSignInIdentity**
+> GetAccountSignInIdentityResponse getAccountSignInIdentity().execute();
+
+How you sign in (Atlas): linked providers, password, passkeys, two-step.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.AccountApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    AccountApi apiInstance = new AccountApi(defaultClient);
+    try {
+      GetAccountSignInIdentityResponse result = apiInstance.getAccountSignInIdentity()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AccountApi#getAccountSignInIdentity");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAccountSignInIdentityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="getMe"></a>
 # **getMe**
-> GetMeResponse getMe()
+> GetMeResponse getMe().execute();
 
 Identity check — authenticated user + PAT scopes + account state.
 
@@ -801,7 +1035,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      GetMeResponse result = apiInstance.getMe();
+      GetMeResponse result = apiInstance.getMe()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#getMe");
@@ -843,7 +1078,7 @@ This endpoint does not need any parameter.
 
 <a name="getMembership"></a>
 # **getMembership**
-> GetMembershipResponse getMembership()
+> GetMembershipResponse getMembership().execute();
 
 The caller&#39;s Crossly One membership status and benefits.
 
@@ -870,7 +1105,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      GetMembershipResponse result = apiInstance.getMembership();
+      GetMembershipResponse result = apiInstance.getMembership()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#getMembership");
@@ -912,9 +1148,9 @@ This endpoint does not need any parameter.
 
 <a name="listAuthSessions"></a>
 # **listAuthSessions**
-> ListAuthSessionsResponse listAuthSessions()
+> ListAuthSessionsResponse listAuthSessions().q(q).status(status).deviceType(deviceType).from(from).to(to).page(page).limit(limit).execute();
 
-List active browser auth sessions.
+List, search and filter your sign-in sessions.
 
 ### Example
 ```java
@@ -936,8 +1172,23 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     AccountApi apiInstance = new AccountApi(defaultClient);
+    String q = "q_example"; // String | 
+    String status = "active"; // String | 
+    String deviceType = "all"; // String | 
+    String from = "from_example"; // String | 
+    String to = "to_example"; // String | 
+    Integer page = 56; // Integer | 
+    Integer limit = 56; // Integer | 
     try {
-      ListAuthSessionsResponse result = apiInstance.listAuthSessions();
+      ListAuthSessionsResponse result = apiInstance.listAuthSessions()
+            .q(q)
+            .status(status)
+            .deviceType(deviceType)
+            .from(from)
+            .to(to)
+            .page(page)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#listAuthSessions");
@@ -951,7 +1202,16 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional]
+ **status** | **String**|  | [optional] [enum: active, expired, all]
+ **deviceType** | **String**|  | [optional] [enum: all, desktop, mobile, tablet, app, unknown]
+ **from** | **String**|  | [optional]
+ **to** | **String**|  | [optional]
+ **page** | **Integer**|  | [optional]
+ **limit** | **Integer**|  | [optional]
 
 ### Return type
 
@@ -979,9 +1239,9 @@ This endpoint does not need any parameter.
 
 <a name="listConnectedApps"></a>
 # **listConnectedApps**
-> ListConnectedAppsResponse listConnectedApps()
+> ListConnectedAppsResponse listConnectedApps().execute();
 
-List third-party OAuth apps with access to this account.
+List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 
 ### Example
 ```java
@@ -1004,7 +1264,8 @@ public class Example {
 
     AccountApi apiInstance = new AccountApi(defaultClient);
     try {
-      ListConnectedAppsResponse result = apiInstance.listConnectedApps();
+      ListConnectedAppsResponse result = apiInstance.listConnectedApps()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AccountApi#listConnectedApps");
@@ -1031,6 +1292,150 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="updateAccountNotificationPreference"></a>
+# **updateAccountNotificationPreference**
+> GetAccountNotificationPreferenceResponse updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest).execute();
+
+Turn notifications on or off per event and channel (email, push, in-app).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.AccountApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    AccountApi apiInstance = new AccountApi(defaultClient);
+    UpdateAccountNotificationPreferenceRequest updateAccountNotificationPreferenceRequest = new UpdateAccountNotificationPreferenceRequest(); // UpdateAccountNotificationPreferenceRequest | 
+    try {
+      GetAccountNotificationPreferenceResponse result = apiInstance.updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AccountApi#updateAccountNotificationPreference");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreferenceRequest** | **UpdateAccountNotificationPreferenceRequest**|  |
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="updateAccountNotificationPreference2"></a>
+# **updateAccountNotificationPreference2**
+> GetAccountNotificationPreferenceResponse updateAccountNotificationPreference2(updateAccountNotificationPreference2Request).execute();
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.AccountApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    AccountApi apiInstance = new AccountApi(defaultClient);
+    UpdateAccountNotificationPreference2Request updateAccountNotificationPreference2Request = new UpdateAccountNotificationPreference2Request(); // UpdateAccountNotificationPreference2Request | 
+    try {
+      GetAccountNotificationPreferenceResponse result = apiInstance.updateAccountNotificationPreference2(updateAccountNotificationPreference2Request)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AccountApi#updateAccountNotificationPreference2");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreference2Request** | **UpdateAccountNotificationPreference2Request**|  |
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

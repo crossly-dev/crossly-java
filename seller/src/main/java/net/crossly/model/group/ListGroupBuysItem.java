@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,18 +29,18 @@ import java.util.List;
 import net.crossly.model.group.GetGroupBuyResponseDataNext;
 import net.crossly.model.group.GetGroupBuyResponseDataPlacement;
 import net.crossly.model.group.GetGroupBuyResponseDataProgress;
-import net.crossly.model.group.GetGroupBuyResponseDataTiers;
 import net.crossly.model.group.ListGroupBuysItemTiers;
+import net.crossly.model.common.MinQtyPriceCents;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListGroupBuysItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListGroupBuysItem {
   public static final String SERIALIZED_NAME_QTY_TIERS = "qtyTiers";
   @SerializedName(SERIALIZED_NAME_QTY_TIERS)
-  private List<GetGroupBuyResponseDataTiers> qtyTiers = new ArrayList<GetGroupBuyResponseDataTiers>();
+  private List<MinQtyPriceCents> qtyTiers = new ArrayList<MinQtyPriceCents>();
 
   public static final String SERIALIZED_NAME_TIERS = "tiers";
   @SerializedName(SERIALIZED_NAME_TIERS)
@@ -193,13 +193,13 @@ public class ListGroupBuysItem {
   public ListGroupBuysItem() { 
   }
 
-  public ListGroupBuysItem qtyTiers(List<GetGroupBuyResponseDataTiers> qtyTiers) {
+  public ListGroupBuysItem qtyTiers(List<MinQtyPriceCents> qtyTiers) {
     
     this.qtyTiers = qtyTiers;
     return this;
   }
 
-  public ListGroupBuysItem addQtyTiersItem(GetGroupBuyResponseDataTiers qtyTiersItem) {
+  public ListGroupBuysItem addQtyTiersItem(MinQtyPriceCents qtyTiersItem) {
     this.qtyTiers.add(qtyTiersItem);
     return this;
   }
@@ -211,12 +211,12 @@ public class ListGroupBuysItem {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<GetGroupBuyResponseDataTiers> getQtyTiers() {
+  public List<MinQtyPriceCents> getQtyTiers() {
     return qtyTiers;
   }
 
 
-  public void setQtyTiers(List<GetGroupBuyResponseDataTiers> qtyTiers) {
+  public void setQtyTiers(List<MinQtyPriceCents> qtyTiers) {
     this.qtyTiers = qtyTiers;
   }
 

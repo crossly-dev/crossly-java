@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetEventPolicyResponseDataRules
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetEventPolicyResponseDataRules {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -39,9 +39,9 @@ public class GetEventPolicyResponseDataRules {
    */
   @JsonAdapter(ScopeEnum.Adapter.class)
   public enum ScopeEnum {
-    PLATFORM("platform"),
-    
     APP("app"),
+    
+    PLATFORM("platform"),
     
     GLOBAL("global");
 
@@ -165,9 +165,9 @@ public class GetEventPolicyResponseDataRules {
    */
   @JsonAdapter(OwnershipEnum.Adapter.class)
   public enum OwnershipEnum {
-    IMPORTED("imported"),
-    
     CROSSLY("crossly"),
+    
+    IMPORTED("imported"),
     
     OTHER_TOOL("other_tool"),
     
@@ -226,19 +226,19 @@ public class GetEventPolicyResponseDataRules {
     
     IGNORE("ignore"),
     
+    NOTIFY("notify"),
+    
     REVIEW("review"),
     
     MARK_ENDED("mark_ended"),
     
-    NOTIFY("notify"),
+    IMPORT("import"),
     
     RECORD_AND_DELIST("record_and_delist"),
     
     IMPORT_AND_RECORD("import_and_record"),
     
     MARK_ENDED_AND_DELIST("mark_ended_and_delist"),
-    
-    IMPORT("import"),
     
     APPLY("apply"),
     

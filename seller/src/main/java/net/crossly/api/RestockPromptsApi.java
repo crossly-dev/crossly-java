@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,10 +27,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import net.crossly.model.common.CreateRestockPromptRepublishResponse;
+import net.crossly.model.restock.CreateRestockPromptRepublishRequest;
+import net.crossly.model.restock.CreateRestockPromptRepublishResponse;
 import net.crossly.model.common.Error;
-import net.crossly.model.common.GetRestockPromptSettingResponse;
-import net.crossly.model.common.ListRestockPromptsResponse;
+import net.crossly.model.restock.GetRestockPromptSettingResponse;
+import net.crossly.model.restock.ListRestockPromptsResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
 
@@ -77,25 +78,7 @@ public class RestockPromptsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createRestockPromptDismiss
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createRestockPromptDismissCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createRestockPromptDismissCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -156,85 +139,117 @@ public class RestockPromptsApi {
 
     }
 
-    /**
-     * Dismiss a pending restock prompt.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createRestockPromptDismiss(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createRestockPromptDismissWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Dismiss a pending restock prompt.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createRestockPromptDismissWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> createRestockPromptDismissWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createRestockPromptDismissValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Dismiss a pending restock prompt. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createRestockPromptDismissAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createRestockPromptDismissAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createRestockPromptDismissValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateRestockPromptDismissRequest {
+        private final UUID id;
+
+        private APIcreateRestockPromptDismissRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createRestockPromptDismiss
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createRestockPromptDismissCall(id, _callback);
+        }
+
+        /**
+         * Execute createRestockPromptDismiss request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = createRestockPromptDismissWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createRestockPromptDismiss request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return createRestockPromptDismissWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createRestockPromptDismiss request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return createRestockPromptDismissAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createRestockPromptRepublish
+     * Dismiss a pending restock prompt.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateRestockPromptDismissRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -247,7 +262,10 @@ public class RestockPromptsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createRestockPromptRepublishCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateRestockPromptDismissRequest createRestockPromptDismiss(UUID id) {
+        return new APIcreateRestockPromptDismissRequest(id);
+    }
+    private okhttp3.Call createRestockPromptRepublishCall(UUID id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -262,7 +280,7 @@ public class RestockPromptsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createRestockPromptRepublishRequest;
 
         // create path and map variables
         String localVarPath = "/v1/restock-prompts/{id}/republish"
@@ -283,7 +301,7 @@ public class RestockPromptsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -295,97 +313,138 @@ public class RestockPromptsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createRestockPromptRepublishValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createRestockPromptRepublishValidateBeforeCall(UUID id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createRestockPromptRepublish(Async)");
         }
         
+        // verify the required parameter 'createRestockPromptRepublishRequest' is set
+        if (createRestockPromptRepublishRequest == null) {
+            throw new ApiException("Missing the required parameter 'createRestockPromptRepublishRequest' when calling createRestockPromptRepublish(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createRestockPromptRepublishCall(id, _callback);
+        okhttp3.Call localVarCall = createRestockPromptRepublishCall(id, createRestockPromptRepublishRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Republish a restock prompt to platforms.
-     * 
-     * @param id  (required)
-     * @return CreateRestockPromptRepublishResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateRestockPromptRepublishResponse createRestockPromptRepublish(UUID id) throws ApiException {
-        ApiResponse<CreateRestockPromptRepublishResponse> localVarResp = createRestockPromptRepublishWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Republish a restock prompt to platforms.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateRestockPromptRepublishResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateRestockPromptRepublishResponse> createRestockPromptRepublishWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createRestockPromptRepublishValidateBeforeCall(id, null);
+    private ApiResponse<CreateRestockPromptRepublishResponse> createRestockPromptRepublishWithHttpInfo(UUID id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest) throws ApiException {
+        okhttp3.Call localVarCall = createRestockPromptRepublishValidateBeforeCall(id, createRestockPromptRepublishRequest, null);
         Type localVarReturnType = new TypeToken<CreateRestockPromptRepublishResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Republish a restock prompt to platforms. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createRestockPromptRepublishAsync(UUID id, final ApiCallback<CreateRestockPromptRepublishResponse> _callback) throws ApiException {
+    private okhttp3.Call createRestockPromptRepublishAsync(UUID id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest, final ApiCallback<CreateRestockPromptRepublishResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createRestockPromptRepublishValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createRestockPromptRepublishValidateBeforeCall(id, createRestockPromptRepublishRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateRestockPromptRepublishResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateRestockPromptRepublishRequest {
+        private final UUID id;
+        private final CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest;
+
+        private APIcreateRestockPromptRepublishRequest(UUID id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest) {
+            this.id = id;
+            this.createRestockPromptRepublishRequest = createRestockPromptRepublishRequest;
+        }
+
+        /**
+         * Build call for createRestockPromptRepublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createRestockPromptRepublishCall(id, createRestockPromptRepublishRequest, _callback);
+        }
+
+        /**
+         * Execute createRestockPromptRepublish request
+         * @return CreateRestockPromptRepublishResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateRestockPromptRepublishResponse execute() throws ApiException {
+            ApiResponse<CreateRestockPromptRepublishResponse> localVarResp = createRestockPromptRepublishWithHttpInfo(id, createRestockPromptRepublishRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createRestockPromptRepublish request with HTTP info returned
+         * @return ApiResponse&lt;CreateRestockPromptRepublishResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateRestockPromptRepublishResponse> executeWithHttpInfo() throws ApiException {
+            return createRestockPromptRepublishWithHttpInfo(id, createRestockPromptRepublishRequest);
+        }
+
+        /**
+         * Execute createRestockPromptRepublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateRestockPromptRepublishResponse> _callback) throws ApiException {
+            return createRestockPromptRepublishAsync(id, createRestockPromptRepublishRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getRestockPromptSetting
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Republish a restock prompt to platforms.
+     * 
+     * @param id  (required)
+     * @param createRestockPromptRepublishRequest  (required)
+     * @return APIcreateRestockPromptRepublishRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -398,7 +457,10 @@ public class RestockPromptsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getRestockPromptSettingCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateRestockPromptRepublishRequest createRestockPromptRepublish(UUID id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest) {
+        return new APIcreateRestockPromptRepublishRequest(id, createRestockPromptRepublishRequest);
+    }
+    private okhttp3.Call getRestockPromptSettingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -444,6 +506,7 @@ public class RestockPromptsApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call getRestockPromptSettingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
@@ -453,81 +516,122 @@ public class RestockPromptsApi {
 
     }
 
-    /**
-     * Whether restocked items are republished automatically.
-     * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
-     * @return GetRestockPromptSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetRestockPromptSettingResponse getRestockPromptSetting() throws ApiException {
-        ApiResponse<GetRestockPromptSettingResponse> localVarResp = getRestockPromptSettingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Whether restocked items are republished automatically.
-     * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
-     * @return ApiResponse&lt;GetRestockPromptSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetRestockPromptSettingResponse> getRestockPromptSettingWithHttpInfo() throws ApiException {
+    private ApiResponse<GetRestockPromptSettingResponse> getRestockPromptSettingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getRestockPromptSettingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetRestockPromptSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Whether restocked items are republished automatically. (asynchronously)
-     * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getRestockPromptSettingAsync(final ApiCallback<GetRestockPromptSettingResponse> _callback) throws ApiException {
+    private okhttp3.Call getRestockPromptSettingAsync(final ApiCallback<GetRestockPromptSettingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getRestockPromptSettingValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetRestockPromptSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetRestockPromptSettingRequest {
+
+        private APIgetRestockPromptSettingRequest() {
+        }
+
+        /**
+         * Build call for getRestockPromptSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getRestockPromptSettingCall(_callback);
+        }
+
+        /**
+         * Execute getRestockPromptSetting request
+         * @return GetRestockPromptSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetRestockPromptSettingResponse execute() throws ApiException {
+            ApiResponse<GetRestockPromptSettingResponse> localVarResp = getRestockPromptSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getRestockPromptSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetRestockPromptSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetRestockPromptSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getRestockPromptSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getRestockPromptSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetRestockPromptSettingResponse> _callback) throws ApiException {
+            return getRestockPromptSettingAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listRestockPrompts
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Deprecated: whether every platform account of the store republishes restocked items automatically.
+     * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
+     * @return APIgetRestockPromptSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -539,8 +643,13 @@ public class RestockPromptsApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call listRestockPromptsCall(final ApiCallback _callback) throws ApiException {
+    @Deprecated
+    public APIgetRestockPromptSettingRequest getRestockPromptSetting() {
+        return new APIgetRestockPromptSettingRequest();
+    }
+    private okhttp3.Call listRestockPromptsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -595,82 +704,114 @@ public class RestockPromptsApi {
 
     }
 
-    /**
-     * List pending restock prompts.
-     * 
-     * @return ListRestockPromptsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListRestockPromptsResponse listRestockPrompts() throws ApiException {
-        ApiResponse<ListRestockPromptsResponse> localVarResp = listRestockPromptsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List pending restock prompts.
-     * 
-     * @return ApiResponse&lt;ListRestockPromptsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListRestockPromptsResponse> listRestockPromptsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListRestockPromptsResponse> listRestockPromptsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listRestockPromptsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListRestockPromptsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List pending restock prompts. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listRestockPromptsAsync(final ApiCallback<ListRestockPromptsResponse> _callback) throws ApiException {
+    private okhttp3.Call listRestockPromptsAsync(final ApiCallback<ListRestockPromptsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listRestockPromptsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListRestockPromptsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistRestockPromptsRequest {
+
+        private APIlistRestockPromptsRequest() {
+        }
+
+        /**
+         * Build call for listRestockPrompts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listRestockPromptsCall(_callback);
+        }
+
+        /**
+         * Execute listRestockPrompts request
+         * @return ListRestockPromptsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListRestockPromptsResponse execute() throws ApiException {
+            ApiResponse<ListRestockPromptsResponse> localVarResp = listRestockPromptsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listRestockPrompts request with HTTP info returned
+         * @return ApiResponse&lt;ListRestockPromptsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListRestockPromptsResponse> executeWithHttpInfo() throws ApiException {
+            return listRestockPromptsWithHttpInfo();
+        }
+
+        /**
+         * Execute listRestockPrompts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListRestockPromptsResponse> _callback) throws ApiException {
+            return listRestockPromptsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateRestockPromptSetting
-     * @param getRestockPromptSettingResponse  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List pending restock prompts.
+     * 
+     * @return APIlistRestockPromptsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -683,7 +824,10 @@ public class RestockPromptsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateRestockPromptSettingCall(GetRestockPromptSettingResponse getRestockPromptSettingResponse, final ApiCallback _callback) throws ApiException {
+    public APIlistRestockPromptsRequest listRestockPrompts() {
+        return new APIlistRestockPromptsRequest();
+    }
+    private okhttp3.Call updateRestockPromptSettingCall(GetRestockPromptSettingResponse getRestockPromptSettingResponse, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -729,6 +873,7 @@ public class RestockPromptsApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call updateRestockPromptSettingValidateBeforeCall(GetRestockPromptSettingResponse getRestockPromptSettingResponse, final ApiCallback _callback) throws ApiException {
         
@@ -743,60 +888,125 @@ public class RestockPromptsApi {
 
     }
 
-    /**
-     * Turn automatic republish of restocked items on or off.
-     * 
-     * @param getRestockPromptSettingResponse  (required)
-     * @return GetRestockPromptSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetRestockPromptSettingResponse updateRestockPromptSetting(GetRestockPromptSettingResponse getRestockPromptSettingResponse) throws ApiException {
-        ApiResponse<GetRestockPromptSettingResponse> localVarResp = updateRestockPromptSettingWithHttpInfo(getRestockPromptSettingResponse);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn automatic republish of restocked items on or off.
-     * 
-     * @param getRestockPromptSettingResponse  (required)
-     * @return ApiResponse&lt;GetRestockPromptSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetRestockPromptSettingResponse> updateRestockPromptSettingWithHttpInfo(GetRestockPromptSettingResponse getRestockPromptSettingResponse) throws ApiException {
+    private ApiResponse<GetRestockPromptSettingResponse> updateRestockPromptSettingWithHttpInfo(GetRestockPromptSettingResponse getRestockPromptSettingResponse) throws ApiException {
         okhttp3.Call localVarCall = updateRestockPromptSettingValidateBeforeCall(getRestockPromptSettingResponse, null);
         Type localVarReturnType = new TypeToken<GetRestockPromptSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateRestockPromptSettingAsync(GetRestockPromptSettingResponse getRestockPromptSettingResponse, final ApiCallback<GetRestockPromptSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateRestockPromptSettingValidateBeforeCall(getRestockPromptSettingResponse, _callback);
+        Type localVarReturnType = new TypeToken<GetRestockPromptSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateRestockPromptSettingRequest {
+        private final GetRestockPromptSettingResponse getRestockPromptSettingResponse;
+
+        private APIupdateRestockPromptSettingRequest(GetRestockPromptSettingResponse getRestockPromptSettingResponse) {
+            this.getRestockPromptSettingResponse = getRestockPromptSettingResponse;
+        }
+
+        /**
+         * Build call for updateRestockPromptSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateRestockPromptSettingCall(getRestockPromptSettingResponse, _callback);
+        }
+
+        /**
+         * Execute updateRestockPromptSetting request
+         * @return GetRestockPromptSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetRestockPromptSettingResponse execute() throws ApiException {
+            ApiResponse<GetRestockPromptSettingResponse> localVarResp = updateRestockPromptSettingWithHttpInfo(getRestockPromptSettingResponse);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateRestockPromptSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetRestockPromptSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetRestockPromptSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateRestockPromptSettingWithHttpInfo(getRestockPromptSettingResponse);
+        }
+
+        /**
+         * Execute updateRestockPromptSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetRestockPromptSettingResponse> _callback) throws ApiException {
+            return updateRestockPromptSettingAsync(getRestockPromptSettingResponse, _callback);
+        }
+    }
+
     /**
-     * Turn automatic republish of restocked items on or off. (asynchronously)
+     * Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
      * 
      * @param getRestockPromptSettingResponse  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateRestockPromptSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -808,12 +1018,10 @@ public class RestockPromptsApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call updateRestockPromptSettingAsync(GetRestockPromptSettingResponse getRestockPromptSettingResponse, final ApiCallback<GetRestockPromptSettingResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateRestockPromptSettingValidateBeforeCall(getRestockPromptSettingResponse, _callback);
-        Type localVarReturnType = new TypeToken<GetRestockPromptSettingResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    @Deprecated
+    public APIupdateRestockPromptSettingRequest updateRestockPromptSetting(GetRestockPromptSettingResponse getRestockPromptSettingResponse) {
+        return new APIupdateRestockPromptSettingRequest(getRestockPromptSettingResponse);
     }
 }

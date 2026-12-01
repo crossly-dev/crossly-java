@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,7 +35,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateBrandingEventCancelResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateBrandingEventCancelResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -57,10 +57,6 @@ public class CreateBrandingEventCancelResponseData {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  private String title;
-
   public static final String SERIALIZED_NAME_SLUG = "slug";
   @SerializedName(SERIALIZED_NAME_SLUG)
   private String slug;
@@ -68,6 +64,18 @@ public class CreateBrandingEventCancelResponseData {
   public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
   private String storefrontId;
+
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  private String kind;
+
+  public static final String SERIALIZED_NAME_CAPACITY = "capacity";
+  @SerializedName(SERIALIZED_NAME_CAPACITY)
+  private BigDecimal capacity;
+
+  public static final String SERIALIZED_NAME_TITLE = "title";
+  @SerializedName(SERIALIZED_NAME_TITLE)
+  private String title;
 
   public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
   @SerializedName(SERIALIZED_NAME_ENDS_AT)
@@ -77,17 +85,17 @@ public class CreateBrandingEventCancelResponseData {
   @SerializedName(SERIALIZED_NAME_CANCELLED_AT)
   private OffsetDateTime cancelledAt;
 
-  public static final String SERIALIZED_NAME_KIND = "kind";
-  @SerializedName(SERIALIZED_NAME_KIND)
-  private String kind;
+  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
+  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
+  private String sellerUserId;
+
+  public static final String SERIALIZED_NAME_SERIES_ID = "seriesId";
+  @SerializedName(SERIALIZED_NAME_SERIES_ID)
+  private String seriesId;
 
   public static final String SERIALIZED_NAME_CONFIG = "config";
   @SerializedName(SERIALIZED_NAME_CONFIG)
   private Map<String, Object> config = new HashMap<String, Object>();
-
-  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
-  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
-  private String sellerUserId;
 
   public static final String SERIALIZED_NAME_COVER_IMAGE_URL = "coverImageUrl";
   @SerializedName(SERIALIZED_NAME_COVER_IMAGE_URL)
@@ -101,6 +109,10 @@ public class CreateBrandingEventCancelResponseData {
   @SerializedName(SERIALIZED_NAME_STARTS_AT)
   private OffsetDateTime startsAt;
 
+  public static final String SERIALIZED_NAME_LISTING_IDS = "listingIds";
+  @SerializedName(SERIALIZED_NAME_LISTING_IDS)
+  private List<String> listingIds = new ArrayList<String>();
+
   public static final String SERIALIZED_NAME_LIVE_STREAM_ID = "liveStreamId";
   @SerializedName(SERIALIZED_NAME_LIVE_STREAM_ID)
   private String liveStreamId;
@@ -108,10 +120,6 @@ public class CreateBrandingEventCancelResponseData {
   public static final String SERIALIZED_NAME_TIMEZONE = "timezone";
   @SerializedName(SERIALIZED_NAME_TIMEZONE)
   private String timezone;
-
-  public static final String SERIALIZED_NAME_LISTING_IDS = "listingIds";
-  @SerializedName(SERIALIZED_NAME_LISTING_IDS)
-  private List<String> listingIds = new ArrayList<String>();
 
   public static final String SERIALIZED_NAME_NOTIFIED_AT = "notifiedAt";
   @SerializedName(SERIALIZED_NAME_NOTIFIED_AT)
@@ -124,14 +132,6 @@ public class CreateBrandingEventCancelResponseData {
   public static final String SERIALIZED_NAME_CANCEL_REASON = "cancelReason";
   @SerializedName(SERIALIZED_NAME_CANCEL_REASON)
   private String cancelReason;
-
-  public static final String SERIALIZED_NAME_SERIES_ID = "seriesId";
-  @SerializedName(SERIALIZED_NAME_SERIES_ID)
-  private String seriesId;
-
-  public static final String SERIALIZED_NAME_CAPACITY = "capacity";
-  @SerializedName(SERIALIZED_NAME_CAPACITY)
-  private BigDecimal capacity;
 
   public static final String SERIALIZED_NAME_LOCATION_TYPE = "locationType";
   @SerializedName(SERIALIZED_NAME_LOCATION_TYPE)
@@ -303,29 +303,6 @@ public class CreateBrandingEventCancelResponseData {
   }
 
 
-  public CreateBrandingEventCancelResponseData title(String title) {
-    
-    this.title = title;
-    return this;
-  }
-
-   /**
-   * Get title
-   * @return title
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getTitle() {
-    return title;
-  }
-
-
-  public void setTitle(String title) {
-    this.title = title;
-  }
-
-
   public CreateBrandingEventCancelResponseData slug(String slug) {
     
     this.slug = slug;
@@ -369,6 +346,75 @@ public class CreateBrandingEventCancelResponseData {
 
   public void setStorefrontId(String storefrontId) {
     this.storefrontId = storefrontId;
+  }
+
+
+  public CreateBrandingEventCancelResponseData kind(String kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getKind() {
+    return kind;
+  }
+
+
+  public void setKind(String kind) {
+    this.kind = kind;
+  }
+
+
+  public CreateBrandingEventCancelResponseData capacity(BigDecimal capacity) {
+    
+    this.capacity = capacity;
+    return this;
+  }
+
+   /**
+   * Get capacity
+   * @return capacity
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getCapacity() {
+    return capacity;
+  }
+
+
+  public void setCapacity(BigDecimal capacity) {
+    this.capacity = capacity;
+  }
+
+
+  public CreateBrandingEventCancelResponseData title(String title) {
+    
+    this.title = title;
+    return this;
+  }
+
+   /**
+   * Get title
+   * @return title
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getTitle() {
+    return title;
+  }
+
+
+  public void setTitle(String title) {
+    this.title = title;
   }
 
 
@@ -418,26 +464,49 @@ public class CreateBrandingEventCancelResponseData {
   }
 
 
-  public CreateBrandingEventCancelResponseData kind(String kind) {
+  public CreateBrandingEventCancelResponseData sellerUserId(String sellerUserId) {
     
-    this.kind = kind;
+    this.sellerUserId = sellerUserId;
     return this;
   }
 
    /**
-   * Get kind
-   * @return kind
+   * Get sellerUserId
+   * @return sellerUserId
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getKind() {
-    return kind;
+  public String getSellerUserId() {
+    return sellerUserId;
   }
 
 
-  public void setKind(String kind) {
-    this.kind = kind;
+  public void setSellerUserId(String sellerUserId) {
+    this.sellerUserId = sellerUserId;
+  }
+
+
+  public CreateBrandingEventCancelResponseData seriesId(String seriesId) {
+    
+    this.seriesId = seriesId;
+    return this;
+  }
+
+   /**
+   * Get seriesId
+   * @return seriesId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getSeriesId() {
+    return seriesId;
+  }
+
+
+  public void setSeriesId(String seriesId) {
+    this.seriesId = seriesId;
   }
 
 
@@ -466,29 +535,6 @@ public class CreateBrandingEventCancelResponseData {
 
   public void setConfig(Map<String, Object> config) {
     this.config = config;
-  }
-
-
-  public CreateBrandingEventCancelResponseData sellerUserId(String sellerUserId) {
-    
-    this.sellerUserId = sellerUserId;
-    return this;
-  }
-
-   /**
-   * Get sellerUserId
-   * @return sellerUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getSellerUserId() {
-    return sellerUserId;
-  }
-
-
-  public void setSellerUserId(String sellerUserId) {
-    this.sellerUserId = sellerUserId;
   }
 
 
@@ -561,6 +607,34 @@ public class CreateBrandingEventCancelResponseData {
   }
 
 
+  public CreateBrandingEventCancelResponseData listingIds(List<String> listingIds) {
+    
+    this.listingIds = listingIds;
+    return this;
+  }
+
+  public CreateBrandingEventCancelResponseData addListingIdsItem(String listingIdsItem) {
+    this.listingIds.add(listingIdsItem);
+    return this;
+  }
+
+   /**
+   * Get listingIds
+   * @return listingIds
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public List<String> getListingIds() {
+    return listingIds;
+  }
+
+
+  public void setListingIds(List<String> listingIds) {
+    this.listingIds = listingIds;
+  }
+
+
   public CreateBrandingEventCancelResponseData liveStreamId(String liveStreamId) {
     
     this.liveStreamId = liveStreamId;
@@ -604,34 +678,6 @@ public class CreateBrandingEventCancelResponseData {
 
   public void setTimezone(String timezone) {
     this.timezone = timezone;
-  }
-
-
-  public CreateBrandingEventCancelResponseData listingIds(List<String> listingIds) {
-    
-    this.listingIds = listingIds;
-    return this;
-  }
-
-  public CreateBrandingEventCancelResponseData addListingIdsItem(String listingIdsItem) {
-    this.listingIds.add(listingIdsItem);
-    return this;
-  }
-
-   /**
-   * Get listingIds
-   * @return listingIds
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public List<String> getListingIds() {
-    return listingIds;
-  }
-
-
-  public void setListingIds(List<String> listingIds) {
-    this.listingIds = listingIds;
   }
 
 
@@ -701,52 +747,6 @@ public class CreateBrandingEventCancelResponseData {
 
   public void setCancelReason(String cancelReason) {
     this.cancelReason = cancelReason;
-  }
-
-
-  public CreateBrandingEventCancelResponseData seriesId(String seriesId) {
-    
-    this.seriesId = seriesId;
-    return this;
-  }
-
-   /**
-   * Get seriesId
-   * @return seriesId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getSeriesId() {
-    return seriesId;
-  }
-
-
-  public void setSeriesId(String seriesId) {
-    this.seriesId = seriesId;
-  }
-
-
-  public CreateBrandingEventCancelResponseData capacity(BigDecimal capacity) {
-    
-    this.capacity = capacity;
-    return this;
-  }
-
-   /**
-   * Get capacity
-   * @return capacity
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public BigDecimal getCapacity() {
-    return capacity;
-  }
-
-
-  public void setCapacity(BigDecimal capacity) {
-    this.capacity = capacity;
   }
 
 
@@ -1089,25 +1089,25 @@ public class CreateBrandingEventCancelResponseData {
         Objects.equals(this.updatedAt, createBrandingEventCancelResponseData.updatedAt) &&
         Objects.equals(this.description, createBrandingEventCancelResponseData.description) &&
         Objects.equals(this.status, createBrandingEventCancelResponseData.status) &&
-        Objects.equals(this.title, createBrandingEventCancelResponseData.title) &&
         Objects.equals(this.slug, createBrandingEventCancelResponseData.slug) &&
         Objects.equals(this.storefrontId, createBrandingEventCancelResponseData.storefrontId) &&
+        Objects.equals(this.kind, createBrandingEventCancelResponseData.kind) &&
+        Objects.equals(this.capacity, createBrandingEventCancelResponseData.capacity) &&
+        Objects.equals(this.title, createBrandingEventCancelResponseData.title) &&
         Objects.equals(this.endsAt, createBrandingEventCancelResponseData.endsAt) &&
         Objects.equals(this.cancelledAt, createBrandingEventCancelResponseData.cancelledAt) &&
-        Objects.equals(this.kind, createBrandingEventCancelResponseData.kind) &&
-        Objects.equals(this.config, createBrandingEventCancelResponseData.config) &&
         Objects.equals(this.sellerUserId, createBrandingEventCancelResponseData.sellerUserId) &&
+        Objects.equals(this.seriesId, createBrandingEventCancelResponseData.seriesId) &&
+        Objects.equals(this.config, createBrandingEventCancelResponseData.config) &&
         Objects.equals(this.coverImageUrl, createBrandingEventCancelResponseData.coverImageUrl) &&
         Objects.equals(this.viewCount, createBrandingEventCancelResponseData.viewCount) &&
         Objects.equals(this.startsAt, createBrandingEventCancelResponseData.startsAt) &&
+        Objects.equals(this.listingIds, createBrandingEventCancelResponseData.listingIds) &&
         Objects.equals(this.liveStreamId, createBrandingEventCancelResponseData.liveStreamId) &&
         Objects.equals(this.timezone, createBrandingEventCancelResponseData.timezone) &&
-        Objects.equals(this.listingIds, createBrandingEventCancelResponseData.listingIds) &&
         Objects.equals(this.notifiedAt, createBrandingEventCancelResponseData.notifiedAt) &&
         Objects.equals(this.discountCodeId, createBrandingEventCancelResponseData.discountCodeId) &&
         Objects.equals(this.cancelReason, createBrandingEventCancelResponseData.cancelReason) &&
-        Objects.equals(this.seriesId, createBrandingEventCancelResponseData.seriesId) &&
-        Objects.equals(this.capacity, createBrandingEventCancelResponseData.capacity) &&
         Objects.equals(this.locationType, createBrandingEventCancelResponseData.locationType) &&
         Objects.equals(this.locationText, createBrandingEventCancelResponseData.locationText) &&
         Objects.equals(this.locationUrl, createBrandingEventCancelResponseData.locationUrl) &&
@@ -1129,7 +1129,7 @@ public class CreateBrandingEventCancelResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, description, status, title, slug, storefrontId, endsAt, cancelledAt, kind, config, sellerUserId, coverImageUrl, viewCount, startsAt, liveStreamId, timezone, listingIds, notifiedAt, discountCodeId, cancelReason, seriesId, capacity, locationType, locationText, locationUrl, rsvpEnabled, featureOnStorefront, notifyFollowers, recurrence, cohostUserIds, ticketingEnabled, checkInEnabled, worldConfig, worldRef, remindersSent);
+    return Objects.hash(id, createdAt, updatedAt, description, status, slug, storefrontId, kind, capacity, title, endsAt, cancelledAt, sellerUserId, seriesId, config, coverImageUrl, viewCount, startsAt, listingIds, liveStreamId, timezone, notifiedAt, discountCodeId, cancelReason, locationType, locationText, locationUrl, rsvpEnabled, featureOnStorefront, notifyFollowers, recurrence, cohostUserIds, ticketingEnabled, checkInEnabled, worldConfig, worldRef, remindersSent);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1148,25 +1148,25 @@ public class CreateBrandingEventCancelResponseData {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    capacity: ").append(toIndentedString(capacity)).append("\n");
+    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
     sb.append("    cancelledAt: ").append(toIndentedString(cancelledAt)).append("\n");
-    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
-    sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    seriesId: ").append(toIndentedString(seriesId)).append("\n");
+    sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    coverImageUrl: ").append(toIndentedString(coverImageUrl)).append("\n");
     sb.append("    viewCount: ").append(toIndentedString(viewCount)).append("\n");
     sb.append("    startsAt: ").append(toIndentedString(startsAt)).append("\n");
+    sb.append("    listingIds: ").append(toIndentedString(listingIds)).append("\n");
     sb.append("    liveStreamId: ").append(toIndentedString(liveStreamId)).append("\n");
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
-    sb.append("    listingIds: ").append(toIndentedString(listingIds)).append("\n");
     sb.append("    notifiedAt: ").append(toIndentedString(notifiedAt)).append("\n");
     sb.append("    discountCodeId: ").append(toIndentedString(discountCodeId)).append("\n");
     sb.append("    cancelReason: ").append(toIndentedString(cancelReason)).append("\n");
-    sb.append("    seriesId: ").append(toIndentedString(seriesId)).append("\n");
-    sb.append("    capacity: ").append(toIndentedString(capacity)).append("\n");
     sb.append("    locationType: ").append(toIndentedString(locationType)).append("\n");
     sb.append("    locationText: ").append(toIndentedString(locationText)).append("\n");
     sb.append("    locationUrl: ").append(toIndentedString(locationUrl)).append("\n");

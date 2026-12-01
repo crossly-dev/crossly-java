@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,7 +35,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListWholesaleFreightRequestsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWholesaleFreightRequestsItem {
   public static final String SERIALIZED_NAME_BUYER_NAME = "buyerName";
   @SerializedName(SERIALIZED_NAME_BUYER_NAME)
@@ -57,21 +57,21 @@ public class ListWholesaleFreightRequestsItem {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
-  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
-  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
-  private String buyerUserId;
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
 
   public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
 
-  public static final String SERIALIZED_NAME_NOTE = "note";
-  @SerializedName(SERIALIZED_NAME_NOTE)
-  private String note;
-
   public static final String SERIALIZED_NAME_LINES = "lines";
   @SerializedName(SERIALIZED_NAME_LINES)
   private List<CreateWholesaleFreightRequestAnswerResponseDataLines> lines = new ArrayList<CreateWholesaleFreightRequestAnswerResponseDataLines>();
+
+  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
+  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
+  private String buyerUserId;
 
   public static final String SERIALIZED_NAME_SHIP_TO = "shipTo";
   @SerializedName(SERIALIZED_NAME_SHIP_TO)
@@ -207,26 +207,26 @@ public class ListWholesaleFreightRequestsItem {
   }
 
 
-  public ListWholesaleFreightRequestsItem buyerUserId(String buyerUserId) {
+  public ListWholesaleFreightRequestsItem note(String note) {
     
-    this.buyerUserId = buyerUserId;
+    this.note = note;
     return this;
   }
 
    /**
-   * Get buyerUserId
-   * @return buyerUserId
+   * Get note
+   * @return note
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
-  public String getBuyerUserId() {
-    return buyerUserId;
+  public String getNote() {
+    return note;
   }
 
 
-  public void setBuyerUserId(String buyerUserId) {
-    this.buyerUserId = buyerUserId;
+  public void setNote(String note) {
+    this.note = note;
   }
 
 
@@ -250,29 +250,6 @@ public class ListWholesaleFreightRequestsItem {
 
   public void setSellerUserId(String sellerUserId) {
     this.sellerUserId = sellerUserId;
-  }
-
-
-  public ListWholesaleFreightRequestsItem note(String note) {
-    
-    this.note = note;
-    return this;
-  }
-
-   /**
-   * Get note
-   * @return note
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getNote() {
-    return note;
-  }
-
-
-  public void setNote(String note) {
-    this.note = note;
   }
 
 
@@ -301,6 +278,29 @@ public class ListWholesaleFreightRequestsItem {
 
   public void setLines(List<CreateWholesaleFreightRequestAnswerResponseDataLines> lines) {
     this.lines = lines;
+  }
+
+
+  public ListWholesaleFreightRequestsItem buyerUserId(String buyerUserId) {
+    
+    this.buyerUserId = buyerUserId;
+    return this;
+  }
+
+   /**
+   * Get buyerUserId
+   * @return buyerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getBuyerUserId() {
+    return buyerUserId;
+  }
+
+
+  public void setBuyerUserId(String buyerUserId) {
+    this.buyerUserId = buyerUserId;
   }
 
 
@@ -418,10 +418,10 @@ public class ListWholesaleFreightRequestsItem {
         Objects.equals(this.createdAt, listWholesaleFreightRequestsItem.createdAt) &&
         Objects.equals(this.updatedAt, listWholesaleFreightRequestsItem.updatedAt) &&
         Objects.equals(this.status, listWholesaleFreightRequestsItem.status) &&
-        Objects.equals(this.buyerUserId, listWholesaleFreightRequestsItem.buyerUserId) &&
-        Objects.equals(this.sellerUserId, listWholesaleFreightRequestsItem.sellerUserId) &&
         Objects.equals(this.note, listWholesaleFreightRequestsItem.note) &&
+        Objects.equals(this.sellerUserId, listWholesaleFreightRequestsItem.sellerUserId) &&
         Objects.equals(this.lines, listWholesaleFreightRequestsItem.lines) &&
+        Objects.equals(this.buyerUserId, listWholesaleFreightRequestsItem.buyerUserId) &&
         Objects.equals(this.shipTo, listWholesaleFreightRequestsItem.shipTo) &&
         Objects.equals(this.sellerNote, listWholesaleFreightRequestsItem.sellerNote) &&
         Objects.equals(this.quotedCents, listWholesaleFreightRequestsItem.quotedCents) &&
@@ -434,7 +434,7 @@ public class ListWholesaleFreightRequestsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(buyerName, id, createdAt, updatedAt, status, buyerUserId, sellerUserId, note, lines, shipTo, sellerNote, quotedCents, weightLbs);
+    return Objects.hash(buyerName, id, createdAt, updatedAt, status, note, sellerUserId, lines, buyerUserId, shipTo, sellerNote, quotedCents, weightLbs);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -453,10 +453,10 @@ public class ListWholesaleFreightRequestsItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    lines: ").append(toIndentedString(lines)).append("\n");
+    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
     sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     sb.append("    sellerNote: ").append(toIndentedString(sellerNote)).append("\n");
     sb.append("    quotedCents: ").append(toIndentedString(quotedCents)).append("\n");

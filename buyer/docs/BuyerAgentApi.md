@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerAgentSession"></a>
 # **createBuyerAgentSession**
-> CreateBuyerAgentSessionResponse createBuyerAgentSession()
+> CreateBuyerAgentSessionResponse createBuyerAgentSession().execute();
 
 Start a shopping agent conversation.
 
@@ -40,7 +40,8 @@ public class Example {
 
     BuyerAgentApi apiInstance = new BuyerAgentApi(defaultClient);
     try {
-      CreateBuyerAgentSessionResponse result = apiInstance.createBuyerAgentSession();
+      CreateBuyerAgentSessionResponse result = apiInstance.createBuyerAgentSession()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerAgentApi#createBuyerAgentSession");
@@ -82,7 +83,7 @@ This endpoint does not need any parameter.
 
 <a name="createBuyerAgentSessionAct"></a>
 # **createBuyerAgentSessionAct**
-> CreateBuyerAgentSessionActResponse createBuyerAgentSessionAct(id)
+> CreateBuyerAgentSessionActResponse createBuyerAgentSessionAct(id, createBuyerAgentSessionActRequest).execute();
 
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
 
@@ -107,8 +108,10 @@ public class Example {
 
     BuyerAgentApi apiInstance = new BuyerAgentApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest = new CreateBuyerAgentSessionActRequest(); // CreateBuyerAgentSessionActRequest | 
     try {
-      CreateBuyerAgentSessionActResponse result = apiInstance.createBuyerAgentSessionAct(id);
+      CreateBuyerAgentSessionActResponse result = apiInstance.createBuyerAgentSessionAct(id, createBuyerAgentSessionActRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerAgentApi#createBuyerAgentSessionAct");
@@ -126,6 +129,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createBuyerAgentSessionActRequest** | **CreateBuyerAgentSessionActRequest**|  |
 
 ### Return type
 
@@ -137,7 +141,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -153,7 +157,7 @@ Name | Type | Description  | Notes
 
 <a name="createBuyerAgentSessionReact"></a>
 # **createBuyerAgentSessionReact**
-> DeleteBuyerAgentSessionResponse createBuyerAgentSessionReact(id)
+> DeleteBuyerAgentSessionResponse createBuyerAgentSessionReact(id, createBuyerAgentSessionReactRequest).execute();
 
 Like or dislike an option; the next search leans toward likes and drops dislikes.
 
@@ -178,8 +182,10 @@ public class Example {
 
     BuyerAgentApi apiInstance = new BuyerAgentApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest = new CreateBuyerAgentSessionReactRequest(); // CreateBuyerAgentSessionReactRequest | 
     try {
-      DeleteBuyerAgentSessionResponse result = apiInstance.createBuyerAgentSessionReact(id);
+      DeleteBuyerAgentSessionResponse result = apiInstance.createBuyerAgentSessionReact(id, createBuyerAgentSessionReactRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerAgentApi#createBuyerAgentSessionReact");
@@ -197,6 +203,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createBuyerAgentSessionReactRequest** | **CreateBuyerAgentSessionReactRequest**|  |
 
 ### Return type
 
@@ -208,7 +215,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -224,7 +231,7 @@ Name | Type | Description  | Notes
 
 <a name="createBuyerAgentSessionTurn"></a>
 # **createBuyerAgentSessionTurn**
-> CreateBuyerAgentSessionTurnResponse createBuyerAgentSessionTurn(id)
+> CreateBuyerAgentSessionTurnResponse createBuyerAgentSessionTurn(id, createBuyerAgentSessionTurnRequest).execute();
 
 Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
 
@@ -249,8 +256,10 @@ public class Example {
 
     BuyerAgentApi apiInstance = new BuyerAgentApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest = new CreateBuyerAgentSessionTurnRequest(); // CreateBuyerAgentSessionTurnRequest | 
     try {
-      CreateBuyerAgentSessionTurnResponse result = apiInstance.createBuyerAgentSessionTurn(id);
+      CreateBuyerAgentSessionTurnResponse result = apiInstance.createBuyerAgentSessionTurn(id, createBuyerAgentSessionTurnRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerAgentApi#createBuyerAgentSessionTurn");
@@ -268,6 +277,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createBuyerAgentSessionTurnRequest** | **CreateBuyerAgentSessionTurnRequest**|  |
 
 ### Return type
 
@@ -279,7 +289,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -295,7 +305,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteBuyerAgentSession"></a>
 # **deleteBuyerAgentSession**
-> DeleteBuyerAgentSessionResponse deleteBuyerAgentSession(id)
+> DeleteBuyerAgentSessionResponse deleteBuyerAgentSession(id).execute();
 
 Delete a conversation.
 
@@ -321,7 +331,8 @@ public class Example {
     BuyerAgentApi apiInstance = new BuyerAgentApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteBuyerAgentSessionResponse result = apiInstance.deleteBuyerAgentSession(id);
+      DeleteBuyerAgentSessionResponse result = apiInstance.deleteBuyerAgentSession(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerAgentApi#deleteBuyerAgentSession");
@@ -366,7 +377,7 @@ Name | Type | Description  | Notes
 
 <a name="getBuyerAgentSession"></a>
 # **getBuyerAgentSession**
-> GetBuyerAgentSessionResponse getBuyerAgentSession(id)
+> GetBuyerAgentSessionResponse getBuyerAgentSession(id).execute();
 
 A conversation: its brief and turns, with each turn’s options re-read live.
 
@@ -392,7 +403,8 @@ public class Example {
     BuyerAgentApi apiInstance = new BuyerAgentApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetBuyerAgentSessionResponse result = apiInstance.getBuyerAgentSession(id);
+      GetBuyerAgentSessionResponse result = apiInstance.getBuyerAgentSession(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerAgentApi#getBuyerAgentSession");
@@ -437,7 +449,7 @@ Name | Type | Description  | Notes
 
 <a name="listBuyerAgentSessions"></a>
 # **listBuyerAgentSessions**
-> ListBuyerAgentSessionsResponse listBuyerAgentSessions()
+> ListBuyerAgentSessionsResponse listBuyerAgentSessions().execute();
 
 Your shopping agent conversations, newest first.
 
@@ -462,7 +474,8 @@ public class Example {
 
     BuyerAgentApi apiInstance = new BuyerAgentApi(defaultClient);
     try {
-      ListBuyerAgentSessionsResponse result = apiInstance.listBuyerAgentSessions();
+      ListBuyerAgentSessionsResponse result = apiInstance.listBuyerAgentSessions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerAgentApi#listBuyerAgentSessions");

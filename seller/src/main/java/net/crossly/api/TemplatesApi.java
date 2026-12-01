@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,9 +27,12 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.me.CreateMeTemplateApplyBulkRequest;
+import net.crossly.model.me.CreateMeTemplateApplyBulkResponse;
 import net.crossly.model.me.CreateMeTemplateImportResponse;
+import net.crossly.model.me.CreateMeTemplateRenderRequest;
 import net.crossly.model.me.CreateMeTemplateRenderResponse;
-import net.crossly.model.me.CreateMeTemplateShareResponse;
+import net.crossly.model.me.CreateMeTemplateRequest;
 import net.crossly.model.common.Error;
 import net.crossly.model.me.GetMeTemplateSuggestResponse;
 import net.crossly.model.publics.GetPublicTemplateResponse;
@@ -37,6 +40,7 @@ import net.crossly.model.me.ListMeTemplatesItem;
 import net.crossly.model.me.ListMeTemplatesResponse;
 import net.crossly.model.common.OkResponse;
 import net.crossly.model.common.SuccessResponse;
+import net.crossly.model.common.TokenObject;
 import java.util.UUID;
 
 import java.lang.reflect.Type;
@@ -82,24 +86,7 @@ public class TemplatesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createMeTemplate
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMeTemplateCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMeTemplateCall(CreateMeTemplateRequest createMeTemplateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -114,7 +101,7 @@ public class TemplatesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMeTemplateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/me/templates";
@@ -134,7 +121,7 @@ public class TemplatesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -146,89 +133,130 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMeTemplateValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMeTemplateValidateBeforeCall(CreateMeTemplateRequest createMeTemplateRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createMeTemplateRequest' is set
+        if (createMeTemplateRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMeTemplateRequest' when calling createMeTemplate(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createMeTemplateCall(_callback);
+        okhttp3.Call localVarCall = createMeTemplateCall(createMeTemplateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a template.
-     * 
-     * @return ListMeTemplatesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMeTemplatesItem createMeTemplate() throws ApiException {
-        ApiResponse<ListMeTemplatesItem> localVarResp = createMeTemplateWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a template.
-     * 
-     * @return ApiResponse&lt;ListMeTemplatesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMeTemplatesItem> createMeTemplateWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createMeTemplateValidateBeforeCall(null);
+    private ApiResponse<ListMeTemplatesItem> createMeTemplateWithHttpInfo(CreateMeTemplateRequest createMeTemplateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMeTemplateValidateBeforeCall(createMeTemplateRequest, null);
         Type localVarReturnType = new TypeToken<ListMeTemplatesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a template. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMeTemplateAsync(final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
+    private okhttp3.Call createMeTemplateAsync(CreateMeTemplateRequest createMeTemplateRequest, final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMeTemplateValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createMeTemplateValidateBeforeCall(createMeTemplateRequest, _callback);
         Type localVarReturnType = new TypeToken<ListMeTemplatesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMeTemplateRequest {
+        private final CreateMeTemplateRequest createMeTemplateRequest;
+
+        private APIcreateMeTemplateRequest(CreateMeTemplateRequest createMeTemplateRequest) {
+            this.createMeTemplateRequest = createMeTemplateRequest;
+        }
+
+        /**
+         * Build call for createMeTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMeTemplateCall(createMeTemplateRequest, _callback);
+        }
+
+        /**
+         * Execute createMeTemplate request
+         * @return ListMeTemplatesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMeTemplatesItem execute() throws ApiException {
+            ApiResponse<ListMeTemplatesItem> localVarResp = createMeTemplateWithHttpInfo(createMeTemplateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMeTemplate request with HTTP info returned
+         * @return ApiResponse&lt;ListMeTemplatesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMeTemplatesItem> executeWithHttpInfo() throws ApiException {
+            return createMeTemplateWithHttpInfo(createMeTemplateRequest);
+        }
+
+        /**
+         * Execute createMeTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
+            return createMeTemplateAsync(createMeTemplateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createMeTemplateImport
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a template.
+     * 
+     * @param createMeTemplateRequest  (required)
+     * @return APIcreateMeTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -241,7 +269,208 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMeTemplateImportCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateMeTemplateRequest createMeTemplate(CreateMeTemplateRequest createMeTemplateRequest) {
+        return new APIcreateMeTemplateRequest(createMeTemplateRequest);
+    }
+    private okhttp3.Call createMeTemplateApplyBulkCall(UUID id, CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createMeTemplateApplyBulkRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/me/templates/{id}/apply-bulk"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMeTemplateApplyBulkValidateBeforeCall(UUID id, CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createMeTemplateApplyBulk(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createMeTemplateApplyBulkCall(id, createMeTemplateApplyBulkRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateMeTemplateApplyBulkResponse> createMeTemplateApplyBulkWithHttpInfo(UUID id, CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMeTemplateApplyBulkValidateBeforeCall(id, createMeTemplateApplyBulkRequest, null);
+        Type localVarReturnType = new TypeToken<CreateMeTemplateApplyBulkResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createMeTemplateApplyBulkAsync(UUID id, CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest, final ApiCallback<CreateMeTemplateApplyBulkResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMeTemplateApplyBulkValidateBeforeCall(id, createMeTemplateApplyBulkRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateMeTemplateApplyBulkResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateMeTemplateApplyBulkRequest {
+        private final UUID id;
+        private CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest;
+
+        private APIcreateMeTemplateApplyBulkRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createMeTemplateApplyBulkRequest
+         * @param createMeTemplateApplyBulkRequest  (optional)
+         * @return APIcreateMeTemplateApplyBulkRequest
+         */
+        public APIcreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest(CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest) {
+            this.createMeTemplateApplyBulkRequest = createMeTemplateApplyBulkRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createMeTemplateApplyBulk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMeTemplateApplyBulkCall(id, createMeTemplateApplyBulkRequest, _callback);
+        }
+
+        /**
+         * Execute createMeTemplateApplyBulk request
+         * @return CreateMeTemplateApplyBulkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMeTemplateApplyBulkResponse execute() throws ApiException {
+            ApiResponse<CreateMeTemplateApplyBulkResponse> localVarResp = createMeTemplateApplyBulkWithHttpInfo(id, createMeTemplateApplyBulkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMeTemplateApplyBulk request with HTTP info returned
+         * @return ApiResponse&lt;CreateMeTemplateApplyBulkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMeTemplateApplyBulkResponse> executeWithHttpInfo() throws ApiException {
+            return createMeTemplateApplyBulkWithHttpInfo(id, createMeTemplateApplyBulkRequest);
+        }
+
+        /**
+         * Execute createMeTemplateApplyBulk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMeTemplateApplyBulkResponse> _callback) throws ApiException {
+            return createMeTemplateApplyBulkAsync(id, createMeTemplateApplyBulkRequest, _callback);
+        }
+    }
+
+    /**
+     * Apply a template to many listings.
+     * Writes the template into each listing in &#x60;ids&#x60; (up to 500, the caller&#39;s own). &#x60;mode&#x60; fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (&#x60;bulkJobId&#x60;); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+     * @param id  (required)
+     * @return APIcreateMeTemplateApplyBulkRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateMeTemplateApplyBulkRequest createMeTemplateApplyBulk(UUID id) {
+        return new APIcreateMeTemplateApplyBulkRequest(id);
+    }
+    private okhttp3.Call createMeTemplateImportCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -296,82 +525,114 @@ public class TemplatesApi {
 
     }
 
-    /**
-     * Bulk-create templates from an exported payload.
-     * Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else&#39;s export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
-     * @return CreateMeTemplateImportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMeTemplateImportResponse createMeTemplateImport() throws ApiException {
-        ApiResponse<CreateMeTemplateImportResponse> localVarResp = createMeTemplateImportWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Bulk-create templates from an exported payload.
-     * Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else&#39;s export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
-     * @return ApiResponse&lt;CreateMeTemplateImportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMeTemplateImportResponse> createMeTemplateImportWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateMeTemplateImportResponse> createMeTemplateImportWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createMeTemplateImportValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateMeTemplateImportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Bulk-create templates from an exported payload. (asynchronously)
-     * Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else&#39;s export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMeTemplateImportAsync(final ApiCallback<CreateMeTemplateImportResponse> _callback) throws ApiException {
+    private okhttp3.Call createMeTemplateImportAsync(final ApiCallback<CreateMeTemplateImportResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createMeTemplateImportValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateMeTemplateImportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMeTemplateImportRequest {
+
+        private APIcreateMeTemplateImportRequest() {
+        }
+
+        /**
+         * Build call for createMeTemplateImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMeTemplateImportCall(_callback);
+        }
+
+        /**
+         * Execute createMeTemplateImport request
+         * @return CreateMeTemplateImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMeTemplateImportResponse execute() throws ApiException {
+            ApiResponse<CreateMeTemplateImportResponse> localVarResp = createMeTemplateImportWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMeTemplateImport request with HTTP info returned
+         * @return ApiResponse&lt;CreateMeTemplateImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMeTemplateImportResponse> executeWithHttpInfo() throws ApiException {
+            return createMeTemplateImportWithHttpInfo();
+        }
+
+        /**
+         * Execute createMeTemplateImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMeTemplateImportResponse> _callback) throws ApiException {
+            return createMeTemplateImportAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createMeTemplateRender
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Bulk-create templates from an exported payload.
+     * Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else&#39;s export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
+     * @return APIcreateMeTemplateImportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -384,7 +645,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMeTemplateRenderCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateMeTemplateImportRequest createMeTemplateImport() {
+        return new APIcreateMeTemplateImportRequest();
+    }
+    private okhttp3.Call createMeTemplateRenderCall(UUID id, CreateMeTemplateRenderRequest createMeTemplateRenderRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -399,7 +663,7 @@ public class TemplatesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMeTemplateRenderRequest;
 
         // create path and map variables
         String localVarPath = "/v1/me/templates/{id}/render"
@@ -420,7 +684,7 @@ public class TemplatesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -432,7 +696,7 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMeTemplateRenderValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMeTemplateRenderValidateBeforeCall(UUID id, CreateMeTemplateRenderRequest createMeTemplateRenderRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -440,90 +704,133 @@ public class TemplatesApi {
         }
         
 
-        okhttp3.Call localVarCall = createMeTemplateRenderCall(id, _callback);
+        okhttp3.Call localVarCall = createMeTemplateRenderCall(id, createMeTemplateRenderRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Render a template&#39;s title + description against a context.
-     * 
-     * @param id  (required)
-     * @return CreateMeTemplateRenderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMeTemplateRenderResponse createMeTemplateRender(UUID id) throws ApiException {
-        ApiResponse<CreateMeTemplateRenderResponse> localVarResp = createMeTemplateRenderWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Render a template&#39;s title + description against a context.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateMeTemplateRenderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMeTemplateRenderResponse> createMeTemplateRenderWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createMeTemplateRenderValidateBeforeCall(id, null);
+    private ApiResponse<CreateMeTemplateRenderResponse> createMeTemplateRenderWithHttpInfo(UUID id, CreateMeTemplateRenderRequest createMeTemplateRenderRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMeTemplateRenderValidateBeforeCall(id, createMeTemplateRenderRequest, null);
         Type localVarReturnType = new TypeToken<CreateMeTemplateRenderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Render a template&#39;s title + description against a context. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMeTemplateRenderAsync(UUID id, final ApiCallback<CreateMeTemplateRenderResponse> _callback) throws ApiException {
+    private okhttp3.Call createMeTemplateRenderAsync(UUID id, CreateMeTemplateRenderRequest createMeTemplateRenderRequest, final ApiCallback<CreateMeTemplateRenderResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMeTemplateRenderValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createMeTemplateRenderValidateBeforeCall(id, createMeTemplateRenderRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateMeTemplateRenderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMeTemplateRenderRequest {
+        private final UUID id;
+        private CreateMeTemplateRenderRequest createMeTemplateRenderRequest;
+
+        private APIcreateMeTemplateRenderRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createMeTemplateRenderRequest
+         * @param createMeTemplateRenderRequest  (optional)
+         * @return APIcreateMeTemplateRenderRequest
+         */
+        public APIcreateMeTemplateRenderRequest createMeTemplateRenderRequest(CreateMeTemplateRenderRequest createMeTemplateRenderRequest) {
+            this.createMeTemplateRenderRequest = createMeTemplateRenderRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createMeTemplateRender
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMeTemplateRenderCall(id, createMeTemplateRenderRequest, _callback);
+        }
+
+        /**
+         * Execute createMeTemplateRender request
+         * @return CreateMeTemplateRenderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMeTemplateRenderResponse execute() throws ApiException {
+            ApiResponse<CreateMeTemplateRenderResponse> localVarResp = createMeTemplateRenderWithHttpInfo(id, createMeTemplateRenderRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMeTemplateRender request with HTTP info returned
+         * @return ApiResponse&lt;CreateMeTemplateRenderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMeTemplateRenderResponse> executeWithHttpInfo() throws ApiException {
+            return createMeTemplateRenderWithHttpInfo(id, createMeTemplateRenderRequest);
+        }
+
+        /**
+         * Execute createMeTemplateRender request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMeTemplateRenderResponse> _callback) throws ApiException {
+            return createMeTemplateRenderAsync(id, createMeTemplateRenderRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createMeTemplateShare
+     * Render a template&#39;s title + description against a context.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateMeTemplateRenderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -536,7 +843,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMeTemplateShareCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateMeTemplateRenderRequest createMeTemplateRender(UUID id) {
+        return new APIcreateMeTemplateRenderRequest(id);
+    }
+    private okhttp3.Call createMeTemplateShareCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -597,85 +907,117 @@ public class TemplatesApi {
 
     }
 
-    /**
-     * Mint or return an existing share token for a template.
-     * 
-     * @param id  (required)
-     * @return CreateMeTemplateShareResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMeTemplateShareResponse createMeTemplateShare(UUID id) throws ApiException {
-        ApiResponse<CreateMeTemplateShareResponse> localVarResp = createMeTemplateShareWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Mint or return an existing share token for a template.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateMeTemplateShareResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMeTemplateShareResponse> createMeTemplateShareWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<TokenObject> createMeTemplateShareWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createMeTemplateShareValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<CreateMeTemplateShareResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<TokenObject>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Mint or return an existing share token for a template. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMeTemplateShareAsync(UUID id, final ApiCallback<CreateMeTemplateShareResponse> _callback) throws ApiException {
+    private okhttp3.Call createMeTemplateShareAsync(UUID id, final ApiCallback<TokenObject> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createMeTemplateShareValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateMeTemplateShareResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<TokenObject>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMeTemplateShareRequest {
+        private final UUID id;
+
+        private APIcreateMeTemplateShareRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createMeTemplateShare
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMeTemplateShareCall(id, _callback);
+        }
+
+        /**
+         * Execute createMeTemplateShare request
+         * @return TokenObject
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public TokenObject execute() throws ApiException {
+            ApiResponse<TokenObject> localVarResp = createMeTemplateShareWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMeTemplateShare request with HTTP info returned
+         * @return ApiResponse&lt;TokenObject&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TokenObject> executeWithHttpInfo() throws ApiException {
+            return createMeTemplateShareWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createMeTemplateShare request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TokenObject> _callback) throws ApiException {
+            return createMeTemplateShareAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteMeTemplate
+     * Mint or return an existing share token for a template.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateMeTemplateShareRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -688,7 +1030,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteMeTemplateCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateMeTemplateShareRequest createMeTemplateShare(UUID id) {
+        return new APIcreateMeTemplateShareRequest(id);
+    }
+    private okhttp3.Call deleteMeTemplateCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -749,85 +1094,117 @@ public class TemplatesApi {
 
     }
 
-    /**
-     * Delete a template.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteMeTemplate(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteMeTemplateWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a template.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteMeTemplateWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteMeTemplateWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteMeTemplateValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a template. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteMeTemplateAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteMeTemplateAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteMeTemplateValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteMeTemplateRequest {
+        private final UUID id;
+
+        private APIdeleteMeTemplateRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteMeTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteMeTemplateCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteMeTemplate request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteMeTemplateWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteMeTemplate request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteMeTemplateWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteMeTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteMeTemplateAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteMeTemplateShare
+     * Delete a template.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteMeTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -840,7 +1217,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteMeTemplateShareCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteMeTemplateRequest deleteMeTemplate(UUID id) {
+        return new APIdeleteMeTemplateRequest(id);
+    }
+    private okhttp3.Call deleteMeTemplateShareCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -901,85 +1281,117 @@ public class TemplatesApi {
 
     }
 
-    /**
-     * Revoke a template share link.
-     * Clears the share token, so the public link stops resolving. The template itself is untouched. Sharing again mints a NEW token — the old link is dead for good, which is the point of revoking.
-     * @param id  (required)
-     * @return SuccessResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SuccessResponse deleteMeTemplateShare(UUID id) throws ApiException {
-        ApiResponse<SuccessResponse> localVarResp = deleteMeTemplateShareWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Revoke a template share link.
-     * Clears the share token, so the public link stops resolving. The template itself is untouched. Sharing again mints a NEW token — the old link is dead for good, which is the point of revoking.
-     * @param id  (required)
-     * @return ApiResponse&lt;SuccessResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SuccessResponse> deleteMeTemplateShareWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<SuccessResponse> deleteMeTemplateShareWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteMeTemplateShareValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Revoke a template share link. (asynchronously)
-     * Clears the share token, so the public link stops resolving. The template itself is untouched. Sharing again mints a NEW token — the old link is dead for good, which is the point of revoking.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteMeTemplateShareAsync(UUID id, final ApiCallback<SuccessResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteMeTemplateShareAsync(UUID id, final ApiCallback<SuccessResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteMeTemplateShareValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<SuccessResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteMeTemplateShareRequest {
+        private final UUID id;
+
+        private APIdeleteMeTemplateShareRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteMeTemplateShare
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteMeTemplateShareCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteMeTemplateShare request
+         * @return SuccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SuccessResponse execute() throws ApiException {
+            ApiResponse<SuccessResponse> localVarResp = deleteMeTemplateShareWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteMeTemplateShare request with HTTP info returned
+         * @return ApiResponse&lt;SuccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SuccessResponse> executeWithHttpInfo() throws ApiException {
+            return deleteMeTemplateShareWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteMeTemplateShare request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SuccessResponse> _callback) throws ApiException {
+            return deleteMeTemplateShareAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getMeTemplate
+     * Revoke a template share link.
+     * Clears the share token, so the public link stops resolving. The template itself is untouched. Sharing again mints a NEW token — the old link is dead for good, which is the point of revoking.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteMeTemplateShareRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -992,7 +1404,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMeTemplateCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteMeTemplateShareRequest deleteMeTemplateShare(UUID id) {
+        return new APIdeleteMeTemplateShareRequest(id);
+    }
+    private okhttp3.Call getMeTemplateCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1053,84 +1468,117 @@ public class TemplatesApi {
 
     }
 
-    /**
-     * Fetch one template in full.
-     * 
-     * @param id  (required)
-     * @return ListMeTemplatesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMeTemplatesItem getMeTemplate(UUID id) throws ApiException {
-        ApiResponse<ListMeTemplatesItem> localVarResp = getMeTemplateWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Fetch one template in full.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListMeTemplatesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMeTemplatesItem> getMeTemplateWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<ListMeTemplatesItem> getMeTemplateWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getMeTemplateValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListMeTemplatesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Fetch one template in full. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMeTemplateAsync(UUID id, final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
+    private okhttp3.Call getMeTemplateAsync(UUID id, final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMeTemplateValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListMeTemplatesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMeTemplateRequest {
+        private final UUID id;
+
+        private APIgetMeTemplateRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getMeTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMeTemplateCall(id, _callback);
+        }
+
+        /**
+         * Execute getMeTemplate request
+         * @return ListMeTemplatesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMeTemplatesItem execute() throws ApiException {
+            ApiResponse<ListMeTemplatesItem> localVarResp = getMeTemplateWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMeTemplate request with HTTP info returned
+         * @return ApiResponse&lt;ListMeTemplatesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMeTemplatesItem> executeWithHttpInfo() throws ApiException {
+            return getMeTemplateWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getMeTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
+            return getMeTemplateAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getMeTemplateSuggest
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Fetch one template in full.
+     * 
+     * @param id  (required)
+     * @return APIgetMeTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1143,7 +1591,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMeTemplateSuggestCall(final ApiCallback _callback) throws ApiException {
+    public APIgetMeTemplateRequest getMeTemplate(UUID id) {
+        return new APIgetMeTemplateRequest(id);
+    }
+    private okhttp3.Call getMeTemplateSuggestCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1198,82 +1649,114 @@ public class TemplatesApi {
 
     }
 
-    /**
-     * The seller&#39;s default template for a category.
-     * Returns { template: null } rather than 404 when the seller has no default for that category — \&quot;no default\&quot; is a normal answer, not an error, and callers hydrate a form from it.
-     * @return GetMeTemplateSuggestResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMeTemplateSuggestResponse getMeTemplateSuggest() throws ApiException {
-        ApiResponse<GetMeTemplateSuggestResponse> localVarResp = getMeTemplateSuggestWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The seller&#39;s default template for a category.
-     * Returns { template: null } rather than 404 when the seller has no default for that category — \&quot;no default\&quot; is a normal answer, not an error, and callers hydrate a form from it.
-     * @return ApiResponse&lt;GetMeTemplateSuggestResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMeTemplateSuggestResponse> getMeTemplateSuggestWithHttpInfo() throws ApiException {
+    private ApiResponse<GetMeTemplateSuggestResponse> getMeTemplateSuggestWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getMeTemplateSuggestValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetMeTemplateSuggestResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The seller&#39;s default template for a category. (asynchronously)
-     * Returns { template: null } rather than 404 when the seller has no default for that category — \&quot;no default\&quot; is a normal answer, not an error, and callers hydrate a form from it.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMeTemplateSuggestAsync(final ApiCallback<GetMeTemplateSuggestResponse> _callback) throws ApiException {
+    private okhttp3.Call getMeTemplateSuggestAsync(final ApiCallback<GetMeTemplateSuggestResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMeTemplateSuggestValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetMeTemplateSuggestResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMeTemplateSuggestRequest {
+
+        private APIgetMeTemplateSuggestRequest() {
+        }
+
+        /**
+         * Build call for getMeTemplateSuggest
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMeTemplateSuggestCall(_callback);
+        }
+
+        /**
+         * Execute getMeTemplateSuggest request
+         * @return GetMeTemplateSuggestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMeTemplateSuggestResponse execute() throws ApiException {
+            ApiResponse<GetMeTemplateSuggestResponse> localVarResp = getMeTemplateSuggestWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMeTemplateSuggest request with HTTP info returned
+         * @return ApiResponse&lt;GetMeTemplateSuggestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMeTemplateSuggestResponse> executeWithHttpInfo() throws ApiException {
+            return getMeTemplateSuggestWithHttpInfo();
+        }
+
+        /**
+         * Execute getMeTemplateSuggest request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMeTemplateSuggestResponse> _callback) throws ApiException {
+            return getMeTemplateSuggestAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getPublicTemplate
-     * @param token  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The seller&#39;s default template for a category (no category: the default for all new listings).
+     * Returns { template: null } rather than 404 when the seller has no default for that category — \&quot;no default\&quot; is a normal answer, not an error, and callers hydrate a form from it.
+     * @return APIgetMeTemplateSuggestRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1286,7 +1769,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPublicTemplateCall(String token, final ApiCallback _callback) throws ApiException {
+    public APIgetMeTemplateSuggestRequest getMeTemplateSuggest() {
+        return new APIgetMeTemplateSuggestRequest();
+    }
+    private okhttp3.Call getPublicTemplateCall(String token, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1347,84 +1833,117 @@ public class TemplatesApi {
 
     }
 
-    /**
-     * A shared template by its share token (public, no auth).
-     * 
-     * @param token  (required)
-     * @return GetPublicTemplateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPublicTemplateResponse getPublicTemplate(String token) throws ApiException {
-        ApiResponse<GetPublicTemplateResponse> localVarResp = getPublicTemplateWithHttpInfo(token);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A shared template by its share token (public, no auth).
-     * 
-     * @param token  (required)
-     * @return ApiResponse&lt;GetPublicTemplateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPublicTemplateResponse> getPublicTemplateWithHttpInfo(String token) throws ApiException {
+    private ApiResponse<GetPublicTemplateResponse> getPublicTemplateWithHttpInfo(String token) throws ApiException {
         okhttp3.Call localVarCall = getPublicTemplateValidateBeforeCall(token, null);
         Type localVarReturnType = new TypeToken<GetPublicTemplateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A shared template by its share token (public, no auth). (asynchronously)
-     * 
-     * @param token  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPublicTemplateAsync(String token, final ApiCallback<GetPublicTemplateResponse> _callback) throws ApiException {
+    private okhttp3.Call getPublicTemplateAsync(String token, final ApiCallback<GetPublicTemplateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPublicTemplateValidateBeforeCall(token, _callback);
         Type localVarReturnType = new TypeToken<GetPublicTemplateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPublicTemplateRequest {
+        private final String token;
+
+        private APIgetPublicTemplateRequest(String token) {
+            this.token = token;
+        }
+
+        /**
+         * Build call for getPublicTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPublicTemplateCall(token, _callback);
+        }
+
+        /**
+         * Execute getPublicTemplate request
+         * @return GetPublicTemplateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPublicTemplateResponse execute() throws ApiException {
+            ApiResponse<GetPublicTemplateResponse> localVarResp = getPublicTemplateWithHttpInfo(token);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPublicTemplate request with HTTP info returned
+         * @return ApiResponse&lt;GetPublicTemplateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPublicTemplateResponse> executeWithHttpInfo() throws ApiException {
+            return getPublicTemplateWithHttpInfo(token);
+        }
+
+        /**
+         * Execute getPublicTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPublicTemplateResponse> _callback) throws ApiException {
+            return getPublicTemplateAsync(token, _callback);
+        }
+    }
+
     /**
-     * Build call for listMeTemplates
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A shared template by its share token (public, no auth).
+     * 
+     * @param token  (required)
+     * @return APIgetPublicTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1437,7 +1956,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMeTemplatesCall(final ApiCallback _callback) throws ApiException {
+    public APIgetPublicTemplateRequest getPublicTemplate(String token) {
+        return new APIgetPublicTemplateRequest(token);
+    }
+    private okhttp3.Call listMeTemplatesCall(String scope, String category, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1463,6 +1985,14 @@ public class TemplatesApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (scope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope", scope));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1484,90 +2014,144 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listMeTemplatesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listMeTemplatesValidateBeforeCall(String scope, String category, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listMeTemplatesCall(_callback);
+        okhttp3.Call localVarCall = listMeTemplatesCall(scope, category, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List the seller&#39;s templates.
-     * 
-     * @return ListMeTemplatesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMeTemplatesResponse listMeTemplates() throws ApiException {
-        ApiResponse<ListMeTemplatesResponse> localVarResp = listMeTemplatesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the seller&#39;s templates.
-     * 
-     * @return ApiResponse&lt;ListMeTemplatesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMeTemplatesResponse> listMeTemplatesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listMeTemplatesValidateBeforeCall(null);
+    private ApiResponse<ListMeTemplatesResponse> listMeTemplatesWithHttpInfo(String scope, String category) throws ApiException {
+        okhttp3.Call localVarCall = listMeTemplatesValidateBeforeCall(scope, category, null);
         Type localVarReturnType = new TypeToken<ListMeTemplatesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List the seller&#39;s templates. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMeTemplatesAsync(final ApiCallback<ListMeTemplatesResponse> _callback) throws ApiException {
+    private okhttp3.Call listMeTemplatesAsync(String scope, String category, final ApiCallback<ListMeTemplatesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listMeTemplatesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listMeTemplatesValidateBeforeCall(scope, category, _callback);
         Type localVarReturnType = new TypeToken<ListMeTemplatesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMeTemplatesRequest {
+        private String scope;
+        private String category;
+
+        private APIlistMeTemplatesRequest() {
+        }
+
+        /**
+         * Set scope
+         * @param scope  (optional)
+         * @return APIlistMeTemplatesRequest
+         */
+        public APIlistMeTemplatesRequest scope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category  (optional)
+         * @return APIlistMeTemplatesRequest
+         */
+        public APIlistMeTemplatesRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Build call for listMeTemplates
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMeTemplatesCall(scope, category, _callback);
+        }
+
+        /**
+         * Execute listMeTemplates request
+         * @return ListMeTemplatesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMeTemplatesResponse execute() throws ApiException {
+            ApiResponse<ListMeTemplatesResponse> localVarResp = listMeTemplatesWithHttpInfo(scope, category);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMeTemplates request with HTTP info returned
+         * @return ApiResponse&lt;ListMeTemplatesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMeTemplatesResponse> executeWithHttpInfo() throws ApiException {
+            return listMeTemplatesWithHttpInfo(scope, category);
+        }
+
+        /**
+         * Execute listMeTemplates request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMeTemplatesResponse> _callback) throws ApiException {
+            return listMeTemplatesAsync(scope, category, _callback);
+        }
+    }
+
     /**
-     * Build call for updateMeTemplate
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List the seller&#39;s templates.
+     * 
+     * @return APIlistMeTemplatesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1580,7 +2164,10 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateMeTemplateCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistMeTemplatesRequest listMeTemplates() {
+        return new APIlistMeTemplatesRequest();
+    }
+    private okhttp3.Call updateMeTemplateCall(UUID id, CreateMeTemplateRequest createMeTemplateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1595,7 +2182,7 @@ public class TemplatesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMeTemplateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/me/templates/{id}"
@@ -1616,7 +2203,7 @@ public class TemplatesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1628,73 +2215,138 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateMeTemplateValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateMeTemplateValidateBeforeCall(UUID id, CreateMeTemplateRequest createMeTemplateRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateMeTemplate(Async)");
         }
         
+        // verify the required parameter 'createMeTemplateRequest' is set
+        if (createMeTemplateRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMeTemplateRequest' when calling updateMeTemplate(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateMeTemplateCall(id, _callback);
+        okhttp3.Call localVarCall = updateMeTemplateCall(id, createMeTemplateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Patch a template.
-     * 
-     * @param id  (required)
-     * @return ListMeTemplatesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMeTemplatesItem updateMeTemplate(UUID id) throws ApiException {
-        ApiResponse<ListMeTemplatesItem> localVarResp = updateMeTemplateWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Patch a template.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListMeTemplatesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMeTemplatesItem> updateMeTemplateWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateMeTemplateValidateBeforeCall(id, null);
+    private ApiResponse<ListMeTemplatesItem> updateMeTemplateWithHttpInfo(UUID id, CreateMeTemplateRequest createMeTemplateRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateMeTemplateValidateBeforeCall(id, createMeTemplateRequest, null);
         Type localVarReturnType = new TypeToken<ListMeTemplatesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateMeTemplateAsync(UUID id, CreateMeTemplateRequest createMeTemplateRequest, final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateMeTemplateValidateBeforeCall(id, createMeTemplateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListMeTemplatesItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateMeTemplateRequest {
+        private final UUID id;
+        private final CreateMeTemplateRequest createMeTemplateRequest;
+
+        private APIupdateMeTemplateRequest(UUID id, CreateMeTemplateRequest createMeTemplateRequest) {
+            this.id = id;
+            this.createMeTemplateRequest = createMeTemplateRequest;
+        }
+
+        /**
+         * Build call for updateMeTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateMeTemplateCall(id, createMeTemplateRequest, _callback);
+        }
+
+        /**
+         * Execute updateMeTemplate request
+         * @return ListMeTemplatesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMeTemplatesItem execute() throws ApiException {
+            ApiResponse<ListMeTemplatesItem> localVarResp = updateMeTemplateWithHttpInfo(id, createMeTemplateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateMeTemplate request with HTTP info returned
+         * @return ApiResponse&lt;ListMeTemplatesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMeTemplatesItem> executeWithHttpInfo() throws ApiException {
+            return updateMeTemplateWithHttpInfo(id, createMeTemplateRequest);
+        }
+
+        /**
+         * Execute updateMeTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
+            return updateMeTemplateAsync(id, createMeTemplateRequest, _callback);
+        }
+    }
+
     /**
-     * Patch a template. (asynchronously)
+     * Patch a template.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param createMeTemplateRequest  (required)
+     * @return APIupdateMeTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1707,11 +2359,7 @@ public class TemplatesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateMeTemplateAsync(UUID id, final ApiCallback<ListMeTemplatesItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateMeTemplateValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<ListMeTemplatesItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateMeTemplateRequest updateMeTemplate(UUID id, CreateMeTemplateRequest createMeTemplateRequest) {
+        return new APIupdateMeTemplateRequest(id, createMeTemplateRequest);
     }
 }

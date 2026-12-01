@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetAnalyticSegmentByKeyResponseDataRow
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAnalyticSegmentByKeyResponseDataRow {
   public static final String SERIALIZED_NAME_KEY = "key";
   @SerializedName(SERIALIZED_NAME_KEY)
@@ -83,6 +83,10 @@ public class GetAnalyticSegmentByKeyResponseDataRow {
   public static final String SERIALIZED_NAME_AVG_DISCOUNT_FROM_ASK_RATE = "avgDiscountFromAskRate";
   @SerializedName(SERIALIZED_NAME_AVG_DISCOUNT_FROM_ASK_RATE)
   private BigDecimal avgDiscountFromAskRate;
+
+  public static final String SERIALIZED_NAME_AVG_SHIPPING_COST_CENTS = "avgShippingCostCents";
+  @SerializedName(SERIALIZED_NAME_AVG_SHIPPING_COST_CENTS)
+  private BigDecimal avgShippingCostCents;
 
   public static final String SERIALIZED_NAME_SHARE = "share";
   @SerializedName(SERIALIZED_NAME_SHARE)
@@ -394,6 +398,29 @@ public class GetAnalyticSegmentByKeyResponseDataRow {
   }
 
 
+  public GetAnalyticSegmentByKeyResponseDataRow avgShippingCostCents(BigDecimal avgShippingCostCents) {
+    
+    this.avgShippingCostCents = avgShippingCostCents;
+    return this;
+  }
+
+   /**
+   * Average seller shipping cost per completed sale (the label), null with no sales.
+   * @return avgShippingCostCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Average seller shipping cost per completed sale (the label), null with no sales.")
+
+  public BigDecimal getAvgShippingCostCents() {
+    return avgShippingCostCents;
+  }
+
+
+  public void setAvgShippingCostCents(BigDecimal avgShippingCostCents) {
+    this.avgShippingCostCents = avgShippingCostCents;
+  }
+
+
   public GetAnalyticSegmentByKeyResponseDataRow share(BigDecimal share) {
     
     this.share = share;
@@ -424,11 +451,11 @@ public class GetAnalyticSegmentByKeyResponseDataRow {
   }
 
    /**
-   * Get lowSample
+   * n &lt; minN: shown greyed, excluded from \&quot;best\&quot; insights. n &#x3D; the cohort, or units sold on a sale-only dim (buyer_region: it has no listings, so no cohort).
    * @return lowSample
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(required = true, value = "n < minN: shown greyed, excluded from \"best\" insights. n = the cohort, or units sold on a sale-only dim (buyer_region: it has no listings, so no cohort).")
 
   public Boolean getLowSample() {
     return lowSample;
@@ -462,6 +489,7 @@ public class GetAnalyticSegmentByKeyResponseDataRow {
         Objects.equals(this.roi, getAnalyticSegmentByKeyResponseDataRow.roi) &&
         Objects.equals(this.aspCents, getAnalyticSegmentByKeyResponseDataRow.aspCents) &&
         Objects.equals(this.avgDiscountFromAskRate, getAnalyticSegmentByKeyResponseDataRow.avgDiscountFromAskRate) &&
+        Objects.equals(this.avgShippingCostCents, getAnalyticSegmentByKeyResponseDataRow.avgShippingCostCents) &&
         Objects.equals(this.share, getAnalyticSegmentByKeyResponseDataRow.share) &&
         Objects.equals(this.lowSample, getAnalyticSegmentByKeyResponseDataRow.lowSample);
   }
@@ -472,7 +500,7 @@ public class GetAnalyticSegmentByKeyResponseDataRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, label, listedCount, activeCount, unitsSold, sellThrough, medianDaysToSell, netSalesCents, netProfitCents, marginRate, roi, aspCents, avgDiscountFromAskRate, share, lowSample);
+    return Objects.hash(key, label, listedCount, activeCount, unitsSold, sellThrough, medianDaysToSell, netSalesCents, netProfitCents, marginRate, roi, aspCents, avgDiscountFromAskRate, avgShippingCostCents, share, lowSample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -499,6 +527,7 @@ public class GetAnalyticSegmentByKeyResponseDataRow {
     sb.append("    roi: ").append(toIndentedString(roi)).append("\n");
     sb.append("    aspCents: ").append(toIndentedString(aspCents)).append("\n");
     sb.append("    avgDiscountFromAskRate: ").append(toIndentedString(avgDiscountFromAskRate)).append("\n");
+    sb.append("    avgShippingCostCents: ").append(toIndentedString(avgShippingCostCents)).append("\n");
     sb.append("    share: ").append(toIndentedString(share)).append("\n");
     sb.append("    lowSample: ").append(toIndentedString(lowSample)).append("\n");
     sb.append("}");

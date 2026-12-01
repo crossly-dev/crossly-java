@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerCheckout"></a>
 # **createBuyerCheckout**
-> CreateBuyerCheckoutResponse createBuyerCheckout()
+> CreateBuyerCheckoutResponse createBuyerCheckout(createBuyerCheckoutRequest).execute();
 
 Buy a listing without being present.
 
@@ -37,8 +37,10 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCheckoutApi apiInstance = new BuyerCheckoutApi(defaultClient);
+    CreateBuyerCheckoutRequest createBuyerCheckoutRequest = new CreateBuyerCheckoutRequest(); // CreateBuyerCheckoutRequest | 
     try {
-      CreateBuyerCheckoutResponse result = apiInstance.createBuyerCheckout();
+      CreateBuyerCheckoutResponse result = apiInstance.createBuyerCheckout(createBuyerCheckoutRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCheckoutApi#createBuyerCheckout");
@@ -52,7 +54,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCheckoutRequest** | **CreateBuyerCheckoutRequest**|  |
 
 ### Return type
 
@@ -64,7 +69,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -80,7 +85,7 @@ This endpoint does not need any parameter.
 
 <a name="getBuyerCheckoutControl"></a>
 # **getBuyerCheckoutControl**
-> GetBuyerCheckoutControlResponse getBuyerCheckoutControl()
+> GetBuyerCheckoutControlResponse getBuyerCheckoutControl().execute();
 
 What this key is allowed to spend.
 
@@ -107,7 +112,8 @@ public class Example {
 
     BuyerCheckoutApi apiInstance = new BuyerCheckoutApi(defaultClient);
     try {
-      GetBuyerCheckoutControlResponse result = apiInstance.getBuyerCheckoutControl();
+      GetBuyerCheckoutControlResponse result = apiInstance.getBuyerCheckoutControl()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCheckoutApi#getBuyerCheckoutControl");
@@ -149,7 +155,7 @@ This endpoint does not need any parameter.
 
 <a name="updateBuyerCheckoutControl"></a>
 # **updateBuyerCheckoutControl**
-> GetBuyerCheckoutControlResponse updateBuyerCheckoutControl()
+> GetBuyerCheckoutControlResponse updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest).execute();
 
 Switch this key on for spending, and set its limits.
 
@@ -175,8 +181,10 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCheckoutApi apiInstance = new BuyerCheckoutApi(defaultClient);
+    UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest = new UpdateBuyerCheckoutControlRequest(); // UpdateBuyerCheckoutControlRequest | 
     try {
-      GetBuyerCheckoutControlResponse result = apiInstance.updateBuyerCheckoutControl();
+      GetBuyerCheckoutControlResponse result = apiInstance.updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCheckoutApi#updateBuyerCheckoutControl");
@@ -190,7 +198,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCheckoutControlRequest** | **UpdateBuyerCheckoutControlRequest**|  |
 
 ### Return type
 
@@ -202,7 +213,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

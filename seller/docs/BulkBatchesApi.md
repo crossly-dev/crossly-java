@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 <a name="createBulkBatch"></a>
 # **createBulkBatch**
-> ListBulkBatchesItem createBulkBatch()
+> ListBulkBatchesItem createBulkBatch().execute();
 
 Open an empty capture batch for a preset.
 
@@ -44,7 +44,8 @@ public class Example {
 
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     try {
-      ListBulkBatchesItem result = apiInstance.createBulkBatch();
+      ListBulkBatchesItem result = apiInstance.createBulkBatch()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#createBulkBatch");
@@ -86,7 +87,7 @@ This endpoint does not need any parameter.
 
 <a name="createBulkBatchIdentify"></a>
 # **createBulkBatchIdentify**
-> CreateBulkBatchIdentifyResponse createBulkBatchIdentify(id)
+> CreateBulkBatchIdentifyResponse createBulkBatchIdentify(id).createBulkBatchIdentifyRequest(createBulkBatchIdentifyRequest).execute();
 
 Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
 
@@ -111,8 +112,11 @@ public class Example {
 
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest = new CreateBulkBatchIdentifyRequest(); // CreateBulkBatchIdentifyRequest | 
     try {
-      CreateBulkBatchIdentifyResponse result = apiInstance.createBulkBatchIdentify(id);
+      CreateBulkBatchIdentifyResponse result = apiInstance.createBulkBatchIdentify(id)
+            .createBulkBatchIdentifyRequest(createBulkBatchIdentifyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#createBulkBatchIdentify");
@@ -130,6 +134,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createBulkBatchIdentifyRequest** | **CreateBulkBatchIdentifyRequest**|  | [optional]
 
 ### Return type
 
@@ -141,7 +146,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -157,7 +162,7 @@ Name | Type | Description  | Notes
 
 <a name="createBulkBatchItem"></a>
 # **createBulkBatchItem**
-> CreateBulkBatchItemResponse createBulkBatchItem(id)
+> CreateBulkBatchItemResponse createBulkBatchItem(id, createBulkBatchItemRequest).execute();
 
 Append one item (every photo of it, primary first).
 
@@ -182,8 +187,10 @@ public class Example {
 
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateBulkBatchItemRequest createBulkBatchItemRequest = new CreateBulkBatchItemRequest(); // CreateBulkBatchItemRequest | 
     try {
-      CreateBulkBatchItemResponse result = apiInstance.createBulkBatchItem(id);
+      CreateBulkBatchItemResponse result = apiInstance.createBulkBatchItem(id, createBulkBatchItemRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#createBulkBatchItem");
@@ -201,6 +208,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createBulkBatchItemRequest** | **CreateBulkBatchItemRequest**|  |
 
 ### Return type
 
@@ -212,7 +220,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -228,7 +236,7 @@ Name | Type | Description  | Notes
 
 <a name="createBulkBatchItemBulk"></a>
 # **createBulkBatchItemBulk**
-> UpdatedResponse createBulkBatchItemBulk(id)
+> UpdatedResponse createBulkBatchItemBulk(id, createBulkBatchItemBulkRequest).execute();
 
 Set price/quantity/condition/status on many items.
 
@@ -253,8 +261,10 @@ public class Example {
 
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest = new CreateBulkBatchItemBulkRequest(); // CreateBulkBatchItemBulkRequest | 
     try {
-      UpdatedResponse result = apiInstance.createBulkBatchItemBulk(id);
+      UpdatedResponse result = apiInstance.createBulkBatchItemBulk(id, createBulkBatchItemBulkRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#createBulkBatchItemBulk");
@@ -272,6 +282,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createBulkBatchItemBulkRequest** | **CreateBulkBatchItemBulkRequest**|  |
 
 ### Return type
 
@@ -283,7 +294,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -299,7 +310,7 @@ Name | Type | Description  | Notes
 
 <a name="createBulkBatchPublish"></a>
 # **createBulkBatchPublish**
-> CreateBulkBatchPublishResponse createBulkBatchPublish(id)
+> CreateBulkBatchPublishResponse createBulkBatchPublish(id).createBulkBatchPublishRequest(createBulkBatchPublishRequest).execute();
 
 Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
 
@@ -324,8 +335,11 @@ public class Example {
 
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateBulkBatchPublishRequest createBulkBatchPublishRequest = new CreateBulkBatchPublishRequest(); // CreateBulkBatchPublishRequest | 
     try {
-      CreateBulkBatchPublishResponse result = apiInstance.createBulkBatchPublish(id);
+      CreateBulkBatchPublishResponse result = apiInstance.createBulkBatchPublish(id)
+            .createBulkBatchPublishRequest(createBulkBatchPublishRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#createBulkBatchPublish");
@@ -343,6 +357,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createBulkBatchPublishRequest** | **CreateBulkBatchPublishRequest**|  | [optional]
 
 ### Return type
 
@@ -354,7 +369,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -370,7 +385,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteBulkBatch"></a>
 # **deleteBulkBatch**
-> OkResponse deleteBulkBatch(id)
+> OkResponse deleteBulkBatch(id).execute();
 
 Discard a batch (listings it produced stay).
 
@@ -396,7 +411,8 @@ public class Example {
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deleteBulkBatch(id);
+      OkResponse result = apiInstance.deleteBulkBatch(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#deleteBulkBatch");
@@ -441,7 +457,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteBulkBatchItem"></a>
 # **deleteBulkBatchItem**
-> OkResponse deleteBulkBatchItem(id)
+> OkResponse deleteBulkBatchItem(id).execute();
 
 Remove one unpublished item.
 
@@ -467,7 +483,8 @@ public class Example {
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deleteBulkBatchItem(id);
+      OkResponse result = apiInstance.deleteBulkBatchItem(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#deleteBulkBatchItem");
@@ -512,7 +529,7 @@ Name | Type | Description  | Notes
 
 <a name="getBulkBatch"></a>
 # **getBulkBatch**
-> GetBulkBatchResponse getBulkBatch(id)
+> GetBulkBatchResponse getBulkBatch(id).execute();
 
 Get one bulk batch with its items (capture order) and matched catalog rows.
 
@@ -538,7 +555,8 @@ public class Example {
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetBulkBatchResponse result = apiInstance.getBulkBatch(id);
+      GetBulkBatchResponse result = apiInstance.getBulkBatch(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#getBulkBatch");
@@ -583,7 +601,7 @@ Name | Type | Description  | Notes
 
 <a name="listBulkBatches"></a>
 # **listBulkBatches**
-> ListBulkBatchesResponse listBulkBatches(limit)
+> ListBulkBatchesResponse listBulkBatches().limit(limit).execute();
 
 List recent bulk list batches, newest first.
 
@@ -609,7 +627,9 @@ public class Example {
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     Integer limit = 56; // Integer | 
     try {
-      ListBulkBatchesResponse result = apiInstance.listBulkBatches(limit);
+      ListBulkBatchesResponse result = apiInstance.listBulkBatches()
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#listBulkBatches");
@@ -654,7 +674,7 @@ Name | Type | Description  | Notes
 
 <a name="updateBulkBatch"></a>
 # **updateBulkBatch**
-> ListBulkBatchesItem updateBulkBatch(id)
+> ListBulkBatchesItem updateBulkBatch(id, updateBulkBatchRequest).execute();
 
 Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
 
@@ -679,8 +699,10 @@ public class Example {
 
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateBulkBatchRequest updateBulkBatchRequest = new UpdateBulkBatchRequest(); // UpdateBulkBatchRequest | 
     try {
-      ListBulkBatchesItem result = apiInstance.updateBulkBatch(id);
+      ListBulkBatchesItem result = apiInstance.updateBulkBatch(id, updateBulkBatchRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#updateBulkBatch");
@@ -698,6 +720,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateBulkBatchRequest** | **UpdateBulkBatchRequest**|  |
 
 ### Return type
 
@@ -709,7 +732,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -725,7 +748,7 @@ Name | Type | Description  | Notes
 
 <a name="updateBulkBatchItem"></a>
 # **updateBulkBatchItem**
-> CreateBulkBatchItemResponse updateBulkBatchItem(id)
+> CreateBulkBatchItemResponse updateBulkBatchItem(id, updateBulkBatchItemRequest).execute();
 
 Correct one item (match, title, price, photos…).
 
@@ -750,8 +773,10 @@ public class Example {
 
     BulkBatchesApi apiInstance = new BulkBatchesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateBulkBatchItemRequest updateBulkBatchItemRequest = new UpdateBulkBatchItemRequest(); // UpdateBulkBatchItemRequest | 
     try {
-      CreateBulkBatchItemResponse result = apiInstance.updateBulkBatchItem(id);
+      CreateBulkBatchItemResponse result = apiInstance.updateBulkBatchItem(id, updateBulkBatchItemRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BulkBatchesApi#updateBulkBatchItem");
@@ -769,6 +794,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateBulkBatchItemRequest** | **UpdateBulkBatchItemRequest**|  |
 
 ### Return type
 
@@ -780,7 +806,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

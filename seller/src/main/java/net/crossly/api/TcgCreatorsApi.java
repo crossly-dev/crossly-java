@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,9 @@ import java.io.IOException;
 
 import net.crossly.model.tcg.CreateTcgCreatorGameCheckResponse;
 import net.crossly.model.tcg.CreateTcgCreatorGamePackOpenResponse;
+import net.crossly.model.tcg.CreateTcgCreatorGameRequest;
 import net.crossly.model.tcg.CreateTcgCreatorGameResponse;
+import net.crossly.model.tcg.CreateTcgCreatorGameStarterRequest;
 import net.crossly.model.tcg.CreateTcgStarterResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.tcg.GetTcgCreatorGameCollectionResponse;
@@ -83,24 +85,7 @@ public class TcgCreatorsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createTcgCreatorGame
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTcgCreatorGameCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameCall(CreateTcgCreatorGameRequest createTcgCreatorGameRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -115,7 +100,7 @@ public class TcgCreatorsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTcgCreatorGameRequest;
 
         // create path and map variables
         String localVarPath = "/v1/tcg/creator/games";
@@ -135,7 +120,7 @@ public class TcgCreatorsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -147,89 +132,130 @@ public class TcgCreatorsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTcgCreatorGameValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameValidateBeforeCall(CreateTcgCreatorGameRequest createTcgCreatorGameRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTcgCreatorGameRequest' is set
+        if (createTcgCreatorGameRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTcgCreatorGameRequest' when calling createTcgCreatorGame(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createTcgCreatorGameCall(_callback);
+        okhttp3.Call localVarCall = createTcgCreatorGameCall(createTcgCreatorGameRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
-     * 
-     * @return CreateTcgCreatorGameResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTcgCreatorGameResponse createTcgCreatorGame() throws ApiException {
-        ApiResponse<CreateTcgCreatorGameResponse> localVarResp = createTcgCreatorGameWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
-     * 
-     * @return ApiResponse&lt;CreateTcgCreatorGameResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTcgCreatorGameResponse> createTcgCreatorGameWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createTcgCreatorGameValidateBeforeCall(null);
+    private ApiResponse<CreateTcgCreatorGameResponse> createTcgCreatorGameWithHttpInfo(CreateTcgCreatorGameRequest createTcgCreatorGameRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTcgCreatorGameValidateBeforeCall(createTcgCreatorGameRequest, null);
         Type localVarReturnType = new TypeToken<CreateTcgCreatorGameResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTcgCreatorGameAsync(final ApiCallback<CreateTcgCreatorGameResponse> _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameAsync(CreateTcgCreatorGameRequest createTcgCreatorGameRequest, final ApiCallback<CreateTcgCreatorGameResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTcgCreatorGameValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createTcgCreatorGameValidateBeforeCall(createTcgCreatorGameRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateTcgCreatorGameResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTcgCreatorGameRequest {
+        private final CreateTcgCreatorGameRequest createTcgCreatorGameRequest;
+
+        private APIcreateTcgCreatorGameRequest(CreateTcgCreatorGameRequest createTcgCreatorGameRequest) {
+            this.createTcgCreatorGameRequest = createTcgCreatorGameRequest;
+        }
+
+        /**
+         * Build call for createTcgCreatorGame
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTcgCreatorGameCall(createTcgCreatorGameRequest, _callback);
+        }
+
+        /**
+         * Execute createTcgCreatorGame request
+         * @return CreateTcgCreatorGameResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTcgCreatorGameResponse execute() throws ApiException {
+            ApiResponse<CreateTcgCreatorGameResponse> localVarResp = createTcgCreatorGameWithHttpInfo(createTcgCreatorGameRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTcgCreatorGame request with HTTP info returned
+         * @return ApiResponse&lt;CreateTcgCreatorGameResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTcgCreatorGameResponse> executeWithHttpInfo() throws ApiException {
+            return createTcgCreatorGameWithHttpInfo(createTcgCreatorGameRequest);
+        }
+
+        /**
+         * Execute createTcgCreatorGame request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTcgCreatorGameResponse> _callback) throws ApiException {
+            return createTcgCreatorGameAsync(createTcgCreatorGameRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createTcgCreatorGameCheck
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
+     * 
+     * @param createTcgCreatorGameRequest  (required)
+     * @return APIcreateTcgCreatorGameRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -242,7 +268,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTcgCreatorGameCheckCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateTcgCreatorGameRequest createTcgCreatorGame(CreateTcgCreatorGameRequest createTcgCreatorGameRequest) {
+        return new APIcreateTcgCreatorGameRequest(createTcgCreatorGameRequest);
+    }
+    private okhttp3.Call createTcgCreatorGameCheckCall(CreateTcgCreatorGameRequest createTcgCreatorGameRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -257,7 +286,7 @@ public class TcgCreatorsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTcgCreatorGameRequest;
 
         // create path and map variables
         String localVarPath = "/v1/tcg/creator/games/check";
@@ -277,7 +306,7 @@ public class TcgCreatorsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -289,91 +318,130 @@ public class TcgCreatorsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTcgCreatorGameCheckValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameCheckValidateBeforeCall(CreateTcgCreatorGameRequest createTcgCreatorGameRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTcgCreatorGameRequest' is set
+        if (createTcgCreatorGameRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTcgCreatorGameRequest' when calling createTcgCreatorGameCheck(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createTcgCreatorGameCheckCall(_callback);
+        okhttp3.Call localVarCall = createTcgCreatorGameCheckCall(createTcgCreatorGameRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
-     * 
-     * @return CreateTcgCreatorGameCheckResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTcgCreatorGameCheckResponse createTcgCreatorGameCheck() throws ApiException {
-        ApiResponse<CreateTcgCreatorGameCheckResponse> localVarResp = createTcgCreatorGameCheckWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
-     * 
-     * @return ApiResponse&lt;CreateTcgCreatorGameCheckResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTcgCreatorGameCheckResponse> createTcgCreatorGameCheckWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createTcgCreatorGameCheckValidateBeforeCall(null);
+    private ApiResponse<CreateTcgCreatorGameCheckResponse> createTcgCreatorGameCheckWithHttpInfo(CreateTcgCreatorGameRequest createTcgCreatorGameRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTcgCreatorGameCheckValidateBeforeCall(createTcgCreatorGameRequest, null);
         Type localVarReturnType = new TypeToken<CreateTcgCreatorGameCheckResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTcgCreatorGameCheckAsync(final ApiCallback<CreateTcgCreatorGameCheckResponse> _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameCheckAsync(CreateTcgCreatorGameRequest createTcgCreatorGameRequest, final ApiCallback<CreateTcgCreatorGameCheckResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTcgCreatorGameCheckValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createTcgCreatorGameCheckValidateBeforeCall(createTcgCreatorGameRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateTcgCreatorGameCheckResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTcgCreatorGameCheckRequest {
+        private final CreateTcgCreatorGameRequest createTcgCreatorGameRequest;
+
+        private APIcreateTcgCreatorGameCheckRequest(CreateTcgCreatorGameRequest createTcgCreatorGameRequest) {
+            this.createTcgCreatorGameRequest = createTcgCreatorGameRequest;
+        }
+
+        /**
+         * Build call for createTcgCreatorGameCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTcgCreatorGameCheckCall(createTcgCreatorGameRequest, _callback);
+        }
+
+        /**
+         * Execute createTcgCreatorGameCheck request
+         * @return CreateTcgCreatorGameCheckResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTcgCreatorGameCheckResponse execute() throws ApiException {
+            ApiResponse<CreateTcgCreatorGameCheckResponse> localVarResp = createTcgCreatorGameCheckWithHttpInfo(createTcgCreatorGameRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTcgCreatorGameCheck request with HTTP info returned
+         * @return ApiResponse&lt;CreateTcgCreatorGameCheckResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTcgCreatorGameCheckResponse> executeWithHttpInfo() throws ApiException {
+            return createTcgCreatorGameCheckWithHttpInfo(createTcgCreatorGameRequest);
+        }
+
+        /**
+         * Execute createTcgCreatorGameCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTcgCreatorGameCheckResponse> _callback) throws ApiException {
+            return createTcgCreatorGameCheckAsync(createTcgCreatorGameRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createTcgCreatorGamePackOpen
-     * @param id  (required)
-     * @param packId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
+     * 
+     * @param createTcgCreatorGameRequest  (required)
+     * @return APIcreateTcgCreatorGameCheckRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -386,7 +454,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTcgCreatorGamePackOpenCall(String id, String packId, final ApiCallback _callback) throws ApiException {
+    public APIcreateTcgCreatorGameCheckRequest createTcgCreatorGameCheck(CreateTcgCreatorGameRequest createTcgCreatorGameRequest) {
+        return new APIcreateTcgCreatorGameCheckRequest(createTcgCreatorGameRequest);
+    }
+    private okhttp3.Call createTcgCreatorGamePackOpenCall(String id, String packId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -453,88 +524,120 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * Open a booster you hold: the game&#39;s rules pick the pulls, the pack is used up, and one COSM copy per card joins your collection (logged with its seed).
-     * 
-     * @param id  (required)
-     * @param packId  (required)
-     * @return CreateTcgCreatorGamePackOpenResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTcgCreatorGamePackOpenResponse createTcgCreatorGamePackOpen(String id, String packId) throws ApiException {
-        ApiResponse<CreateTcgCreatorGamePackOpenResponse> localVarResp = createTcgCreatorGamePackOpenWithHttpInfo(id, packId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Open a booster you hold: the game&#39;s rules pick the pulls, the pack is used up, and one COSM copy per card joins your collection (logged with its seed).
-     * 
-     * @param id  (required)
-     * @param packId  (required)
-     * @return ApiResponse&lt;CreateTcgCreatorGamePackOpenResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTcgCreatorGamePackOpenResponse> createTcgCreatorGamePackOpenWithHttpInfo(String id, String packId) throws ApiException {
+    private ApiResponse<CreateTcgCreatorGamePackOpenResponse> createTcgCreatorGamePackOpenWithHttpInfo(String id, String packId) throws ApiException {
         okhttp3.Call localVarCall = createTcgCreatorGamePackOpenValidateBeforeCall(id, packId, null);
         Type localVarReturnType = new TypeToken<CreateTcgCreatorGamePackOpenResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Open a booster you hold: the game&#39;s rules pick the pulls, the pack is used up, and one COSM copy per card joins your collection (logged with its seed). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param packId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTcgCreatorGamePackOpenAsync(String id, String packId, final ApiCallback<CreateTcgCreatorGamePackOpenResponse> _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGamePackOpenAsync(String id, String packId, final ApiCallback<CreateTcgCreatorGamePackOpenResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTcgCreatorGamePackOpenValidateBeforeCall(id, packId, _callback);
         Type localVarReturnType = new TypeToken<CreateTcgCreatorGamePackOpenResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTcgCreatorGamePackOpenRequest {
+        private final String id;
+        private final String packId;
+
+        private APIcreateTcgCreatorGamePackOpenRequest(String id, String packId) {
+            this.id = id;
+            this.packId = packId;
+        }
+
+        /**
+         * Build call for createTcgCreatorGamePackOpen
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTcgCreatorGamePackOpenCall(id, packId, _callback);
+        }
+
+        /**
+         * Execute createTcgCreatorGamePackOpen request
+         * @return CreateTcgCreatorGamePackOpenResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTcgCreatorGamePackOpenResponse execute() throws ApiException {
+            ApiResponse<CreateTcgCreatorGamePackOpenResponse> localVarResp = createTcgCreatorGamePackOpenWithHttpInfo(id, packId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTcgCreatorGamePackOpen request with HTTP info returned
+         * @return ApiResponse&lt;CreateTcgCreatorGamePackOpenResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTcgCreatorGamePackOpenResponse> executeWithHttpInfo() throws ApiException {
+            return createTcgCreatorGamePackOpenWithHttpInfo(id, packId);
+        }
+
+        /**
+         * Execute createTcgCreatorGamePackOpen request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTcgCreatorGamePackOpenResponse> _callback) throws ApiException {
+            return createTcgCreatorGamePackOpenAsync(id, packId, _callback);
+        }
+    }
+
     /**
-     * Build call for createTcgCreatorGameStarter
+     * Open a booster you hold: the game&#39;s rules pick the pulls, the pack is used up, and one COSM copy per card joins your collection (logged with its seed).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param packId  (required)
+     * @return APIcreateTcgCreatorGamePackOpenRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -547,7 +650,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTcgCreatorGameStarterCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateTcgCreatorGamePackOpenRequest createTcgCreatorGamePackOpen(String id, String packId) {
+        return new APIcreateTcgCreatorGamePackOpenRequest(id, packId);
+    }
+    private okhttp3.Call createTcgCreatorGameStarterCall(String id, CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -562,7 +668,7 @@ public class TcgCreatorsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTcgCreatorGameStarterRequest;
 
         // create path and map variables
         String localVarPath = "/v1/tcg/creator/games/{id}/starter"
@@ -583,7 +689,7 @@ public class TcgCreatorsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -595,7 +701,7 @@ public class TcgCreatorsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTcgCreatorGameStarterValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameStarterValidateBeforeCall(String id, CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -603,65 +709,133 @@ public class TcgCreatorsApi {
         }
         
 
-        okhttp3.Call localVarCall = createTcgCreatorGameStarterCall(id, _callback);
+        okhttp3.Call localVarCall = createTcgCreatorGameStarterCall(id, createTcgCreatorGameStarterRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable).
-     * 
-     * @param id  (required)
-     * @return CreateTcgStarterResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTcgStarterResponse createTcgCreatorGameStarter(String id) throws ApiException {
-        ApiResponse<CreateTcgStarterResponse> localVarResp = createTcgCreatorGameStarterWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateTcgStarterResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTcgStarterResponse> createTcgCreatorGameStarterWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createTcgCreatorGameStarterValidateBeforeCall(id, null);
+    private ApiResponse<CreateTcgStarterResponse> createTcgCreatorGameStarterWithHttpInfo(String id, CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTcgCreatorGameStarterValidateBeforeCall(id, createTcgCreatorGameStarterRequest, null);
         Type localVarReturnType = new TypeToken<CreateTcgStarterResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call createTcgCreatorGameStarterAsync(String id, CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest, final ApiCallback<CreateTcgStarterResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTcgCreatorGameStarterValidateBeforeCall(id, createTcgCreatorGameStarterRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateTcgStarterResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateTcgCreatorGameStarterRequest {
+        private final String id;
+        private CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest;
+
+        private APIcreateTcgCreatorGameStarterRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createTcgCreatorGameStarterRequest
+         * @param createTcgCreatorGameStarterRequest  (optional)
+         * @return APIcreateTcgCreatorGameStarterRequest
+         */
+        public APIcreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest(CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest) {
+            this.createTcgCreatorGameStarterRequest = createTcgCreatorGameStarterRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createTcgCreatorGameStarter
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTcgCreatorGameStarterCall(id, createTcgCreatorGameStarterRequest, _callback);
+        }
+
+        /**
+         * Execute createTcgCreatorGameStarter request
+         * @return CreateTcgStarterResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTcgStarterResponse execute() throws ApiException {
+            ApiResponse<CreateTcgStarterResponse> localVarResp = createTcgCreatorGameStarterWithHttpInfo(id, createTcgCreatorGameStarterRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTcgCreatorGameStarter request with HTTP info returned
+         * @return ApiResponse&lt;CreateTcgStarterResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTcgStarterResponse> executeWithHttpInfo() throws ApiException {
+            return createTcgCreatorGameStarterWithHttpInfo(id, createTcgCreatorGameStarterRequest);
+        }
+
+        /**
+         * Execute createTcgCreatorGameStarter request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTcgStarterResponse> _callback) throws ApiException {
+            return createTcgCreatorGameStarterAsync(id, createTcgCreatorGameStarterRequest, _callback);
+        }
+    }
+
     /**
-     * Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable). (asynchronously)
+     * Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable).
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIcreateTcgCreatorGameStarterRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -674,33 +848,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTcgCreatorGameStarterAsync(String id, final ApiCallback<CreateTcgStarterResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createTcgCreatorGameStarterValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateTcgStarterResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIcreateTcgCreatorGameStarterRequest createTcgCreatorGameStarter(String id) {
+        return new APIcreateTcgCreatorGameStarterRequest(id);
     }
-    /**
-     * Build call for createTcgCreatorGameVersionWithdraw
-     * @param id  (required)
-     * @param v  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTcgCreatorGameVersionWithdrawCall(String id, String v, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameVersionWithdrawCall(String id, String v, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -767,88 +918,120 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * Withdraw one of your versions that is still waiting for review.
-     * 
-     * @param id  (required)
-     * @param v  (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public void createTcgCreatorGameVersionWithdraw(String id, String v) throws ApiException {
-        createTcgCreatorGameVersionWithdrawWithHttpInfo(id, v);
-    }
 
-    /**
-     * Withdraw one of your versions that is still waiting for review.
-     * 
-     * @param id  (required)
-     * @param v  (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> createTcgCreatorGameVersionWithdrawWithHttpInfo(String id, String v) throws ApiException {
+    private ApiResponse<Void> createTcgCreatorGameVersionWithdrawWithHttpInfo(String id, String v) throws ApiException {
         okhttp3.Call localVarCall = createTcgCreatorGameVersionWithdrawValidateBeforeCall(id, v, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    /**
-     * Withdraw one of your versions that is still waiting for review. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param v  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTcgCreatorGameVersionWithdrawAsync(String id, String v, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call createTcgCreatorGameVersionWithdrawAsync(String id, String v, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTcgCreatorGameVersionWithdrawValidateBeforeCall(id, v, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTcgCreatorGameVersionWithdrawRequest {
+        private final String id;
+        private final String v;
+
+        private APIcreateTcgCreatorGameVersionWithdrawRequest(String id, String v) {
+            this.id = id;
+            this.v = v;
+        }
+
+        /**
+         * Build call for createTcgCreatorGameVersionWithdraw
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTcgCreatorGameVersionWithdrawCall(id, v, _callback);
+        }
+
+        /**
+         * Execute createTcgCreatorGameVersionWithdraw request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            createTcgCreatorGameVersionWithdrawWithHttpInfo(id, v);
+        }
+
+        /**
+         * Execute createTcgCreatorGameVersionWithdraw request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return createTcgCreatorGameVersionWithdrawWithHttpInfo(id, v);
+        }
+
+        /**
+         * Execute createTcgCreatorGameVersionWithdraw request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return createTcgCreatorGameVersionWithdrawAsync(id, v, _callback);
+        }
+    }
+
     /**
-     * Build call for getTcgCreatorGame
+     * Withdraw one of your versions that is still waiting for review.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param v  (required)
+     * @return APIcreateTcgCreatorGameVersionWithdrawRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -857,7 +1040,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTcgCreatorGameCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateTcgCreatorGameVersionWithdrawRequest createTcgCreatorGameVersionWithdraw(String id, String v) {
+        return new APIcreateTcgCreatorGameVersionWithdrawRequest(id, v);
+    }
+    private okhttp3.Call getTcgCreatorGameCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -918,85 +1104,117 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * One live creator card game: its set, every card (rules text, rarity, art URL, game data) and its COSM prices.
-     * 
-     * @param id  (required)
-     * @return GetTcgCreatorGameResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTcgCreatorGameResponse getTcgCreatorGame(String id) throws ApiException {
-        ApiResponse<GetTcgCreatorGameResponse> localVarResp = getTcgCreatorGameWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One live creator card game: its set, every card (rules text, rarity, art URL, game data) and its COSM prices.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetTcgCreatorGameResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTcgCreatorGameResponse> getTcgCreatorGameWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetTcgCreatorGameResponse> getTcgCreatorGameWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getTcgCreatorGameValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGameResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One live creator card game: its set, every card (rules text, rarity, art URL, game data) and its COSM prices. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTcgCreatorGameAsync(String id, final ApiCallback<GetTcgCreatorGameResponse> _callback) throws ApiException {
+    private okhttp3.Call getTcgCreatorGameAsync(String id, final ApiCallback<GetTcgCreatorGameResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTcgCreatorGameValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGameResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTcgCreatorGameRequest {
+        private final String id;
+
+        private APIgetTcgCreatorGameRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTcgCreatorGame
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTcgCreatorGameCall(id, _callback);
+        }
+
+        /**
+         * Execute getTcgCreatorGame request
+         * @return GetTcgCreatorGameResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTcgCreatorGameResponse execute() throws ApiException {
+            ApiResponse<GetTcgCreatorGameResponse> localVarResp = getTcgCreatorGameWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTcgCreatorGame request with HTTP info returned
+         * @return ApiResponse&lt;GetTcgCreatorGameResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTcgCreatorGameResponse> executeWithHttpInfo() throws ApiException {
+            return getTcgCreatorGameWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTcgCreatorGame request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTcgCreatorGameResponse> _callback) throws ApiException {
+            return getTcgCreatorGameAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getTcgCreatorGameCollection
+     * One live creator card game: its set, every card (rules text, rarity, art URL, game data) and its COSM prices.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetTcgCreatorGameRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1009,7 +1227,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTcgCreatorGameCollectionCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetTcgCreatorGameRequest getTcgCreatorGame(String id) {
+        return new APIgetTcgCreatorGameRequest(id);
+    }
+    private okhttp3.Call getTcgCreatorGameCollectionCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1070,85 +1291,117 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * Your playable copies of a creator game: card id -&gt; copies (free starter plus every COSM copy you hold).
-     * 
-     * @param id  (required)
-     * @return GetTcgCreatorGameCollectionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTcgCreatorGameCollectionResponse getTcgCreatorGameCollection(String id) throws ApiException {
-        ApiResponse<GetTcgCreatorGameCollectionResponse> localVarResp = getTcgCreatorGameCollectionWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your playable copies of a creator game: card id -&gt; copies (free starter plus every COSM copy you hold).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetTcgCreatorGameCollectionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTcgCreatorGameCollectionResponse> getTcgCreatorGameCollectionWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetTcgCreatorGameCollectionResponse> getTcgCreatorGameCollectionWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getTcgCreatorGameCollectionValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGameCollectionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your playable copies of a creator game: card id -&gt; copies (free starter plus every COSM copy you hold). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTcgCreatorGameCollectionAsync(String id, final ApiCallback<GetTcgCreatorGameCollectionResponse> _callback) throws ApiException {
+    private okhttp3.Call getTcgCreatorGameCollectionAsync(String id, final ApiCallback<GetTcgCreatorGameCollectionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTcgCreatorGameCollectionValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGameCollectionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTcgCreatorGameCollectionRequest {
+        private final String id;
+
+        private APIgetTcgCreatorGameCollectionRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTcgCreatorGameCollection
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTcgCreatorGameCollectionCall(id, _callback);
+        }
+
+        /**
+         * Execute getTcgCreatorGameCollection request
+         * @return GetTcgCreatorGameCollectionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTcgCreatorGameCollectionResponse execute() throws ApiException {
+            ApiResponse<GetTcgCreatorGameCollectionResponse> localVarResp = getTcgCreatorGameCollectionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTcgCreatorGameCollection request with HTTP info returned
+         * @return ApiResponse&lt;GetTcgCreatorGameCollectionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTcgCreatorGameCollectionResponse> executeWithHttpInfo() throws ApiException {
+            return getTcgCreatorGameCollectionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTcgCreatorGameCollection request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTcgCreatorGameCollectionResponse> _callback) throws ApiException {
+            return getTcgCreatorGameCollectionAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getTcgCreatorGamePopularity
+     * Your playable copies of a creator game: card id -&gt; copies (free starter plus every COSM copy you hold).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetTcgCreatorGameCollectionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1161,7 +1414,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTcgCreatorGamePopularityCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetTcgCreatorGameCollectionRequest getTcgCreatorGameCollection(String id) {
+        return new APIgetTcgCreatorGameCollectionRequest(id);
+    }
+    private okhttp3.Call getTcgCreatorGamePopularityCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1222,85 +1478,117 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * The set&#39;s progress toward going on chain: distinct collectors, packs opened and resales against the bar; when it passes, every holder may mint their cards as NFTs.
-     * 
-     * @param id  (required)
-     * @return GetTcgCreatorGamePopularityResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTcgCreatorGamePopularityResponse getTcgCreatorGamePopularity(String id) throws ApiException {
-        ApiResponse<GetTcgCreatorGamePopularityResponse> localVarResp = getTcgCreatorGamePopularityWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The set&#39;s progress toward going on chain: distinct collectors, packs opened and resales against the bar; when it passes, every holder may mint their cards as NFTs.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetTcgCreatorGamePopularityResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTcgCreatorGamePopularityResponse> getTcgCreatorGamePopularityWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetTcgCreatorGamePopularityResponse> getTcgCreatorGamePopularityWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getTcgCreatorGamePopularityValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGamePopularityResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The set&#39;s progress toward going on chain: distinct collectors, packs opened and resales against the bar; when it passes, every holder may mint their cards as NFTs. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTcgCreatorGamePopularityAsync(String id, final ApiCallback<GetTcgCreatorGamePopularityResponse> _callback) throws ApiException {
+    private okhttp3.Call getTcgCreatorGamePopularityAsync(String id, final ApiCallback<GetTcgCreatorGamePopularityResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTcgCreatorGamePopularityValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGamePopularityResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTcgCreatorGamePopularityRequest {
+        private final String id;
+
+        private APIgetTcgCreatorGamePopularityRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTcgCreatorGamePopularity
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTcgCreatorGamePopularityCall(id, _callback);
+        }
+
+        /**
+         * Execute getTcgCreatorGamePopularity request
+         * @return GetTcgCreatorGamePopularityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTcgCreatorGamePopularityResponse execute() throws ApiException {
+            ApiResponse<GetTcgCreatorGamePopularityResponse> localVarResp = getTcgCreatorGamePopularityWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTcgCreatorGamePopularity request with HTTP info returned
+         * @return ApiResponse&lt;GetTcgCreatorGamePopularityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTcgCreatorGamePopularityResponse> executeWithHttpInfo() throws ApiException {
+            return getTcgCreatorGamePopularityWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTcgCreatorGamePopularity request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTcgCreatorGamePopularityResponse> _callback) throws ApiException {
+            return getTcgCreatorGamePopularityAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getTcgCreatorGameShelf
+     * The set&#39;s progress toward going on chain: distinct collectors, packs opened and resales against the bar; when it passes, every holder may mint their cards as NFTs.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetTcgCreatorGamePopularityRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1313,7 +1601,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTcgCreatorGameShelfCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetTcgCreatorGamePopularityRequest getTcgCreatorGamePopularity(String id) {
+        return new APIgetTcgCreatorGamePopularityRequest(id);
+    }
+    private okhttp3.Call getTcgCreatorGameShelfCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1374,85 +1665,117 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * The game&#39;s COSM shelf: the booster and every single, each with its COSM design id (buy via /api/v1/cosm/cosmetics/:id/buy), price, edition cap and copies issued.
-     * 
-     * @param id  (required)
-     * @return GetTcgCreatorGameShelfResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTcgCreatorGameShelfResponse getTcgCreatorGameShelf(String id) throws ApiException {
-        ApiResponse<GetTcgCreatorGameShelfResponse> localVarResp = getTcgCreatorGameShelfWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The game&#39;s COSM shelf: the booster and every single, each with its COSM design id (buy via /api/v1/cosm/cosmetics/:id/buy), price, edition cap and copies issued.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetTcgCreatorGameShelfResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTcgCreatorGameShelfResponse> getTcgCreatorGameShelfWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetTcgCreatorGameShelfResponse> getTcgCreatorGameShelfWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getTcgCreatorGameShelfValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGameShelfResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The game&#39;s COSM shelf: the booster and every single, each with its COSM design id (buy via /api/v1/cosm/cosmetics/:id/buy), price, edition cap and copies issued. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTcgCreatorGameShelfAsync(String id, final ApiCallback<GetTcgCreatorGameShelfResponse> _callback) throws ApiException {
+    private okhttp3.Call getTcgCreatorGameShelfAsync(String id, final ApiCallback<GetTcgCreatorGameShelfResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTcgCreatorGameShelfValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetTcgCreatorGameShelfResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTcgCreatorGameShelfRequest {
+        private final String id;
+
+        private APIgetTcgCreatorGameShelfRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTcgCreatorGameShelf
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTcgCreatorGameShelfCall(id, _callback);
+        }
+
+        /**
+         * Execute getTcgCreatorGameShelf request
+         * @return GetTcgCreatorGameShelfResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTcgCreatorGameShelfResponse execute() throws ApiException {
+            ApiResponse<GetTcgCreatorGameShelfResponse> localVarResp = getTcgCreatorGameShelfWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTcgCreatorGameShelf request with HTTP info returned
+         * @return ApiResponse&lt;GetTcgCreatorGameShelfResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTcgCreatorGameShelfResponse> executeWithHttpInfo() throws ApiException {
+            return getTcgCreatorGameShelfWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTcgCreatorGameShelf request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTcgCreatorGameShelfResponse> _callback) throws ApiException {
+            return getTcgCreatorGameShelfAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listTcgCreatorGamePacks
+     * The game&#39;s COSM shelf: the booster and every single, each with its COSM design id (buy via /api/v1/cosm/cosmetics/:id/buy), price, edition cap and copies issued.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetTcgCreatorGameShelfRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1465,7 +1788,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTcgCreatorGamePacksCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetTcgCreatorGameShelfRequest getTcgCreatorGameShelf(String id) {
+        return new APIgetTcgCreatorGameShelfRequest(id);
+    }
+    private okhttp3.Call listTcgCreatorGamePacksCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1526,84 +1852,117 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * Your unopened boosters of a creator game.
-     * 
-     * @param id  (required)
-     * @return ListTcgCreatorGamePacksResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListTcgCreatorGamePacksResponse listTcgCreatorGamePacks(String id) throws ApiException {
-        ApiResponse<ListTcgCreatorGamePacksResponse> localVarResp = listTcgCreatorGamePacksWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your unopened boosters of a creator game.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListTcgCreatorGamePacksResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListTcgCreatorGamePacksResponse> listTcgCreatorGamePacksWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<ListTcgCreatorGamePacksResponse> listTcgCreatorGamePacksWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = listTcgCreatorGamePacksValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListTcgCreatorGamePacksResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your unopened boosters of a creator game. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listTcgCreatorGamePacksAsync(String id, final ApiCallback<ListTcgCreatorGamePacksResponse> _callback) throws ApiException {
+    private okhttp3.Call listTcgCreatorGamePacksAsync(String id, final ApiCallback<ListTcgCreatorGamePacksResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listTcgCreatorGamePacksValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListTcgCreatorGamePacksResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistTcgCreatorGamePacksRequest {
+        private final String id;
+
+        private APIlistTcgCreatorGamePacksRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listTcgCreatorGamePacks
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTcgCreatorGamePacksCall(id, _callback);
+        }
+
+        /**
+         * Execute listTcgCreatorGamePacks request
+         * @return ListTcgCreatorGamePacksResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTcgCreatorGamePacksResponse execute() throws ApiException {
+            ApiResponse<ListTcgCreatorGamePacksResponse> localVarResp = listTcgCreatorGamePacksWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTcgCreatorGamePacks request with HTTP info returned
+         * @return ApiResponse&lt;ListTcgCreatorGamePacksResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTcgCreatorGamePacksResponse> executeWithHttpInfo() throws ApiException {
+            return listTcgCreatorGamePacksWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listTcgCreatorGamePacks request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTcgCreatorGamePacksResponse> _callback) throws ApiException {
+            return listTcgCreatorGamePacksAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listTcgCreatorGames
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your unopened boosters of a creator game.
+     * 
+     * @param id  (required)
+     * @return APIlistTcgCreatorGamePacksRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1616,7 +1975,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTcgCreatorGamesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistTcgCreatorGamePacksRequest listTcgCreatorGamePacks(String id) {
+        return new APIlistTcgCreatorGamePacksRequest(id);
+    }
+    private okhttp3.Call listTcgCreatorGamesCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1671,81 +2033,114 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * Live creator card games: name, set, description, typical match length, frame colours, thumbnail.
-     * 
-     * @return ListTcgCreatorGamesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListTcgCreatorGamesResponse listTcgCreatorGames() throws ApiException {
-        ApiResponse<ListTcgCreatorGamesResponse> localVarResp = listTcgCreatorGamesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Live creator card games: name, set, description, typical match length, frame colours, thumbnail.
-     * 
-     * @return ApiResponse&lt;ListTcgCreatorGamesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListTcgCreatorGamesResponse> listTcgCreatorGamesWithHttpInfo() throws ApiException {
+    private ApiResponse<ListTcgCreatorGamesResponse> listTcgCreatorGamesWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listTcgCreatorGamesValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListTcgCreatorGamesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Live creator card games: name, set, description, typical match length, frame colours, thumbnail. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listTcgCreatorGamesAsync(final ApiCallback<ListTcgCreatorGamesResponse> _callback) throws ApiException {
+    private okhttp3.Call listTcgCreatorGamesAsync(final ApiCallback<ListTcgCreatorGamesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listTcgCreatorGamesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListTcgCreatorGamesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistTcgCreatorGamesRequest {
+
+        private APIlistTcgCreatorGamesRequest() {
+        }
+
+        /**
+         * Build call for listTcgCreatorGames
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTcgCreatorGamesCall(_callback);
+        }
+
+        /**
+         * Execute listTcgCreatorGames request
+         * @return ListTcgCreatorGamesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTcgCreatorGamesResponse execute() throws ApiException {
+            ApiResponse<ListTcgCreatorGamesResponse> localVarResp = listTcgCreatorGamesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTcgCreatorGames request with HTTP info returned
+         * @return ApiResponse&lt;ListTcgCreatorGamesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTcgCreatorGamesResponse> executeWithHttpInfo() throws ApiException {
+            return listTcgCreatorGamesWithHttpInfo();
+        }
+
+        /**
+         * Execute listTcgCreatorGames request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTcgCreatorGamesResponse> _callback) throws ApiException {
+            return listTcgCreatorGamesAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listTcgCreatorMine
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Live creator card games: name, set, description, typical match length, frame colours, thumbnail.
+     * 
+     * @return APIlistTcgCreatorGamesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1758,7 +2153,10 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTcgCreatorMineCall(final ApiCallback _callback) throws ApiException {
+    public APIlistTcgCreatorGamesRequest listTcgCreatorGames() {
+        return new APIlistTcgCreatorGamesRequest();
+    }
+    private okhttp3.Call listTcgCreatorMineCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1813,57 +2211,114 @@ public class TcgCreatorsApi {
 
     }
 
-    /**
-     * Your creator card games and every version with its review state and note.
-     * 
-     * @return ListTcgCreatorMineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListTcgCreatorMineResponse listTcgCreatorMine() throws ApiException {
-        ApiResponse<ListTcgCreatorMineResponse> localVarResp = listTcgCreatorMineWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your creator card games and every version with its review state and note.
-     * 
-     * @return ApiResponse&lt;ListTcgCreatorMineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListTcgCreatorMineResponse> listTcgCreatorMineWithHttpInfo() throws ApiException {
+    private ApiResponse<ListTcgCreatorMineResponse> listTcgCreatorMineWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listTcgCreatorMineValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListTcgCreatorMineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listTcgCreatorMineAsync(final ApiCallback<ListTcgCreatorMineResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTcgCreatorMineValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListTcgCreatorMineResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTcgCreatorMineRequest {
+
+        private APIlistTcgCreatorMineRequest() {
+        }
+
+        /**
+         * Build call for listTcgCreatorMine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTcgCreatorMineCall(_callback);
+        }
+
+        /**
+         * Execute listTcgCreatorMine request
+         * @return ListTcgCreatorMineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTcgCreatorMineResponse execute() throws ApiException {
+            ApiResponse<ListTcgCreatorMineResponse> localVarResp = listTcgCreatorMineWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTcgCreatorMine request with HTTP info returned
+         * @return ApiResponse&lt;ListTcgCreatorMineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTcgCreatorMineResponse> executeWithHttpInfo() throws ApiException {
+            return listTcgCreatorMineWithHttpInfo();
+        }
+
+        /**
+         * Execute listTcgCreatorMine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTcgCreatorMineResponse> _callback) throws ApiException {
+            return listTcgCreatorMineAsync(_callback);
+        }
+    }
+
     /**
-     * Your creator card games and every version with its review state and note. (asynchronously)
+     * Your creator card games and every version with its review state and note.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistTcgCreatorMineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1876,11 +2331,7 @@ public class TcgCreatorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTcgCreatorMineAsync(final ApiCallback<ListTcgCreatorMineResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listTcgCreatorMineValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListTcgCreatorMineResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistTcgCreatorMineRequest listTcgCreatorMine() {
+        return new APIlistTcgCreatorMineRequest();
     }
 }

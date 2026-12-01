@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 <a name="createGroupBuy"></a>
 # **createGroupBuy**
-> CreateBreakResponse createGroupBuy()
+> CreateBreakResponse createGroupBuy(createGroupBuyRequest).execute();
 
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
 
@@ -41,8 +41,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
+    CreateGroupBuyRequest createGroupBuyRequest = new CreateGroupBuyRequest(); // CreateGroupBuyRequest | 
     try {
-      CreateBreakResponse result = apiInstance.createGroupBuy();
+      CreateBreakResponse result = apiInstance.createGroupBuy(createGroupBuyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#createGroupBuy");
@@ -56,7 +58,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createGroupBuyRequest** | **CreateGroupBuyRequest**|  |
 
 ### Return type
 
@@ -68,7 +73,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -84,7 +89,7 @@ This endpoint does not need any parameter.
 
 <a name="createGroupBuyCancel"></a>
 # **createGroupBuyCancel**
-> CreateGroupBuyCancelResponse createGroupBuyCancel(id)
+> CreateGroupBuyCancelResponse createGroupBuyCancel(id).execute();
 
 Cancel a group buy: every hold is released and every charge refunded.
 
@@ -110,7 +115,8 @@ public class Example {
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateGroupBuyCancelResponse result = apiInstance.createGroupBuyCancel(id);
+      CreateGroupBuyCancelResponse result = apiInstance.createGroupBuyCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#createGroupBuyCancel");
@@ -155,7 +161,7 @@ Name | Type | Description  | Notes
 
 <a name="createGroupBuyClose"></a>
 # **createGroupBuyClose**
-> CreateGroupBuyCloseResponse createGroupBuyClose(id)
+> CreateGroupBuyCloseResponse createGroupBuyClose(id).execute();
 
 Close a group buy now: every buyer pays the price reached (the minimum and goal-miss policy still apply).
 
@@ -181,7 +187,8 @@ public class Example {
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateGroupBuyCloseResponse result = apiInstance.createGroupBuyClose(id);
+      CreateGroupBuyCloseResponse result = apiInstance.createGroupBuyClose(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#createGroupBuyClose");
@@ -226,7 +233,7 @@ Name | Type | Description  | Notes
 
 <a name="createGroupBuyExtend"></a>
 # **createGroupBuyExtend**
-> CreateGroupBuyExtendResponse createGroupBuyExtend(id)
+> CreateGroupBuyExtendResponse createGroupBuyExtend(id).createGroupBuyExtendRequest(createGroupBuyExtendRequest).execute();
 
 Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
 
@@ -251,8 +258,11 @@ public class Example {
 
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateGroupBuyExtendRequest createGroupBuyExtendRequest = new CreateGroupBuyExtendRequest(); // CreateGroupBuyExtendRequest | 
     try {
-      CreateGroupBuyExtendResponse result = apiInstance.createGroupBuyExtend(id);
+      CreateGroupBuyExtendResponse result = apiInstance.createGroupBuyExtend(id)
+            .createGroupBuyExtendRequest(createGroupBuyExtendRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#createGroupBuyExtend");
@@ -270,6 +280,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createGroupBuyExtendRequest** | **CreateGroupBuyExtendRequest**|  | [optional]
 
 ### Return type
 
@@ -281,7 +292,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -297,7 +308,7 @@ Name | Type | Description  | Notes
 
 <a name="createGroupBuyMessage"></a>
 # **createGroupBuyMessage**
-> CreateGroupBuyMessageResponse createGroupBuyMessage(id)
+> CreateGroupBuyMessageResponse createGroupBuyMessage(id).createGroupBuyMessageRequest(createGroupBuyMessageRequest).execute();
 
 Send a notification to every buyer committed to the group buy.
 
@@ -322,8 +333,11 @@ public class Example {
 
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateGroupBuyMessageRequest createGroupBuyMessageRequest = new CreateGroupBuyMessageRequest(); // CreateGroupBuyMessageRequest | 
     try {
-      CreateGroupBuyMessageResponse result = apiInstance.createGroupBuyMessage(id);
+      CreateGroupBuyMessageResponse result = apiInstance.createGroupBuyMessage(id)
+            .createGroupBuyMessageRequest(createGroupBuyMessageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#createGroupBuyMessage");
@@ -341,6 +355,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -352,7 +367,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -368,7 +383,7 @@ Name | Type | Description  | Notes
 
 <a name="getGroupBuy"></a>
 # **getGroupBuy**
-> GetGroupBuyResponse getGroupBuy(id)
+> GetGroupBuyResponse getGroupBuy(id).execute();
 
 One group buy: progress towards each tier, committed buyers (masked), time left, revenue at the current tier and the activity feed.
 
@@ -394,7 +409,8 @@ public class Example {
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetGroupBuyResponse result = apiInstance.getGroupBuy(id);
+      GetGroupBuyResponse result = apiInstance.getGroupBuy(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#getGroupBuy");
@@ -439,7 +455,7 @@ Name | Type | Description  | Notes
 
 <a name="getGroupBuyParticipantsCsv"></a>
 # **getGroupBuyParticipantsCsv**
-> String getGroupBuyParticipantsCsv(id)
+> String getGroupBuyParticipantsCsv(id).execute();
 
 Every participant of a group buy as CSV: quantity, status, amounts and ship-to.
 
@@ -465,7 +481,8 @@ public class Example {
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      String result = apiInstance.getGroupBuyParticipantsCsv(id);
+      String result = apiInstance.getGroupBuyParticipantsCsv(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#getGroupBuyParticipantsCsv");
@@ -510,7 +527,7 @@ Name | Type | Description  | Notes
 
 <a name="listGroupBuys"></a>
 # **listGroupBuys**
-> ListGroupBuysResponse listGroupBuys()
+> ListGroupBuysResponse listGroupBuys().execute();
 
 Your group buys, open ones first: tiers, buyers joined, the price reached and when it ends.
 
@@ -535,7 +552,8 @@ public class Example {
 
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     try {
-      ListGroupBuysResponse result = apiInstance.listGroupBuys();
+      ListGroupBuysResponse result = apiInstance.listGroupBuys()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#listGroupBuys");
@@ -577,7 +595,7 @@ This endpoint does not need any parameter.
 
 <a name="updateGroupBuy"></a>
 # **updateGroupBuy**
-> UpdateGroupBuyResponse updateGroupBuy(id)
+> DeleteLiveClipResponse updateGroupBuy(id).updateGroupBuyRequest(updateGroupBuyRequest).execute();
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -602,8 +620,11 @@ public class Example {
 
     GroupBuysApi apiInstance = new GroupBuysApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateGroupBuyRequest updateGroupBuyRequest = new UpdateGroupBuyRequest(); // UpdateGroupBuyRequest | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.updateGroupBuy(id);
+      DeleteLiveClipResponse result = apiInstance.updateGroupBuy(id)
+            .updateGroupBuyRequest(updateGroupBuyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling GroupBuysApi#updateGroupBuy");
@@ -621,10 +642,11 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateGroupBuyRequest** | **UpdateGroupBuyRequest**|  | [optional]
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -632,7 +654,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

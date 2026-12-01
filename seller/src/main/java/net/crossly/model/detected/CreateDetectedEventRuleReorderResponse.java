@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,14 +24,17 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.crossly.model.detected.CreateDetectedEventRuleReorderResponseData;
 import net.crossly.model.detected.CreateDetectedEventRuleReorderResponsePagination;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateDetectedEventRuleReorderResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateDetectedEventRuleReorderResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
@@ -40,6 +43,10 @@ public class CreateDetectedEventRuleReorderResponse {
   public static final String SERIALIZED_NAME_PAGINATION = "pagination";
   @SerializedName(SERIALIZED_NAME_PAGINATION)
   private CreateDetectedEventRuleReorderResponsePagination pagination;
+
+  public static final String SERIALIZED_NAME_META = "meta";
+  @SerializedName(SERIALIZED_NAME_META)
+  private Map<String, Object> meta = null;
 
   public CreateDetectedEventRuleReorderResponse() { 
   }
@@ -95,6 +102,37 @@ public class CreateDetectedEventRuleReorderResponse {
   }
 
 
+  public CreateDetectedEventRuleReorderResponse meta(Map<String, Object> meta) {
+    
+    this.meta = meta;
+    return this;
+  }
+
+  public CreateDetectedEventRuleReorderResponse putMetaItem(String key, Object metaItem) {
+    if (this.meta == null) {
+      this.meta = new HashMap<String, Object>();
+    }
+    this.meta.put(key, metaItem);
+    return this;
+  }
+
+   /**
+   * Get meta
+   * @return meta
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public Map<String, Object> getMeta() {
+    return meta;
+  }
+
+
+  public void setMeta(Map<String, Object> meta) {
+    this.meta = meta;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -105,12 +143,24 @@ public class CreateDetectedEventRuleReorderResponse {
     }
     CreateDetectedEventRuleReorderResponse createDetectedEventRuleReorderResponse = (CreateDetectedEventRuleReorderResponse) o;
     return Objects.equals(this.data, createDetectedEventRuleReorderResponse.data) &&
-        Objects.equals(this.pagination, createDetectedEventRuleReorderResponse.pagination);
+        Objects.equals(this.pagination, createDetectedEventRuleReorderResponse.pagination) &&
+        Objects.equals(this.meta, createDetectedEventRuleReorderResponse.meta);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, pagination);
+    return Objects.hash(data, pagination, meta);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -119,6 +169,7 @@ public class CreateDetectedEventRuleReorderResponse {
     sb.append("class CreateDetectedEventRuleReorderResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    pagination: ").append(toIndentedString(pagination)).append("\n");
+    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("}");
     return sb.toString();
   }

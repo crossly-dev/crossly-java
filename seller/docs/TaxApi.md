@@ -4,25 +4,29 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createMileage**](TaxApi.md#createMileage) | **POST** /v1/mileage | Create a mileage entry.
+[**createMileage**](TaxApi.md#createMileage) | **POST** /v1/mileage | Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
+[**createMileageFromSourcing**](TaxApi.md#createMileageFromSourcing) | **POST** /v1/mileage/from-sourcing | Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+[**createMileagePlace**](TaxApi.md#createMileagePlace) | **POST** /v1/mileage/places | Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
 [**deleteMileage**](TaxApi.md#deleteMileage) | **DELETE** /v1/mileage/{id} | Delete a mileage entry.
-[**getBookTaxProfile**](TaxApi.md#getBookTaxProfile) | **GET** /v1/books/tax-profile | Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+[**deleteMileagePlace**](TaxApi.md#deleteMileagePlace) | **DELETE** /v1/mileage/places/{id} | Delete a saved mileage place.
+[**getMileagePlace**](TaxApi.md#getMileagePlace) | **GET** /v1/mileage/places/{id} | One saved mileage place.
+[**getMileagePlaceRoute**](TaxApi.md#getMileagePlaceRoute) | **GET** /v1/mileage/places/route | The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
 [**getMileageSummary**](TaxApi.md#getMileageSummary) | **GET** /v1/mileage/summary | Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
-[**getOrderSalesTax**](TaxApi.md#getOrderSalesTax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getTaxSalesTax**](TaxApi.md#getTaxSalesTax) | **GET** /v1/tax/sales-tax | Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 [**getTaxScheduleC**](TaxApi.md#getTaxScheduleC) | **GET** /v1/tax/schedule-c | Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
 [**listMileage**](TaxApi.md#listMileage) | **GET** /v1/mileage | List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
+[**listMileagePlaces**](TaxApi.md#listMileagePlaces) | **GET** /v1/mileage/places | List saved mileage places (home first).
 [**listTaxCrosslyCollects**](TaxApi.md#listTaxCrosslyCollects) | **GET** /v1/tax/crossly-collects | Where Crossly collects sales tax today (its active Stripe Tax registrations).
 [**listTaxSalesTaxNotCollected**](TaxApi.md#listTaxSalesTaxNotCollected) | **GET** /v1/tax/sales-tax/not-collected | The individual Crossly sales Crossly did not collect sales tax on, newest first.
-[**updateBookTaxProfile**](TaxApi.md#updateBookTaxProfile) | **PUT** /v1/books/tax-profile | Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-[**updateMileage**](TaxApi.md#updateMileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry.
+[**updateMileage**](TaxApi.md#updateMileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
+[**updateMileagePlace**](TaxApi.md#updateMileagePlace) | **PATCH** /v1/mileage/places/{id} | Update a saved mileage place.
 
 
 <a name="createMileage"></a>
 # **createMileage**
-> CreateMileageResponse createMileage()
+> CreateMileageResponse createMileage(createMileageRequest).execute();
 
-Create a mileage entry.
+Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
 
 ### Example
 ```java
@@ -44,8 +48,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     TaxApi apiInstance = new TaxApi(defaultClient);
+    CreateMileageRequest createMileageRequest = new CreateMileageRequest(); // CreateMileageRequest | 
     try {
-      CreateMileageResponse result = apiInstance.createMileage();
+      CreateMileageResponse result = apiInstance.createMileage(createMileageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#createMileage");
@@ -59,7 +65,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileageRequest** | **CreateMileageRequest**|  |
 
 ### Return type
 
@@ -71,7 +80,152 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createMileageFromSourcing"></a>
+# **createMileageFromSourcing**
+> CreateMileageFromSourcingResponse createMileageFromSourcing().createMileageFromSourcingRequest(createMileageFromSourcingRequest).execute();
+
+Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.TaxApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    TaxApi apiInstance = new TaxApi(defaultClient);
+    CreateMileageFromSourcingRequest createMileageFromSourcingRequest = new CreateMileageFromSourcingRequest(); // CreateMileageFromSourcingRequest | 
+    try {
+      CreateMileageFromSourcingResponse result = apiInstance.createMileageFromSourcing()
+            .createMileageFromSourcingRequest(createMileageFromSourcingRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling TaxApi#createMileageFromSourcing");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileageFromSourcingRequest** | **CreateMileageFromSourcingRequest**|  | [optional]
+
+### Return type
+
+**CreateMileageFromSourcingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createMileagePlace"></a>
+# **createMileagePlace**
+> ListMileagePlacesItem createMileagePlace(createMileagePlaceRequest).execute();
+
+Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.TaxApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    TaxApi apiInstance = new TaxApi(defaultClient);
+    CreateMileagePlaceRequest createMileagePlaceRequest = new CreateMileagePlaceRequest(); // CreateMileagePlaceRequest | 
+    try {
+      ListMileagePlacesItem result = apiInstance.createMileagePlace(createMileagePlaceRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling TaxApi#createMileagePlace");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileagePlaceRequest** | **CreateMileagePlaceRequest**|  |
+
+### Return type
+
+**ListMileagePlacesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -87,7 +241,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteMileage"></a>
 # **deleteMileage**
-> OkResponse deleteMileage(id)
+> OkResponse deleteMileage(id).execute();
 
 Delete a mileage entry.
 
@@ -113,7 +267,8 @@ public class Example {
     TaxApi apiInstance = new TaxApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deleteMileage(id);
+      OkResponse result = apiInstance.deleteMileage(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#deleteMileage");
@@ -156,11 +311,11 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
-<a name="getBookTaxProfile"></a>
-# **getBookTaxProfile**
-> GetBookTaxProfileResponse getBookTaxProfile()
+<a name="deleteMileagePlace"></a>
+# **deleteMileagePlace**
+> OkResponse deleteMileagePlace(id).execute();
 
-Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+Delete a saved mileage place.
 
 ### Example
 ```java
@@ -182,11 +337,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     TaxApi apiInstance = new TaxApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetBookTaxProfileResponse result = apiInstance.getBookTaxProfile();
+      OkResponse result = apiInstance.deleteMileagePlace(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling TaxApi#getBookTaxProfile");
+      System.err.println("Exception when calling TaxApi#deleteMileagePlace");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -197,11 +354,160 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
 
 ### Return type
 
-**GetBookTaxProfileResponse**
+**OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="getMileagePlace"></a>
+# **getMileagePlace**
+> ListMileagePlacesItem getMileagePlace(id).execute();
+
+One saved mileage place.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.TaxApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    TaxApi apiInstance = new TaxApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    try {
+      ListMileagePlacesItem result = apiInstance.getMileagePlace(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling TaxApi#getMileagePlace");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+
+### Return type
+
+**ListMileagePlacesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="getMileagePlaceRoute"></a>
+# **getMileagePlaceRoute**
+> GetMileagePlaceRouteResponse getMileagePlaceRoute(fromPlaceId, toPlaceId).execute();
+
+The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.TaxApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    TaxApi apiInstance = new TaxApi(defaultClient);
+    UUID fromPlaceId = UUID.randomUUID(); // UUID | 
+    UUID toPlaceId = UUID.randomUUID(); // UUID | 
+    try {
+      GetMileagePlaceRouteResponse result = apiInstance.getMileagePlaceRoute(fromPlaceId, toPlaceId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling TaxApi#getMileagePlaceRoute");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **fromPlaceId** | **UUID**|  |
+ **toPlaceId** | **UUID**|  |
+
+### Return type
+
+**GetMileagePlaceRouteResponse**
 
 ### Authorization
 
@@ -225,7 +531,7 @@ This endpoint does not need any parameter.
 
 <a name="getMileageSummary"></a>
 # **getMileageSummary**
-> GetMileageSummaryResponse getMileageSummary(year)
+> GetMileageSummaryResponse getMileageSummary().year(year).execute();
 
 Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
 
@@ -251,7 +557,9 @@ public class Example {
     TaxApi apiInstance = new TaxApi(defaultClient);
     Integer year = 56; // Integer | Calendar tax year. Default the current year.
     try {
-      GetMileageSummaryResponse result = apiInstance.getMileageSummary(year);
+      GetMileageSummaryResponse result = apiInstance.getMileageSummary()
+            .year(year)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#getMileageSummary");
@@ -294,80 +602,9 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
-<a name="getOrderSalesTax"></a>
-# **getOrderSalesTax**
-> GetOrderSalesTaxResponse getOrderSalesTax(id)
-
-Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-
-### Example
-```java
-// Import classes:
-import net.crossly.ApiClient;
-import net.crossly.ApiException;
-import net.crossly.Configuration;
-import net.crossly.auth.*;
-import net.crossly.models.*;
-import net.crossly.api.TaxApi;
-
-public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://crossly.net/api");
-    
-    // Configure HTTP bearer authorization: PersonalAccessToken
-    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
-    PersonalAccessToken.setBearerToken("BEARER TOKEN");
-
-    TaxApi apiInstance = new TaxApi(defaultClient);
-    UUID id = UUID.randomUUID(); // UUID | 
-    try {
-      GetOrderSalesTaxResponse result = apiInstance.getOrderSalesTax(id);
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling TaxApi#getOrderSalesTax");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
-    }
-  }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **UUID**|  |
-
-### Return type
-
-**GetOrderSalesTaxResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | OK |  -  |
-**400** | Error |  -  |
-**401** | Error |  -  |
-**403** | Error |  -  |
-**404** | Error |  -  |
-**429** | Error |  -  |
-**500** | Error |  -  |
-
 <a name="getTaxSalesTax"></a>
 # **getTaxSalesTax**
-> GetTaxSalesTaxResponse getTaxSalesTax(from, to)
+> GetTaxSalesTaxResponse getTaxSalesTax().from(from).to(to).execute();
 
 Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 
@@ -394,7 +631,10 @@ public class Example {
     String from = "from_example"; // String | YYYY-MM-DD, inclusive. Default 1 January this year.
     String to = "to_example"; // String | YYYY-MM-DD, inclusive. Default now.
     try {
-      GetTaxSalesTaxResponse result = apiInstance.getTaxSalesTax(from, to);
+      GetTaxSalesTaxResponse result = apiInstance.getTaxSalesTax()
+            .from(from)
+            .to(to)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#getTaxSalesTax");
@@ -440,7 +680,7 @@ Name | Type | Description  | Notes
 
 <a name="getTaxScheduleC"></a>
 # **getTaxScheduleC**
-> GetTaxScheduleCResponse getTaxScheduleC()
+> GetTaxScheduleCResponse getTaxScheduleC().year(year).execute();
 
 Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
 
@@ -464,8 +704,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     TaxApi apiInstance = new TaxApi(defaultClient);
+    BigDecimal year = new BigDecimal(78); // BigDecimal | 
     try {
-      GetTaxScheduleCResponse result = apiInstance.getTaxScheduleC();
+      GetTaxScheduleCResponse result = apiInstance.getTaxScheduleC()
+            .year(year)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#getTaxScheduleC");
@@ -479,7 +722,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -507,7 +753,7 @@ This endpoint does not need any parameter.
 
 <a name="listMileage"></a>
 # **listMileage**
-> ListMileageResponse listMileage(year, from, to, page, limit)
+> ListMileageResponse listMileage().year(year).from(from).to(to).page(page).limit(limit).execute();
 
 List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
 
@@ -537,7 +783,13 @@ public class Example {
     Integer page = 56; // Integer | 1-indexed page. Default 1.
     Integer limit = 56; // Integer | Rows per page, default 100, clamped to 500.
     try {
-      ListMileageResponse result = apiInstance.listMileage(year, from, to, page, limit);
+      ListMileageResponse result = apiInstance.listMileage()
+            .year(year)
+            .from(from)
+            .to(to)
+            .page(page)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#listMileage");
@@ -584,9 +836,77 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="listMileagePlaces"></a>
+# **listMileagePlaces**
+> ListMileagePlacesResponse listMileagePlaces().execute();
+
+List saved mileage places (home first).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.TaxApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    TaxApi apiInstance = new TaxApi(defaultClient);
+    try {
+      ListMileagePlacesResponse result = apiInstance.listMileagePlaces()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling TaxApi#listMileagePlaces");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListMileagePlacesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="listTaxCrosslyCollects"></a>
 # **listTaxCrosslyCollects**
-> ListTaxCrosslyCollectsResponse listTaxCrosslyCollects()
+> ListTaxCrosslyCollectsResponse listTaxCrosslyCollects().execute();
 
 Where Crossly collects sales tax today (its active Stripe Tax registrations).
 
@@ -611,7 +931,8 @@ public class Example {
 
     TaxApi apiInstance = new TaxApi(defaultClient);
     try {
-      ListTaxCrosslyCollectsResponse result = apiInstance.listTaxCrosslyCollects();
+      ListTaxCrosslyCollectsResponse result = apiInstance.listTaxCrosslyCollects()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#listTaxCrosslyCollects");
@@ -653,7 +974,7 @@ This endpoint does not need any parameter.
 
 <a name="listTaxSalesTaxNotCollected"></a>
 # **listTaxSalesTaxNotCollected**
-> ListTaxSalesTaxNotCollectedResponse listTaxSalesTaxNotCollected(from, to, page, limit)
+> ListTaxSalesTaxNotCollectedResponse listTaxSalesTaxNotCollected().from(from).to(to).page(page).limit(limit).execute();
 
 The individual Crossly sales Crossly did not collect sales tax on, newest first.
 
@@ -682,7 +1003,12 @@ public class Example {
     Integer page = 56; // Integer | 
     Integer limit = 56; // Integer | 
     try {
-      ListTaxSalesTaxNotCollectedResponse result = apiInstance.listTaxSalesTaxNotCollected(from, to, page, limit);
+      ListTaxSalesTaxNotCollectedResponse result = apiInstance.listTaxSalesTaxNotCollected()
+            .from(from)
+            .to(to)
+            .page(page)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#listTaxSalesTaxNotCollected");
@@ -728,78 +1054,11 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
-<a name="updateBookTaxProfile"></a>
-# **updateBookTaxProfile**
-> GetBookTaxProfileResponse updateBookTaxProfile()
-
-Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-
-### Example
-```java
-// Import classes:
-import net.crossly.ApiClient;
-import net.crossly.ApiException;
-import net.crossly.Configuration;
-import net.crossly.auth.*;
-import net.crossly.models.*;
-import net.crossly.api.TaxApi;
-
-public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://crossly.net/api");
-    
-    // Configure HTTP bearer authorization: PersonalAccessToken
-    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
-    PersonalAccessToken.setBearerToken("BEARER TOKEN");
-
-    TaxApi apiInstance = new TaxApi(defaultClient);
-    try {
-      GetBookTaxProfileResponse result = apiInstance.updateBookTaxProfile();
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling TaxApi#updateBookTaxProfile");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
-    }
-  }
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-**GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | OK |  -  |
-**400** | Error |  -  |
-**401** | Error |  -  |
-**403** | Error |  -  |
-**404** | Error |  -  |
-**429** | Error |  -  |
-**500** | Error |  -  |
-
 <a name="updateMileage"></a>
 # **updateMileage**
-> CreateMileageResponse updateMileage(id)
+> UpdateMileageResponse updateMileage(id, updateMileageRequest).execute();
 
-Update a mileage entry.
+Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
 
 ### Example
 ```java
@@ -822,8 +1081,10 @@ public class Example {
 
     TaxApi apiInstance = new TaxApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateMileageRequest updateMileageRequest = new UpdateMileageRequest(); // UpdateMileageRequest | 
     try {
-      CreateMileageResponse result = apiInstance.updateMileage(id);
+      UpdateMileageResponse result = apiInstance.updateMileage(id, updateMileageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxApi#updateMileage");
@@ -841,10 +1102,11 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateMileageRequest** | **UpdateMileageRequest**|  |
 
 ### Return type
 
-**CreateMileageResponse**
+**UpdateMileageResponse**
 
 ### Authorization
 
@@ -852,7 +1114,81 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="updateMileagePlace"></a>
+# **updateMileagePlace**
+> ListMileagePlacesItem updateMileagePlace(id, updateMileagePlaceRequest).execute();
+
+Update a saved mileage place.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.TaxApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    TaxApi apiInstance = new TaxApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    UpdateMileagePlaceRequest updateMileagePlaceRequest = new UpdateMileagePlaceRequest(); // UpdateMileagePlaceRequest | 
+    try {
+      ListMileagePlacesItem result = apiInstance.updateMileagePlace(id, updateMileagePlaceRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling TaxApi#updateMileagePlace");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+ **updateMileagePlaceRequest** | **UpdateMileagePlaceRequest**|  |
+
+### Return type
+
+**ListMileagePlacesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

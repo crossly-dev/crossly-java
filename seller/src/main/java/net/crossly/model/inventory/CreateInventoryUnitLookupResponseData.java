@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,22 +23,255 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateInventoryUnitLookupResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateInventoryUnitLookupResponseData {
+  public static final String SERIALIZED_NAME_UNIT_ID = "unitId";
+  @SerializedName(SERIALIZED_NAME_UNIT_ID)
+  private String unitId;
+
+  public static final String SERIALIZED_NAME_INVENTORY_ITEM_ID = "inventoryItemId";
+  @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
+  private String inventoryItemId;
+
+  public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
+  @SerializedName(SERIALIZED_NAME_ORDER_ID)
+  private String orderId;
+
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  private String status;
+
+  /**
+   * Gets or Sets matchedBy
+   */
+  @JsonAdapter(MatchedByEnum.Adapter.class)
+  public enum MatchedByEnum {
+    PASSPORT("passport"),
+    
+    SERIAL("serial");
+
+    private String value;
+
+    MatchedByEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static MatchedByEnum fromValue(String value) {
+      for (MatchedByEnum b : MatchedByEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<MatchedByEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final MatchedByEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public MatchedByEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return MatchedByEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_MATCHED_BY = "matchedBy";
+  @SerializedName(SERIALIZED_NAME_MATCHED_BY)
+  private MatchedByEnum matchedBy;
+
+  public static final String SERIALIZED_NAME_SERIAL = "serial";
+  @SerializedName(SERIALIZED_NAME_SERIAL)
+  private String serial;
+
+  public static final String SERIALIZED_NAME_PASSPORT_CODE = "passportCode";
+  @SerializedName(SERIALIZED_NAME_PASSPORT_CODE)
+  private String passportCode;
+
   public static final String SERIALIZED_NAME_FOUND = "found";
   @SerializedName(SERIALIZED_NAME_FOUND)
   private Boolean found;
 
-  public static final String SERIALIZED_NAME_REASON = "reason";
-  @SerializedName(SERIALIZED_NAME_REASON)
-  private String reason;
-
   public CreateInventoryUnitLookupResponseData() { 
   }
+
+  public CreateInventoryUnitLookupResponseData unitId(String unitId) {
+    
+    this.unitId = unitId;
+    return this;
+  }
+
+   /**
+   * Get unitId
+   * @return unitId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getUnitId() {
+    return unitId;
+  }
+
+
+  public void setUnitId(String unitId) {
+    this.unitId = unitId;
+  }
+
+
+  public CreateInventoryUnitLookupResponseData inventoryItemId(String inventoryItemId) {
+    
+    this.inventoryItemId = inventoryItemId;
+    return this;
+  }
+
+   /**
+   * Get inventoryItemId
+   * @return inventoryItemId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getInventoryItemId() {
+    return inventoryItemId;
+  }
+
+
+  public void setInventoryItemId(String inventoryItemId) {
+    this.inventoryItemId = inventoryItemId;
+  }
+
+
+  public CreateInventoryUnitLookupResponseData orderId(String orderId) {
+    
+    this.orderId = orderId;
+    return this;
+  }
+
+   /**
+   * Get orderId
+   * @return orderId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getOrderId() {
+    return orderId;
+  }
+
+
+  public void setOrderId(String orderId) {
+    this.orderId = orderId;
+  }
+
+
+  public CreateInventoryUnitLookupResponseData status(String status) {
+    
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStatus() {
+    return status;
+  }
+
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+
+  public CreateInventoryUnitLookupResponseData matchedBy(MatchedByEnum matchedBy) {
+    
+    this.matchedBy = matchedBy;
+    return this;
+  }
+
+   /**
+   * Get matchedBy
+   * @return matchedBy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public MatchedByEnum getMatchedBy() {
+    return matchedBy;
+  }
+
+
+  public void setMatchedBy(MatchedByEnum matchedBy) {
+    this.matchedBy = matchedBy;
+  }
+
+
+  public CreateInventoryUnitLookupResponseData serial(String serial) {
+    
+    this.serial = serial;
+    return this;
+  }
+
+   /**
+   * The unit&#39;s serial (or IMEI, ...) as recorded, for the packer to read; null when it has none.
+   * @return serial
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The unit's serial (or IMEI, ...) as recorded, for the packer to read; null when it has none.")
+
+  public String getSerial() {
+    return serial;
+  }
+
+
+  public void setSerial(String serial) {
+    this.serial = serial;
+  }
+
+
+  public CreateInventoryUnitLookupResponseData passportCode(String passportCode) {
+    
+    this.passportCode = passportCode;
+    return this;
+  }
+
+   /**
+   * The unit&#39;s live passport code, when it has one.
+   * @return passportCode
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The unit's live passport code, when it has one.")
+
+  public String getPassportCode() {
+    return passportCode;
+  }
+
+
+  public void setPassportCode(String passportCode) {
+    this.passportCode = passportCode;
+  }
+
 
   public CreateInventoryUnitLookupResponseData found(Boolean found) {
     
@@ -63,29 +296,6 @@ public class CreateInventoryUnitLookupResponseData {
   }
 
 
-  public CreateInventoryUnitLookupResponseData reason(String reason) {
-    
-    this.reason = reason;
-    return this;
-  }
-
-   /**
-   * Get reason
-   * @return reason
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getReason() {
-    return reason;
-  }
-
-
-  public void setReason(String reason) {
-    this.reason = reason;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -95,21 +305,44 @@ public class CreateInventoryUnitLookupResponseData {
       return false;
     }
     CreateInventoryUnitLookupResponseData createInventoryUnitLookupResponseData = (CreateInventoryUnitLookupResponseData) o;
-    return Objects.equals(this.found, createInventoryUnitLookupResponseData.found) &&
-        Objects.equals(this.reason, createInventoryUnitLookupResponseData.reason);
+    return Objects.equals(this.unitId, createInventoryUnitLookupResponseData.unitId) &&
+        Objects.equals(this.inventoryItemId, createInventoryUnitLookupResponseData.inventoryItemId) &&
+        Objects.equals(this.orderId, createInventoryUnitLookupResponseData.orderId) &&
+        Objects.equals(this.status, createInventoryUnitLookupResponseData.status) &&
+        Objects.equals(this.matchedBy, createInventoryUnitLookupResponseData.matchedBy) &&
+        Objects.equals(this.serial, createInventoryUnitLookupResponseData.serial) &&
+        Objects.equals(this.passportCode, createInventoryUnitLookupResponseData.passportCode) &&
+        Objects.equals(this.found, createInventoryUnitLookupResponseData.found);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(found, reason);
+    return Objects.hash(unitId, inventoryItemId, orderId, status, matchedBy, serial, passportCode, found);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateInventoryUnitLookupResponseData {\n");
+    sb.append("    unitId: ").append(toIndentedString(unitId)).append("\n");
+    sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
+    sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    matchedBy: ").append(toIndentedString(matchedBy)).append("\n");
+    sb.append("    serial: ").append(toIndentedString(serial)).append("\n");
+    sb.append("    passportCode: ").append(toIndentedString(passportCode)).append("\n");
     sb.append("    found: ").append(toIndentedString(found)).append("\n");
-    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("}");
     return sb.toString();
   }

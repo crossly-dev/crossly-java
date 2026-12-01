@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,14 +26,16 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.product.GetProductFeedReportResponseItems;
+import net.crossly.model.product.GetProductFeedIssueResponseItems;
+import net.crossly.model.product.GetProductFeedReportResponseCurrency;
 import net.crossly.model.product.GetProductFeedReportResponseSample;
 import net.crossly.model.product.GetProductFeedReportResponseStats;
+import net.crossly.model.product.GetProductFeedReportResponseStore;
 
 /**
  * GetProductFeedReportResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetProductFeedReportResponse {
   public static final String SERIALIZED_NAME_STATS = "stats";
   @SerializedName(SERIALIZED_NAME_STATS)
@@ -49,11 +51,19 @@ public class GetProductFeedReportResponse {
 
   public static final String SERIALIZED_NAME_ITEMS = "items";
   @SerializedName(SERIALIZED_NAME_ITEMS)
-  private List<GetProductFeedReportResponseItems> items = new ArrayList<GetProductFeedReportResponseItems>();
+  private List<GetProductFeedIssueResponseItems> items = new ArrayList<GetProductFeedIssueResponseItems>();
 
   public static final String SERIALIZED_NAME_SAMPLE = "sample";
   @SerializedName(SERIALIZED_NAME_SAMPLE)
   private List<GetProductFeedReportResponseSample> sample = new ArrayList<GetProductFeedReportResponseSample>();
+
+  public static final String SERIALIZED_NAME_STORE = "store";
+  @SerializedName(SERIALIZED_NAME_STORE)
+  private GetProductFeedReportResponseStore store;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private GetProductFeedReportResponseCurrency currency;
 
   public GetProductFeedReportResponse() { 
   }
@@ -127,13 +137,13 @@ public class GetProductFeedReportResponse {
   }
 
 
-  public GetProductFeedReportResponse items(List<GetProductFeedReportResponseItems> items) {
+  public GetProductFeedReportResponse items(List<GetProductFeedIssueResponseItems> items) {
     
     this.items = items;
     return this;
   }
 
-  public GetProductFeedReportResponse addItemsItem(GetProductFeedReportResponseItems itemsItem) {
+  public GetProductFeedReportResponse addItemsItem(GetProductFeedIssueResponseItems itemsItem) {
     this.items.add(itemsItem);
     return this;
   }
@@ -145,12 +155,12 @@ public class GetProductFeedReportResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "Items with at least one issue (errors first), capped.")
 
-  public List<GetProductFeedReportResponseItems> getItems() {
+  public List<GetProductFeedIssueResponseItems> getItems() {
     return items;
   }
 
 
-  public void setItems(List<GetProductFeedReportResponseItems> items) {
+  public void setItems(List<GetProductFeedIssueResponseItems> items) {
     this.items = items;
   }
 
@@ -183,6 +193,52 @@ public class GetProductFeedReportResponse {
   }
 
 
+  public GetProductFeedReportResponse store(GetProductFeedReportResponseStore store) {
+    
+    this.store = store;
+    return this;
+  }
+
+   /**
+   * Get store
+   * @return store
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetProductFeedReportResponseStore getStore() {
+    return store;
+  }
+
+
+  public void setStore(GetProductFeedReportResponseStore store) {
+    this.store = store;
+  }
+
+
+  public GetProductFeedReportResponse currency(GetProductFeedReportResponseCurrency currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * Get currency
+   * @return currency
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetProductFeedReportResponseCurrency getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(GetProductFeedReportResponseCurrency currency) {
+    this.currency = currency;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -196,12 +252,14 @@ public class GetProductFeedReportResponse {
         Objects.equals(this.scanned, getProductFeedReportResponse.scanned) &&
         Objects.equals(this.truncated, getProductFeedReportResponse.truncated) &&
         Objects.equals(this.items, getProductFeedReportResponse.items) &&
-        Objects.equals(this.sample, getProductFeedReportResponse.sample);
+        Objects.equals(this.sample, getProductFeedReportResponse.sample) &&
+        Objects.equals(this.store, getProductFeedReportResponse.store) &&
+        Objects.equals(this.currency, getProductFeedReportResponse.currency);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(stats, scanned, truncated, items, sample);
+    return Objects.hash(stats, scanned, truncated, items, sample, store, currency);
   }
 
   @Override
@@ -213,6 +271,8 @@ public class GetProductFeedReportResponse {
     sb.append("    truncated: ").append(toIndentedString(truncated)).append("\n");
     sb.append("    items: ").append(toIndentedString(items)).append("\n");
     sb.append("    sample: ").append(toIndentedString(sample)).append("\n");
+    sb.append("    store: ").append(toIndentedString(store)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("}");
     return sb.toString();
   }

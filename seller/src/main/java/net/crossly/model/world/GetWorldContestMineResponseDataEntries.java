@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetWorldContestMineResponseDataEntries
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorldContestMineResponseDataEntries {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -44,13 +44,13 @@ public class GetWorldContestMineResponseDataEntries {
   @SerializedName(SERIALIZED_NAME_USER_ID)
   private String userId;
 
-  public static final String SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID = "stripePaymentIntentId";
-  @SerializedName(SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID)
-  private String stripePaymentIntentId;
-
   public static final String SERIALIZED_NAME_ATTEMPTS = "attempts";
   @SerializedName(SERIALIZED_NAME_ATTEMPTS)
   private BigDecimal attempts;
+
+  public static final String SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID = "stripePaymentIntentId";
+  @SerializedName(SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID)
+  private String stripePaymentIntentId;
 
   public static final String SERIALIZED_NAME_CONTEST_ID = "contestId";
   @SerializedName(SERIALIZED_NAME_CONTEST_ID)
@@ -193,29 +193,6 @@ public class GetWorldContestMineResponseDataEntries {
   }
 
 
-  public GetWorldContestMineResponseDataEntries stripePaymentIntentId(String stripePaymentIntentId) {
-    
-    this.stripePaymentIntentId = stripePaymentIntentId;
-    return this;
-  }
-
-   /**
-   * Get stripePaymentIntentId
-   * @return stripePaymentIntentId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStripePaymentIntentId() {
-    return stripePaymentIntentId;
-  }
-
-
-  public void setStripePaymentIntentId(String stripePaymentIntentId) {
-    this.stripePaymentIntentId = stripePaymentIntentId;
-  }
-
-
   public GetWorldContestMineResponseDataEntries attempts(BigDecimal attempts) {
     
     this.attempts = attempts;
@@ -236,6 +213,29 @@ public class GetWorldContestMineResponseDataEntries {
 
   public void setAttempts(BigDecimal attempts) {
     this.attempts = attempts;
+  }
+
+
+  public GetWorldContestMineResponseDataEntries stripePaymentIntentId(String stripePaymentIntentId) {
+    
+    this.stripePaymentIntentId = stripePaymentIntentId;
+    return this;
+  }
+
+   /**
+   * Get stripePaymentIntentId
+   * @return stripePaymentIntentId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStripePaymentIntentId() {
+    return stripePaymentIntentId;
+  }
+
+
+  public void setStripePaymentIntentId(String stripePaymentIntentId) {
+    this.stripePaymentIntentId = stripePaymentIntentId;
   }
 
 
@@ -343,8 +343,8 @@ public class GetWorldContestMineResponseDataEntries {
     return Objects.equals(this.id, getWorldContestMineResponseDataEntries.id) &&
         Objects.equals(this.createdAt, getWorldContestMineResponseDataEntries.createdAt) &&
         Objects.equals(this.userId, getWorldContestMineResponseDataEntries.userId) &&
-        Objects.equals(this.stripePaymentIntentId, getWorldContestMineResponseDataEntries.stripePaymentIntentId) &&
         Objects.equals(this.attempts, getWorldContestMineResponseDataEntries.attempts) &&
+        Objects.equals(this.stripePaymentIntentId, getWorldContestMineResponseDataEntries.stripePaymentIntentId) &&
         Objects.equals(this.contestId, getWorldContestMineResponseDataEntries.contestId) &&
         Objects.equals(this.bestScore, getWorldContestMineResponseDataEntries.bestScore) &&
         Objects.equals(this.bestAt, getWorldContestMineResponseDataEntries.bestAt) &&
@@ -357,7 +357,7 @@ public class GetWorldContestMineResponseDataEntries {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, stripePaymentIntentId, attempts, contestId, bestScore, bestAt, paymentState);
+    return Objects.hash(id, createdAt, userId, attempts, stripePaymentIntentId, contestId, bestScore, bestAt, paymentState);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -374,8 +374,8 @@ public class GetWorldContestMineResponseDataEntries {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
-    sb.append("    stripePaymentIntentId: ").append(toIndentedString(stripePaymentIntentId)).append("\n");
     sb.append("    attempts: ").append(toIndentedString(attempts)).append("\n");
+    sb.append("    stripePaymentIntentId: ").append(toIndentedString(stripePaymentIntentId)).append("\n");
     sb.append("    contestId: ").append(toIndentedString(contestId)).append("\n");
     sb.append("    bestScore: ").append(toIndentedString(bestScore)).append("\n");
     sb.append("    bestAt: ").append(toIndentedString(bestAt)).append("\n");

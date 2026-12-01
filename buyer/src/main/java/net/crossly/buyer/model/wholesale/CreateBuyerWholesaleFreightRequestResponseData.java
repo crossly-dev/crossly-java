@@ -35,7 +35,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateBuyerWholesaleFreightRequestResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerWholesaleFreightRequestResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -53,21 +53,21 @@ public class CreateBuyerWholesaleFreightRequestResponseData {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
-  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
-  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
-  private String buyerUserId;
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
 
   public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
 
-  public static final String SERIALIZED_NAME_NOTE = "note";
-  @SerializedName(SERIALIZED_NAME_NOTE)
-  private String note;
-
   public static final String SERIALIZED_NAME_LINES = "lines";
   @SerializedName(SERIALIZED_NAME_LINES)
   private List<CreateBuyerWholesaleFreightRequestResponseDataLines> lines = new ArrayList<CreateBuyerWholesaleFreightRequestResponseDataLines>();
+
+  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
+  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
+  private String buyerUserId;
 
   public static final String SERIALIZED_NAME_SHIP_TO = "shipTo";
   @SerializedName(SERIALIZED_NAME_SHIP_TO)
@@ -180,26 +180,26 @@ public class CreateBuyerWholesaleFreightRequestResponseData {
   }
 
 
-  public CreateBuyerWholesaleFreightRequestResponseData buyerUserId(String buyerUserId) {
+  public CreateBuyerWholesaleFreightRequestResponseData note(String note) {
     
-    this.buyerUserId = buyerUserId;
+    this.note = note;
     return this;
   }
 
    /**
-   * Get buyerUserId
-   * @return buyerUserId
+   * Get note
+   * @return note
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
-  public String getBuyerUserId() {
-    return buyerUserId;
+  public String getNote() {
+    return note;
   }
 
 
-  public void setBuyerUserId(String buyerUserId) {
-    this.buyerUserId = buyerUserId;
+  public void setNote(String note) {
+    this.note = note;
   }
 
 
@@ -223,29 +223,6 @@ public class CreateBuyerWholesaleFreightRequestResponseData {
 
   public void setSellerUserId(String sellerUserId) {
     this.sellerUserId = sellerUserId;
-  }
-
-
-  public CreateBuyerWholesaleFreightRequestResponseData note(String note) {
-    
-    this.note = note;
-    return this;
-  }
-
-   /**
-   * Get note
-   * @return note
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getNote() {
-    return note;
-  }
-
-
-  public void setNote(String note) {
-    this.note = note;
   }
 
 
@@ -274,6 +251,29 @@ public class CreateBuyerWholesaleFreightRequestResponseData {
 
   public void setLines(List<CreateBuyerWholesaleFreightRequestResponseDataLines> lines) {
     this.lines = lines;
+  }
+
+
+  public CreateBuyerWholesaleFreightRequestResponseData buyerUserId(String buyerUserId) {
+    
+    this.buyerUserId = buyerUserId;
+    return this;
+  }
+
+   /**
+   * Get buyerUserId
+   * @return buyerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getBuyerUserId() {
+    return buyerUserId;
+  }
+
+
+  public void setBuyerUserId(String buyerUserId) {
+    this.buyerUserId = buyerUserId;
   }
 
 
@@ -390,10 +390,10 @@ public class CreateBuyerWholesaleFreightRequestResponseData {
         Objects.equals(this.createdAt, createBuyerWholesaleFreightRequestResponseData.createdAt) &&
         Objects.equals(this.updatedAt, createBuyerWholesaleFreightRequestResponseData.updatedAt) &&
         Objects.equals(this.status, createBuyerWholesaleFreightRequestResponseData.status) &&
-        Objects.equals(this.buyerUserId, createBuyerWholesaleFreightRequestResponseData.buyerUserId) &&
-        Objects.equals(this.sellerUserId, createBuyerWholesaleFreightRequestResponseData.sellerUserId) &&
         Objects.equals(this.note, createBuyerWholesaleFreightRequestResponseData.note) &&
+        Objects.equals(this.sellerUserId, createBuyerWholesaleFreightRequestResponseData.sellerUserId) &&
         Objects.equals(this.lines, createBuyerWholesaleFreightRequestResponseData.lines) &&
+        Objects.equals(this.buyerUserId, createBuyerWholesaleFreightRequestResponseData.buyerUserId) &&
         Objects.equals(this.shipTo, createBuyerWholesaleFreightRequestResponseData.shipTo) &&
         Objects.equals(this.sellerNote, createBuyerWholesaleFreightRequestResponseData.sellerNote) &&
         Objects.equals(this.quotedCents, createBuyerWholesaleFreightRequestResponseData.quotedCents) &&
@@ -406,7 +406,7 @@ public class CreateBuyerWholesaleFreightRequestResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, status, buyerUserId, sellerUserId, note, lines, shipTo, sellerNote, quotedCents, weightLbs);
+    return Objects.hash(id, createdAt, updatedAt, status, note, sellerUserId, lines, buyerUserId, shipTo, sellerNote, quotedCents, weightLbs);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -424,10 +424,10 @@ public class CreateBuyerWholesaleFreightRequestResponseData {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    lines: ").append(toIndentedString(lines)).append("\n");
+    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
     sb.append("    shipTo: ").append(toIndentedString(shipTo)).append("\n");
     sb.append("    sellerNote: ").append(toIndentedString(sellerNote)).append("\n");
     sb.append("    quotedCents: ").append(toIndentedString(quotedCents)).append("\n");

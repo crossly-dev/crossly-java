@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListMeTemplatesItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListMeTemplatesItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -114,6 +114,10 @@ public class ListMeTemplatesItem {
   @SerializedName(SERIALIZED_NAME_TAGS)
   private List<String> tags = null;
 
+  public static final String SERIALIZED_NAME_SORT_ORDER = "sortOrder";
+  @SerializedName(SERIALIZED_NAME_SORT_ORDER)
+  private BigDecimal sortOrder;
+
   public static final String SERIALIZED_NAME_WEIGHT_OZ = "weightOz";
   @SerializedName(SERIALIZED_NAME_WEIGHT_OZ)
   private BigDecimal weightOz;
@@ -121,10 +125,6 @@ public class ListMeTemplatesItem {
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
   private String title;
-
-  public static final String SERIALIZED_NAME_SORT_ORDER = "sortOrder";
-  @SerializedName(SERIALIZED_NAME_SORT_ORDER)
-  private BigDecimal sortOrder;
 
   public static final String SERIALIZED_NAME_SCOPE = "scope";
   @SerializedName(SERIALIZED_NAME_SCOPE)
@@ -141,6 +141,10 @@ public class ListMeTemplatesItem {
   public static final String SERIALIZED_NAME_DEFAULT_FOR_CATEGORY = "defaultForCategory";
   @SerializedName(SERIALIZED_NAME_DEFAULT_FOR_CATEGORY)
   private String defaultForCategory;
+
+  public static final String SERIALIZED_NAME_DEFAULT_FOR_ALL = "defaultForAll";
+  @SerializedName(SERIALIZED_NAME_DEFAULT_FOR_ALL)
+  private Boolean defaultForAll;
 
   public static final String SERIALIZED_NAME_SHARE_TOKEN = "shareToken";
   @SerializedName(SERIALIZED_NAME_SHARE_TOKEN)
@@ -617,6 +621,29 @@ public class ListMeTemplatesItem {
   }
 
 
+  public ListMeTemplatesItem sortOrder(BigDecimal sortOrder) {
+    
+    this.sortOrder = sortOrder;
+    return this;
+  }
+
+   /**
+   * Get sortOrder
+   * @return sortOrder
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getSortOrder() {
+    return sortOrder;
+  }
+
+
+  public void setSortOrder(BigDecimal sortOrder) {
+    this.sortOrder = sortOrder;
+  }
+
+
   public ListMeTemplatesItem weightOz(BigDecimal weightOz) {
     
     this.weightOz = weightOz;
@@ -660,29 +687,6 @@ public class ListMeTemplatesItem {
 
   public void setTitle(String title) {
     this.title = title;
-  }
-
-
-  public ListMeTemplatesItem sortOrder(BigDecimal sortOrder) {
-    
-    this.sortOrder = sortOrder;
-    return this;
-  }
-
-   /**
-   * Get sortOrder
-   * @return sortOrder
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal getSortOrder() {
-    return sortOrder;
-  }
-
-
-  public void setSortOrder(BigDecimal sortOrder) {
-    this.sortOrder = sortOrder;
   }
 
 
@@ -794,6 +798,29 @@ public class ListMeTemplatesItem {
   }
 
 
+  public ListMeTemplatesItem defaultForAll(Boolean defaultForAll) {
+    
+    this.defaultForAll = defaultForAll;
+    return this;
+  }
+
+   /**
+   * Get defaultForAll
+   * @return defaultForAll
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getDefaultForAll() {
+    return defaultForAll;
+  }
+
+
+  public void setDefaultForAll(Boolean defaultForAll) {
+    this.defaultForAll = defaultForAll;
+  }
+
+
   public ListMeTemplatesItem shareToken(String shareToken) {
     
     this.shareToken = shareToken;
@@ -846,13 +873,14 @@ public class ListMeTemplatesItem {
         Objects.equals(this.sizeSystem, listMeTemplatesItem.sizeSystem) &&
         Objects.equals(this.color, listMeTemplatesItem.color) &&
         Objects.equals(this.tags, listMeTemplatesItem.tags) &&
+        Objects.equals(this.sortOrder, listMeTemplatesItem.sortOrder) &&
         Objects.equals(this.weightOz, listMeTemplatesItem.weightOz) &&
         Objects.equals(this.title, listMeTemplatesItem.title) &&
-        Objects.equals(this.sortOrder, listMeTemplatesItem.sortOrder) &&
         Objects.equals(this.scope, listMeTemplatesItem.scope) &&
         Objects.equals(this.descriptionVariants, listMeTemplatesItem.descriptionVariants) &&
         Objects.equals(this.titleVariants, listMeTemplatesItem.titleVariants) &&
         Objects.equals(this.defaultForCategory, listMeTemplatesItem.defaultForCategory) &&
+        Objects.equals(this.defaultForAll, listMeTemplatesItem.defaultForAll) &&
         Objects.equals(this.shareToken, listMeTemplatesItem.shareToken);
   }
 
@@ -862,7 +890,7 @@ public class ListMeTemplatesItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, brand, name, createdAt, updatedAt, userId, description, notes, isDefault, condition, size, material, style, pattern, department, gender, itemType, sizeSystem, color, tags, weightOz, title, sortOrder, scope, descriptionVariants, titleVariants, defaultForCategory, shareToken);
+    return Objects.hash(id, brand, name, createdAt, updatedAt, userId, description, notes, isDefault, condition, size, material, style, pattern, department, gender, itemType, sizeSystem, color, tags, sortOrder, weightOz, title, scope, descriptionVariants, titleVariants, defaultForCategory, defaultForAll, shareToken);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -896,13 +924,14 @@ public class ListMeTemplatesItem {
     sb.append("    sizeSystem: ").append(toIndentedString(sizeSystem)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");
     sb.append("    weightOz: ").append(toIndentedString(weightOz)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
-    sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    descriptionVariants: ").append(toIndentedString(descriptionVariants)).append("\n");
     sb.append("    titleVariants: ").append(toIndentedString(titleVariants)).append("\n");
     sb.append("    defaultForCategory: ").append(toIndentedString(defaultForCategory)).append("\n");
+    sb.append("    defaultForAll: ").append(toIndentedString(defaultForAll)).append("\n");
     sb.append("    shareToken: ").append(toIndentedString(shareToken)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,229 +23,40 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
+import net.crossly.model.team.CreateTeamInviteResponseData;
 
 /**
  * CreateTeamInviteResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateTeamInviteResponse {
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  private String id;
-
-  public static final String SERIALIZED_NAME_INVITEE_EMAIL = "inviteeEmail";
-  @SerializedName(SERIALIZED_NAME_INVITEE_EMAIL)
-  private String inviteeEmail;
-
-  /**
-   * Gets or Sets role
-   */
-  @JsonAdapter(RoleEnum.Adapter.class)
-  public enum RoleEnum {
-    VA("va"),
-    
-    ADMIN("admin");
-
-    private String value;
-
-    RoleEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static RoleEnum fromValue(String value) {
-      for (RoleEnum b : RoleEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<RoleEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final RoleEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public RoleEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return RoleEnum.fromValue(value);
-      }
-    }
-  }
-
-  public static final String SERIALIZED_NAME_ROLE = "role";
-  @SerializedName(SERIALIZED_NAME_ROLE)
-  private RoleEnum role;
-
-  public static final String SERIALIZED_NAME_SCOPES = "scopes";
-  @SerializedName(SERIALIZED_NAME_SCOPES)
-  private List<String> scopes = new ArrayList<String>();
-
-  public static final String SERIALIZED_NAME_EXPIRES_AT = "expiresAt";
-  @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
-  private String expiresAt;
-
-  public static final String SERIALIZED_NAME_ACCEPT_URL = "acceptUrl";
-  @SerializedName(SERIALIZED_NAME_ACCEPT_URL)
-  private String acceptUrl;
+  public static final String SERIALIZED_NAME_DATA = "data";
+  @SerializedName(SERIALIZED_NAME_DATA)
+  private CreateTeamInviteResponseData data;
 
   public CreateTeamInviteResponse() { 
   }
 
-  public CreateTeamInviteResponse id(String id) {
+  public CreateTeamInviteResponse data(CreateTeamInviteResponseData data) {
     
-    this.id = id;
+    this.data = data;
     return this;
   }
 
    /**
-   * Get id
-   * @return id
+   * Get data
+   * @return data
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getId() {
-    return id;
+  public CreateTeamInviteResponseData getData() {
+    return data;
   }
 
 
-  public void setId(String id) {
-    this.id = id;
-  }
-
-
-  public CreateTeamInviteResponse inviteeEmail(String inviteeEmail) {
-    
-    this.inviteeEmail = inviteeEmail;
-    return this;
-  }
-
-   /**
-   * Get inviteeEmail
-   * @return inviteeEmail
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getInviteeEmail() {
-    return inviteeEmail;
-  }
-
-
-  public void setInviteeEmail(String inviteeEmail) {
-    this.inviteeEmail = inviteeEmail;
-  }
-
-
-  public CreateTeamInviteResponse role(RoleEnum role) {
-    
-    this.role = role;
-    return this;
-  }
-
-   /**
-   * Get role
-   * @return role
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public RoleEnum getRole() {
-    return role;
-  }
-
-
-  public void setRole(RoleEnum role) {
-    this.role = role;
-  }
-
-
-  public CreateTeamInviteResponse scopes(List<String> scopes) {
-    
-    this.scopes = scopes;
-    return this;
-  }
-
-  public CreateTeamInviteResponse addScopesItem(String scopesItem) {
-    this.scopes.add(scopesItem);
-    return this;
-  }
-
-   /**
-   * Get scopes
-   * @return scopes
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public List<String> getScopes() {
-    return scopes;
-  }
-
-
-  public void setScopes(List<String> scopes) {
-    this.scopes = scopes;
-  }
-
-
-  public CreateTeamInviteResponse expiresAt(String expiresAt) {
-    
-    this.expiresAt = expiresAt;
-    return this;
-  }
-
-   /**
-   * Get expiresAt
-   * @return expiresAt
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getExpiresAt() {
-    return expiresAt;
-  }
-
-
-  public void setExpiresAt(String expiresAt) {
-    this.expiresAt = expiresAt;
-  }
-
-
-  public CreateTeamInviteResponse acceptUrl(String acceptUrl) {
-    
-    this.acceptUrl = acceptUrl;
-    return this;
-  }
-
-   /**
-   * Get acceptUrl
-   * @return acceptUrl
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getAcceptUrl() {
-    return acceptUrl;
-  }
-
-
-  public void setAcceptUrl(String acceptUrl) {
-    this.acceptUrl = acceptUrl;
+  public void setData(CreateTeamInviteResponseData data) {
+    this.data = data;
   }
 
 
@@ -258,40 +69,19 @@ public class CreateTeamInviteResponse {
       return false;
     }
     CreateTeamInviteResponse createTeamInviteResponse = (CreateTeamInviteResponse) o;
-    return Objects.equals(this.id, createTeamInviteResponse.id) &&
-        Objects.equals(this.inviteeEmail, createTeamInviteResponse.inviteeEmail) &&
-        Objects.equals(this.role, createTeamInviteResponse.role) &&
-        Objects.equals(this.scopes, createTeamInviteResponse.scopes) &&
-        Objects.equals(this.expiresAt, createTeamInviteResponse.expiresAt) &&
-        Objects.equals(this.acceptUrl, createTeamInviteResponse.acceptUrl);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    return Objects.equals(this.data, createTeamInviteResponse.data);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, inviteeEmail, role, scopes, expiresAt, acceptUrl);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(data);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateTeamInviteResponse {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    inviteeEmail: ").append(toIndentedString(inviteeEmail)).append("\n");
-    sb.append("    role: ").append(toIndentedString(role)).append("\n");
-    sb.append("    scopes: ").append(toIndentedString(scopes)).append("\n");
-    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
-    sb.append("    acceptUrl: ").append(toIndentedString(acceptUrl)).append("\n");
+    sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("}");
     return sb.toString();
   }

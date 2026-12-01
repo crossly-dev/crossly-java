@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateSpatialScenePlaceResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateSpatialScenePlaceResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -48,13 +48,13 @@ public class CreateSpatialScenePlaceResponseData {
   @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
   private String inventoryItemId;
 
-  public static final String SERIALIZED_NAME_NODE_ID = "nodeId";
-  @SerializedName(SERIALIZED_NAME_NODE_ID)
-  private String nodeId;
-
   public static final String SERIALIZED_NAME_PINNED = "pinned";
   @SerializedName(SERIALIZED_NAME_PINNED)
   private Boolean pinned;
+
+  public static final String SERIALIZED_NAME_NODE_ID = "nodeId";
+  @SerializedName(SERIALIZED_NAME_NODE_ID)
+  private String nodeId;
 
   public static final String SERIALIZED_NAME_SCENE_ID = "sceneId";
   @SerializedName(SERIALIZED_NAME_SCENE_ID)
@@ -163,29 +163,6 @@ public class CreateSpatialScenePlaceResponseData {
   }
 
 
-  public CreateSpatialScenePlaceResponseData nodeId(String nodeId) {
-    
-    this.nodeId = nodeId;
-    return this;
-  }
-
-   /**
-   * Get nodeId
-   * @return nodeId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getNodeId() {
-    return nodeId;
-  }
-
-
-  public void setNodeId(String nodeId) {
-    this.nodeId = nodeId;
-  }
-
-
   public CreateSpatialScenePlaceResponseData pinned(Boolean pinned) {
     
     this.pinned = pinned;
@@ -206,6 +183,29 @@ public class CreateSpatialScenePlaceResponseData {
 
   public void setPinned(Boolean pinned) {
     this.pinned = pinned;
+  }
+
+
+  public CreateSpatialScenePlaceResponseData nodeId(String nodeId) {
+    
+    this.nodeId = nodeId;
+    return this;
+  }
+
+   /**
+   * Get nodeId
+   * @return nodeId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getNodeId() {
+    return nodeId;
+  }
+
+
+  public void setNodeId(String nodeId) {
+    this.nodeId = nodeId;
   }
 
 
@@ -291,8 +291,8 @@ public class CreateSpatialScenePlaceResponseData {
         Objects.equals(this.createdAt, createSpatialScenePlaceResponseData.createdAt) &&
         Objects.equals(this.updatedAt, createSpatialScenePlaceResponseData.updatedAt) &&
         Objects.equals(this.inventoryItemId, createSpatialScenePlaceResponseData.inventoryItemId) &&
-        Objects.equals(this.nodeId, createSpatialScenePlaceResponseData.nodeId) &&
         Objects.equals(this.pinned, createSpatialScenePlaceResponseData.pinned) &&
+        Objects.equals(this.nodeId, createSpatialScenePlaceResponseData.nodeId) &&
         Objects.equals(this.sceneId, createSpatialScenePlaceResponseData.sceneId) &&
         Objects.equals(this.inventoryUnitId, createSpatialScenePlaceResponseData.inventoryUnitId) &&
         Objects.equals(this.slotIndex, createSpatialScenePlaceResponseData.slotIndex);
@@ -304,7 +304,7 @@ public class CreateSpatialScenePlaceResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, inventoryItemId, nodeId, pinned, sceneId, inventoryUnitId, slotIndex);
+    return Objects.hash(id, createdAt, updatedAt, inventoryItemId, pinned, nodeId, sceneId, inventoryUnitId, slotIndex);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -322,8 +322,8 @@ public class CreateSpatialScenePlaceResponseData {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
-    sb.append("    nodeId: ").append(toIndentedString(nodeId)).append("\n");
     sb.append("    pinned: ").append(toIndentedString(pinned)).append("\n");
+    sb.append("    nodeId: ").append(toIndentedString(nodeId)).append("\n");
     sb.append("    sceneId: ").append(toIndentedString(sceneId)).append("\n");
     sb.append("    inventoryUnitId: ").append(toIndentedString(inventoryUnitId)).append("\n");
     sb.append("    slotIndex: ").append(toIndentedString(slotIndex)).append("\n");

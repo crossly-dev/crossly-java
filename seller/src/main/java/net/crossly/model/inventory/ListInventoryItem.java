@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,7 +35,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListInventoryItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListInventoryItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -65,9 +65,17 @@ public class ListInventoryItem {
   @SerializedName(SERIALIZED_NAME_NOTES)
   private String notes;
 
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
   public static final String SERIALIZED_NAME_SOURCE = "source";
   @SerializedName(SERIALIZED_NAME_SOURCE)
   private String source;
+
+  public static final String SERIALIZED_NAME_IMAGES = "images";
+  @SerializedName(SERIALIZED_NAME_IMAGES)
+  private List<String> images = new ArrayList<String>();
 
   public static final String SERIALIZED_NAME_SKU = "sku";
   @SerializedName(SERIALIZED_NAME_SKU)
@@ -141,10 +149,6 @@ public class ListInventoryItem {
   @SerializedName(SERIALIZED_NAME_DEFAULT_TITLE)
   private String defaultTitle;
 
-  public static final String SERIALIZED_NAME_IMAGES = "images";
-  @SerializedName(SERIALIZED_NAME_IMAGES)
-  private List<String> images = new ArrayList<String>();
-
   public static final String SERIALIZED_NAME_VIDEO_URL = "videoUrl";
   @SerializedName(SERIALIZED_NAME_VIDEO_URL)
   private String videoUrl;
@@ -176,6 +180,10 @@ public class ListInventoryItem {
   public static final String SERIALIZED_NAME_STORAGE_NOTE = "storageNote";
   @SerializedName(SERIALIZED_NAME_STORAGE_NOTE)
   private String storageNote;
+
+  public static final String SERIALIZED_NAME_LOCATION_ID = "locationId";
+  @SerializedName(SERIALIZED_NAME_LOCATION_ID)
+  private String locationId;
 
   public static final String SERIALIZED_NAME_MARKET_SKU_ID = "marketSkuId";
   @SerializedName(SERIALIZED_NAME_MARKET_SKU_ID)
@@ -270,6 +278,26 @@ public class ListInventoryItem {
   @SerializedName(SERIALIZED_NAME_FLOOR_IS_NET)
   private Boolean floorIsNet;
 
+  public static final String SERIALIZED_NAME_REORDER_POINT = "reorderPoint";
+  @SerializedName(SERIALIZED_NAME_REORDER_POINT)
+  private BigDecimal reorderPoint;
+
+  public static final String SERIALIZED_NAME_PAR_LEVEL = "parLevel";
+  @SerializedName(SERIALIZED_NAME_PAR_LEVEL)
+  private BigDecimal parLevel;
+
+  public static final String SERIALIZED_NAME_PREFERRED_SUPPLIER = "preferredSupplier";
+  @SerializedName(SERIALIZED_NAME_PREFERRED_SUPPLIER)
+  private String preferredSupplier;
+
+  public static final String SERIALIZED_NAME_REORDER_ALERTED_AT = "reorderAlertedAt";
+  @SerializedName(SERIALIZED_NAME_REORDER_ALERTED_AT)
+  private OffsetDateTime reorderAlertedAt;
+
+  public static final String SERIALIZED_NAME_IS_KIT = "isKit";
+  @SerializedName(SERIALIZED_NAME_IS_KIT)
+  private Boolean isKit;
+
   public static final String SERIALIZED_NAME_ACQUIRED_AT = "acquiredAt";
   @SerializedName(SERIALIZED_NAME_ACQUIRED_AT)
   private OffsetDateTime acquiredAt;
@@ -298,9 +326,21 @@ public class ListInventoryItem {
   @SerializedName(SERIALIZED_NAME_DIMENSION_H_IN)
   private String dimensionHIn;
 
+  public static final String SERIALIZED_NAME_PARCEL_SOURCE = "parcelSource";
+  @SerializedName(SERIALIZED_NAME_PARCEL_SOURCE)
+  private String parcelSource;
+
   public static final String SERIALIZED_NAME_ALLOWANCE_APP_ID = "allowanceAppId";
   @SerializedName(SERIALIZED_NAME_ALLOWANCE_APP_ID)
   private String allowanceAppId;
+
+  public static final String SERIALIZED_NAME_ASSIGNEE_MEMBER_ID = "assigneeMemberId";
+  @SerializedName(SERIALIZED_NAME_ASSIGNEE_MEMBER_ID)
+  private String assigneeMemberId;
+
+  public static final String SERIALIZED_NAME_CONSIGNOR_ID = "consignorId";
+  @SerializedName(SERIALIZED_NAME_CONSIGNOR_ID)
+  private String consignorId;
 
   public static final String SERIALIZED_NAME_CATEGORY = "category";
   @SerializedName(SERIALIZED_NAME_CATEGORY)
@@ -470,6 +510,29 @@ public class ListInventoryItem {
   }
 
 
+  public ListInventoryItem storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
   public ListInventoryItem source(String source) {
     
     this.source = source;
@@ -490,6 +553,34 @@ public class ListInventoryItem {
 
   public void setSource(String source) {
     this.source = source;
+  }
+
+
+  public ListInventoryItem images(List<String> images) {
+    
+    this.images = images;
+    return this;
+  }
+
+  public ListInventoryItem addImagesItem(String imagesItem) {
+    this.images.add(imagesItem);
+    return this;
+  }
+
+   /**
+   * Get images
+   * @return images
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public List<String> getImages() {
+    return images;
+  }
+
+
+  public void setImages(List<String> images) {
+    this.images = images;
   }
 
 
@@ -912,34 +1003,6 @@ public class ListInventoryItem {
   }
 
 
-  public ListInventoryItem images(List<String> images) {
-    
-    this.images = images;
-    return this;
-  }
-
-  public ListInventoryItem addImagesItem(String imagesItem) {
-    this.images.add(imagesItem);
-    return this;
-  }
-
-   /**
-   * Get images
-   * @return images
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public List<String> getImages() {
-    return images;
-  }
-
-
-  public void setImages(List<String> images) {
-    this.images = images;
-  }
-
-
   public ListInventoryItem videoUrl(String videoUrl) {
     
     this.videoUrl = videoUrl;
@@ -1131,6 +1194,29 @@ public class ListInventoryItem {
 
   public void setStorageNote(String storageNote) {
     this.storageNote = storageNote;
+  }
+
+
+  public ListInventoryItem locationId(String locationId) {
+    
+    this.locationId = locationId;
+    return this;
+  }
+
+   /**
+   * Get locationId
+   * @return locationId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getLocationId() {
+    return locationId;
+  }
+
+
+  public void setLocationId(String locationId) {
+    this.locationId = locationId;
   }
 
 
@@ -1387,6 +1473,121 @@ public class ListInventoryItem {
   }
 
 
+  public ListInventoryItem reorderPoint(BigDecimal reorderPoint) {
+    
+    this.reorderPoint = reorderPoint;
+    return this;
+  }
+
+   /**
+   * Get reorderPoint
+   * @return reorderPoint
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getReorderPoint() {
+    return reorderPoint;
+  }
+
+
+  public void setReorderPoint(BigDecimal reorderPoint) {
+    this.reorderPoint = reorderPoint;
+  }
+
+
+  public ListInventoryItem parLevel(BigDecimal parLevel) {
+    
+    this.parLevel = parLevel;
+    return this;
+  }
+
+   /**
+   * Get parLevel
+   * @return parLevel
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getParLevel() {
+    return parLevel;
+  }
+
+
+  public void setParLevel(BigDecimal parLevel) {
+    this.parLevel = parLevel;
+  }
+
+
+  public ListInventoryItem preferredSupplier(String preferredSupplier) {
+    
+    this.preferredSupplier = preferredSupplier;
+    return this;
+  }
+
+   /**
+   * Get preferredSupplier
+   * @return preferredSupplier
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getPreferredSupplier() {
+    return preferredSupplier;
+  }
+
+
+  public void setPreferredSupplier(String preferredSupplier) {
+    this.preferredSupplier = preferredSupplier;
+  }
+
+
+  public ListInventoryItem reorderAlertedAt(OffsetDateTime reorderAlertedAt) {
+    
+    this.reorderAlertedAt = reorderAlertedAt;
+    return this;
+  }
+
+   /**
+   * Get reorderAlertedAt
+   * @return reorderAlertedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getReorderAlertedAt() {
+    return reorderAlertedAt;
+  }
+
+
+  public void setReorderAlertedAt(OffsetDateTime reorderAlertedAt) {
+    this.reorderAlertedAt = reorderAlertedAt;
+  }
+
+
+  public ListInventoryItem isKit(Boolean isKit) {
+    
+    this.isKit = isKit;
+    return this;
+  }
+
+   /**
+   * Get isKit
+   * @return isKit
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getIsKit() {
+    return isKit;
+  }
+
+
+  public void setIsKit(Boolean isKit) {
+    this.isKit = isKit;
+  }
+
+
   public ListInventoryItem acquiredAt(OffsetDateTime acquiredAt) {
     
     this.acquiredAt = acquiredAt;
@@ -1548,6 +1749,29 @@ public class ListInventoryItem {
   }
 
 
+  public ListInventoryItem parcelSource(String parcelSource) {
+    
+    this.parcelSource = parcelSource;
+    return this;
+  }
+
+   /**
+   * Get parcelSource
+   * @return parcelSource
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getParcelSource() {
+    return parcelSource;
+  }
+
+
+  public void setParcelSource(String parcelSource) {
+    this.parcelSource = parcelSource;
+  }
+
+
   public ListInventoryItem allowanceAppId(String allowanceAppId) {
     
     this.allowanceAppId = allowanceAppId;
@@ -1568,6 +1792,52 @@ public class ListInventoryItem {
 
   public void setAllowanceAppId(String allowanceAppId) {
     this.allowanceAppId = allowanceAppId;
+  }
+
+
+  public ListInventoryItem assigneeMemberId(String assigneeMemberId) {
+    
+    this.assigneeMemberId = assigneeMemberId;
+    return this;
+  }
+
+   /**
+   * Get assigneeMemberId
+   * @return assigneeMemberId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAssigneeMemberId() {
+    return assigneeMemberId;
+  }
+
+
+  public void setAssigneeMemberId(String assigneeMemberId) {
+    this.assigneeMemberId = assigneeMemberId;
+  }
+
+
+  public ListInventoryItem consignorId(String consignorId) {
+    
+    this.consignorId = consignorId;
+    return this;
+  }
+
+   /**
+   * Get consignorId
+   * @return consignorId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getConsignorId() {
+    return consignorId;
+  }
+
+
+  public void setConsignorId(String consignorId) {
+    this.consignorId = consignorId;
   }
 
 
@@ -1610,7 +1880,9 @@ public class ListInventoryItem {
         Objects.equals(this.userId, listInventoryItem.userId) &&
         Objects.equals(this.status, listInventoryItem.status) &&
         Objects.equals(this.notes, listInventoryItem.notes) &&
+        Objects.equals(this.storefrontId, listInventoryItem.storefrontId) &&
         Objects.equals(this.source, listInventoryItem.source) &&
+        Objects.equals(this.images, listInventoryItem.images) &&
         Objects.equals(this.sku, listInventoryItem.sku) &&
         Objects.equals(this.quantity, listInventoryItem.quantity) &&
         Objects.equals(this.quantityAvailable, listInventoryItem.quantityAvailable) &&
@@ -1629,7 +1901,6 @@ public class ListInventoryItem {
         Objects.equals(this.sizeSystem, listInventoryItem.sizeSystem) &&
         Objects.equals(this.color, listInventoryItem.color) &&
         Objects.equals(this.defaultTitle, listInventoryItem.defaultTitle) &&
-        Objects.equals(this.images, listInventoryItem.images) &&
         Objects.equals(this.videoUrl, listInventoryItem.videoUrl) &&
         Objects.equals(this.provenanceReceiptId, listInventoryItem.provenanceReceiptId) &&
         Objects.equals(this.tags, listInventoryItem.tags) &&
@@ -1638,6 +1909,7 @@ public class ListInventoryItem {
         Objects.equals(this.warehouseLocation, listInventoryItem.warehouseLocation) &&
         Objects.equals(this.storageBin, listInventoryItem.storageBin) &&
         Objects.equals(this.storageNote, listInventoryItem.storageNote) &&
+        Objects.equals(this.locationId, listInventoryItem.locationId) &&
         Objects.equals(this.marketSkuId, listInventoryItem.marketSkuId) &&
         Objects.equals(this.marketVariantId, listInventoryItem.marketVariantId) &&
         Objects.equals(this.gradeKey, listInventoryItem.gradeKey) &&
@@ -1649,6 +1921,11 @@ public class ListInventoryItem {
         Objects.equals(this.supplier, listInventoryItem.supplier) &&
         Objects.equals(this.priceFloorCents, listInventoryItem.priceFloorCents) &&
         Objects.equals(this.floorIsNet, listInventoryItem.floorIsNet) &&
+        Objects.equals(this.reorderPoint, listInventoryItem.reorderPoint) &&
+        Objects.equals(this.parLevel, listInventoryItem.parLevel) &&
+        Objects.equals(this.preferredSupplier, listInventoryItem.preferredSupplier) &&
+        Objects.equals(this.reorderAlertedAt, listInventoryItem.reorderAlertedAt) &&
+        Objects.equals(this.isKit, listInventoryItem.isKit) &&
         Objects.equals(this.acquiredAt, listInventoryItem.acquiredAt) &&
         Objects.equals(this.acquiredSource, listInventoryItem.acquiredSource) &&
         Objects.equals(this.weightLb, listInventoryItem.weightLb) &&
@@ -1656,7 +1933,10 @@ public class ListInventoryItem {
         Objects.equals(this.dimensionLIn, listInventoryItem.dimensionLIn) &&
         Objects.equals(this.dimensionWIn, listInventoryItem.dimensionWIn) &&
         Objects.equals(this.dimensionHIn, listInventoryItem.dimensionHIn) &&
+        Objects.equals(this.parcelSource, listInventoryItem.parcelSource) &&
         Objects.equals(this.allowanceAppId, listInventoryItem.allowanceAppId) &&
+        Objects.equals(this.assigneeMemberId, listInventoryItem.assigneeMemberId) &&
+        Objects.equals(this.consignorId, listInventoryItem.consignorId) &&
         Objects.equals(this.category, listInventoryItem.category);
   }
 
@@ -1666,7 +1946,7 @@ public class ListInventoryItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, brand, createdAt, updatedAt, userId, status, notes, source, sku, quantity, quantityAvailable, quantityReserved, wholesaleReserve, quantitySold, originalPrice, condition, size, material, style, pattern, department, gender, itemType, sizeSystem, color, defaultTitle, images, videoUrl, provenanceReceiptId, tags, labels, customLabel, warehouseLocation, storageBin, storageNote, marketSkuId, marketVariantId, gradeKey, vaultSellFrom, grading, firstListedAt, includeTaxInLanded, costBasisCents, supplier, priceFloorCents, floorIsNet, acquiredAt, acquiredSource, weightLb, weightOz, dimensionLIn, dimensionWIn, dimensionHIn, allowanceAppId, category);
+    return Objects.hash(id, brand, createdAt, updatedAt, userId, status, notes, storefrontId, source, images, sku, quantity, quantityAvailable, quantityReserved, wholesaleReserve, quantitySold, originalPrice, condition, size, material, style, pattern, department, gender, itemType, sizeSystem, color, defaultTitle, videoUrl, provenanceReceiptId, tags, labels, customLabel, warehouseLocation, storageBin, storageNote, locationId, marketSkuId, marketVariantId, gradeKey, vaultSellFrom, grading, firstListedAt, includeTaxInLanded, costBasisCents, supplier, priceFloorCents, floorIsNet, reorderPoint, parLevel, preferredSupplier, reorderAlertedAt, isKit, acquiredAt, acquiredSource, weightLb, weightOz, dimensionLIn, dimensionWIn, dimensionHIn, parcelSource, allowanceAppId, assigneeMemberId, consignorId, category);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1687,7 +1967,9 @@ public class ListInventoryItem {
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("    sku: ").append(toIndentedString(sku)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    quantityAvailable: ").append(toIndentedString(quantityAvailable)).append("\n");
@@ -1706,7 +1988,6 @@ public class ListInventoryItem {
     sb.append("    sizeSystem: ").append(toIndentedString(sizeSystem)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    defaultTitle: ").append(toIndentedString(defaultTitle)).append("\n");
-    sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("    videoUrl: ").append(toIndentedString(videoUrl)).append("\n");
     sb.append("    provenanceReceiptId: ").append(toIndentedString(provenanceReceiptId)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
@@ -1715,6 +1996,7 @@ public class ListInventoryItem {
     sb.append("    warehouseLocation: ").append(toIndentedString(warehouseLocation)).append("\n");
     sb.append("    storageBin: ").append(toIndentedString(storageBin)).append("\n");
     sb.append("    storageNote: ").append(toIndentedString(storageNote)).append("\n");
+    sb.append("    locationId: ").append(toIndentedString(locationId)).append("\n");
     sb.append("    marketSkuId: ").append(toIndentedString(marketSkuId)).append("\n");
     sb.append("    marketVariantId: ").append(toIndentedString(marketVariantId)).append("\n");
     sb.append("    gradeKey: ").append(toIndentedString(gradeKey)).append("\n");
@@ -1726,6 +2008,11 @@ public class ListInventoryItem {
     sb.append("    supplier: ").append(toIndentedString(supplier)).append("\n");
     sb.append("    priceFloorCents: ").append(toIndentedString(priceFloorCents)).append("\n");
     sb.append("    floorIsNet: ").append(toIndentedString(floorIsNet)).append("\n");
+    sb.append("    reorderPoint: ").append(toIndentedString(reorderPoint)).append("\n");
+    sb.append("    parLevel: ").append(toIndentedString(parLevel)).append("\n");
+    sb.append("    preferredSupplier: ").append(toIndentedString(preferredSupplier)).append("\n");
+    sb.append("    reorderAlertedAt: ").append(toIndentedString(reorderAlertedAt)).append("\n");
+    sb.append("    isKit: ").append(toIndentedString(isKit)).append("\n");
     sb.append("    acquiredAt: ").append(toIndentedString(acquiredAt)).append("\n");
     sb.append("    acquiredSource: ").append(toIndentedString(acquiredSource)).append("\n");
     sb.append("    weightLb: ").append(toIndentedString(weightLb)).append("\n");
@@ -1733,7 +2020,10 @@ public class ListInventoryItem {
     sb.append("    dimensionLIn: ").append(toIndentedString(dimensionLIn)).append("\n");
     sb.append("    dimensionWIn: ").append(toIndentedString(dimensionWIn)).append("\n");
     sb.append("    dimensionHIn: ").append(toIndentedString(dimensionHIn)).append("\n");
+    sb.append("    parcelSource: ").append(toIndentedString(parcelSource)).append("\n");
     sb.append("    allowanceAppId: ").append(toIndentedString(allowanceAppId)).append("\n");
+    sb.append("    assigneeMemberId: ").append(toIndentedString(assigneeMemberId)).append("\n");
+    sb.append("    consignorId: ").append(toIndentedString(consignorId)).append("\n");
     sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,8 +32,12 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetCreatorImportResponseDataResult
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetCreatorImportResponseDataResult {
+  public static final String SERIALIZED_NAME_OK = "ok";
+  @SerializedName(SERIALIZED_NAME_OK)
+  private Boolean ok;
+
   /**
    * Gets or Sets format
    */
@@ -47,7 +51,9 @@ public class GetCreatorImportResponseDataResult {
     
     DECOR("decor"),
     
-    INTERACTIVE("interactive");
+    INTERACTIVE("interactive"),
+    
+    CARD_GAME("card_game");
 
     private String value;
 
@@ -95,16 +101,35 @@ public class GetCreatorImportResponseDataResult {
   @SerializedName(SERIALIZED_NAME_ISSUES)
   private List<GetCreatorImportResponseDataResultIssues> issues = new ArrayList<GetCreatorImportResponseDataResultIssues>();
 
-  public static final String SERIALIZED_NAME_OK = "ok";
-  @SerializedName(SERIALIZED_NAME_OK)
-  private Boolean ok;
-
   public static final String SERIALIZED_NAME_PREVIEW = "preview";
   @SerializedName(SERIALIZED_NAME_PREVIEW)
   private List<GetCreatorImportResponseDataResultPreview> preview = new ArrayList<GetCreatorImportResponseDataResultPreview>();
 
   public GetCreatorImportResponseDataResult() { 
   }
+
+  public GetCreatorImportResponseDataResult ok(Boolean ok) {
+    
+    this.ok = ok;
+    return this;
+  }
+
+   /**
+   * Get ok
+   * @return ok
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getOk() {
+    return ok;
+  }
+
+
+  public void setOk(Boolean ok) {
+    this.ok = ok;
+  }
+
 
   public GetCreatorImportResponseDataResult format(FormatEnum format) {
     
@@ -157,29 +182,6 @@ public class GetCreatorImportResponseDataResult {
   }
 
 
-  public GetCreatorImportResponseDataResult ok(Boolean ok) {
-    
-    this.ok = ok;
-    return this;
-  }
-
-   /**
-   * Get ok
-   * @return ok
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getOk() {
-    return ok;
-  }
-
-
-  public void setOk(Boolean ok) {
-    this.ok = ok;
-  }
-
-
   public GetCreatorImportResponseDataResult preview(List<GetCreatorImportResponseDataResultPreview> preview) {
     
     this.preview = preview;
@@ -217,9 +219,9 @@ public class GetCreatorImportResponseDataResult {
       return false;
     }
     GetCreatorImportResponseDataResult getCreatorImportResponseDataResult = (GetCreatorImportResponseDataResult) o;
-    return Objects.equals(this.format, getCreatorImportResponseDataResult.format) &&
+    return Objects.equals(this.ok, getCreatorImportResponseDataResult.ok) &&
+        Objects.equals(this.format, getCreatorImportResponseDataResult.format) &&
         Objects.equals(this.issues, getCreatorImportResponseDataResult.issues) &&
-        Objects.equals(this.ok, getCreatorImportResponseDataResult.ok) &&
         Objects.equals(this.preview, getCreatorImportResponseDataResult.preview);
   }
 
@@ -229,7 +231,7 @@ public class GetCreatorImportResponseDataResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(format, issues, ok, preview);
+    return Objects.hash(ok, format, issues, preview);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -243,9 +245,9 @@ public class GetCreatorImportResponseDataResult {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetCreatorImportResponseDataResult {\n");
+    sb.append("    ok: ").append(toIndentedString(ok)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    issues: ").append(toIndentedString(issues)).append("\n");
-    sb.append("    ok: ").append(toIndentedString(ok)).append("\n");
     sb.append("    preview: ").append(toIndentedString(preview)).append("\n");
     sb.append("}");
     return sb.toString();

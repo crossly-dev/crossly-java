@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,6 +29,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.crossly.model.order.GetOrderResponseAppShare;
+import net.crossly.model.order.GetOrderResponseBuyerAddress;
+import net.crossly.model.order.GetOrderResponseBuyerCompany;
 import net.crossly.model.order.GetOrderResponseLineItems;
 import net.crossly.model.order.GetOrderResponseTrackingHistory;
 import net.crossly.model.order.GetOrderResponseTrade;
@@ -38,7 +40,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListOrdersItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListOrdersItem {
   public static final String SERIALIZED_NAME_APP_SHARE = "appShare";
   @SerializedName(SERIALIZED_NAME_APP_SHARE)
@@ -47,6 +49,14 @@ public class ListOrdersItem {
   public static final String SERIALIZED_NAME_TRADE = "trade";
   @SerializedName(SERIALIZED_NAME_TRADE)
   private GetOrderResponseTrade trade;
+
+  public static final String SERIALIZED_NAME_BUYER_COMPANY = "buyerCompany";
+  @SerializedName(SERIALIZED_NAME_BUYER_COMPANY)
+  private GetOrderResponseBuyerCompany buyerCompany;
+
+  public static final String SERIALIZED_NAME_BUYER_ADDRESS = "buyerAddress";
+  @SerializedName(SERIALIZED_NAME_BUYER_ADDRESS)
+  private GetOrderResponseBuyerAddress buyerAddress;
 
   public static final String SERIALIZED_NAME_SALE_PRICE = "salePrice";
   @SerializedName(SERIALIZED_NAME_SALE_PRICE)
@@ -111,6 +121,10 @@ public class ListOrdersItem {
   public static final String SERIALIZED_NAME_PLATFORM_ORDER_ID = "platformOrderId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_ORDER_ID)
   private String platformOrderId;
+
+  public static final String SERIALIZED_NAME_ORDER_NUMBER = "orderNumber";
+  @SerializedName(SERIALIZED_NAME_ORDER_NUMBER)
+  private String orderNumber;
 
   public static final String SERIALIZED_NAME_REPORTED_BY_APP_ID = "reportedByAppId";
   @SerializedName(SERIALIZED_NAME_REPORTED_BY_APP_ID)
@@ -280,6 +294,10 @@ public class ListOrdersItem {
   @SerializedName(SERIALIZED_NAME_LAST_CHAT_CHECK_AT)
   private OffsetDateTime lastChatCheckAt;
 
+  public static final String SERIALIZED_NAME_LAST_TRACKING_CHECK_AT = "lastTrackingCheckAt";
+  @SerializedName(SERIALIZED_NAME_LAST_TRACKING_CHECK_AT)
+  private OffsetDateTime lastTrackingCheckAt;
+
   public static final String SERIALIZED_NAME_IS_DISPUTED = "isDisputed";
   @SerializedName(SERIALIZED_NAME_IS_DISPUTED)
   private Boolean isDisputed;
@@ -368,6 +386,10 @@ public class ListOrdersItem {
   @SerializedName(SERIALIZED_NAME_PLATFORM_CONFIRMED_AT)
   private OffsetDateTime platformConfirmedAt;
 
+  public static final String SERIALIZED_NAME_ASSIGNEE_MEMBER_ID = "assigneeMemberId";
+  @SerializedName(SERIALIZED_NAME_ASSIGNEE_MEMBER_ID)
+  private String assigneeMemberId;
+
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
   private OffsetDateTime createdAt;
@@ -426,6 +448,52 @@ public class ListOrdersItem {
 
   public void setTrade(GetOrderResponseTrade trade) {
     this.trade = trade;
+  }
+
+
+  public ListOrdersItem buyerCompany(GetOrderResponseBuyerCompany buyerCompany) {
+    
+    this.buyerCompany = buyerCompany;
+    return this;
+  }
+
+   /**
+   * Get buyerCompany
+   * @return buyerCompany
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetOrderResponseBuyerCompany getBuyerCompany() {
+    return buyerCompany;
+  }
+
+
+  public void setBuyerCompany(GetOrderResponseBuyerCompany buyerCompany) {
+    this.buyerCompany = buyerCompany;
+  }
+
+
+  public ListOrdersItem buyerAddress(GetOrderResponseBuyerAddress buyerAddress) {
+    
+    this.buyerAddress = buyerAddress;
+    return this;
+  }
+
+   /**
+   * Get buyerAddress
+   * @return buyerAddress
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetOrderResponseBuyerAddress getBuyerAddress() {
+    return buyerAddress;
+  }
+
+
+  public void setBuyerAddress(GetOrderResponseBuyerAddress buyerAddress) {
+    this.buyerAddress = buyerAddress;
   }
 
 
@@ -802,6 +870,29 @@ public class ListOrdersItem {
 
   public void setPlatformOrderId(String platformOrderId) {
     this.platformOrderId = platformOrderId;
+  }
+
+
+  public ListOrdersItem orderNumber(String orderNumber) {
+    
+    this.orderNumber = orderNumber;
+    return this;
+  }
+
+   /**
+   * 1570: a Crossly sale&#39;s readable checkout number (services/order-numbers); null elsewhere. platformOrderId &#x3D; pi id.
+   * @return orderNumber
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id.")
+
+  public String getOrderNumber() {
+    return orderNumber;
+  }
+
+
+  public void setOrderNumber(String orderNumber) {
+    this.orderNumber = orderNumber;
   }
 
 
@@ -1787,6 +1878,29 @@ public class ListOrdersItem {
   }
 
 
+  public ListOrdersItem lastTrackingCheckAt(OffsetDateTime lastTrackingCheckAt) {
+    
+    this.lastTrackingCheckAt = lastTrackingCheckAt;
+    return this;
+  }
+
+   /**
+   * Last time the shipping-tracking poller refreshed this order&#39;s tracking. NULL &#x3D; never. The sweep&#39;s cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can&#39;t starve. See migration 1611.
+   * @return lastTrackingCheckAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611.")
+
+  public OffsetDateTime getLastTrackingCheckAt() {
+    return lastTrackingCheckAt;
+  }
+
+
+  public void setLastTrackingCheckAt(OffsetDateTime lastTrackingCheckAt) {
+    this.lastTrackingCheckAt = lastTrackingCheckAt;
+  }
+
+
   public ListOrdersItem isDisputed(Boolean isDisputed) {
     
     this.isDisputed = isDisputed;
@@ -2298,6 +2412,29 @@ public class ListOrdersItem {
   }
 
 
+  public ListOrdersItem assigneeMemberId(String assigneeMemberId) {
+    
+    this.assigneeMemberId = assigneeMemberId;
+    return this;
+  }
+
+   /**
+   * The teammate this order is assigned to (team_members.id, migration 1613); NULL &#x3D; unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+   * @return assigneeMemberId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.")
+
+  public String getAssigneeMemberId() {
+    return assigneeMemberId;
+  }
+
+
+  public void setAssigneeMemberId(String assigneeMemberId) {
+    this.assigneeMemberId = assigneeMemberId;
+  }
+
+
   public ListOrdersItem createdAt(OffsetDateTime createdAt) {
     
     this.createdAt = createdAt;
@@ -2378,6 +2515,8 @@ public class ListOrdersItem {
     ListOrdersItem listOrdersItem = (ListOrdersItem) o;
     return Objects.equals(this.appShare, listOrdersItem.appShare) &&
         Objects.equals(this.trade, listOrdersItem.trade) &&
+        Objects.equals(this.buyerCompany, listOrdersItem.buyerCompany) &&
+        Objects.equals(this.buyerAddress, listOrdersItem.buyerAddress) &&
         Objects.equals(this.salePrice, listOrdersItem.salePrice) &&
         Objects.equals(this.platformFee, listOrdersItem.platformFee) &&
         Objects.equals(this.taxCollected, listOrdersItem.taxCollected) &&
@@ -2394,6 +2533,7 @@ public class ListOrdersItem {
         Objects.equals(this.platformListingId, listOrdersItem.platformListingId) &&
         Objects.equals(this.platform, listOrdersItem.platform) &&
         Objects.equals(this.platformOrderId, listOrdersItem.platformOrderId) &&
+        Objects.equals(this.orderNumber, listOrdersItem.orderNumber) &&
         Objects.equals(this.reportedByAppId, listOrdersItem.reportedByAppId) &&
         Objects.equals(this.storefrontId, listOrdersItem.storefrontId) &&
         Objects.equals(this.buyerUsername, listOrdersItem.buyerUsername) &&
@@ -2436,6 +2576,7 @@ public class ListOrdersItem {
         Objects.equals(this.oversoldBy, listOrdersItem.oversoldBy) &&
         Objects.equals(this.lastStatusCheckAt, listOrdersItem.lastStatusCheckAt) &&
         Objects.equals(this.lastChatCheckAt, listOrdersItem.lastChatCheckAt) &&
+        Objects.equals(this.lastTrackingCheckAt, listOrdersItem.lastTrackingCheckAt) &&
         Objects.equals(this.isDisputed, listOrdersItem.isDisputed) &&
         Objects.equals(this.disputeReason, listOrdersItem.disputeReason) &&
         Objects.equals(this.disputePlatformCaseId, listOrdersItem.disputePlatformCaseId) &&
@@ -2458,6 +2599,7 @@ public class ListOrdersItem {
         Objects.equals(this.fulfillmentMethod, listOrdersItem.fulfillmentMethod) &&
         Objects.equals(this.source, listOrdersItem.source) &&
         Objects.equals(this.platformConfirmedAt, listOrdersItem.platformConfirmedAt) &&
+        Objects.equals(this.assigneeMemberId, listOrdersItem.assigneeMemberId) &&
         Objects.equals(this.createdAt, listOrdersItem.createdAt) &&
         Objects.equals(this.updatedAt, listOrdersItem.updatedAt) &&
         Objects.equals(this.deletedAt, listOrdersItem.deletedAt);
@@ -2469,7 +2611,7 @@ public class ListOrdersItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(appShare, trade, salePrice, platformFee, taxCollected, shippingCharged, feeSource, detailsPending, sku, quantity, lineItems, id, userId, inventoryItemId, listingId, platformListingId, platform, platformOrderId, reportedByAppId, storefrontId, buyerUsername, pickupPoint, consolidationId, dutiesCents, dutiesRefundedAt, status, salesChannel, channelLocationId, channel, invoiceId, buyerCompanyId, packagePresetId, carrier, service, trackingNumber, easypostShipmentId, easypostTrackerId, easypostRateId, shippingLabelUrl, labelPurchasedAt, shippedAt, estimatedDelivery, deliveredAt, carrierStatus, carrierStatusDetail, trackingHistory, deliveryLocation, deliverySignature, trackingSubmittedAt, trackingSubmitStatus, labelCost, costOfGoods, requestedCarrier, requestedService, handlingTimeDays, shipByAt, shipByAlertedAt, oversoldBy, lastStatusCheckAt, lastChatCheckAt, isDisputed, disputeReason, disputePlatformCaseId, disputeResolvedAt, refundAmount, refundReason, refundPlatformId, refundedAt, cancelledAt, cancellationReason, notes, arrivalConditionRequestedAt, arrivalConditionSubmittedAt, arrivalConditionDeclinedAt, deliveryPhotoUrl, deliveryPhotoSource, purchaseOrderRef, arrivalConditionPhotos, buyerEmail, fulfillmentMethod, source, platformConfirmedAt, createdAt, updatedAt, deletedAt);
+    return Objects.hash(appShare, trade, buyerCompany, buyerAddress, salePrice, platformFee, taxCollected, shippingCharged, feeSource, detailsPending, sku, quantity, lineItems, id, userId, inventoryItemId, listingId, platformListingId, platform, platformOrderId, orderNumber, reportedByAppId, storefrontId, buyerUsername, pickupPoint, consolidationId, dutiesCents, dutiesRefundedAt, status, salesChannel, channelLocationId, channel, invoiceId, buyerCompanyId, packagePresetId, carrier, service, trackingNumber, easypostShipmentId, easypostTrackerId, easypostRateId, shippingLabelUrl, labelPurchasedAt, shippedAt, estimatedDelivery, deliveredAt, carrierStatus, carrierStatusDetail, trackingHistory, deliveryLocation, deliverySignature, trackingSubmittedAt, trackingSubmitStatus, labelCost, costOfGoods, requestedCarrier, requestedService, handlingTimeDays, shipByAt, shipByAlertedAt, oversoldBy, lastStatusCheckAt, lastChatCheckAt, lastTrackingCheckAt, isDisputed, disputeReason, disputePlatformCaseId, disputeResolvedAt, refundAmount, refundReason, refundPlatformId, refundedAt, cancelledAt, cancellationReason, notes, arrivalConditionRequestedAt, arrivalConditionSubmittedAt, arrivalConditionDeclinedAt, deliveryPhotoUrl, deliveryPhotoSource, purchaseOrderRef, arrivalConditionPhotos, buyerEmail, fulfillmentMethod, source, platformConfirmedAt, assigneeMemberId, createdAt, updatedAt, deletedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2485,6 +2627,8 @@ public class ListOrdersItem {
     sb.append("class ListOrdersItem {\n");
     sb.append("    appShare: ").append(toIndentedString(appShare)).append("\n");
     sb.append("    trade: ").append(toIndentedString(trade)).append("\n");
+    sb.append("    buyerCompany: ").append(toIndentedString(buyerCompany)).append("\n");
+    sb.append("    buyerAddress: ").append(toIndentedString(buyerAddress)).append("\n");
     sb.append("    salePrice: ").append(toIndentedString(salePrice)).append("\n");
     sb.append("    platformFee: ").append(toIndentedString(platformFee)).append("\n");
     sb.append("    taxCollected: ").append(toIndentedString(taxCollected)).append("\n");
@@ -2501,6 +2645,7 @@ public class ListOrdersItem {
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    platformOrderId: ").append(toIndentedString(platformOrderId)).append("\n");
+    sb.append("    orderNumber: ").append(toIndentedString(orderNumber)).append("\n");
     sb.append("    reportedByAppId: ").append(toIndentedString(reportedByAppId)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    buyerUsername: ").append(toIndentedString(buyerUsername)).append("\n");
@@ -2543,6 +2688,7 @@ public class ListOrdersItem {
     sb.append("    oversoldBy: ").append(toIndentedString(oversoldBy)).append("\n");
     sb.append("    lastStatusCheckAt: ").append(toIndentedString(lastStatusCheckAt)).append("\n");
     sb.append("    lastChatCheckAt: ").append(toIndentedString(lastChatCheckAt)).append("\n");
+    sb.append("    lastTrackingCheckAt: ").append(toIndentedString(lastTrackingCheckAt)).append("\n");
     sb.append("    isDisputed: ").append(toIndentedString(isDisputed)).append("\n");
     sb.append("    disputeReason: ").append(toIndentedString(disputeReason)).append("\n");
     sb.append("    disputePlatformCaseId: ").append(toIndentedString(disputePlatformCaseId)).append("\n");
@@ -2565,6 +2711,7 @@ public class ListOrdersItem {
     sb.append("    fulfillmentMethod: ").append(toIndentedString(fulfillmentMethod)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    platformConfirmedAt: ").append(toIndentedString(platformConfirmedAt)).append("\n");
+    sb.append("    assigneeMemberId: ").append(toIndentedString(assigneeMemberId)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    deletedAt: ").append(toIndentedString(deletedAt)).append("\n");

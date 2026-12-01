@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBuyerVaultMarketOptionPositionResponsePositionsContract
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerVaultMarketOptionPositionResponsePositionsContract {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -107,9 +107,9 @@ public class GetBuyerVaultMarketOptionPositionResponsePositionsContract {
    */
   @JsonAdapter(CycleEnum.Adapter.class)
   public enum CycleEnum {
-    MONTHLY("monthly"),
+    WEEKLY("weekly"),
     
-    WEEKLY("weekly");
+    MONTHLY("monthly");
 
     private String value;
 
@@ -158,9 +158,9 @@ public class GetBuyerVaultMarketOptionPositionResponsePositionsContract {
    */
   @JsonAdapter(StatusEnum.Adapter.class)
   public enum StatusEnum {
-    OPEN("open"),
-    
     EXPIRED("expired"),
+    
+    OPEN("open"),
     
     DELISTED("delisted"),
     

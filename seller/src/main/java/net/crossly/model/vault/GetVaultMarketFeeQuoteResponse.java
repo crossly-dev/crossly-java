@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,15 +30,11 @@ import net.crossly.model.vault.GetVaultMarketFeeQuoteResponsePrograms;
 /**
  * GetVaultMarketFeeQuoteResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetVaultMarketFeeQuoteResponse {
-  public static final String SERIALIZED_NAME_PAID_ON_TOP = "paidOnTop";
-  @SerializedName(SERIALIZED_NAME_PAID_ON_TOP)
-  private Boolean paidOnTop;
-
-  public static final String SERIALIZED_NAME_PROGRAMS = "programs";
-  @SerializedName(SERIALIZED_NAME_PROGRAMS)
-  private GetVaultMarketFeeQuoteResponsePrograms programs;
+  public static final String SERIALIZED_NAME_BOOK_KEY = "bookKey";
+  @SerializedName(SERIALIZED_NAME_BOOK_KEY)
+  private String bookKey;
 
   /**
    * Gets or Sets side
@@ -111,56 +107,37 @@ public class GetVaultMarketFeeQuoteResponse {
   @SerializedName(SERIALIZED_NAME_FLOOR_BPS)
   private BigDecimal floorBps;
 
-  public static final String SERIALIZED_NAME_BOOK_KEY = "bookKey";
-  @SerializedName(SERIALIZED_NAME_BOOK_KEY)
-  private String bookKey;
+  public static final String SERIALIZED_NAME_PAID_ON_TOP = "paidOnTop";
+  @SerializedName(SERIALIZED_NAME_PAID_ON_TOP)
+  private Boolean paidOnTop;
+
+  public static final String SERIALIZED_NAME_PROGRAMS = "programs";
+  @SerializedName(SERIALIZED_NAME_PROGRAMS)
+  private GetVaultMarketFeeQuoteResponsePrograms programs;
 
   public GetVaultMarketFeeQuoteResponse() { 
   }
 
-  public GetVaultMarketFeeQuoteResponse paidOnTop(Boolean paidOnTop) {
+  public GetVaultMarketFeeQuoteResponse bookKey(String bookKey) {
     
-    this.paidOnTop = paidOnTop;
+    this.bookKey = bookKey;
     return this;
   }
 
    /**
-   * Get paidOnTop
-   * @return paidOnTop
+   * Get bookKey
+   * @return bookKey
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public Boolean getPaidOnTop() {
-    return paidOnTop;
+  public String getBookKey() {
+    return bookKey;
   }
 
 
-  public void setPaidOnTop(Boolean paidOnTop) {
-    this.paidOnTop = paidOnTop;
-  }
-
-
-  public GetVaultMarketFeeQuoteResponse programs(GetVaultMarketFeeQuoteResponsePrograms programs) {
-    
-    this.programs = programs;
-    return this;
-  }
-
-   /**
-   * Get programs
-   * @return programs
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketFeeQuoteResponsePrograms getPrograms() {
-    return programs;
-  }
-
-
-  public void setPrograms(GetVaultMarketFeeQuoteResponsePrograms programs) {
-    this.programs = programs;
+  public void setBookKey(String bookKey) {
+    this.bookKey = bookKey;
   }
 
 
@@ -302,26 +279,49 @@ public class GetVaultMarketFeeQuoteResponse {
   }
 
 
-  public GetVaultMarketFeeQuoteResponse bookKey(String bookKey) {
+  public GetVaultMarketFeeQuoteResponse paidOnTop(Boolean paidOnTop) {
     
-    this.bookKey = bookKey;
+    this.paidOnTop = paidOnTop;
     return this;
   }
 
    /**
-   * Get bookKey
-   * @return bookKey
+   * True for a buyer: the fee is added to the price. A seller&#39;s comes out of the proceeds.
+   * @return paidOnTop
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "True for a buyer: the fee is added to the price. A seller's comes out of the proceeds.")
+
+  public Boolean getPaidOnTop() {
+    return paidOnTop;
+  }
+
+
+  public void setPaidOnTop(Boolean paidOnTop) {
+    this.paidOnTop = paidOnTop;
+  }
+
+
+  public GetVaultMarketFeeQuoteResponse programs(GetVaultMarketFeeQuoteResponsePrograms programs) {
+    
+    this.programs = programs;
+    return this;
+  }
+
+   /**
+   * Get programs
+   * @return programs
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getBookKey() {
-    return bookKey;
+  public GetVaultMarketFeeQuoteResponsePrograms getPrograms() {
+    return programs;
   }
 
 
-  public void setBookKey(String bookKey) {
-    this.bookKey = bookKey;
+  public void setPrograms(GetVaultMarketFeeQuoteResponsePrograms programs) {
+    this.programs = programs;
   }
 
 
@@ -334,35 +334,35 @@ public class GetVaultMarketFeeQuoteResponse {
       return false;
     }
     GetVaultMarketFeeQuoteResponse getVaultMarketFeeQuoteResponse = (GetVaultMarketFeeQuoteResponse) o;
-    return Objects.equals(this.paidOnTop, getVaultMarketFeeQuoteResponse.paidOnTop) &&
-        Objects.equals(this.programs, getVaultMarketFeeQuoteResponse.programs) &&
+    return Objects.equals(this.bookKey, getVaultMarketFeeQuoteResponse.bookKey) &&
         Objects.equals(this.side, getVaultMarketFeeQuoteResponse.side) &&
         Objects.equals(this.priceCents, getVaultMarketFeeQuoteResponse.priceCents) &&
         Objects.equals(this.quantity, getVaultMarketFeeQuoteResponse.quantity) &&
         Objects.equals(this.maker, getVaultMarketFeeQuoteResponse.maker) &&
         Objects.equals(this.taker, getVaultMarketFeeQuoteResponse.taker) &&
         Objects.equals(this.floorBps, getVaultMarketFeeQuoteResponse.floorBps) &&
-        Objects.equals(this.bookKey, getVaultMarketFeeQuoteResponse.bookKey);
+        Objects.equals(this.paidOnTop, getVaultMarketFeeQuoteResponse.paidOnTop) &&
+        Objects.equals(this.programs, getVaultMarketFeeQuoteResponse.programs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paidOnTop, programs, side, priceCents, quantity, maker, taker, floorBps, bookKey);
+    return Objects.hash(bookKey, side, priceCents, quantity, maker, taker, floorBps, paidOnTop, programs);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetVaultMarketFeeQuoteResponse {\n");
-    sb.append("    paidOnTop: ").append(toIndentedString(paidOnTop)).append("\n");
-    sb.append("    programs: ").append(toIndentedString(programs)).append("\n");
+    sb.append("    bookKey: ").append(toIndentedString(bookKey)).append("\n");
     sb.append("    side: ").append(toIndentedString(side)).append("\n");
     sb.append("    priceCents: ").append(toIndentedString(priceCents)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    maker: ").append(toIndentedString(maker)).append("\n");
     sb.append("    taker: ").append(toIndentedString(taker)).append("\n");
     sb.append("    floorBps: ").append(toIndentedString(floorBps)).append("\n");
-    sb.append("    bookKey: ").append(toIndentedString(bookKey)).append("\n");
+    sb.append("    paidOnTop: ").append(toIndentedString(paidOnTop)).append("\n");
+    sb.append("    programs: ").append(toIndentedString(programs)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListConnectedAppsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListConnectedAppsItem {
   public static final String SERIALIZED_NAME_GRANT_ID = "grantId";
   @SerializedName(SERIALIZED_NAME_GRANT_ID)
@@ -77,6 +77,38 @@ public class ListConnectedAppsItem {
   public static final String SERIALIZED_NAME_REV_SHARE_BPS = "revShareBps";
   @SerializedName(SERIALIZED_NAME_REV_SHARE_BPS)
   private BigDecimal revShareBps;
+
+  public static final String SERIALIZED_NAME_PUBLISHER_NAME = "publisherName";
+  @SerializedName(SERIALIZED_NAME_PUBLISHER_NAME)
+  private String publisherName;
+
+  public static final String SERIALIZED_NAME_TAGLINE = "tagline";
+  @SerializedName(SERIALIZED_NAME_TAGLINE)
+  private String tagline;
+
+  public static final String SERIALIZED_NAME_SLUG = "slug";
+  @SerializedName(SERIALIZED_NAME_SLUG)
+  private String slug;
+
+  public static final String SERIALIZED_NAME_LISTED = "listed";
+  @SerializedName(SERIALIZED_NAME_LISTED)
+  private Boolean listed;
+
+  public static final String SERIALIZED_NAME_VERIFIED = "verified";
+  @SerializedName(SERIALIZED_NAME_VERIFIED)
+  private Boolean verified;
+
+  public static final String SERIALIZED_NAME_SUPPORT_URL = "supportUrl";
+  @SerializedName(SERIALIZED_NAME_SUPPORT_URL)
+  private String supportUrl;
+
+  public static final String SERIALIZED_NAME_PRIVACY_URL = "privacyUrl";
+  @SerializedName(SERIALIZED_NAME_PRIVACY_URL)
+  private String privacyUrl;
+
+  public static final String SERIALIZED_NAME_TERMS_URL = "termsUrl";
+  @SerializedName(SERIALIZED_NAME_TERMS_URL)
+  private String termsUrl;
 
   public ListConnectedAppsItem() { 
   }
@@ -339,6 +371,190 @@ public class ListConnectedAppsItem {
   }
 
 
+  public ListConnectedAppsItem publisherName(String publisherName) {
+    
+    this.publisherName = publisherName;
+    return this;
+  }
+
+   /**
+   * Who publishes it (spec DV2 \&quot;by publisher\&quot;): the store that owns the app (drizzle/1320), else its developer&#39;s display name for an app still waiting for a store.
+   * @return publisherName
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.")
+
+  public String getPublisherName() {
+    return publisherName;
+  }
+
+
+  public void setPublisherName(String publisherName) {
+    this.publisherName = publisherName;
+  }
+
+
+  public ListConnectedAppsItem tagline(String tagline) {
+    
+    this.tagline = tagline;
+    return this;
+  }
+
+   /**
+   * \&quot;About this app\&quot; (spec DV2): the directory profile when it is listed, else these facts in a dialog.
+   * @return tagline
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "\"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.")
+
+  public String getTagline() {
+    return tagline;
+  }
+
+
+  public void setTagline(String tagline) {
+    this.tagline = tagline;
+  }
+
+
+  public ListConnectedAppsItem slug(String slug) {
+    
+    this.slug = slug;
+    return this;
+  }
+
+   /**
+   * Get slug
+   * @return slug
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getSlug() {
+    return slug;
+  }
+
+
+  public void setSlug(String slug) {
+    this.slug = slug;
+  }
+
+
+  public ListConnectedAppsItem listed(Boolean listed) {
+    
+    this.listed = listed;
+    return this;
+  }
+
+   /**
+   * Get listed
+   * @return listed
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getListed() {
+    return listed;
+  }
+
+
+  public void setListed(Boolean listed) {
+    this.listed = listed;
+  }
+
+
+  public ListConnectedAppsItem verified(Boolean verified) {
+    
+    this.verified = verified;
+    return this;
+  }
+
+   /**
+   * Get verified
+   * @return verified
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getVerified() {
+    return verified;
+  }
+
+
+  public void setVerified(Boolean verified) {
+    this.verified = verified;
+  }
+
+
+  public ListConnectedAppsItem supportUrl(String supportUrl) {
+    
+    this.supportUrl = supportUrl;
+    return this;
+  }
+
+   /**
+   * Get supportUrl
+   * @return supportUrl
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getSupportUrl() {
+    return supportUrl;
+  }
+
+
+  public void setSupportUrl(String supportUrl) {
+    this.supportUrl = supportUrl;
+  }
+
+
+  public ListConnectedAppsItem privacyUrl(String privacyUrl) {
+    
+    this.privacyUrl = privacyUrl;
+    return this;
+  }
+
+   /**
+   * Get privacyUrl
+   * @return privacyUrl
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getPrivacyUrl() {
+    return privacyUrl;
+  }
+
+
+  public void setPrivacyUrl(String privacyUrl) {
+    this.privacyUrl = privacyUrl;
+  }
+
+
+  public ListConnectedAppsItem termsUrl(String termsUrl) {
+    
+    this.termsUrl = termsUrl;
+    return this;
+  }
+
+   /**
+   * Get termsUrl
+   * @return termsUrl
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getTermsUrl() {
+    return termsUrl;
+  }
+
+
+  public void setTermsUrl(String termsUrl) {
+    this.termsUrl = termsUrl;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -358,7 +574,15 @@ public class ListConnectedAppsItem {
         Objects.equals(this.homepageUrl, listConnectedAppsItem.homepageUrl) &&
         Objects.equals(this.developerName, listConnectedAppsItem.developerName) &&
         Objects.equals(this.developerEmail, listConnectedAppsItem.developerEmail) &&
-        Objects.equals(this.revShareBps, listConnectedAppsItem.revShareBps);
+        Objects.equals(this.revShareBps, listConnectedAppsItem.revShareBps) &&
+        Objects.equals(this.publisherName, listConnectedAppsItem.publisherName) &&
+        Objects.equals(this.tagline, listConnectedAppsItem.tagline) &&
+        Objects.equals(this.slug, listConnectedAppsItem.slug) &&
+        Objects.equals(this.listed, listConnectedAppsItem.listed) &&
+        Objects.equals(this.verified, listConnectedAppsItem.verified) &&
+        Objects.equals(this.supportUrl, listConnectedAppsItem.supportUrl) &&
+        Objects.equals(this.privacyUrl, listConnectedAppsItem.privacyUrl) &&
+        Objects.equals(this.termsUrl, listConnectedAppsItem.termsUrl);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -367,7 +591,7 @@ public class ListConnectedAppsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(grantId, scopes, connectedAt, lastUsedAt, appId, appName, appDescription, homepageUrl, developerName, developerEmail, revShareBps);
+    return Objects.hash(grantId, scopes, connectedAt, lastUsedAt, appId, appName, appDescription, homepageUrl, developerName, developerEmail, revShareBps, publisherName, tagline, slug, listed, verified, supportUrl, privacyUrl, termsUrl);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -392,6 +616,14 @@ public class ListConnectedAppsItem {
     sb.append("    developerName: ").append(toIndentedString(developerName)).append("\n");
     sb.append("    developerEmail: ").append(toIndentedString(developerEmail)).append("\n");
     sb.append("    revShareBps: ").append(toIndentedString(revShareBps)).append("\n");
+    sb.append("    publisherName: ").append(toIndentedString(publisherName)).append("\n");
+    sb.append("    tagline: ").append(toIndentedString(tagline)).append("\n");
+    sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
+    sb.append("    listed: ").append(toIndentedString(listed)).append("\n");
+    sb.append("    verified: ").append(toIndentedString(verified)).append("\n");
+    sb.append("    supportUrl: ").append(toIndentedString(supportUrl)).append("\n");
+    sb.append("    privacyUrl: ").append(toIndentedString(privacyUrl)).append("\n");
+    sb.append("    termsUrl: ").append(toIndentedString(termsUrl)).append("\n");
     sb.append("}");
     return sb.toString();
   }

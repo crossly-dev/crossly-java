@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 <a name="getSearch"></a>
 # **getSearch**
-> GetSearchResponse getSearch(q, types, limit)
+> GetSearchResponse getSearch().q(q).types(types).limit(limit).execute();
 
 Search everything in your business at once: inventory, listings, orders, sales, customers, conversations, offers, shipments and returns. Exact identifiers (SKU, barcode, order number, tracking number, buyer email, marketplace listing id or a pasted listing URL) rank first, then prefixes, then fuzzy title / brand / buyer matches. Operators: sku:, order:, buyer:, tracking:, in:&lt;type&gt;, status:, platform:. Groups your token has no read scope for are left out.
 
@@ -37,7 +37,11 @@ public class Example {
     String types = "types_example"; // String | Comma-separated groups to search: inventory, listings, orders, sales, customers, conversations, offers, shipments, returns.
     Integer limit = 5; // Integer | Hits per group.
     try {
-      GetSearchResponse result = apiInstance.getSearch(q, types, limit);
+      GetSearchResponse result = apiInstance.getSearch()
+            .q(q)
+            .types(types)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SearchApi#getSearch");

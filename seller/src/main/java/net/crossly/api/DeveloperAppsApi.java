@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,6 +29,8 @@ import java.io.IOException;
 
 import net.crossly.model.developer.CreateDeveloperAppClientVersionResponse;
 import net.crossly.model.developer.CreateDeveloperAppConformanceRunAbortResponse;
+import net.crossly.model.developer.CreateDeveloperAppRequest;
+import net.crossly.model.developer.CreateDeveloperAppResponse;
 import net.crossly.model.common.DeveloperAppCertificationResponse;
 import net.crossly.model.common.DeveloperAppVerificationResponse;
 import net.crossly.model.common.Error;
@@ -37,12 +39,20 @@ import net.crossly.model.developer.GetDeveloperAppClientVersionResponse;
 import net.crossly.model.developer.GetDeveloperAppConformanceRunResponse;
 import net.crossly.model.developer.GetDeveloperAppHealthResponse;
 import net.crossly.model.developer.GetDeveloperAppProfileResponse;
+import net.crossly.model.developer.GetDeveloperAppResponse;
 import net.crossly.model.developer.GetDeveloperAppReviewResponse;
 import net.crossly.model.developer.GetDeveloperAppVerificationResponse;
 import net.crossly.model.developer.ListDeveloperAppClientVersionsResponse;
 import net.crossly.model.developer.ListDeveloperAppConformanceRunsResponse;
+import net.crossly.model.developer.ListDeveloperAppsResponse;
+import java.util.UUID;
+import net.crossly.model.developer.UpdateDeveloperAppListingRequest;
 import net.crossly.model.developer.UpdateDeveloperAppListingResponse;
 import net.crossly.model.developer.UpdateDeveloperAppProfileResponse;
+import net.crossly.model.developer.UpdateDeveloperAppRequest;
+import net.crossly.model.developer.UpdateDeveloperAppResponse;
+import net.crossly.model.developer.UpdateDeveloperAppStoreRequest;
+import net.crossly.model.developer.UpdateDeveloperAppStoreResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -87,12 +97,177 @@ public class DeveloperAppsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call createDeveloperAppCall(CreateDeveloperAppRequest createDeveloperAppRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createDeveloperAppRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/developer/apps";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDeveloperAppValidateBeforeCall(CreateDeveloperAppRequest createDeveloperAppRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createDeveloperAppRequest' is set
+        if (createDeveloperAppRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDeveloperAppRequest' when calling createDeveloperApp(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDeveloperAppCall(createDeveloperAppRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateDeveloperAppResponse> createDeveloperAppWithHttpInfo(CreateDeveloperAppRequest createDeveloperAppRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDeveloperAppValidateBeforeCall(createDeveloperAppRequest, null);
+        Type localVarReturnType = new TypeToken<CreateDeveloperAppResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDeveloperAppAsync(CreateDeveloperAppRequest createDeveloperAppRequest, final ApiCallback<CreateDeveloperAppResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDeveloperAppValidateBeforeCall(createDeveloperAppRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateDeveloperAppResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDeveloperAppRequest {
+        private final CreateDeveloperAppRequest createDeveloperAppRequest;
+
+        private APIcreateDeveloperAppRequest(CreateDeveloperAppRequest createDeveloperAppRequest) {
+            this.createDeveloperAppRequest = createDeveloperAppRequest;
+        }
+
+        /**
+         * Build call for createDeveloperApp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppCall(createDeveloperAppRequest, _callback);
+        }
+
+        /**
+         * Execute createDeveloperApp request
+         * @return CreateDeveloperAppResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDeveloperAppResponse execute() throws ApiException {
+            ApiResponse<CreateDeveloperAppResponse> localVarResp = createDeveloperAppWithHttpInfo(createDeveloperAppRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperApp request with HTTP info returned
+         * @return ApiResponse&lt;CreateDeveloperAppResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDeveloperAppResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppWithHttpInfo(createDeveloperAppRequest);
+        }
+
+        /**
+         * Execute createDeveloperApp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDeveloperAppResponse> _callback) throws ApiException {
+            return createDeveloperAppAsync(createDeveloperAppRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppCertificationSubmit
-     * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+     * 
+     * @param createDeveloperAppRequest  (required)
+     * @return APIcreateDeveloperAppRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -105,7 +280,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppCertificationSubmitCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppRequest createDeveloperApp(CreateDeveloperAppRequest createDeveloperAppRequest) {
+        return new APIcreateDeveloperAppRequest(createDeveloperAppRequest);
+    }
+    private okhttp3.Call createDeveloperAppCertificationSubmitCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -166,85 +344,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
-     * 
-     * @param appId  (required)
-     * @return DeveloperAppCertificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeveloperAppCertificationResponse createDeveloperAppCertificationSubmit(String appId) throws ApiException {
-        ApiResponse<DeveloperAppCertificationResponse> localVarResp = createDeveloperAppCertificationSubmitWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;DeveloperAppCertificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeveloperAppCertificationResponse> createDeveloperAppCertificationSubmitWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<DeveloperAppCertificationResponse> createDeveloperAppCertificationSubmitWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppCertificationSubmitValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<DeveloperAppCertificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppCertificationSubmitAsync(String appId, final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppCertificationSubmitAsync(String appId, final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppCertificationSubmitValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<DeveloperAppCertificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppCertificationSubmitRequest {
+        private final String appId;
+
+        private APIcreateDeveloperAppCertificationSubmitRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for createDeveloperAppCertificationSubmit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppCertificationSubmitCall(appId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppCertificationSubmit request
+         * @return DeveloperAppCertificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeveloperAppCertificationResponse execute() throws ApiException {
+            ApiResponse<DeveloperAppCertificationResponse> localVarResp = createDeveloperAppCertificationSubmitWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppCertificationSubmit request with HTTP info returned
+         * @return ApiResponse&lt;DeveloperAppCertificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeveloperAppCertificationResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppCertificationSubmitWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute createDeveloperAppCertificationSubmit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
+            return createDeveloperAppCertificationSubmitAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppCertificationWithdraw
+     * Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDeveloperAppCertificationSubmitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -257,7 +467,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppCertificationWithdrawCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppCertificationSubmitRequest createDeveloperAppCertificationSubmit(String appId) {
+        return new APIcreateDeveloperAppCertificationSubmitRequest(appId);
+    }
+    private okhttp3.Call createDeveloperAppCertificationWithdrawCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -318,85 +531,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Take the application out of review to edit it.
-     * 
-     * @param appId  (required)
-     * @return DeveloperAppCertificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeveloperAppCertificationResponse createDeveloperAppCertificationWithdraw(String appId) throws ApiException {
-        ApiResponse<DeveloperAppCertificationResponse> localVarResp = createDeveloperAppCertificationWithdrawWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take the application out of review to edit it.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;DeveloperAppCertificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeveloperAppCertificationResponse> createDeveloperAppCertificationWithdrawWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<DeveloperAppCertificationResponse> createDeveloperAppCertificationWithdrawWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppCertificationWithdrawValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<DeveloperAppCertificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take the application out of review to edit it. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppCertificationWithdrawAsync(String appId, final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppCertificationWithdrawAsync(String appId, final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppCertificationWithdrawValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<DeveloperAppCertificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppCertificationWithdrawRequest {
+        private final String appId;
+
+        private APIcreateDeveloperAppCertificationWithdrawRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for createDeveloperAppCertificationWithdraw
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppCertificationWithdrawCall(appId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppCertificationWithdraw request
+         * @return DeveloperAppCertificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeveloperAppCertificationResponse execute() throws ApiException {
+            ApiResponse<DeveloperAppCertificationResponse> localVarResp = createDeveloperAppCertificationWithdrawWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppCertificationWithdraw request with HTTP info returned
+         * @return ApiResponse&lt;DeveloperAppCertificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeveloperAppCertificationResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppCertificationWithdrawWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute createDeveloperAppCertificationWithdraw request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
+            return createDeveloperAppCertificationWithdrawAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppClientVersion
+     * Take the application out of review to edit it.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDeveloperAppCertificationWithdrawRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -409,7 +654,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppClientVersionCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppCertificationWithdrawRequest createDeveloperAppCertificationWithdraw(String appId) {
+        return new APIcreateDeveloperAppCertificationWithdrawRequest(appId);
+    }
+    private okhttp3.Call createDeveloperAppClientVersionCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -470,86 +718,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
-     * 
-     * @param appId  (required)
-     * @return CreateDeveloperAppClientVersionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDeveloperAppClientVersionResponse createDeveloperAppClientVersion(String appId) throws ApiException {
-        ApiResponse<CreateDeveloperAppClientVersionResponse> localVarResp = createDeveloperAppClientVersionWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;CreateDeveloperAppClientVersionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDeveloperAppClientVersionResponse> createDeveloperAppClientVersionWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<CreateDeveloperAppClientVersionResponse> createDeveloperAppClientVersionWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppClientVersionValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<CreateDeveloperAppClientVersionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppClientVersionAsync(String appId, final ApiCallback<CreateDeveloperAppClientVersionResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppClientVersionAsync(String appId, final ApiCallback<CreateDeveloperAppClientVersionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppClientVersionValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<CreateDeveloperAppClientVersionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppClientVersionRequest {
+        private final String appId;
+
+        private APIcreateDeveloperAppClientVersionRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for createDeveloperAppClientVersion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppClientVersionCall(appId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppClientVersion request
+         * @return CreateDeveloperAppClientVersionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDeveloperAppClientVersionResponse execute() throws ApiException {
+            ApiResponse<CreateDeveloperAppClientVersionResponse> localVarResp = createDeveloperAppClientVersionWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppClientVersion request with HTTP info returned
+         * @return ApiResponse&lt;CreateDeveloperAppClientVersionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDeveloperAppClientVersionResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppClientVersionWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute createDeveloperAppClientVersion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDeveloperAppClientVersionResponse> _callback) throws ApiException {
+            return createDeveloperAppClientVersionAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppClientVersionRun
+     * Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
+     * 
      * @param appId  (required)
-     * @param versionId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDeveloperAppClientVersionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -562,7 +841,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppClientVersionRunCall(String appId, String versionId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppClientVersionRequest createDeveloperAppClientVersion(String appId) {
+        return new APIcreateDeveloperAppClientVersionRequest(appId);
+    }
+    private okhttp3.Call createDeveloperAppClientVersionRunCall(String appId, String versionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -629,88 +911,120 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Start a new conformance run for a release whose run failed, expired or was aborted.
-     * 
-     * @param appId  (required)
-     * @param versionId  (required)
-     * @return CreateDeveloperAppClientVersionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDeveloperAppClientVersionResponse createDeveloperAppClientVersionRun(String appId, String versionId) throws ApiException {
-        ApiResponse<CreateDeveloperAppClientVersionResponse> localVarResp = createDeveloperAppClientVersionRunWithHttpInfo(appId, versionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start a new conformance run for a release whose run failed, expired or was aborted.
-     * 
-     * @param appId  (required)
-     * @param versionId  (required)
-     * @return ApiResponse&lt;CreateDeveloperAppClientVersionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDeveloperAppClientVersionResponse> createDeveloperAppClientVersionRunWithHttpInfo(String appId, String versionId) throws ApiException {
+    private ApiResponse<CreateDeveloperAppClientVersionResponse> createDeveloperAppClientVersionRunWithHttpInfo(String appId, String versionId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppClientVersionRunValidateBeforeCall(appId, versionId, null);
         Type localVarReturnType = new TypeToken<CreateDeveloperAppClientVersionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start a new conformance run for a release whose run failed, expired or was aborted. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param versionId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppClientVersionRunAsync(String appId, String versionId, final ApiCallback<CreateDeveloperAppClientVersionResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppClientVersionRunAsync(String appId, String versionId, final ApiCallback<CreateDeveloperAppClientVersionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppClientVersionRunValidateBeforeCall(appId, versionId, _callback);
         Type localVarReturnType = new TypeToken<CreateDeveloperAppClientVersionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppClientVersionRunRequest {
+        private final String appId;
+        private final String versionId;
+
+        private APIcreateDeveloperAppClientVersionRunRequest(String appId, String versionId) {
+            this.appId = appId;
+            this.versionId = versionId;
+        }
+
+        /**
+         * Build call for createDeveloperAppClientVersionRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppClientVersionRunCall(appId, versionId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppClientVersionRun request
+         * @return CreateDeveloperAppClientVersionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDeveloperAppClientVersionResponse execute() throws ApiException {
+            ApiResponse<CreateDeveloperAppClientVersionResponse> localVarResp = createDeveloperAppClientVersionRunWithHttpInfo(appId, versionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppClientVersionRun request with HTTP info returned
+         * @return ApiResponse&lt;CreateDeveloperAppClientVersionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDeveloperAppClientVersionResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppClientVersionRunWithHttpInfo(appId, versionId);
+        }
+
+        /**
+         * Execute createDeveloperAppClientVersionRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDeveloperAppClientVersionResponse> _callback) throws ApiException {
+            return createDeveloperAppClientVersionRunAsync(appId, versionId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppConformanceRun
+     * Start a new conformance run for a release whose run failed, expired or was aborted.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param versionId  (required)
+     * @return APIcreateDeveloperAppClientVersionRunRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -723,7 +1037,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppConformanceRunCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppClientVersionRunRequest createDeveloperAppClientVersionRun(String appId, String versionId) {
+        return new APIcreateDeveloperAppClientVersionRunRequest(appId, versionId);
+    }
+    private okhttp3.Call createDeveloperAppConformanceRunCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -784,86 +1101,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Start a conformance run: a test experience only your app, signed in as you, can join. Join it with POST /v1/worlds/experiences/{experienceId}/join and follow the instruction.
-     * 
-     * @param appId  (required)
-     * @return GetDeveloperAppConformanceRunResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppConformanceRunResponse createDeveloperAppConformanceRun(String appId) throws ApiException {
-        ApiResponse<GetDeveloperAppConformanceRunResponse> localVarResp = createDeveloperAppConformanceRunWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start a conformance run: a test experience only your app, signed in as you, can join. Join it with POST /v1/worlds/experiences/{experienceId}/join and follow the instruction.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppConformanceRunResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppConformanceRunResponse> createDeveloperAppConformanceRunWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<GetDeveloperAppConformanceRunResponse> createDeveloperAppConformanceRunWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppConformanceRunValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppConformanceRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start a conformance run: a test experience only your app, signed in as you, can join. Join it with POST /v1/worlds/experiences/{experienceId}/join and follow the instruction. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppConformanceRunAsync(String appId, final ApiCallback<GetDeveloperAppConformanceRunResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppConformanceRunAsync(String appId, final ApiCallback<GetDeveloperAppConformanceRunResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppConformanceRunValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppConformanceRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppConformanceRunRequest {
+        private final String appId;
+
+        private APIcreateDeveloperAppConformanceRunRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for createDeveloperAppConformanceRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppConformanceRunCall(appId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppConformanceRun request
+         * @return GetDeveloperAppConformanceRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppConformanceRunResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppConformanceRunResponse> localVarResp = createDeveloperAppConformanceRunWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppConformanceRun request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppConformanceRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppConformanceRunResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppConformanceRunWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute createDeveloperAppConformanceRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppConformanceRunResponse> _callback) throws ApiException {
+            return createDeveloperAppConformanceRunAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppConformanceRunAbort
+     * Start a conformance run: a test experience only your app, signed in as you, can join. Join it with POST /v1/worlds/experiences/{experienceId}/join and follow the instruction.
+     * 
      * @param appId  (required)
-     * @param runId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDeveloperAppConformanceRunRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -876,7 +1224,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppConformanceRunAbortCall(String appId, String runId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppConformanceRunRequest createDeveloperAppConformanceRun(String appId) {
+        return new APIcreateDeveloperAppConformanceRunRequest(appId);
+    }
+    private okhttp3.Call createDeveloperAppConformanceRunAbortCall(String appId, String runId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -943,88 +1294,120 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Abort an open run.
-     * 
-     * @param appId  (required)
-     * @param runId  (required)
-     * @return CreateDeveloperAppConformanceRunAbortResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDeveloperAppConformanceRunAbortResponse createDeveloperAppConformanceRunAbort(String appId, String runId) throws ApiException {
-        ApiResponse<CreateDeveloperAppConformanceRunAbortResponse> localVarResp = createDeveloperAppConformanceRunAbortWithHttpInfo(appId, runId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Abort an open run.
-     * 
-     * @param appId  (required)
-     * @param runId  (required)
-     * @return ApiResponse&lt;CreateDeveloperAppConformanceRunAbortResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDeveloperAppConformanceRunAbortResponse> createDeveloperAppConformanceRunAbortWithHttpInfo(String appId, String runId) throws ApiException {
+    private ApiResponse<CreateDeveloperAppConformanceRunAbortResponse> createDeveloperAppConformanceRunAbortWithHttpInfo(String appId, String runId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppConformanceRunAbortValidateBeforeCall(appId, runId, null);
         Type localVarReturnType = new TypeToken<CreateDeveloperAppConformanceRunAbortResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Abort an open run. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param runId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppConformanceRunAbortAsync(String appId, String runId, final ApiCallback<CreateDeveloperAppConformanceRunAbortResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppConformanceRunAbortAsync(String appId, String runId, final ApiCallback<CreateDeveloperAppConformanceRunAbortResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppConformanceRunAbortValidateBeforeCall(appId, runId, _callback);
         Type localVarReturnType = new TypeToken<CreateDeveloperAppConformanceRunAbortResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppConformanceRunAbortRequest {
+        private final String appId;
+        private final String runId;
+
+        private APIcreateDeveloperAppConformanceRunAbortRequest(String appId, String runId) {
+            this.appId = appId;
+            this.runId = runId;
+        }
+
+        /**
+         * Build call for createDeveloperAppConformanceRunAbort
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppConformanceRunAbortCall(appId, runId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppConformanceRunAbort request
+         * @return CreateDeveloperAppConformanceRunAbortResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDeveloperAppConformanceRunAbortResponse execute() throws ApiException {
+            ApiResponse<CreateDeveloperAppConformanceRunAbortResponse> localVarResp = createDeveloperAppConformanceRunAbortWithHttpInfo(appId, runId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppConformanceRunAbort request with HTTP info returned
+         * @return ApiResponse&lt;CreateDeveloperAppConformanceRunAbortResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDeveloperAppConformanceRunAbortResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppConformanceRunAbortWithHttpInfo(appId, runId);
+        }
+
+        /**
+         * Execute createDeveloperAppConformanceRunAbort request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDeveloperAppConformanceRunAbortResponse> _callback) throws ApiException {
+            return createDeveloperAppConformanceRunAbortAsync(appId, runId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppVerificationCheckDomain
+     * Abort an open run.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param runId  (required)
+     * @return APIcreateDeveloperAppConformanceRunAbortRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1037,7 +1420,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppVerificationCheckDomainCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppConformanceRunAbortRequest createDeveloperAppConformanceRunAbort(String appId, String runId) {
+        return new APIcreateDeveloperAppConformanceRunAbortRequest(appId, runId);
+    }
+    private okhttp3.Call createDeveloperAppVerificationCheckDomainCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1098,85 +1484,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now.
-     * 
-     * @param appId  (required)
-     * @return DeveloperAppVerificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeveloperAppVerificationResponse createDeveloperAppVerificationCheckDomain(String appId) throws ApiException {
-        ApiResponse<DeveloperAppVerificationResponse> localVarResp = createDeveloperAppVerificationCheckDomainWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeveloperAppVerificationResponse> createDeveloperAppVerificationCheckDomainWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<DeveloperAppVerificationResponse> createDeveloperAppVerificationCheckDomainWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppVerificationCheckDomainValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppVerificationCheckDomainAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppVerificationCheckDomainAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppVerificationCheckDomainValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppVerificationCheckDomainRequest {
+        private final String appId;
+
+        private APIcreateDeveloperAppVerificationCheckDomainRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for createDeveloperAppVerificationCheckDomain
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppVerificationCheckDomainCall(appId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationCheckDomain request
+         * @return DeveloperAppVerificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeveloperAppVerificationResponse execute() throws ApiException {
+            ApiResponse<DeveloperAppVerificationResponse> localVarResp = createDeveloperAppVerificationCheckDomainWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationCheckDomain request with HTTP info returned
+         * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeveloperAppVerificationResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppVerificationCheckDomainWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationCheckDomain request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+            return createDeveloperAppVerificationCheckDomainAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppVerificationSubmit
+     * Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDeveloperAppVerificationCheckDomainRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1189,7 +1607,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppVerificationSubmitCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppVerificationCheckDomainRequest createDeveloperAppVerificationCheckDomain(String appId) {
+        return new APIcreateDeveloperAppVerificationCheckDomainRequest(appId);
+    }
+    private okhttp3.Call createDeveloperAppVerificationSubmitCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1250,85 +1671,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Send the verification to Crossly review (each scope is decided separately).
-     * 
-     * @param appId  (required)
-     * @return DeveloperAppVerificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeveloperAppVerificationResponse createDeveloperAppVerificationSubmit(String appId) throws ApiException {
-        ApiResponse<DeveloperAppVerificationResponse> localVarResp = createDeveloperAppVerificationSubmitWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send the verification to Crossly review (each scope is decided separately).
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeveloperAppVerificationResponse> createDeveloperAppVerificationSubmitWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<DeveloperAppVerificationResponse> createDeveloperAppVerificationSubmitWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppVerificationSubmitValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send the verification to Crossly review (each scope is decided separately). (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppVerificationSubmitAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppVerificationSubmitAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppVerificationSubmitValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppVerificationSubmitRequest {
+        private final String appId;
+
+        private APIcreateDeveloperAppVerificationSubmitRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for createDeveloperAppVerificationSubmit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppVerificationSubmitCall(appId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationSubmit request
+         * @return DeveloperAppVerificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeveloperAppVerificationResponse execute() throws ApiException {
+            ApiResponse<DeveloperAppVerificationResponse> localVarResp = createDeveloperAppVerificationSubmitWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationSubmit request with HTTP info returned
+         * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeveloperAppVerificationResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppVerificationSubmitWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationSubmit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+            return createDeveloperAppVerificationSubmitAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for createDeveloperAppVerificationWithdraw
+     * Send the verification to Crossly review (each scope is decided separately).
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDeveloperAppVerificationSubmitRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1341,7 +1794,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDeveloperAppVerificationWithdrawCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppVerificationSubmitRequest createDeveloperAppVerificationSubmit(String appId) {
+        return new APIcreateDeveloperAppVerificationSubmitRequest(appId);
+    }
+    private okhttp3.Call createDeveloperAppVerificationWithdrawCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1402,85 +1858,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Take the verification out of review to edit it.
-     * 
-     * @param appId  (required)
-     * @return DeveloperAppVerificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeveloperAppVerificationResponse createDeveloperAppVerificationWithdraw(String appId) throws ApiException {
-        ApiResponse<DeveloperAppVerificationResponse> localVarResp = createDeveloperAppVerificationWithdrawWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take the verification out of review to edit it.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeveloperAppVerificationResponse> createDeveloperAppVerificationWithdrawWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<DeveloperAppVerificationResponse> createDeveloperAppVerificationWithdrawWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = createDeveloperAppVerificationWithdrawValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take the verification out of review to edit it. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDeveloperAppVerificationWithdrawAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+    private okhttp3.Call createDeveloperAppVerificationWithdrawAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDeveloperAppVerificationWithdrawValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDeveloperAppVerificationWithdrawRequest {
+        private final String appId;
+
+        private APIcreateDeveloperAppVerificationWithdrawRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for createDeveloperAppVerificationWithdraw
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDeveloperAppVerificationWithdrawCall(appId, _callback);
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationWithdraw request
+         * @return DeveloperAppVerificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeveloperAppVerificationResponse execute() throws ApiException {
+            ApiResponse<DeveloperAppVerificationResponse> localVarResp = createDeveloperAppVerificationWithdrawWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationWithdraw request with HTTP info returned
+         * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeveloperAppVerificationResponse> executeWithHttpInfo() throws ApiException {
+            return createDeveloperAppVerificationWithdrawWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute createDeveloperAppVerificationWithdraw request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+            return createDeveloperAppVerificationWithdrawAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for getDeveloperAppCertification
+     * Take the verification out of review to edit it.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDeveloperAppVerificationWithdrawRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1493,7 +1981,197 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDeveloperAppCertificationCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIcreateDeveloperAppVerificationWithdrawRequest createDeveloperAppVerificationWithdraw(String appId) {
+        return new APIcreateDeveloperAppVerificationWithdrawRequest(appId);
+    }
+    private okhttp3.Call getDeveloperAppCall(UUID appId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/developer/apps/{appId}"
+            .replaceAll("\\{" + "appId" + "\\}", localVarApiClient.escapeString(appId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getDeveloperAppValidateBeforeCall(UUID appId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling getDeveloperApp(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getDeveloperAppCall(appId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetDeveloperAppResponse> getDeveloperAppWithHttpInfo(UUID appId) throws ApiException {
+        okhttp3.Call localVarCall = getDeveloperAppValidateBeforeCall(appId, null);
+        Type localVarReturnType = new TypeToken<GetDeveloperAppResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getDeveloperAppAsync(UUID appId, final ApiCallback<GetDeveloperAppResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDeveloperAppValidateBeforeCall(appId, _callback);
+        Type localVarReturnType = new TypeToken<GetDeveloperAppResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetDeveloperAppRequest {
+        private final UUID appId;
+
+        private APIgetDeveloperAppRequest(UUID appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for getDeveloperApp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppCall(appId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperApp request
+         * @return GetDeveloperAppResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppResponse> localVarResp = getDeveloperAppWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperApp request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute getDeveloperApp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppResponse> _callback) throws ApiException {
+            return getDeveloperAppAsync(appId, _callback);
+        }
+    }
+
+    /**
+     * One of your OAuth apps, with the store that owns it.
+     * 
+     * @param appId  (required)
+     * @return APIgetDeveloperAppRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetDeveloperAppRequest getDeveloperApp(UUID appId) {
+        return new APIgetDeveloperAppRequest(appId);
+    }
+    private okhttp3.Call getDeveloperAppCertificationCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1554,86 +2232,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
-     * 
-     * @param appId  (required)
-     * @return GetDeveloperAppCertificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppCertificationResponse getDeveloperAppCertification(String appId) throws ApiException {
-        ApiResponse<GetDeveloperAppCertificationResponse> localVarResp = getDeveloperAppCertificationWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppCertificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppCertificationResponse> getDeveloperAppCertificationWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<GetDeveloperAppCertificationResponse> getDeveloperAppCertificationWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = getDeveloperAppCertificationValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppCertificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDeveloperAppCertificationAsync(String appId, final ApiCallback<GetDeveloperAppCertificationResponse> _callback) throws ApiException {
+    private okhttp3.Call getDeveloperAppCertificationAsync(String appId, final ApiCallback<GetDeveloperAppCertificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDeveloperAppCertificationValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppCertificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDeveloperAppCertificationRequest {
+        private final String appId;
+
+        private APIgetDeveloperAppCertificationRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for getDeveloperAppCertification
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppCertificationCall(appId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperAppCertification request
+         * @return GetDeveloperAppCertificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppCertificationResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppCertificationResponse> localVarResp = getDeveloperAppCertificationWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperAppCertification request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppCertificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppCertificationResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppCertificationWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute getDeveloperAppCertification request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppCertificationResponse> _callback) throws ApiException {
+            return getDeveloperAppCertificationAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for getDeveloperAppClientVersion
+     * The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
+     * 
      * @param appId  (required)
-     * @param versionId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetDeveloperAppCertificationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1646,7 +2355,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDeveloperAppClientVersionCall(String appId, String versionId, final ApiCallback _callback) throws ApiException {
+    public APIgetDeveloperAppCertificationRequest getDeveloperAppCertification(String appId) {
+        return new APIgetDeveloperAppCertificationRequest(appId);
+    }
+    private okhttp3.Call getDeveloperAppClientVersionCall(String appId, String versionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1713,89 +2425,120 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * One client release and its re-certification.
-     * 
-     * @param appId  (required)
-     * @param versionId  (required)
-     * @return GetDeveloperAppClientVersionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppClientVersionResponse getDeveloperAppClientVersion(String appId, String versionId) throws ApiException {
-        ApiResponse<GetDeveloperAppClientVersionResponse> localVarResp = getDeveloperAppClientVersionWithHttpInfo(appId, versionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One client release and its re-certification.
-     * 
-     * @param appId  (required)
-     * @param versionId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppClientVersionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppClientVersionResponse> getDeveloperAppClientVersionWithHttpInfo(String appId, String versionId) throws ApiException {
+    private ApiResponse<GetDeveloperAppClientVersionResponse> getDeveloperAppClientVersionWithHttpInfo(String appId, String versionId) throws ApiException {
         okhttp3.Call localVarCall = getDeveloperAppClientVersionValidateBeforeCall(appId, versionId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppClientVersionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One client release and its re-certification. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param versionId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDeveloperAppClientVersionAsync(String appId, String versionId, final ApiCallback<GetDeveloperAppClientVersionResponse> _callback) throws ApiException {
+    private okhttp3.Call getDeveloperAppClientVersionAsync(String appId, String versionId, final ApiCallback<GetDeveloperAppClientVersionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDeveloperAppClientVersionValidateBeforeCall(appId, versionId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppClientVersionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDeveloperAppClientVersionRequest {
+        private final String appId;
+        private final String versionId;
+
+        private APIgetDeveloperAppClientVersionRequest(String appId, String versionId) {
+            this.appId = appId;
+            this.versionId = versionId;
+        }
+
+        /**
+         * Build call for getDeveloperAppClientVersion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppClientVersionCall(appId, versionId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperAppClientVersion request
+         * @return GetDeveloperAppClientVersionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppClientVersionResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppClientVersionResponse> localVarResp = getDeveloperAppClientVersionWithHttpInfo(appId, versionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperAppClientVersion request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppClientVersionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppClientVersionResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppClientVersionWithHttpInfo(appId, versionId);
+        }
+
+        /**
+         * Execute getDeveloperAppClientVersion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppClientVersionResponse> _callback) throws ApiException {
+            return getDeveloperAppClientVersionAsync(appId, versionId, _callback);
+        }
+    }
+
     /**
-     * Build call for getDeveloperAppConformanceRun
+     * One client release and its re-certification.
+     * 
      * @param appId  (required)
-     * @param runId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param versionId  (required)
+     * @return APIgetDeveloperAppClientVersionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1808,7 +2551,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDeveloperAppConformanceRunCall(String appId, String runId, final ApiCallback _callback) throws ApiException {
+    public APIgetDeveloperAppClientVersionRequest getDeveloperAppClientVersion(String appId, String versionId) {
+        return new APIgetDeveloperAppClientVersionRequest(appId, versionId);
+    }
+    private okhttp3.Call getDeveloperAppConformanceRunCall(String appId, String runId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1875,88 +2621,120 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * A run&#39;s step, instruction and every check with its verdict.
-     * 
-     * @param appId  (required)
-     * @param runId  (required)
-     * @return GetDeveloperAppConformanceRunResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppConformanceRunResponse getDeveloperAppConformanceRun(String appId, String runId) throws ApiException {
-        ApiResponse<GetDeveloperAppConformanceRunResponse> localVarResp = getDeveloperAppConformanceRunWithHttpInfo(appId, runId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A run&#39;s step, instruction and every check with its verdict.
-     * 
-     * @param appId  (required)
-     * @param runId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppConformanceRunResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppConformanceRunResponse> getDeveloperAppConformanceRunWithHttpInfo(String appId, String runId) throws ApiException {
+    private ApiResponse<GetDeveloperAppConformanceRunResponse> getDeveloperAppConformanceRunWithHttpInfo(String appId, String runId) throws ApiException {
         okhttp3.Call localVarCall = getDeveloperAppConformanceRunValidateBeforeCall(appId, runId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppConformanceRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A run&#39;s step, instruction and every check with its verdict. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param runId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDeveloperAppConformanceRunAsync(String appId, String runId, final ApiCallback<GetDeveloperAppConformanceRunResponse> _callback) throws ApiException {
+    private okhttp3.Call getDeveloperAppConformanceRunAsync(String appId, String runId, final ApiCallback<GetDeveloperAppConformanceRunResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDeveloperAppConformanceRunValidateBeforeCall(appId, runId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppConformanceRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDeveloperAppConformanceRunRequest {
+        private final String appId;
+        private final String runId;
+
+        private APIgetDeveloperAppConformanceRunRequest(String appId, String runId) {
+            this.appId = appId;
+            this.runId = runId;
+        }
+
+        /**
+         * Build call for getDeveloperAppConformanceRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppConformanceRunCall(appId, runId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperAppConformanceRun request
+         * @return GetDeveloperAppConformanceRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppConformanceRunResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppConformanceRunResponse> localVarResp = getDeveloperAppConformanceRunWithHttpInfo(appId, runId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperAppConformanceRun request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppConformanceRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppConformanceRunResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppConformanceRunWithHttpInfo(appId, runId);
+        }
+
+        /**
+         * Execute getDeveloperAppConformanceRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppConformanceRunResponse> _callback) throws ApiException {
+            return getDeveloperAppConformanceRunAsync(appId, runId, _callback);
+        }
+    }
+
     /**
-     * Build call for getDeveloperAppHealth
+     * A run&#39;s step, instruction and every check with its verdict.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param runId  (required)
+     * @return APIgetDeveloperAppConformanceRunRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1969,7 +2747,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDeveloperAppHealthCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIgetDeveloperAppConformanceRunRequest getDeveloperAppConformanceRun(String appId, String runId) {
+        return new APIgetDeveloperAppConformanceRunRequest(appId, runId);
+    }
+    private okhttp3.Call getDeveloperAppHealthCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2030,85 +2811,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Your app&#39;s API health: write-request counts by status class (24 h, 7 d) across every seller using it, top error codes with advice, a retry-storm flag, the last 50 failed requests (message and correlation id only on requests made with your own account), and from Atlas: how many people authorized the app and with which scopes (counts, never who) and the token endpoint&#39;s OAuth errors by code (e.g. invalid_grant) with the latest one.
-     * 
-     * @param appId  (required)
-     * @return GetDeveloperAppHealthResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppHealthResponse getDeveloperAppHealth(String appId) throws ApiException {
-        ApiResponse<GetDeveloperAppHealthResponse> localVarResp = getDeveloperAppHealthWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your app&#39;s API health: write-request counts by status class (24 h, 7 d) across every seller using it, top error codes with advice, a retry-storm flag, the last 50 failed requests (message and correlation id only on requests made with your own account), and from Atlas: how many people authorized the app and with which scopes (counts, never who) and the token endpoint&#39;s OAuth errors by code (e.g. invalid_grant) with the latest one.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppHealthResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppHealthResponse> getDeveloperAppHealthWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<GetDeveloperAppHealthResponse> getDeveloperAppHealthWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = getDeveloperAppHealthValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppHealthResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your app&#39;s API health: write-request counts by status class (24 h, 7 d) across every seller using it, top error codes with advice, a retry-storm flag, the last 50 failed requests (message and correlation id only on requests made with your own account), and from Atlas: how many people authorized the app and with which scopes (counts, never who) and the token endpoint&#39;s OAuth errors by code (e.g. invalid_grant) with the latest one. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDeveloperAppHealthAsync(String appId, final ApiCallback<GetDeveloperAppHealthResponse> _callback) throws ApiException {
+    private okhttp3.Call getDeveloperAppHealthAsync(String appId, final ApiCallback<GetDeveloperAppHealthResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDeveloperAppHealthValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppHealthResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDeveloperAppHealthRequest {
+        private final String appId;
+
+        private APIgetDeveloperAppHealthRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for getDeveloperAppHealth
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppHealthCall(appId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperAppHealth request
+         * @return GetDeveloperAppHealthResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppHealthResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppHealthResponse> localVarResp = getDeveloperAppHealthWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperAppHealth request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppHealthResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppHealthResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppHealthWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute getDeveloperAppHealth request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppHealthResponse> _callback) throws ApiException {
+            return getDeveloperAppHealthAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for getDeveloperAppProfile
+     * Your app&#39;s API health: write-request counts by status class (24 h, 7 d) across every seller using it, top error codes with advice, a retry-storm flag, the last 50 failed requests (message and correlation id only on requests made with your own account), and from Atlas: how many people authorized the app and with which scopes (counts, never who) and the token endpoint&#39;s OAuth errors by code (e.g. invalid_grant) with the latest one.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetDeveloperAppHealthRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2121,7 +2934,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDeveloperAppProfileCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIgetDeveloperAppHealthRequest getDeveloperAppHealth(String appId) {
+        return new APIgetDeveloperAppHealthRequest(appId);
+    }
+    private okhttp3.Call getDeveloperAppProfileCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2182,85 +2998,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Your app&#39;s public directory profile: every editable field, the listing status, what still needs review, and &#x60;preview&#x60; — the profile exactly as /seller-apps or /buyer-apps will show it.
-     * 
-     * @param appId  (required)
-     * @return GetDeveloperAppProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppProfileResponse getDeveloperAppProfile(String appId) throws ApiException {
-        ApiResponse<GetDeveloperAppProfileResponse> localVarResp = getDeveloperAppProfileWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your app&#39;s public directory profile: every editable field, the listing status, what still needs review, and &#x60;preview&#x60; — the profile exactly as /seller-apps or /buyer-apps will show it.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppProfileResponse> getDeveloperAppProfileWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<GetDeveloperAppProfileResponse> getDeveloperAppProfileWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = getDeveloperAppProfileValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your app&#39;s public directory profile: every editable field, the listing status, what still needs review, and &#x60;preview&#x60; — the profile exactly as /seller-apps or /buyer-apps will show it. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDeveloperAppProfileAsync(String appId, final ApiCallback<GetDeveloperAppProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call getDeveloperAppProfileAsync(String appId, final ApiCallback<GetDeveloperAppProfileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDeveloperAppProfileValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDeveloperAppProfileRequest {
+        private final String appId;
+
+        private APIgetDeveloperAppProfileRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for getDeveloperAppProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppProfileCall(appId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperAppProfile request
+         * @return GetDeveloperAppProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppProfileResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppProfileResponse> localVarResp = getDeveloperAppProfileWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperAppProfile request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppProfileResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppProfileWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute getDeveloperAppProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppProfileResponse> _callback) throws ApiException {
+            return getDeveloperAppProfileAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for getDeveloperAppReview
+     * Your app&#39;s public directory profile: every editable field, the listing status, what still needs review, and &#x60;preview&#x60; — the profile exactly as /seller-apps or /buyer-apps will show it.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetDeveloperAppProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2273,7 +3121,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDeveloperAppReviewCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIgetDeveloperAppProfileRequest getDeveloperAppProfile(String appId) {
+        return new APIgetDeveloperAppProfileRequest(appId);
+    }
+    private okhttp3.Call getDeveloperAppReviewCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2334,85 +3185,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Your app&#39;s Crossly Carnival client certification, verification and review history in one read.
-     * 
-     * @param appId  (required)
-     * @return GetDeveloperAppReviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppReviewResponse getDeveloperAppReview(String appId) throws ApiException {
-        ApiResponse<GetDeveloperAppReviewResponse> localVarResp = getDeveloperAppReviewWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your app&#39;s Crossly Carnival client certification, verification and review history in one read.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppReviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppReviewResponse> getDeveloperAppReviewWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<GetDeveloperAppReviewResponse> getDeveloperAppReviewWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = getDeveloperAppReviewValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppReviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your app&#39;s Crossly Carnival client certification, verification and review history in one read. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDeveloperAppReviewAsync(String appId, final ApiCallback<GetDeveloperAppReviewResponse> _callback) throws ApiException {
+    private okhttp3.Call getDeveloperAppReviewAsync(String appId, final ApiCallback<GetDeveloperAppReviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDeveloperAppReviewValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppReviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDeveloperAppReviewRequest {
+        private final String appId;
+
+        private APIgetDeveloperAppReviewRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for getDeveloperAppReview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppReviewCall(appId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperAppReview request
+         * @return GetDeveloperAppReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppReviewResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppReviewResponse> localVarResp = getDeveloperAppReviewWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperAppReview request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppReviewResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppReviewWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute getDeveloperAppReview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppReviewResponse> _callback) throws ApiException {
+            return getDeveloperAppReviewAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for getDeveloperAppVerification
+     * Your app&#39;s Crossly Carnival client certification, verification and review history in one read.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetDeveloperAppReviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2425,7 +3308,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDeveloperAppVerificationCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIgetDeveloperAppReviewRequest getDeveloperAppReview(String appId) {
+        return new APIgetDeveloperAppReviewRequest(appId);
+    }
+    private okhttp3.Call getDeveloperAppVerificationCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2486,85 +3372,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
-     * 
-     * @param appId  (required)
-     * @return GetDeveloperAppVerificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDeveloperAppVerificationResponse getDeveloperAppVerification(String appId) throws ApiException {
-        ApiResponse<GetDeveloperAppVerificationResponse> localVarResp = getDeveloperAppVerificationWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;GetDeveloperAppVerificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDeveloperAppVerificationResponse> getDeveloperAppVerificationWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<GetDeveloperAppVerificationResponse> getDeveloperAppVerificationWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = getDeveloperAppVerificationValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<GetDeveloperAppVerificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDeveloperAppVerificationAsync(String appId, final ApiCallback<GetDeveloperAppVerificationResponse> _callback) throws ApiException {
+    private okhttp3.Call getDeveloperAppVerificationAsync(String appId, final ApiCallback<GetDeveloperAppVerificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDeveloperAppVerificationValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<GetDeveloperAppVerificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDeveloperAppVerificationRequest {
+        private final String appId;
+
+        private APIgetDeveloperAppVerificationRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for getDeveloperAppVerification
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDeveloperAppVerificationCall(appId, _callback);
+        }
+
+        /**
+         * Execute getDeveloperAppVerification request
+         * @return GetDeveloperAppVerificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDeveloperAppVerificationResponse execute() throws ApiException {
+            ApiResponse<GetDeveloperAppVerificationResponse> localVarResp = getDeveloperAppVerificationWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDeveloperAppVerification request with HTTP info returned
+         * @return ApiResponse&lt;GetDeveloperAppVerificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDeveloperAppVerificationResponse> executeWithHttpInfo() throws ApiException {
+            return getDeveloperAppVerificationWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute getDeveloperAppVerification request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDeveloperAppVerificationResponse> _callback) throws ApiException {
+            return getDeveloperAppVerificationAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for listDeveloperAppClientVersions
+     * The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetDeveloperAppVerificationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2577,7 +3495,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDeveloperAppClientVersionsCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIgetDeveloperAppVerificationRequest getDeveloperAppVerification(String appId) {
+        return new APIgetDeveloperAppVerificationRequest(appId);
+    }
+    private okhttp3.Call listDeveloperAppClientVersionsCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2638,85 +3559,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
-     * 
-     * @param appId  (required)
-     * @return ListDeveloperAppClientVersionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDeveloperAppClientVersionsResponse listDeveloperAppClientVersions(String appId) throws ApiException {
-        ApiResponse<ListDeveloperAppClientVersionsResponse> localVarResp = listDeveloperAppClientVersionsWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;ListDeveloperAppClientVersionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListDeveloperAppClientVersionsResponse> listDeveloperAppClientVersionsWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<ListDeveloperAppClientVersionsResponse> listDeveloperAppClientVersionsWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = listDeveloperAppClientVersionsValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<ListDeveloperAppClientVersionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listDeveloperAppClientVersionsAsync(String appId, final ApiCallback<ListDeveloperAppClientVersionsResponse> _callback) throws ApiException {
+    private okhttp3.Call listDeveloperAppClientVersionsAsync(String appId, final ApiCallback<ListDeveloperAppClientVersionsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listDeveloperAppClientVersionsValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<ListDeveloperAppClientVersionsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistDeveloperAppClientVersionsRequest {
+        private final String appId;
+
+        private APIlistDeveloperAppClientVersionsRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for listDeveloperAppClientVersions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDeveloperAppClientVersionsCall(appId, _callback);
+        }
+
+        /**
+         * Execute listDeveloperAppClientVersions request
+         * @return ListDeveloperAppClientVersionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDeveloperAppClientVersionsResponse execute() throws ApiException {
+            ApiResponse<ListDeveloperAppClientVersionsResponse> localVarResp = listDeveloperAppClientVersionsWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDeveloperAppClientVersions request with HTTP info returned
+         * @return ApiResponse&lt;ListDeveloperAppClientVersionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDeveloperAppClientVersionsResponse> executeWithHttpInfo() throws ApiException {
+            return listDeveloperAppClientVersionsWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute listDeveloperAppClientVersions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDeveloperAppClientVersionsResponse> _callback) throws ApiException {
+            return listDeveloperAppClientVersionsAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for listDeveloperAppConformanceRuns
+     * Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIlistDeveloperAppClientVersionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2729,7 +3682,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDeveloperAppConformanceRunsCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIlistDeveloperAppClientVersionsRequest listDeveloperAppClientVersions(String appId) {
+        return new APIlistDeveloperAppClientVersionsRequest(appId);
+    }
+    private okhttp3.Call listDeveloperAppConformanceRunsCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2790,85 +3746,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Your app&#39;s conformance runs, newest first.
-     * 
-     * @param appId  (required)
-     * @return ListDeveloperAppConformanceRunsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDeveloperAppConformanceRunsResponse listDeveloperAppConformanceRuns(String appId) throws ApiException {
-        ApiResponse<ListDeveloperAppConformanceRunsResponse> localVarResp = listDeveloperAppConformanceRunsWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your app&#39;s conformance runs, newest first.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;ListDeveloperAppConformanceRunsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListDeveloperAppConformanceRunsResponse> listDeveloperAppConformanceRunsWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<ListDeveloperAppConformanceRunsResponse> listDeveloperAppConformanceRunsWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = listDeveloperAppConformanceRunsValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<ListDeveloperAppConformanceRunsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your app&#39;s conformance runs, newest first. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listDeveloperAppConformanceRunsAsync(String appId, final ApiCallback<ListDeveloperAppConformanceRunsResponse> _callback) throws ApiException {
+    private okhttp3.Call listDeveloperAppConformanceRunsAsync(String appId, final ApiCallback<ListDeveloperAppConformanceRunsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listDeveloperAppConformanceRunsValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<ListDeveloperAppConformanceRunsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistDeveloperAppConformanceRunsRequest {
+        private final String appId;
+
+        private APIlistDeveloperAppConformanceRunsRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for listDeveloperAppConformanceRuns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDeveloperAppConformanceRunsCall(appId, _callback);
+        }
+
+        /**
+         * Execute listDeveloperAppConformanceRuns request
+         * @return ListDeveloperAppConformanceRunsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDeveloperAppConformanceRunsResponse execute() throws ApiException {
+            ApiResponse<ListDeveloperAppConformanceRunsResponse> localVarResp = listDeveloperAppConformanceRunsWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDeveloperAppConformanceRuns request with HTTP info returned
+         * @return ApiResponse&lt;ListDeveloperAppConformanceRunsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDeveloperAppConformanceRunsResponse> executeWithHttpInfo() throws ApiException {
+            return listDeveloperAppConformanceRunsWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute listDeveloperAppConformanceRuns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDeveloperAppConformanceRunsResponse> _callback) throws ApiException {
+            return listDeveloperAppConformanceRunsAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateDeveloperAppCertification
+     * Your app&#39;s conformance runs, newest first.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIlistDeveloperAppConformanceRunsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2881,7 +3869,458 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateDeveloperAppCertificationCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIlistDeveloperAppConformanceRunsRequest listDeveloperAppConformanceRuns(String appId) {
+        return new APIlistDeveloperAppConformanceRunsRequest(appId);
+    }
+    private okhttp3.Call listDeveloperAppsCall(UUID storefrontId, String q, String status, Integer page, Integer pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/developer/apps";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (storefrontId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("storefrontId", storefrontId));
+        }
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listDeveloperAppsValidateBeforeCall(UUID storefrontId, String q, String status, Integer page, Integer pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listDeveloperAppsCall(storefrontId, q, status, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListDeveloperAppsResponse> listDeveloperAppsWithHttpInfo(UUID storefrontId, String q, String status, Integer page, Integer pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listDeveloperAppsValidateBeforeCall(storefrontId, q, status, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListDeveloperAppsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listDeveloperAppsAsync(UUID storefrontId, String q, String status, Integer page, Integer pageSize, final ApiCallback<ListDeveloperAppsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listDeveloperAppsValidateBeforeCall(storefrontId, q, status, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListDeveloperAppsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistDeveloperAppsRequest {
+        private UUID storefrontId;
+        private String q;
+        private String status;
+        private Integer page;
+        private Integer pageSize;
+
+        private APIlistDeveloperAppsRequest() {
+        }
+
+        /**
+         * Set storefrontId
+         * @param storefrontId  (optional)
+         * @return APIlistDeveloperAppsRequest
+         */
+        public APIlistDeveloperAppsRequest storefrontId(UUID storefrontId) {
+            this.storefrontId = storefrontId;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistDeveloperAppsRequest
+         */
+        public APIlistDeveloperAppsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistDeveloperAppsRequest
+         */
+        public APIlistDeveloperAppsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistDeveloperAppsRequest
+         */
+        public APIlistDeveloperAppsRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistDeveloperAppsRequest
+         */
+        public APIlistDeveloperAppsRequest pageSize(Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listDeveloperApps
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDeveloperAppsCall(storefrontId, q, status, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listDeveloperApps request
+         * @return ListDeveloperAppsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDeveloperAppsResponse execute() throws ApiException {
+            ApiResponse<ListDeveloperAppsResponse> localVarResp = listDeveloperAppsWithHttpInfo(storefrontId, q, status, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDeveloperApps request with HTTP info returned
+         * @return ApiResponse&lt;ListDeveloperAppsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDeveloperAppsResponse> executeWithHttpInfo() throws ApiException {
+            return listDeveloperAppsWithHttpInfo(storefrontId, q, status, page, pageSize);
+        }
+
+        /**
+         * Execute listDeveloperApps request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDeveloperAppsResponse> _callback) throws ApiException {
+            return listDeveloperAppsAsync(storefrontId, q, status, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+     * 
+     * @return APIlistDeveloperAppsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistDeveloperAppsRequest listDeveloperApps() {
+        return new APIlistDeveloperAppsRequest();
+    }
+    private okhttp3.Call updateDeveloperAppCall(UUID appId, UpdateDeveloperAppRequest updateDeveloperAppRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateDeveloperAppRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/developer/apps/{appId}"
+            .replaceAll("\\{" + "appId" + "\\}", localVarApiClient.escapeString(appId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateDeveloperAppValidateBeforeCall(UUID appId, UpdateDeveloperAppRequest updateDeveloperAppRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling updateDeveloperApp(Async)");
+        }
+        
+        // verify the required parameter 'updateDeveloperAppRequest' is set
+        if (updateDeveloperAppRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateDeveloperAppRequest' when calling updateDeveloperApp(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateDeveloperAppCall(appId, updateDeveloperAppRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateDeveloperAppResponse> updateDeveloperAppWithHttpInfo(UUID appId, UpdateDeveloperAppRequest updateDeveloperAppRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateDeveloperAppValidateBeforeCall(appId, updateDeveloperAppRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateDeveloperAppResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateDeveloperAppAsync(UUID appId, UpdateDeveloperAppRequest updateDeveloperAppRequest, final ApiCallback<UpdateDeveloperAppResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateDeveloperAppValidateBeforeCall(appId, updateDeveloperAppRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateDeveloperAppResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateDeveloperAppRequest {
+        private final UUID appId;
+        private final UpdateDeveloperAppRequest updateDeveloperAppRequest;
+
+        private APIupdateDeveloperAppRequest(UUID appId, UpdateDeveloperAppRequest updateDeveloperAppRequest) {
+            this.appId = appId;
+            this.updateDeveloperAppRequest = updateDeveloperAppRequest;
+        }
+
+        /**
+         * Build call for updateDeveloperApp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDeveloperAppCall(appId, updateDeveloperAppRequest, _callback);
+        }
+
+        /**
+         * Execute updateDeveloperApp request
+         * @return UpdateDeveloperAppResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateDeveloperAppResponse execute() throws ApiException {
+            ApiResponse<UpdateDeveloperAppResponse> localVarResp = updateDeveloperAppWithHttpInfo(appId, updateDeveloperAppRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDeveloperApp request with HTTP info returned
+         * @return ApiResponse&lt;UpdateDeveloperAppResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateDeveloperAppResponse> executeWithHttpInfo() throws ApiException {
+            return updateDeveloperAppWithHttpInfo(appId, updateDeveloperAppRequest);
+        }
+
+        /**
+         * Execute updateDeveloperApp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateDeveloperAppResponse> _callback) throws ApiException {
+            return updateDeveloperAppAsync(appId, updateDeveloperAppRequest, _callback);
+        }
+    }
+
+    /**
+     * Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+     * 
+     * @param appId  (required)
+     * @param updateDeveloperAppRequest  (required)
+     * @return APIupdateDeveloperAppRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateDeveloperAppRequest updateDeveloperApp(UUID appId, UpdateDeveloperAppRequest updateDeveloperAppRequest) {
+        return new APIupdateDeveloperAppRequest(appId, updateDeveloperAppRequest);
+    }
+    private okhttp3.Call updateDeveloperAppCertificationCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2942,85 +4381,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
-     * 
-     * @param appId  (required)
-     * @return DeveloperAppCertificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeveloperAppCertificationResponse updateDeveloperAppCertification(String appId) throws ApiException {
-        ApiResponse<DeveloperAppCertificationResponse> localVarResp = updateDeveloperAppCertificationWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;DeveloperAppCertificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeveloperAppCertificationResponse> updateDeveloperAppCertificationWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<DeveloperAppCertificationResponse> updateDeveloperAppCertificationWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = updateDeveloperAppCertificationValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<DeveloperAppCertificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateDeveloperAppCertificationAsync(String appId, final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
+    private okhttp3.Call updateDeveloperAppCertificationAsync(String appId, final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateDeveloperAppCertificationValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<DeveloperAppCertificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateDeveloperAppCertificationRequest {
+        private final String appId;
+
+        private APIupdateDeveloperAppCertificationRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for updateDeveloperAppCertification
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDeveloperAppCertificationCall(appId, _callback);
+        }
+
+        /**
+         * Execute updateDeveloperAppCertification request
+         * @return DeveloperAppCertificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeveloperAppCertificationResponse execute() throws ApiException {
+            ApiResponse<DeveloperAppCertificationResponse> localVarResp = updateDeveloperAppCertificationWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDeveloperAppCertification request with HTTP info returned
+         * @return ApiResponse&lt;DeveloperAppCertificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeveloperAppCertificationResponse> executeWithHttpInfo() throws ApiException {
+            return updateDeveloperAppCertificationWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute updateDeveloperAppCertification request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeveloperAppCertificationResponse> _callback) throws ApiException {
+            return updateDeveloperAppCertificationAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateDeveloperAppListing
+     * Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateDeveloperAppCertificationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3033,7 +4504,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateDeveloperAppListingCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIupdateDeveloperAppCertificationRequest updateDeveloperAppCertification(String appId) {
+        return new APIupdateDeveloperAppCertificationRequest(appId);
+    }
+    private okhttp3.Call updateDeveloperAppListingCall(String appId, UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3048,7 +4522,7 @@ public class DeveloperAppsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateDeveloperAppListingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/developer/apps/{appId}/listing"
@@ -3069,7 +4543,7 @@ public class DeveloperAppsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3081,7 +4555,7 @@ public class DeveloperAppsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateDeveloperAppListingValidateBeforeCall(String appId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateDeveloperAppListingValidateBeforeCall(String appId, UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'appId' is set
         if (appId == null) {
@@ -3089,90 +4563,133 @@ public class DeveloperAppsApi {
         }
         
 
-        okhttp3.Call localVarCall = updateDeveloperAppListingCall(appId, _callback);
+        okhttp3.Call localVarCall = updateDeveloperAppListingCall(appId, updateDeveloperAppListingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
-     * 
-     * @param appId  (required)
-     * @return UpdateDeveloperAppListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateDeveloperAppListingResponse updateDeveloperAppListing(String appId) throws ApiException {
-        ApiResponse<UpdateDeveloperAppListingResponse> localVarResp = updateDeveloperAppListingWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;UpdateDeveloperAppListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateDeveloperAppListingResponse> updateDeveloperAppListingWithHttpInfo(String appId) throws ApiException {
-        okhttp3.Call localVarCall = updateDeveloperAppListingValidateBeforeCall(appId, null);
+    private ApiResponse<UpdateDeveloperAppListingResponse> updateDeveloperAppListingWithHttpInfo(String appId, UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateDeveloperAppListingValidateBeforeCall(appId, updateDeveloperAppListingRequest, null);
         Type localVarReturnType = new TypeToken<UpdateDeveloperAppListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateDeveloperAppListingAsync(String appId, final ApiCallback<UpdateDeveloperAppListingResponse> _callback) throws ApiException {
+    private okhttp3.Call updateDeveloperAppListingAsync(String appId, UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest, final ApiCallback<UpdateDeveloperAppListingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateDeveloperAppListingValidateBeforeCall(appId, _callback);
+        okhttp3.Call localVarCall = updateDeveloperAppListingValidateBeforeCall(appId, updateDeveloperAppListingRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateDeveloperAppListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateDeveloperAppListingRequest {
+        private final String appId;
+        private UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest;
+
+        private APIupdateDeveloperAppListingRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Set updateDeveloperAppListingRequest
+         * @param updateDeveloperAppListingRequest  (optional)
+         * @return APIupdateDeveloperAppListingRequest
+         */
+        public APIupdateDeveloperAppListingRequest updateDeveloperAppListingRequest(UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest) {
+            this.updateDeveloperAppListingRequest = updateDeveloperAppListingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateDeveloperAppListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDeveloperAppListingCall(appId, updateDeveloperAppListingRequest, _callback);
+        }
+
+        /**
+         * Execute updateDeveloperAppListing request
+         * @return UpdateDeveloperAppListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateDeveloperAppListingResponse execute() throws ApiException {
+            ApiResponse<UpdateDeveloperAppListingResponse> localVarResp = updateDeveloperAppListingWithHttpInfo(appId, updateDeveloperAppListingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDeveloperAppListing request with HTTP info returned
+         * @return ApiResponse&lt;UpdateDeveloperAppListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateDeveloperAppListingResponse> executeWithHttpInfo() throws ApiException {
+            return updateDeveloperAppListingWithHttpInfo(appId, updateDeveloperAppListingRequest);
+        }
+
+        /**
+         * Execute updateDeveloperAppListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateDeveloperAppListingResponse> _callback) throws ApiException {
+            return updateDeveloperAppListingAsync(appId, updateDeveloperAppListingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateDeveloperAppProfile
+     * Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateDeveloperAppListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3185,7 +4702,10 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateDeveloperAppProfileCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIupdateDeveloperAppListingRequest updateDeveloperAppListing(String appId) {
+        return new APIupdateDeveloperAppListingRequest(appId);
+    }
+    private okhttp3.Call updateDeveloperAppProfileCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3246,85 +4766,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
-     * 
-     * @param appId  (required)
-     * @return UpdateDeveloperAppProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateDeveloperAppProfileResponse updateDeveloperAppProfile(String appId) throws ApiException {
-        ApiResponse<UpdateDeveloperAppProfileResponse> localVarResp = updateDeveloperAppProfileWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;UpdateDeveloperAppProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateDeveloperAppProfileResponse> updateDeveloperAppProfileWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<UpdateDeveloperAppProfileResponse> updateDeveloperAppProfileWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = updateDeveloperAppProfileValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<UpdateDeveloperAppProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review. (asynchronously)
-     * 
-     * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateDeveloperAppProfileAsync(String appId, final ApiCallback<UpdateDeveloperAppProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call updateDeveloperAppProfileAsync(String appId, final ApiCallback<UpdateDeveloperAppProfileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateDeveloperAppProfileValidateBeforeCall(appId, _callback);
         Type localVarReturnType = new TypeToken<UpdateDeveloperAppProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateDeveloperAppProfileRequest {
+        private final String appId;
+
+        private APIupdateDeveloperAppProfileRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for updateDeveloperAppProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDeveloperAppProfileCall(appId, _callback);
+        }
+
+        /**
+         * Execute updateDeveloperAppProfile request
+         * @return UpdateDeveloperAppProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateDeveloperAppProfileResponse execute() throws ApiException {
+            ApiResponse<UpdateDeveloperAppProfileResponse> localVarResp = updateDeveloperAppProfileWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDeveloperAppProfile request with HTTP info returned
+         * @return ApiResponse&lt;UpdateDeveloperAppProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateDeveloperAppProfileResponse> executeWithHttpInfo() throws ApiException {
+            return updateDeveloperAppProfileWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute updateDeveloperAppProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateDeveloperAppProfileResponse> _callback) throws ApiException {
+            return updateDeveloperAppProfileAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateDeveloperAppVerification
+     * Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+     * 
      * @param appId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateDeveloperAppProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3337,7 +4889,205 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateDeveloperAppVerificationCall(String appId, final ApiCallback _callback) throws ApiException {
+    public APIupdateDeveloperAppProfileRequest updateDeveloperAppProfile(String appId) {
+        return new APIupdateDeveloperAppProfileRequest(appId);
+    }
+    private okhttp3.Call updateDeveloperAppStoreCall(UUID appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateDeveloperAppStoreRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/developer/apps/{appId}/store"
+            .replaceAll("\\{" + "appId" + "\\}", localVarApiClient.escapeString(appId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateDeveloperAppStoreValidateBeforeCall(UUID appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling updateDeveloperAppStore(Async)");
+        }
+        
+        // verify the required parameter 'updateDeveloperAppStoreRequest' is set
+        if (updateDeveloperAppStoreRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateDeveloperAppStoreRequest' when calling updateDeveloperAppStore(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateDeveloperAppStoreCall(appId, updateDeveloperAppStoreRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateDeveloperAppStoreResponse> updateDeveloperAppStoreWithHttpInfo(UUID appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateDeveloperAppStoreValidateBeforeCall(appId, updateDeveloperAppStoreRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateDeveloperAppStoreResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateDeveloperAppStoreAsync(UUID appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest, final ApiCallback<UpdateDeveloperAppStoreResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateDeveloperAppStoreValidateBeforeCall(appId, updateDeveloperAppStoreRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateDeveloperAppStoreResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateDeveloperAppStoreRequest {
+        private final UUID appId;
+        private final UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest;
+
+        private APIupdateDeveloperAppStoreRequest(UUID appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest) {
+            this.appId = appId;
+            this.updateDeveloperAppStoreRequest = updateDeveloperAppStoreRequest;
+        }
+
+        /**
+         * Build call for updateDeveloperAppStore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDeveloperAppStoreCall(appId, updateDeveloperAppStoreRequest, _callback);
+        }
+
+        /**
+         * Execute updateDeveloperAppStore request
+         * @return UpdateDeveloperAppStoreResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateDeveloperAppStoreResponse execute() throws ApiException {
+            ApiResponse<UpdateDeveloperAppStoreResponse> localVarResp = updateDeveloperAppStoreWithHttpInfo(appId, updateDeveloperAppStoreRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDeveloperAppStore request with HTTP info returned
+         * @return ApiResponse&lt;UpdateDeveloperAppStoreResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateDeveloperAppStoreResponse> executeWithHttpInfo() throws ApiException {
+            return updateDeveloperAppStoreWithHttpInfo(appId, updateDeveloperAppStoreRequest);
+        }
+
+        /**
+         * Execute updateDeveloperAppStore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateDeveloperAppStoreResponse> _callback) throws ApiException {
+            return updateDeveloperAppStoreAsync(appId, updateDeveloperAppStoreRequest, _callback);
+        }
+    }
+
+    /**
+     * Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
+     * 
+     * @param appId  (required)
+     * @param updateDeveloperAppStoreRequest  (required)
+     * @return APIupdateDeveloperAppStoreRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateDeveloperAppStoreRequest updateDeveloperAppStore(UUID appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest) {
+        return new APIupdateDeveloperAppStoreRequest(appId, updateDeveloperAppStoreRequest);
+    }
+    private okhttp3.Call updateDeveloperAppVerificationCall(String appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3398,60 +5148,117 @@ public class DeveloperAppsApi {
 
     }
 
-    /**
-     * Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
-     * 
-     * @param appId  (required)
-     * @return DeveloperAppVerificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeveloperAppVerificationResponse updateDeveloperAppVerification(String appId) throws ApiException {
-        ApiResponse<DeveloperAppVerificationResponse> localVarResp = updateDeveloperAppVerificationWithHttpInfo(appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
-     * 
-     * @param appId  (required)
-     * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeveloperAppVerificationResponse> updateDeveloperAppVerificationWithHttpInfo(String appId) throws ApiException {
+    private ApiResponse<DeveloperAppVerificationResponse> updateDeveloperAppVerificationWithHttpInfo(String appId) throws ApiException {
         okhttp3.Call localVarCall = updateDeveloperAppVerificationValidateBeforeCall(appId, null);
         Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateDeveloperAppVerificationAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateDeveloperAppVerificationValidateBeforeCall(appId, _callback);
+        Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateDeveloperAppVerificationRequest {
+        private final String appId;
+
+        private APIupdateDeveloperAppVerificationRequest(String appId) {
+            this.appId = appId;
+        }
+
+        /**
+         * Build call for updateDeveloperAppVerification
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDeveloperAppVerificationCall(appId, _callback);
+        }
+
+        /**
+         * Execute updateDeveloperAppVerification request
+         * @return DeveloperAppVerificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeveloperAppVerificationResponse execute() throws ApiException {
+            ApiResponse<DeveloperAppVerificationResponse> localVarResp = updateDeveloperAppVerificationWithHttpInfo(appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDeveloperAppVerification request with HTTP info returned
+         * @return ApiResponse&lt;DeveloperAppVerificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeveloperAppVerificationResponse> executeWithHttpInfo() throws ApiException {
+            return updateDeveloperAppVerificationWithHttpInfo(appId);
+        }
+
+        /**
+         * Execute updateDeveloperAppVerification request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
+            return updateDeveloperAppVerificationAsync(appId, _callback);
+        }
+    }
+
     /**
-     * Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo. (asynchronously)
+     * Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
      * 
      * @param appId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateDeveloperAppVerificationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3464,11 +5271,7 @@ public class DeveloperAppsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateDeveloperAppVerificationAsync(String appId, final ApiCallback<DeveloperAppVerificationResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateDeveloperAppVerificationValidateBeforeCall(appId, _callback);
-        Type localVarReturnType = new TypeToken<DeveloperAppVerificationResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateDeveloperAppVerificationRequest updateDeveloperAppVerification(String appId) {
+        return new APIupdateDeveloperAppVerificationRequest(appId);
     }
 }

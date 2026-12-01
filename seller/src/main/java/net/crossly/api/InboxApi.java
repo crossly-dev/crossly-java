@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,28 +27,43 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.common.BodyRequest;
+import net.crossly.model.funding.CreateFundingInvoiceFileRequest;
+import net.crossly.model.inbox.CreateInboxAiSuggestRequest;
 import net.crossly.model.inbox.CreateInboxAiSuggestResponse;
+import net.crossly.model.inbox.CreateInboxCannedResponseRequest;
 import net.crossly.model.inbox.CreateInboxCannedResponseResponse;
+import net.crossly.model.inbox.CreateInboxConversationBulkAiRespondRequest;
 import net.crossly.model.inbox.CreateInboxConversationBulkAiRespondResponse;
+import net.crossly.model.inbox.CreateInboxConversationBulkRequest;
 import net.crossly.model.inbox.CreateInboxConversationBulkResponse;
+import net.crossly.model.inbox.CreateInboxConversationOfferActionRequest;
 import net.crossly.model.inbox.CreateInboxMessageTriageResponse;
+import net.crossly.model.inbox.CreateInboxOfferRequest;
 import net.crossly.model.inbox.CreateInboxOfferResponse;
 import net.crossly.model.inbox.CreateInboxReplyResponse;
 import net.crossly.model.inbox.CreateInboxSendOfferRequest;
 import net.crossly.model.inbox.CreateInboxSendOfferResponse;
+import net.crossly.model.video.CreateVideoRequestAnswerRequest;
 import net.crossly.model.video.CreateVideoRequestAnswerResponse;
+import net.crossly.model.video.CreateVideoRequestDeclineRequest;
 import net.crossly.model.video.CreateVideoRequestUploadUrlResponse;
 import net.crossly.model.web3.CreateWeb3LaunchArtResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.inbox.GetInboxAssigneeResponse;
 import net.crossly.model.inbox.GetInboxCannedResponseResponse;
 import net.crossly.model.inbox.GetInboxConversationMessageResponse;
 import net.crossly.model.inbox.GetInboxCountResponse;
 import net.crossly.model.inbox.GetInboxResponse;
+import net.crossly.model.inbox.GetInboxSettingResponse;
 import net.crossly.model.inbox.ListInboxResponse;
 import net.crossly.model.video.ListVideoRequestsResponse;
 import java.util.UUID;
 import net.crossly.model.inbox.UpdateInboxCannedResponseOrderRequest;
+import net.crossly.model.inbox.UpdateInboxCannedResponseRequest;
+import net.crossly.model.inbox.UpdateInboxConversationRequest;
 import net.crossly.model.inbox.UpdateInboxConversationResponse;
+import net.crossly.model.inbox.UpdateInboxSettingRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -93,24 +108,7 @@ public class InboxApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createInboxAiSuggest
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxAiSuggestCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxAiSuggestCall(CreateInboxAiSuggestRequest createInboxAiSuggestRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -125,7 +123,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createInboxAiSuggestRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/ai-suggest";
@@ -145,7 +143,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -157,89 +155,130 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createInboxAiSuggestValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxAiSuggestValidateBeforeCall(CreateInboxAiSuggestRequest createInboxAiSuggestRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createInboxAiSuggestRequest' is set
+        if (createInboxAiSuggestRequest == null) {
+            throw new ApiException("Missing the required parameter 'createInboxAiSuggestRequest' when calling createInboxAiSuggest(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createInboxAiSuggestCall(_callback);
+        okhttp3.Call localVarCall = createInboxAiSuggestCall(createInboxAiSuggestRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * AI reply suggestion for a conversation.
-     * 
-     * @return CreateInboxAiSuggestResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxAiSuggestResponse createInboxAiSuggest() throws ApiException {
-        ApiResponse<CreateInboxAiSuggestResponse> localVarResp = createInboxAiSuggestWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * AI reply suggestion for a conversation.
-     * 
-     * @return ApiResponse&lt;CreateInboxAiSuggestResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxAiSuggestResponse> createInboxAiSuggestWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createInboxAiSuggestValidateBeforeCall(null);
+    private ApiResponse<CreateInboxAiSuggestResponse> createInboxAiSuggestWithHttpInfo(CreateInboxAiSuggestRequest createInboxAiSuggestRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInboxAiSuggestValidateBeforeCall(createInboxAiSuggestRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxAiSuggestResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * AI reply suggestion for a conversation. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxAiSuggestAsync(final ApiCallback<CreateInboxAiSuggestResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxAiSuggestAsync(CreateInboxAiSuggestRequest createInboxAiSuggestRequest, final ApiCallback<CreateInboxAiSuggestResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createInboxAiSuggestValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createInboxAiSuggestValidateBeforeCall(createInboxAiSuggestRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxAiSuggestResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxAiSuggestRequest {
+        private final CreateInboxAiSuggestRequest createInboxAiSuggestRequest;
+
+        private APIcreateInboxAiSuggestRequest(CreateInboxAiSuggestRequest createInboxAiSuggestRequest) {
+            this.createInboxAiSuggestRequest = createInboxAiSuggestRequest;
+        }
+
+        /**
+         * Build call for createInboxAiSuggest
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxAiSuggestCall(createInboxAiSuggestRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxAiSuggest request
+         * @return CreateInboxAiSuggestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxAiSuggestResponse execute() throws ApiException {
+            ApiResponse<CreateInboxAiSuggestResponse> localVarResp = createInboxAiSuggestWithHttpInfo(createInboxAiSuggestRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxAiSuggest request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxAiSuggestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxAiSuggestResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxAiSuggestWithHttpInfo(createInboxAiSuggestRequest);
+        }
+
+        /**
+         * Execute createInboxAiSuggest request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxAiSuggestResponse> _callback) throws ApiException {
+            return createInboxAiSuggestAsync(createInboxAiSuggestRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxCannedResponse
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * AI reply suggestion for a conversation.
+     * 
+     * @param createInboxAiSuggestRequest  (required)
+     * @return APIcreateInboxAiSuggestRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -252,7 +291,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxCannedResponseCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxAiSuggestRequest createInboxAiSuggest(CreateInboxAiSuggestRequest createInboxAiSuggestRequest) {
+        return new APIcreateInboxAiSuggestRequest(createInboxAiSuggestRequest);
+    }
+    private okhttp3.Call createInboxCannedResponseCall(CreateInboxCannedResponseRequest createInboxCannedResponseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -267,7 +309,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createInboxCannedResponseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/canned-responses";
@@ -287,7 +329,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -299,89 +341,130 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createInboxCannedResponseValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxCannedResponseValidateBeforeCall(CreateInboxCannedResponseRequest createInboxCannedResponseRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createInboxCannedResponseRequest' is set
+        if (createInboxCannedResponseRequest == null) {
+            throw new ApiException("Missing the required parameter 'createInboxCannedResponseRequest' when calling createInboxCannedResponse(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createInboxCannedResponseCall(_callback);
+        okhttp3.Call localVarCall = createInboxCannedResponseCall(createInboxCannedResponseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a canned response (added to the end of the list).
-     * 
-     * @return CreateInboxCannedResponseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxCannedResponseResponse createInboxCannedResponse() throws ApiException {
-        ApiResponse<CreateInboxCannedResponseResponse> localVarResp = createInboxCannedResponseWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a canned response (added to the end of the list).
-     * 
-     * @return ApiResponse&lt;CreateInboxCannedResponseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxCannedResponseResponse> createInboxCannedResponseWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createInboxCannedResponseValidateBeforeCall(null);
+    private ApiResponse<CreateInboxCannedResponseResponse> createInboxCannedResponseWithHttpInfo(CreateInboxCannedResponseRequest createInboxCannedResponseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInboxCannedResponseValidateBeforeCall(createInboxCannedResponseRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxCannedResponseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a canned response (added to the end of the list). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxCannedResponseAsync(final ApiCallback<CreateInboxCannedResponseResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxCannedResponseAsync(CreateInboxCannedResponseRequest createInboxCannedResponseRequest, final ApiCallback<CreateInboxCannedResponseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createInboxCannedResponseValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createInboxCannedResponseValidateBeforeCall(createInboxCannedResponseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxCannedResponseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxCannedResponseRequest {
+        private final CreateInboxCannedResponseRequest createInboxCannedResponseRequest;
+
+        private APIcreateInboxCannedResponseRequest(CreateInboxCannedResponseRequest createInboxCannedResponseRequest) {
+            this.createInboxCannedResponseRequest = createInboxCannedResponseRequest;
+        }
+
+        /**
+         * Build call for createInboxCannedResponse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxCannedResponseCall(createInboxCannedResponseRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxCannedResponse request
+         * @return CreateInboxCannedResponseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxCannedResponseResponse execute() throws ApiException {
+            ApiResponse<CreateInboxCannedResponseResponse> localVarResp = createInboxCannedResponseWithHttpInfo(createInboxCannedResponseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxCannedResponse request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxCannedResponseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxCannedResponseResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxCannedResponseWithHttpInfo(createInboxCannedResponseRequest);
+        }
+
+        /**
+         * Execute createInboxCannedResponse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxCannedResponseResponse> _callback) throws ApiException {
+            return createInboxCannedResponseAsync(createInboxCannedResponseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxConversationBulk
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a canned response (added to the end of the list).
+     * 
+     * @param createInboxCannedResponseRequest  (required)
+     * @return APIcreateInboxCannedResponseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -394,7 +477,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxConversationBulkCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxCannedResponseRequest createInboxCannedResponse(CreateInboxCannedResponseRequest createInboxCannedResponseRequest) {
+        return new APIcreateInboxCannedResponseRequest(createInboxCannedResponseRequest);
+    }
+    private okhttp3.Call createInboxConversationBulkCall(CreateInboxConversationBulkRequest createInboxConversationBulkRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -409,7 +495,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createInboxConversationBulkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/conversations/bulk";
@@ -429,7 +515,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -441,89 +527,130 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createInboxConversationBulkValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxConversationBulkValidateBeforeCall(CreateInboxConversationBulkRequest createInboxConversationBulkRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createInboxConversationBulkRequest' is set
+        if (createInboxConversationBulkRequest == null) {
+            throw new ApiException("Missing the required parameter 'createInboxConversationBulkRequest' when calling createInboxConversationBulk(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createInboxConversationBulkCall(_callback);
+        okhttp3.Call localVarCall = createInboxConversationBulkCall(createInboxConversationBulkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Bulk mark read / mark unread / soft-delete conversations.
-     * 
-     * @return CreateInboxConversationBulkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxConversationBulkResponse createInboxConversationBulk() throws ApiException {
-        ApiResponse<CreateInboxConversationBulkResponse> localVarResp = createInboxConversationBulkWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Bulk mark read / mark unread / soft-delete conversations.
-     * 
-     * @return ApiResponse&lt;CreateInboxConversationBulkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxConversationBulkResponse> createInboxConversationBulkWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createInboxConversationBulkValidateBeforeCall(null);
+    private ApiResponse<CreateInboxConversationBulkResponse> createInboxConversationBulkWithHttpInfo(CreateInboxConversationBulkRequest createInboxConversationBulkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInboxConversationBulkValidateBeforeCall(createInboxConversationBulkRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxConversationBulkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Bulk mark read / mark unread / soft-delete conversations. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxConversationBulkAsync(final ApiCallback<CreateInboxConversationBulkResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxConversationBulkAsync(CreateInboxConversationBulkRequest createInboxConversationBulkRequest, final ApiCallback<CreateInboxConversationBulkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createInboxConversationBulkValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createInboxConversationBulkValidateBeforeCall(createInboxConversationBulkRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxConversationBulkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxConversationBulkRequest {
+        private final CreateInboxConversationBulkRequest createInboxConversationBulkRequest;
+
+        private APIcreateInboxConversationBulkRequest(CreateInboxConversationBulkRequest createInboxConversationBulkRequest) {
+            this.createInboxConversationBulkRequest = createInboxConversationBulkRequest;
+        }
+
+        /**
+         * Build call for createInboxConversationBulk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxConversationBulkCall(createInboxConversationBulkRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxConversationBulk request
+         * @return CreateInboxConversationBulkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxConversationBulkResponse execute() throws ApiException {
+            ApiResponse<CreateInboxConversationBulkResponse> localVarResp = createInboxConversationBulkWithHttpInfo(createInboxConversationBulkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxConversationBulk request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxConversationBulkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxConversationBulkResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxConversationBulkWithHttpInfo(createInboxConversationBulkRequest);
+        }
+
+        /**
+         * Execute createInboxConversationBulk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxConversationBulkResponse> _callback) throws ApiException {
+            return createInboxConversationBulkAsync(createInboxConversationBulkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxConversationBulkAiRespond
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
+     * 
+     * @param createInboxConversationBulkRequest  (required)
+     * @return APIcreateInboxConversationBulkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -536,7 +663,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxConversationBulkAiRespondCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxConversationBulkRequest createInboxConversationBulk(CreateInboxConversationBulkRequest createInboxConversationBulkRequest) {
+        return new APIcreateInboxConversationBulkRequest(createInboxConversationBulkRequest);
+    }
+    private okhttp3.Call createInboxConversationBulkAiRespondCall(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -551,7 +681,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createInboxConversationBulkAiRespondRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/conversations/bulk-ai-respond";
@@ -571,7 +701,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -583,90 +713,130 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createInboxConversationBulkAiRespondValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxConversationBulkAiRespondValidateBeforeCall(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createInboxConversationBulkAiRespondRequest' is set
+        if (createInboxConversationBulkAiRespondRequest == null) {
+            throw new ApiException("Missing the required parameter 'createInboxConversationBulkAiRespondRequest' when calling createInboxConversationBulkAiRespond(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createInboxConversationBulkAiRespondCall(_callback);
+        okhttp3.Call localVarCall = createInboxConversationBulkAiRespondCall(createInboxConversationBulkAiRespondRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * AI reply suggestion for multiple conversations — draft or send.
-     * 
-     * @return CreateInboxConversationBulkAiRespondResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxConversationBulkAiRespondResponse createInboxConversationBulkAiRespond() throws ApiException {
-        ApiResponse<CreateInboxConversationBulkAiRespondResponse> localVarResp = createInboxConversationBulkAiRespondWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * AI reply suggestion for multiple conversations — draft or send.
-     * 
-     * @return ApiResponse&lt;CreateInboxConversationBulkAiRespondResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxConversationBulkAiRespondResponse> createInboxConversationBulkAiRespondWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createInboxConversationBulkAiRespondValidateBeforeCall(null);
+    private ApiResponse<CreateInboxConversationBulkAiRespondResponse> createInboxConversationBulkAiRespondWithHttpInfo(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInboxConversationBulkAiRespondValidateBeforeCall(createInboxConversationBulkAiRespondRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxConversationBulkAiRespondResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * AI reply suggestion for multiple conversations — draft or send. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxConversationBulkAiRespondAsync(final ApiCallback<CreateInboxConversationBulkAiRespondResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxConversationBulkAiRespondAsync(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest, final ApiCallback<CreateInboxConversationBulkAiRespondResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createInboxConversationBulkAiRespondValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createInboxConversationBulkAiRespondValidateBeforeCall(createInboxConversationBulkAiRespondRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxConversationBulkAiRespondResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxConversationBulkAiRespondRequest {
+        private final CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest;
+
+        private APIcreateInboxConversationBulkAiRespondRequest(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest) {
+            this.createInboxConversationBulkAiRespondRequest = createInboxConversationBulkAiRespondRequest;
+        }
+
+        /**
+         * Build call for createInboxConversationBulkAiRespond
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxConversationBulkAiRespondCall(createInboxConversationBulkAiRespondRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxConversationBulkAiRespond request
+         * @return CreateInboxConversationBulkAiRespondResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxConversationBulkAiRespondResponse execute() throws ApiException {
+            ApiResponse<CreateInboxConversationBulkAiRespondResponse> localVarResp = createInboxConversationBulkAiRespondWithHttpInfo(createInboxConversationBulkAiRespondRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxConversationBulkAiRespond request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxConversationBulkAiRespondResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxConversationBulkAiRespondResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxConversationBulkAiRespondWithHttpInfo(createInboxConversationBulkAiRespondRequest);
+        }
+
+        /**
+         * Execute createInboxConversationBulkAiRespond request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxConversationBulkAiRespondResponse> _callback) throws ApiException {
+            return createInboxConversationBulkAiRespondAsync(createInboxConversationBulkAiRespondRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxConversationOfferAction
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * AI reply suggestion for multiple conversations — draft or send.
+     * 
+     * @param createInboxConversationBulkAiRespondRequest  (required)
+     * @return APIcreateInboxConversationBulkAiRespondRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -679,7 +849,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxConversationOfferActionCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespond(CreateInboxConversationBulkAiRespondRequest createInboxConversationBulkAiRespondRequest) {
+        return new APIcreateInboxConversationBulkAiRespondRequest(createInboxConversationBulkAiRespondRequest);
+    }
+    private okhttp3.Call createInboxConversationOfferActionCall(UUID id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -694,7 +867,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createInboxConversationOfferActionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/conversations/{id}/offer-action"
@@ -715,7 +888,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -727,98 +900,138 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createInboxConversationOfferActionValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxConversationOfferActionValidateBeforeCall(UUID id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createInboxConversationOfferAction(Async)");
         }
         
+        // verify the required parameter 'createInboxConversationOfferActionRequest' is set
+        if (createInboxConversationOfferActionRequest == null) {
+            throw new ApiException("Missing the required parameter 'createInboxConversationOfferActionRequest' when calling createInboxConversationOfferAction(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createInboxConversationOfferActionCall(id, _callback);
+        okhttp3.Call localVarCall = createInboxConversationOfferActionCall(id, createInboxConversationOfferActionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Accept / counter / decline an active offer on a conversation.
-     * 
-     * @param id  (required)
-     * @return UpdateInboxConversationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateInboxConversationResponse createInboxConversationOfferAction(UUID id) throws ApiException {
-        ApiResponse<UpdateInboxConversationResponse> localVarResp = createInboxConversationOfferActionWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Accept / counter / decline an active offer on a conversation.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateInboxConversationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateInboxConversationResponse> createInboxConversationOfferActionWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createInboxConversationOfferActionValidateBeforeCall(id, null);
+    private ApiResponse<UpdateInboxConversationResponse> createInboxConversationOfferActionWithHttpInfo(UUID id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInboxConversationOfferActionValidateBeforeCall(id, createInboxConversationOfferActionRequest, null);
         Type localVarReturnType = new TypeToken<UpdateInboxConversationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Accept / counter / decline an active offer on a conversation. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxConversationOfferActionAsync(UUID id, final ApiCallback<UpdateInboxConversationResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxConversationOfferActionAsync(UUID id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest, final ApiCallback<UpdateInboxConversationResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createInboxConversationOfferActionValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createInboxConversationOfferActionValidateBeforeCall(id, createInboxConversationOfferActionRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateInboxConversationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxConversationOfferActionRequest {
+        private final UUID id;
+        private final CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest;
+
+        private APIcreateInboxConversationOfferActionRequest(UUID id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest) {
+            this.id = id;
+            this.createInboxConversationOfferActionRequest = createInboxConversationOfferActionRequest;
+        }
+
+        /**
+         * Build call for createInboxConversationOfferAction
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxConversationOfferActionCall(id, createInboxConversationOfferActionRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxConversationOfferAction request
+         * @return UpdateInboxConversationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateInboxConversationResponse execute() throws ApiException {
+            ApiResponse<UpdateInboxConversationResponse> localVarResp = createInboxConversationOfferActionWithHttpInfo(id, createInboxConversationOfferActionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxConversationOfferAction request with HTTP info returned
+         * @return ApiResponse&lt;UpdateInboxConversationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateInboxConversationResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxConversationOfferActionWithHttpInfo(id, createInboxConversationOfferActionRequest);
+        }
+
+        /**
+         * Execute createInboxConversationOfferAction request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateInboxConversationResponse> _callback) throws ApiException {
+            return createInboxConversationOfferActionAsync(id, createInboxConversationOfferActionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxMessageTriage
+     * Accept / counter / decline an active offer on a conversation.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createInboxConversationOfferActionRequest  (required)
+     * @return APIcreateInboxConversationOfferActionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -831,7 +1044,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxMessageTriageCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxConversationOfferActionRequest createInboxConversationOfferAction(UUID id, CreateInboxConversationOfferActionRequest createInboxConversationOfferActionRequest) {
+        return new APIcreateInboxConversationOfferActionRequest(id, createInboxConversationOfferActionRequest);
+    }
+    private okhttp3.Call createInboxMessageTriageCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -892,85 +1108,117 @@ public class InboxApi {
 
     }
 
-    /**
-     * Manually re-triage a buyer message.
-     * 
-     * @param id  (required)
-     * @return CreateInboxMessageTriageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxMessageTriageResponse createInboxMessageTriage(UUID id) throws ApiException {
-        ApiResponse<CreateInboxMessageTriageResponse> localVarResp = createInboxMessageTriageWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Manually re-triage a buyer message.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateInboxMessageTriageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxMessageTriageResponse> createInboxMessageTriageWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<CreateInboxMessageTriageResponse> createInboxMessageTriageWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createInboxMessageTriageValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateInboxMessageTriageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Manually re-triage a buyer message. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxMessageTriageAsync(UUID id, final ApiCallback<CreateInboxMessageTriageResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxMessageTriageAsync(UUID id, final ApiCallback<CreateInboxMessageTriageResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createInboxMessageTriageValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxMessageTriageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxMessageTriageRequest {
+        private final UUID id;
+
+        private APIcreateInboxMessageTriageRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createInboxMessageTriage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxMessageTriageCall(id, _callback);
+        }
+
+        /**
+         * Execute createInboxMessageTriage request
+         * @return CreateInboxMessageTriageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxMessageTriageResponse execute() throws ApiException {
+            ApiResponse<CreateInboxMessageTriageResponse> localVarResp = createInboxMessageTriageWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxMessageTriage request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxMessageTriageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxMessageTriageResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxMessageTriageWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createInboxMessageTriage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxMessageTriageResponse> _callback) throws ApiException {
+            return createInboxMessageTriageAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxOffer
+     * Manually re-triage a buyer message.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateInboxMessageTriageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -983,7 +1231,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxOfferCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxMessageTriageRequest createInboxMessageTriage(UUID id) {
+        return new APIcreateInboxMessageTriageRequest(id);
+    }
+    private okhttp3.Call createInboxOfferCall(UUID id, CreateInboxOfferRequest createInboxOfferRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -998,7 +1249,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createInboxOfferRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/{id}/offer"
@@ -1019,7 +1270,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1031,98 +1282,138 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createInboxOfferValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxOfferValidateBeforeCall(UUID id, CreateInboxOfferRequest createInboxOfferRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createInboxOffer(Async)");
         }
         
+        // verify the required parameter 'createInboxOfferRequest' is set
+        if (createInboxOfferRequest == null) {
+            throw new ApiException("Missing the required parameter 'createInboxOfferRequest' when calling createInboxOffer(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createInboxOfferCall(id, _callback);
+        okhttp3.Call localVarCall = createInboxOfferCall(id, createInboxOfferRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Accept, counter, or decline an offer on a conversation.
-     * 
-     * @param id  (required)
-     * @return CreateInboxOfferResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxOfferResponse createInboxOffer(UUID id) throws ApiException {
-        ApiResponse<CreateInboxOfferResponse> localVarResp = createInboxOfferWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Accept, counter, or decline an offer on a conversation.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateInboxOfferResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxOfferResponse> createInboxOfferWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createInboxOfferValidateBeforeCall(id, null);
+    private ApiResponse<CreateInboxOfferResponse> createInboxOfferWithHttpInfo(UUID id, CreateInboxOfferRequest createInboxOfferRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInboxOfferValidateBeforeCall(id, createInboxOfferRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxOfferResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Accept, counter, or decline an offer on a conversation. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxOfferAsync(UUID id, final ApiCallback<CreateInboxOfferResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxOfferAsync(UUID id, CreateInboxOfferRequest createInboxOfferRequest, final ApiCallback<CreateInboxOfferResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createInboxOfferValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createInboxOfferValidateBeforeCall(id, createInboxOfferRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxOfferResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxOfferRequest {
+        private final UUID id;
+        private final CreateInboxOfferRequest createInboxOfferRequest;
+
+        private APIcreateInboxOfferRequest(UUID id, CreateInboxOfferRequest createInboxOfferRequest) {
+            this.id = id;
+            this.createInboxOfferRequest = createInboxOfferRequest;
+        }
+
+        /**
+         * Build call for createInboxOffer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxOfferCall(id, createInboxOfferRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxOffer request
+         * @return CreateInboxOfferResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxOfferResponse execute() throws ApiException {
+            ApiResponse<CreateInboxOfferResponse> localVarResp = createInboxOfferWithHttpInfo(id, createInboxOfferRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxOffer request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxOfferResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxOfferResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxOfferWithHttpInfo(id, createInboxOfferRequest);
+        }
+
+        /**
+         * Execute createInboxOffer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxOfferResponse> _callback) throws ApiException {
+            return createInboxOfferAsync(id, createInboxOfferRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxReply
+     * Accept, counter, or decline an offer on a conversation.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createInboxOfferRequest  (required)
+     * @return APIcreateInboxOfferRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1135,7 +1426,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxReplyCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxOfferRequest createInboxOffer(UUID id, CreateInboxOfferRequest createInboxOfferRequest) {
+        return new APIcreateInboxOfferRequest(id, createInboxOfferRequest);
+    }
+    private okhttp3.Call createInboxReplyCall(UUID id, BodyRequest bodyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1150,7 +1444,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = bodyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/{id}/reply"
@@ -1171,7 +1465,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1183,99 +1477,138 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createInboxReplyValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createInboxReplyValidateBeforeCall(UUID id, BodyRequest bodyRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createInboxReply(Async)");
         }
         
+        // verify the required parameter 'bodyRequest' is set
+        if (bodyRequest == null) {
+            throw new ApiException("Missing the required parameter 'bodyRequest' when calling createInboxReply(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createInboxReplyCall(id, _callback);
+        okhttp3.Call localVarCall = createInboxReplyCall(id, bodyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Send a reply to a conversation thread.
-     * 
-     * @param id  (required)
-     * @return CreateInboxReplyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxReplyResponse createInboxReply(UUID id) throws ApiException {
-        ApiResponse<CreateInboxReplyResponse> localVarResp = createInboxReplyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send a reply to a conversation thread.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateInboxReplyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxReplyResponse> createInboxReplyWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createInboxReplyValidateBeforeCall(id, null);
+    private ApiResponse<CreateInboxReplyResponse> createInboxReplyWithHttpInfo(UUID id, BodyRequest bodyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInboxReplyValidateBeforeCall(id, bodyRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxReplyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send a reply to a conversation thread. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxReplyAsync(UUID id, final ApiCallback<CreateInboxReplyResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxReplyAsync(UUID id, BodyRequest bodyRequest, final ApiCallback<CreateInboxReplyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createInboxReplyValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createInboxReplyValidateBeforeCall(id, bodyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxReplyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxReplyRequest {
+        private final UUID id;
+        private final BodyRequest bodyRequest;
+
+        private APIcreateInboxReplyRequest(UUID id, BodyRequest bodyRequest) {
+            this.id = id;
+            this.bodyRequest = bodyRequest;
+        }
+
+        /**
+         * Build call for createInboxReply
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxReplyCall(id, bodyRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxReply request
+         * @return CreateInboxReplyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxReplyResponse execute() throws ApiException {
+            ApiResponse<CreateInboxReplyResponse> localVarResp = createInboxReplyWithHttpInfo(id, bodyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxReply request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxReplyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxReplyResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxReplyWithHttpInfo(id, bodyRequest);
+        }
+
+        /**
+         * Execute createInboxReply request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxReplyResponse> _callback) throws ApiException {
+            return createInboxReplyAsync(id, bodyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createInboxSendOffer
+     * Send a reply to a conversation thread.
+     * 
      * @param id  (required)
-     * @param createInboxSendOfferRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param bodyRequest  (required)
+     * @return APIcreateInboxReplyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1288,7 +1621,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createInboxSendOfferCall(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxReplyRequest createInboxReply(UUID id, BodyRequest bodyRequest) {
+        return new APIcreateInboxReplyRequest(id, bodyRequest);
+    }
+    private okhttp3.Call createInboxSendOfferCall(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1354,88 +1690,120 @@ public class InboxApi {
 
     }
 
-    /**
-     * Make the buyer an offer inside a conversation (seller → buyer). Only where the conversation&#39;s canSendOffer is true (Grailed today). &#x60;amount&#x60; is in the listing&#39;s currency, above 0 and below the listing price (whole dollars on Grailed). The offer is in the thread at once as a message with offerAmount + offerStatus, deliveryStatus &#39;sending&#39; until the platform confirms.
-     * 
-     * @param id  (required)
-     * @param createInboxSendOfferRequest  (required)
-     * @return CreateInboxSendOfferResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxSendOfferResponse createInboxSendOffer(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest) throws ApiException {
-        ApiResponse<CreateInboxSendOfferResponse> localVarResp = createInboxSendOfferWithHttpInfo(id, createInboxSendOfferRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Make the buyer an offer inside a conversation (seller → buyer). Only where the conversation&#39;s canSendOffer is true (Grailed today). &#x60;amount&#x60; is in the listing&#39;s currency, above 0 and below the listing price (whole dollars on Grailed). The offer is in the thread at once as a message with offerAmount + offerStatus, deliveryStatus &#39;sending&#39; until the platform confirms.
-     * 
-     * @param id  (required)
-     * @param createInboxSendOfferRequest  (required)
-     * @return ApiResponse&lt;CreateInboxSendOfferResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxSendOfferResponse> createInboxSendOfferWithHttpInfo(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest) throws ApiException {
+    private ApiResponse<CreateInboxSendOfferResponse> createInboxSendOfferWithHttpInfo(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest) throws ApiException {
         okhttp3.Call localVarCall = createInboxSendOfferValidateBeforeCall(id, createInboxSendOfferRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxSendOfferResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Make the buyer an offer inside a conversation (seller → buyer). Only where the conversation&#39;s canSendOffer is true (Grailed today). &#x60;amount&#x60; is in the listing&#39;s currency, above 0 and below the listing price (whole dollars on Grailed). The offer is in the thread at once as a message with offerAmount + offerStatus, deliveryStatus &#39;sending&#39; until the platform confirms. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param createInboxSendOfferRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createInboxSendOfferAsync(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest, final ApiCallback<CreateInboxSendOfferResponse> _callback) throws ApiException {
+    private okhttp3.Call createInboxSendOfferAsync(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest, final ApiCallback<CreateInboxSendOfferResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createInboxSendOfferValidateBeforeCall(id, createInboxSendOfferRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxSendOfferResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateInboxSendOfferRequest {
+        private final UUID id;
+        private final CreateInboxSendOfferRequest createInboxSendOfferRequest;
+
+        private APIcreateInboxSendOfferRequest(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest) {
+            this.id = id;
+            this.createInboxSendOfferRequest = createInboxSendOfferRequest;
+        }
+
+        /**
+         * Build call for createInboxSendOffer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInboxSendOfferCall(id, createInboxSendOfferRequest, _callback);
+        }
+
+        /**
+         * Execute createInboxSendOffer request
+         * @return CreateInboxSendOfferResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxSendOfferResponse execute() throws ApiException {
+            ApiResponse<CreateInboxSendOfferResponse> localVarResp = createInboxSendOfferWithHttpInfo(id, createInboxSendOfferRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInboxSendOffer request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxSendOfferResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxSendOfferResponse> executeWithHttpInfo() throws ApiException {
+            return createInboxSendOfferWithHttpInfo(id, createInboxSendOfferRequest);
+        }
+
+        /**
+         * Execute createInboxSendOffer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxSendOfferResponse> _callback) throws ApiException {
+            return createInboxSendOfferAsync(id, createInboxSendOfferRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createVideoRequestAnswer
+     * Make the buyer an offer inside a conversation (seller → buyer). Only where the conversation&#39;s canSendOffer is true (Grailed today). &#x60;amount&#x60; is in the listing&#39;s currency, above 0 and below the listing price (whole dollars on Grailed). The offer is in the thread at once as a message with offerAmount + offerStatus, deliveryStatus &#39;sending&#39; until the platform confirms.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createInboxSendOfferRequest  (required)
+     * @return APIcreateInboxSendOfferRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1448,7 +1816,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVideoRequestAnswerCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateInboxSendOfferRequest createInboxSendOffer(UUID id, CreateInboxSendOfferRequest createInboxSendOfferRequest) {
+        return new APIcreateInboxSendOfferRequest(id, createInboxSendOfferRequest);
+    }
+    private okhttp3.Call createVideoRequestAnswerCall(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1463,7 +1834,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createVideoRequestAnswerRequest;
 
         // create path and map variables
         String localVarPath = "/v1/video-requests/{id}/answer"
@@ -1484,7 +1855,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1496,98 +1867,138 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createVideoRequestAnswerValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createVideoRequestAnswerValidateBeforeCall(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createVideoRequestAnswer(Async)");
         }
         
+        // verify the required parameter 'createVideoRequestAnswerRequest' is set
+        if (createVideoRequestAnswerRequest == null) {
+            throw new ApiException("Missing the required parameter 'createVideoRequestAnswerRequest' when calling createVideoRequestAnswer(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createVideoRequestAnswerCall(id, _callback);
+        okhttp3.Call localVarCall = createVideoRequestAnswerCall(id, createVideoRequestAnswerRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
-     * 
-     * @param id  (required)
-     * @return CreateVideoRequestAnswerResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateVideoRequestAnswerResponse createVideoRequestAnswer(String id) throws ApiException {
-        ApiResponse<CreateVideoRequestAnswerResponse> localVarResp = createVideoRequestAnswerWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateVideoRequestAnswerResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateVideoRequestAnswerResponse> createVideoRequestAnswerWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createVideoRequestAnswerValidateBeforeCall(id, null);
+    private ApiResponse<CreateVideoRequestAnswerResponse> createVideoRequestAnswerWithHttpInfo(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest) throws ApiException {
+        okhttp3.Call localVarCall = createVideoRequestAnswerValidateBeforeCall(id, createVideoRequestAnswerRequest, null);
         Type localVarReturnType = new TypeToken<CreateVideoRequestAnswerResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createVideoRequestAnswerAsync(String id, final ApiCallback<CreateVideoRequestAnswerResponse> _callback) throws ApiException {
+    private okhttp3.Call createVideoRequestAnswerAsync(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest, final ApiCallback<CreateVideoRequestAnswerResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createVideoRequestAnswerValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createVideoRequestAnswerValidateBeforeCall(id, createVideoRequestAnswerRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateVideoRequestAnswerResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateVideoRequestAnswerRequest {
+        private final String id;
+        private final CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest;
+
+        private APIcreateVideoRequestAnswerRequest(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest) {
+            this.id = id;
+            this.createVideoRequestAnswerRequest = createVideoRequestAnswerRequest;
+        }
+
+        /**
+         * Build call for createVideoRequestAnswer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createVideoRequestAnswerCall(id, createVideoRequestAnswerRequest, _callback);
+        }
+
+        /**
+         * Execute createVideoRequestAnswer request
+         * @return CreateVideoRequestAnswerResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateVideoRequestAnswerResponse execute() throws ApiException {
+            ApiResponse<CreateVideoRequestAnswerResponse> localVarResp = createVideoRequestAnswerWithHttpInfo(id, createVideoRequestAnswerRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createVideoRequestAnswer request with HTTP info returned
+         * @return ApiResponse&lt;CreateVideoRequestAnswerResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateVideoRequestAnswerResponse> executeWithHttpInfo() throws ApiException {
+            return createVideoRequestAnswerWithHttpInfo(id, createVideoRequestAnswerRequest);
+        }
+
+        /**
+         * Execute createVideoRequestAnswer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateVideoRequestAnswerResponse> _callback) throws ApiException {
+            return createVideoRequestAnswerAsync(id, createVideoRequestAnswerRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createVideoRequestDecline
+     * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createVideoRequestAnswerRequest  (required)
+     * @return APIcreateVideoRequestAnswerRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1600,7 +2011,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVideoRequestDeclineCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateVideoRequestAnswerRequest createVideoRequestAnswer(String id, CreateVideoRequestAnswerRequest createVideoRequestAnswerRequest) {
+        return new APIcreateVideoRequestAnswerRequest(id, createVideoRequestAnswerRequest);
+    }
+    private okhttp3.Call createVideoRequestDeclineCall(String id, CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1615,7 +2029,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createVideoRequestDeclineRequest;
 
         // create path and map variables
         String localVarPath = "/v1/video-requests/{id}/decline"
@@ -1636,7 +2050,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1648,7 +2062,7 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createVideoRequestDeclineValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createVideoRequestDeclineValidateBeforeCall(String id, CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1656,89 +2070,133 @@ public class InboxApi {
         }
         
 
-        okhttp3.Call localVarCall = createVideoRequestDeclineCall(id, _callback);
+        okhttp3.Call localVarCall = createVideoRequestDeclineCall(id, createVideoRequestDeclineRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Decline a video request, with an optional note to the buyer.
-     * 
-     * @param id  (required)
-     * @return CreateVideoRequestAnswerResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateVideoRequestAnswerResponse createVideoRequestDecline(String id) throws ApiException {
-        ApiResponse<CreateVideoRequestAnswerResponse> localVarResp = createVideoRequestDeclineWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Decline a video request, with an optional note to the buyer.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateVideoRequestAnswerResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateVideoRequestAnswerResponse> createVideoRequestDeclineWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createVideoRequestDeclineValidateBeforeCall(id, null);
+    private ApiResponse<CreateVideoRequestAnswerResponse> createVideoRequestDeclineWithHttpInfo(String id, CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest) throws ApiException {
+        okhttp3.Call localVarCall = createVideoRequestDeclineValidateBeforeCall(id, createVideoRequestDeclineRequest, null);
         Type localVarReturnType = new TypeToken<CreateVideoRequestAnswerResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Decline a video request, with an optional note to the buyer. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createVideoRequestDeclineAsync(String id, final ApiCallback<CreateVideoRequestAnswerResponse> _callback) throws ApiException {
+    private okhttp3.Call createVideoRequestDeclineAsync(String id, CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest, final ApiCallback<CreateVideoRequestAnswerResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createVideoRequestDeclineValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createVideoRequestDeclineValidateBeforeCall(id, createVideoRequestDeclineRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateVideoRequestAnswerResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateVideoRequestDeclineRequest {
+        private final String id;
+        private CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest;
+
+        private APIcreateVideoRequestDeclineRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createVideoRequestDeclineRequest
+         * @param createVideoRequestDeclineRequest  (optional)
+         * @return APIcreateVideoRequestDeclineRequest
+         */
+        public APIcreateVideoRequestDeclineRequest createVideoRequestDeclineRequest(CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest) {
+            this.createVideoRequestDeclineRequest = createVideoRequestDeclineRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createVideoRequestDecline
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createVideoRequestDeclineCall(id, createVideoRequestDeclineRequest, _callback);
+        }
+
+        /**
+         * Execute createVideoRequestDecline request
+         * @return CreateVideoRequestAnswerResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateVideoRequestAnswerResponse execute() throws ApiException {
+            ApiResponse<CreateVideoRequestAnswerResponse> localVarResp = createVideoRequestDeclineWithHttpInfo(id, createVideoRequestDeclineRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createVideoRequestDecline request with HTTP info returned
+         * @return ApiResponse&lt;CreateVideoRequestAnswerResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateVideoRequestAnswerResponse> executeWithHttpInfo() throws ApiException {
+            return createVideoRequestDeclineWithHttpInfo(id, createVideoRequestDeclineRequest);
+        }
+
+        /**
+         * Execute createVideoRequestDecline request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateVideoRequestAnswerResponse> _callback) throws ApiException {
+            return createVideoRequestDeclineAsync(id, createVideoRequestDeclineRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createVideoRequestUploadUrl
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Decline a video request, with an optional note to the buyer.
+     * 
+     * @param id  (required)
+     * @return APIcreateVideoRequestDeclineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1751,7 +2209,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVideoRequestUploadUrlCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateVideoRequestDeclineRequest createVideoRequestDecline(String id) {
+        return new APIcreateVideoRequestDeclineRequest(id);
+    }
+    private okhttp3.Call createVideoRequestUploadUrlCall(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1766,7 +2227,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingInvoiceFileRequest;
 
         // create path and map variables
         String localVarPath = "/v1/video-requests/upload-url";
@@ -1786,7 +2247,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1798,65 +2259,130 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createVideoRequestUploadUrlValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createVideoRequestUploadUrlValidateBeforeCall(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingInvoiceFileRequest' is set
+        if (createFundingInvoiceFileRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingInvoiceFileRequest' when calling createVideoRequestUploadUrl(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createVideoRequestUploadUrlCall(_callback);
+        okhttp3.Call localVarCall = createVideoRequestUploadUrlCall(createFundingInvoiceFileRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
-     * 
-     * @return CreateVideoRequestUploadUrlResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateVideoRequestUploadUrlResponse createVideoRequestUploadUrl() throws ApiException {
-        ApiResponse<CreateVideoRequestUploadUrlResponse> localVarResp = createVideoRequestUploadUrlWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
-     * 
-     * @return ApiResponse&lt;CreateVideoRequestUploadUrlResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateVideoRequestUploadUrlResponse> createVideoRequestUploadUrlWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createVideoRequestUploadUrlValidateBeforeCall(null);
+    private ApiResponse<CreateVideoRequestUploadUrlResponse> createVideoRequestUploadUrlWithHttpInfo(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest) throws ApiException {
+        okhttp3.Call localVarCall = createVideoRequestUploadUrlValidateBeforeCall(createFundingInvoiceFileRequest, null);
         Type localVarReturnType = new TypeToken<CreateVideoRequestUploadUrlResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call createVideoRequestUploadUrlAsync(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest, final ApiCallback<CreateVideoRequestUploadUrlResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createVideoRequestUploadUrlValidateBeforeCall(createFundingInvoiceFileRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateVideoRequestUploadUrlResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateVideoRequestUploadUrlRequest {
+        private final CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest;
+
+        private APIcreateVideoRequestUploadUrlRequest(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest) {
+            this.createFundingInvoiceFileRequest = createFundingInvoiceFileRequest;
+        }
+
+        /**
+         * Build call for createVideoRequestUploadUrl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createVideoRequestUploadUrlCall(createFundingInvoiceFileRequest, _callback);
+        }
+
+        /**
+         * Execute createVideoRequestUploadUrl request
+         * @return CreateVideoRequestUploadUrlResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateVideoRequestUploadUrlResponse execute() throws ApiException {
+            ApiResponse<CreateVideoRequestUploadUrlResponse> localVarResp = createVideoRequestUploadUrlWithHttpInfo(createFundingInvoiceFileRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createVideoRequestUploadUrl request with HTTP info returned
+         * @return ApiResponse&lt;CreateVideoRequestUploadUrlResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateVideoRequestUploadUrlResponse> executeWithHttpInfo() throws ApiException {
+            return createVideoRequestUploadUrlWithHttpInfo(createFundingInvoiceFileRequest);
+        }
+
+        /**
+         * Execute createVideoRequestUploadUrl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateVideoRequestUploadUrlResponse> _callback) throws ApiException {
+            return createVideoRequestUploadUrlAsync(createFundingInvoiceFileRequest, _callback);
+        }
+    }
+
     /**
-     * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl. (asynchronously)
+     * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param createFundingInvoiceFileRequest  (required)
+     * @return APIcreateVideoRequestUploadUrlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1869,32 +2395,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVideoRequestUploadUrlAsync(final ApiCallback<CreateVideoRequestUploadUrlResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createVideoRequestUploadUrlValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreateVideoRequestUploadUrlResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIcreateVideoRequestUploadUrlRequest createVideoRequestUploadUrl(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest) {
+        return new APIcreateVideoRequestUploadUrlRequest(createFundingInvoiceFileRequest);
     }
-    /**
-     * Build call for deleteInboxCannedResponse
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteInboxCannedResponseCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteInboxCannedResponseCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1955,85 +2459,117 @@ public class InboxApi {
 
     }
 
-    /**
-     * Delete a canned response.
-     * 
-     * @param id  (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public void deleteInboxCannedResponse(UUID id) throws ApiException {
-        deleteInboxCannedResponseWithHttpInfo(id);
-    }
 
-    /**
-     * Delete a canned response.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> deleteInboxCannedResponseWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<Void> deleteInboxCannedResponseWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteInboxCannedResponseValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    /**
-     * Delete a canned response. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteInboxCannedResponseAsync(UUID id, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteInboxCannedResponseAsync(UUID id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteInboxCannedResponseValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteInboxCannedResponseRequest {
+        private final UUID id;
+
+        private APIdeleteInboxCannedResponseRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteInboxCannedResponse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteInboxCannedResponseCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteInboxCannedResponse request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteInboxCannedResponseWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteInboxCannedResponse request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteInboxCannedResponseWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteInboxCannedResponse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteInboxCannedResponseAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getInbox
+     * Delete a canned response.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteInboxCannedResponseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -2042,7 +2578,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getInboxCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteInboxCannedResponseRequest deleteInboxCannedResponse(UUID id) {
+        return new APIdeleteInboxCannedResponseRequest(id);
+    }
+    private okhttp3.Call getInboxCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2103,84 +2642,117 @@ public class InboxApi {
 
     }
 
-    /**
-     * Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
-     * 
-     * @param id  (required)
-     * @return GetInboxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetInboxResponse getInbox(UUID id) throws ApiException {
-        ApiResponse<GetInboxResponse> localVarResp = getInboxWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetInboxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetInboxResponse> getInboxWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetInboxResponse> getInboxWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getInboxValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetInboxResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getInboxAsync(UUID id, final ApiCallback<GetInboxResponse> _callback) throws ApiException {
+    private okhttp3.Call getInboxAsync(UUID id, final ApiCallback<GetInboxResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getInboxValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetInboxResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetInboxRequest {
+        private final UUID id;
+
+        private APIgetInboxRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getInbox
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getInboxCall(id, _callback);
+        }
+
+        /**
+         * Execute getInbox request
+         * @return GetInboxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxResponse execute() throws ApiException {
+            ApiResponse<GetInboxResponse> localVarResp = getInboxWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getInbox request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxResponse> executeWithHttpInfo() throws ApiException {
+            return getInboxWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getInbox request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxResponse> _callback) throws ApiException {
+            return getInboxAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getInboxCannedResponse
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
+     * 
+     * @param id  (required)
+     * @return APIgetInboxRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2193,7 +2765,188 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getInboxCannedResponseCall(final ApiCallback _callback) throws ApiException {
+    public APIgetInboxRequest getInbox(UUID id) {
+        return new APIgetInboxRequest(id);
+    }
+    private okhttp3.Call getInboxAssigneeCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/inbox/assignees";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getInboxAssigneeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getInboxAssigneeCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetInboxAssigneeResponse> getInboxAssigneeWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getInboxAssigneeValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetInboxAssigneeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getInboxAssigneeAsync(final ApiCallback<GetInboxAssigneeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getInboxAssigneeValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetInboxAssigneeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetInboxAssigneeRequest {
+
+        private APIgetInboxAssigneeRequest() {
+        }
+
+        /**
+         * Build call for getInboxAssignee
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getInboxAssigneeCall(_callback);
+        }
+
+        /**
+         * Execute getInboxAssignee request
+         * @return GetInboxAssigneeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxAssigneeResponse execute() throws ApiException {
+            ApiResponse<GetInboxAssigneeResponse> localVarResp = getInboxAssigneeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getInboxAssignee request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxAssigneeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxAssigneeResponse> executeWithHttpInfo() throws ApiException {
+            return getInboxAssigneeWithHttpInfo();
+        }
+
+        /**
+         * Execute getInboxAssignee request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxAssigneeResponse> _callback) throws ApiException {
+            return getInboxAssigneeAsync(_callback);
+        }
+    }
+
+    /**
+     * Who a conversation can be assigned to: the account owner and every active teammate.
+     * 
+     * @return APIgetInboxAssigneeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetInboxAssigneeRequest getInboxAssignee() {
+        return new APIgetInboxAssigneeRequest();
+    }
+    private okhttp3.Call getInboxCannedResponseCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2248,82 +3001,114 @@ public class InboxApi {
 
     }
 
-    /**
-     * List canned responses in the seller&#39;s order.
-     * 
-     * @return GetInboxCannedResponseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetInboxCannedResponseResponse getInboxCannedResponse() throws ApiException {
-        ApiResponse<GetInboxCannedResponseResponse> localVarResp = getInboxCannedResponseWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List canned responses in the seller&#39;s order.
-     * 
-     * @return ApiResponse&lt;GetInboxCannedResponseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetInboxCannedResponseResponse> getInboxCannedResponseWithHttpInfo() throws ApiException {
+    private ApiResponse<GetInboxCannedResponseResponse> getInboxCannedResponseWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getInboxCannedResponseValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetInboxCannedResponseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List canned responses in the seller&#39;s order. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getInboxCannedResponseAsync(final ApiCallback<GetInboxCannedResponseResponse> _callback) throws ApiException {
+    private okhttp3.Call getInboxCannedResponseAsync(final ApiCallback<GetInboxCannedResponseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getInboxCannedResponseValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetInboxCannedResponseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetInboxCannedResponseRequest {
+
+        private APIgetInboxCannedResponseRequest() {
+        }
+
+        /**
+         * Build call for getInboxCannedResponse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getInboxCannedResponseCall(_callback);
+        }
+
+        /**
+         * Execute getInboxCannedResponse request
+         * @return GetInboxCannedResponseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxCannedResponseResponse execute() throws ApiException {
+            ApiResponse<GetInboxCannedResponseResponse> localVarResp = getInboxCannedResponseWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getInboxCannedResponse request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxCannedResponseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxCannedResponseResponse> executeWithHttpInfo() throws ApiException {
+            return getInboxCannedResponseWithHttpInfo();
+        }
+
+        /**
+         * Execute getInboxCannedResponse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxCannedResponseResponse> _callback) throws ApiException {
+            return getInboxCannedResponseAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getInboxConversationMessage
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List canned responses in the seller&#39;s order.
+     * 
+     * @return APIgetInboxCannedResponseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2336,7 +3121,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getInboxConversationMessageCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetInboxCannedResponseRequest getInboxCannedResponse() {
+        return new APIgetInboxCannedResponseRequest();
+    }
+    private okhttp3.Call getInboxConversationMessageCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2397,84 +3185,117 @@ public class InboxApi {
 
     }
 
-    /**
-     * Paginated messages for a conversation.
-     * 
-     * @param id  (required)
-     * @return GetInboxConversationMessageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetInboxConversationMessageResponse getInboxConversationMessage(UUID id) throws ApiException {
-        ApiResponse<GetInboxConversationMessageResponse> localVarResp = getInboxConversationMessageWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Paginated messages for a conversation.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetInboxConversationMessageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetInboxConversationMessageResponse> getInboxConversationMessageWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetInboxConversationMessageResponse> getInboxConversationMessageWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getInboxConversationMessageValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetInboxConversationMessageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Paginated messages for a conversation. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getInboxConversationMessageAsync(UUID id, final ApiCallback<GetInboxConversationMessageResponse> _callback) throws ApiException {
+    private okhttp3.Call getInboxConversationMessageAsync(UUID id, final ApiCallback<GetInboxConversationMessageResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getInboxConversationMessageValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetInboxConversationMessageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetInboxConversationMessageRequest {
+        private final UUID id;
+
+        private APIgetInboxConversationMessageRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getInboxConversationMessage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getInboxConversationMessageCall(id, _callback);
+        }
+
+        /**
+         * Execute getInboxConversationMessage request
+         * @return GetInboxConversationMessageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxConversationMessageResponse execute() throws ApiException {
+            ApiResponse<GetInboxConversationMessageResponse> localVarResp = getInboxConversationMessageWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getInboxConversationMessage request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxConversationMessageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxConversationMessageResponse> executeWithHttpInfo() throws ApiException {
+            return getInboxConversationMessageWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getInboxConversationMessage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxConversationMessageResponse> _callback) throws ApiException {
+            return getInboxConversationMessageAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getInboxConversationUnreadCount
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Paginated messages for a conversation.
+     * 
+     * @param id  (required)
+     * @return APIgetInboxConversationMessageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2487,7 +3308,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getInboxConversationUnreadCountCall(final ApiCallback _callback) throws ApiException {
+    public APIgetInboxConversationMessageRequest getInboxConversationMessage(UUID id) {
+        return new APIgetInboxConversationMessageRequest(id);
+    }
+    private okhttp3.Call getInboxConversationUnreadCountCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2542,81 +3366,114 @@ public class InboxApi {
 
     }
 
-    /**
-     * Unread conversation count (threads only; /v1/inbox/counts adds offers).
-     * 
-     * @return CreateWeb3LaunchArtResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWeb3LaunchArtResponse getInboxConversationUnreadCount() throws ApiException {
-        ApiResponse<CreateWeb3LaunchArtResponse> localVarResp = getInboxConversationUnreadCountWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Unread conversation count (threads only; /v1/inbox/counts adds offers).
-     * 
-     * @return ApiResponse&lt;CreateWeb3LaunchArtResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWeb3LaunchArtResponse> getInboxConversationUnreadCountWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateWeb3LaunchArtResponse> getInboxConversationUnreadCountWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getInboxConversationUnreadCountValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateWeb3LaunchArtResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Unread conversation count (threads only; /v1/inbox/counts adds offers). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getInboxConversationUnreadCountAsync(final ApiCallback<CreateWeb3LaunchArtResponse> _callback) throws ApiException {
+    private okhttp3.Call getInboxConversationUnreadCountAsync(final ApiCallback<CreateWeb3LaunchArtResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getInboxConversationUnreadCountValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateWeb3LaunchArtResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetInboxConversationUnreadCountRequest {
+
+        private APIgetInboxConversationUnreadCountRequest() {
+        }
+
+        /**
+         * Build call for getInboxConversationUnreadCount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getInboxConversationUnreadCountCall(_callback);
+        }
+
+        /**
+         * Execute getInboxConversationUnreadCount request
+         * @return CreateWeb3LaunchArtResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWeb3LaunchArtResponse execute() throws ApiException {
+            ApiResponse<CreateWeb3LaunchArtResponse> localVarResp = getInboxConversationUnreadCountWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getInboxConversationUnreadCount request with HTTP info returned
+         * @return ApiResponse&lt;CreateWeb3LaunchArtResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWeb3LaunchArtResponse> executeWithHttpInfo() throws ApiException {
+            return getInboxConversationUnreadCountWithHttpInfo();
+        }
+
+        /**
+         * Execute getInboxConversationUnreadCount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWeb3LaunchArtResponse> _callback) throws ApiException {
+            return getInboxConversationUnreadCountAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getInboxCount
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Unread conversation count (threads only; /v1/inbox/counts adds offers).
+     * 
+     * @return APIgetInboxConversationUnreadCountRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2629,7 +3486,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getInboxCountCall(final ApiCallback _callback) throws ApiException {
+    public APIgetInboxConversationUnreadCountRequest getInboxConversationUnreadCount() {
+        return new APIgetInboxConversationUnreadCountRequest();
+    }
+    private okhttp3.Call getInboxCountCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2684,84 +3544,114 @@ public class InboxApi {
 
     }
 
-    /**
-     * Inbox badges: unread and needs-reply, split into conversations and offers.
-     * 
-     * @return GetInboxCountResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetInboxCountResponse getInboxCount() throws ApiException {
-        ApiResponse<GetInboxCountResponse> localVarResp = getInboxCountWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Inbox badges: unread and needs-reply, split into conversations and offers.
-     * 
-     * @return ApiResponse&lt;GetInboxCountResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetInboxCountResponse> getInboxCountWithHttpInfo() throws ApiException {
+    private ApiResponse<GetInboxCountResponse> getInboxCountWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getInboxCountValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetInboxCountResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Inbox badges: unread and needs-reply, split into conversations and offers. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getInboxCountAsync(final ApiCallback<GetInboxCountResponse> _callback) throws ApiException {
+    private okhttp3.Call getInboxCountAsync(final ApiCallback<GetInboxCountResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getInboxCountValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetInboxCountResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetInboxCountRequest {
+
+        private APIgetInboxCountRequest() {
+        }
+
+        /**
+         * Build call for getInboxCount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getInboxCountCall(_callback);
+        }
+
+        /**
+         * Execute getInboxCount request
+         * @return GetInboxCountResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxCountResponse execute() throws ApiException {
+            ApiResponse<GetInboxCountResponse> localVarResp = getInboxCountWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getInboxCount request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxCountResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxCountResponse> executeWithHttpInfo() throws ApiException {
+            return getInboxCountWithHttpInfo();
+        }
+
+        /**
+         * Execute getInboxCount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxCountResponse> _callback) throws ApiException {
+            return getInboxCountAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listInbox
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Inbox badges: unread and needs-reply, split into conversations and offers.
+     * 
+     * @return APIgetInboxCountRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2774,7 +3664,188 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listInboxCall(Integer page, Integer limit, String filter, final ApiCallback _callback) throws ApiException {
+    public APIgetInboxCountRequest getInboxCount() {
+        return new APIgetInboxCountRequest();
+    }
+    private okhttp3.Call getInboxSettingCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/inbox/settings";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getInboxSettingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getInboxSettingCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetInboxSettingResponse> getInboxSettingWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getInboxSettingValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetInboxSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getInboxSettingAsync(final ApiCallback<GetInboxSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getInboxSettingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetInboxSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetInboxSettingRequest {
+
+        private APIgetInboxSettingRequest() {
+        }
+
+        /**
+         * Build call for getInboxSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getInboxSettingCall(_callback);
+        }
+
+        /**
+         * Execute getInboxSetting request
+         * @return GetInboxSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxSettingResponse execute() throws ApiException {
+            ApiResponse<GetInboxSettingResponse> localVarResp = getInboxSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getInboxSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getInboxSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getInboxSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxSettingResponse> _callback) throws ApiException {
+            return getInboxSettingAsync(_callback);
+        }
+    }
+
+    /**
+     * Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+     * 
+     * @return APIgetInboxSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetInboxSettingRequest getInboxSetting() {
+        return new APIgetInboxSettingRequest();
+    }
+    private okhttp3.Call listInboxCall(Integer page, Integer limit, String filter, String assignee, Boolean snoozed, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2812,6 +3883,14 @@ public class InboxApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
         }
 
+        if (assignee != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("assignee", assignee));
+        }
+
+        if (snoozed != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("snoozed", snoozed));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2833,98 +3912,177 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listInboxValidateBeforeCall(Integer page, Integer limit, String filter, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listInboxValidateBeforeCall(Integer page, Integer limit, String filter, String assignee, Boolean snoozed, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listInboxCall(page, limit, filter, _callback);
+        okhttp3.Call localVarCall = listInboxCall(page, limit, filter, assignee, snoozed, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
-     * 
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
-     * @return ListInboxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListInboxResponse listInbox(Integer page, Integer limit, String filter) throws ApiException {
-        ApiResponse<ListInboxResponse> localVarResp = listInboxWithHttpInfo(page, limit, filter);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
-     * 
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
-     * @return ApiResponse&lt;ListInboxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListInboxResponse> listInboxWithHttpInfo(Integer page, Integer limit, String filter) throws ApiException {
-        okhttp3.Call localVarCall = listInboxValidateBeforeCall(page, limit, filter, null);
+    private ApiResponse<ListInboxResponse> listInboxWithHttpInfo(Integer page, Integer limit, String filter, String assignee, Boolean snoozed) throws ApiException {
+        okhttp3.Call localVarCall = listInboxValidateBeforeCall(page, limit, filter, assignee, snoozed, null);
         Type localVarReturnType = new TypeToken<ListInboxResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts. (asynchronously)
-     * 
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listInboxAsync(Integer page, Integer limit, String filter, final ApiCallback<ListInboxResponse> _callback) throws ApiException {
+    private okhttp3.Call listInboxAsync(Integer page, Integer limit, String filter, String assignee, Boolean snoozed, final ApiCallback<ListInboxResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listInboxValidateBeforeCall(page, limit, filter, _callback);
+        okhttp3.Call localVarCall = listInboxValidateBeforeCall(page, limit, filter, assignee, snoozed, _callback);
         Type localVarReturnType = new TypeToken<ListInboxResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistInboxRequest {
+        private Integer page;
+        private Integer limit;
+        private String filter;
+        private String assignee;
+        private Boolean snoozed;
+
+        private APIlistInboxRequest() {
+        }
+
+        /**
+         * Set page
+         * @param page  (optional, default to 1)
+         * @return APIlistInboxRequest
+         */
+        public APIlistInboxRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistInboxRequest
+         */
+        public APIlistInboxRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+         * @return APIlistInboxRequest
+         */
+        public APIlistInboxRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Set assignee
+         * @param assignee me (the caller) | none (unassigned) | a user id. (optional)
+         * @return APIlistInboxRequest
+         */
+        public APIlistInboxRequest assignee(String assignee) {
+            this.assignee = assignee;
+            return this;
+        }
+
+        /**
+         * Set snoozed
+         * @param snoozed true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
+         * @return APIlistInboxRequest
+         */
+        public APIlistInboxRequest snoozed(Boolean snoozed) {
+            this.snoozed = snoozed;
+            return this;
+        }
+
+        /**
+         * Build call for listInbox
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listInboxCall(page, limit, filter, assignee, snoozed, _callback);
+        }
+
+        /**
+         * Execute listInbox request
+         * @return ListInboxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListInboxResponse execute() throws ApiException {
+            ApiResponse<ListInboxResponse> localVarResp = listInboxWithHttpInfo(page, limit, filter, assignee, snoozed);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listInbox request with HTTP info returned
+         * @return ApiResponse&lt;ListInboxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListInboxResponse> executeWithHttpInfo() throws ApiException {
+            return listInboxWithHttpInfo(page, limit, filter, assignee, snoozed);
+        }
+
+        /**
+         * Execute listInbox request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListInboxResponse> _callback) throws ApiException {
+            return listInboxAsync(page, limit, filter, assignee, snoozed, _callback);
+        }
+    }
+
     /**
-     * Build call for listVideoRequests
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
+     * 
+     * @return APIlistInboxRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2937,7 +4095,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listVideoRequestsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistInboxRequest listInbox() {
+        return new APIlistInboxRequest();
+    }
+    private okhttp3.Call listVideoRequestsCall(String status, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2963,6 +4124,10 @@ public class InboxApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2984,90 +4149,133 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listVideoRequestsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listVideoRequestsValidateBeforeCall(String status, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listVideoRequestsCall(_callback);
+        okhttp3.Call localVarCall = listVideoRequestsCall(status, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Buyers asking for a video of your items. status: open (default), answered, declined or all.
-     * 
-     * @return ListVideoRequestsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListVideoRequestsResponse listVideoRequests() throws ApiException {
-        ApiResponse<ListVideoRequestsResponse> localVarResp = listVideoRequestsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Buyers asking for a video of your items. status: open (default), answered, declined or all.
-     * 
-     * @return ApiResponse&lt;ListVideoRequestsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListVideoRequestsResponse> listVideoRequestsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listVideoRequestsValidateBeforeCall(null);
+    private ApiResponse<ListVideoRequestsResponse> listVideoRequestsWithHttpInfo(String status) throws ApiException {
+        okhttp3.Call localVarCall = listVideoRequestsValidateBeforeCall(status, null);
         Type localVarReturnType = new TypeToken<ListVideoRequestsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Buyers asking for a video of your items. status: open (default), answered, declined or all. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listVideoRequestsAsync(final ApiCallback<ListVideoRequestsResponse> _callback) throws ApiException {
+    private okhttp3.Call listVideoRequestsAsync(String status, final ApiCallback<ListVideoRequestsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listVideoRequestsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listVideoRequestsValidateBeforeCall(status, _callback);
         Type localVarReturnType = new TypeToken<ListVideoRequestsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistVideoRequestsRequest {
+        private String status;
+
+        private APIlistVideoRequestsRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistVideoRequestsRequest
+         */
+        public APIlistVideoRequestsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Build call for listVideoRequests
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listVideoRequestsCall(status, _callback);
+        }
+
+        /**
+         * Execute listVideoRequests request
+         * @return ListVideoRequestsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListVideoRequestsResponse execute() throws ApiException {
+            ApiResponse<ListVideoRequestsResponse> localVarResp = listVideoRequestsWithHttpInfo(status);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listVideoRequests request with HTTP info returned
+         * @return ApiResponse&lt;ListVideoRequestsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListVideoRequestsResponse> executeWithHttpInfo() throws ApiException {
+            return listVideoRequestsWithHttpInfo(status);
+        }
+
+        /**
+         * Execute listVideoRequests request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListVideoRequestsResponse> _callback) throws ApiException {
+            return listVideoRequestsAsync(status, _callback);
+        }
+    }
+
     /**
-     * Build call for updateInboxCannedResponse
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Buyers asking for a video of your items. status: open (default), answered, declined or all.
+     * 
+     * @return APIlistVideoRequestsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3080,7 +4288,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateInboxCannedResponseCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistVideoRequestsRequest listVideoRequests() {
+        return new APIlistVideoRequestsRequest();
+    }
+    private okhttp3.Call updateInboxCannedResponseCall(UUID id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3095,7 +4306,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateInboxCannedResponseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/canned-responses/{id}"
@@ -3116,7 +4327,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3128,98 +4339,138 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateInboxCannedResponseValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateInboxCannedResponseValidateBeforeCall(UUID id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateInboxCannedResponse(Async)");
         }
         
+        // verify the required parameter 'updateInboxCannedResponseRequest' is set
+        if (updateInboxCannedResponseRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateInboxCannedResponseRequest' when calling updateInboxCannedResponse(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateInboxCannedResponseCall(id, _callback);
+        okhttp3.Call localVarCall = updateInboxCannedResponseCall(id, updateInboxCannedResponseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a canned response.
-     * 
-     * @param id  (required)
-     * @return CreateInboxCannedResponseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxCannedResponseResponse updateInboxCannedResponse(UUID id) throws ApiException {
-        ApiResponse<CreateInboxCannedResponseResponse> localVarResp = updateInboxCannedResponseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a canned response.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateInboxCannedResponseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxCannedResponseResponse> updateInboxCannedResponseWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateInboxCannedResponseValidateBeforeCall(id, null);
+    private ApiResponse<CreateInboxCannedResponseResponse> updateInboxCannedResponseWithHttpInfo(UUID id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateInboxCannedResponseValidateBeforeCall(id, updateInboxCannedResponseRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxCannedResponseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Update a canned response. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateInboxCannedResponseAsync(UUID id, final ApiCallback<CreateInboxCannedResponseResponse> _callback) throws ApiException {
+    private okhttp3.Call updateInboxCannedResponseAsync(UUID id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest, final ApiCallback<CreateInboxCannedResponseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateInboxCannedResponseValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateInboxCannedResponseValidateBeforeCall(id, updateInboxCannedResponseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxCannedResponseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateInboxCannedResponseRequest {
+        private final UUID id;
+        private final UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest;
+
+        private APIupdateInboxCannedResponseRequest(UUID id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest) {
+            this.id = id;
+            this.updateInboxCannedResponseRequest = updateInboxCannedResponseRequest;
+        }
+
+        /**
+         * Build call for updateInboxCannedResponse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateInboxCannedResponseCall(id, updateInboxCannedResponseRequest, _callback);
+        }
+
+        /**
+         * Execute updateInboxCannedResponse request
+         * @return CreateInboxCannedResponseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxCannedResponseResponse execute() throws ApiException {
+            ApiResponse<CreateInboxCannedResponseResponse> localVarResp = updateInboxCannedResponseWithHttpInfo(id, updateInboxCannedResponseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateInboxCannedResponse request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxCannedResponseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxCannedResponseResponse> executeWithHttpInfo() throws ApiException {
+            return updateInboxCannedResponseWithHttpInfo(id, updateInboxCannedResponseRequest);
+        }
+
+        /**
+         * Execute updateInboxCannedResponse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxCannedResponseResponse> _callback) throws ApiException {
+            return updateInboxCannedResponseAsync(id, updateInboxCannedResponseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateInboxCannedResponseOrder
-     * @param updateInboxCannedResponseOrderRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Update a canned response.
+     * 
+     * @param id  (required)
+     * @param updateInboxCannedResponseRequest  (required)
+     * @return APIupdateInboxCannedResponseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3232,7 +4483,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateInboxCannedResponseOrderCall(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest, final ApiCallback _callback) throws ApiException {
+    public APIupdateInboxCannedResponseRequest updateInboxCannedResponse(UUID id, UpdateInboxCannedResponseRequest updateInboxCannedResponseRequest) {
+        return new APIupdateInboxCannedResponseRequest(id, updateInboxCannedResponseRequest);
+    }
+    private okhttp3.Call updateInboxCannedResponseOrderCall(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3292,85 +4546,117 @@ public class InboxApi {
 
     }
 
-    /**
-     * Reorder canned responses.
-     * Pass EVERY canned response id in the new order (first &#x3D; top of the picker). A list with an unknown, missing or repeated id is refused with a validation error and nothing changes.
-     * @param updateInboxCannedResponseOrderRequest  (required)
-     * @return GetInboxCannedResponseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetInboxCannedResponseResponse updateInboxCannedResponseOrder(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest) throws ApiException {
-        ApiResponse<GetInboxCannedResponseResponse> localVarResp = updateInboxCannedResponseOrderWithHttpInfo(updateInboxCannedResponseOrderRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reorder canned responses.
-     * Pass EVERY canned response id in the new order (first &#x3D; top of the picker). A list with an unknown, missing or repeated id is refused with a validation error and nothing changes.
-     * @param updateInboxCannedResponseOrderRequest  (required)
-     * @return ApiResponse&lt;GetInboxCannedResponseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetInboxCannedResponseResponse> updateInboxCannedResponseOrderWithHttpInfo(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest) throws ApiException {
+    private ApiResponse<GetInboxCannedResponseResponse> updateInboxCannedResponseOrderWithHttpInfo(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest) throws ApiException {
         okhttp3.Call localVarCall = updateInboxCannedResponseOrderValidateBeforeCall(updateInboxCannedResponseOrderRequest, null);
         Type localVarReturnType = new TypeToken<GetInboxCannedResponseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reorder canned responses. (asynchronously)
-     * Pass EVERY canned response id in the new order (first &#x3D; top of the picker). A list with an unknown, missing or repeated id is refused with a validation error and nothing changes.
-     * @param updateInboxCannedResponseOrderRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateInboxCannedResponseOrderAsync(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest, final ApiCallback<GetInboxCannedResponseResponse> _callback) throws ApiException {
+    private okhttp3.Call updateInboxCannedResponseOrderAsync(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest, final ApiCallback<GetInboxCannedResponseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateInboxCannedResponseOrderValidateBeforeCall(updateInboxCannedResponseOrderRequest, _callback);
         Type localVarReturnType = new TypeToken<GetInboxCannedResponseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateInboxCannedResponseOrderRequest {
+        private final UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest;
+
+        private APIupdateInboxCannedResponseOrderRequest(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest) {
+            this.updateInboxCannedResponseOrderRequest = updateInboxCannedResponseOrderRequest;
+        }
+
+        /**
+         * Build call for updateInboxCannedResponseOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateInboxCannedResponseOrderCall(updateInboxCannedResponseOrderRequest, _callback);
+        }
+
+        /**
+         * Execute updateInboxCannedResponseOrder request
+         * @return GetInboxCannedResponseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxCannedResponseResponse execute() throws ApiException {
+            ApiResponse<GetInboxCannedResponseResponse> localVarResp = updateInboxCannedResponseOrderWithHttpInfo(updateInboxCannedResponseOrderRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateInboxCannedResponseOrder request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxCannedResponseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxCannedResponseResponse> executeWithHttpInfo() throws ApiException {
+            return updateInboxCannedResponseOrderWithHttpInfo(updateInboxCannedResponseOrderRequest);
+        }
+
+        /**
+         * Execute updateInboxCannedResponseOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxCannedResponseResponse> _callback) throws ApiException {
+            return updateInboxCannedResponseOrderAsync(updateInboxCannedResponseOrderRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateInboxConversation
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Reorder canned responses.
+     * Pass EVERY canned response id in the new order (first &#x3D; top of the picker). A list with an unknown, missing or repeated id is refused with a validation error and nothing changes.
+     * @param updateInboxCannedResponseOrderRequest  (required)
+     * @return APIupdateInboxCannedResponseOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3383,7 +4669,10 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateInboxConversationCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIupdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrder(UpdateInboxCannedResponseOrderRequest updateInboxCannedResponseOrderRequest) {
+        return new APIupdateInboxCannedResponseOrderRequest(updateInboxCannedResponseOrderRequest);
+    }
+    private okhttp3.Call updateInboxConversationCall(UUID id, UpdateInboxConversationRequest updateInboxConversationRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3398,7 +4687,7 @@ public class InboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateInboxConversationRequest;
 
         // create path and map variables
         String localVarPath = "/v1/inbox/conversations/{id}"
@@ -3419,7 +4708,7 @@ public class InboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3431,73 +4720,138 @@ public class InboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateInboxConversationValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateInboxConversationValidateBeforeCall(UUID id, UpdateInboxConversationRequest updateInboxConversationRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateInboxConversation(Async)");
         }
         
+        // verify the required parameter 'updateInboxConversationRequest' is set
+        if (updateInboxConversationRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateInboxConversationRequest' when calling updateInboxConversation(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateInboxConversationCall(id, _callback);
+        okhttp3.Call localVarCall = updateInboxConversationCall(id, updateInboxConversationRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Mark read / change status / close conversation.
-     * 
-     * @param id  (required)
-     * @return UpdateInboxConversationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateInboxConversationResponse updateInboxConversation(UUID id) throws ApiException {
-        ApiResponse<UpdateInboxConversationResponse> localVarResp = updateInboxConversationWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Mark read / change status / close conversation.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateInboxConversationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateInboxConversationResponse> updateInboxConversationWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateInboxConversationValidateBeforeCall(id, null);
+    private ApiResponse<UpdateInboxConversationResponse> updateInboxConversationWithHttpInfo(UUID id, UpdateInboxConversationRequest updateInboxConversationRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateInboxConversationValidateBeforeCall(id, updateInboxConversationRequest, null);
         Type localVarReturnType = new TypeToken<UpdateInboxConversationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateInboxConversationAsync(UUID id, UpdateInboxConversationRequest updateInboxConversationRequest, final ApiCallback<UpdateInboxConversationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateInboxConversationValidateBeforeCall(id, updateInboxConversationRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateInboxConversationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateInboxConversationRequest {
+        private final UUID id;
+        private final UpdateInboxConversationRequest updateInboxConversationRequest;
+
+        private APIupdateInboxConversationRequest(UUID id, UpdateInboxConversationRequest updateInboxConversationRequest) {
+            this.id = id;
+            this.updateInboxConversationRequest = updateInboxConversationRequest;
+        }
+
+        /**
+         * Build call for updateInboxConversation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateInboxConversationCall(id, updateInboxConversationRequest, _callback);
+        }
+
+        /**
+         * Execute updateInboxConversation request
+         * @return UpdateInboxConversationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateInboxConversationResponse execute() throws ApiException {
+            ApiResponse<UpdateInboxConversationResponse> localVarResp = updateInboxConversationWithHttpInfo(id, updateInboxConversationRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateInboxConversation request with HTTP info returned
+         * @return ApiResponse&lt;UpdateInboxConversationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateInboxConversationResponse> executeWithHttpInfo() throws ApiException {
+            return updateInboxConversationWithHttpInfo(id, updateInboxConversationRequest);
+        }
+
+        /**
+         * Execute updateInboxConversation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateInboxConversationResponse> _callback) throws ApiException {
+            return updateInboxConversationAsync(id, updateInboxConversationRequest, _callback);
+        }
+    }
+
     /**
-     * Mark read / change status / close conversation. (asynchronously)
+     * Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateInboxConversationRequest  (required)
+     * @return APIupdateInboxConversationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3510,11 +4864,193 @@ public class InboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateInboxConversationAsync(UUID id, final ApiCallback<UpdateInboxConversationResponse> _callback) throws ApiException {
+    public APIupdateInboxConversationRequest updateInboxConversation(UUID id, UpdateInboxConversationRequest updateInboxConversationRequest) {
+        return new APIupdateInboxConversationRequest(id, updateInboxConversationRequest);
+    }
+    private okhttp3.Call updateInboxSettingCall(UpdateInboxSettingRequest updateInboxSettingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = updateInboxConversationValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UpdateInboxConversationResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateInboxSettingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/inbox/settings";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateInboxSettingValidateBeforeCall(UpdateInboxSettingRequest updateInboxSettingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateInboxSettingRequest' is set
+        if (updateInboxSettingRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateInboxSettingRequest' when calling updateInboxSetting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateInboxSettingCall(updateInboxSettingRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetInboxSettingResponse> updateInboxSettingWithHttpInfo(UpdateInboxSettingRequest updateInboxSettingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateInboxSettingValidateBeforeCall(updateInboxSettingRequest, null);
+        Type localVarReturnType = new TypeToken<GetInboxSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateInboxSettingAsync(UpdateInboxSettingRequest updateInboxSettingRequest, final ApiCallback<GetInboxSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateInboxSettingValidateBeforeCall(updateInboxSettingRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetInboxSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateInboxSettingRequest {
+        private final UpdateInboxSettingRequest updateInboxSettingRequest;
+
+        private APIupdateInboxSettingRequest(UpdateInboxSettingRequest updateInboxSettingRequest) {
+            this.updateInboxSettingRequest = updateInboxSettingRequest;
+        }
+
+        /**
+         * Build call for updateInboxSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateInboxSettingCall(updateInboxSettingRequest, _callback);
+        }
+
+        /**
+         * Execute updateInboxSetting request
+         * @return GetInboxSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetInboxSettingResponse execute() throws ApiException {
+            ApiResponse<GetInboxSettingResponse> localVarResp = updateInboxSettingWithHttpInfo(updateInboxSettingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateInboxSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetInboxSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetInboxSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateInboxSettingWithHttpInfo(updateInboxSettingRequest);
+        }
+
+        /**
+         * Execute updateInboxSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetInboxSettingResponse> _callback) throws ApiException {
+            return updateInboxSettingAsync(updateInboxSettingRequest, _callback);
+        }
+    }
+
+    /**
+     * Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+     * 
+     * @param updateInboxSettingRequest  (required)
+     * @return APIupdateInboxSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateInboxSettingRequest updateInboxSetting(UpdateInboxSettingRequest updateInboxSettingRequest) {
+        return new APIupdateInboxSettingRequest(updateInboxSettingRequest);
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,8 +28,12 @@ import java.io.IOException;
 
 
 import net.crossly.model.common.Error;
-import net.crossly.model.channel.ListChannelInventoryItem;
-import net.crossly.model.channel.ListChannelInventoryResponse;
+import net.crossly.model.channel.GetChannelAccountDefaultResponse;
+import net.crossly.model.channel.ListChannelAccountsItem;
+import net.crossly.model.channel.ListChannelAccountsResponse;
+import java.util.UUID;
+import net.crossly.model.channel.UpdateChannelAccountDefaultRequest;
+import net.crossly.model.channel.UpdateChannelInventoryRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -74,13 +78,178 @@ public class ChannelInventoryApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call deleteChannelAccountSettingCall(UUID accountId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts/{accountId}/settings"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteChannelAccountSettingValidateBeforeCall(UUID accountId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling deleteChannelAccountSetting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteChannelAccountSettingCall(accountId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListChannelAccountsItem> deleteChannelAccountSettingWithHttpInfo(UUID accountId) throws ApiException {
+        okhttp3.Call localVarCall = deleteChannelAccountSettingValidateBeforeCall(accountId, null);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteChannelAccountSettingAsync(UUID accountId, final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteChannelAccountSettingValidateBeforeCall(accountId, _callback);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteChannelAccountSettingRequest {
+        private final UUID accountId;
+
+        private APIdeleteChannelAccountSettingRequest(UUID accountId) {
+            this.accountId = accountId;
+        }
+
+        /**
+         * Build call for deleteChannelAccountSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteChannelAccountSettingCall(accountId, _callback);
+        }
+
+        /**
+         * Execute deleteChannelAccountSetting request
+         * @return ListChannelAccountsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListChannelAccountsItem execute() throws ApiException {
+            ApiResponse<ListChannelAccountsItem> localVarResp = deleteChannelAccountSettingWithHttpInfo(accountId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteChannelAccountSetting request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListChannelAccountsItem> executeWithHttpInfo() throws ApiException {
+            return deleteChannelAccountSettingWithHttpInfo(accountId);
+        }
+
+        /**
+         * Execute deleteChannelAccountSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+            return deleteChannelAccountSettingAsync(accountId, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteChannelInventory
-     * @param platform  (required)
-     * @param slot  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Reset a platform account&#39;s settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
+     * 
+     * @param accountId  (required)
+     * @return APIdeleteChannelAccountSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -93,7 +262,10 @@ public class ChannelInventoryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteChannelInventoryCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
+    public APIdeleteChannelAccountSettingRequest deleteChannelAccountSetting(UUID accountId) {
+        return new APIdeleteChannelAccountSettingRequest(accountId);
+    }
+    private okhttp3.Call deleteChannelInventoryCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -141,6 +313,7 @@ public class ChannelInventoryApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call deleteChannelInventoryValidateBeforeCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
         
@@ -160,89 +333,308 @@ public class ChannelInventoryApi {
 
     }
 
-    /**
-     * Reset a channel&#39;s inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @return ListChannelInventoryItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListChannelInventoryItem deleteChannelInventory(String platform, Integer slot) throws ApiException {
-        ApiResponse<ListChannelInventoryItem> localVarResp = deleteChannelInventoryWithHttpInfo(platform, slot);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reset a channel&#39;s inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @return ApiResponse&lt;ListChannelInventoryItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListChannelInventoryItem> deleteChannelInventoryWithHttpInfo(String platform, Integer slot) throws ApiException {
+    private ApiResponse<ListChannelAccountsItem> deleteChannelInventoryWithHttpInfo(String platform, Integer slot) throws ApiException {
         okhttp3.Call localVarCall = deleteChannelInventoryValidateBeforeCall(platform, slot, null);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryItem>(){}.getType();
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reset a channel&#39;s inventory controls to the default (no cap, no buffer, sync on, end on sell-out). (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteChannelInventoryAsync(String platform, Integer slot, final ApiCallback<ListChannelInventoryItem> _callback) throws ApiException {
+    private okhttp3.Call deleteChannelInventoryAsync(String platform, Integer slot, final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteChannelInventoryValidateBeforeCall(platform, slot, _callback);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryItem>(){}.getType();
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteChannelInventoryRequest {
+        private final String platform;
+        private final Integer slot;
+
+        private APIdeleteChannelInventoryRequest(String platform, Integer slot) {
+            this.platform = platform;
+            this.slot = slot;
+        }
+
+        /**
+         * Build call for deleteChannelInventory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteChannelInventoryCall(platform, slot, _callback);
+        }
+
+        /**
+         * Execute deleteChannelInventory request
+         * @return ListChannelAccountsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListChannelAccountsItem execute() throws ApiException {
+            ApiResponse<ListChannelAccountsItem> localVarResp = deleteChannelInventoryWithHttpInfo(platform, slot);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteChannelInventory request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListChannelAccountsItem> executeWithHttpInfo() throws ApiException {
+            return deleteChannelInventoryWithHttpInfo(platform, slot);
+        }
+
+        /**
+         * Execute deleteChannelInventory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+            return deleteChannelInventoryAsync(platform, slot, _callback);
+        }
+    }
+
     /**
-     * Build call for getChannelInventory
+     * Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
+     * 
      * @param platform  (required)
      * @param slot  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteChannelInventoryRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     * @deprecated
+     */
+    @Deprecated
+    public APIdeleteChannelInventoryRequest deleteChannelInventory(String platform, Integer slot) {
+        return new APIdeleteChannelInventoryRequest(platform, slot);
+    }
+    private okhttp3.Call getChannelAccountDefaultCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts/defaults";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getChannelAccountDefaultValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getChannelAccountDefaultCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetChannelAccountDefaultResponse> getChannelAccountDefaultWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getChannelAccountDefaultValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetChannelAccountDefaultResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getChannelAccountDefaultAsync(final ApiCallback<GetChannelAccountDefaultResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getChannelAccountDefaultValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetChannelAccountDefaultResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetChannelAccountDefaultRequest {
+
+        private APIgetChannelAccountDefaultRequest() {
+        }
+
+        /**
+         * Build call for getChannelAccountDefault
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getChannelAccountDefaultCall(_callback);
+        }
+
+        /**
+         * Execute getChannelAccountDefault request
+         * @return GetChannelAccountDefaultResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetChannelAccountDefaultResponse execute() throws ApiException {
+            ApiResponse<GetChannelAccountDefaultResponse> localVarResp = getChannelAccountDefaultWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getChannelAccountDefault request with HTTP info returned
+         * @return ApiResponse&lt;GetChannelAccountDefaultResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetChannelAccountDefaultResponse> executeWithHttpInfo() throws ApiException {
+            return getChannelAccountDefaultWithHttpInfo();
+        }
+
+        /**
+         * Execute getChannelAccountDefault request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetChannelAccountDefaultResponse> _callback) throws ApiException {
+            return getChannelAccountDefaultAsync(_callback);
+        }
+    }
+
+    /**
+     * Get the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+     * 
+     * @return APIgetChannelAccountDefaultRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -255,7 +647,197 @@ public class ChannelInventoryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getChannelInventoryCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
+    public APIgetChannelAccountDefaultRequest getChannelAccountDefault() {
+        return new APIgetChannelAccountDefaultRequest();
+    }
+    private okhttp3.Call getChannelAccountSettingCall(UUID accountId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts/{accountId}/settings"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getChannelAccountSettingValidateBeforeCall(UUID accountId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling getChannelAccountSetting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getChannelAccountSettingCall(accountId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListChannelAccountsItem> getChannelAccountSettingWithHttpInfo(UUID accountId) throws ApiException {
+        okhttp3.Call localVarCall = getChannelAccountSettingValidateBeforeCall(accountId, null);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getChannelAccountSettingAsync(UUID accountId, final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getChannelAccountSettingValidateBeforeCall(accountId, _callback);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetChannelAccountSettingRequest {
+        private final UUID accountId;
+
+        private APIgetChannelAccountSettingRequest(UUID accountId) {
+            this.accountId = accountId;
+        }
+
+        /**
+         * Build call for getChannelAccountSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getChannelAccountSettingCall(accountId, _callback);
+        }
+
+        /**
+         * Execute getChannelAccountSetting request
+         * @return ListChannelAccountsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListChannelAccountsItem execute() throws ApiException {
+            ApiResponse<ListChannelAccountsItem> localVarResp = getChannelAccountSettingWithHttpInfo(accountId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getChannelAccountSetting request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListChannelAccountsItem> executeWithHttpInfo() throws ApiException {
+            return getChannelAccountSettingWithHttpInfo(accountId);
+        }
+
+        /**
+         * Execute getChannelAccountSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+            return getChannelAccountSettingAsync(accountId, _callback);
+        }
+    }
+
+    /**
+     * Get one platform account&#39;s inventory and restock settings in the store.
+     * 
+     * @param accountId  (required)
+     * @return APIgetChannelAccountSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetChannelAccountSettingRequest getChannelAccountSetting(UUID accountId) {
+        return new APIgetChannelAccountSettingRequest(accountId);
+    }
+    private okhttp3.Call getChannelInventoryCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -303,6 +885,7 @@ public class ChannelInventoryApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call getChannelInventoryValidateBeforeCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
         
@@ -322,87 +905,308 @@ public class ChannelInventoryApi {
 
     }
 
-    /**
-     * Get one channel&#39;s inventory controls.
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @return ListChannelInventoryItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListChannelInventoryItem getChannelInventory(String platform, Integer slot) throws ApiException {
-        ApiResponse<ListChannelInventoryItem> localVarResp = getChannelInventoryWithHttpInfo(platform, slot);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one channel&#39;s inventory controls.
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @return ApiResponse&lt;ListChannelInventoryItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListChannelInventoryItem> getChannelInventoryWithHttpInfo(String platform, Integer slot) throws ApiException {
+    private ApiResponse<ListChannelAccountsItem> getChannelInventoryWithHttpInfo(String platform, Integer slot) throws ApiException {
         okhttp3.Call localVarCall = getChannelInventoryValidateBeforeCall(platform, slot, null);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryItem>(){}.getType();
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one channel&#39;s inventory controls. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getChannelInventoryAsync(String platform, Integer slot, final ApiCallback<ListChannelInventoryItem> _callback) throws ApiException {
+    private okhttp3.Call getChannelInventoryAsync(String platform, Integer slot, final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getChannelInventoryValidateBeforeCall(platform, slot, _callback);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryItem>(){}.getType();
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetChannelInventoryRequest {
+        private final String platform;
+        private final Integer slot;
+
+        private APIgetChannelInventoryRequest(String platform, Integer slot) {
+            this.platform = platform;
+            this.slot = slot;
+        }
+
+        /**
+         * Build call for getChannelInventory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getChannelInventoryCall(platform, slot, _callback);
+        }
+
+        /**
+         * Execute getChannelInventory request
+         * @return ListChannelAccountsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListChannelAccountsItem execute() throws ApiException {
+            ApiResponse<ListChannelAccountsItem> localVarResp = getChannelInventoryWithHttpInfo(platform, slot);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getChannelInventory request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListChannelAccountsItem> executeWithHttpInfo() throws ApiException {
+            return getChannelInventoryWithHttpInfo(platform, slot);
+        }
+
+        /**
+         * Execute getChannelInventory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+            return getChannelInventoryAsync(platform, slot, _callback);
+        }
+    }
+
     /**
-     * Build call for listChannelInventory
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
+     * 
+     * @param platform  (required)
+     * @param slot  (required)
+     * @return APIgetChannelInventoryRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     * @deprecated
+     */
+    @Deprecated
+    public APIgetChannelInventoryRequest getChannelInventory(String platform, Integer slot) {
+        return new APIgetChannelInventoryRequest(platform, slot);
+    }
+    private okhttp3.Call listChannelAccountsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listChannelAccountsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listChannelAccountsCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListChannelAccountsResponse> listChannelAccountsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listChannelAccountsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listChannelAccountsAsync(final ApiCallback<ListChannelAccountsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listChannelAccountsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistChannelAccountsRequest {
+
+        private APIlistChannelAccountsRequest() {
+        }
+
+        /**
+         * Build call for listChannelAccounts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listChannelAccountsCall(_callback);
+        }
+
+        /**
+         * Execute listChannelAccounts request
+         * @return ListChannelAccountsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListChannelAccountsResponse execute() throws ApiException {
+            ApiResponse<ListChannelAccountsResponse> localVarResp = listChannelAccountsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listChannelAccounts request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListChannelAccountsResponse> executeWithHttpInfo() throws ApiException {
+            return listChannelAccountsWithHttpInfo();
+        }
+
+        /**
+         * Execute listChannelAccounts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsResponse> _callback) throws ApiException {
+            return listChannelAccountsAsync(_callback);
+        }
+    }
+
+    /**
+     * List every platform account of the store with its inventory and restock settings.
+     * 
+     * @return APIlistChannelAccountsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -415,7 +1219,10 @@ public class ChannelInventoryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listChannelInventoryCall(final ApiCallback _callback) throws ApiException {
+    public APIlistChannelAccountsRequest listChannelAccounts() {
+        return new APIlistChannelAccountsRequest();
+    }
+    private okhttp3.Call listChannelInventoryCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -461,6 +1268,7 @@ public class ChannelInventoryApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call listChannelInventoryValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
@@ -470,83 +1278,122 @@ public class ChannelInventoryApi {
 
     }
 
-    /**
-     * List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
-     * 
-     * @return ListChannelInventoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListChannelInventoryResponse listChannelInventory() throws ApiException {
-        ApiResponse<ListChannelInventoryResponse> localVarResp = listChannelInventoryWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
-     * 
-     * @return ApiResponse&lt;ListChannelInventoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListChannelInventoryResponse> listChannelInventoryWithHttpInfo() throws ApiException {
+    private ApiResponse<ListChannelAccountsResponse> listChannelInventoryWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listChannelInventoryValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<ListChannelAccountsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listChannelInventoryAsync(final ApiCallback<ListChannelInventoryResponse> _callback) throws ApiException {
+    private okhttp3.Call listChannelInventoryAsync(final ApiCallback<ListChannelAccountsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listChannelInventoryValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<ListChannelAccountsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistChannelInventoryRequest {
+
+        private APIlistChannelInventoryRequest() {
+        }
+
+        /**
+         * Build call for listChannelInventory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listChannelInventoryCall(_callback);
+        }
+
+        /**
+         * Execute listChannelInventory request
+         * @return ListChannelAccountsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListChannelAccountsResponse execute() throws ApiException {
+            ApiResponse<ListChannelAccountsResponse> localVarResp = listChannelInventoryWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listChannelInventory request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListChannelAccountsResponse> executeWithHttpInfo() throws ApiException {
+            return listChannelInventoryWithHttpInfo();
+        }
+
+        /**
+         * Execute listChannelInventory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsResponse> _callback) throws ApiException {
+            return listChannelInventoryAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateChannelInventory
-     * @param platform  (required)
-     * @param slot  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Deprecated alias of GET /api/v1/channel-accounts (removed next release).
+     * 
+     * @return APIlistChannelInventoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -558,8 +1405,13 @@ public class ChannelInventoryApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call updateChannelInventoryCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
+    @Deprecated
+    public APIlistChannelInventoryRequest listChannelInventory() {
+        return new APIlistChannelInventoryRequest();
+    }
+    private okhttp3.Call updateChannelAccountDefaultCall(UpdateChannelAccountDefaultRequest updateChannelAccountDefaultRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -574,7 +1426,388 @@ public class ChannelInventoryApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateChannelAccountDefaultRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts/defaults";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateChannelAccountDefaultValidateBeforeCall(UpdateChannelAccountDefaultRequest updateChannelAccountDefaultRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateChannelAccountDefaultRequest' is set
+        if (updateChannelAccountDefaultRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateChannelAccountDefaultRequest' when calling updateChannelAccountDefault(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateChannelAccountDefaultCall(updateChannelAccountDefaultRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetChannelAccountDefaultResponse> updateChannelAccountDefaultWithHttpInfo(UpdateChannelAccountDefaultRequest updateChannelAccountDefaultRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateChannelAccountDefaultValidateBeforeCall(updateChannelAccountDefaultRequest, null);
+        Type localVarReturnType = new TypeToken<GetChannelAccountDefaultResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateChannelAccountDefaultAsync(UpdateChannelAccountDefaultRequest updateChannelAccountDefaultRequest, final ApiCallback<GetChannelAccountDefaultResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateChannelAccountDefaultValidateBeforeCall(updateChannelAccountDefaultRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetChannelAccountDefaultResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateChannelAccountDefaultRequest {
+        private final UpdateChannelAccountDefaultRequest updateChannelAccountDefaultRequest;
+
+        private APIupdateChannelAccountDefaultRequest(UpdateChannelAccountDefaultRequest updateChannelAccountDefaultRequest) {
+            this.updateChannelAccountDefaultRequest = updateChannelAccountDefaultRequest;
+        }
+
+        /**
+         * Build call for updateChannelAccountDefault
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateChannelAccountDefaultCall(updateChannelAccountDefaultRequest, _callback);
+        }
+
+        /**
+         * Execute updateChannelAccountDefault request
+         * @return GetChannelAccountDefaultResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetChannelAccountDefaultResponse execute() throws ApiException {
+            ApiResponse<GetChannelAccountDefaultResponse> localVarResp = updateChannelAccountDefaultWithHttpInfo(updateChannelAccountDefaultRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateChannelAccountDefault request with HTTP info returned
+         * @return ApiResponse&lt;GetChannelAccountDefaultResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetChannelAccountDefaultResponse> executeWithHttpInfo() throws ApiException {
+            return updateChannelAccountDefaultWithHttpInfo(updateChannelAccountDefaultRequest);
+        }
+
+        /**
+         * Execute updateChannelAccountDefault request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetChannelAccountDefaultResponse> _callback) throws ApiException {
+            return updateChannelAccountDefaultAsync(updateChannelAccountDefaultRequest, _callback);
+        }
+    }
+
+    /**
+     * Set the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+     * 
+     * @param updateChannelAccountDefaultRequest  (required)
+     * @return APIupdateChannelAccountDefaultRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateChannelAccountDefaultRequest updateChannelAccountDefault(UpdateChannelAccountDefaultRequest updateChannelAccountDefaultRequest) {
+        return new APIupdateChannelAccountDefaultRequest(updateChannelAccountDefaultRequest);
+    }
+    private okhttp3.Call updateChannelAccountSettingCall(UUID accountId, UpdateChannelInventoryRequest updateChannelInventoryRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateChannelInventoryRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/channel-accounts/{accountId}/settings"
+            .replaceAll("\\{" + "accountId" + "\\}", localVarApiClient.escapeString(accountId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateChannelAccountSettingValidateBeforeCall(UUID accountId, UpdateChannelInventoryRequest updateChannelInventoryRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling updateChannelAccountSetting(Async)");
+        }
+        
+        // verify the required parameter 'updateChannelInventoryRequest' is set
+        if (updateChannelInventoryRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateChannelInventoryRequest' when calling updateChannelAccountSetting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateChannelAccountSettingCall(accountId, updateChannelInventoryRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListChannelAccountsItem> updateChannelAccountSettingWithHttpInfo(UUID accountId, UpdateChannelInventoryRequest updateChannelInventoryRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateChannelAccountSettingValidateBeforeCall(accountId, updateChannelInventoryRequest, null);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateChannelAccountSettingAsync(UUID accountId, UpdateChannelInventoryRequest updateChannelInventoryRequest, final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateChannelAccountSettingValidateBeforeCall(accountId, updateChannelInventoryRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateChannelAccountSettingRequest {
+        private final UUID accountId;
+        private final UpdateChannelInventoryRequest updateChannelInventoryRequest;
+
+        private APIupdateChannelAccountSettingRequest(UUID accountId, UpdateChannelInventoryRequest updateChannelInventoryRequest) {
+            this.accountId = accountId;
+            this.updateChannelInventoryRequest = updateChannelInventoryRequest;
+        }
+
+        /**
+         * Build call for updateChannelAccountSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateChannelAccountSettingCall(accountId, updateChannelInventoryRequest, _callback);
+        }
+
+        /**
+         * Execute updateChannelAccountSetting request
+         * @return ListChannelAccountsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListChannelAccountsItem execute() throws ApiException {
+            ApiResponse<ListChannelAccountsItem> localVarResp = updateChannelAccountSettingWithHttpInfo(accountId, updateChannelInventoryRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateChannelAccountSetting request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListChannelAccountsItem> executeWithHttpInfo() throws ApiException {
+            return updateChannelAccountSettingWithHttpInfo(accountId, updateChannelInventoryRequest);
+        }
+
+        /**
+         * Execute updateChannelAccountSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+            return updateChannelAccountSettingAsync(accountId, updateChannelInventoryRequest, _callback);
+        }
+    }
+
+    /**
+     * Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null &#x3D; the store default) in the store (merge write).
+     * 
+     * @param accountId  (required)
+     * @param updateChannelInventoryRequest  (required)
+     * @return APIupdateChannelAccountSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateChannelAccountSettingRequest updateChannelAccountSetting(UUID accountId, UpdateChannelInventoryRequest updateChannelInventoryRequest) {
+        return new APIupdateChannelAccountSettingRequest(accountId, updateChannelInventoryRequest);
+    }
+    private okhttp3.Call updateChannelInventoryCall(String platform, Integer slot, UpdateChannelInventoryRequest updateChannelInventoryRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateChannelInventoryRequest;
 
         // create path and map variables
         String localVarPath = "/v1/channel-inventory/{platform}/{slot}"
@@ -596,7 +1829,7 @@ public class ChannelInventoryApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -607,8 +1840,9 @@ public class ChannelInventoryApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateChannelInventoryValidateBeforeCall(String platform, Integer slot, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateChannelInventoryValidateBeforeCall(String platform, Integer slot, UpdateChannelInventoryRequest updateChannelInventoryRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -620,69 +1854,142 @@ public class ChannelInventoryApi {
             throw new ApiException("Missing the required parameter 'slot' when calling updateChannelInventory(Async)");
         }
         
+        // verify the required parameter 'updateChannelInventoryRequest' is set
+        if (updateChannelInventoryRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateChannelInventoryRequest' when calling updateChannelInventory(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateChannelInventoryCall(platform, slot, _callback);
+        okhttp3.Call localVarCall = updateChannelInventoryCall(platform, slot, updateChannelInventoryRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set a channel&#39;s quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @return ListChannelInventoryItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListChannelInventoryItem updateChannelInventory(String platform, Integer slot) throws ApiException {
-        ApiResponse<ListChannelInventoryItem> localVarResp = updateChannelInventoryWithHttpInfo(platform, slot);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set a channel&#39;s quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
-     * 
-     * @param platform  (required)
-     * @param slot  (required)
-     * @return ApiResponse&lt;ListChannelInventoryItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListChannelInventoryItem> updateChannelInventoryWithHttpInfo(String platform, Integer slot) throws ApiException {
-        okhttp3.Call localVarCall = updateChannelInventoryValidateBeforeCall(platform, slot, null);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryItem>(){}.getType();
+    private ApiResponse<ListChannelAccountsItem> updateChannelInventoryWithHttpInfo(String platform, Integer slot, UpdateChannelInventoryRequest updateChannelInventoryRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateChannelInventoryValidateBeforeCall(platform, slot, updateChannelInventoryRequest, null);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateChannelInventoryAsync(String platform, Integer slot, UpdateChannelInventoryRequest updateChannelInventoryRequest, final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateChannelInventoryValidateBeforeCall(platform, slot, updateChannelInventoryRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListChannelAccountsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateChannelInventoryRequest {
+        private final String platform;
+        private final Integer slot;
+        private final UpdateChannelInventoryRequest updateChannelInventoryRequest;
+
+        private APIupdateChannelInventoryRequest(String platform, Integer slot, UpdateChannelInventoryRequest updateChannelInventoryRequest) {
+            this.platform = platform;
+            this.slot = slot;
+            this.updateChannelInventoryRequest = updateChannelInventoryRequest;
+        }
+
+        /**
+         * Build call for updateChannelInventory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateChannelInventoryCall(platform, slot, updateChannelInventoryRequest, _callback);
+        }
+
+        /**
+         * Execute updateChannelInventory request
+         * @return ListChannelAccountsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListChannelAccountsItem execute() throws ApiException {
+            ApiResponse<ListChannelAccountsItem> localVarResp = updateChannelInventoryWithHttpInfo(platform, slot, updateChannelInventoryRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateChannelInventory request with HTTP info returned
+         * @return ApiResponse&lt;ListChannelAccountsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListChannelAccountsItem> executeWithHttpInfo() throws ApiException {
+            return updateChannelInventoryWithHttpInfo(platform, slot, updateChannelInventoryRequest);
+        }
+
+        /**
+         * Execute updateChannelInventory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListChannelAccountsItem> _callback) throws ApiException {
+            return updateChannelInventoryAsync(platform, slot, updateChannelInventoryRequest, _callback);
+        }
+    }
+
     /**
-     * Set a channel&#39;s quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write). (asynchronously)
+     * Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
      * 
      * @param platform  (required)
      * @param slot  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateChannelInventoryRequest  (required)
+     * @return APIupdateChannelInventoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -694,12 +2001,10 @@ public class ChannelInventoryApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call updateChannelInventoryAsync(String platform, Integer slot, final ApiCallback<ListChannelInventoryItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateChannelInventoryValidateBeforeCall(platform, slot, _callback);
-        Type localVarReturnType = new TypeToken<ListChannelInventoryItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    @Deprecated
+    public APIupdateChannelInventoryRequest updateChannelInventory(String platform, Integer slot, UpdateChannelInventoryRequest updateChannelInventoryRequest) {
+        return new APIupdateChannelInventoryRequest(platform, slot, updateChannelInventoryRequest);
     }
 }

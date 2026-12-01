@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,11 +26,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetAnalyticProgramResponseDataMoreBreakdowns
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAnalyticProgramResponseDataMoreBreakdowns {
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
@@ -43,6 +44,10 @@ public class GetAnalyticProgramResponseDataMoreBreakdowns {
   public static final String SERIALIZED_NAME_ROWS = "rows";
   @SerializedName(SERIALIZED_NAME_ROWS)
   private List<Map<String, Object>> rows = new ArrayList<Map<String, Object>>();
+
+  public static final String SERIALIZED_NAME_ROW_LINKS = "rowLinks";
+  @SerializedName(SERIALIZED_NAME_ROW_LINKS)
+  private List<String> rowLinks = null;
 
   public GetAnalyticProgramResponseDataMoreBreakdowns() { 
   }
@@ -126,6 +131,37 @@ public class GetAnalyticProgramResponseDataMoreBreakdowns {
   }
 
 
+  public GetAnalyticProgramResponseDataMoreBreakdowns rowLinks(List<String> rowLinks) {
+    
+    this.rowLinks = rowLinks;
+    return this;
+  }
+
+  public GetAnalyticProgramResponseDataMoreBreakdowns addRowLinksItem(String rowLinksItem) {
+    if (this.rowLinks == null) {
+      this.rowLinks = new ArrayList<String>();
+    }
+    this.rowLinks.add(rowLinksItem);
+    return this;
+  }
+
+   /**
+   * Optional, one per row: the web page the row&#39;s first cell links to (Live: each show&#39;s recap).
+   * @return rowLinks
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Optional, one per row: the web page the row's first cell links to (Live: each show's recap).")
+
+  public List<String> getRowLinks() {
+    return rowLinks;
+  }
+
+
+  public void setRowLinks(List<String> rowLinks) {
+    this.rowLinks = rowLinks;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -137,12 +173,24 @@ public class GetAnalyticProgramResponseDataMoreBreakdowns {
     GetAnalyticProgramResponseDataMoreBreakdowns getAnalyticProgramResponseDataMoreBreakdowns = (GetAnalyticProgramResponseDataMoreBreakdowns) o;
     return Objects.equals(this.title, getAnalyticProgramResponseDataMoreBreakdowns.title) &&
         Objects.equals(this.columns, getAnalyticProgramResponseDataMoreBreakdowns.columns) &&
-        Objects.equals(this.rows, getAnalyticProgramResponseDataMoreBreakdowns.rows);
+        Objects.equals(this.rows, getAnalyticProgramResponseDataMoreBreakdowns.rows) &&
+        Objects.equals(this.rowLinks, getAnalyticProgramResponseDataMoreBreakdowns.rowLinks);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(title, columns, rows);
+    return Objects.hash(title, columns, rows, rowLinks);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -152,6 +200,7 @@ public class GetAnalyticProgramResponseDataMoreBreakdowns {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    columns: ").append(toIndentedString(columns)).append("\n");
     sb.append("    rows: ").append(toIndentedString(rows)).append("\n");
+    sb.append("    rowLinks: ").append(toIndentedString(rowLinks)).append("\n");
     sb.append("}");
     return sb.toString();
   }

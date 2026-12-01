@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,22 +27,45 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.automatic.CreateAutomaticDiscountPreviewRequest;
 import net.crossly.model.automatic.CreateAutomaticDiscountPreviewResponse;
+import net.crossly.model.automatic.CreateAutomaticDiscountRequest;
 import net.crossly.model.automatic.CreateAutomaticDiscountResponse;
+import net.crossly.model.discount.CreateDiscountCodeGenerateRequest;
 import net.crossly.model.discount.CreateDiscountCodeGenerateResponse;
+import net.crossly.model.discount.CreateDiscountCodePauseAllRequest;
+import net.crossly.model.discount.CreateDiscountCodePauseAllResponse;
+import net.crossly.model.discount.CreateDiscountCodeRequest;
 import net.crossly.model.discount.CreateDiscountHolderResponse;
+import net.crossly.model.discount.CreateDiscountOfferRuleSendNowResponse;
+import net.crossly.model.discount.CreateDiscountSaleEndResponse;
+import net.crossly.model.discount.CreateDiscountSaleResponse;
+import net.crossly.model.promo.CreatePromoRulePreviewRequest;
+import net.crossly.model.promo.CreatePromoRulePreviewResponse;
+import net.crossly.model.promo.CreatePromoRuleRequest;
+import net.crossly.model.promo.CreatePromoRuleStatusRequest;
+import net.crossly.model.live.DeleteLiveClipResponse;
 import net.crossly.model.common.DiscountCodeResponse;
+import net.crossly.model.common.DiscountGiftCardResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.discount.GetDiscountCodeResponse;
 import net.crossly.model.discount.GetDiscountCodeShareResponse;
+import net.crossly.model.discount.GetDiscountGiftCardSettingResponse;
 import net.crossly.model.discount.GetDiscountHolderResponse;
+import net.crossly.model.discount.GetDiscountOfferRuleResponse;
 import net.crossly.model.automatic.ListAutomaticDiscountsResponse;
 import net.crossly.model.discount.ListDiscountCodeRedemptionsResponse;
 import net.crossly.model.discount.ListDiscountCodesResponse;
+import net.crossly.model.discount.ListDiscountGiftCardsResponse;
 import net.crossly.model.discount.ListDiscountHoldersResponse;
+import net.crossly.model.discount.ListDiscountSalesResponse;
+import net.crossly.model.promo.ListPromoRulesResponse;
+import net.crossly.model.workflow.ListWorkflowRunsResponse;
 import net.crossly.model.common.OkResponse;
+import net.crossly.model.common.PromoRuleResponse;
 import java.util.UUID;
-import net.crossly.model.group.UpdateGroupBuyResponse;
+import net.crossly.model.discount.UpdateDiscountCodeRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -87,24 +110,7 @@ public class DiscountsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createAutomaticDiscount
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAutomaticDiscountCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAutomaticDiscountCall(CreateAutomaticDiscountRequest createAutomaticDiscountRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -119,7 +125,7 @@ public class DiscountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAutomaticDiscountRequest;
 
         // create path and map variables
         String localVarPath = "/v1/automatic-discounts";
@@ -139,7 +145,7 @@ public class DiscountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -151,89 +157,130 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAutomaticDiscountValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAutomaticDiscountValidateBeforeCall(CreateAutomaticDiscountRequest createAutomaticDiscountRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAutomaticDiscountRequest' is set
+        if (createAutomaticDiscountRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAutomaticDiscountRequest' when calling createAutomaticDiscount(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAutomaticDiscountCall(_callback);
+        okhttp3.Call localVarCall = createAutomaticDiscountCall(createAutomaticDiscountRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create an automatic discount.
-     * 
-     * @return CreateAutomaticDiscountResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAutomaticDiscountResponse createAutomaticDiscount() throws ApiException {
-        ApiResponse<CreateAutomaticDiscountResponse> localVarResp = createAutomaticDiscountWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create an automatic discount.
-     * 
-     * @return ApiResponse&lt;CreateAutomaticDiscountResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAutomaticDiscountResponse> createAutomaticDiscountWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAutomaticDiscountValidateBeforeCall(null);
+    private ApiResponse<CreateAutomaticDiscountResponse> createAutomaticDiscountWithHttpInfo(CreateAutomaticDiscountRequest createAutomaticDiscountRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAutomaticDiscountValidateBeforeCall(createAutomaticDiscountRequest, null);
         Type localVarReturnType = new TypeToken<CreateAutomaticDiscountResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create an automatic discount. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAutomaticDiscountAsync(final ApiCallback<CreateAutomaticDiscountResponse> _callback) throws ApiException {
+    private okhttp3.Call createAutomaticDiscountAsync(CreateAutomaticDiscountRequest createAutomaticDiscountRequest, final ApiCallback<CreateAutomaticDiscountResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAutomaticDiscountValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAutomaticDiscountValidateBeforeCall(createAutomaticDiscountRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAutomaticDiscountResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAutomaticDiscountRequest {
+        private final CreateAutomaticDiscountRequest createAutomaticDiscountRequest;
+
+        private APIcreateAutomaticDiscountRequest(CreateAutomaticDiscountRequest createAutomaticDiscountRequest) {
+            this.createAutomaticDiscountRequest = createAutomaticDiscountRequest;
+        }
+
+        /**
+         * Build call for createAutomaticDiscount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomaticDiscountCall(createAutomaticDiscountRequest, _callback);
+        }
+
+        /**
+         * Execute createAutomaticDiscount request
+         * @return CreateAutomaticDiscountResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAutomaticDiscountResponse execute() throws ApiException {
+            ApiResponse<CreateAutomaticDiscountResponse> localVarResp = createAutomaticDiscountWithHttpInfo(createAutomaticDiscountRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomaticDiscount request with HTTP info returned
+         * @return ApiResponse&lt;CreateAutomaticDiscountResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAutomaticDiscountResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomaticDiscountWithHttpInfo(createAutomaticDiscountRequest);
+        }
+
+        /**
+         * Execute createAutomaticDiscount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAutomaticDiscountResponse> _callback) throws ApiException {
+            return createAutomaticDiscountAsync(createAutomaticDiscountRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAutomaticDiscountPreview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create an automatic discount.
+     * 
+     * @param createAutomaticDiscountRequest  (required)
+     * @return APIcreateAutomaticDiscountRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -246,7 +293,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAutomaticDiscountPreviewCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomaticDiscountRequest createAutomaticDiscount(CreateAutomaticDiscountRequest createAutomaticDiscountRequest) {
+        return new APIcreateAutomaticDiscountRequest(createAutomaticDiscountRequest);
+    }
+    private okhttp3.Call createAutomaticDiscountPreviewCall(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -261,7 +311,7 @@ public class DiscountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAutomaticDiscountPreviewRequest;
 
         // create path and map variables
         String localVarPath = "/v1/automatic-discounts/preview";
@@ -281,7 +331,7 @@ public class DiscountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -293,89 +343,130 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAutomaticDiscountPreviewValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAutomaticDiscountPreviewValidateBeforeCall(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAutomaticDiscountPreviewRequest' is set
+        if (createAutomaticDiscountPreviewRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAutomaticDiscountPreviewRequest' when calling createAutomaticDiscountPreview(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAutomaticDiscountPreviewCall(_callback);
+        okhttp3.Call localVarCall = createAutomaticDiscountPreviewCall(createAutomaticDiscountPreviewRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
-     * 
-     * @return CreateAutomaticDiscountPreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAutomaticDiscountPreviewResponse createAutomaticDiscountPreview() throws ApiException {
-        ApiResponse<CreateAutomaticDiscountPreviewResponse> localVarResp = createAutomaticDiscountPreviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
-     * 
-     * @return ApiResponse&lt;CreateAutomaticDiscountPreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAutomaticDiscountPreviewResponse> createAutomaticDiscountPreviewWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAutomaticDiscountPreviewValidateBeforeCall(null);
+    private ApiResponse<CreateAutomaticDiscountPreviewResponse> createAutomaticDiscountPreviewWithHttpInfo(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAutomaticDiscountPreviewValidateBeforeCall(createAutomaticDiscountPreviewRequest, null);
         Type localVarReturnType = new TypeToken<CreateAutomaticDiscountPreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAutomaticDiscountPreviewAsync(final ApiCallback<CreateAutomaticDiscountPreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createAutomaticDiscountPreviewAsync(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest, final ApiCallback<CreateAutomaticDiscountPreviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAutomaticDiscountPreviewValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAutomaticDiscountPreviewValidateBeforeCall(createAutomaticDiscountPreviewRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAutomaticDiscountPreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAutomaticDiscountPreviewRequest {
+        private final CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest;
+
+        private APIcreateAutomaticDiscountPreviewRequest(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest) {
+            this.createAutomaticDiscountPreviewRequest = createAutomaticDiscountPreviewRequest;
+        }
+
+        /**
+         * Build call for createAutomaticDiscountPreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomaticDiscountPreviewCall(createAutomaticDiscountPreviewRequest, _callback);
+        }
+
+        /**
+         * Execute createAutomaticDiscountPreview request
+         * @return CreateAutomaticDiscountPreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAutomaticDiscountPreviewResponse execute() throws ApiException {
+            ApiResponse<CreateAutomaticDiscountPreviewResponse> localVarResp = createAutomaticDiscountPreviewWithHttpInfo(createAutomaticDiscountPreviewRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomaticDiscountPreview request with HTTP info returned
+         * @return ApiResponse&lt;CreateAutomaticDiscountPreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAutomaticDiscountPreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomaticDiscountPreviewWithHttpInfo(createAutomaticDiscountPreviewRequest);
+        }
+
+        /**
+         * Execute createAutomaticDiscountPreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAutomaticDiscountPreviewResponse> _callback) throws ApiException {
+            return createAutomaticDiscountPreviewAsync(createAutomaticDiscountPreviewRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDiscountCode
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
+     * 
+     * @param createAutomaticDiscountPreviewRequest  (required)
+     * @return APIcreateAutomaticDiscountPreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -388,7 +479,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDiscountCodeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreview(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest) {
+        return new APIcreateAutomaticDiscountPreviewRequest(createAutomaticDiscountPreviewRequest);
+    }
+    private okhttp3.Call createDiscountCodeCall(CreateDiscountCodeRequest createDiscountCodeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -403,7 +497,7 @@ public class DiscountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createDiscountCodeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/discount-codes";
@@ -423,7 +517,7 @@ public class DiscountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -435,90 +529,130 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDiscountCodeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDiscountCodeValidateBeforeCall(CreateDiscountCodeRequest createDiscountCodeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createDiscountCodeRequest' is set
+        if (createDiscountCodeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDiscountCodeRequest' when calling createDiscountCode(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createDiscountCodeCall(_callback);
+        okhttp3.Call localVarCall = createDiscountCodeCall(createDiscountCodeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
-     * 
-     * @return DiscountCodeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DiscountCodeResponse createDiscountCode() throws ApiException {
-        ApiResponse<DiscountCodeResponse> localVarResp = createDiscountCodeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
-     * 
-     * @return ApiResponse&lt;DiscountCodeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DiscountCodeResponse> createDiscountCodeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createDiscountCodeValidateBeforeCall(null);
+    private ApiResponse<DiscountCodeResponse> createDiscountCodeWithHttpInfo(CreateDiscountCodeRequest createDiscountCodeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDiscountCodeValidateBeforeCall(createDiscountCodeRequest, null);
         Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDiscountCodeAsync(final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
+    private okhttp3.Call createDiscountCodeAsync(CreateDiscountCodeRequest createDiscountCodeRequest, final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDiscountCodeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createDiscountCodeValidateBeforeCall(createDiscountCodeRequest, _callback);
         Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDiscountCodeRequest {
+        private final CreateDiscountCodeRequest createDiscountCodeRequest;
+
+        private APIcreateDiscountCodeRequest(CreateDiscountCodeRequest createDiscountCodeRequest) {
+            this.createDiscountCodeRequest = createDiscountCodeRequest;
+        }
+
+        /**
+         * Build call for createDiscountCode
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountCodeCall(createDiscountCodeRequest, _callback);
+        }
+
+        /**
+         * Execute createDiscountCode request
+         * @return DiscountCodeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DiscountCodeResponse execute() throws ApiException {
+            ApiResponse<DiscountCodeResponse> localVarResp = createDiscountCodeWithHttpInfo(createDiscountCodeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountCode request with HTTP info returned
+         * @return ApiResponse&lt;DiscountCodeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DiscountCodeResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountCodeWithHttpInfo(createDiscountCodeRequest);
+        }
+
+        /**
+         * Execute createDiscountCode request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
+            return createDiscountCodeAsync(createDiscountCodeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDiscountCodeGenerate
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
+     * 
+     * @param createDiscountCodeRequest  (required)
+     * @return APIcreateDiscountCodeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -531,7 +665,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDiscountCodeGenerateCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDiscountCodeRequest createDiscountCode(CreateDiscountCodeRequest createDiscountCodeRequest) {
+        return new APIcreateDiscountCodeRequest(createDiscountCodeRequest);
+    }
+    private okhttp3.Call createDiscountCodeGenerateCall(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -546,7 +683,7 @@ public class DiscountsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createDiscountCodeGenerateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/discount-codes/{id}/generate"
@@ -567,7 +704,7 @@ public class DiscountsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -579,98 +716,138 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDiscountCodeGenerateValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDiscountCodeGenerateValidateBeforeCall(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createDiscountCodeGenerate(Async)");
         }
         
+        // verify the required parameter 'createDiscountCodeGenerateRequest' is set
+        if (createDiscountCodeGenerateRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDiscountCodeGenerateRequest' when calling createDiscountCodeGenerate(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createDiscountCodeGenerateCall(id, _callback);
+        okhttp3.Call localVarCall = createDiscountCodeGenerateCall(id, createDiscountCodeGenerateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
-     * 
-     * @param id  (required)
-     * @return CreateDiscountCodeGenerateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDiscountCodeGenerateResponse createDiscountCodeGenerate(String id) throws ApiException {
-        ApiResponse<CreateDiscountCodeGenerateResponse> localVarResp = createDiscountCodeGenerateWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateDiscountCodeGenerateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDiscountCodeGenerateResponse> createDiscountCodeGenerateWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createDiscountCodeGenerateValidateBeforeCall(id, null);
+    private ApiResponse<CreateDiscountCodeGenerateResponse> createDiscountCodeGenerateWithHttpInfo(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDiscountCodeGenerateValidateBeforeCall(id, createDiscountCodeGenerateRequest, null);
         Type localVarReturnType = new TypeToken<CreateDiscountCodeGenerateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDiscountCodeGenerateAsync(String id, final ApiCallback<CreateDiscountCodeGenerateResponse> _callback) throws ApiException {
+    private okhttp3.Call createDiscountCodeGenerateAsync(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest, final ApiCallback<CreateDiscountCodeGenerateResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDiscountCodeGenerateValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createDiscountCodeGenerateValidateBeforeCall(id, createDiscountCodeGenerateRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDiscountCodeGenerateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDiscountCodeGenerateRequest {
+        private final String id;
+        private final CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest;
+
+        private APIcreateDiscountCodeGenerateRequest(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest) {
+            this.id = id;
+            this.createDiscountCodeGenerateRequest = createDiscountCodeGenerateRequest;
+        }
+
+        /**
+         * Build call for createDiscountCodeGenerate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountCodeGenerateCall(id, createDiscountCodeGenerateRequest, _callback);
+        }
+
+        /**
+         * Execute createDiscountCodeGenerate request
+         * @return CreateDiscountCodeGenerateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDiscountCodeGenerateResponse execute() throws ApiException {
+            ApiResponse<CreateDiscountCodeGenerateResponse> localVarResp = createDiscountCodeGenerateWithHttpInfo(id, createDiscountCodeGenerateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountCodeGenerate request with HTTP info returned
+         * @return ApiResponse&lt;CreateDiscountCodeGenerateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDiscountCodeGenerateResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountCodeGenerateWithHttpInfo(id, createDiscountCodeGenerateRequest);
+        }
+
+        /**
+         * Execute createDiscountCodeGenerate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDiscountCodeGenerateResponse> _callback) throws ApiException {
+            return createDiscountCodeGenerateAsync(id, createDiscountCodeGenerateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDiscountCodeStatus
+     * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createDiscountCodeGenerateRequest  (required)
+     * @return APIcreateDiscountCodeGenerateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -683,7 +860,391 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDiscountCodeStatusCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDiscountCodeGenerateRequest createDiscountCodeGenerate(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest) {
+        return new APIcreateDiscountCodeGenerateRequest(id, createDiscountCodeGenerateRequest);
+    }
+    private okhttp3.Call createDiscountCodePauseAllCall(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createDiscountCodePauseAllRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/discount-codes/pause-all";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDiscountCodePauseAllValidateBeforeCall(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createDiscountCodePauseAllRequest' is set
+        if (createDiscountCodePauseAllRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDiscountCodePauseAllRequest' when calling createDiscountCodePauseAll(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDiscountCodePauseAllCall(createDiscountCodePauseAllRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateDiscountCodePauseAllResponse> createDiscountCodePauseAllWithHttpInfo(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDiscountCodePauseAllValidateBeforeCall(createDiscountCodePauseAllRequest, null);
+        Type localVarReturnType = new TypeToken<CreateDiscountCodePauseAllResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDiscountCodePauseAllAsync(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest, final ApiCallback<CreateDiscountCodePauseAllResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDiscountCodePauseAllValidateBeforeCall(createDiscountCodePauseAllRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateDiscountCodePauseAllResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDiscountCodePauseAllRequest {
+        private final CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest;
+
+        private APIcreateDiscountCodePauseAllRequest(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest) {
+            this.createDiscountCodePauseAllRequest = createDiscountCodePauseAllRequest;
+        }
+
+        /**
+         * Build call for createDiscountCodePauseAll
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountCodePauseAllCall(createDiscountCodePauseAllRequest, _callback);
+        }
+
+        /**
+         * Execute createDiscountCodePauseAll request
+         * @return CreateDiscountCodePauseAllResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDiscountCodePauseAllResponse execute() throws ApiException {
+            ApiResponse<CreateDiscountCodePauseAllResponse> localVarResp = createDiscountCodePauseAllWithHttpInfo(createDiscountCodePauseAllRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountCodePauseAll request with HTTP info returned
+         * @return ApiResponse&lt;CreateDiscountCodePauseAllResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDiscountCodePauseAllResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountCodePauseAllWithHttpInfo(createDiscountCodePauseAllRequest);
+        }
+
+        /**
+         * Execute createDiscountCodePauseAll request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDiscountCodePauseAllResponse> _callback) throws ApiException {
+            return createDiscountCodePauseAllAsync(createDiscountCodePauseAllRequest, _callback);
+        }
+    }
+
+    /**
+     * Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+     * 
+     * @param createDiscountCodePauseAllRequest  (required)
+     * @return APIcreateDiscountCodePauseAllRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDiscountCodePauseAllRequest createDiscountCodePauseAll(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest) {
+        return new APIcreateDiscountCodePauseAllRequest(createDiscountCodePauseAllRequest);
+    }
+    private okhttp3.Call createDiscountCodeStatusCall(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createPromoRuleStatusRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/discount-codes/{id}/status"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDiscountCodeStatusValidateBeforeCall(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createDiscountCodeStatus(Async)");
+        }
+        
+        // verify the required parameter 'createPromoRuleStatusRequest' is set
+        if (createPromoRuleStatusRequest == null) {
+            throw new ApiException("Missing the required parameter 'createPromoRuleStatusRequest' when calling createDiscountCodeStatus(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDiscountCodeStatusCall(id, createPromoRuleStatusRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DiscountCodeResponse> createDiscountCodeStatusWithHttpInfo(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDiscountCodeStatusValidateBeforeCall(id, createPromoRuleStatusRequest, null);
+        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDiscountCodeStatusAsync(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDiscountCodeStatusValidateBeforeCall(id, createPromoRuleStatusRequest, _callback);
+        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDiscountCodeStatusRequest {
+        private final String id;
+        private final CreatePromoRuleStatusRequest createPromoRuleStatusRequest;
+
+        private APIcreateDiscountCodeStatusRequest(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest) {
+            this.id = id;
+            this.createPromoRuleStatusRequest = createPromoRuleStatusRequest;
+        }
+
+        /**
+         * Build call for createDiscountCodeStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountCodeStatusCall(id, createPromoRuleStatusRequest, _callback);
+        }
+
+        /**
+         * Execute createDiscountCodeStatus request
+         * @return DiscountCodeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DiscountCodeResponse execute() throws ApiException {
+            ApiResponse<DiscountCodeResponse> localVarResp = createDiscountCodeStatusWithHttpInfo(id, createPromoRuleStatusRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountCodeStatus request with HTTP info returned
+         * @return ApiResponse&lt;DiscountCodeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DiscountCodeResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountCodeStatusWithHttpInfo(id, createPromoRuleStatusRequest);
+        }
+
+        /**
+         * Execute createDiscountCodeStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
+            return createDiscountCodeStatusAsync(id, createPromoRuleStatusRequest, _callback);
+        }
+    }
+
+    /**
+     * Pause, resume (active) or archive a discount code.
+     * 
+     * @param id  (required)
+     * @param createPromoRuleStatusRequest  (required)
+     * @return APIcreateDiscountCodeStatusRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDiscountCodeStatusRequest createDiscountCodeStatus(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest) {
+        return new APIcreateDiscountCodeStatusRequest(id, createPromoRuleStatusRequest);
+    }
+    private okhttp3.Call createDiscountGiftCardCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -701,7 +1262,185 @@ public class DiscountsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/discount-codes/{id}/status"
+        String localVarPath = "/v1/discounts/gift-cards";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDiscountGiftCardValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createDiscountGiftCardCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DiscountGiftCardResponse> createDiscountGiftCardWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createDiscountGiftCardValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<DiscountGiftCardResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDiscountGiftCardAsync(final ApiCallback<DiscountGiftCardResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDiscountGiftCardValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<DiscountGiftCardResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDiscountGiftCardRequest {
+
+        private APIcreateDiscountGiftCardRequest() {
+        }
+
+        /**
+         * Build call for createDiscountGiftCard
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountGiftCardCall(_callback);
+        }
+
+        /**
+         * Execute createDiscountGiftCard request
+         * @return DiscountGiftCardResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DiscountGiftCardResponse execute() throws ApiException {
+            ApiResponse<DiscountGiftCardResponse> localVarResp = createDiscountGiftCardWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountGiftCard request with HTTP info returned
+         * @return ApiResponse&lt;DiscountGiftCardResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DiscountGiftCardResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountGiftCardWithHttpInfo();
+        }
+
+        /**
+         * Execute createDiscountGiftCard request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DiscountGiftCardResponse> _callback) throws ApiException {
+            return createDiscountGiftCardAsync(_callback);
+        }
+    }
+
+    /**
+     * Issue a store gift card (no payment): &#x60;{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }&#x60;. The code is emailed to the recipient and redeems to credit at the store.
+     * 
+     * @return APIcreateDiscountGiftCardRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDiscountGiftCardRequest createDiscountGiftCard() {
+        return new APIcreateDiscountGiftCardRequest();
+    }
+    private okhttp3.Call createDiscountGiftCardResendCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/gift-cards/{id}/resend"
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -731,97 +1470,130 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDiscountCodeStatusValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDiscountGiftCardResendValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling createDiscountCodeStatus(Async)");
+            throw new ApiException("Missing the required parameter 'id' when calling createDiscountGiftCardResend(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createDiscountCodeStatusCall(id, _callback);
+        okhttp3.Call localVarCall = createDiscountGiftCardResendCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Pause, resume (active) or archive a discount code.
-     * 
-     * @param id  (required)
-     * @return DiscountCodeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DiscountCodeResponse createDiscountCodeStatus(String id) throws ApiException {
-        ApiResponse<DiscountCodeResponse> localVarResp = createDiscountCodeStatusWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pause, resume (active) or archive a discount code.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DiscountCodeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DiscountCodeResponse> createDiscountCodeStatusWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createDiscountCodeStatusValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
+    private ApiResponse<DiscountGiftCardResponse> createDiscountGiftCardResendWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createDiscountGiftCardResendValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DiscountGiftCardResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Pause, resume (active) or archive a discount code. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDiscountCodeStatusAsync(String id, final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
+    private okhttp3.Call createDiscountGiftCardResendAsync(UUID id, final ApiCallback<DiscountGiftCardResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDiscountCodeStatusValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
+        okhttp3.Call localVarCall = createDiscountGiftCardResendValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DiscountGiftCardResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDiscountGiftCardResendRequest {
+        private final UUID id;
+
+        private APIcreateDiscountGiftCardResendRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createDiscountGiftCardResend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountGiftCardResendCall(id, _callback);
+        }
+
+        /**
+         * Execute createDiscountGiftCardResend request
+         * @return DiscountGiftCardResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DiscountGiftCardResponse execute() throws ApiException {
+            ApiResponse<DiscountGiftCardResponse> localVarResp = createDiscountGiftCardResendWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountGiftCardResend request with HTTP info returned
+         * @return ApiResponse&lt;DiscountGiftCardResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DiscountGiftCardResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountGiftCardResendWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createDiscountGiftCardResend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DiscountGiftCardResponse> _callback) throws ApiException {
+            return createDiscountGiftCardResendAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createDiscountHolder
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+     * 
+     * @param id  (required)
+     * @return APIcreateDiscountGiftCardResendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -834,7 +1606,197 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDiscountHolderCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateDiscountGiftCardResendRequest createDiscountGiftCardResend(UUID id) {
+        return new APIcreateDiscountGiftCardResendRequest(id);
+    }
+    private okhttp3.Call createDiscountGiftCardVoidCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/gift-cards/{id}/void"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDiscountGiftCardVoidValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createDiscountGiftCardVoid(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDiscountGiftCardVoidCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DiscountGiftCardResponse> createDiscountGiftCardVoidWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createDiscountGiftCardVoidValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DiscountGiftCardResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDiscountGiftCardVoidAsync(UUID id, final ApiCallback<DiscountGiftCardResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDiscountGiftCardVoidValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DiscountGiftCardResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDiscountGiftCardVoidRequest {
+        private final UUID id;
+
+        private APIcreateDiscountGiftCardVoidRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createDiscountGiftCardVoid
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountGiftCardVoidCall(id, _callback);
+        }
+
+        /**
+         * Execute createDiscountGiftCardVoid request
+         * @return DiscountGiftCardResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DiscountGiftCardResponse execute() throws ApiException {
+            ApiResponse<DiscountGiftCardResponse> localVarResp = createDiscountGiftCardVoidWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountGiftCardVoid request with HTTP info returned
+         * @return ApiResponse&lt;DiscountGiftCardResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DiscountGiftCardResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountGiftCardVoidWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createDiscountGiftCardVoid request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DiscountGiftCardResponse> _callback) throws ApiException {
+            return createDiscountGiftCardVoidAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
+     * 
+     * @param id  (required)
+     * @return APIcreateDiscountGiftCardVoidRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDiscountGiftCardVoidRequest createDiscountGiftCardVoid(UUID id) {
+        return new APIcreateDiscountGiftCardVoidRequest(id);
+    }
+    private okhttp3.Call createDiscountHolderCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -889,82 +1851,114 @@ public class DiscountsApi {
 
     }
 
-    /**
-     * Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
-     * 
-     * @return CreateDiscountHolderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDiscountHolderResponse createDiscountHolder() throws ApiException {
-        ApiResponse<CreateDiscountHolderResponse> localVarResp = createDiscountHolderWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
-     * 
-     * @return ApiResponse&lt;CreateDiscountHolderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDiscountHolderResponse> createDiscountHolderWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateDiscountHolderResponse> createDiscountHolderWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createDiscountHolderValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateDiscountHolderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDiscountHolderAsync(final ApiCallback<CreateDiscountHolderResponse> _callback) throws ApiException {
+    private okhttp3.Call createDiscountHolderAsync(final ApiCallback<CreateDiscountHolderResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDiscountHolderValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateDiscountHolderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDiscountHolderRequest {
+
+        private APIcreateDiscountHolderRequest() {
+        }
+
+        /**
+         * Build call for createDiscountHolder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountHolderCall(_callback);
+        }
+
+        /**
+         * Execute createDiscountHolder request
+         * @return CreateDiscountHolderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDiscountHolderResponse execute() throws ApiException {
+            ApiResponse<CreateDiscountHolderResponse> localVarResp = createDiscountHolderWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountHolder request with HTTP info returned
+         * @return ApiResponse&lt;CreateDiscountHolderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDiscountHolderResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountHolderWithHttpInfo();
+        }
+
+        /**
+         * Execute createDiscountHolder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDiscountHolderResponse> _callback) throws ApiException {
+            return createDiscountHolderAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for deleteAutomaticDiscount
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
+     * 
+     * @return APIcreateDiscountHolderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -977,7 +1971,1120 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteAutomaticDiscountCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDiscountHolderRequest createDiscountHolder() {
+        return new APIcreateDiscountHolderRequest();
+    }
+    private okhttp3.Call createDiscountOfferRuleSendNowCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/offer-rules/send-now";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDiscountOfferRuleSendNowValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createDiscountOfferRuleSendNowCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateDiscountOfferRuleSendNowResponse> createDiscountOfferRuleSendNowWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createDiscountOfferRuleSendNowValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<CreateDiscountOfferRuleSendNowResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDiscountOfferRuleSendNowAsync(final ApiCallback<CreateDiscountOfferRuleSendNowResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDiscountOfferRuleSendNowValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<CreateDiscountOfferRuleSendNowResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDiscountOfferRuleSendNowRequest {
+
+        private APIcreateDiscountOfferRuleSendNowRequest() {
+        }
+
+        /**
+         * Build call for createDiscountOfferRuleSendNow
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountOfferRuleSendNowCall(_callback);
+        }
+
+        /**
+         * Execute createDiscountOfferRuleSendNow request
+         * @return CreateDiscountOfferRuleSendNowResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDiscountOfferRuleSendNowResponse execute() throws ApiException {
+            ApiResponse<CreateDiscountOfferRuleSendNowResponse> localVarResp = createDiscountOfferRuleSendNowWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountOfferRuleSendNow request with HTTP info returned
+         * @return ApiResponse&lt;CreateDiscountOfferRuleSendNowResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDiscountOfferRuleSendNowResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountOfferRuleSendNowWithHttpInfo();
+        }
+
+        /**
+         * Execute createDiscountOfferRuleSendNow request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDiscountOfferRuleSendNowResponse> _callback) throws ApiException {
+            return createDiscountOfferRuleSendNowAsync(_callback);
+        }
+    }
+
+    /**
+     * Crossly shop: send a percent-off offer to the watchers of every watched live listing (or &#x60;listingIds&#x60;).
+     * Body &#x60;{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }&#x60;. A listing whose offer would be under the seller&#39;s offer floor is skipped (&#x60;skipped&#x60;).
+     * @return APIcreateDiscountOfferRuleSendNowRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDiscountOfferRuleSendNowRequest createDiscountOfferRuleSendNow() {
+        return new APIcreateDiscountOfferRuleSendNowRequest();
+    }
+    private okhttp3.Call createDiscountSaleCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/sales";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDiscountSaleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createDiscountSaleCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateDiscountSaleResponse> createDiscountSaleWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createDiscountSaleValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<CreateDiscountSaleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDiscountSaleAsync(final ApiCallback<CreateDiscountSaleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDiscountSaleValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<CreateDiscountSaleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDiscountSaleRequest {
+
+        private APIcreateDiscountSaleRequest() {
+        }
+
+        /**
+         * Build call for createDiscountSale
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountSaleCall(_callback);
+        }
+
+        /**
+         * Execute createDiscountSale request
+         * @return CreateDiscountSaleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDiscountSaleResponse execute() throws ApiException {
+            ApiResponse<CreateDiscountSaleResponse> localVarResp = createDiscountSaleWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountSale request with HTTP info returned
+         * @return ApiResponse&lt;CreateDiscountSaleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDiscountSaleResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountSaleWithHttpInfo();
+        }
+
+        /**
+         * Execute createDiscountSale request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDiscountSaleResponse> _callback) throws ApiException {
+            return createDiscountSaleAsync(_callback);
+        }
+    }
+
+    /**
+     * Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+     * Body &#x60;{ name, discountType: \&quot;percent\&quot; | \&quot;fixed_price\&quot;, percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }&#x60;. Runs the store&#39;s sale workflow once (&#x60;runId&#x60;); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
+     * @return APIcreateDiscountSaleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDiscountSaleRequest createDiscountSale() {
+        return new APIcreateDiscountSaleRequest();
+    }
+    private okhttp3.Call createDiscountSaleEndCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/sales/{id}/end"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDiscountSaleEndValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createDiscountSaleEnd(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDiscountSaleEndCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateDiscountSaleEndResponse> createDiscountSaleEndWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = createDiscountSaleEndValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateDiscountSaleEndResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDiscountSaleEndAsync(String id, final ApiCallback<CreateDiscountSaleEndResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDiscountSaleEndValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateDiscountSaleEndResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDiscountSaleEndRequest {
+        private final String id;
+
+        private APIcreateDiscountSaleEndRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createDiscountSaleEnd
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDiscountSaleEndCall(id, _callback);
+        }
+
+        /**
+         * Execute createDiscountSaleEnd request
+         * @return CreateDiscountSaleEndResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDiscountSaleEndResponse execute() throws ApiException {
+            ApiResponse<CreateDiscountSaleEndResponse> localVarResp = createDiscountSaleEndWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDiscountSaleEnd request with HTTP info returned
+         * @return ApiResponse&lt;CreateDiscountSaleEndResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDiscountSaleEndResponse> executeWithHttpInfo() throws ApiException {
+            return createDiscountSaleEndWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createDiscountSaleEnd request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDiscountSaleEndResponse> _callback) throws ApiException {
+            return createDiscountSaleEndAsync(id, _callback);
+        }
+    }
+
+    /**
+     * End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+     * 
+     * @param id  (required)
+     * @return APIcreateDiscountSaleEndRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDiscountSaleEndRequest createDiscountSaleEnd(String id) {
+        return new APIcreateDiscountSaleEndRequest(id);
+    }
+    private okhttp3.Call createPromoRuleCall(CreatePromoRuleRequest createPromoRuleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createPromoRuleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/promo-rules";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createPromoRuleValidateBeforeCall(CreatePromoRuleRequest createPromoRuleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createPromoRuleRequest' is set
+        if (createPromoRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createPromoRuleRequest' when calling createPromoRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createPromoRuleCall(createPromoRuleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<PromoRuleResponse> createPromoRuleWithHttpInfo(CreatePromoRuleRequest createPromoRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPromoRuleValidateBeforeCall(createPromoRuleRequest, null);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createPromoRuleAsync(CreatePromoRuleRequest createPromoRuleRequest, final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createPromoRuleValidateBeforeCall(createPromoRuleRequest, _callback);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreatePromoRuleRequest {
+        private final CreatePromoRuleRequest createPromoRuleRequest;
+
+        private APIcreatePromoRuleRequest(CreatePromoRuleRequest createPromoRuleRequest) {
+            this.createPromoRuleRequest = createPromoRuleRequest;
+        }
+
+        /**
+         * Build call for createPromoRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPromoRuleCall(createPromoRuleRequest, _callback);
+        }
+
+        /**
+         * Execute createPromoRule request
+         * @return PromoRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public PromoRuleResponse execute() throws ApiException {
+            ApiResponse<PromoRuleResponse> localVarResp = createPromoRuleWithHttpInfo(createPromoRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPromoRule request with HTTP info returned
+         * @return ApiResponse&lt;PromoRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PromoRuleResponse> executeWithHttpInfo() throws ApiException {
+            return createPromoRuleWithHttpInfo(createPromoRuleRequest);
+        }
+
+        /**
+         * Execute createPromoRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+            return createPromoRuleAsync(createPromoRuleRequest, _callback);
+        }
+    }
+
+    /**
+     * Create a store promo rule.
+     * 
+     * @param createPromoRuleRequest  (required)
+     * @return APIcreatePromoRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreatePromoRuleRequest createPromoRule(CreatePromoRuleRequest createPromoRuleRequest) {
+        return new APIcreatePromoRuleRequest(createPromoRuleRequest);
+    }
+    private okhttp3.Call createPromoRulePreviewCall(CreatePromoRulePreviewRequest createPromoRulePreviewRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createPromoRulePreviewRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/promo-rules/preview";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createPromoRulePreviewValidateBeforeCall(CreatePromoRulePreviewRequest createPromoRulePreviewRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createPromoRulePreviewRequest' is set
+        if (createPromoRulePreviewRequest == null) {
+            throw new ApiException("Missing the required parameter 'createPromoRulePreviewRequest' when calling createPromoRulePreview(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createPromoRulePreviewCall(createPromoRulePreviewRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreatePromoRulePreviewResponse> createPromoRulePreviewWithHttpInfo(CreatePromoRulePreviewRequest createPromoRulePreviewRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPromoRulePreviewValidateBeforeCall(createPromoRulePreviewRequest, null);
+        Type localVarReturnType = new TypeToken<CreatePromoRulePreviewResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createPromoRulePreviewAsync(CreatePromoRulePreviewRequest createPromoRulePreviewRequest, final ApiCallback<CreatePromoRulePreviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createPromoRulePreviewValidateBeforeCall(createPromoRulePreviewRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreatePromoRulePreviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreatePromoRulePreviewRequest {
+        private final CreatePromoRulePreviewRequest createPromoRulePreviewRequest;
+
+        private APIcreatePromoRulePreviewRequest(CreatePromoRulePreviewRequest createPromoRulePreviewRequest) {
+            this.createPromoRulePreviewRequest = createPromoRulePreviewRequest;
+        }
+
+        /**
+         * Build call for createPromoRulePreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPromoRulePreviewCall(createPromoRulePreviewRequest, _callback);
+        }
+
+        /**
+         * Execute createPromoRulePreview request
+         * @return CreatePromoRulePreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePromoRulePreviewResponse execute() throws ApiException {
+            ApiResponse<CreatePromoRulePreviewResponse> localVarResp = createPromoRulePreviewWithHttpInfo(createPromoRulePreviewRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPromoRulePreview request with HTTP info returned
+         * @return ApiResponse&lt;CreatePromoRulePreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePromoRulePreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createPromoRulePreviewWithHttpInfo(createPromoRulePreviewRequest);
+        }
+
+        /**
+         * Execute createPromoRulePreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePromoRulePreviewResponse> _callback) throws ApiException {
+            return createPromoRulePreviewAsync(createPromoRulePreviewRequest, _callback);
+        }
+    }
+
+    /**
+     * Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+     * 
+     * @param createPromoRulePreviewRequest  (required)
+     * @return APIcreatePromoRulePreviewRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreatePromoRulePreviewRequest createPromoRulePreview(CreatePromoRulePreviewRequest createPromoRulePreviewRequest) {
+        return new APIcreatePromoRulePreviewRequest(createPromoRulePreviewRequest);
+    }
+    private okhttp3.Call createPromoRuleStatusCall(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createPromoRuleStatusRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/promo-rules/{id}/status"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createPromoRuleStatusValidateBeforeCall(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createPromoRuleStatus(Async)");
+        }
+        
+        // verify the required parameter 'createPromoRuleStatusRequest' is set
+        if (createPromoRuleStatusRequest == null) {
+            throw new ApiException("Missing the required parameter 'createPromoRuleStatusRequest' when calling createPromoRuleStatus(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createPromoRuleStatusCall(id, createPromoRuleStatusRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<PromoRuleResponse> createPromoRuleStatusWithHttpInfo(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPromoRuleStatusValidateBeforeCall(id, createPromoRuleStatusRequest, null);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createPromoRuleStatusAsync(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createPromoRuleStatusValidateBeforeCall(id, createPromoRuleStatusRequest, _callback);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreatePromoRuleStatusRequest {
+        private final String id;
+        private final CreatePromoRuleStatusRequest createPromoRuleStatusRequest;
+
+        private APIcreatePromoRuleStatusRequest(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest) {
+            this.id = id;
+            this.createPromoRuleStatusRequest = createPromoRuleStatusRequest;
+        }
+
+        /**
+         * Build call for createPromoRuleStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPromoRuleStatusCall(id, createPromoRuleStatusRequest, _callback);
+        }
+
+        /**
+         * Execute createPromoRuleStatus request
+         * @return PromoRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public PromoRuleResponse execute() throws ApiException {
+            ApiResponse<PromoRuleResponse> localVarResp = createPromoRuleStatusWithHttpInfo(id, createPromoRuleStatusRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPromoRuleStatus request with HTTP info returned
+         * @return ApiResponse&lt;PromoRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PromoRuleResponse> executeWithHttpInfo() throws ApiException {
+            return createPromoRuleStatusWithHttpInfo(id, createPromoRuleStatusRequest);
+        }
+
+        /**
+         * Execute createPromoRuleStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+            return createPromoRuleStatusAsync(id, createPromoRuleStatusRequest, _callback);
+        }
+    }
+
+    /**
+     * Pause, resume or archive a store promo rule.
+     * 
+     * @param id  (required)
+     * @param createPromoRuleStatusRequest  (required)
+     * @return APIcreatePromoRuleStatusRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreatePromoRuleStatusRequest createPromoRuleStatus(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest) {
+        return new APIcreatePromoRuleStatusRequest(id, createPromoRuleStatusRequest);
+    }
+    private okhttp3.Call deleteAutomaticDiscountCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1038,85 +3145,117 @@ public class DiscountsApi {
 
     }
 
-    /**
-     * Delete an automatic discount.
-     * 
-     * @param id  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse deleteAutomaticDiscount(String id) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = deleteAutomaticDiscountWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete an automatic discount.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> deleteAutomaticDiscountWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteLiveClipResponse> deleteAutomaticDiscountWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteAutomaticDiscountValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete an automatic discount. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteAutomaticDiscountAsync(String id, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteAutomaticDiscountAsync(String id, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteAutomaticDiscountValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteAutomaticDiscountRequest {
+        private final String id;
+
+        private APIdeleteAutomaticDiscountRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteAutomaticDiscount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAutomaticDiscountCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteAutomaticDiscount request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteAutomaticDiscountWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAutomaticDiscount request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAutomaticDiscountWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteAutomaticDiscount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteAutomaticDiscountAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteDiscountHolder
+     * Delete an automatic discount.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteAutomaticDiscountRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1129,7 +3268,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteDiscountHolderCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteAutomaticDiscountRequest deleteAutomaticDiscount(String id) {
+        return new APIdeleteAutomaticDiscountRequest(id);
+    }
+    private okhttp3.Call deleteDiscountHolderCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1190,85 +3332,117 @@ public class DiscountsApi {
 
     }
 
-    /**
-     * Delete a Collection holders deal. Returns &#x60;{ ok }&#x60;.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteDiscountHolder(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteDiscountHolderWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a Collection holders deal. Returns &#x60;{ ok }&#x60;.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteDiscountHolderWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteDiscountHolderWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteDiscountHolderValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a Collection holders deal. Returns &#x60;{ ok }&#x60;. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteDiscountHolderAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteDiscountHolderAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteDiscountHolderValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteDiscountHolderRequest {
+        private final UUID id;
+
+        private APIdeleteDiscountHolderRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteDiscountHolder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteDiscountHolderCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteDiscountHolder request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteDiscountHolderWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteDiscountHolder request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteDiscountHolderWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteDiscountHolder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteDiscountHolderAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getDiscountCode
+     * Delete a Collection holders deal. Returns &#x60;{ ok }&#x60;.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteDiscountHolderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1281,7 +3455,197 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDiscountCodeCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteDiscountHolderRequest deleteDiscountHolder(UUID id) {
+        return new APIdeleteDiscountHolderRequest(id);
+    }
+    private okhttp3.Call deletePromoRuleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/promo-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deletePromoRuleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deletePromoRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deletePromoRuleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteLiveClipResponse> deletePromoRuleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deletePromoRuleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deletePromoRuleAsync(String id, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deletePromoRuleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeletePromoRuleRequest {
+        private final String id;
+
+        private APIdeletePromoRuleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deletePromoRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deletePromoRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute deletePromoRule request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deletePromoRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePromoRule request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deletePromoRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deletePromoRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deletePromoRuleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete a store promo rule; carts stop getting it at once.
+     * 
+     * @param id  (required)
+     * @return APIdeletePromoRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeletePromoRuleRequest deletePromoRule(String id) {
+        return new APIdeletePromoRuleRequest(id);
+    }
+    private okhttp3.Call getDiscountCodeCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1342,85 +3706,117 @@ public class DiscountsApi {
 
     }
 
-    /**
-     * One discount code with its rules and usage.
-     * 
-     * @param id  (required)
-     * @return GetDiscountCodeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDiscountCodeResponse getDiscountCode(String id) throws ApiException {
-        ApiResponse<GetDiscountCodeResponse> localVarResp = getDiscountCodeWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One discount code with its rules and usage.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetDiscountCodeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDiscountCodeResponse> getDiscountCodeWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetDiscountCodeResponse> getDiscountCodeWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getDiscountCodeValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetDiscountCodeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One discount code with its rules and usage. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDiscountCodeAsync(String id, final ApiCallback<GetDiscountCodeResponse> _callback) throws ApiException {
+    private okhttp3.Call getDiscountCodeAsync(String id, final ApiCallback<GetDiscountCodeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDiscountCodeValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetDiscountCodeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDiscountCodeRequest {
+        private final String id;
+
+        private APIgetDiscountCodeRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getDiscountCode
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDiscountCodeCall(id, _callback);
+        }
+
+        /**
+         * Execute getDiscountCode request
+         * @return GetDiscountCodeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDiscountCodeResponse execute() throws ApiException {
+            ApiResponse<GetDiscountCodeResponse> localVarResp = getDiscountCodeWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDiscountCode request with HTTP info returned
+         * @return ApiResponse&lt;GetDiscountCodeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDiscountCodeResponse> executeWithHttpInfo() throws ApiException {
+            return getDiscountCodeWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getDiscountCode request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDiscountCodeResponse> _callback) throws ApiException {
+            return getDiscountCodeAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getDiscountCodeShare
+     * One discount code with its rules and usage.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetDiscountCodeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1433,7 +3829,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDiscountCodeShareCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetDiscountCodeRequest getDiscountCode(String id) {
+        return new APIgetDiscountCodeRequest(id);
+    }
+    private okhttp3.Call getDiscountCodeShareCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1494,85 +3893,117 @@ public class DiscountsApi {
 
     }
 
-    /**
-     * The share link that pre-applies the code at checkout (the store page with ?code&#x3D;) and a QR code of it as a PNG data URL.
-     * 
-     * @param id  (required)
-     * @return GetDiscountCodeShareResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDiscountCodeShareResponse getDiscountCodeShare(String id) throws ApiException {
-        ApiResponse<GetDiscountCodeShareResponse> localVarResp = getDiscountCodeShareWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The share link that pre-applies the code at checkout (the store page with ?code&#x3D;) and a QR code of it as a PNG data URL.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetDiscountCodeShareResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDiscountCodeShareResponse> getDiscountCodeShareWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetDiscountCodeShareResponse> getDiscountCodeShareWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getDiscountCodeShareValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetDiscountCodeShareResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The share link that pre-applies the code at checkout (the store page with ?code&#x3D;) and a QR code of it as a PNG data URL. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDiscountCodeShareAsync(String id, final ApiCallback<GetDiscountCodeShareResponse> _callback) throws ApiException {
+    private okhttp3.Call getDiscountCodeShareAsync(String id, final ApiCallback<GetDiscountCodeShareResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDiscountCodeShareValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetDiscountCodeShareResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDiscountCodeShareRequest {
+        private final String id;
+
+        private APIgetDiscountCodeShareRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getDiscountCodeShare
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDiscountCodeShareCall(id, _callback);
+        }
+
+        /**
+         * Execute getDiscountCodeShare request
+         * @return GetDiscountCodeShareResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDiscountCodeShareResponse execute() throws ApiException {
+            ApiResponse<GetDiscountCodeShareResponse> localVarResp = getDiscountCodeShareWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDiscountCodeShare request with HTTP info returned
+         * @return ApiResponse&lt;GetDiscountCodeShareResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDiscountCodeShareResponse> executeWithHttpInfo() throws ApiException {
+            return getDiscountCodeShareWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getDiscountCodeShare request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDiscountCodeShareResponse> _callback) throws ApiException {
+            return getDiscountCodeShareAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getDiscountHolder
+     * The share link that pre-applies the code at checkout (the store page with ?code&#x3D;) and a QR code of it as a PNG data URL.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetDiscountCodeShareRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1585,7 +4016,188 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDiscountHolderCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetDiscountCodeShareRequest getDiscountCodeShare(String id) {
+        return new APIgetDiscountCodeShareRequest(id);
+    }
+    private okhttp3.Call getDiscountGiftCardSettingCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/gift-cards/settings";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getDiscountGiftCardSettingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getDiscountGiftCardSettingCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetDiscountGiftCardSettingResponse> getDiscountGiftCardSettingWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getDiscountGiftCardSettingValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetDiscountGiftCardSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getDiscountGiftCardSettingAsync(final ApiCallback<GetDiscountGiftCardSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDiscountGiftCardSettingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetDiscountGiftCardSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetDiscountGiftCardSettingRequest {
+
+        private APIgetDiscountGiftCardSettingRequest() {
+        }
+
+        /**
+         * Build call for getDiscountGiftCardSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDiscountGiftCardSettingCall(_callback);
+        }
+
+        /**
+         * Execute getDiscountGiftCardSetting request
+         * @return GetDiscountGiftCardSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDiscountGiftCardSettingResponse execute() throws ApiException {
+            ApiResponse<GetDiscountGiftCardSettingResponse> localVarResp = getDiscountGiftCardSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDiscountGiftCardSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetDiscountGiftCardSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDiscountGiftCardSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getDiscountGiftCardSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getDiscountGiftCardSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDiscountGiftCardSettingResponse> _callback) throws ApiException {
+            return getDiscountGiftCardSettingAsync(_callback);
+        }
+    }
+
+    /**
+     * The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null &#x3D; never).
+     * 
+     * @return APIgetDiscountGiftCardSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetDiscountGiftCardSettingRequest getDiscountGiftCardSetting() {
+        return new APIgetDiscountGiftCardSettingRequest();
+    }
+    private okhttp3.Call getDiscountHolderCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1646,84 +4258,117 @@ public class DiscountsApi {
 
     }
 
-    /**
-     * One Collection holders deal with its usage (uses, cents given).
-     * 
-     * @param id  (required)
-     * @return GetDiscountHolderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDiscountHolderResponse getDiscountHolder(UUID id) throws ApiException {
-        ApiResponse<GetDiscountHolderResponse> localVarResp = getDiscountHolderWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One Collection holders deal with its usage (uses, cents given).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetDiscountHolderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDiscountHolderResponse> getDiscountHolderWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetDiscountHolderResponse> getDiscountHolderWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getDiscountHolderValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetDiscountHolderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One Collection holders deal with its usage (uses, cents given). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDiscountHolderAsync(UUID id, final ApiCallback<GetDiscountHolderResponse> _callback) throws ApiException {
+    private okhttp3.Call getDiscountHolderAsync(UUID id, final ApiCallback<GetDiscountHolderResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDiscountHolderValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetDiscountHolderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDiscountHolderRequest {
+        private final UUID id;
+
+        private APIgetDiscountHolderRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getDiscountHolder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDiscountHolderCall(id, _callback);
+        }
+
+        /**
+         * Execute getDiscountHolder request
+         * @return GetDiscountHolderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDiscountHolderResponse execute() throws ApiException {
+            ApiResponse<GetDiscountHolderResponse> localVarResp = getDiscountHolderWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDiscountHolder request with HTTP info returned
+         * @return ApiResponse&lt;GetDiscountHolderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDiscountHolderResponse> executeWithHttpInfo() throws ApiException {
+            return getDiscountHolderWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getDiscountHolder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDiscountHolderResponse> _callback) throws ApiException {
+            return getDiscountHolderAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listAutomaticDiscounts
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One Collection holders deal with its usage (uses, cents given).
+     * 
+     * @param id  (required)
+     * @return APIgetDiscountHolderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1736,7 +4381,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listAutomaticDiscountsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetDiscountHolderRequest getDiscountHolder(UUID id) {
+        return new APIgetDiscountHolderRequest(id);
+    }
+    private okhttp3.Call getDiscountOfferRuleCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1754,7 +4402,7 @@ public class DiscountsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/automatic-discounts";
+        String localVarPath = "/v1/discounts/offer-rules";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1783,41 +4431,122 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listAutomaticDiscountsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getDiscountOfferRuleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listAutomaticDiscountsCall(_callback);
+        okhttp3.Call localVarCall = getDiscountOfferRuleCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
-     * 
-     * @return ListAutomaticDiscountsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListAutomaticDiscountsResponse listAutomaticDiscounts() throws ApiException {
-        ApiResponse<ListAutomaticDiscountsResponse> localVarResp = listAutomaticDiscountsWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<GetDiscountOfferRuleResponse> getDiscountOfferRuleWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getDiscountOfferRuleValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetDiscountOfferRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getDiscountOfferRuleAsync(final ApiCallback<GetDiscountOfferRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDiscountOfferRuleValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetDiscountOfferRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetDiscountOfferRuleRequest {
+
+        private APIgetDiscountOfferRuleRequest() {
+        }
+
+        /**
+         * Build call for getDiscountOfferRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDiscountOfferRuleCall(_callback);
+        }
+
+        /**
+         * Execute getDiscountOfferRule request
+         * @return GetDiscountOfferRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDiscountOfferRuleResponse execute() throws ApiException {
+            ApiResponse<GetDiscountOfferRuleResponse> localVarResp = getDiscountOfferRuleWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDiscountOfferRule request with HTTP info returned
+         * @return ApiResponse&lt;GetDiscountOfferRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDiscountOfferRuleResponse> executeWithHttpInfo() throws ApiException {
+            return getDiscountOfferRuleWithHttpInfo();
+        }
+
+        /**
+         * Execute getDiscountOfferRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDiscountOfferRuleResponse> _callback) throws ApiException {
+            return getDiscountOfferRuleAsync(_callback);
+        }
     }
 
     /**
-     * Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
+     * Your \&quot;send offers to interested buyers\&quot; rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
      * 
-     * @return ApiResponse&lt;ListAutomaticDiscountsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @return APIgetDiscountOfferRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1830,43 +4559,419 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ListAutomaticDiscountsResponse> listAutomaticDiscountsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listAutomaticDiscountsValidateBeforeCall(null);
+    public APIgetDiscountOfferRuleRequest getDiscountOfferRule() {
+        return new APIgetDiscountOfferRuleRequest();
+    }
+    private okhttp3.Call getPromoRuleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/promo-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getPromoRuleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getPromoRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getPromoRuleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<PromoRuleResponse> getPromoRuleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getPromoRuleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getPromoRuleAsync(String id, final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getPromoRuleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetPromoRuleRequest {
+        private final String id;
+
+        private APIgetPromoRuleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getPromoRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPromoRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute getPromoRule request
+         * @return PromoRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public PromoRuleResponse execute() throws ApiException {
+            ApiResponse<PromoRuleResponse> localVarResp = getPromoRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPromoRule request with HTTP info returned
+         * @return ApiResponse&lt;PromoRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PromoRuleResponse> executeWithHttpInfo() throws ApiException {
+            return getPromoRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getPromoRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+            return getPromoRuleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One store promo rule.
+     * 
+     * @param id  (required)
+     * @return APIgetPromoRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetPromoRuleRequest getPromoRule(String id) {
+        return new APIgetPromoRuleRequest(id);
+    }
+    private okhttp3.Call listAutomaticDiscountsCall(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automatic-discounts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listAutomaticDiscountsValidateBeforeCall(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listAutomaticDiscountsCall(q, status, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListAutomaticDiscountsResponse> listAutomaticDiscountsWithHttpInfo(String q, String status, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listAutomaticDiscountsValidateBeforeCall(q, status, page, pageSize, null);
         Type localVarReturnType = new TypeToken<ListAutomaticDiscountsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listAutomaticDiscountsAsync(final ApiCallback<ListAutomaticDiscountsResponse> _callback) throws ApiException {
+    private okhttp3.Call listAutomaticDiscountsAsync(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListAutomaticDiscountsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listAutomaticDiscountsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listAutomaticDiscountsValidateBeforeCall(q, status, page, pageSize, _callback);
         Type localVarReturnType = new TypeToken<ListAutomaticDiscountsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistAutomaticDiscountsRequest {
+        private String q;
+        private String status;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistAutomaticDiscountsRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistAutomaticDiscountsRequest
+         */
+        public APIlistAutomaticDiscountsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistAutomaticDiscountsRequest
+         */
+        public APIlistAutomaticDiscountsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistAutomaticDiscountsRequest
+         */
+        public APIlistAutomaticDiscountsRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistAutomaticDiscountsRequest
+         */
+        public APIlistAutomaticDiscountsRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listAutomaticDiscounts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAutomaticDiscountsCall(q, status, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listAutomaticDiscounts request
+         * @return ListAutomaticDiscountsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListAutomaticDiscountsResponse execute() throws ApiException {
+            ApiResponse<ListAutomaticDiscountsResponse> localVarResp = listAutomaticDiscountsWithHttpInfo(q, status, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAutomaticDiscounts request with HTTP info returned
+         * @return ApiResponse&lt;ListAutomaticDiscountsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListAutomaticDiscountsResponse> executeWithHttpInfo() throws ApiException {
+            return listAutomaticDiscountsWithHttpInfo(q, status, page, pageSize);
+        }
+
+        /**
+         * Execute listAutomaticDiscounts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListAutomaticDiscountsResponse> _callback) throws ApiException {
+            return listAutomaticDiscountsAsync(q, status, page, pageSize, _callback);
+        }
+    }
+
     /**
-     * Build call for listDiscountCodeRedemptions
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
+     * 
+     * @return APIlistAutomaticDiscountsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1879,7 +4984,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDiscountCodeRedemptionsCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistAutomaticDiscountsRequest listAutomaticDiscounts() {
+        return new APIlistAutomaticDiscountsRequest();
+    }
+    private okhttp3.Call listDiscountCodeRedemptionsCall(String id, BigDecimal limit, BigDecimal offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1906,6 +5014,14 @@ public class DiscountsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (offset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1927,7 +5043,7 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listDiscountCodeRedemptionsValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listDiscountCodeRedemptionsValidateBeforeCall(String id, BigDecimal limit, BigDecimal offset, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1935,89 +5051,144 @@ public class DiscountsApi {
         }
         
 
-        okhttp3.Call localVarCall = listDiscountCodeRedemptionsCall(id, _callback);
+        okhttp3.Call localVarCall = listDiscountCodeRedemptionsCall(id, limit, offset, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
-     * 
-     * @param id  (required)
-     * @return ListDiscountCodeRedemptionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDiscountCodeRedemptionsResponse listDiscountCodeRedemptions(String id) throws ApiException {
-        ApiResponse<ListDiscountCodeRedemptionsResponse> localVarResp = listDiscountCodeRedemptionsWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListDiscountCodeRedemptionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListDiscountCodeRedemptionsResponse> listDiscountCodeRedemptionsWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = listDiscountCodeRedemptionsValidateBeforeCall(id, null);
+    private ApiResponse<ListDiscountCodeRedemptionsResponse> listDiscountCodeRedemptionsWithHttpInfo(String id, BigDecimal limit, BigDecimal offset) throws ApiException {
+        okhttp3.Call localVarCall = listDiscountCodeRedemptionsValidateBeforeCall(id, limit, offset, null);
         Type localVarReturnType = new TypeToken<ListDiscountCodeRedemptionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listDiscountCodeRedemptionsAsync(String id, final ApiCallback<ListDiscountCodeRedemptionsResponse> _callback) throws ApiException {
+    private okhttp3.Call listDiscountCodeRedemptionsAsync(String id, BigDecimal limit, BigDecimal offset, final ApiCallback<ListDiscountCodeRedemptionsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listDiscountCodeRedemptionsValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = listDiscountCodeRedemptionsValidateBeforeCall(id, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<ListDiscountCodeRedemptionsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistDiscountCodeRedemptionsRequest {
+        private final String id;
+        private BigDecimal limit;
+        private BigDecimal offset;
+
+        private APIlistDiscountCodeRedemptionsRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistDiscountCodeRedemptionsRequest
+         */
+        public APIlistDiscountCodeRedemptionsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set offset
+         * @param offset  (optional)
+         * @return APIlistDiscountCodeRedemptionsRequest
+         */
+        public APIlistDiscountCodeRedemptionsRequest offset(BigDecimal offset) {
+            this.offset = offset;
+            return this;
+        }
+
+        /**
+         * Build call for listDiscountCodeRedemptions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDiscountCodeRedemptionsCall(id, limit, offset, _callback);
+        }
+
+        /**
+         * Execute listDiscountCodeRedemptions request
+         * @return ListDiscountCodeRedemptionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDiscountCodeRedemptionsResponse execute() throws ApiException {
+            ApiResponse<ListDiscountCodeRedemptionsResponse> localVarResp = listDiscountCodeRedemptionsWithHttpInfo(id, limit, offset);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDiscountCodeRedemptions request with HTTP info returned
+         * @return ApiResponse&lt;ListDiscountCodeRedemptionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDiscountCodeRedemptionsResponse> executeWithHttpInfo() throws ApiException {
+            return listDiscountCodeRedemptionsWithHttpInfo(id, limit, offset);
+        }
+
+        /**
+         * Execute listDiscountCodeRedemptions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDiscountCodeRedemptionsResponse> _callback) throws ApiException {
+            return listDiscountCodeRedemptionsAsync(id, limit, offset, _callback);
+        }
+    }
+
     /**
-     * Build call for listDiscountCodes
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
+     * 
+     * @param id  (required)
+     * @return APIlistDiscountCodeRedemptionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2030,7 +5201,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDiscountCodesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistDiscountCodeRedemptionsRequest listDiscountCodeRedemptions(String id) {
+        return new APIlistDiscountCodeRedemptionsRequest(id);
+    }
+    private okhttp3.Call listDiscountCodesCall(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2056,6 +5230,22 @@ public class DiscountsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2077,89 +5267,166 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listDiscountCodesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listDiscountCodesValidateBeforeCall(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listDiscountCodesCall(_callback);
+        okhttp3.Call localVarCall = listDiscountCodesCall(q, status, page, pageSize, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
-     * 
-     * @return ListDiscountCodesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDiscountCodesResponse listDiscountCodes() throws ApiException {
-        ApiResponse<ListDiscountCodesResponse> localVarResp = listDiscountCodesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
-     * 
-     * @return ApiResponse&lt;ListDiscountCodesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListDiscountCodesResponse> listDiscountCodesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listDiscountCodesValidateBeforeCall(null);
+    private ApiResponse<ListDiscountCodesResponse> listDiscountCodesWithHttpInfo(String q, String status, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listDiscountCodesValidateBeforeCall(q, status, page, pageSize, null);
         Type localVarReturnType = new TypeToken<ListDiscountCodesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listDiscountCodesAsync(final ApiCallback<ListDiscountCodesResponse> _callback) throws ApiException {
+    private okhttp3.Call listDiscountCodesAsync(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListDiscountCodesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listDiscountCodesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listDiscountCodesValidateBeforeCall(q, status, page, pageSize, _callback);
         Type localVarReturnType = new TypeToken<ListDiscountCodesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistDiscountCodesRequest {
+        private String q;
+        private String status;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistDiscountCodesRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistDiscountCodesRequest
+         */
+        public APIlistDiscountCodesRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistDiscountCodesRequest
+         */
+        public APIlistDiscountCodesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistDiscountCodesRequest
+         */
+        public APIlistDiscountCodesRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistDiscountCodesRequest
+         */
+        public APIlistDiscountCodesRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listDiscountCodes
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDiscountCodesCall(q, status, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listDiscountCodes request
+         * @return ListDiscountCodesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDiscountCodesResponse execute() throws ApiException {
+            ApiResponse<ListDiscountCodesResponse> localVarResp = listDiscountCodesWithHttpInfo(q, status, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDiscountCodes request with HTTP info returned
+         * @return ApiResponse&lt;ListDiscountCodesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDiscountCodesResponse> executeWithHttpInfo() throws ApiException {
+            return listDiscountCodesWithHttpInfo(q, status, page, pageSize);
+        }
+
+        /**
+         * Execute listDiscountCodes request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDiscountCodesResponse> _callback) throws ApiException {
+            return listDiscountCodesAsync(q, status, page, pageSize, _callback);
+        }
+    }
+
     /**
-     * Build call for listDiscountHolders
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
+     * 
+     * @return APIlistDiscountCodesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2172,7 +5439,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDiscountHoldersCall(final ApiCallback _callback) throws ApiException {
+    public APIlistDiscountCodesRequest listDiscountCodes() {
+        return new APIlistDiscountCodesRequest();
+    }
+    private okhttp3.Call listDiscountGiftCardsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2190,7 +5460,7 @@ public class DiscountsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/discounts/holders";
+        String localVarPath = "/v1/discounts/gift-cards";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2219,90 +5489,122 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listDiscountHoldersValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listDiscountGiftCardsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listDiscountHoldersCall(_callback);
+        okhttp3.Call localVarCall = listDiscountGiftCardsCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
-     * 
-     * @return ListDiscountHoldersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDiscountHoldersResponse listDiscountHolders() throws ApiException {
-        ApiResponse<ListDiscountHoldersResponse> localVarResp = listDiscountHoldersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
-     * 
-     * @return ApiResponse&lt;ListDiscountHoldersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListDiscountHoldersResponse> listDiscountHoldersWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listDiscountHoldersValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<ListDiscountHoldersResponse>(){}.getType();
+    private ApiResponse<ListDiscountGiftCardsResponse> listDiscountGiftCardsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listDiscountGiftCardsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListDiscountGiftCardsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listDiscountHoldersAsync(final ApiCallback<ListDiscountHoldersResponse> _callback) throws ApiException {
+    private okhttp3.Call listDiscountGiftCardsAsync(final ApiCallback<ListDiscountGiftCardsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listDiscountHoldersValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListDiscountHoldersResponse>(){}.getType();
+        okhttp3.Call localVarCall = listDiscountGiftCardsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListDiscountGiftCardsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistDiscountGiftCardsRequest {
+
+        private APIlistDiscountGiftCardsRequest() {
+        }
+
+        /**
+         * Build call for listDiscountGiftCards
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDiscountGiftCardsCall(_callback);
+        }
+
+        /**
+         * Execute listDiscountGiftCards request
+         * @return ListDiscountGiftCardsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDiscountGiftCardsResponse execute() throws ApiException {
+            ApiResponse<ListDiscountGiftCardsResponse> localVarResp = listDiscountGiftCardsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDiscountGiftCards request with HTTP info returned
+         * @return ApiResponse&lt;ListDiscountGiftCardsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDiscountGiftCardsResponse> executeWithHttpInfo() throws ApiException {
+            return listDiscountGiftCardsWithHttpInfo();
+        }
+
+        /**
+         * Execute listDiscountGiftCards request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDiscountGiftCardsResponse> _callback) throws ApiException {
+            return listDiscountGiftCardsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateAutomaticDiscount
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with &#x60;meta.summary&#x60;: sold, issued, redeemed and the balance outstanding. Codes are never returned.
+     * 
+     * @return APIlistDiscountGiftCardsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2315,7 +5617,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAutomaticDiscountCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistDiscountGiftCardsRequest listDiscountGiftCards() {
+        return new APIlistDiscountGiftCardsRequest();
+    }
+    private okhttp3.Call listDiscountHoldersCall(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2333,8 +5638,1199 @@ public class DiscountsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
+        String localVarPath = "/v1/discounts/holders";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listDiscountHoldersValidateBeforeCall(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listDiscountHoldersCall(q, status, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListDiscountHoldersResponse> listDiscountHoldersWithHttpInfo(String q, String status, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listDiscountHoldersValidateBeforeCall(q, status, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListDiscountHoldersResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listDiscountHoldersAsync(String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListDiscountHoldersResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listDiscountHoldersValidateBeforeCall(q, status, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListDiscountHoldersResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistDiscountHoldersRequest {
+        private String q;
+        private String status;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistDiscountHoldersRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistDiscountHoldersRequest
+         */
+        public APIlistDiscountHoldersRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistDiscountHoldersRequest
+         */
+        public APIlistDiscountHoldersRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistDiscountHoldersRequest
+         */
+        public APIlistDiscountHoldersRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistDiscountHoldersRequest
+         */
+        public APIlistDiscountHoldersRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listDiscountHolders
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDiscountHoldersCall(q, status, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listDiscountHolders request
+         * @return ListDiscountHoldersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDiscountHoldersResponse execute() throws ApiException {
+            ApiResponse<ListDiscountHoldersResponse> localVarResp = listDiscountHoldersWithHttpInfo(q, status, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDiscountHolders request with HTTP info returned
+         * @return ApiResponse&lt;ListDiscountHoldersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDiscountHoldersResponse> executeWithHttpInfo() throws ApiException {
+            return listDiscountHoldersWithHttpInfo(q, status, page, pageSize);
+        }
+
+        /**
+         * Execute listDiscountHolders request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDiscountHoldersResponse> _callback) throws ApiException {
+            return listDiscountHoldersAsync(q, status, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
+     * 
+     * @return APIlistDiscountHoldersRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistDiscountHoldersRequest listDiscountHolders() {
+        return new APIlistDiscountHoldersRequest();
+    }
+    private okhttp3.Call listDiscountOfferRuleActivityCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/offer-rules/activity";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listDiscountOfferRuleActivityValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listDiscountOfferRuleActivityCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListWorkflowRunsResponse> listDiscountOfferRuleActivityWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listDiscountOfferRuleActivityValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListWorkflowRunsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listDiscountOfferRuleActivityAsync(final ApiCallback<ListWorkflowRunsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listDiscountOfferRuleActivityValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListWorkflowRunsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistDiscountOfferRuleActivityRequest {
+
+        private APIlistDiscountOfferRuleActivityRequest() {
+        }
+
+        /**
+         * Build call for listDiscountOfferRuleActivity
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDiscountOfferRuleActivityCall(_callback);
+        }
+
+        /**
+         * Execute listDiscountOfferRuleActivity request
+         * @return ListWorkflowRunsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorkflowRunsResponse execute() throws ApiException {
+            ApiResponse<ListWorkflowRunsResponse> localVarResp = listDiscountOfferRuleActivityWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDiscountOfferRuleActivity request with HTTP info returned
+         * @return ApiResponse&lt;ListWorkflowRunsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorkflowRunsResponse> executeWithHttpInfo() throws ApiException {
+            return listDiscountOfferRuleActivityWithHttpInfo();
+        }
+
+        /**
+         * Execute listDiscountOfferRuleActivity request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorkflowRunsResponse> _callback) throws ApiException {
+            return listDiscountOfferRuleActivityAsync(_callback);
+        }
+    }
+
+    /**
+     * Run history of the offer-rule workflows (&#x60;page&#x60;, &#x60;pageSize&#x60;).
+     * 
+     * @return APIlistDiscountOfferRuleActivityRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistDiscountOfferRuleActivityRequest listDiscountOfferRuleActivity() {
+        return new APIlistDiscountOfferRuleActivityRequest();
+    }
+    private okhttp3.Call listDiscountSalesCall(String status, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/sales";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listDiscountSalesValidateBeforeCall(String status, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listDiscountSalesCall(status, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListDiscountSalesResponse> listDiscountSalesWithHttpInfo(String status) throws ApiException {
+        okhttp3.Call localVarCall = listDiscountSalesValidateBeforeCall(status, null);
+        Type localVarReturnType = new TypeToken<ListDiscountSalesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listDiscountSalesAsync(String status, final ApiCallback<ListDiscountSalesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listDiscountSalesValidateBeforeCall(status, _callback);
+        Type localVarReturnType = new TypeToken<ListDiscountSalesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistDiscountSalesRequest {
+        private String status;
+
+        private APIlistDiscountSalesRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistDiscountSalesRequest
+         */
+        public APIlistDiscountSalesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Build call for listDiscountSales
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDiscountSalesCall(status, _callback);
+        }
+
+        /**
+         * Execute listDiscountSales request
+         * @return ListDiscountSalesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDiscountSalesResponse execute() throws ApiException {
+            ApiResponse<ListDiscountSalesResponse> localVarResp = listDiscountSalesWithHttpInfo(status);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDiscountSales request with HTTP info returned
+         * @return ApiResponse&lt;ListDiscountSalesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDiscountSalesResponse> executeWithHttpInfo() throws ApiException {
+            return listDiscountSalesWithHttpInfo(status);
+        }
+
+        /**
+         * Execute listDiscountSales request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDiscountSalesResponse> _callback) throws ApiException {
+            return listDiscountSalesAsync(status, _callback);
+        }
+    }
+
+    /**
+     * Your timed sales, newest first: live, scheduled or ended (&#x60;status&#x60; filters), with the workflow that runs each.
+     * 
+     * @return APIlistDiscountSalesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistDiscountSalesRequest listDiscountSales() {
+        return new APIlistDiscountSalesRequest();
+    }
+    private okhttp3.Call listPromoRulesCall(Boolean archived, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/promo-rules";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (archived != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("archived", archived));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listPromoRulesValidateBeforeCall(Boolean archived, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listPromoRulesCall(archived, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListPromoRulesResponse> listPromoRulesWithHttpInfo(Boolean archived) throws ApiException {
+        okhttp3.Call localVarCall = listPromoRulesValidateBeforeCall(archived, null);
+        Type localVarReturnType = new TypeToken<ListPromoRulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listPromoRulesAsync(Boolean archived, final ApiCallback<ListPromoRulesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listPromoRulesValidateBeforeCall(archived, _callback);
+        Type localVarReturnType = new TypeToken<ListPromoRulesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistPromoRulesRequest {
+        private Boolean archived;
+
+        private APIlistPromoRulesRequest() {
+        }
+
+        /**
+         * Set archived
+         * @param archived  (optional)
+         * @return APIlistPromoRulesRequest
+         */
+        public APIlistPromoRulesRequest archived(Boolean archived) {
+            this.archived = archived;
+            return this;
+        }
+
+        /**
+         * Build call for listPromoRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPromoRulesCall(archived, _callback);
+        }
+
+        /**
+         * Execute listPromoRules request
+         * @return ListPromoRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPromoRulesResponse execute() throws ApiException {
+            ApiResponse<ListPromoRulesResponse> localVarResp = listPromoRulesWithHttpInfo(archived);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPromoRules request with HTTP info returned
+         * @return ApiResponse&lt;ListPromoRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPromoRulesResponse> executeWithHttpInfo() throws ApiException {
+            return listPromoRulesWithHttpInfo(archived);
+        }
+
+        /**
+         * Execute listPromoRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPromoRulesResponse> _callback) throws ApiException {
+            return listPromoRulesAsync(archived, _callback);
+        }
+    }
+
+    /**
+     * Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
+     * 
+     * @return APIlistPromoRulesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistPromoRulesRequest listPromoRules() {
+        return new APIlistPromoRulesRequest();
+    }
+    private okhttp3.Call updateAutomaticDiscountCall(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAutomaticDiscountRequest;
+
+        // create path and map variables
         String localVarPath = "/v1/automatic-discounts/{id}"
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAutomaticDiscountValidateBeforeCall(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateAutomaticDiscount(Async)");
+        }
+        
+        // verify the required parameter 'createAutomaticDiscountRequest' is set
+        if (createAutomaticDiscountRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAutomaticDiscountRequest' when calling updateAutomaticDiscount(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateAutomaticDiscountCall(id, createAutomaticDiscountRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAutomaticDiscountResponse> updateAutomaticDiscountWithHttpInfo(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAutomaticDiscountValidateBeforeCall(id, createAutomaticDiscountRequest, null);
+        Type localVarReturnType = new TypeToken<CreateAutomaticDiscountResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAutomaticDiscountAsync(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest, final ApiCallback<CreateAutomaticDiscountResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAutomaticDiscountValidateBeforeCall(id, createAutomaticDiscountRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateAutomaticDiscountResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAutomaticDiscountRequest {
+        private final String id;
+        private final CreateAutomaticDiscountRequest createAutomaticDiscountRequest;
+
+        private APIupdateAutomaticDiscountRequest(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest) {
+            this.id = id;
+            this.createAutomaticDiscountRequest = createAutomaticDiscountRequest;
+        }
+
+        /**
+         * Build call for updateAutomaticDiscount
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAutomaticDiscountCall(id, createAutomaticDiscountRequest, _callback);
+        }
+
+        /**
+         * Execute updateAutomaticDiscount request
+         * @return CreateAutomaticDiscountResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAutomaticDiscountResponse execute() throws ApiException {
+            ApiResponse<CreateAutomaticDiscountResponse> localVarResp = updateAutomaticDiscountWithHttpInfo(id, createAutomaticDiscountRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAutomaticDiscount request with HTTP info returned
+         * @return ApiResponse&lt;CreateAutomaticDiscountResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAutomaticDiscountResponse> executeWithHttpInfo() throws ApiException {
+            return updateAutomaticDiscountWithHttpInfo(id, createAutomaticDiscountRequest);
+        }
+
+        /**
+         * Execute updateAutomaticDiscount request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAutomaticDiscountResponse> _callback) throws ApiException {
+            return updateAutomaticDiscountAsync(id, createAutomaticDiscountRequest, _callback);
+        }
+    }
+
+    /**
+     * Replace an automatic discount.
+     * 
+     * @param id  (required)
+     * @param createAutomaticDiscountRequest  (required)
+     * @return APIupdateAutomaticDiscountRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateAutomaticDiscountRequest updateAutomaticDiscount(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest) {
+        return new APIupdateAutomaticDiscountRequest(id, createAutomaticDiscountRequest);
+    }
+    private okhttp3.Call updateDiscountCodeCall(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateDiscountCodeRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/discount-codes/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateDiscountCodeValidateBeforeCall(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateDiscountCode(Async)");
+        }
+        
+        // verify the required parameter 'updateDiscountCodeRequest' is set
+        if (updateDiscountCodeRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateDiscountCodeRequest' when calling updateDiscountCode(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateDiscountCodeCall(id, updateDiscountCodeRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DiscountCodeResponse> updateDiscountCodeWithHttpInfo(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateDiscountCodeValidateBeforeCall(id, updateDiscountCodeRequest, null);
+        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateDiscountCodeAsync(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest, final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateDiscountCodeValidateBeforeCall(id, updateDiscountCodeRequest, _callback);
+        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateDiscountCodeRequest {
+        private final String id;
+        private final UpdateDiscountCodeRequest updateDiscountCodeRequest;
+
+        private APIupdateDiscountCodeRequest(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest) {
+            this.id = id;
+            this.updateDiscountCodeRequest = updateDiscountCodeRequest;
+        }
+
+        /**
+         * Build call for updateDiscountCode
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDiscountCodeCall(id, updateDiscountCodeRequest, _callback);
+        }
+
+        /**
+         * Execute updateDiscountCode request
+         * @return DiscountCodeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DiscountCodeResponse execute() throws ApiException {
+            ApiResponse<DiscountCodeResponse> localVarResp = updateDiscountCodeWithHttpInfo(id, updateDiscountCodeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDiscountCode request with HTTP info returned
+         * @return ApiResponse&lt;DiscountCodeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DiscountCodeResponse> executeWithHttpInfo() throws ApiException {
+            return updateDiscountCodeWithHttpInfo(id, updateDiscountCodeRequest);
+        }
+
+        /**
+         * Execute updateDiscountCode request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
+            return updateDiscountCodeAsync(id, updateDiscountCodeRequest, _callback);
+        }
+    }
+
+    /**
+     * Update a discount code. The code itself can be renamed only until it is first used.
+     * 
+     * @param id  (required)
+     * @param updateDiscountCodeRequest  (required)
+     * @return APIupdateDiscountCodeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateDiscountCodeRequest updateDiscountCode(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest) {
+        return new APIupdateDiscountCodeRequest(id, updateDiscountCodeRequest);
+    }
+    private okhttp3.Call updateDiscountGiftCardSettingCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/gift-cards/settings";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2363,177 +6859,122 @@ public class DiscountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateAutomaticDiscountValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
-        
-        // verify the required parameter 'id' is set
-        if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling updateAutomaticDiscount(Async)");
-        }
+    private okhttp3.Call updateDiscountGiftCardSettingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateAutomaticDiscountCall(id, _callback);
+        okhttp3.Call localVarCall = updateDiscountGiftCardSettingCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Replace an automatic discount.
-     * 
-     * @param id  (required)
-     * @return CreateAutomaticDiscountResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAutomaticDiscountResponse updateAutomaticDiscount(String id) throws ApiException {
-        ApiResponse<CreateAutomaticDiscountResponse> localVarResp = updateAutomaticDiscountWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace an automatic discount.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateAutomaticDiscountResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAutomaticDiscountResponse> updateAutomaticDiscountWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateAutomaticDiscountValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<CreateAutomaticDiscountResponse>(){}.getType();
+    private ApiResponse<GetDiscountGiftCardSettingResponse> updateDiscountGiftCardSettingWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = updateDiscountGiftCardSettingValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetDiscountGiftCardSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Replace an automatic discount. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateAutomaticDiscountAsync(String id, final ApiCallback<CreateAutomaticDiscountResponse> _callback) throws ApiException {
+    private okhttp3.Call updateDiscountGiftCardSettingAsync(final ApiCallback<GetDiscountGiftCardSettingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateAutomaticDiscountValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateAutomaticDiscountResponse>(){}.getType();
+        okhttp3.Call localVarCall = updateDiscountGiftCardSettingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetDiscountGiftCardSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
-    /**
-     * Build call for updateDiscountCode
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateDiscountCodeCall(String id, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
 
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
+    public class APIupdateDiscountGiftCardSettingRequest {
 
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
+        private APIupdateDiscountGiftCardSettingRequest() {
         }
 
-        Object localVarPostBody = null;
-
-        // create path and map variables
-        String localVarPath = "/v1/discount-codes/{id}"
-            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
+        /**
+         * Build call for updateDiscountGiftCardSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDiscountGiftCardSettingCall(_callback);
         }
 
-        final String[] localVarContentTypes = {
-            
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
+        /**
+         * Execute updateDiscountGiftCardSetting request
+         * @return GetDiscountGiftCardSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDiscountGiftCardSettingResponse execute() throws ApiException {
+            ApiResponse<GetDiscountGiftCardSettingResponse> localVarResp = updateDiscountGiftCardSettingWithHttpInfo();
+            return localVarResp.getData();
         }
 
-        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+        /**
+         * Execute updateDiscountGiftCardSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetDiscountGiftCardSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDiscountGiftCardSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateDiscountGiftCardSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute updateDiscountGiftCardSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDiscountGiftCardSettingResponse> _callback) throws ApiException {
+            return updateDiscountGiftCardSettingAsync(_callback);
+        }
     }
 
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateDiscountCodeValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
-        
-        // verify the required parameter 'id' is set
-        if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling updateDiscountCode(Async)");
-        }
-        
-
-        okhttp3.Call localVarCall = updateDiscountCodeCall(id, _callback);
-        return localVarCall;
-
-    }
-
     /**
-     * Update a discount code. The code itself can be renamed only until it is first used.
+     * Patch the store’s gift card settings: &#x60;{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }&#x60;.
      * 
-     * @param id  (required)
-     * @return DiscountCodeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @return APIupdateDiscountGiftCardSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2546,80 +6987,10 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public DiscountCodeResponse updateDiscountCode(String id) throws ApiException {
-        ApiResponse<DiscountCodeResponse> localVarResp = updateDiscountCodeWithHttpInfo(id);
-        return localVarResp.getData();
+    public APIupdateDiscountGiftCardSettingRequest updateDiscountGiftCardSetting() {
+        return new APIupdateDiscountGiftCardSettingRequest();
     }
-
-    /**
-     * Update a discount code. The code itself can be renamed only until it is first used.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DiscountCodeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DiscountCodeResponse> updateDiscountCodeWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateDiscountCodeValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Update a discount code. The code itself can be renamed only until it is first used. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateDiscountCodeAsync(String id, final ApiCallback<DiscountCodeResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateDiscountCodeValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<DiscountCodeResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for updateDiscountHolder
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateDiscountHolderCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateDiscountHolderCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2680,60 +7051,117 @@ public class DiscountsApi {
 
     }
 
-    /**
-     * Replace a Collection holders deal.
-     * 
-     * @param id  (required)
-     * @return CreateDiscountHolderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDiscountHolderResponse updateDiscountHolder(UUID id) throws ApiException {
-        ApiResponse<CreateDiscountHolderResponse> localVarResp = updateDiscountHolderWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace a Collection holders deal.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateDiscountHolderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDiscountHolderResponse> updateDiscountHolderWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<CreateDiscountHolderResponse> updateDiscountHolderWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = updateDiscountHolderValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateDiscountHolderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateDiscountHolderAsync(UUID id, final ApiCallback<CreateDiscountHolderResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateDiscountHolderValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateDiscountHolderResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateDiscountHolderRequest {
+        private final UUID id;
+
+        private APIupdateDiscountHolderRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for updateDiscountHolder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDiscountHolderCall(id, _callback);
+        }
+
+        /**
+         * Execute updateDiscountHolder request
+         * @return CreateDiscountHolderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDiscountHolderResponse execute() throws ApiException {
+            ApiResponse<CreateDiscountHolderResponse> localVarResp = updateDiscountHolderWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDiscountHolder request with HTTP info returned
+         * @return ApiResponse&lt;CreateDiscountHolderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDiscountHolderResponse> executeWithHttpInfo() throws ApiException {
+            return updateDiscountHolderWithHttpInfo(id);
+        }
+
+        /**
+         * Execute updateDiscountHolder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDiscountHolderResponse> _callback) throws ApiException {
+            return updateDiscountHolderAsync(id, _callback);
+        }
+    }
+
     /**
-     * Replace a Collection holders deal. (asynchronously)
+     * Replace a Collection holders deal.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateDiscountHolderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2746,11 +7174,380 @@ public class DiscountsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateDiscountHolderAsync(UUID id, final ApiCallback<CreateDiscountHolderResponse> _callback) throws ApiException {
+    public APIupdateDiscountHolderRequest updateDiscountHolder(UUID id) {
+        return new APIupdateDiscountHolderRequest(id);
+    }
+    private okhttp3.Call updateDiscountOfferRuleCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = updateDiscountHolderValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateDiscountHolderResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/discounts/offer-rules";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateDiscountOfferRuleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = updateDiscountOfferRuleCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetDiscountOfferRuleResponse> updateDiscountOfferRuleWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = updateDiscountOfferRuleValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetDiscountOfferRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateDiscountOfferRuleAsync(final ApiCallback<GetDiscountOfferRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateDiscountOfferRuleValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetDiscountOfferRuleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateDiscountOfferRuleRequest {
+
+        private APIupdateDiscountOfferRuleRequest() {
+        }
+
+        /**
+         * Build call for updateDiscountOfferRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDiscountOfferRuleCall(_callback);
+        }
+
+        /**
+         * Execute updateDiscountOfferRule request
+         * @return GetDiscountOfferRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDiscountOfferRuleResponse execute() throws ApiException {
+            ApiResponse<GetDiscountOfferRuleResponse> localVarResp = updateDiscountOfferRuleWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDiscountOfferRule request with HTTP info returned
+         * @return ApiResponse&lt;GetDiscountOfferRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDiscountOfferRuleResponse> executeWithHttpInfo() throws ApiException {
+            return updateDiscountOfferRuleWithHttpInfo();
+        }
+
+        /**
+         * Execute updateDiscountOfferRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDiscountOfferRuleResponse> _callback) throws ApiException {
+            return updateDiscountOfferRuleAsync(_callback);
+        }
+    }
+
+    /**
+     * Save the offer rules.
+     * Body &#x60;{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }&#x60;. Each marketplace&#39;s own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller&#39;s offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
+     * @return APIupdateDiscountOfferRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateDiscountOfferRuleRequest updateDiscountOfferRule() {
+        return new APIupdateDiscountOfferRuleRequest();
+    }
+    private okhttp3.Call updatePromoRuleCall(String id, CreatePromoRuleRequest createPromoRuleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createPromoRuleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/promo-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updatePromoRuleValidateBeforeCall(String id, CreatePromoRuleRequest createPromoRuleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updatePromoRule(Async)");
+        }
+        
+        // verify the required parameter 'createPromoRuleRequest' is set
+        if (createPromoRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createPromoRuleRequest' when calling updatePromoRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updatePromoRuleCall(id, createPromoRuleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<PromoRuleResponse> updatePromoRuleWithHttpInfo(String id, CreatePromoRuleRequest createPromoRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = updatePromoRuleValidateBeforeCall(id, createPromoRuleRequest, null);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updatePromoRuleAsync(String id, CreatePromoRuleRequest createPromoRuleRequest, final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePromoRuleValidateBeforeCall(id, createPromoRuleRequest, _callback);
+        Type localVarReturnType = new TypeToken<PromoRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdatePromoRuleRequest {
+        private final String id;
+        private final CreatePromoRuleRequest createPromoRuleRequest;
+
+        private APIupdatePromoRuleRequest(String id, CreatePromoRuleRequest createPromoRuleRequest) {
+            this.id = id;
+            this.createPromoRuleRequest = createPromoRuleRequest;
+        }
+
+        /**
+         * Build call for updatePromoRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePromoRuleCall(id, createPromoRuleRequest, _callback);
+        }
+
+        /**
+         * Execute updatePromoRule request
+         * @return PromoRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public PromoRuleResponse execute() throws ApiException {
+            ApiResponse<PromoRuleResponse> localVarResp = updatePromoRuleWithHttpInfo(id, createPromoRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePromoRule request with HTTP info returned
+         * @return ApiResponse&lt;PromoRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PromoRuleResponse> executeWithHttpInfo() throws ApiException {
+            return updatePromoRuleWithHttpInfo(id, createPromoRuleRequest);
+        }
+
+        /**
+         * Execute updatePromoRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PromoRuleResponse> _callback) throws ApiException {
+            return updatePromoRuleAsync(id, createPromoRuleRequest, _callback);
+        }
+    }
+
+    /**
+     * Replace a store promo rule.
+     * 
+     * @param id  (required)
+     * @param createPromoRuleRequest  (required)
+     * @return APIupdatePromoRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdatePromoRuleRequest updatePromoRule(String id, CreatePromoRuleRequest createPromoRuleRequest) {
+        return new APIupdatePromoRuleRequest(id, createPromoRuleRequest);
     }
 }

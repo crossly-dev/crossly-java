@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceRewardClose"></a>
 # **createWorldExperienceRewardClose**
-> CreateWorldExperienceRewardCloseResponse createWorldExperienceRewardClose(experienceId)
+> CreateWorldExperienceRewardCloseResponse createWorldExperienceRewardClose(experienceId).execute();
 
 Close the pool: the unspent balance returns to your Crossly Carnival earnings. Free rewards keep working.
 
@@ -46,7 +46,8 @@ public class Example {
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      CreateWorldExperienceRewardCloseResponse result = apiInstance.createWorldExperienceRewardClose(experienceId);
+      CreateWorldExperienceRewardCloseResponse result = apiInstance.createWorldExperienceRewardClose(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#createWorldExperienceRewardClose");
@@ -91,7 +92,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceRewardDefinition"></a>
 # **createWorldExperienceRewardDefinition**
-> CreateWorldExperienceRewardDefinitionResponse createWorldExperienceRewardDefinition(experienceId)
+> CreateWorldExperienceRewardDefinitionResponse createWorldExperienceRewardDefinition(experienceId).createWorldExperienceRewardDefinitionRequest(createWorldExperienceRewardDefinitionRequest).execute();
 
 Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), cosm or cbx (with an amount).
 
@@ -116,8 +117,11 @@ public class Example {
 
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceRewardDefinitionRequest createWorldExperienceRewardDefinitionRequest = new CreateWorldExperienceRewardDefinitionRequest(); // CreateWorldExperienceRewardDefinitionRequest | 
     try {
-      CreateWorldExperienceRewardDefinitionResponse result = apiInstance.createWorldExperienceRewardDefinition(experienceId);
+      CreateWorldExperienceRewardDefinitionResponse result = apiInstance.createWorldExperienceRewardDefinition(experienceId)
+            .createWorldExperienceRewardDefinitionRequest(createWorldExperienceRewardDefinitionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#createWorldExperienceRewardDefinition");
@@ -135,6 +139,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceRewardDefinitionRequest** | **CreateWorldExperienceRewardDefinitionRequest**|  | [optional]
 
 ### Return type
 
@@ -146,7 +151,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -162,7 +167,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceRewardDeposit"></a>
 # **createWorldExperienceRewardDeposit**
-> CreateWorldExperienceRewardDepositResponse createWorldExperienceRewardDeposit(experienceId)
+> CreateWorldExperienceRewardDepositResponse createWorldExperienceRewardDeposit(experienceId).createWorldExperienceRewardDepositRequest(createWorldExperienceRewardDepositRequest).execute();
 
 Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only; idempotent on idempotencyKey.
 
@@ -187,8 +192,11 @@ public class Example {
 
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceRewardDepositRequest createWorldExperienceRewardDepositRequest = new CreateWorldExperienceRewardDepositRequest(); // CreateWorldExperienceRewardDepositRequest | 
     try {
-      CreateWorldExperienceRewardDepositResponse result = apiInstance.createWorldExperienceRewardDeposit(experienceId);
+      CreateWorldExperienceRewardDepositResponse result = apiInstance.createWorldExperienceRewardDeposit(experienceId)
+            .createWorldExperienceRewardDepositRequest(createWorldExperienceRewardDepositRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#createWorldExperienceRewardDeposit");
@@ -206,6 +214,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceRewardDepositRequest** | **CreateWorldExperienceRewardDepositRequest**|  | [optional]
 
 ### Return type
 
@@ -217,7 +226,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -233,7 +242,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceRewardTopup"></a>
 # **createWorldExperienceRewardTopup**
-> CreateWorldExperienceRewardTopupResponse createWorldExperienceRewardTopup(experienceId)
+> CreateWorldExperienceRewardTopupResponse createWorldExperienceRewardTopup(experienceId).createFundingDrawQuoteRequest(createFundingDrawQuoteRequest).execute();
 
 Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added on top). Returns checkoutUrl, where the owner pays with Crossly checkout; the pool is credited once when the payment lands. Owner only.
 
@@ -258,8 +267,11 @@ public class Example {
 
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest = new CreateFundingDrawQuoteRequest(); // CreateFundingDrawQuoteRequest | 
     try {
-      CreateWorldExperienceRewardTopupResponse result = apiInstance.createWorldExperienceRewardTopup(experienceId);
+      CreateWorldExperienceRewardTopupResponse result = apiInstance.createWorldExperienceRewardTopup(experienceId)
+            .createFundingDrawQuoteRequest(createFundingDrawQuoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#createWorldExperienceRewardTopup");
@@ -277,6 +289,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createFundingDrawQuoteRequest** | **CreateFundingDrawQuoteRequest**|  | [optional]
 
 ### Return type
 
@@ -288,7 +301,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -304,7 +317,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldRewardTopupCancel"></a>
 # **createWorldRewardTopupCancel**
-> CreateWorldSpaceJoinResponse createWorldRewardTopupCancel(topupId)
+> CreateWorldSpaceJoinResponse createWorldRewardTopupCancel(topupId).execute();
 
 Cancel an unpaid top-up sheet.
 
@@ -330,7 +343,8 @@ public class Example {
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String topupId = "topupId_example"; // String | 
     try {
-      CreateWorldSpaceJoinResponse result = apiInstance.createWorldRewardTopupCancel(topupId);
+      CreateWorldSpaceJoinResponse result = apiInstance.createWorldRewardTopupCancel(topupId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#createWorldRewardTopupCancel");
@@ -375,7 +389,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceReward"></a>
 # **getWorldExperienceReward**
-> GetWorldExperienceRewardResponse getWorldExperienceReward(experienceId)
+> GetWorldExperienceRewardResponse getWorldExperienceReward(experienceId).execute();
 
 The funded reward pool: balance, reserved (owed) value, caps, today&#39;s grants, the reward catalogue and the published rates.
 
@@ -401,7 +415,8 @@ public class Example {
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceRewardResponse result = apiInstance.getWorldExperienceReward(experienceId);
+      GetWorldExperienceRewardResponse result = apiInstance.getWorldExperienceReward(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#getWorldExperienceReward");
@@ -446,7 +461,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldRewardTopup"></a>
 # **getWorldRewardTopup**
-> GetWorldRewardTopupResponse getWorldRewardTopup(topupId)
+> GetWorldRewardTopupResponse getWorldRewardTopup(topupId).execute();
 
 One card top-up: its status (open, paying, paid, cancelled, expired, refused), amounts and the pool it funds.
 
@@ -472,7 +487,8 @@ public class Example {
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String topupId = "topupId_example"; // String | 
     try {
-      GetWorldRewardTopupResponse result = apiInstance.getWorldRewardTopup(topupId);
+      GetWorldRewardTopupResponse result = apiInstance.getWorldRewardTopup(topupId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#getWorldRewardTopup");
@@ -517,7 +533,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceRewardGrants"></a>
 # **listWorldExperienceRewardGrants**
-> ListWorldExperienceRewardGrantsResponse listWorldExperienceRewardGrants(experienceId)
+> ListWorldExperienceRewardGrantsResponse listWorldExperienceRewardGrants(experienceId).cursor(cursor).limit(limit).sub(sub).execute();
 
 Every grant, newest first: reward, player sub, amount, cost, status. Cursor-paged; ?sub&#x3D; for one player.
 
@@ -542,8 +558,15 @@ public class Example {
 
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
+    String sub = "sub_example"; // String | 
     try {
-      ListWorldExperienceRewardGrantsResponse result = apiInstance.listWorldExperienceRewardGrants(experienceId);
+      ListWorldExperienceRewardGrantsResponse result = apiInstance.listWorldExperienceRewardGrants(experienceId)
+            .cursor(cursor)
+            .limit(limit)
+            .sub(sub)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#listWorldExperienceRewardGrants");
@@ -561,6 +584,9 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
+ **sub** | **String**|  | [optional]
 
 ### Return type
 
@@ -588,7 +614,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceRewardLedger"></a>
 # **listWorldExperienceRewardLedger**
-> ListWorldExperienceRewardLedgerResponse listWorldExperienceRewardLedger(experienceId)
+> ListWorldExperienceRewardLedgerResponse listWorldExperienceRewardLedger(experienceId).cursor(cursor).limit(limit).execute();
 
 The pool&#39;s own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
 
@@ -613,8 +639,13 @@ public class Example {
 
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListWorldExperienceRewardLedgerResponse result = apiInstance.listWorldExperienceRewardLedger(experienceId);
+      ListWorldExperienceRewardLedgerResponse result = apiInstance.listWorldExperienceRewardLedger(experienceId)
+            .cursor(cursor)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#listWorldExperienceRewardLedger");
@@ -632,6 +663,8 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -659,7 +692,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceRewardTopups"></a>
 # **listWorldExperienceRewardTopups**
-> ListWorldExperienceRewardTopupsResponse listWorldExperienceRewardTopups(experienceId)
+> ListWorldExperienceRewardTopupsResponse listWorldExperienceRewardTopups(experienceId).execute();
 
 Card top-ups of the reward pool, newest first: amount into the pool, card fee, status, what went back to the card.
 
@@ -685,7 +718,8 @@ public class Example {
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      ListWorldExperienceRewardTopupsResponse result = apiInstance.listWorldExperienceRewardTopups(experienceId);
+      ListWorldExperienceRewardTopupsResponse result = apiInstance.listWorldExperienceRewardTopups(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#listWorldExperienceRewardTopups");
@@ -730,7 +764,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceRewardDefinition"></a>
 # **updateWorldExperienceRewardDefinition**
-> CreateWorldExperienceRewardDefinitionResponse updateWorldExperienceRewardDefinition(experienceId, rewardId)
+> CreateWorldExperienceRewardDefinitionResponse updateWorldExperienceRewardDefinition(experienceId, rewardId).updateWorldExperienceRewardDefinitionRequest(updateWorldExperienceRewardDefinitionRequest).execute();
 
 Edit a reward: name, description, image, amount, per-player daily cap, on/off. Key and kind never change.
 
@@ -756,8 +790,11 @@ public class Example {
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String rewardId = "rewardId_example"; // String | 
+    UpdateWorldExperienceRewardDefinitionRequest updateWorldExperienceRewardDefinitionRequest = new UpdateWorldExperienceRewardDefinitionRequest(); // UpdateWorldExperienceRewardDefinitionRequest | 
     try {
-      CreateWorldExperienceRewardDefinitionResponse result = apiInstance.updateWorldExperienceRewardDefinition(experienceId, rewardId);
+      CreateWorldExperienceRewardDefinitionResponse result = apiInstance.updateWorldExperienceRewardDefinition(experienceId, rewardId)
+            .updateWorldExperienceRewardDefinitionRequest(updateWorldExperienceRewardDefinitionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#updateWorldExperienceRewardDefinition");
@@ -776,6 +813,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **rewardId** | **String**|  |
+ **updateWorldExperienceRewardDefinitionRequest** | **UpdateWorldExperienceRewardDefinitionRequest**|  | [optional]
 
 ### Return type
 
@@ -787,7 +825,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -803,7 +841,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceRewardPool"></a>
 # **updateWorldExperienceRewardPool**
-> UpdateWorldExperienceRewardPoolResponse updateWorldExperienceRewardPool(experienceId)
+> UpdateWorldExperienceRewardPoolResponse updateWorldExperienceRewardPool(experienceId).updateWorldExperienceRewardPoolRequest(updateWorldExperienceRewardPoolRequest).execute();
 
 Set the pool&#39;s daily caps: total value per day, value and grant count per player per day.
 
@@ -828,8 +866,11 @@ public class Example {
 
     WorldsRewardsApi apiInstance = new WorldsRewardsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    UpdateWorldExperienceRewardPoolRequest updateWorldExperienceRewardPoolRequest = new UpdateWorldExperienceRewardPoolRequest(); // UpdateWorldExperienceRewardPoolRequest | 
     try {
-      UpdateWorldExperienceRewardPoolResponse result = apiInstance.updateWorldExperienceRewardPool(experienceId);
+      UpdateWorldExperienceRewardPoolResponse result = apiInstance.updateWorldExperienceRewardPool(experienceId)
+            .updateWorldExperienceRewardPoolRequest(updateWorldExperienceRewardPoolRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsRewardsApi#updateWorldExperienceRewardPool");
@@ -847,6 +888,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **updateWorldExperienceRewardPoolRequest** | **UpdateWorldExperienceRewardPoolRequest**|  | [optional]
 
 ### Return type
 
@@ -858,7 +900,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

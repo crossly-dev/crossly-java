@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceBadge"></a>
 # **createWorldExperienceBadge**
-> CreateWorldExperienceBadgeResponse createWorldExperienceBadge(experienceId)
+> CreateWorldExperienceBadgeResponse createWorldExperienceBadge(experienceId).createWorldExperienceBadgeRequest(createWorldExperienceBadgeRequest).execute();
 
 Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
 
@@ -40,8 +40,11 @@ public class Example {
 
     WorldsBadgesApi apiInstance = new WorldsBadgesApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest = new CreateWorldExperienceBadgeRequest(); // CreateWorldExperienceBadgeRequest | 
     try {
-      CreateWorldExperienceBadgeResponse result = apiInstance.createWorldExperienceBadge(experienceId);
+      CreateWorldExperienceBadgeResponse result = apiInstance.createWorldExperienceBadge(experienceId)
+            .createWorldExperienceBadgeRequest(createWorldExperienceBadgeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsBadgesApi#createWorldExperienceBadge");
@@ -59,6 +62,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceBadgeRequest** | **CreateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -70,7 +74,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -86,7 +90,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldBadgeMine"></a>
 # **getWorldBadgeMine**
-> GetWorldBadgeMineResponse getWorldBadgeMine()
+> GetWorldBadgeMineResponse getWorldBadgeMine().execute();
 
 Every game badge you hold, newest first, and whether your person page shows them.
 
@@ -111,7 +115,8 @@ public class Example {
 
     WorldsBadgesApi apiInstance = new WorldsBadgesApi(defaultClient);
     try {
-      GetWorldBadgeMineResponse result = apiInstance.getWorldBadgeMine();
+      GetWorldBadgeMineResponse result = apiInstance.getWorldBadgeMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsBadgesApi#getWorldBadgeMine");
@@ -153,7 +158,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldExperienceBadge"></a>
 # **getWorldExperienceBadge**
-> GetWorldExperienceBadgeResponse getWorldExperienceBadge(experienceId)
+> GetWorldExperienceBadgeResponse getWorldExperienceBadge(experienceId).execute();
 
 A game&#39;s badges, oldest first: name, description, icon and its review state, on/off, how many players hold each; plus the player count (the rarity denominator) and the limits. Scripts award them with BadgeService.AwardBadge(player, badgeId).
 
@@ -179,7 +184,8 @@ public class Example {
     WorldsBadgesApi apiInstance = new WorldsBadgesApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceBadgeResponse result = apiInstance.getWorldExperienceBadge(experienceId);
+      GetWorldExperienceBadgeResponse result = apiInstance.getWorldExperienceBadge(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsBadgesApi#getWorldExperienceBadge");
@@ -224,7 +230,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldGameBadge"></a>
 # **getWorldGameBadge**
-> GetWorldGameBadgeResponse getWorldGameBadge(game)
+> GetWorldGameBadgeResponse getWorldGameBadge(game).execute();
 
 A Crossly Carnival game&#39;s badges as players see them: name, description, approved icon, how many hold it, rarity (% of the game&#39;s players) and, for you, when you earned it. :game is a Worlds experience id or key.
 
@@ -250,7 +256,8 @@ public class Example {
     WorldsBadgesApi apiInstance = new WorldsBadgesApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      GetWorldGameBadgeResponse result = apiInstance.getWorldGameBadge(game);
+      GetWorldGameBadgeResponse result = apiInstance.getWorldGameBadge(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsBadgesApi#getWorldGameBadge");
@@ -295,7 +302,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlayerBadge"></a>
 # **getWorldPlayerBadge**
-> GetWorldPlayerBadgeResponse getWorldPlayerBadge(username)
+> GetWorldPlayerBadgeResponse getWorldPlayerBadge(username).execute();
 
 The game badges a person shows on their person page (only when they switched it on; Mature and non-public games never appear).
 
@@ -321,7 +328,8 @@ public class Example {
     WorldsBadgesApi apiInstance = new WorldsBadgesApi(defaultClient);
     String username = "username_example"; // String | 
     try {
-      GetWorldPlayerBadgeResponse result = apiInstance.getWorldPlayerBadge(username);
+      GetWorldPlayerBadgeResponse result = apiInstance.getWorldPlayerBadge(username)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsBadgesApi#getWorldPlayerBadge");
@@ -366,7 +374,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldBadgeProfile"></a>
 # **updateWorldBadgeProfile**
-> UpdateWorldBadgeProfileResponse updateWorldBadgeProfile()
+> UpdateWorldBadgeProfileResponse updateWorldBadgeProfile().updateWorldBadgeProfileRequest(updateWorldBadgeProfileRequest).execute();
 
 Show (or hide) the game badges you hold on your person page. Off by default.
 
@@ -390,8 +398,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldsBadgesApi apiInstance = new WorldsBadgesApi(defaultClient);
+    UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest = new UpdateWorldBadgeProfileRequest(); // UpdateWorldBadgeProfileRequest | 
     try {
-      UpdateWorldBadgeProfileResponse result = apiInstance.updateWorldBadgeProfile();
+      UpdateWorldBadgeProfileResponse result = apiInstance.updateWorldBadgeProfile()
+            .updateWorldBadgeProfileRequest(updateWorldBadgeProfileRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsBadgesApi#updateWorldBadgeProfile");
@@ -405,7 +416,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldBadgeProfileRequest** | **UpdateWorldBadgeProfileRequest**|  | [optional]
 
 ### Return type
 
@@ -417,7 +431,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -433,7 +447,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldExperienceBadge"></a>
 # **updateWorldExperienceBadge**
-> CreateWorldExperienceBadgeResponse updateWorldExperienceBadge(experienceId, badgeId)
+> CreateWorldExperienceBadgeResponse updateWorldExperienceBadge(experienceId, badgeId).updateWorldExperienceBadgeRequest(updateWorldExperienceBadgeRequest).execute();
 
 Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
 
@@ -459,8 +473,11 @@ public class Example {
     WorldsBadgesApi apiInstance = new WorldsBadgesApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String badgeId = "badgeId_example"; // String | 
+    UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest = new UpdateWorldExperienceBadgeRequest(); // UpdateWorldExperienceBadgeRequest | 
     try {
-      CreateWorldExperienceBadgeResponse result = apiInstance.updateWorldExperienceBadge(experienceId, badgeId);
+      CreateWorldExperienceBadgeResponse result = apiInstance.updateWorldExperienceBadge(experienceId, badgeId)
+            .updateWorldExperienceBadgeRequest(updateWorldExperienceBadgeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsBadgesApi#updateWorldExperienceBadge");
@@ -479,6 +496,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **badgeId** | **String**|  |
+ **updateWorldExperienceBadgeRequest** | **UpdateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -490,7 +508,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

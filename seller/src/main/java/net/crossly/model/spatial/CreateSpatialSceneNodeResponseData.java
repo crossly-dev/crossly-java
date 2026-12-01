@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateSpatialSceneNodeResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateSpatialSceneNodeResponseData {
   public static final String SERIALIZED_NAME_TRANSFORM = "transform";
   @SerializedName(SERIALIZED_NAME_TRANSFORM)
@@ -57,13 +57,13 @@ public class CreateSpatialSceneNodeResponseData {
   @SerializedName(SERIALIZED_NAME_SORT)
   private BigDecimal sort;
 
-  public static final String SERIALIZED_NAME_SCENE_ID = "sceneId";
-  @SerializedName(SERIALIZED_NAME_SCENE_ID)
-  private String sceneId;
-
   public static final String SERIALIZED_NAME_PARENT_ID = "parentId";
   @SerializedName(SERIALIZED_NAME_PARENT_ID)
   private String parentId;
+
+  public static final String SERIALIZED_NAME_SCENE_ID = "sceneId";
+  @SerializedName(SERIALIZED_NAME_SCENE_ID)
+  private String sceneId;
 
   public static final String SERIALIZED_NAME_UNIT_KEY = "unitKey";
   @SerializedName(SERIALIZED_NAME_UNIT_KEY)
@@ -214,29 +214,6 @@ public class CreateSpatialSceneNodeResponseData {
   }
 
 
-  public CreateSpatialSceneNodeResponseData sceneId(String sceneId) {
-    
-    this.sceneId = sceneId;
-    return this;
-  }
-
-   /**
-   * Get sceneId
-   * @return sceneId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getSceneId() {
-    return sceneId;
-  }
-
-
-  public void setSceneId(String sceneId) {
-    this.sceneId = sceneId;
-  }
-
-
   public CreateSpatialSceneNodeResponseData parentId(String parentId) {
     
     this.parentId = parentId;
@@ -257,6 +234,29 @@ public class CreateSpatialSceneNodeResponseData {
 
   public void setParentId(String parentId) {
     this.parentId = parentId;
+  }
+
+
+  public CreateSpatialSceneNodeResponseData sceneId(String sceneId) {
+    
+    this.sceneId = sceneId;
+    return this;
+  }
+
+   /**
+   * Get sceneId
+   * @return sceneId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSceneId() {
+    return sceneId;
+  }
+
+
+  public void setSceneId(String sceneId) {
+    this.sceneId = sceneId;
   }
 
 
@@ -321,8 +321,8 @@ public class CreateSpatialSceneNodeResponseData {
         Objects.equals(this.updatedAt, createSpatialSceneNodeResponseData.updatedAt) &&
         Objects.equals(this.label, createSpatialSceneNodeResponseData.label) &&
         Objects.equals(this.sort, createSpatialSceneNodeResponseData.sort) &&
-        Objects.equals(this.sceneId, createSpatialSceneNodeResponseData.sceneId) &&
         Objects.equals(this.parentId, createSpatialSceneNodeResponseData.parentId) &&
+        Objects.equals(this.sceneId, createSpatialSceneNodeResponseData.sceneId) &&
         Objects.equals(this.unitKey, createSpatialSceneNodeResponseData.unitKey) &&
         Objects.equals(this.segment, createSpatialSceneNodeResponseData.segment);
   }
@@ -333,7 +333,7 @@ public class CreateSpatialSceneNodeResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(transform, id, createdAt, updatedAt, label, sort, sceneId, parentId, unitKey, segment);
+    return Objects.hash(transform, id, createdAt, updatedAt, label, sort, parentId, sceneId, unitKey, segment);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -353,8 +353,8 @@ public class CreateSpatialSceneNodeResponseData {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
     sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
-    sb.append("    sceneId: ").append(toIndentedString(sceneId)).append("\n");
     sb.append("    parentId: ").append(toIndentedString(parentId)).append("\n");
+    sb.append("    sceneId: ").append(toIndentedString(sceneId)).append("\n");
     sb.append("    unitKey: ").append(toIndentedString(unitKey)).append("\n");
     sb.append("    segment: ").append(toIndentedString(segment)).append("\n");
     sb.append("}");

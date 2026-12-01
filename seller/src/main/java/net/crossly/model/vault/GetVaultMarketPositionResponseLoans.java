@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetVaultMarketPositionResponseLoans
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetVaultMarketPositionResponseLoans {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -39,6 +39,10 @@ public class GetVaultMarketPositionResponseLoans {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
+
+  public static final String SERIALIZED_NAME_APR_BPS = "aprBps";
+  @SerializedName(SERIALIZED_NAME_APR_BPS)
+  private BigDecimal aprBps;
 
   public static final String SERIALIZED_NAME_CLOSED_AT = "closedAt";
   @SerializedName(SERIALIZED_NAME_CLOSED_AT)
@@ -75,10 +79,6 @@ public class GetVaultMarketPositionResponseLoans {
   public static final String SERIALIZED_NAME_LENDER_USER_ID = "lenderUserId";
   @SerializedName(SERIALIZED_NAME_LENDER_USER_ID)
   private String lenderUserId;
-
-  public static final String SERIALIZED_NAME_APR_BPS = "aprBps";
-  @SerializedName(SERIALIZED_NAME_APR_BPS)
-  private BigDecimal aprBps;
 
   public static final String SERIALIZED_NAME_MARK_CENTS_AT_OPEN = "markCentsAtOpen";
   @SerializedName(SERIALIZED_NAME_MARK_CENTS_AT_OPEN)
@@ -154,6 +154,29 @@ public class GetVaultMarketPositionResponseLoans {
 
   public void setStatus(String status) {
     this.status = status;
+  }
+
+
+  public GetVaultMarketPositionResponseLoans aprBps(BigDecimal aprBps) {
+    
+    this.aprBps = aprBps;
+    return this;
+  }
+
+   /**
+   * Get aprBps
+   * @return aprBps
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getAprBps() {
+    return aprBps;
+  }
+
+
+  public void setAprBps(BigDecimal aprBps) {
+    this.aprBps = aprBps;
   }
 
 
@@ -364,29 +387,6 @@ public class GetVaultMarketPositionResponseLoans {
   }
 
 
-  public GetVaultMarketPositionResponseLoans aprBps(BigDecimal aprBps) {
-    
-    this.aprBps = aprBps;
-    return this;
-  }
-
-   /**
-   * Get aprBps
-   * @return aprBps
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal getAprBps() {
-    return aprBps;
-  }
-
-
-  public void setAprBps(BigDecimal aprBps) {
-    this.aprBps = aprBps;
-  }
-
-
   public GetVaultMarketPositionResponseLoans markCentsAtOpen(BigDecimal markCentsAtOpen) {
     
     this.markCentsAtOpen = markCentsAtOpen;
@@ -559,6 +559,7 @@ public class GetVaultMarketPositionResponseLoans {
     GetVaultMarketPositionResponseLoans getVaultMarketPositionResponseLoans = (GetVaultMarketPositionResponseLoans) o;
     return Objects.equals(this.id, getVaultMarketPositionResponseLoans.id) &&
         Objects.equals(this.status, getVaultMarketPositionResponseLoans.status) &&
+        Objects.equals(this.aprBps, getVaultMarketPositionResponseLoans.aprBps) &&
         Objects.equals(this.closedAt, getVaultMarketPositionResponseLoans.closedAt) &&
         Objects.equals(this.openedAt, getVaultMarketPositionResponseLoans.openedAt) &&
         Objects.equals(this.vaultItemId, getVaultMarketPositionResponseLoans.vaultItemId) &&
@@ -568,7 +569,6 @@ public class GetVaultMarketPositionResponseLoans {
         Objects.equals(this.feesPaidCents, getVaultMarketPositionResponseLoans.feesPaidCents) &&
         Objects.equals(this.latePenaltyPaidCents, getVaultMarketPositionResponseLoans.latePenaltyPaidCents) &&
         Objects.equals(this.lenderUserId, getVaultMarketPositionResponseLoans.lenderUserId) &&
-        Objects.equals(this.aprBps, getVaultMarketPositionResponseLoans.aprBps) &&
         Objects.equals(this.markCentsAtOpen, getVaultMarketPositionResponseLoans.markCentsAtOpen) &&
         Objects.equals(this.feesAccruedCents, getVaultMarketPositionResponseLoans.feesAccruedCents) &&
         Objects.equals(this.lenderStorageCents, getVaultMarketPositionResponseLoans.lenderStorageCents) &&
@@ -584,7 +584,7 @@ public class GetVaultMarketPositionResponseLoans {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, closedAt, openedAt, vaultItemId, holderAccountId, positionId, bookKey, feesPaidCents, latePenaltyPaidCents, lenderUserId, aprBps, markCentsAtOpen, feesAccruedCents, lenderStorageCents, recalledAt, recallDueAt, returnedVaultItemId, latePenaltyAccruedCents);
+    return Objects.hash(id, status, aprBps, closedAt, openedAt, vaultItemId, holderAccountId, positionId, bookKey, feesPaidCents, latePenaltyPaidCents, lenderUserId, markCentsAtOpen, feesAccruedCents, lenderStorageCents, recalledAt, recallDueAt, returnedVaultItemId, latePenaltyAccruedCents);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -600,6 +600,7 @@ public class GetVaultMarketPositionResponseLoans {
     sb.append("class GetVaultMarketPositionResponseLoans {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    aprBps: ").append(toIndentedString(aprBps)).append("\n");
     sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");
     sb.append("    openedAt: ").append(toIndentedString(openedAt)).append("\n");
     sb.append("    vaultItemId: ").append(toIndentedString(vaultItemId)).append("\n");
@@ -609,7 +610,6 @@ public class GetVaultMarketPositionResponseLoans {
     sb.append("    feesPaidCents: ").append(toIndentedString(feesPaidCents)).append("\n");
     sb.append("    latePenaltyPaidCents: ").append(toIndentedString(latePenaltyPaidCents)).append("\n");
     sb.append("    lenderUserId: ").append(toIndentedString(lenderUserId)).append("\n");
-    sb.append("    aprBps: ").append(toIndentedString(aprBps)).append("\n");
     sb.append("    markCentsAtOpen: ").append(toIndentedString(markCentsAtOpen)).append("\n");
     sb.append("    feesAccruedCents: ").append(toIndentedString(feesAccruedCents)).append("\n");
     sb.append("    lenderStorageCents: ").append(toIndentedString(lenderStorageCents)).append("\n");

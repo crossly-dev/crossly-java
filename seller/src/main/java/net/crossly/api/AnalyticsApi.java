@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,19 +28,30 @@ import java.io.IOException;
 
 
 import net.crossly.model.common.AnalyticExperimentResponse;
-import net.crossly.model.common.DeleteStoryResponse;
+import java.math.BigDecimal;
+import net.crossly.model.analytic.CreateAnalyticExperimentDeclareRequest;
+import net.crossly.model.analytic.CreateAnalyticExperimentRequest;
+import net.crossly.model.analytic.CreateAnalyticGoalResponse;
+import net.crossly.model.story.DeleteStoryResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.analytic.GetAnalyticAutomationByWorkflowIdResponse;
+import net.crossly.model.analytic.GetAnalyticAutomationResponse;
+import net.crossly.model.analytic.GetAnalyticBenchmarkResponse;
+import net.crossly.model.analytic.GetAnalyticBenchmarkSharingResponse;
 import net.crossly.model.analytic.GetAnalyticBookkeepingResponse;
 import net.crossly.model.analytic.GetAnalyticByPlatformResponse;
 import net.crossly.model.analytic.GetAnalyticCompareResponse;
 import net.crossly.model.analytic.GetAnalyticDashboardResponse;
 import net.crossly.model.analytic.GetAnalyticExperimentByIdResponse;
 import net.crossly.model.analytic.GetAnalyticExperimentResponse;
+import net.crossly.model.analytic.GetAnalyticGoalProgressResponse;
+import net.crossly.model.analytic.GetAnalyticGoalResponse;
 import net.crossly.model.analytic.GetAnalyticInventoryResponse;
 import net.crossly.model.analytic.GetAnalyticItemByListingIdResponse;
 import net.crossly.model.analytic.GetAnalyticItemResponse;
 import net.crossly.model.analytic.GetAnalyticMarketplaceByPlatformResponse;
 import net.crossly.model.analytic.GetAnalyticMarketplaceResponse;
+import net.crossly.model.analytic.GetAnalyticOfferResponse;
 import net.crossly.model.analytic.GetAnalyticOverviewResponse;
 import net.crossly.model.analytic.GetAnalyticPerformanceResponse;
 import net.crossly.model.analytic.GetAnalyticProgramResponse;
@@ -51,6 +62,8 @@ import net.crossly.model.analytic.GetAnalyticTimeseryResponse;
 import net.crossly.model.analytic.GetAnalyticTodayResponse;
 import net.crossly.model.common.ListInsightByPlatformResponse;
 import org.threeten.bp.LocalDate;
+import net.crossly.model.analytic.UpdateAnalyticBenchmarkSharingRequest;
+import net.crossly.model.analytic.UpdateAnalyticExperimentRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -95,24 +108,7 @@ public class AnalyticsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createAnalyticExperiment
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAnalyticExperimentCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAnalyticExperimentCall(CreateAnalyticExperimentRequest createAnalyticExperimentRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -127,7 +123,7 @@ public class AnalyticsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAnalyticExperimentRequest;
 
         // create path and map variables
         String localVarPath = "/v1/analytics/experiments";
@@ -147,7 +143,7 @@ public class AnalyticsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -159,90 +155,130 @@ public class AnalyticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAnalyticExperimentValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAnalyticExperimentValidateBeforeCall(CreateAnalyticExperimentRequest createAnalyticExperimentRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAnalyticExperimentRequest' is set
+        if (createAnalyticExperimentRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAnalyticExperimentRequest' when calling createAnalyticExperiment(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAnalyticExperimentCall(_callback);
+        okhttp3.Call localVarCall = createAnalyticExperimentCall(createAnalyticExperimentRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
-     * 
-     * @return AnalyticExperimentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public AnalyticExperimentResponse createAnalyticExperiment() throws ApiException {
-        ApiResponse<AnalyticExperimentResponse> localVarResp = createAnalyticExperimentWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
-     * 
-     * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<AnalyticExperimentResponse> createAnalyticExperimentWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAnalyticExperimentValidateBeforeCall(null);
+    private ApiResponse<AnalyticExperimentResponse> createAnalyticExperimentWithHttpInfo(CreateAnalyticExperimentRequest createAnalyticExperimentRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAnalyticExperimentValidateBeforeCall(createAnalyticExperimentRequest, null);
         Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAnalyticExperimentAsync(final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+    private okhttp3.Call createAnalyticExperimentAsync(CreateAnalyticExperimentRequest createAnalyticExperimentRequest, final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAnalyticExperimentValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAnalyticExperimentValidateBeforeCall(createAnalyticExperimentRequest, _callback);
         Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAnalyticExperimentRequest {
+        private final CreateAnalyticExperimentRequest createAnalyticExperimentRequest;
+
+        private APIcreateAnalyticExperimentRequest(CreateAnalyticExperimentRequest createAnalyticExperimentRequest) {
+            this.createAnalyticExperimentRequest = createAnalyticExperimentRequest;
+        }
+
+        /**
+         * Build call for createAnalyticExperiment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAnalyticExperimentCall(createAnalyticExperimentRequest, _callback);
+        }
+
+        /**
+         * Execute createAnalyticExperiment request
+         * @return AnalyticExperimentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AnalyticExperimentResponse execute() throws ApiException {
+            ApiResponse<AnalyticExperimentResponse> localVarResp = createAnalyticExperimentWithHttpInfo(createAnalyticExperimentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAnalyticExperiment request with HTTP info returned
+         * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AnalyticExperimentResponse> executeWithHttpInfo() throws ApiException {
+            return createAnalyticExperimentWithHttpInfo(createAnalyticExperimentRequest);
+        }
+
+        /**
+         * Execute createAnalyticExperiment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+            return createAnalyticExperimentAsync(createAnalyticExperimentRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAnalyticExperimentDeclare
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
+     * 
+     * @param createAnalyticExperimentRequest  (required)
+     * @return APIcreateAnalyticExperimentRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -255,7 +291,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAnalyticExperimentDeclareCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateAnalyticExperimentRequest createAnalyticExperiment(CreateAnalyticExperimentRequest createAnalyticExperimentRequest) {
+        return new APIcreateAnalyticExperimentRequest(createAnalyticExperimentRequest);
+    }
+    private okhttp3.Call createAnalyticExperimentDeclareCall(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -270,7 +309,7 @@ public class AnalyticsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAnalyticExperimentDeclareRequest;
 
         // create path and map variables
         String localVarPath = "/v1/analytics/experiments/{id}/declare"
@@ -291,7 +330,7 @@ public class AnalyticsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -303,98 +342,138 @@ public class AnalyticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAnalyticExperimentDeclareValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAnalyticExperimentDeclareValidateBeforeCall(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createAnalyticExperimentDeclare(Async)");
         }
         
+        // verify the required parameter 'createAnalyticExperimentDeclareRequest' is set
+        if (createAnalyticExperimentDeclareRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAnalyticExperimentDeclareRequest' when calling createAnalyticExperimentDeclare(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createAnalyticExperimentDeclareCall(id, _callback);
+        okhttp3.Call localVarCall = createAnalyticExperimentDeclareCall(id, createAnalyticExperimentDeclareRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return AnalyticExperimentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public AnalyticExperimentResponse createAnalyticExperimentDeclare(String id) throws ApiException {
-        ApiResponse<AnalyticExperimentResponse> localVarResp = createAnalyticExperimentDeclareWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<AnalyticExperimentResponse> createAnalyticExperimentDeclareWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createAnalyticExperimentDeclareValidateBeforeCall(id, null);
+    private ApiResponse<AnalyticExperimentResponse> createAnalyticExperimentDeclareWithHttpInfo(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAnalyticExperimentDeclareValidateBeforeCall(id, createAnalyticExperimentDeclareRequest, null);
         Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment. (asynchronously)
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAnalyticExperimentDeclareAsync(String id, final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+    private okhttp3.Call createAnalyticExperimentDeclareAsync(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest, final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAnalyticExperimentDeclareValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createAnalyticExperimentDeclareValidateBeforeCall(id, createAnalyticExperimentDeclareRequest, _callback);
         Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAnalyticExperimentDeclareRequest {
+        private final String id;
+        private final CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest;
+
+        private APIcreateAnalyticExperimentDeclareRequest(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest) {
+            this.id = id;
+            this.createAnalyticExperimentDeclareRequest = createAnalyticExperimentDeclareRequest;
+        }
+
+        /**
+         * Build call for createAnalyticExperimentDeclare
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAnalyticExperimentDeclareCall(id, createAnalyticExperimentDeclareRequest, _callback);
+        }
+
+        /**
+         * Execute createAnalyticExperimentDeclare request
+         * @return AnalyticExperimentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AnalyticExperimentResponse execute() throws ApiException {
+            ApiResponse<AnalyticExperimentResponse> localVarResp = createAnalyticExperimentDeclareWithHttpInfo(id, createAnalyticExperimentDeclareRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAnalyticExperimentDeclare request with HTTP info returned
+         * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AnalyticExperimentResponse> executeWithHttpInfo() throws ApiException {
+            return createAnalyticExperimentDeclareWithHttpInfo(id, createAnalyticExperimentDeclareRequest);
+        }
+
+        /**
+         * Execute createAnalyticExperimentDeclare request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+            return createAnalyticExperimentDeclareAsync(id, createAnalyticExperimentDeclareRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAnalyticExperimentStop
+     * Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
+     * 
      * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createAnalyticExperimentDeclareRequest  (required)
+     * @return APIcreateAnalyticExperimentDeclareRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -407,7 +486,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAnalyticExperimentStopCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclare(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest) {
+        return new APIcreateAnalyticExperimentDeclareRequest(id, createAnalyticExperimentDeclareRequest);
+    }
+    private okhttp3.Call createAnalyticExperimentStopCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -468,85 +550,117 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Stop an experiment: no more data is counted after now.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return AnalyticExperimentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public AnalyticExperimentResponse createAnalyticExperimentStop(String id) throws ApiException {
-        ApiResponse<AnalyticExperimentResponse> localVarResp = createAnalyticExperimentStopWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stop an experiment: no more data is counted after now.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<AnalyticExperimentResponse> createAnalyticExperimentStopWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<AnalyticExperimentResponse> createAnalyticExperimentStopWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createAnalyticExperimentStopValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stop an experiment: no more data is counted after now. (asynchronously)
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAnalyticExperimentStopAsync(String id, final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+    private okhttp3.Call createAnalyticExperimentStopAsync(String id, final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAnalyticExperimentStopValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAnalyticExperimentStopRequest {
+        private final String id;
+
+        private APIcreateAnalyticExperimentStopRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createAnalyticExperimentStop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAnalyticExperimentStopCall(id, _callback);
+        }
+
+        /**
+         * Execute createAnalyticExperimentStop request
+         * @return AnalyticExperimentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AnalyticExperimentResponse execute() throws ApiException {
+            ApiResponse<AnalyticExperimentResponse> localVarResp = createAnalyticExperimentStopWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAnalyticExperimentStop request with HTTP info returned
+         * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AnalyticExperimentResponse> executeWithHttpInfo() throws ApiException {
+            return createAnalyticExperimentStopWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createAnalyticExperimentStop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+            return createAnalyticExperimentStopAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteAnalyticExperiment
+     * Stop an experiment: no more data is counted after now.
+     * 
      * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateAnalyticExperimentStopRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -559,7 +673,188 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteAnalyticExperimentCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateAnalyticExperimentStopRequest createAnalyticExperimentStop(String id) {
+        return new APIcreateAnalyticExperimentStopRequest(id);
+    }
+    private okhttp3.Call createAnalyticGoalCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/goals";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAnalyticGoalValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createAnalyticGoalCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAnalyticGoalResponse> createAnalyticGoalWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createAnalyticGoalValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<CreateAnalyticGoalResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAnalyticGoalAsync(final ApiCallback<CreateAnalyticGoalResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAnalyticGoalValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<CreateAnalyticGoalResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAnalyticGoalRequest {
+
+        private APIcreateAnalyticGoalRequest() {
+        }
+
+        /**
+         * Build call for createAnalyticGoal
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAnalyticGoalCall(_callback);
+        }
+
+        /**
+         * Execute createAnalyticGoal request
+         * @return CreateAnalyticGoalResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAnalyticGoalResponse execute() throws ApiException {
+            ApiResponse<CreateAnalyticGoalResponse> localVarResp = createAnalyticGoalWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAnalyticGoal request with HTTP info returned
+         * @return ApiResponse&lt;CreateAnalyticGoalResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAnalyticGoalResponse> executeWithHttpInfo() throws ApiException {
+            return createAnalyticGoalWithHttpInfo();
+        }
+
+        /**
+         * Execute createAnalyticGoal request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAnalyticGoalResponse> _callback) throws ApiException {
+            return createAnalyticGoalAsync(_callback);
+        }
+    }
+
+    /**
+     * Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+     * 
+     * @return APIcreateAnalyticGoalRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateAnalyticGoalRequest createAnalyticGoal() {
+        return new APIcreateAnalyticGoalRequest();
+    }
+    private okhttp3.Call deleteAnalyticExperimentCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -620,84 +915,117 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Delete an experiment. The listings are untouched.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return DeleteStoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteStoryResponse deleteAnalyticExperiment(String id) throws ApiException {
-        ApiResponse<DeleteStoryResponse> localVarResp = deleteAnalyticExperimentWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete an experiment. The listings are untouched.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return ApiResponse&lt;DeleteStoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteStoryResponse> deleteAnalyticExperimentWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteStoryResponse> deleteAnalyticExperimentWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteAnalyticExperimentValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete an experiment. The listings are untouched. (asynchronously)
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteAnalyticExperimentAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteAnalyticExperimentAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteAnalyticExperimentValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteAnalyticExperimentRequest {
+        private final String id;
+
+        private APIdeleteAnalyticExperimentRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteAnalyticExperiment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAnalyticExperimentCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteAnalyticExperiment request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteAnalyticExperimentWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAnalyticExperiment request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAnalyticExperimentWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteAnalyticExperiment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteAnalyticExperimentAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticBookkeeping
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete an experiment. The listings are untouched.
+     * 
+     * @param id The experiment id (a uuid; any other id is a 404). (required)
+     * @return APIdeleteAnalyticExperimentRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -710,7 +1038,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticBookkeepingCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteAnalyticExperimentRequest deleteAnalyticExperiment(String id) {
+        return new APIdeleteAnalyticExperimentRequest(id);
+    }
+    private okhttp3.Call deleteAnalyticGoalCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -728,7 +1059,194 @@ public class AnalyticsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/analytics/bookkeeping";
+        String localVarPath = "/v1/analytics/goals/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteAnalyticGoalValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteAnalyticGoal(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteAnalyticGoalCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteStoryResponse> deleteAnalyticGoalWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteAnalyticGoalValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteAnalyticGoalAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteAnalyticGoalValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteAnalyticGoalRequest {
+        private final String id;
+
+        private APIdeleteAnalyticGoalRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteAnalyticGoal
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAnalyticGoalCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteAnalyticGoal request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteAnalyticGoalWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAnalyticGoal request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAnalyticGoalWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteAnalyticGoal request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteAnalyticGoalAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete a goal.
+     * 
+     * @param id The goal id (a uuid; any other id is a 404). (required)
+     * @return APIdeleteAnalyticGoalRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteAnalyticGoalRequest deleteAnalyticGoal(String id) {
+        return new APIdeleteAnalyticGoalRequest(id);
+    }
+    private okhttp3.Call getAnalyticAutomationCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/automation";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -757,41 +1275,122 @@ public class AnalyticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAnalyticBookkeepingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAnalyticAutomationValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getAnalyticBookkeepingCall(_callback);
+        okhttp3.Call localVarCall = getAnalyticAutomationCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Monthly P&amp;L + per-platform breakdown for a calendar year.
-     * 
-     * @return GetAnalyticBookkeepingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticBookkeepingResponse getAnalyticBookkeeping() throws ApiException {
-        ApiResponse<GetAnalyticBookkeepingResponse> localVarResp = getAnalyticBookkeepingWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<GetAnalyticAutomationResponse> getAnalyticAutomationWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticAutomationValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAnalyticAutomationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAnalyticAutomationAsync(final ApiCallback<GetAnalyticAutomationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnalyticAutomationValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticAutomationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAnalyticAutomationRequest {
+
+        private APIgetAnalyticAutomationRequest() {
+        }
+
+        /**
+         * Build call for getAnalyticAutomation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticAutomationCall(_callback);
+        }
+
+        /**
+         * Execute getAnalyticAutomation request
+         * @return GetAnalyticAutomationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticAutomationResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticAutomationResponse> localVarResp = getAnalyticAutomationWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticAutomation request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticAutomationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticAutomationResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticAutomationWithHttpInfo();
+        }
+
+        /**
+         * Execute getAnalyticAutomation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticAutomationResponse> _callback) throws ApiException {
+            return getAnalyticAutomationAsync(_callback);
+        }
     }
 
     /**
-     * Monthly P&amp;L + per-platform breakdown for a calendar year.
+     * Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
      * 
-     * @return ApiResponse&lt;GetAnalyticBookkeepingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @return APIgetAnalyticAutomationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -804,44 +1403,730 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<GetAnalyticBookkeepingResponse> getAnalyticBookkeepingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getAnalyticBookkeepingValidateBeforeCall(null);
+    public APIgetAnalyticAutomationRequest getAnalyticAutomation() {
+        return new APIgetAnalyticAutomationRequest();
+    }
+    private okhttp3.Call getAnalyticAutomationByWorkflowIdCall(String workflowId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/automation/{workflowId}"
+            .replaceAll("\\{" + "workflowId" + "\\}", localVarApiClient.escapeString(workflowId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnalyticAutomationByWorkflowIdValidateBeforeCall(String workflowId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'workflowId' is set
+        if (workflowId == null) {
+            throw new ApiException("Missing the required parameter 'workflowId' when calling getAnalyticAutomationByWorkflowId(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getAnalyticAutomationByWorkflowIdCall(workflowId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticAutomationByWorkflowIdResponse> getAnalyticAutomationByWorkflowIdWithHttpInfo(String workflowId) throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticAutomationByWorkflowIdValidateBeforeCall(workflowId, null);
+        Type localVarReturnType = new TypeToken<GetAnalyticAutomationByWorkflowIdResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAnalyticAutomationByWorkflowIdAsync(String workflowId, final ApiCallback<GetAnalyticAutomationByWorkflowIdResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnalyticAutomationByWorkflowIdValidateBeforeCall(workflowId, _callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticAutomationByWorkflowIdResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAnalyticAutomationByWorkflowIdRequest {
+        private final String workflowId;
+
+        private APIgetAnalyticAutomationByWorkflowIdRequest(String workflowId) {
+            this.workflowId = workflowId;
+        }
+
+        /**
+         * Build call for getAnalyticAutomationByWorkflowId
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticAutomationByWorkflowIdCall(workflowId, _callback);
+        }
+
+        /**
+         * Execute getAnalyticAutomationByWorkflowId request
+         * @return GetAnalyticAutomationByWorkflowIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticAutomationByWorkflowIdResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticAutomationByWorkflowIdResponse> localVarResp = getAnalyticAutomationByWorkflowIdWithHttpInfo(workflowId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticAutomationByWorkflowId request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticAutomationByWorkflowIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticAutomationByWorkflowIdResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticAutomationByWorkflowIdWithHttpInfo(workflowId);
+        }
+
+        /**
+         * Execute getAnalyticAutomationByWorkflowId request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticAutomationByWorkflowIdResponse> _callback) throws ApiException {
+            return getAnalyticAutomationByWorkflowIdAsync(workflowId, _callback);
+        }
+    }
+
+    /**
+     * One workflow&#39;s automation impact with a daily series.
+     * 
+     * @param workflowId  (required)
+     * @return APIgetAnalyticAutomationByWorkflowIdRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAnalyticAutomationByWorkflowIdRequest getAnalyticAutomationByWorkflowId(String workflowId) {
+        return new APIgetAnalyticAutomationByWorkflowIdRequest(workflowId);
+    }
+    private okhttp3.Call getAnalyticBenchmarkCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/benchmarks";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnalyticBenchmarkValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAnalyticBenchmarkCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticBenchmarkResponse> getAnalyticBenchmarkWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticBenchmarkValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAnalyticBenchmarkResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAnalyticBenchmarkAsync(final ApiCallback<GetAnalyticBenchmarkResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnalyticBenchmarkValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticBenchmarkResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAnalyticBenchmarkRequest {
+
+        private APIgetAnalyticBenchmarkRequest() {
+        }
+
+        /**
+         * Build call for getAnalyticBenchmark
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticBenchmarkCall(_callback);
+        }
+
+        /**
+         * Execute getAnalyticBenchmark request
+         * @return GetAnalyticBenchmarkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticBenchmarkResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticBenchmarkResponse> localVarResp = getAnalyticBenchmarkWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticBenchmark request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticBenchmarkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticBenchmarkResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticBenchmarkWithHttpInfo();
+        }
+
+        /**
+         * Execute getAnalyticBenchmark request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticBenchmarkResponse> _callback) throws ApiException {
+            return getAnalyticBenchmarkAsync(_callback);
+        }
+    }
+
+    /**
+     * How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+     * 
+     * @return APIgetAnalyticBenchmarkRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAnalyticBenchmarkRequest getAnalyticBenchmark() {
+        return new APIgetAnalyticBenchmarkRequest();
+    }
+    private okhttp3.Call getAnalyticBenchmarkSharingCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/benchmarks/sharing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnalyticBenchmarkSharingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAnalyticBenchmarkSharingCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticBenchmarkSharingResponse> getAnalyticBenchmarkSharingWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticBenchmarkSharingValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAnalyticBenchmarkSharingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAnalyticBenchmarkSharingAsync(final ApiCallback<GetAnalyticBenchmarkSharingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnalyticBenchmarkSharingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticBenchmarkSharingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAnalyticBenchmarkSharingRequest {
+
+        private APIgetAnalyticBenchmarkSharingRequest() {
+        }
+
+        /**
+         * Build call for getAnalyticBenchmarkSharing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticBenchmarkSharingCall(_callback);
+        }
+
+        /**
+         * Execute getAnalyticBenchmarkSharing request
+         * @return GetAnalyticBenchmarkSharingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticBenchmarkSharingResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticBenchmarkSharingResponse> localVarResp = getAnalyticBenchmarkSharingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticBenchmarkSharing request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticBenchmarkSharingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticBenchmarkSharingResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticBenchmarkSharingWithHttpInfo();
+        }
+
+        /**
+         * Execute getAnalyticBenchmarkSharing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticBenchmarkSharingResponse> _callback) throws ApiException {
+            return getAnalyticBenchmarkSharingAsync(_callback);
+        }
+    }
+
+    /**
+     * Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+     * 
+     * @return APIgetAnalyticBenchmarkSharingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAnalyticBenchmarkSharingRequest getAnalyticBenchmarkSharing() {
+        return new APIgetAnalyticBenchmarkSharingRequest();
+    }
+    private okhttp3.Call getAnalyticBookkeepingCall(BigDecimal year, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/bookkeeping";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (year != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("year", year));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnalyticBookkeepingValidateBeforeCall(BigDecimal year, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAnalyticBookkeepingCall(year, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticBookkeepingResponse> getAnalyticBookkeepingWithHttpInfo(BigDecimal year) throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticBookkeepingValidateBeforeCall(year, null);
         Type localVarReturnType = new TypeToken<GetAnalyticBookkeepingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Monthly P&amp;L + per-platform breakdown for a calendar year. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticBookkeepingAsync(final ApiCallback<GetAnalyticBookkeepingResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticBookkeepingAsync(BigDecimal year, final ApiCallback<GetAnalyticBookkeepingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAnalyticBookkeepingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getAnalyticBookkeepingValidateBeforeCall(year, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticBookkeepingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticBookkeepingRequest {
+        private BigDecimal year;
+
+        private APIgetAnalyticBookkeepingRequest() {
+        }
+
+        /**
+         * Set year
+         * @param year  (optional)
+         * @return APIgetAnalyticBookkeepingRequest
+         */
+        public APIgetAnalyticBookkeepingRequest year(BigDecimal year) {
+            this.year = year;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticBookkeeping
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticBookkeepingCall(year, _callback);
+        }
+
+        /**
+         * Execute getAnalyticBookkeeping request
+         * @return GetAnalyticBookkeepingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticBookkeepingResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticBookkeepingResponse> localVarResp = getAnalyticBookkeepingWithHttpInfo(year);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticBookkeeping request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticBookkeepingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticBookkeepingResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticBookkeepingWithHttpInfo(year);
+        }
+
+        /**
+         * Execute getAnalyticBookkeeping request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticBookkeepingResponse> _callback) throws ApiException {
+            return getAnalyticBookkeepingAsync(year, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticByPlatform
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Monthly P&amp;L + per-platform breakdown for a calendar year.
+     * 
+     * @return APIgetAnalyticBookkeepingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -854,7 +2139,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticByPlatformCall(Integer days, String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticBookkeepingRequest getAnalyticBookkeeping() {
+        return new APIgetAnalyticBookkeepingRequest();
+    }
+    private okhttp3.Call getAnalyticByPlatformCall(Integer days, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -917,91 +2205,136 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Sales, net sales, fees and net profit by platform for the last N days.
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return GetAnalyticByPlatformResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticByPlatformResponse getAnalyticByPlatform(Integer days, String tz) throws ApiException {
-        ApiResponse<GetAnalyticByPlatformResponse> localVarResp = getAnalyticByPlatformWithHttpInfo(days, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Sales, net sales, fees and net profit by platform for the last N days.
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return ApiResponse&lt;GetAnalyticByPlatformResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticByPlatformResponse> getAnalyticByPlatformWithHttpInfo(Integer days, String tz) throws ApiException {
+    private ApiResponse<GetAnalyticByPlatformResponse> getAnalyticByPlatformWithHttpInfo(Integer days, String tz) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticByPlatformValidateBeforeCall(days, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticByPlatformResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Sales, net sales, fees and net profit by platform for the last N days. (asynchronously)
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticByPlatformAsync(Integer days, String tz, final ApiCallback<GetAnalyticByPlatformResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticByPlatformAsync(Integer days, String tz, final ApiCallback<GetAnalyticByPlatformResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticByPlatformValidateBeforeCall(days, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticByPlatformResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticByPlatformRequest {
+        private Integer days;
+        private String tz;
+
+        private APIgetAnalyticByPlatformRequest() {
+        }
+
+        /**
+         * Set days
+         * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
+         * @return APIgetAnalyticByPlatformRequest
+         */
+        public APIgetAnalyticByPlatformRequest days(Integer days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. (optional)
+         * @return APIgetAnalyticByPlatformRequest
+         */
+        public APIgetAnalyticByPlatformRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticByPlatform
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticByPlatformCall(days, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticByPlatform request
+         * @return GetAnalyticByPlatformResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticByPlatformResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticByPlatformResponse> localVarResp = getAnalyticByPlatformWithHttpInfo(days, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticByPlatform request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticByPlatformResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticByPlatformResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticByPlatformWithHttpInfo(days, tz);
+        }
+
+        /**
+         * Execute getAnalyticByPlatform request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticByPlatformResponse> _callback) throws ApiException {
+            return getAnalyticByPlatformAsync(days, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticCompare
-     * @param ids Comma-separated listing ids, 2 to 4. The first is arm A. (required)
-     * @param align age &#x3D; x is days since first listed (default); calendar &#x3D; x is the date. (optional)
-     * @param platform Restrict engagement to one channel (platform id). (optional)
-     * @param tz IANA time zone. Default UTC. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Sales, net sales, fees and net profit by platform for the last N days.
+     * 
+     * @return APIgetAnalyticByPlatformRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1014,7 +2347,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticCompareCall(String ids, String align, String platform, String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticByPlatformRequest getAnalyticByPlatform() {
+        return new APIgetAnalyticByPlatformRequest();
+    }
+    private okhttp3.Call getAnalyticCompareCall(String ids, String align, String platform, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1090,93 +2426,150 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day.
-     * 
-     * @param ids Comma-separated listing ids, 2 to 4. The first is arm A. (required)
-     * @param align age &#x3D; x is days since first listed (default); calendar &#x3D; x is the date. (optional)
-     * @param platform Restrict engagement to one channel (platform id). (optional)
-     * @param tz IANA time zone. Default UTC. (optional)
-     * @return GetAnalyticCompareResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticCompareResponse getAnalyticCompare(String ids, String align, String platform, String tz) throws ApiException {
-        ApiResponse<GetAnalyticCompareResponse> localVarResp = getAnalyticCompareWithHttpInfo(ids, align, platform, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day.
-     * 
-     * @param ids Comma-separated listing ids, 2 to 4. The first is arm A. (required)
-     * @param align age &#x3D; x is days since first listed (default); calendar &#x3D; x is the date. (optional)
-     * @param platform Restrict engagement to one channel (platform id). (optional)
-     * @param tz IANA time zone. Default UTC. (optional)
-     * @return ApiResponse&lt;GetAnalyticCompareResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticCompareResponse> getAnalyticCompareWithHttpInfo(String ids, String align, String platform, String tz) throws ApiException {
+    private ApiResponse<GetAnalyticCompareResponse> getAnalyticCompareWithHttpInfo(String ids, String align, String platform, String tz) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticCompareValidateBeforeCall(ids, align, platform, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticCompareResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day. (asynchronously)
-     * 
-     * @param ids Comma-separated listing ids, 2 to 4. The first is arm A. (required)
-     * @param align age &#x3D; x is days since first listed (default); calendar &#x3D; x is the date. (optional)
-     * @param platform Restrict engagement to one channel (platform id). (optional)
-     * @param tz IANA time zone. Default UTC. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticCompareAsync(String ids, String align, String platform, String tz, final ApiCallback<GetAnalyticCompareResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticCompareAsync(String ids, String align, String platform, String tz, final ApiCallback<GetAnalyticCompareResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticCompareValidateBeforeCall(ids, align, platform, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticCompareResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticCompareRequest {
+        private final String ids;
+        private String align;
+        private String platform;
+        private String tz;
+
+        private APIgetAnalyticCompareRequest(String ids) {
+            this.ids = ids;
+        }
+
+        /**
+         * Set align
+         * @param align age &#x3D; x is days since first listed (default); calendar &#x3D; x is the date. (optional)
+         * @return APIgetAnalyticCompareRequest
+         */
+        public APIgetAnalyticCompareRequest align(String align) {
+            this.align = align;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform Restrict engagement to one channel (platform id). (optional)
+         * @return APIgetAnalyticCompareRequest
+         */
+        public APIgetAnalyticCompareRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone. Default UTC. (optional)
+         * @return APIgetAnalyticCompareRequest
+         */
+        public APIgetAnalyticCompareRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticCompare
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticCompareCall(ids, align, platform, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticCompare request
+         * @return GetAnalyticCompareResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticCompareResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticCompareResponse> localVarResp = getAnalyticCompareWithHttpInfo(ids, align, platform, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticCompare request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticCompareResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticCompareResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticCompareWithHttpInfo(ids, align, platform, tz);
+        }
+
+        /**
+         * Execute getAnalyticCompare request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticCompareResponse> _callback) throws ApiException {
+            return getAnalyticCompareAsync(ids, align, platform, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticDashboard
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day.
+     * 
+     * @param ids Comma-separated listing ids, 2 to 4. The first is arm A. (required)
+     * @return APIgetAnalyticCompareRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1189,7 +2582,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticDashboardCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticCompareRequest getAnalyticCompare(String ids) {
+        return new APIgetAnalyticCompareRequest(ids);
+    }
+    private okhttp3.Call getAnalyticDashboardCall(String range, String startDate, String endDate, String labels, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1215,6 +2611,26 @@ public class AnalyticsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (range != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("range", range));
+        }
+
+        if (startDate != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("startDate", startDate));
+        }
+
+        if (endDate != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("endDate", endDate));
+        }
+
+        if (labels != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("labels", labels));
+        }
+
+        if (tz != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tz", tz));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1236,92 +2652,177 @@ public class AnalyticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAnalyticDashboardValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAnalyticDashboardValidateBeforeCall(String range, String startDate, String endDate, String labels, String tz, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getAnalyticDashboardCall(_callback);
+        okhttp3.Call localVarCall = getAnalyticDashboardCall(range, startDate, endDate, labels, tz, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Composite dashboard: KPIs + breakdowns + recent activity.
-     * 
-     * @return GetAnalyticDashboardResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticDashboardResponse getAnalyticDashboard() throws ApiException {
-        ApiResponse<GetAnalyticDashboardResponse> localVarResp = getAnalyticDashboardWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Composite dashboard: KPIs + breakdowns + recent activity.
-     * 
-     * @return ApiResponse&lt;GetAnalyticDashboardResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticDashboardResponse> getAnalyticDashboardWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getAnalyticDashboardValidateBeforeCall(null);
+    private ApiResponse<GetAnalyticDashboardResponse> getAnalyticDashboardWithHttpInfo(String range, String startDate, String endDate, String labels, String tz) throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticDashboardValidateBeforeCall(range, startDate, endDate, labels, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticDashboardResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Composite dashboard: KPIs + breakdowns + recent activity. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticDashboardAsync(final ApiCallback<GetAnalyticDashboardResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticDashboardAsync(String range, String startDate, String endDate, String labels, String tz, final ApiCallback<GetAnalyticDashboardResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAnalyticDashboardValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getAnalyticDashboardValidateBeforeCall(range, startDate, endDate, labels, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticDashboardResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticDashboardRequest {
+        private String range;
+        private String startDate;
+        private String endDate;
+        private String labels;
+        private String tz;
+
+        private APIgetAnalyticDashboardRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range  (optional)
+         * @return APIgetAnalyticDashboardRequest
+         */
+        public APIgetAnalyticDashboardRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set startDate
+         * @param startDate  (optional)
+         * @return APIgetAnalyticDashboardRequest
+         */
+        public APIgetAnalyticDashboardRequest startDate(String startDate) {
+            this.startDate = startDate;
+            return this;
+        }
+
+        /**
+         * Set endDate
+         * @param endDate  (optional)
+         * @return APIgetAnalyticDashboardRequest
+         */
+        public APIgetAnalyticDashboardRequest endDate(String endDate) {
+            this.endDate = endDate;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels  (optional)
+         * @return APIgetAnalyticDashboardRequest
+         */
+        public APIgetAnalyticDashboardRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz  (optional)
+         * @return APIgetAnalyticDashboardRequest
+         */
+        public APIgetAnalyticDashboardRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticDashboard
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticDashboardCall(range, startDate, endDate, labels, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticDashboard request
+         * @return GetAnalyticDashboardResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticDashboardResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticDashboardResponse> localVarResp = getAnalyticDashboardWithHttpInfo(range, startDate, endDate, labels, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticDashboard request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticDashboardResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticDashboardResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticDashboardWithHttpInfo(range, startDate, endDate, labels, tz);
+        }
+
+        /**
+         * Execute getAnalyticDashboard request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticDashboardResponse> _callback) throws ApiException {
+            return getAnalyticDashboardAsync(range, startDate, endDate, labels, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticExperiment
-     * @param status Default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 20. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Composite dashboard: KPIs + breakdowns + recent activity.
+     * 
+     * @return APIgetAnalyticDashboardRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1334,7 +2835,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticExperimentCall(String status, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticDashboardRequest getAnalyticDashboard() {
+        return new APIgetAnalyticDashboardRequest();
+    }
+    private okhttp3.Call getAnalyticExperimentCall(String status, Integer page, Integer size, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1401,91 +2905,147 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Your listing A/B experiments, newest first, with status, days running and the current verdict.
-     * 
-     * @param status Default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 20. (optional)
-     * @return GetAnalyticExperimentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticExperimentResponse getAnalyticExperiment(String status, Integer page, Integer size) throws ApiException {
-        ApiResponse<GetAnalyticExperimentResponse> localVarResp = getAnalyticExperimentWithHttpInfo(status, page, size);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your listing A/B experiments, newest first, with status, days running and the current verdict.
-     * 
-     * @param status Default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 20. (optional)
-     * @return ApiResponse&lt;GetAnalyticExperimentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticExperimentResponse> getAnalyticExperimentWithHttpInfo(String status, Integer page, Integer size) throws ApiException {
+    private ApiResponse<GetAnalyticExperimentResponse> getAnalyticExperimentWithHttpInfo(String status, Integer page, Integer size) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticExperimentValidateBeforeCall(status, page, size, null);
         Type localVarReturnType = new TypeToken<GetAnalyticExperimentResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your listing A/B experiments, newest first, with status, days running and the current verdict. (asynchronously)
-     * 
-     * @param status Default all. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 20. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticExperimentAsync(String status, Integer page, Integer size, final ApiCallback<GetAnalyticExperimentResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticExperimentAsync(String status, Integer page, Integer size, final ApiCallback<GetAnalyticExperimentResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticExperimentValidateBeforeCall(status, page, size, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticExperimentResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticExperimentRequest {
+        private String status;
+        private Integer page;
+        private Integer size;
+
+        private APIgetAnalyticExperimentRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status Default all. (optional)
+         * @return APIgetAnalyticExperimentRequest
+         */
+        public APIgetAnalyticExperimentRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page 1-indexed page. Default 1. (optional)
+         * @return APIgetAnalyticExperimentRequest
+         */
+        public APIgetAnalyticExperimentRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set size
+         * @param size Rows per page. Default 20. (optional)
+         * @return APIgetAnalyticExperimentRequest
+         */
+        public APIgetAnalyticExperimentRequest size(Integer size) {
+            this.size = size;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticExperiment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticExperimentCall(status, page, size, _callback);
+        }
+
+        /**
+         * Execute getAnalyticExperiment request
+         * @return GetAnalyticExperimentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticExperimentResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticExperimentResponse> localVarResp = getAnalyticExperimentWithHttpInfo(status, page, size);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticExperiment request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticExperimentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticExperimentResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticExperimentWithHttpInfo(status, page, size);
+        }
+
+        /**
+         * Execute getAnalyticExperiment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticExperimentResponse> _callback) throws ApiException {
+            return getAnalyticExperimentAsync(status, page, size, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticExperimentById
-     * @param id The experiment id (a uuid). (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your listing A/B experiments, newest first, with status, days running and the current verdict.
+     * 
+     * @return APIgetAnalyticExperimentRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1498,7 +3058,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticExperimentByIdCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticExperimentRequest getAnalyticExperiment() {
+        return new APIgetAnalyticExperimentRequest();
+    }
+    private okhttp3.Call getAnalyticExperimentByIdCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1559,96 +3122,117 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next.
-     * 
-     * @param id The experiment id (a uuid). (required)
-     * @return GetAnalyticExperimentByIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticExperimentByIdResponse getAnalyticExperimentById(String id) throws ApiException {
-        ApiResponse<GetAnalyticExperimentByIdResponse> localVarResp = getAnalyticExperimentByIdWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next.
-     * 
-     * @param id The experiment id (a uuid). (required)
-     * @return ApiResponse&lt;GetAnalyticExperimentByIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticExperimentByIdResponse> getAnalyticExperimentByIdWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetAnalyticExperimentByIdResponse> getAnalyticExperimentByIdWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticExperimentByIdValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetAnalyticExperimentByIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next. (asynchronously)
-     * 
-     * @param id The experiment id (a uuid). (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticExperimentByIdAsync(String id, final ApiCallback<GetAnalyticExperimentByIdResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticExperimentByIdAsync(String id, final ApiCallback<GetAnalyticExperimentByIdResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticExperimentByIdValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticExperimentByIdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticExperimentByIdRequest {
+        private final String id;
+
+        private APIgetAnalyticExperimentByIdRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAnalyticExperimentById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticExperimentByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute getAnalyticExperimentById request
+         * @return GetAnalyticExperimentByIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticExperimentByIdResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticExperimentByIdResponse> localVarResp = getAnalyticExperimentByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticExperimentById request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticExperimentByIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticExperimentByIdResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticExperimentByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAnalyticExperimentById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticExperimentByIdResponse> _callback) throws ApiException {
+            return getAnalyticExperimentByIdAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticInventory
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next.
+     * 
+     * @param id The experiment id (a uuid). (required)
+     * @return APIgetAnalyticExperimentByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1661,7 +3245,396 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticInventoryCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, Integer maturity, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticExperimentByIdRequest getAnalyticExperimentById(String id) {
+        return new APIgetAnalyticExperimentByIdRequest(id);
+    }
+    private okhttp3.Call getAnalyticGoalCall(String scope, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/goals";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (scope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope", scope));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnalyticGoalValidateBeforeCall(String scope, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAnalyticGoalCall(scope, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticGoalResponse> getAnalyticGoalWithHttpInfo(String scope) throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticGoalValidateBeforeCall(scope, null);
+        Type localVarReturnType = new TypeToken<GetAnalyticGoalResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAnalyticGoalAsync(String scope, final ApiCallback<GetAnalyticGoalResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnalyticGoalValidateBeforeCall(scope, _callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticGoalResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAnalyticGoalRequest {
+        private String scope;
+
+        private APIgetAnalyticGoalRequest() {
+        }
+
+        /**
+         * Set scope
+         * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+         * @return APIgetAnalyticGoalRequest
+         */
+        public APIgetAnalyticGoalRequest scope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticGoal
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticGoalCall(scope, _callback);
+        }
+
+        /**
+         * Execute getAnalyticGoal request
+         * @return GetAnalyticGoalResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticGoalResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticGoalResponse> localVarResp = getAnalyticGoalWithHttpInfo(scope);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticGoal request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticGoalResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticGoalResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticGoalWithHttpInfo(scope);
+        }
+
+        /**
+         * Execute getAnalyticGoal request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticGoalResponse> _callback) throws ApiException {
+            return getAnalyticGoalAsync(scope, _callback);
+        }
+    }
+
+    /**
+     * Your store&#39;s goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+     * 
+     * @return APIgetAnalyticGoalRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAnalyticGoalRequest getAnalyticGoal() {
+        return new APIgetAnalyticGoalRequest();
+    }
+    private okhttp3.Call getAnalyticGoalProgressCall(String scope, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/goals/progress";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (scope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope", scope));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnalyticGoalProgressValidateBeforeCall(String scope, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAnalyticGoalProgressCall(scope, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticGoalProgressResponse> getAnalyticGoalProgressWithHttpInfo(String scope) throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticGoalProgressValidateBeforeCall(scope, null);
+        Type localVarReturnType = new TypeToken<GetAnalyticGoalProgressResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAnalyticGoalProgressAsync(String scope, final ApiCallback<GetAnalyticGoalProgressResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnalyticGoalProgressValidateBeforeCall(scope, _callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticGoalProgressResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAnalyticGoalProgressRequest {
+        private String scope;
+
+        private APIgetAnalyticGoalProgressRequest() {
+        }
+
+        /**
+         * Set scope
+         * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+         * @return APIgetAnalyticGoalProgressRequest
+         */
+        public APIgetAnalyticGoalProgressRequest scope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticGoalProgress
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticGoalProgressCall(scope, _callback);
+        }
+
+        /**
+         * Execute getAnalyticGoalProgress request
+         * @return GetAnalyticGoalProgressResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticGoalProgressResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticGoalProgressResponse> localVarResp = getAnalyticGoalProgressWithHttpInfo(scope);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticGoalProgress request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticGoalProgressResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticGoalProgressResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticGoalProgressWithHttpInfo(scope);
+        }
+
+        /**
+         * Execute getAnalyticGoalProgress request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticGoalProgressResponse> _callback) throws ApiException {
+            return getAnalyticGoalProgressAsync(scope, _callback);
+        }
+    }
+
+    /**
+     * Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+     * 
+     * @return APIgetAnalyticGoalProgressRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAnalyticGoalProgressRequest getAnalyticGoalProgress() {
+        return new APIgetAnalyticGoalProgressRequest();
+    }
+    private okhttp3.Call getAnalyticInventoryCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, Integer maturity, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1764,117 +3737,246 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     * @return GetAnalyticInventoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticInventoryResponse getAnalyticInventory(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, Integer maturity) throws ApiException {
-        ApiResponse<GetAnalyticInventoryResponse> localVarResp = getAnalyticInventoryWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     * @return ApiResponse&lt;GetAnalyticInventoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticInventoryResponse> getAnalyticInventoryWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, Integer maturity) throws ApiException {
+    private ApiResponse<GetAnalyticInventoryResponse> getAnalyticInventoryWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, Integer maturity) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticInventoryValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity, null);
         Type localVarReturnType = new TypeToken<GetAnalyticInventoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health. (asynchronously)
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticInventoryAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, Integer maturity, final ApiCallback<GetAnalyticInventoryResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticInventoryAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, Integer maturity, final ApiCallback<GetAnalyticInventoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticInventoryValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticInventoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticInventoryRequest {
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+        private Integer maturity;
+
+        private APIgetAnalyticInventoryRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Set maturity
+         * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
+         * @return APIgetAnalyticInventoryRequest
+         */
+        public APIgetAnalyticInventoryRequest maturity(Integer maturity) {
+            this.maturity = maturity;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticInventory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticInventoryCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity, _callback);
+        }
+
+        /**
+         * Execute getAnalyticInventory request
+         * @return GetAnalyticInventoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticInventoryResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticInventoryResponse> localVarResp = getAnalyticInventoryWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticInventory request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticInventoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticInventoryResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticInventoryWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity);
+        }
+
+        /**
+         * Execute getAnalyticInventory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticInventoryResponse> _callback) throws ApiException {
+            return getAnalyticInventoryAsync(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticItem
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
+     * 
+     * @return APIgetAnalyticInventoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1887,7 +3989,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticItemCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticInventoryRequest getAnalyticInventory() {
+        return new APIgetAnalyticInventoryRequest();
+    }
+    private okhttp3.Call getAnalyticItemCall(BigDecimal page, BigDecimal limit, String sortBy, String sortOrder, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1913,6 +4018,22 @@ public class AnalyticsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (sortOrder != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortOrder", sortOrder));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1934,92 +4055,166 @@ public class AnalyticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAnalyticItemValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAnalyticItemValidateBeforeCall(BigDecimal page, BigDecimal limit, String sortBy, String sortOrder, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getAnalyticItemCall(_callback);
+        okhttp3.Call localVarCall = getAnalyticItemCall(page, limit, sortBy, sortOrder, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Per-item P&amp;L for sold inventory.
-     * 
-     * @return GetAnalyticItemResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticItemResponse getAnalyticItem() throws ApiException {
-        ApiResponse<GetAnalyticItemResponse> localVarResp = getAnalyticItemWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Per-item P&amp;L for sold inventory.
-     * 
-     * @return ApiResponse&lt;GetAnalyticItemResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticItemResponse> getAnalyticItemWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getAnalyticItemValidateBeforeCall(null);
+    private ApiResponse<GetAnalyticItemResponse> getAnalyticItemWithHttpInfo(BigDecimal page, BigDecimal limit, String sortBy, String sortOrder) throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticItemValidateBeforeCall(page, limit, sortBy, sortOrder, null);
         Type localVarReturnType = new TypeToken<GetAnalyticItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Per-item P&amp;L for sold inventory. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticItemAsync(final ApiCallback<GetAnalyticItemResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticItemAsync(BigDecimal page, BigDecimal limit, String sortBy, String sortOrder, final ApiCallback<GetAnalyticItemResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAnalyticItemValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getAnalyticItemValidateBeforeCall(page, limit, sortBy, sortOrder, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticItemResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticItemRequest {
+        private BigDecimal page;
+        private BigDecimal limit;
+        private String sortBy;
+        private String sortOrder;
+
+        private APIgetAnalyticItemRequest() {
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIgetAnalyticItemRequest
+         */
+        public APIgetAnalyticItemRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIgetAnalyticItemRequest
+         */
+        public APIgetAnalyticItemRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set sortBy
+         * @param sortBy  (optional)
+         * @return APIgetAnalyticItemRequest
+         */
+        public APIgetAnalyticItemRequest sortBy(String sortBy) {
+            this.sortBy = sortBy;
+            return this;
+        }
+
+        /**
+         * Set sortOrder
+         * @param sortOrder  (optional)
+         * @return APIgetAnalyticItemRequest
+         */
+        public APIgetAnalyticItemRequest sortOrder(String sortOrder) {
+            this.sortOrder = sortOrder;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticItemCall(page, limit, sortBy, sortOrder, _callback);
+        }
+
+        /**
+         * Execute getAnalyticItem request
+         * @return GetAnalyticItemResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticItemResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticItemResponse> localVarResp = getAnalyticItemWithHttpInfo(page, limit, sortBy, sortOrder);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticItem request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticItemResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticItemResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticItemWithHttpInfo(page, limit, sortBy, sortOrder);
+        }
+
+        /**
+         * Execute getAnalyticItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticItemResponse> _callback) throws ApiException {
+            return getAnalyticItemAsync(page, limit, sortBy, sortOrder, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticItemByListingId
-     * @param listingId A listings.id you own (or an inventory item id with by&#x3D;inventory). (required)
-     * @param by inventory &#x3D; the id is an inventory item id; the answer is { redirectListingId }. Default listing. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Per-item P&amp;L for sold inventory.
+     * 
+     * @return APIgetAnalyticItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2032,7 +4227,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticItemByListingIdCall(String listingId, String by, String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticItemRequest getAnalyticItem() {
+        return new APIgetAnalyticItemRequest();
+    }
+    private okhttp3.Call getAnalyticItemByListingIdCall(String listingId, String by, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2101,104 +4299,139 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions.
-     * 
-     * @param listingId A listings.id you own (or an inventory item id with by&#x3D;inventory). (required)
-     * @param by inventory &#x3D; the id is an inventory item id; the answer is { redirectListingId }. Default listing. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return GetAnalyticItemByListingIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticItemByListingIdResponse getAnalyticItemByListingId(String listingId, String by, String tz) throws ApiException {
-        ApiResponse<GetAnalyticItemByListingIdResponse> localVarResp = getAnalyticItemByListingIdWithHttpInfo(listingId, by, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions.
-     * 
-     * @param listingId A listings.id you own (or an inventory item id with by&#x3D;inventory). (required)
-     * @param by inventory &#x3D; the id is an inventory item id; the answer is { redirectListingId }. Default listing. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return ApiResponse&lt;GetAnalyticItemByListingIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticItemByListingIdResponse> getAnalyticItemByListingIdWithHttpInfo(String listingId, String by, String tz) throws ApiException {
+    private ApiResponse<GetAnalyticItemByListingIdResponse> getAnalyticItemByListingIdWithHttpInfo(String listingId, String by, String tz) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticItemByListingIdValidateBeforeCall(listingId, by, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticItemByListingIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions. (asynchronously)
-     * 
-     * @param listingId A listings.id you own (or an inventory item id with by&#x3D;inventory). (required)
-     * @param by inventory &#x3D; the id is an inventory item id; the answer is { redirectListingId }. Default listing. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticItemByListingIdAsync(String listingId, String by, String tz, final ApiCallback<GetAnalyticItemByListingIdResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticItemByListingIdAsync(String listingId, String by, String tz, final ApiCallback<GetAnalyticItemByListingIdResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticItemByListingIdValidateBeforeCall(listingId, by, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticItemByListingIdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticItemByListingIdRequest {
+        private final String listingId;
+        private String by;
+        private String tz;
+
+        private APIgetAnalyticItemByListingIdRequest(String listingId) {
+            this.listingId = listingId;
+        }
+
+        /**
+         * Set by
+         * @param by inventory &#x3D; the id is an inventory item id; the answer is { redirectListingId }. Default listing. (optional)
+         * @return APIgetAnalyticItemByListingIdRequest
+         */
+        public APIgetAnalyticItemByListingIdRequest by(String by) {
+            this.by = by;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. (optional)
+         * @return APIgetAnalyticItemByListingIdRequest
+         */
+        public APIgetAnalyticItemByListingIdRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticItemByListingId
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticItemByListingIdCall(listingId, by, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticItemByListingId request
+         * @return GetAnalyticItemByListingIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticItemByListingIdResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticItemByListingIdResponse> localVarResp = getAnalyticItemByListingIdWithHttpInfo(listingId, by, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticItemByListingId request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticItemByListingIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticItemByListingIdResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticItemByListingIdWithHttpInfo(listingId, by, tz);
+        }
+
+        /**
+         * Execute getAnalyticItemByListingId request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticItemByListingIdResponse> _callback) throws ApiException {
+            return getAnalyticItemByListingIdAsync(listingId, by, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticMarketplace
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param vs Comma-separated 2-3 platform ids for the head-to-head. (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions.
+     * 
+     * @param listingId A listings.id you own (or an inventory item id with by&#x3D;inventory). (required)
+     * @return APIgetAnalyticItemByListingIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2211,7 +4444,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticMarketplaceCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticItemByListingIdRequest getAnalyticItemByListingId(String listingId) {
+        return new APIgetAnalyticItemByListingIdRequest(listingId);
+    }
+    private okhttp3.Call getAnalyticMarketplaceCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2322,135 +4558,268 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs&#x3D;2-3 platforms, a head-to-head over listings live on all of them.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param vs Comma-separated 2-3 platform ids for the head-to-head. (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @return GetAnalyticMarketplaceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticMarketplaceResponse getAnalyticMarketplace(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir) throws ApiException {
-        ApiResponse<GetAnalyticMarketplaceResponse> localVarResp = getAnalyticMarketplaceWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, vs, sort, dir);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs&#x3D;2-3 platforms, a head-to-head over listings live on all of them.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param vs Comma-separated 2-3 platform ids for the head-to-head. (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @return ApiResponse&lt;GetAnalyticMarketplaceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticMarketplaceResponse> getAnalyticMarketplaceWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir) throws ApiException {
+    private ApiResponse<GetAnalyticMarketplaceResponse> getAnalyticMarketplaceWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticMarketplaceValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, vs, sort, dir, null);
         Type localVarReturnType = new TypeToken<GetAnalyticMarketplaceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs&#x3D;2-3 platforms, a head-to-head over listings live on all of them. (asynchronously)
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param vs Comma-separated 2-3 platform ids for the head-to-head. (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticMarketplaceAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir, final ApiCallback<GetAnalyticMarketplaceResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticMarketplaceAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir, final ApiCallback<GetAnalyticMarketplaceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticMarketplaceValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, vs, sort, dir, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticMarketplaceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticMarketplaceRequest {
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+        private String vs;
+        private String sort;
+        private String dir;
+
+        private APIgetAnalyticMarketplaceRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Set vs
+         * @param vs Comma-separated 2-3 platform ids for the head-to-head. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest vs(String vs) {
+            this.vs = vs;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort Default netSales. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set dir
+         * @param dir Default desc. (optional)
+         * @return APIgetAnalyticMarketplaceRequest
+         */
+        public APIgetAnalyticMarketplaceRequest dir(String dir) {
+            this.dir = dir;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticMarketplace
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticMarketplaceCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, vs, sort, dir, _callback);
+        }
+
+        /**
+         * Execute getAnalyticMarketplace request
+         * @return GetAnalyticMarketplaceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticMarketplaceResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticMarketplaceResponse> localVarResp = getAnalyticMarketplaceWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, vs, sort, dir);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticMarketplace request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticMarketplaceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticMarketplaceResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticMarketplaceWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, vs, sort, dir);
+        }
+
+        /**
+         * Execute getAnalyticMarketplace request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticMarketplaceResponse> _callback) throws ApiException {
+            return getAnalyticMarketplaceAsync(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, vs, sort, dir, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticMarketplaceByPlatform
-     * @param platform A platform id, e.g. ebay, poshmark. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs&#x3D;2-3 platforms, a head-to-head over listings live on all of them.
+     * 
+     * @return APIgetAnalyticMarketplaceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2463,7 +4832,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticMarketplaceByPlatformCall(String platform, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticMarketplaceRequest getAnalyticMarketplace() {
+        return new APIgetAnalyticMarketplaceRequest();
+    }
+    private okhttp3.Call getAnalyticMarketplaceByPlatformCall(String platform, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2568,129 +4940,238 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats.
-     * 
-     * @param platform A platform id, e.g. ebay, poshmark. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @return GetAnalyticMarketplaceByPlatformResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticMarketplaceByPlatformResponse getAnalyticMarketplaceByPlatform(String platform, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz) throws ApiException {
-        ApiResponse<GetAnalyticMarketplaceByPlatformResponse> localVarResp = getAnalyticMarketplaceByPlatformWithHttpInfo(platform, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats.
-     * 
-     * @param platform A platform id, e.g. ebay, poshmark. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @return ApiResponse&lt;GetAnalyticMarketplaceByPlatformResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticMarketplaceByPlatformResponse> getAnalyticMarketplaceByPlatformWithHttpInfo(String platform, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz) throws ApiException {
+    private ApiResponse<GetAnalyticMarketplaceByPlatformResponse> getAnalyticMarketplaceByPlatformWithHttpInfo(String platform, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticMarketplaceByPlatformValidateBeforeCall(platform, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticMarketplaceByPlatformResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats. (asynchronously)
-     * 
-     * @param platform A platform id, e.g. ebay, poshmark. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticMarketplaceByPlatformAsync(String platform, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback<GetAnalyticMarketplaceByPlatformResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticMarketplaceByPlatformAsync(String platform, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback<GetAnalyticMarketplaceByPlatformResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticMarketplaceByPlatformValidateBeforeCall(platform, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticMarketplaceByPlatformResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticMarketplaceByPlatformRequest {
+        private final String platform;
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+
+        private APIgetAnalyticMarketplaceByPlatformRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticMarketplaceByPlatformRequest
+         */
+        public APIgetAnalyticMarketplaceByPlatformRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticMarketplaceByPlatform
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticMarketplaceByPlatformCall(platform, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticMarketplaceByPlatform request
+         * @return GetAnalyticMarketplaceByPlatformResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticMarketplaceByPlatformResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticMarketplaceByPlatformResponse> localVarResp = getAnalyticMarketplaceByPlatformWithHttpInfo(platform, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticMarketplaceByPlatform request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticMarketplaceByPlatformResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticMarketplaceByPlatformResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticMarketplaceByPlatformWithHttpInfo(platform, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz);
+        }
+
+        /**
+         * Execute getAnalyticMarketplaceByPlatform request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticMarketplaceByPlatformResponse> _callback) throws ApiException {
+            return getAnalyticMarketplaceByPlatformAsync(platform, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticOverview
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param stores Comma-separated store ids. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats.
+     * 
+     * @param platform A platform id, e.g. ebay, poshmark. (required)
+     * @return APIgetAnalyticMarketplaceByPlatformRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2703,7 +5184,368 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticOverviewCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticMarketplaceByPlatformRequest getAnalyticMarketplaceByPlatform(String platform) {
+        return new APIgetAnalyticMarketplaceByPlatformRequest(platform);
+    }
+    private okhttp3.Call getAnalyticOfferCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/offers";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (range != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("range", range));
+        }
+
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
+        if (compare != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("compare", compare));
+        }
+
+        if (cmpFrom != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cmpFrom", cmpFrom));
+        }
+
+        if (cmpTo != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cmpTo", cmpTo));
+        }
+
+        if (labels != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("labels", labels));
+        }
+
+        if (platforms != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platforms", platforms));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
+        if (brand != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("brand", brand));
+        }
+
+        if (tz != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tz", tz));
+        }
+
+        if (platform != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platform", platform));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnalyticOfferValidateBeforeCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAnalyticOfferCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticOfferResponse> getAnalyticOfferWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform) throws ApiException {
+        okhttp3.Call localVarCall = getAnalyticOfferValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform, null);
+        Type localVarReturnType = new TypeToken<GetAnalyticOfferResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAnalyticOfferAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform, final ApiCallback<GetAnalyticOfferResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnalyticOfferValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform, _callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticOfferResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAnalyticOfferRequest {
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+        private String platform;
+
+        private APIgetAnalyticOfferRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform Only this marketplace (a platform id, e.g. ebay, poshmark). (optional)
+         * @return APIgetAnalyticOfferRequest
+         */
+        public APIgetAnalyticOfferRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticOffer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticOfferCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform, _callback);
+        }
+
+        /**
+         * Execute getAnalyticOffer request
+         * @return GetAnalyticOfferResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticOfferResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticOfferResponse> localVarResp = getAnalyticOfferWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticOffer request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticOfferResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticOfferResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticOfferWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform);
+        }
+
+        /**
+         * Execute getAnalyticOffer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticOfferResponse> _callback) throws ApiException {
+            return getAnalyticOfferAsync(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, platform, _callback);
+        }
+    }
+
+    /**
+     * Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+     * 
+     * @return APIgetAnalyticOfferRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAnalyticOfferRequest getAnalyticOffer() {
+        return new APIgetAnalyticOfferRequest();
+    }
+    private okhttp3.Call getAnalyticOverviewCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2806,135 +5648,246 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param stores Comma-separated store ids. (optional)
-     * @return GetAnalyticOverviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticOverviewResponse getAnalyticOverview(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores) throws ApiException {
-        ApiResponse<GetAnalyticOverviewResponse> localVarResp = getAnalyticOverviewWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, stores);
-        return localVarResp.getData();
-    }
 
-    /**
-     * KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param stores Comma-separated store ids. (optional)
-     * @return ApiResponse&lt;GetAnalyticOverviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticOverviewResponse> getAnalyticOverviewWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores) throws ApiException {
+    private ApiResponse<GetAnalyticOverviewResponse> getAnalyticOverviewWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticOverviewValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, stores, null);
         Type localVarReturnType = new TypeToken<GetAnalyticOverviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights. (asynchronously)
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param stores Comma-separated store ids. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticOverviewAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores, final ApiCallback<GetAnalyticOverviewResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticOverviewAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores, final ApiCallback<GetAnalyticOverviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticOverviewValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, stores, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticOverviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticOverviewRequest {
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+        private String stores;
+
+        private APIgetAnalyticOverviewRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Set stores
+         * @param stores Comma-separated store ids. (optional)
+         * @return APIgetAnalyticOverviewRequest
+         */
+        public APIgetAnalyticOverviewRequest stores(String stores) {
+            this.stores = stores;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticOverview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticOverviewCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, stores, _callback);
+        }
+
+        /**
+         * Execute getAnalyticOverview request
+         * @return GetAnalyticOverviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticOverviewResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticOverviewResponse> localVarResp = getAnalyticOverviewWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, stores);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticOverview request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticOverviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticOverviewResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticOverviewWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, stores);
+        }
+
+        /**
+         * Execute getAnalyticOverview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticOverviewResponse> _callback) throws ApiException {
+            return getAnalyticOverviewAsync(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, stores, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticPerformance
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param status unsold &#x3D; listed at least minDays with no completed sale. (optional)
-     * @param q Title, SKU or brand contains. (optional)
-     * @param sort Default lastActivity. (optional)
-     * @param dir Default desc. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 50. (optional)
-     * @param minDays Minimum days listed (for status&#x3D;unsold). Default 0. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
+     * 
+     * @return APIgetAnalyticOverviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2947,7 +5900,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticPerformanceCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, Integer page, Integer size, Integer minDays, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticOverviewRequest getAnalyticOverview() {
+        return new APIgetAnalyticOverviewRequest();
+    }
+    private okhttp3.Call getAnalyticPerformanceCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, Integer page, Integer size, Integer minDays, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3074,139 +6030,312 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param status unsold &#x3D; listed at least minDays with no completed sale. (optional)
-     * @param q Title, SKU or brand contains. (optional)
-     * @param sort Default lastActivity. (optional)
-     * @param dir Default desc. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 50. (optional)
-     * @param minDays Minimum days listed (for status&#x3D;unsold). Default 0. (optional)
-     * @return GetAnalyticPerformanceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticPerformanceResponse getAnalyticPerformance(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, Integer page, Integer size, Integer minDays) throws ApiException {
-        ApiResponse<GetAnalyticPerformanceResponse> localVarResp = getAnalyticPerformanceWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, status, q, sort, dir, page, size, minDays);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param status unsold &#x3D; listed at least minDays with no completed sale. (optional)
-     * @param q Title, SKU or brand contains. (optional)
-     * @param sort Default lastActivity. (optional)
-     * @param dir Default desc. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 50. (optional)
-     * @param minDays Minimum days listed (for status&#x3D;unsold). Default 0. (optional)
-     * @return ApiResponse&lt;GetAnalyticPerformanceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticPerformanceResponse> getAnalyticPerformanceWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, Integer page, Integer size, Integer minDays) throws ApiException {
+    private ApiResponse<GetAnalyticPerformanceResponse> getAnalyticPerformanceWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, Integer page, Integer size, Integer minDays) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticPerformanceValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, status, q, sort, dir, page, size, minDays, null);
         Type localVarReturnType = new TypeToken<GetAnalyticPerformanceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable. (asynchronously)
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param status unsold &#x3D; listed at least minDays with no completed sale. (optional)
-     * @param q Title, SKU or brand contains. (optional)
-     * @param sort Default lastActivity. (optional)
-     * @param dir Default desc. (optional)
-     * @param page 1-indexed page. Default 1. (optional)
-     * @param size Rows per page. Default 50. (optional)
-     * @param minDays Minimum days listed (for status&#x3D;unsold). Default 0. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticPerformanceAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, Integer page, Integer size, Integer minDays, final ApiCallback<GetAnalyticPerformanceResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticPerformanceAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, Integer page, Integer size, Integer minDays, final ApiCallback<GetAnalyticPerformanceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticPerformanceValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, status, q, sort, dir, page, size, minDays, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticPerformanceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticPerformanceRequest {
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+        private String status;
+        private String q;
+        private String sort;
+        private String dir;
+        private Integer page;
+        private Integer size;
+        private Integer minDays;
+
+        private APIgetAnalyticPerformanceRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status unsold &#x3D; listed at least minDays with no completed sale. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q Title, SKU or brand contains. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort Default lastActivity. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set dir
+         * @param dir Default desc. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest dir(String dir) {
+            this.dir = dir;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page 1-indexed page. Default 1. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set size
+         * @param size Rows per page. Default 50. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest size(Integer size) {
+            this.size = size;
+            return this;
+        }
+
+        /**
+         * Set minDays
+         * @param minDays Minimum days listed (for status&#x3D;unsold). Default 0. (optional)
+         * @return APIgetAnalyticPerformanceRequest
+         */
+        public APIgetAnalyticPerformanceRequest minDays(Integer minDays) {
+            this.minDays = minDays;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticPerformance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticPerformanceCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, status, q, sort, dir, page, size, minDays, _callback);
+        }
+
+        /**
+         * Execute getAnalyticPerformance request
+         * @return GetAnalyticPerformanceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticPerformanceResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticPerformanceResponse> localVarResp = getAnalyticPerformanceWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, status, q, sort, dir, page, size, minDays);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticPerformance request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticPerformanceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticPerformanceResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticPerformanceWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, status, q, sort, dir, page, size, minDays);
+        }
+
+        /**
+         * Execute getAnalyticPerformance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticPerformanceResponse> _callback) throws ApiException {
+            return getAnalyticPerformanceAsync(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, status, q, sort, dir, page, size, minDays, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticProgram
-     * @param program  (required)
-     * @param from First UTC day (YYYY-MM-DD), inclusive. (optional)
-     * @param to Last UTC day (YYYY-MM-DD), inclusive. Default today. (optional)
-     * @param by Breakdown dimension, when the program offers one (worlds: showroom, property, event). (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable.
+     * 
+     * @return APIgetAnalyticPerformanceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3219,7 +6348,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticProgramCall(String program, LocalDate from, LocalDate to, String by, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticPerformanceRequest getAnalyticPerformance() {
+        return new APIgetAnalyticPerformanceRequest();
+    }
+    private okhttp3.Call getAnalyticProgramCall(String program, LocalDate from, LocalDate to, String by, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3292,109 +6424,150 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * One program&#39;s report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents.
-     * 
-     * @param program  (required)
-     * @param from First UTC day (YYYY-MM-DD), inclusive. (optional)
-     * @param to Last UTC day (YYYY-MM-DD), inclusive. Default today. (optional)
-     * @param by Breakdown dimension, when the program offers one (worlds: showroom, property, event). (optional)
-     * @return GetAnalyticProgramResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticProgramResponse getAnalyticProgram(String program, LocalDate from, LocalDate to, String by) throws ApiException {
-        ApiResponse<GetAnalyticProgramResponse> localVarResp = getAnalyticProgramWithHttpInfo(program, from, to, by);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One program&#39;s report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents.
-     * 
-     * @param program  (required)
-     * @param from First UTC day (YYYY-MM-DD), inclusive. (optional)
-     * @param to Last UTC day (YYYY-MM-DD), inclusive. Default today. (optional)
-     * @param by Breakdown dimension, when the program offers one (worlds: showroom, property, event). (optional)
-     * @return ApiResponse&lt;GetAnalyticProgramResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticProgramResponse> getAnalyticProgramWithHttpInfo(String program, LocalDate from, LocalDate to, String by) throws ApiException {
+    private ApiResponse<GetAnalyticProgramResponse> getAnalyticProgramWithHttpInfo(String program, LocalDate from, LocalDate to, String by) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticProgramValidateBeforeCall(program, from, to, by, null);
         Type localVarReturnType = new TypeToken<GetAnalyticProgramResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One program&#39;s report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents. (asynchronously)
-     * 
-     * @param program  (required)
-     * @param from First UTC day (YYYY-MM-DD), inclusive. (optional)
-     * @param to Last UTC day (YYYY-MM-DD), inclusive. Default today. (optional)
-     * @param by Breakdown dimension, when the program offers one (worlds: showroom, property, event). (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticProgramAsync(String program, LocalDate from, LocalDate to, String by, final ApiCallback<GetAnalyticProgramResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticProgramAsync(String program, LocalDate from, LocalDate to, String by, final ApiCallback<GetAnalyticProgramResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticProgramValidateBeforeCall(program, from, to, by, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticProgramResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticProgramRequest {
+        private final String program;
+        private LocalDate from;
+        private LocalDate to;
+        private String by;
+
+        private APIgetAnalyticProgramRequest(String program) {
+            this.program = program;
+        }
+
+        /**
+         * Set from
+         * @param from First UTC day (YYYY-MM-DD), inclusive. (optional)
+         * @return APIgetAnalyticProgramRequest
+         */
+        public APIgetAnalyticProgramRequest from(LocalDate from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to Last UTC day (YYYY-MM-DD), inclusive. Default today. (optional)
+         * @return APIgetAnalyticProgramRequest
+         */
+        public APIgetAnalyticProgramRequest to(LocalDate to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set by
+         * @param by Breakdown dimension, when the program offers one (worlds: showroom, property, event). (optional)
+         * @return APIgetAnalyticProgramRequest
+         */
+        public APIgetAnalyticProgramRequest by(String by) {
+            this.by = by;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticProgram
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticProgramCall(program, from, to, by, _callback);
+        }
+
+        /**
+         * Execute getAnalyticProgram request
+         * @return GetAnalyticProgramResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticProgramResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticProgramResponse> localVarResp = getAnalyticProgramWithHttpInfo(program, from, to, by);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticProgram request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticProgramResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticProgramResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticProgramWithHttpInfo(program, from, to, by);
+        }
+
+        /**
+         * Execute getAnalyticProgram request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticProgramResponse> _callback) throws ApiException {
+            return getAnalyticProgramAsync(program, from, to, by, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticSegment
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
-     * @param q Segment label contains. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One program&#39;s report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents.
+     * 
+     * @param program  (required)
+     * @return APIgetAnalyticProgramRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3407,7 +6580,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticSegmentCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, Integer minN, String q, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticProgramRequest getAnalyticProgram(String program) {
+        return new APIgetAnalyticProgramRequest(program);
+    }
+    private okhttp3.Call getAnalyticSegmentCall(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, Integer minN, String q, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3526,142 +6702,290 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Niches along one dimension: listed and active counts, units sold, cohort sell-through, median days to sell, net sales and profit, margin, ROI, ASP and discount from ask; rows under minN are flagged lowSample.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
-     * @param q Segment label contains. (optional)
-     * @return GetAnalyticSegmentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticSegmentResponse getAnalyticSegment(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, Integer minN, String q) throws ApiException {
-        ApiResponse<GetAnalyticSegmentResponse> localVarResp = getAnalyticSegmentWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, dim, sort, dir, minN, q);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Niches along one dimension: listed and active counts, units sold, cohort sell-through, median days to sell, net sales and profit, margin, ROI, ASP and discount from ask; rows under minN are flagged lowSample.
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
-     * @param q Segment label contains. (optional)
-     * @return ApiResponse&lt;GetAnalyticSegmentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticSegmentResponse> getAnalyticSegmentWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, Integer minN, String q) throws ApiException {
+    private ApiResponse<GetAnalyticSegmentResponse> getAnalyticSegmentWithHttpInfo(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, Integer minN, String q) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticSegmentValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, dim, sort, dir, minN, q, null);
         Type localVarReturnType = new TypeToken<GetAnalyticSegmentResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Niches along one dimension: listed and active counts, units sold, cohort sell-through, median days to sell, net sales and profit, margin, ROI, ASP and discount from ask; rows under minN are flagged lowSample. (asynchronously)
-     * 
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
-     * @param sort Default netSales. (optional)
-     * @param dir Default desc. (optional)
-     * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
-     * @param q Segment label contains. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticSegmentAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, Integer minN, String q, final ApiCallback<GetAnalyticSegmentResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticSegmentAsync(String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, Integer minN, String q, final ApiCallback<GetAnalyticSegmentResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticSegmentValidateBeforeCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, dim, sort, dir, minN, q, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticSegmentResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticSegmentRequest {
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+        private String dim;
+        private String sort;
+        private String dir;
+        private Integer minN;
+        private String q;
+
+        private APIgetAnalyticSegmentRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Set dim
+         * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest dim(String dim) {
+            this.dim = dim;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort Default netSales. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set dir
+         * @param dir Default desc. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest dir(String dir) {
+            this.dir = dir;
+            return this;
+        }
+
+        /**
+         * Set minN
+         * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest minN(Integer minN) {
+            this.minN = minN;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q Segment label contains. (optional)
+         * @return APIgetAnalyticSegmentRequest
+         */
+        public APIgetAnalyticSegmentRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticSegment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticSegmentCall(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, dim, sort, dir, minN, q, _callback);
+        }
+
+        /**
+         * Execute getAnalyticSegment request
+         * @return GetAnalyticSegmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticSegmentResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticSegmentResponse> localVarResp = getAnalyticSegmentWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, dim, sort, dir, minN, q);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticSegment request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticSegmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticSegmentResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticSegmentWithHttpInfo(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, dim, sort, dir, minN, q);
+        }
+
+        /**
+         * Execute getAnalyticSegment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticSegmentResponse> _callback) throws ApiException {
+            return getAnalyticSegmentAsync(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, dim, sort, dir, minN, q, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticSegmentByKey
-     * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (required)
-     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Niches along one dimension: listed and active counts, units sold, cohort sell-through, median days to sell, net sales and profit, margin, ROI, ASP and discount from ask; rows under minN are flagged lowSample.
+     * 
+     * @return APIgetAnalyticSegmentRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3674,7 +6998,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticSegmentByKeyCall(String dim, String key, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticSegmentRequest getAnalyticSegment() {
+        return new APIgetAnalyticSegmentRequest();
+    }
+    private okhttp3.Call getAnalyticSegmentByKeyCall(String dim, String key, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3785,122 +7112,241 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
-     * 
-     * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (required)
-     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @return GetAnalyticSegmentByKeyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticSegmentByKeyResponse getAnalyticSegmentByKey(String dim, String key, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz) throws ApiException {
-        ApiResponse<GetAnalyticSegmentByKeyResponse> localVarResp = getAnalyticSegmentByKeyWithHttpInfo(dim, key, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
-     * 
-     * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (required)
-     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @return ApiResponse&lt;GetAnalyticSegmentByKeyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticSegmentByKeyResponse> getAnalyticSegmentByKeyWithHttpInfo(String dim, String key, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz) throws ApiException {
+    private ApiResponse<GetAnalyticSegmentByKeyResponse> getAnalyticSegmentByKeyWithHttpInfo(String dim, String key, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticSegmentByKeyValidateBeforeCall(dim, key, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticSegmentByKeyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it. (asynchronously)
-     * 
-     * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (required)
-     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. (required)
-     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param labels Comma-separated inventory labels (any of them). (optional)
-     * @param platforms Comma-separated platform ids. (optional)
-     * @param category Canonical main-category key. (optional)
-     * @param brand Brand name. (optional)
-     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticSegmentByKeyAsync(String dim, String key, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback<GetAnalyticSegmentByKeyResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticSegmentByKeyAsync(String dim, String key, String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, final ApiCallback<GetAnalyticSegmentByKeyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticSegmentByKeyValidateBeforeCall(dim, key, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticSegmentByKeyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticSegmentByKeyRequest {
+        private final String dim;
+        private final String key;
+        private String range;
+        private String from;
+        private String to;
+        private String compare;
+        private String cmpFrom;
+        private String cmpTo;
+        private String labels;
+        private String platforms;
+        private String category;
+        private String brand;
+        private String tz;
+
+        private APIgetAnalyticSegmentByKeyRequest(String dim, String key) {
+            this.dim = dim;
+            this.key = key;
+        }
+
+        /**
+         * Set range
+         * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set compare
+         * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest compare(String compare) {
+            this.compare = compare;
+            return this;
+        }
+
+        /**
+         * Set cmpFrom
+         * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest cmpFrom(String cmpFrom) {
+            this.cmpFrom = cmpFrom;
+            return this;
+        }
+
+        /**
+         * Set cmpTo
+         * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest cmpTo(String cmpTo) {
+            this.cmpTo = cmpTo;
+            return this;
+        }
+
+        /**
+         * Set labels
+         * @param labels Comma-separated inventory labels (any of them). (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest labels(String labels) {
+            this.labels = labels;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms Comma-separated platform ids. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category Canonical main-category key. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand Brand name. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+         * @return APIgetAnalyticSegmentByKeyRequest
+         */
+        public APIgetAnalyticSegmentByKeyRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticSegmentByKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticSegmentByKeyCall(dim, key, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticSegmentByKey request
+         * @return GetAnalyticSegmentByKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticSegmentByKeyResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticSegmentByKeyResponse> localVarResp = getAnalyticSegmentByKeyWithHttpInfo(dim, key, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticSegmentByKey request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticSegmentByKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticSegmentByKeyResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticSegmentByKeyWithHttpInfo(dim, key, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz);
+        }
+
+        /**
+         * Execute getAnalyticSegmentByKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticSegmentByKeyResponse> _callback) throws ApiException {
+            return getAnalyticSegmentByKeyAsync(dim, key, range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticSummary
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
+     * 
+     * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (required)
+     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. (required)
+     * @return APIgetAnalyticSegmentByKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3913,7 +7359,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticSummaryCall(Integer days, String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticSegmentByKeyRequest getAnalyticSegmentByKey(String dim, String key) {
+        return new APIgetAnalyticSegmentByKeyRequest(dim, key);
+    }
+    private okhttp3.Call getAnalyticSummaryCall(Integer days, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3976,89 +7425,136 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Headline KPIs for the last N days (the same numbers as the analytics overview).
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return GetAnalyticSummaryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticSummaryResponse getAnalyticSummary(Integer days, String tz) throws ApiException {
-        ApiResponse<GetAnalyticSummaryResponse> localVarResp = getAnalyticSummaryWithHttpInfo(days, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Headline KPIs for the last N days (the same numbers as the analytics overview).
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return ApiResponse&lt;GetAnalyticSummaryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticSummaryResponse> getAnalyticSummaryWithHttpInfo(Integer days, String tz) throws ApiException {
+    private ApiResponse<GetAnalyticSummaryResponse> getAnalyticSummaryWithHttpInfo(Integer days, String tz) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticSummaryValidateBeforeCall(days, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticSummaryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Headline KPIs for the last N days (the same numbers as the analytics overview). (asynchronously)
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticSummaryAsync(Integer days, String tz, final ApiCallback<GetAnalyticSummaryResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticSummaryAsync(Integer days, String tz, final ApiCallback<GetAnalyticSummaryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticSummaryValidateBeforeCall(days, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticSummaryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticSummaryRequest {
+        private Integer days;
+        private String tz;
+
+        private APIgetAnalyticSummaryRequest() {
+        }
+
+        /**
+         * Set days
+         * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
+         * @return APIgetAnalyticSummaryRequest
+         */
+        public APIgetAnalyticSummaryRequest days(Integer days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. (optional)
+         * @return APIgetAnalyticSummaryRequest
+         */
+        public APIgetAnalyticSummaryRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticSummary
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticSummaryCall(days, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticSummary request
+         * @return GetAnalyticSummaryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticSummaryResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticSummaryResponse> localVarResp = getAnalyticSummaryWithHttpInfo(days, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticSummary request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticSummaryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticSummaryResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticSummaryWithHttpInfo(days, tz);
+        }
+
+        /**
+         * Execute getAnalyticSummary request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticSummaryResponse> _callback) throws ApiException {
+            return getAnalyticSummaryAsync(days, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticTimesery
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Headline KPIs for the last N days (the same numbers as the analytics overview).
+     * 
+     * @return APIgetAnalyticSummaryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4071,7 +7567,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticTimeseryCall(Integer days, String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticSummaryRequest getAnalyticSummary() {
+        return new APIgetAnalyticSummaryRequest();
+    }
+    private okhttp3.Call getAnalyticTimeseryCall(Integer days, String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4134,87 +7633,136 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Sales and net sales over the last N days, zero-filled, one row per calendar day.
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return GetAnalyticTimeseryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticTimeseryResponse getAnalyticTimesery(Integer days, String tz) throws ApiException {
-        ApiResponse<GetAnalyticTimeseryResponse> localVarResp = getAnalyticTimeseryWithHttpInfo(days, tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Sales and net sales over the last N days, zero-filled, one row per calendar day.
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return ApiResponse&lt;GetAnalyticTimeseryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticTimeseryResponse> getAnalyticTimeseryWithHttpInfo(Integer days, String tz) throws ApiException {
+    private ApiResponse<GetAnalyticTimeseryResponse> getAnalyticTimeseryWithHttpInfo(Integer days, String tz) throws ApiException {
         okhttp3.Call localVarCall = getAnalyticTimeseryValidateBeforeCall(days, tz, null);
         Type localVarReturnType = new TypeToken<GetAnalyticTimeseryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Sales and net sales over the last N days, zero-filled, one row per calendar day. (asynchronously)
-     * 
-     * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticTimeseryAsync(Integer days, String tz, final ApiCallback<GetAnalyticTimeseryResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticTimeseryAsync(Integer days, String tz, final ApiCallback<GetAnalyticTimeseryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticTimeseryValidateBeforeCall(days, tz, _callback);
         Type localVarReturnType = new TypeToken<GetAnalyticTimeseryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticTimeseryRequest {
+        private Integer days;
+        private String tz;
+
+        private APIgetAnalyticTimeseryRequest() {
+        }
+
+        /**
+         * Set days
+         * @param days Calendar days back, today included. Larger values are clamped to 365. (optional, default to 30)
+         * @return APIgetAnalyticTimeseryRequest
+         */
+        public APIgetAnalyticTimeseryRequest days(Integer days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. (optional)
+         * @return APIgetAnalyticTimeseryRequest
+         */
+        public APIgetAnalyticTimeseryRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for getAnalyticTimesery
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticTimeseryCall(days, tz, _callback);
+        }
+
+        /**
+         * Execute getAnalyticTimesery request
+         * @return GetAnalyticTimeseryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticTimeseryResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticTimeseryResponse> localVarResp = getAnalyticTimeseryWithHttpInfo(days, tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticTimesery request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticTimeseryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticTimeseryResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticTimeseryWithHttpInfo(days, tz);
+        }
+
+        /**
+         * Execute getAnalyticTimesery request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticTimeseryResponse> _callback) throws ApiException {
+            return getAnalyticTimeseryAsync(days, tz, _callback);
+        }
+    }
+
     /**
-     * Build call for getAnalyticToday
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Sales and net sales over the last N days, zero-filled, one row per calendar day.
+     * 
+     * @return APIgetAnalyticTimeseryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4227,7 +7775,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAnalyticTodayCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticTimeseryRequest getAnalyticTimesery() {
+        return new APIgetAnalyticTimeseryRequest();
+    }
+    private okhttp3.Call getAnalyticTodayCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4282,82 +7833,114 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Today&#39;s checklist + 14-day activity streak.
-     * 
-     * @return GetAnalyticTodayResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAnalyticTodayResponse getAnalyticToday() throws ApiException {
-        ApiResponse<GetAnalyticTodayResponse> localVarResp = getAnalyticTodayWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Today&#39;s checklist + 14-day activity streak.
-     * 
-     * @return ApiResponse&lt;GetAnalyticTodayResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAnalyticTodayResponse> getAnalyticTodayWithHttpInfo() throws ApiException {
+    private ApiResponse<GetAnalyticTodayResponse> getAnalyticTodayWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getAnalyticTodayValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetAnalyticTodayResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Today&#39;s checklist + 14-day activity streak. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAnalyticTodayAsync(final ApiCallback<GetAnalyticTodayResponse> _callback) throws ApiException {
+    private okhttp3.Call getAnalyticTodayAsync(final ApiCallback<GetAnalyticTodayResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAnalyticTodayValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetAnalyticTodayResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAnalyticTodayRequest {
+
+        private APIgetAnalyticTodayRequest() {
+        }
+
+        /**
+         * Build call for getAnalyticToday
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAnalyticTodayCall(_callback);
+        }
+
+        /**
+         * Execute getAnalyticToday request
+         * @return GetAnalyticTodayResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticTodayResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticTodayResponse> localVarResp = getAnalyticTodayWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAnalyticToday request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticTodayResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticTodayResponse> executeWithHttpInfo() throws ApiException {
+            return getAnalyticTodayWithHttpInfo();
+        }
+
+        /**
+         * Execute getAnalyticToday request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticTodayResponse> _callback) throws ApiException {
+            return getAnalyticTodayAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listInsightByPlatform
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Today&#39;s checklist + 14-day activity streak.
+     * 
+     * @return APIgetAnalyticTodayRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4370,7 +7953,10 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listInsightByPlatformCall(String tz, final ApiCallback _callback) throws ApiException {
+    public APIgetAnalyticTodayRequest getAnalyticToday() {
+        return new APIgetAnalyticTodayRequest();
+    }
+    private okhttp3.Call listInsightByPlatformCall(String tz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4429,85 +8015,125 @@ public class AnalyticsApi {
 
     }
 
-    /**
-     * Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees.
-     * 
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return ListInsightByPlatformResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListInsightByPlatformResponse listInsightByPlatform(String tz) throws ApiException {
-        ApiResponse<ListInsightByPlatformResponse> localVarResp = listInsightByPlatformWithHttpInfo(tz);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees.
-     * 
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @return ApiResponse&lt;ListInsightByPlatformResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListInsightByPlatformResponse> listInsightByPlatformWithHttpInfo(String tz) throws ApiException {
+    private ApiResponse<ListInsightByPlatformResponse> listInsightByPlatformWithHttpInfo(String tz) throws ApiException {
         okhttp3.Call localVarCall = listInsightByPlatformValidateBeforeCall(tz, null);
         Type localVarReturnType = new TypeToken<ListInsightByPlatformResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees. (asynchronously)
-     * 
-     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listInsightByPlatformAsync(String tz, final ApiCallback<ListInsightByPlatformResponse> _callback) throws ApiException {
+    private okhttp3.Call listInsightByPlatformAsync(String tz, final ApiCallback<ListInsightByPlatformResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listInsightByPlatformValidateBeforeCall(tz, _callback);
         Type localVarReturnType = new TypeToken<ListInsightByPlatformResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistInsightByPlatformRequest {
+        private String tz;
+
+        private APIlistInsightByPlatformRequest() {
+        }
+
+        /**
+         * Set tz
+         * @param tz IANA time zone for day boundaries. Default UTC. (optional)
+         * @return APIlistInsightByPlatformRequest
+         */
+        public APIlistInsightByPlatformRequest tz(String tz) {
+            this.tz = tz;
+            return this;
+        }
+
+        /**
+         * Build call for listInsightByPlatform
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listInsightByPlatformCall(tz, _callback);
+        }
+
+        /**
+         * Execute listInsightByPlatform request
+         * @return ListInsightByPlatformResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListInsightByPlatformResponse execute() throws ApiException {
+            ApiResponse<ListInsightByPlatformResponse> localVarResp = listInsightByPlatformWithHttpInfo(tz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listInsightByPlatform request with HTTP info returned
+         * @return ApiResponse&lt;ListInsightByPlatformResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListInsightByPlatformResponse> executeWithHttpInfo() throws ApiException {
+            return listInsightByPlatformWithHttpInfo(tz);
+        }
+
+        /**
+         * Execute listInsightByPlatform request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListInsightByPlatformResponse> _callback) throws ApiException {
+            return listInsightByPlatformAsync(tz, _callback);
+        }
+    }
+
     /**
-     * Build call for updateAnalyticExperiment
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees.
+     * 
+     * @return APIlistInsightByPlatformRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4520,7 +8146,391 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAnalyticExperimentCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistInsightByPlatformRequest listInsightByPlatform() {
+        return new APIlistInsightByPlatformRequest();
+    }
+    private okhttp3.Call updateAnalyticBenchmarkSharingCall(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAnalyticBenchmarkSharingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/benchmarks/sharing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAnalyticBenchmarkSharingValidateBeforeCall(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateAnalyticBenchmarkSharingRequest' is set
+        if (updateAnalyticBenchmarkSharingRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateAnalyticBenchmarkSharingRequest' when calling updateAnalyticBenchmarkSharing(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateAnalyticBenchmarkSharingCall(updateAnalyticBenchmarkSharingRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAnalyticBenchmarkSharingResponse> updateAnalyticBenchmarkSharingWithHttpInfo(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAnalyticBenchmarkSharingValidateBeforeCall(updateAnalyticBenchmarkSharingRequest, null);
+        Type localVarReturnType = new TypeToken<GetAnalyticBenchmarkSharingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAnalyticBenchmarkSharingAsync(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest, final ApiCallback<GetAnalyticBenchmarkSharingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAnalyticBenchmarkSharingValidateBeforeCall(updateAnalyticBenchmarkSharingRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetAnalyticBenchmarkSharingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAnalyticBenchmarkSharingRequest {
+        private final UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest;
+
+        private APIupdateAnalyticBenchmarkSharingRequest(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest) {
+            this.updateAnalyticBenchmarkSharingRequest = updateAnalyticBenchmarkSharingRequest;
+        }
+
+        /**
+         * Build call for updateAnalyticBenchmarkSharing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAnalyticBenchmarkSharingCall(updateAnalyticBenchmarkSharingRequest, _callback);
+        }
+
+        /**
+         * Execute updateAnalyticBenchmarkSharing request
+         * @return GetAnalyticBenchmarkSharingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAnalyticBenchmarkSharingResponse execute() throws ApiException {
+            ApiResponse<GetAnalyticBenchmarkSharingResponse> localVarResp = updateAnalyticBenchmarkSharingWithHttpInfo(updateAnalyticBenchmarkSharingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAnalyticBenchmarkSharing request with HTTP info returned
+         * @return ApiResponse&lt;GetAnalyticBenchmarkSharingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAnalyticBenchmarkSharingResponse> executeWithHttpInfo() throws ApiException {
+            return updateAnalyticBenchmarkSharingWithHttpInfo(updateAnalyticBenchmarkSharingRequest);
+        }
+
+        /**
+         * Execute updateAnalyticBenchmarkSharing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAnalyticBenchmarkSharingResponse> _callback) throws ApiException {
+            return updateAnalyticBenchmarkSharingAsync(updateAnalyticBenchmarkSharingRequest, _callback);
+        }
+    }
+
+    /**
+     * Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+     * 
+     * @param updateAnalyticBenchmarkSharingRequest  (required)
+     * @return APIupdateAnalyticBenchmarkSharingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharing(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest) {
+        return new APIupdateAnalyticBenchmarkSharingRequest(updateAnalyticBenchmarkSharingRequest);
+    }
+    private okhttp3.Call updateAnalyticExperimentCall(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAnalyticExperimentRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/analytics/experiments/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAnalyticExperimentValidateBeforeCall(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateAnalyticExperiment(Async)");
+        }
+        
+        // verify the required parameter 'updateAnalyticExperimentRequest' is set
+        if (updateAnalyticExperimentRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateAnalyticExperimentRequest' when calling updateAnalyticExperiment(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateAnalyticExperimentCall(id, updateAnalyticExperimentRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AnalyticExperimentResponse> updateAnalyticExperimentWithHttpInfo(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAnalyticExperimentValidateBeforeCall(id, updateAnalyticExperimentRequest, null);
+        Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAnalyticExperimentAsync(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest, final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAnalyticExperimentValidateBeforeCall(id, updateAnalyticExperimentRequest, _callback);
+        Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAnalyticExperimentRequest {
+        private final String id;
+        private final UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest;
+
+        private APIupdateAnalyticExperimentRequest(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest) {
+            this.id = id;
+            this.updateAnalyticExperimentRequest = updateAnalyticExperimentRequest;
+        }
+
+        /**
+         * Build call for updateAnalyticExperiment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAnalyticExperimentCall(id, updateAnalyticExperimentRequest, _callback);
+        }
+
+        /**
+         * Execute updateAnalyticExperiment request
+         * @return AnalyticExperimentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AnalyticExperimentResponse execute() throws ApiException {
+            ApiResponse<AnalyticExperimentResponse> localVarResp = updateAnalyticExperimentWithHttpInfo(id, updateAnalyticExperimentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAnalyticExperiment request with HTTP info returned
+         * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AnalyticExperimentResponse> executeWithHttpInfo() throws ApiException {
+            return updateAnalyticExperimentWithHttpInfo(id, updateAnalyticExperimentRequest);
+        }
+
+        /**
+         * Execute updateAnalyticExperiment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
+            return updateAnalyticExperimentAsync(id, updateAnalyticExperimentRequest, _callback);
+        }
+    }
+
+    /**
+     * Rename an experiment or change its hypothesis, notes or planned end.
+     * 
+     * @param id The experiment id (a uuid; any other id is a 404). (required)
+     * @param updateAnalyticExperimentRequest  (required)
+     * @return APIupdateAnalyticExperimentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateAnalyticExperimentRequest updateAnalyticExperiment(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest) {
+        return new APIupdateAnalyticExperimentRequest(id, updateAnalyticExperimentRequest);
+    }
+    private okhttp3.Call updateAnalyticGoalCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4538,7 +8548,7 @@ public class AnalyticsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/analytics/experiments/{id}"
+        String localVarPath = "/v1/analytics/goals/{id}"
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -4568,73 +8578,130 @@ public class AnalyticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateAnalyticExperimentValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateAnalyticGoalValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling updateAnalyticExperiment(Async)");
+            throw new ApiException("Missing the required parameter 'id' when calling updateAnalyticGoal(Async)");
         }
         
 
-        okhttp3.Call localVarCall = updateAnalyticExperimentCall(id, _callback);
+        okhttp3.Call localVarCall = updateAnalyticGoalCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rename an experiment or change its hypothesis, notes or planned end.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return AnalyticExperimentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public AnalyticExperimentResponse updateAnalyticExperiment(String id) throws ApiException {
-        ApiResponse<AnalyticExperimentResponse> localVarResp = updateAnalyticExperimentWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rename an experiment or change its hypothesis, notes or planned end.
-     * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @return ApiResponse&lt;AnalyticExperimentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<AnalyticExperimentResponse> updateAnalyticExperimentWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateAnalyticExperimentValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
+    private ApiResponse<CreateAnalyticGoalResponse> updateAnalyticGoalWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = updateAnalyticGoalValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateAnalyticGoalResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateAnalyticGoalAsync(String id, final ApiCallback<CreateAnalyticGoalResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAnalyticGoalValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateAnalyticGoalResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAnalyticGoalRequest {
+        private final String id;
+
+        private APIupdateAnalyticGoalRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for updateAnalyticGoal
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAnalyticGoalCall(id, _callback);
+        }
+
+        /**
+         * Execute updateAnalyticGoal request
+         * @return CreateAnalyticGoalResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAnalyticGoalResponse execute() throws ApiException {
+            ApiResponse<CreateAnalyticGoalResponse> localVarResp = updateAnalyticGoalWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAnalyticGoal request with HTTP info returned
+         * @return ApiResponse&lt;CreateAnalyticGoalResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAnalyticGoalResponse> executeWithHttpInfo() throws ApiException {
+            return updateAnalyticGoalWithHttpInfo(id);
+        }
+
+        /**
+         * Execute updateAnalyticGoal request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAnalyticGoalResponse> _callback) throws ApiException {
+            return updateAnalyticGoalAsync(id, _callback);
+        }
+    }
+
     /**
-     * Rename an experiment or change its hypothesis, notes or planned end. (asynchronously)
+     * Change a goal’s target or start date, pause it (active false) or resume it.
      * 
-     * @param id The experiment id (a uuid; any other id is a 404). (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param id The goal id (a uuid; any other id is a 404). (required)
+     * @return APIupdateAnalyticGoalRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4647,11 +8714,7 @@ public class AnalyticsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAnalyticExperimentAsync(String id, final ApiCallback<AnalyticExperimentResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateAnalyticExperimentValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<AnalyticExperimentResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateAnalyticGoalRequest updateAnalyticGoal(String id) {
+        return new APIupdateAnalyticGoalRequest(id);
     }
 }

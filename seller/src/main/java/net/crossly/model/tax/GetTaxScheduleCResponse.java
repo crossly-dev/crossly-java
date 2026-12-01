@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,7 +36,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetTaxScheduleCResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetTaxScheduleCResponse {
   public static final String SERIALIZED_NAME_YEAR = "year";
   @SerializedName(SERIALIZED_NAME_YEAR)
@@ -54,6 +54,57 @@ public class GetTaxScheduleCResponse {
   @SerializedName(SERIALIZED_NAME_ADDRESS)
   private String address;
 
+  /**
+   * Line F, the accounting method the books (and so every line) are kept on.
+   */
+  @JsonAdapter(AccountingMethodEnum.Adapter.class)
+  public enum AccountingMethodEnum {
+    CASH("cash"),
+    
+    ACCRUAL("accrual");
+
+    private String value;
+
+    AccountingMethodEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static AccountingMethodEnum fromValue(String value) {
+      for (AccountingMethodEnum b : AccountingMethodEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<AccountingMethodEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final AccountingMethodEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public AccountingMethodEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return AccountingMethodEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_ACCOUNTING_METHOD = "accountingMethod";
+  @SerializedName(SERIALIZED_NAME_ACCOUNTING_METHOD)
+  private AccountingMethodEnum accountingMethod;
+
   public static final String SERIALIZED_NAME_GROSS_RECEIPTS = "grossReceipts";
   @SerializedName(SERIALIZED_NAME_GROSS_RECEIPTS)
   private BigDecimal grossReceipts;
@@ -65,6 +116,10 @@ public class GetTaxScheduleCResponse {
   public static final String SERIALIZED_NAME_NET_SALES = "netSales";
   @SerializedName(SERIALIZED_NAME_NET_SALES)
   private BigDecimal netSales;
+
+  public static final String SERIALIZED_NAME_OTHER_INCOME = "otherIncome";
+  @SerializedName(SERIALIZED_NAME_OTHER_INCOME)
+  private BigDecimal otherIncome;
 
   public static final String SERIALIZED_NAME_EXPENSES = "expenses";
   @SerializedName(SERIALIZED_NAME_EXPENSES)
@@ -189,6 +244,29 @@ public class GetTaxScheduleCResponse {
   }
 
 
+  public GetTaxScheduleCResponse accountingMethod(AccountingMethodEnum accountingMethod) {
+    
+    this.accountingMethod = accountingMethod;
+    return this;
+  }
+
+   /**
+   * Line F, the accounting method the books (and so every line) are kept on.
+   * @return accountingMethod
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Line F, the accounting method the books (and so every line) are kept on.")
+
+  public AccountingMethodEnum getAccountingMethod() {
+    return accountingMethod;
+  }
+
+
+  public void setAccountingMethod(AccountingMethodEnum accountingMethod) {
+    this.accountingMethod = accountingMethod;
+  }
+
+
   public GetTaxScheduleCResponse grossReceipts(BigDecimal grossReceipts) {
     
     this.grossReceipts = grossReceipts;
@@ -196,11 +274,11 @@ public class GetTaxScheduleCResponse {
   }
 
    /**
-   * Get grossReceipts
+   * Line 1: sales, rental income and tips.
    * @return grossReceipts
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(required = true, value = "Line 1: sales, rental income and tips.")
 
   public BigDecimal getGrossReceipts() {
     return grossReceipts;
@@ -255,6 +333,29 @@ public class GetTaxScheduleCResponse {
 
   public void setNetSales(BigDecimal netSales) {
     this.netSales = netSales;
+  }
+
+
+  public GetTaxScheduleCResponse otherIncome(BigDecimal otherIncome) {
+    
+    this.otherIncome = otherIncome;
+    return this;
+  }
+
+   /**
+   * Line 6: rental deposits kept (damage claims recovered, deposits forfeited).
+   * @return otherIncome
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Line 6: rental deposits kept (damage claims recovered, deposits forfeited).")
+
+  public BigDecimal getOtherIncome() {
+    return otherIncome;
+  }
+
+
+  public void setOtherIncome(BigDecimal otherIncome) {
+    this.otherIncome = otherIncome;
   }
 
 
@@ -437,9 +538,11 @@ public class GetTaxScheduleCResponse {
         Objects.equals(this.businessName, getTaxScheduleCResponse.businessName) &&
         Objects.equals(this.ein, getTaxScheduleCResponse.ein) &&
         Objects.equals(this.address, getTaxScheduleCResponse.address) &&
+        Objects.equals(this.accountingMethod, getTaxScheduleCResponse.accountingMethod) &&
         Objects.equals(this.grossReceipts, getTaxScheduleCResponse.grossReceipts) &&
         Objects.equals(this.returnsAndAllowances, getTaxScheduleCResponse.returnsAndAllowances) &&
         Objects.equals(this.netSales, getTaxScheduleCResponse.netSales) &&
+        Objects.equals(this.otherIncome, getTaxScheduleCResponse.otherIncome) &&
         Objects.equals(this.expenses, getTaxScheduleCResponse.expenses) &&
         Objects.equals(this.totalExpenses, getTaxScheduleCResponse.totalExpenses) &&
         Objects.equals(this.netProfit, getTaxScheduleCResponse.netProfit) &&
@@ -455,7 +558,7 @@ public class GetTaxScheduleCResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(year, businessName, ein, address, grossReceipts, returnsAndAllowances, netSales, expenses, totalExpenses, netProfit, partII, partIII, cents, counts);
+    return Objects.hash(year, businessName, ein, address, accountingMethod, grossReceipts, returnsAndAllowances, netSales, otherIncome, expenses, totalExpenses, netProfit, partII, partIII, cents, counts);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -473,9 +576,11 @@ public class GetTaxScheduleCResponse {
     sb.append("    businessName: ").append(toIndentedString(businessName)).append("\n");
     sb.append("    ein: ").append(toIndentedString(ein)).append("\n");
     sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append("    accountingMethod: ").append(toIndentedString(accountingMethod)).append("\n");
     sb.append("    grossReceipts: ").append(toIndentedString(grossReceipts)).append("\n");
     sb.append("    returnsAndAllowances: ").append(toIndentedString(returnsAndAllowances)).append("\n");
     sb.append("    netSales: ").append(toIndentedString(netSales)).append("\n");
+    sb.append("    otherIncome: ").append(toIndentedString(otherIncome)).append("\n");
     sb.append("    expenses: ").append(toIndentedString(expenses)).append("\n");
     sb.append("    totalExpenses: ").append(toIndentedString(totalExpenses)).append("\n");
     sb.append("    netProfit: ").append(toIndentedString(netProfit)).append("\n");

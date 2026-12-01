@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,10 +27,13 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import net.crossly.model.common.CreateNftMarketExternalResaleResponse;
-import net.crossly.model.common.CreateNftMarketListingResponse;
+import net.crossly.model.nft.CreateNftMarketExternalResaleRequest;
+import net.crossly.model.nft.CreateNftMarketExternalResaleResponse;
+import net.crossly.model.nft.CreateNftMarketListingConfirmSaleRequest;
+import net.crossly.model.nft.CreateNftMarketListingRequest;
+import net.crossly.model.nft.CreateNftMarketListingResponse;
 import net.crossly.model.common.Error;
-import net.crossly.model.common.GetNftMarketListingResponse;
+import net.crossly.model.nft.GetNftMarketListingResponse;
 import net.crossly.model.common.OkResponse;
 
 import java.lang.reflect.Type;
@@ -76,24 +79,7 @@ public class NftMarketApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createNftMarketExternalResale
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createNftMarketExternalResaleCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createNftMarketExternalResaleCall(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -108,7 +94,7 @@ public class NftMarketApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createNftMarketExternalResaleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/nft-market/external-resale";
@@ -128,7 +114,7 @@ public class NftMarketApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -140,89 +126,130 @@ public class NftMarketApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createNftMarketExternalResaleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createNftMarketExternalResaleValidateBeforeCall(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createNftMarketExternalResaleRequest' is set
+        if (createNftMarketExternalResaleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createNftMarketExternalResaleRequest' when calling createNftMarketExternalResale(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createNftMarketExternalResaleCall(_callback);
+        okhttp3.Call localVarCall = createNftMarketExternalResaleCall(createNftMarketExternalResaleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
-     * 
-     * @return CreateNftMarketExternalResaleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateNftMarketExternalResaleResponse createNftMarketExternalResale() throws ApiException {
-        ApiResponse<CreateNftMarketExternalResaleResponse> localVarResp = createNftMarketExternalResaleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
-     * 
-     * @return ApiResponse&lt;CreateNftMarketExternalResaleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateNftMarketExternalResaleResponse> createNftMarketExternalResaleWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createNftMarketExternalResaleValidateBeforeCall(null);
+    private ApiResponse<CreateNftMarketExternalResaleResponse> createNftMarketExternalResaleWithHttpInfo(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createNftMarketExternalResaleValidateBeforeCall(createNftMarketExternalResaleRequest, null);
         Type localVarReturnType = new TypeToken<CreateNftMarketExternalResaleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createNftMarketExternalResaleAsync(final ApiCallback<CreateNftMarketExternalResaleResponse> _callback) throws ApiException {
+    private okhttp3.Call createNftMarketExternalResaleAsync(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest, final ApiCallback<CreateNftMarketExternalResaleResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createNftMarketExternalResaleValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createNftMarketExternalResaleValidateBeforeCall(createNftMarketExternalResaleRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateNftMarketExternalResaleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateNftMarketExternalResaleRequest {
+        private final CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest;
+
+        private APIcreateNftMarketExternalResaleRequest(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest) {
+            this.createNftMarketExternalResaleRequest = createNftMarketExternalResaleRequest;
+        }
+
+        /**
+         * Build call for createNftMarketExternalResale
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createNftMarketExternalResaleCall(createNftMarketExternalResaleRequest, _callback);
+        }
+
+        /**
+         * Execute createNftMarketExternalResale request
+         * @return CreateNftMarketExternalResaleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateNftMarketExternalResaleResponse execute() throws ApiException {
+            ApiResponse<CreateNftMarketExternalResaleResponse> localVarResp = createNftMarketExternalResaleWithHttpInfo(createNftMarketExternalResaleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createNftMarketExternalResale request with HTTP info returned
+         * @return ApiResponse&lt;CreateNftMarketExternalResaleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateNftMarketExternalResaleResponse> executeWithHttpInfo() throws ApiException {
+            return createNftMarketExternalResaleWithHttpInfo(createNftMarketExternalResaleRequest);
+        }
+
+        /**
+         * Execute createNftMarketExternalResale request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateNftMarketExternalResaleResponse> _callback) throws ApiException {
+            return createNftMarketExternalResaleAsync(createNftMarketExternalResaleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createNftMarketListing
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
+     * 
+     * @param createNftMarketExternalResaleRequest  (required)
+     * @return APIcreateNftMarketExternalResaleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -235,7 +262,10 @@ public class NftMarketApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createNftMarketListingCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateNftMarketExternalResaleRequest createNftMarketExternalResale(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest) {
+        return new APIcreateNftMarketExternalResaleRequest(createNftMarketExternalResaleRequest);
+    }
+    private okhttp3.Call createNftMarketListingCall(CreateNftMarketListingRequest createNftMarketListingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -250,7 +280,7 @@ public class NftMarketApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createNftMarketListingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/nft-market/listings";
@@ -270,7 +300,7 @@ public class NftMarketApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -282,90 +312,130 @@ public class NftMarketApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createNftMarketListingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createNftMarketListingValidateBeforeCall(CreateNftMarketListingRequest createNftMarketListingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createNftMarketListingRequest' is set
+        if (createNftMarketListingRequest == null) {
+            throw new ApiException("Missing the required parameter 'createNftMarketListingRequest' when calling createNftMarketListing(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createNftMarketListingCall(_callback);
+        okhttp3.Call localVarCall = createNftMarketListingCall(createNftMarketListingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List an NFT you own for resale on the Crossly marketplace.
-     * 
-     * @return CreateNftMarketListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateNftMarketListingResponse createNftMarketListing() throws ApiException {
-        ApiResponse<CreateNftMarketListingResponse> localVarResp = createNftMarketListingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List an NFT you own for resale on the Crossly marketplace.
-     * 
-     * @return ApiResponse&lt;CreateNftMarketListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateNftMarketListingResponse> createNftMarketListingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createNftMarketListingValidateBeforeCall(null);
+    private ApiResponse<CreateNftMarketListingResponse> createNftMarketListingWithHttpInfo(CreateNftMarketListingRequest createNftMarketListingRequest) throws ApiException {
+        okhttp3.Call localVarCall = createNftMarketListingValidateBeforeCall(createNftMarketListingRequest, null);
         Type localVarReturnType = new TypeToken<CreateNftMarketListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List an NFT you own for resale on the Crossly marketplace. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createNftMarketListingAsync(final ApiCallback<CreateNftMarketListingResponse> _callback) throws ApiException {
+    private okhttp3.Call createNftMarketListingAsync(CreateNftMarketListingRequest createNftMarketListingRequest, final ApiCallback<CreateNftMarketListingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createNftMarketListingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createNftMarketListingValidateBeforeCall(createNftMarketListingRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateNftMarketListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateNftMarketListingRequest {
+        private final CreateNftMarketListingRequest createNftMarketListingRequest;
+
+        private APIcreateNftMarketListingRequest(CreateNftMarketListingRequest createNftMarketListingRequest) {
+            this.createNftMarketListingRequest = createNftMarketListingRequest;
+        }
+
+        /**
+         * Build call for createNftMarketListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createNftMarketListingCall(createNftMarketListingRequest, _callback);
+        }
+
+        /**
+         * Execute createNftMarketListing request
+         * @return CreateNftMarketListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateNftMarketListingResponse execute() throws ApiException {
+            ApiResponse<CreateNftMarketListingResponse> localVarResp = createNftMarketListingWithHttpInfo(createNftMarketListingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createNftMarketListing request with HTTP info returned
+         * @return ApiResponse&lt;CreateNftMarketListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateNftMarketListingResponse> executeWithHttpInfo() throws ApiException {
+            return createNftMarketListingWithHttpInfo(createNftMarketListingRequest);
+        }
+
+        /**
+         * Execute createNftMarketListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateNftMarketListingResponse> _callback) throws ApiException {
+            return createNftMarketListingAsync(createNftMarketListingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createNftMarketListingCancel
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List an NFT you own for resale on the Crossly marketplace.
+     * 
+     * @param createNftMarketListingRequest  (required)
+     * @return APIcreateNftMarketListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -378,7 +448,10 @@ public class NftMarketApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createNftMarketListingCancelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateNftMarketListingRequest createNftMarketListing(CreateNftMarketListingRequest createNftMarketListingRequest) {
+        return new APIcreateNftMarketListingRequest(createNftMarketListingRequest);
+    }
+    private okhttp3.Call createNftMarketListingCancelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -439,85 +512,117 @@ public class NftMarketApi {
 
     }
 
-    /**
-     * Cancel one of your open NFT listings.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createNftMarketListingCancel(String id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createNftMarketListingCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel one of your open NFT listings.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createNftMarketListingCancelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<OkResponse> createNftMarketListingCancelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createNftMarketListingCancelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel one of your open NFT listings. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createNftMarketListingCancelAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createNftMarketListingCancelAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createNftMarketListingCancelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateNftMarketListingCancelRequest {
+        private final String id;
+
+        private APIcreateNftMarketListingCancelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createNftMarketListingCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createNftMarketListingCancelCall(id, _callback);
+        }
+
+        /**
+         * Execute createNftMarketListingCancel request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = createNftMarketListingCancelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createNftMarketListingCancel request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return createNftMarketListingCancelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createNftMarketListingCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return createNftMarketListingCancelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createNftMarketListingConfirmSale
+     * Cancel one of your open NFT listings.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateNftMarketListingCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -530,7 +635,10 @@ public class NftMarketApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createNftMarketListingConfirmSaleCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateNftMarketListingCancelRequest createNftMarketListingCancel(String id) {
+        return new APIcreateNftMarketListingCancelRequest(id);
+    }
+    private okhttp3.Call createNftMarketListingConfirmSaleCall(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -545,7 +653,7 @@ public class NftMarketApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createNftMarketListingConfirmSaleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/nft-market/listings/{id}/confirm-sale"
@@ -566,7 +674,7 @@ public class NftMarketApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -578,97 +686,138 @@ public class NftMarketApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createNftMarketListingConfirmSaleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createNftMarketListingConfirmSaleValidateBeforeCall(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createNftMarketListingConfirmSale(Async)");
         }
         
+        // verify the required parameter 'createNftMarketListingConfirmSaleRequest' is set
+        if (createNftMarketListingConfirmSaleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createNftMarketListingConfirmSaleRequest' when calling createNftMarketListingConfirmSale(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createNftMarketListingConfirmSaleCall(id, _callback);
+        okhttp3.Call localVarCall = createNftMarketListingConfirmSaleCall(id, createNftMarketListingConfirmSaleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createNftMarketListingConfirmSale(String id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createNftMarketListingConfirmSaleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createNftMarketListingConfirmSaleWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createNftMarketListingConfirmSaleValidateBeforeCall(id, null);
+    private ApiResponse<OkResponse> createNftMarketListingConfirmSaleWithHttpInfo(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createNftMarketListingConfirmSaleValidateBeforeCall(id, createNftMarketListingConfirmSaleRequest, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createNftMarketListingConfirmSaleAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createNftMarketListingConfirmSaleAsync(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest, final ApiCallback<OkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createNftMarketListingConfirmSaleValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createNftMarketListingConfirmSaleValidateBeforeCall(id, createNftMarketListingConfirmSaleRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateNftMarketListingConfirmSaleRequest {
+        private final String id;
+        private final CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest;
+
+        private APIcreateNftMarketListingConfirmSaleRequest(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest) {
+            this.id = id;
+            this.createNftMarketListingConfirmSaleRequest = createNftMarketListingConfirmSaleRequest;
+        }
+
+        /**
+         * Build call for createNftMarketListingConfirmSale
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createNftMarketListingConfirmSaleCall(id, createNftMarketListingConfirmSaleRequest, _callback);
+        }
+
+        /**
+         * Execute createNftMarketListingConfirmSale request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = createNftMarketListingConfirmSaleWithHttpInfo(id, createNftMarketListingConfirmSaleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createNftMarketListingConfirmSale request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return createNftMarketListingConfirmSaleWithHttpInfo(id, createNftMarketListingConfirmSaleRequest);
+        }
+
+        /**
+         * Execute createNftMarketListingConfirmSale request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return createNftMarketListingConfirmSaleAsync(id, createNftMarketListingConfirmSaleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getNftMarketListing
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
+     * 
+     * @param id  (required)
+     * @param createNftMarketListingConfirmSaleRequest  (required)
+     * @return APIcreateNftMarketListingConfirmSaleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -681,7 +830,10 @@ public class NftMarketApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getNftMarketListingCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSale(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest) {
+        return new APIcreateNftMarketListingConfirmSaleRequest(id, createNftMarketListingConfirmSaleRequest);
+    }
+    private okhttp3.Call getNftMarketListingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -736,57 +888,114 @@ public class NftMarketApi {
 
     }
 
-    /**
-     * Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL).
-     * 
-     * @return GetNftMarketListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetNftMarketListingResponse getNftMarketListing() throws ApiException {
-        ApiResponse<GetNftMarketListingResponse> localVarResp = getNftMarketListingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL).
-     * 
-     * @return ApiResponse&lt;GetNftMarketListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetNftMarketListingResponse> getNftMarketListingWithHttpInfo() throws ApiException {
+    private ApiResponse<GetNftMarketListingResponse> getNftMarketListingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getNftMarketListingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetNftMarketListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call getNftMarketListingAsync(final ApiCallback<GetNftMarketListingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getNftMarketListingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetNftMarketListingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetNftMarketListingRequest {
+
+        private APIgetNftMarketListingRequest() {
+        }
+
+        /**
+         * Build call for getNftMarketListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getNftMarketListingCall(_callback);
+        }
+
+        /**
+         * Execute getNftMarketListing request
+         * @return GetNftMarketListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetNftMarketListingResponse execute() throws ApiException {
+            ApiResponse<GetNftMarketListingResponse> localVarResp = getNftMarketListingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getNftMarketListing request with HTTP info returned
+         * @return ApiResponse&lt;GetNftMarketListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetNftMarketListingResponse> executeWithHttpInfo() throws ApiException {
+            return getNftMarketListingWithHttpInfo();
+        }
+
+        /**
+         * Execute getNftMarketListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetNftMarketListingResponse> _callback) throws ApiException {
+            return getNftMarketListingAsync(_callback);
+        }
+    }
+
     /**
-     * Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL). (asynchronously)
+     * Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL).
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIgetNftMarketListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -799,11 +1008,7 @@ public class NftMarketApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getNftMarketListingAsync(final ApiCallback<GetNftMarketListingResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = getNftMarketListingValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<GetNftMarketListingResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIgetNftMarketListingRequest getNftMarketListing() {
+        return new APIgetNftMarketListingRequest();
     }
 }

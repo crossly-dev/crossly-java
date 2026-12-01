@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceDatastoreEntryIncrement"></a>
 # **createWorldExperienceDatastoreEntryIncrement**
-> CreateWorldExperienceDatastoreEntryIncrementResponse createWorldExperienceDatastoreEntryIncrement(experienceId, store, key)
+> CreateWorldExperienceDatastoreEntryIncrementResponse createWorldExperienceDatastoreEntryIncrement(experienceId, store, key).execute();
 
 Atomically add &#x60;by&#x60; to a numeric key (absent counts as 0).
 
@@ -63,7 +63,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      CreateWorldExperienceDatastoreEntryIncrementResponse result = apiInstance.createWorldExperienceDatastoreEntryIncrement(experienceId, store, key);
+      CreateWorldExperienceDatastoreEntryIncrementResponse result = apiInstance.createWorldExperienceDatastoreEntryIncrement(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#createWorldExperienceDatastoreEntryIncrement");
@@ -110,7 +111,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceMemoryQueueItem"></a>
 # **createWorldExperienceMemoryQueueItem**
-> CreateWorldPartyInviteResponse createWorldExperienceMemoryQueueItem(experienceId, queue)
+> CreateWorldPartyInviteResponse createWorldExperienceMemoryQueueItem(experienceId, queue).execute();
 
 Add an item to a MemoryStore queue (ttlSeconds ≤ 45 days, priority 0-1000).
 
@@ -137,7 +138,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String queue = "queue_example"; // String | 
     try {
-      CreateWorldPartyInviteResponse result = apiInstance.createWorldExperienceMemoryQueueItem(experienceId, queue);
+      CreateWorldPartyInviteResponse result = apiInstance.createWorldExperienceMemoryQueueItem(experienceId, queue)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#createWorldExperienceMemoryQueueItem");
@@ -183,7 +185,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceMemoryQueueRead"></a>
 # **createWorldExperienceMemoryQueueRead**
-> CreateWorldExperienceMemoryQueueReadResponse createWorldExperienceMemoryQueueRead(experienceId, queue)
+> CreateWorldExperienceMemoryQueueReadResponse createWorldExperienceMemoryQueueRead(experienceId, queue).execute();
 
 Read and hide up to &#x60;count&#x60; queue items for invisibilitySeconds; remove them with the readId.
 
@@ -210,7 +212,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String queue = "queue_example"; // String | 
     try {
-      CreateWorldExperienceMemoryQueueReadResponse result = apiInstance.createWorldExperienceMemoryQueueRead(experienceId, queue);
+      CreateWorldExperienceMemoryQueueReadResponse result = apiInstance.createWorldExperienceMemoryQueueRead(experienceId, queue)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#createWorldExperienceMemoryQueueRead");
@@ -256,7 +259,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceMessaging"></a>
 # **createWorldExperienceMessaging**
-> CreateWorldExperienceMessagingResponse createWorldExperienceMessaging(experienceId, topic)
+> CreateWorldExperienceMessagingResponse createWorldExperienceMessaging(experienceId, topic).execute();
 
 Publish a message (≤ 1 KB) to every live server of the experience subscribed to the topic.
 
@@ -283,7 +286,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String topic = "topic_example"; // String | 
     try {
-      CreateWorldExperienceMessagingResponse result = apiInstance.createWorldExperienceMessaging(experienceId, topic);
+      CreateWorldExperienceMessagingResponse result = apiInstance.createWorldExperienceMessaging(experienceId, topic)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#createWorldExperienceMessaging");
@@ -329,7 +333,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceOrderedEntryIncrement"></a>
 # **createWorldExperienceOrderedEntryIncrement**
-> WorldExperienceOrderedEntryResponse createWorldExperienceOrderedEntryIncrement(experienceId, store, key)
+> WorldExperienceOrderedEntryResponse createWorldExperienceOrderedEntryIncrement(experienceId, store, key).execute();
 
 Atomically add &#x60;by&#x60; to an OrderedStore entry.
 
@@ -357,7 +361,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      WorldExperienceOrderedEntryResponse result = apiInstance.createWorldExperienceOrderedEntryIncrement(experienceId, store, key);
+      WorldExperienceOrderedEntryResponse result = apiInstance.createWorldExperienceOrderedEntryIncrement(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#createWorldExperienceOrderedEntryIncrement");
@@ -404,7 +409,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceDatastoreEntry"></a>
 # **deleteWorldExperienceDatastoreEntry**
-> DeleteWorldExperienceDatastoreEntryResponse deleteWorldExperienceDatastoreEntry(experienceId, store, key)
+> DeleteWorldExperienceDatastoreEntryResponse deleteWorldExperienceDatastoreEntry(experienceId, store, key).execute();
 
 Remove a key (a tombstone version; history stays readable for 30 days). Honours If-Match.
 
@@ -432,7 +437,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      DeleteWorldExperienceDatastoreEntryResponse result = apiInstance.deleteWorldExperienceDatastoreEntry(experienceId, store, key);
+      DeleteWorldExperienceDatastoreEntryResponse result = apiInstance.deleteWorldExperienceDatastoreEntry(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#deleteWorldExperienceDatastoreEntry");
@@ -479,7 +485,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceMemoryMap"></a>
 # **deleteWorldExperienceMemoryMap**
-> DeleteSpatialSceneGrantResponse deleteWorldExperienceMemoryMap(experienceId, map, key)
+> DeleteSpatialSceneGrantResponse deleteWorldExperienceMemoryMap(experienceId, map, key).execute();
 
 Remove a hash map item.
 
@@ -507,7 +513,8 @@ public class Example {
     String map = "map_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceMemoryMap(experienceId, map, key);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceMemoryMap(experienceId, map, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#deleteWorldExperienceMemoryMap");
@@ -554,7 +561,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceMemoryQueueRead"></a>
 # **deleteWorldExperienceMemoryQueueRead**
-> DeleteSpatialSceneNodeResponse deleteWorldExperienceMemoryQueueRead(experienceId, queue, readId)
+> DeleteSpatialSceneNodeResponse deleteWorldExperienceMemoryQueueRead(experienceId, queue, readId).execute();
 
 Remove the items of one read (409 if the read lapsed).
 
@@ -582,7 +589,8 @@ public class Example {
     String queue = "queue_example"; // String | 
     String readId = "readId_example"; // String | 
     try {
-      DeleteSpatialSceneNodeResponse result = apiInstance.deleteWorldExperienceMemoryQueueRead(experienceId, queue, readId);
+      DeleteSpatialSceneNodeResponse result = apiInstance.deleteWorldExperienceMemoryQueueRead(experienceId, queue, readId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#deleteWorldExperienceMemoryQueueRead");
@@ -629,7 +637,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceMemorySorted"></a>
 # **deleteWorldExperienceMemorySorted**
-> DeleteSpatialSceneGrantResponse deleteWorldExperienceMemorySorted(experienceId, map, key)
+> DeleteSpatialSceneGrantResponse deleteWorldExperienceMemorySorted(experienceId, map, key).execute();
 
 Remove a sorted map item.
 
@@ -657,7 +665,8 @@ public class Example {
     String map = "map_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceMemorySorted(experienceId, map, key);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceMemorySorted(experienceId, map, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#deleteWorldExperienceMemorySorted");
@@ -704,7 +713,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceOrderedEntry"></a>
 # **deleteWorldExperienceOrderedEntry**
-> DeleteWorldExperienceOrderedEntryResponse deleteWorldExperienceOrderedEntry(experienceId, store, key)
+> DeleteWorldExperienceOrderedEntryResponse deleteWorldExperienceOrderedEntry(experienceId, store, key).execute();
 
 Remove an OrderedStore entry.
 
@@ -732,7 +741,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      DeleteWorldExperienceOrderedEntryResponse result = apiInstance.deleteWorldExperienceOrderedEntry(experienceId, store, key);
+      DeleteWorldExperienceOrderedEntryResponse result = apiInstance.deleteWorldExperienceOrderedEntry(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#deleteWorldExperienceOrderedEntry");
@@ -779,7 +789,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceDataUsage"></a>
 # **getWorldExperienceDataUsage**
-> GetWorldExperienceDataUsageResponse getWorldExperienceDataUsage(experienceId)
+> GetWorldExperienceDataUsageResponse getWorldExperienceDataUsage(experienceId).execute();
 
 Live quotas and usage: CCU, request budgets per minute, DataStore storage, MemoryStore memory.
 
@@ -805,7 +815,8 @@ public class Example {
     WorldsDataApi apiInstance = new WorldsDataApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceDataUsageResponse result = apiInstance.getWorldExperienceDataUsage(experienceId);
+      GetWorldExperienceDataUsageResponse result = apiInstance.getWorldExperienceDataUsage(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceDataUsage");
@@ -850,7 +861,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceDatastoreEntry"></a>
 # **getWorldExperienceDatastoreEntry**
-> GetWorldExperienceDatastoreEntryResponse getWorldExperienceDatastoreEntry(experienceId, store, key)
+> GetWorldExperienceDatastoreEntryResponse getWorldExperienceDatastoreEntry(experienceId, store, key).execute();
 
 The current value of a key: version (ETag \&quot;v&lt;n&gt;\&quot;), userIds and attributes.
 
@@ -878,7 +889,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      GetWorldExperienceDatastoreEntryResponse result = apiInstance.getWorldExperienceDatastoreEntry(experienceId, store, key);
+      GetWorldExperienceDatastoreEntryResponse result = apiInstance.getWorldExperienceDatastoreEntry(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceDatastoreEntry");
@@ -925,7 +937,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceDatastoreEntryVersion"></a>
 # **getWorldExperienceDatastoreEntryVersion**
-> GetWorldExperienceDatastoreEntryResponse getWorldExperienceDatastoreEntryVersion(experienceId, store, key, version)
+> GetWorldExperienceDatastoreEntryResponse getWorldExperienceDatastoreEntryVersion(experienceId, store, key, version).execute();
 
 One version of a key, including a removed one.
 
@@ -954,7 +966,8 @@ public class Example {
     String key = "key_example"; // String | 
     String version = "version_example"; // String | 
     try {
-      GetWorldExperienceDatastoreEntryResponse result = apiInstance.getWorldExperienceDatastoreEntryVersion(experienceId, store, key, version);
+      GetWorldExperienceDatastoreEntryResponse result = apiInstance.getWorldExperienceDatastoreEntryVersion(experienceId, store, key, version)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceDatastoreEntryVersion");
@@ -1002,7 +1015,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceMemoryMap"></a>
 # **getWorldExperienceMemoryMap**
-> GetWorldExperienceMemoryMapResponse getWorldExperienceMemoryMap(experienceId, map)
+> GetWorldExperienceMemoryMapResponse getWorldExperienceMemoryMap(experienceId, map).execute();
 
 Items of a MemoryStore hash map (cursor-paged, unordered).
 
@@ -1029,7 +1042,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String map = "map_example"; // String | 
     try {
-      GetWorldExperienceMemoryMapResponse result = apiInstance.getWorldExperienceMemoryMap(experienceId, map);
+      GetWorldExperienceMemoryMapResponse result = apiInstance.getWorldExperienceMemoryMap(experienceId, map)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceMemoryMap");
@@ -1075,7 +1089,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceMemoryMapByKey"></a>
 # **getWorldExperienceMemoryMapByKey**
-> GetWorldExperienceMemoryMapByKeyResponse getWorldExperienceMemoryMapByKey(experienceId, map, key)
+> GetWorldExperienceMemoryMapByKeyResponse getWorldExperienceMemoryMapByKey(experienceId, map, key).execute();
 
 One MemoryStore hash map item with its version and expiry.
 
@@ -1103,7 +1117,8 @@ public class Example {
     String map = "map_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      GetWorldExperienceMemoryMapByKeyResponse result = apiInstance.getWorldExperienceMemoryMapByKey(experienceId, map, key);
+      GetWorldExperienceMemoryMapByKeyResponse result = apiInstance.getWorldExperienceMemoryMapByKey(experienceId, map, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceMemoryMapByKey");
@@ -1150,7 +1165,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceMemoryQueue"></a>
 # **getWorldExperienceMemoryQueue**
-> GetWorldExperienceMemoryQueueResponse getWorldExperienceMemoryQueue(experienceId, queue)
+> GetWorldExperienceMemoryQueueResponse getWorldExperienceMemoryQueue(experienceId, queue).execute();
 
 Queue length (visible, in flight) and the head, without hiding anything.
 
@@ -1177,7 +1192,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String queue = "queue_example"; // String | 
     try {
-      GetWorldExperienceMemoryQueueResponse result = apiInstance.getWorldExperienceMemoryQueue(experienceId, queue);
+      GetWorldExperienceMemoryQueueResponse result = apiInstance.getWorldExperienceMemoryQueue(experienceId, queue)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceMemoryQueue");
@@ -1223,7 +1239,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceMemorySorted"></a>
 # **getWorldExperienceMemorySorted**
-> GetWorldExperienceMemoryMapResponse getWorldExperienceMemorySorted(experienceId, map)
+> GetWorldExperienceMemoryMapResponse getWorldExperienceMemorySorted(experienceId, map).execute();
 
 A MemoryStore sorted map in order (sortKey, then key); ?order&#x3D;&amp;cursor&#x3D;&amp;limit&#x3D;.
 
@@ -1250,7 +1266,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String map = "map_example"; // String | 
     try {
-      GetWorldExperienceMemoryMapResponse result = apiInstance.getWorldExperienceMemorySorted(experienceId, map);
+      GetWorldExperienceMemoryMapResponse result = apiInstance.getWorldExperienceMemorySorted(experienceId, map)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceMemorySorted");
@@ -1296,7 +1313,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceMemorySortedByKey"></a>
 # **getWorldExperienceMemorySortedByKey**
-> GetWorldExperienceMemoryMapByKeyResponse getWorldExperienceMemorySortedByKey(experienceId, map, key)
+> GetWorldExperienceMemoryMapByKeyResponse getWorldExperienceMemorySortedByKey(experienceId, map, key).execute();
 
 One sorted map item.
 
@@ -1324,7 +1341,8 @@ public class Example {
     String map = "map_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      GetWorldExperienceMemoryMapByKeyResponse result = apiInstance.getWorldExperienceMemorySortedByKey(experienceId, map, key);
+      GetWorldExperienceMemoryMapByKeyResponse result = apiInstance.getWorldExperienceMemorySortedByKey(experienceId, map, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceMemorySortedByKey");
@@ -1371,7 +1389,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceOrdered"></a>
 # **getWorldExperienceOrdered**
-> GetWorldExperienceOrderedResponse getWorldExperienceOrdered(experienceId, store)
+> GetWorldExperienceOrderedResponse getWorldExperienceOrdered(experienceId, store).execute();
 
 An OrderedStore page ranked by value; ?order&#x3D;desc|asc&amp;min&#x3D;&amp;max&#x3D;&amp;cursor&#x3D;&amp;limit&#x3D;.
 
@@ -1398,7 +1416,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String store = "store_example"; // String | 
     try {
-      GetWorldExperienceOrderedResponse result = apiInstance.getWorldExperienceOrdered(experienceId, store);
+      GetWorldExperienceOrderedResponse result = apiInstance.getWorldExperienceOrdered(experienceId, store)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceOrdered");
@@ -1444,7 +1463,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceOrderedEntry"></a>
 # **getWorldExperienceOrderedEntry**
-> WorldExperienceOrderedEntryResponse getWorldExperienceOrderedEntry(experienceId, store, key)
+> WorldExperienceOrderedEntryResponse getWorldExperienceOrderedEntry(experienceId, store, key).execute();
 
 One OrderedStore entry.
 
@@ -1472,7 +1491,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      WorldExperienceOrderedEntryResponse result = apiInstance.getWorldExperienceOrderedEntry(experienceId, store, key);
+      WorldExperienceOrderedEntryResponse result = apiInstance.getWorldExperienceOrderedEntry(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#getWorldExperienceOrderedEntry");
@@ -1519,7 +1539,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceDatastoreEntries"></a>
 # **listWorldExperienceDatastoreEntries**
-> ListWorldExperienceDatastoreEntriesResponse listWorldExperienceDatastoreEntries(experienceId, store)
+> ListWorldExperienceDatastoreEntriesResponse listWorldExperienceDatastoreEntries(experienceId, store).execute();
 
 Keys of a DataStore in key order; ?prefix&#x3D;&amp;scope&#x3D;&amp;cursor&#x3D;&amp;limit&#x3D;.
 
@@ -1546,7 +1566,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String store = "store_example"; // String | 
     try {
-      ListWorldExperienceDatastoreEntriesResponse result = apiInstance.listWorldExperienceDatastoreEntries(experienceId, store);
+      ListWorldExperienceDatastoreEntriesResponse result = apiInstance.listWorldExperienceDatastoreEntries(experienceId, store)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#listWorldExperienceDatastoreEntries");
@@ -1592,7 +1613,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceDatastoreEntryVersions"></a>
 # **listWorldExperienceDatastoreEntryVersions**
-> ListWorldExperienceDatastoreEntryVersionsResponse listWorldExperienceDatastoreEntryVersions(experienceId, store, key)
+> ListWorldExperienceDatastoreEntryVersionsResponse listWorldExperienceDatastoreEntryVersions(experienceId, store, key).execute();
 
 Versions of a key, newest first (30-day history; the current version is kept).
 
@@ -1620,7 +1641,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      ListWorldExperienceDatastoreEntryVersionsResponse result = apiInstance.listWorldExperienceDatastoreEntryVersions(experienceId, store, key);
+      ListWorldExperienceDatastoreEntryVersionsResponse result = apiInstance.listWorldExperienceDatastoreEntryVersions(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#listWorldExperienceDatastoreEntryVersions");
@@ -1667,7 +1689,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceDatastores"></a>
 # **listWorldExperienceDatastores**
-> ListWorldExperienceDatastoresResponse listWorldExperienceDatastores(experienceId)
+> ListWorldExperienceDatastoresResponse listWorldExperienceDatastores(experienceId).execute();
 
 The DataStores of an experience, with key counts and bytes.
 
@@ -1693,7 +1715,8 @@ public class Example {
     WorldsDataApi apiInstance = new WorldsDataApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      ListWorldExperienceDatastoresResponse result = apiInstance.listWorldExperienceDatastores(experienceId);
+      ListWorldExperienceDatastoresResponse result = apiInstance.listWorldExperienceDatastores(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#listWorldExperienceDatastores");
@@ -1738,7 +1761,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceDatastoreEntry"></a>
 # **updateWorldExperienceDatastoreEntry**
-> UpdateWorldExperienceDatastoreEntryResponse updateWorldExperienceDatastoreEntry(experienceId, store, key)
+> UpdateWorldExperienceDatastoreEntryResponse updateWorldExperienceDatastoreEntry(experienceId, store, key).execute();
 
 Write a new version. If-Match \&quot;v&lt;n&gt;\&quot; (or ifVersion) writes only at that version; If-None-Match: * only if absent. 412 on a mismatch.
 
@@ -1766,7 +1789,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      UpdateWorldExperienceDatastoreEntryResponse result = apiInstance.updateWorldExperienceDatastoreEntry(experienceId, store, key);
+      UpdateWorldExperienceDatastoreEntryResponse result = apiInstance.updateWorldExperienceDatastoreEntry(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#updateWorldExperienceDatastoreEntry");
@@ -1813,7 +1837,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceMemoryMap"></a>
 # **updateWorldExperienceMemoryMap**
-> UpdateWorldExperienceMemoryMapResponse updateWorldExperienceMemoryMap(experienceId, map, key)
+> UpdateWorldExperienceMemoryMapResponse updateWorldExperienceMemoryMap(experienceId, map, key).execute();
 
 Set a hash map item (ttlSeconds required; ifVersion for compare-and-set).
 
@@ -1841,7 +1865,8 @@ public class Example {
     String map = "map_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      UpdateWorldExperienceMemoryMapResponse result = apiInstance.updateWorldExperienceMemoryMap(experienceId, map, key);
+      UpdateWorldExperienceMemoryMapResponse result = apiInstance.updateWorldExperienceMemoryMap(experienceId, map, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#updateWorldExperienceMemoryMap");
@@ -1888,7 +1913,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceMemorySorted"></a>
 # **updateWorldExperienceMemorySorted**
-> UpdateWorldExperienceMemoryMapResponse updateWorldExperienceMemorySorted(experienceId, map, key)
+> UpdateWorldExperienceMemoryMapResponse updateWorldExperienceMemorySorted(experienceId, map, key).execute();
 
 Set a sorted map item (ttlSeconds, optional sortKey and ifVersion).
 
@@ -1916,7 +1941,8 @@ public class Example {
     String map = "map_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      UpdateWorldExperienceMemoryMapResponse result = apiInstance.updateWorldExperienceMemorySorted(experienceId, map, key);
+      UpdateWorldExperienceMemoryMapResponse result = apiInstance.updateWorldExperienceMemorySorted(experienceId, map, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#updateWorldExperienceMemorySorted");
@@ -1963,7 +1989,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceOrderedEntry"></a>
 # **updateWorldExperienceOrderedEntry**
-> WorldExperienceOrderedEntryResponse updateWorldExperienceOrderedEntry(experienceId, store, key)
+> WorldExperienceOrderedEntryResponse updateWorldExperienceOrderedEntry(experienceId, store, key).execute();
 
 Set an OrderedStore entry to a whole number.
 
@@ -1991,7 +2017,8 @@ public class Example {
     String store = "store_example"; // String | 
     String key = "key_example"; // String | 
     try {
-      WorldExperienceOrderedEntryResponse result = apiInstance.updateWorldExperienceOrderedEntry(experienceId, store, key);
+      WorldExperienceOrderedEntryResponse result = apiInstance.updateWorldExperienceOrderedEntry(experienceId, store, key)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsDataApi#updateWorldExperienceOrderedEntry");

@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 <a name="createTcgChallenge"></a>
 # **createTcgChallenge**
-> TcgResponse createTcgChallenge(game)
+> TcgResponse createTcgChallenge(game).deckIdRequest(deckIdRequest).execute();
 
 Open a 1v1 challenge with one of your decks; another player joins it.
 
@@ -60,8 +60,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
+    DeckIdRequest deckIdRequest = new DeckIdRequest(); // DeckIdRequest | 
     try {
-      TcgResponse result = apiInstance.createTcgChallenge(game);
+      TcgResponse result = apiInstance.createTcgChallenge(game)
+            .deckIdRequest(deckIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgChallenge");
@@ -79,6 +82,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -90,7 +94,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -106,7 +110,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgDeck"></a>
 # **createTcgDeck**
-> CreateTcgDeckResponse createTcgDeck(game)
+> CreateTcgDeckResponse createTcgDeck(game).createTcgDeckRequest(createTcgDeckRequest).execute();
 
 Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
 
@@ -131,8 +135,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
+    CreateTcgDeckRequest createTcgDeckRequest = new CreateTcgDeckRequest(); // CreateTcgDeckRequest | 
     try {
-      CreateTcgDeckResponse result = apiInstance.createTcgDeck(game);
+      CreateTcgDeckResponse result = apiInstance.createTcgDeck(game)
+            .createTcgDeckRequest(createTcgDeckRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgDeck");
@@ -150,6 +157,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  |
+ **createTcgDeckRequest** | **CreateTcgDeckRequest**|  | [optional]
 
 ### Return type
 
@@ -161,7 +169,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -177,7 +185,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgMatchAct"></a>
 # **createTcgMatchAct**
-> TcgResponse createTcgMatchAct(id)
+> TcgResponse createTcgMatchAct(id).createTcgMatchActRequest(createTcgMatchActRequest).execute();
 
 Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
 
@@ -202,8 +210,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateTcgMatchActRequest createTcgMatchActRequest = new CreateTcgMatchActRequest(); // CreateTcgMatchActRequest | 
     try {
-      TcgResponse result = apiInstance.createTcgMatchAct(id);
+      TcgResponse result = apiInstance.createTcgMatchAct(id)
+            .createTcgMatchActRequest(createTcgMatchActRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgMatchAct");
@@ -221,6 +232,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createTcgMatchActRequest** | **CreateTcgMatchActRequest**|  | [optional]
 
 ### Return type
 
@@ -232,7 +244,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -248,7 +260,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgMatchJoin"></a>
 # **createTcgMatchJoin**
-> TcgResponse createTcgMatchJoin(id)
+> TcgResponse createTcgMatchJoin(id).deckIdRequest(deckIdRequest).execute();
 
 Join an open 1v1 challenge with one of your decks.
 
@@ -273,8 +285,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
+    DeckIdRequest deckIdRequest = new DeckIdRequest(); // DeckIdRequest | 
     try {
-      TcgResponse result = apiInstance.createTcgMatchJoin(id);
+      TcgResponse result = apiInstance.createTcgMatchJoin(id)
+            .deckIdRequest(deckIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgMatchJoin");
@@ -292,6 +307,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -303,7 +319,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -319,7 +335,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgPackOpen"></a>
 # **createTcgPackOpen**
-> CreateTcgPackOpenResponse createTcgPackOpen(id)
+> CreateTcgPackOpenResponse createTcgPackOpen(id).execute();
 
 Open one of your earned packs: its eight cards join your collection.
 
@@ -345,7 +361,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateTcgPackOpenResponse result = apiInstance.createTcgPackOpen(id);
+      CreateTcgPackOpenResponse result = apiInstance.createTcgPackOpen(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgPackOpen");
@@ -390,7 +407,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgPractice"></a>
 # **createTcgPractice**
-> TcgResponse createTcgPractice(game)
+> TcgResponse createTcgPractice(game).deckIdRequest(deckIdRequest).execute();
 
 Start a practice match against the house bot with one of your decks.
 
@@ -415,8 +432,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
+    DeckIdRequest deckIdRequest = new DeckIdRequest(); // DeckIdRequest | 
     try {
-      TcgResponse result = apiInstance.createTcgPractice(game);
+      TcgResponse result = apiInstance.createTcgPractice(game)
+            .deckIdRequest(deckIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgPractice");
@@ -434,6 +454,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -445,7 +466,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -461,7 +482,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgQueue"></a>
 # **createTcgQueue**
-> CreateTcgQueueResponse createTcgQueue(game)
+> CreateTcgQueueResponse createTcgQueue(game).deckIdRequest(deckIdRequest).execute();
 
 Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
 
@@ -486,8 +507,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
+    DeckIdRequest deckIdRequest = new DeckIdRequest(); // DeckIdRequest | 
     try {
-      CreateTcgQueueResponse result = apiInstance.createTcgQueue(game);
+      CreateTcgQueueResponse result = apiInstance.createTcgQueue(game)
+            .deckIdRequest(deckIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgQueue");
@@ -505,6 +529,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -516,7 +541,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -532,7 +557,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgStarter"></a>
 # **createTcgStarter**
-> CreateTcgStarterResponse createTcgStarter(game)
+> CreateTcgStarterResponse createTcgStarter(game).createTcgStarterRequest(createTcgStarterRequest).execute();
 
 Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
 
@@ -557,8 +582,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
+    CreateTcgStarterRequest createTcgStarterRequest = new CreateTcgStarterRequest(); // CreateTcgStarterRequest | 
     try {
-      CreateTcgStarterResponse result = apiInstance.createTcgStarter(game);
+      CreateTcgStarterResponse result = apiInstance.createTcgStarter(game)
+            .createTcgStarterRequest(createTcgStarterRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgStarter");
@@ -576,6 +604,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  |
+ **createTcgStarterRequest** | **CreateTcgStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -587,7 +616,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -603,7 +632,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgTable"></a>
 # **createTcgTable**
-> TcgResponse createTcgTable(game)
+> TcgResponse createTcgTable(game).createTcgTableRequest(createTcgTableRequest).execute();
 
 Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
 
@@ -628,8 +657,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
+    CreateTcgTableRequest createTcgTableRequest = new CreateTcgTableRequest(); // CreateTcgTableRequest | 
     try {
-      TcgResponse result = apiInstance.createTcgTable(game);
+      TcgResponse result = apiInstance.createTcgTable(game)
+            .createTcgTableRequest(createTcgTableRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgTable");
@@ -647,6 +679,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  |
+ **createTcgTableRequest** | **CreateTcgTableRequest**|  | [optional]
 
 ### Return type
 
@@ -658,7 +691,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -674,7 +707,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgTournament"></a>
 # **createTcgTournament**
-> CreateTcgTournamentResponse createTcgTournament(game)
+> CreateTcgTournamentResponse createTcgTournament(game).createTcgTournamentRequest(createTcgTournamentRequest).execute();
 
 Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
 
@@ -699,8 +732,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
+    CreateTcgTournamentRequest createTcgTournamentRequest = new CreateTcgTournamentRequest(); // CreateTcgTournamentRequest | 
     try {
-      CreateTcgTournamentResponse result = apiInstance.createTcgTournament(game);
+      CreateTcgTournamentResponse result = apiInstance.createTcgTournament(game)
+            .createTcgTournamentRequest(createTcgTournamentRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgTournament");
@@ -718,6 +754,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **String**|  |
+ **createTcgTournamentRequest** | **CreateTcgTournamentRequest**|  | [optional]
 
 ### Return type
 
@@ -729,7 +766,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -745,7 +782,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgTournamentDrop"></a>
 # **createTcgTournamentDrop**
-> TcgTournamentResponse createTcgTournamentDrop(id)
+> TcgTournamentResponse createTcgTournamentDrop(id).execute();
 
 Leave a tournament before it starts, or drop from it (your results stand).
 
@@ -771,7 +808,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      TcgTournamentResponse result = apiInstance.createTcgTournamentDrop(id);
+      TcgTournamentResponse result = apiInstance.createTcgTournamentDrop(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgTournamentDrop");
@@ -816,7 +854,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgTournamentRegister"></a>
 # **createTcgTournamentRegister**
-> TcgTournamentResponse createTcgTournamentRegister(id)
+> TcgTournamentResponse createTcgTournamentRegister(id).deckIdRequest(deckIdRequest).execute();
 
 Enter a tournament with an owned, legal deck before it starts.
 
@@ -841,8 +879,11 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
+    DeckIdRequest deckIdRequest = new DeckIdRequest(); // DeckIdRequest | 
     try {
-      TcgTournamentResponse result = apiInstance.createTcgTournamentRegister(id);
+      TcgTournamentResponse result = apiInstance.createTcgTournamentRegister(id)
+            .deckIdRequest(deckIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgTournamentRegister");
@@ -860,6 +901,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -871,7 +913,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -887,7 +929,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgTournamentStart"></a>
 # **createTcgTournamentStart**
-> TcgTournamentResponse createTcgTournamentStart(id)
+> TcgTournamentResponse createTcgTournamentStart(id).execute();
 
 As the host, start the tournament: Swiss rounds are sized to the field and round 1 is dealt.
 
@@ -913,7 +955,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      TcgTournamentResponse result = apiInstance.createTcgTournamentStart(id);
+      TcgTournamentResponse result = apiInstance.createTcgTournamentStart(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#createTcgTournamentStart");
@@ -958,7 +1001,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteTcgDeck"></a>
 # **deleteTcgDeck**
-> deleteTcgDeck(id)
+> deleteTcgDeck(id).execute();
 
 Delete one of your decks.
 
@@ -984,7 +1027,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      apiInstance.deleteTcgDeck(id);
+      apiInstance.deleteTcgDeck(id)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#deleteTcgDeck");
       System.err.println("Status code: " + e.getCode());
@@ -1028,7 +1072,7 @@ null (empty response body)
 
 <a name="deleteTcgQueue"></a>
 # **deleteTcgQueue**
-> deleteTcgQueue(game)
+> deleteTcgQueue(game).execute();
 
 Leave the ranked queue.
 
@@ -1054,7 +1098,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      apiInstance.deleteTcgQueue(game);
+      apiInstance.deleteTcgQueue(game)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#deleteTcgQueue");
       System.err.println("Status code: " + e.getCode());
@@ -1098,7 +1143,7 @@ null (empty response body)
 
 <a name="getTcgCreatorGamePrint"></a>
 # **getTcgCreatorGamePrint**
-> GetTcgCreatorGamePrintResponse getTcgCreatorGamePrint(id)
+> GetTcgCreatorGamePrintResponse getTcgCreatorGamePrint(id).execute();
 
 Print file links for your own creator card game (owner only): the set&#39;s print file, home sheets and a proof, for its newest version.
 
@@ -1124,7 +1169,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetTcgCreatorGamePrintResponse result = apiInstance.getTcgCreatorGamePrint(id);
+      GetTcgCreatorGamePrintResponse result = apiInstance.getTcgCreatorGamePrint(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgCreatorGamePrint");
@@ -1169,7 +1215,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgCreatorGamePrintByKind"></a>
 # **getTcgCreatorGamePrintByKind**
-> File getTcgCreatorGamePrintByKind(id, kind)
+> File getTcgCreatorGamePrintByKind(id, kind).execute();
 
 A PDF of your own creator card game (owner only): kind set | sheet | proof; ?version&#x3D;, ?paper&#x3D;letter|a4, ?card&#x3D; for a proof. Binary (application/pdf).
 
@@ -1196,7 +1242,8 @@ public class Example {
     String id = "id_example"; // String | 
     String kind = "kind_example"; // String | 
     try {
-      File result = apiInstance.getTcgCreatorGamePrintByKind(id, kind);
+      File result = apiInstance.getTcgCreatorGamePrintByKind(id, kind)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgCreatorGamePrintByKind");
@@ -1242,7 +1289,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgLadder"></a>
 # **getTcgLadder**
-> GetTcgLadderResponse getTcgLadder(game)
+> GetTcgLadderResponse getTcgLadder(game).execute();
 
 The season&#39;s ranked leaderboard for a game: place, rating, tier and record (named only where the player chose to be).
 
@@ -1268,7 +1315,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      GetTcgLadderResponse result = apiInstance.getTcgLadder(game);
+      GetTcgLadderResponse result = apiInstance.getTcgLadder(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgLadder");
@@ -1313,7 +1361,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgLadderMe"></a>
 # **getTcgLadderMe**
-> GetTcgLadderMeResponse getTcgLadderMe(game)
+> GetTcgLadderMeResponse getTcgLadderMe(game).execute();
 
 Your ranked rating, tier, place and record this season, and whether you are queued.
 
@@ -1339,7 +1387,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      GetTcgLadderMeResponse result = apiInstance.getTcgLadderMe(game);
+      GetTcgLadderMeResponse result = apiInstance.getTcgLadderMe(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgLadderMe");
@@ -1384,7 +1433,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgMatch"></a>
 # **getTcgMatch**
-> GetTcgMatchResponse getTcgMatch(game)
+> GetTcgMatchResponse getTcgMatch(game).execute();
 
 Your recent matches, and open challenges you could join.
 
@@ -1410,7 +1459,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      GetTcgMatchResponse result = apiInstance.getTcgMatch(game);
+      GetTcgMatchResponse result = apiInstance.getTcgMatch(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgMatch");
@@ -1455,7 +1505,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgMatchById"></a>
 # **getTcgMatchById**
-> TcgResponse getTcgMatchById(id)
+> TcgResponse getTcgMatchById(id).execute();
 
 Your view of a match (no hidden information) and, on your turn, every legal move.
 
@@ -1481,7 +1531,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      TcgResponse result = apiInstance.getTcgMatchById(id);
+      TcgResponse result = apiInstance.getTcgMatchById(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgMatchById");
@@ -1526,7 +1577,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgMe"></a>
 # **getTcgMe**
-> GetTcgMeResponse getTcgMe(game)
+> GetTcgMeResponse getTcgMe(game).execute();
 
 Your starter faction, collection (card id -&gt; copies), decks and earned packs.
 
@@ -1552,7 +1603,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      GetTcgMeResponse result = apiInstance.getTcgMe(game);
+      GetTcgMeResponse result = apiInstance.getTcgMe(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgMe");
@@ -1597,7 +1649,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgPrint"></a>
 # **getTcgPrint**
-> GetTcgPrintResponse getTcgPrint(game)
+> GetTcgPrintResponse getTcgPrint(game).execute();
 
 Print files for one of Crossly&#39;s own card games: a card proof (template), 3 x 3 Letter/A4 home sheets with crop marks, and the set&#39;s print file (63 x 88 mm, 3 mm bleed).
 
@@ -1623,7 +1675,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      GetTcgPrintResponse result = apiInstance.getTcgPrint(game);
+      GetTcgPrintResponse result = apiInstance.getTcgPrint(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgPrint");
@@ -1668,7 +1721,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgTournament"></a>
 # **getTcgTournament**
-> TcgTournamentResponse getTcgTournament(id)
+> TcgTournamentResponse getTcgTournament(id).execute();
 
 A tournament&#39;s standings (points, opponents&#39; and game win %), this round&#39;s pairings and your seat.
 
@@ -1694,7 +1747,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      TcgTournamentResponse result = apiInstance.getTcgTournament(id);
+      TcgTournamentResponse result = apiInstance.getTcgTournament(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#getTcgTournament");
@@ -1739,7 +1793,7 @@ Name | Type | Description  | Notes
 
 <a name="listTcgCards"></a>
 # **listTcgCards**
-> ListTcgCardsResponse listTcgCards(game)
+> ListTcgCardsResponse listTcgCards(game).execute();
 
 The game&#39;s card pool: every card with its rules text, stats, rarity and collector number.
 
@@ -1765,7 +1819,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      ListTcgCardsResponse result = apiInstance.listTcgCards(game);
+      ListTcgCardsResponse result = apiInstance.listTcgCards(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#listTcgCards");
@@ -1810,7 +1865,7 @@ Name | Type | Description  | Notes
 
 <a name="listTcgGames"></a>
 # **listTcgGames**
-> ListTcgGamesResponse listTcgGames()
+> ListTcgGamesResponse listTcgGames().execute();
 
 Crossly&#39;s own card games: id, name, seats and card count.
 
@@ -1835,7 +1890,8 @@ public class Example {
 
     TcgApi apiInstance = new TcgApi(defaultClient);
     try {
-      ListTcgGamesResponse result = apiInstance.listTcgGames();
+      ListTcgGamesResponse result = apiInstance.listTcgGames()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#listTcgGames");
@@ -1877,7 +1933,7 @@ This endpoint does not need any parameter.
 
 <a name="listTcgTournaments"></a>
 # **listTcgTournaments**
-> ListTcgTournamentsResponse listTcgTournaments(game)
+> ListTcgTournamentsResponse listTcgTournaments(game).execute();
 
 A game&#39;s recent and upcoming Swiss tournaments (free to enter; prizes are earned packs).
 
@@ -1903,7 +1959,8 @@ public class Example {
     TcgApi apiInstance = new TcgApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      ListTcgTournamentsResponse result = apiInstance.listTcgTournaments(game);
+      ListTcgTournamentsResponse result = apiInstance.listTcgTournaments(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgApi#listTcgTournaments");

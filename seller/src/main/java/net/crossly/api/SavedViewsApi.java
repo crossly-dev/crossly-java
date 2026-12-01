@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,11 +27,13 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.saved.CreateSavedViewRequest;
 import net.crossly.model.common.Error;
-import net.crossly.model.common.ListSavedViewsItem;
-import net.crossly.model.common.ListSavedViewsResponse;
+import net.crossly.model.saved.ListSavedViewsItem;
+import net.crossly.model.saved.ListSavedViewsResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
+import net.crossly.model.saved.UpdateSavedViewRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -76,24 +78,7 @@ public class SavedViewsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createSavedView
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSavedViewCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSavedViewCall(CreateSavedViewRequest createSavedViewRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -108,7 +93,7 @@ public class SavedViewsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSavedViewRequest;
 
         // create path and map variables
         String localVarPath = "/v1/saved-views";
@@ -128,7 +113,7 @@ public class SavedViewsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -140,90 +125,130 @@ public class SavedViewsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSavedViewValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSavedViewValidateBeforeCall(CreateSavedViewRequest createSavedViewRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSavedViewRequest' is set
+        if (createSavedViewRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSavedViewRequest' when calling createSavedView(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSavedViewCall(_callback);
+        okhttp3.Call localVarCall = createSavedViewCall(createSavedViewRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a saved view preset.
-     * 
-     * @return ListSavedViewsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSavedViewsItem createSavedView() throws ApiException {
-        ApiResponse<ListSavedViewsItem> localVarResp = createSavedViewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a saved view preset.
-     * 
-     * @return ApiResponse&lt;ListSavedViewsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSavedViewsItem> createSavedViewWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSavedViewValidateBeforeCall(null);
+    private ApiResponse<ListSavedViewsItem> createSavedViewWithHttpInfo(CreateSavedViewRequest createSavedViewRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSavedViewValidateBeforeCall(createSavedViewRequest, null);
         Type localVarReturnType = new TypeToken<ListSavedViewsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a saved view preset. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSavedViewAsync(final ApiCallback<ListSavedViewsItem> _callback) throws ApiException {
+    private okhttp3.Call createSavedViewAsync(CreateSavedViewRequest createSavedViewRequest, final ApiCallback<ListSavedViewsItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSavedViewValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSavedViewValidateBeforeCall(createSavedViewRequest, _callback);
         Type localVarReturnType = new TypeToken<ListSavedViewsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSavedViewRequest {
+        private final CreateSavedViewRequest createSavedViewRequest;
+
+        private APIcreateSavedViewRequest(CreateSavedViewRequest createSavedViewRequest) {
+            this.createSavedViewRequest = createSavedViewRequest;
+        }
+
+        /**
+         * Build call for createSavedView
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSavedViewCall(createSavedViewRequest, _callback);
+        }
+
+        /**
+         * Execute createSavedView request
+         * @return ListSavedViewsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSavedViewsItem execute() throws ApiException {
+            ApiResponse<ListSavedViewsItem> localVarResp = createSavedViewWithHttpInfo(createSavedViewRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSavedView request with HTTP info returned
+         * @return ApiResponse&lt;ListSavedViewsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSavedViewsItem> executeWithHttpInfo() throws ApiException {
+            return createSavedViewWithHttpInfo(createSavedViewRequest);
+        }
+
+        /**
+         * Execute createSavedView request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSavedViewsItem> _callback) throws ApiException {
+            return createSavedViewAsync(createSavedViewRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteSavedView
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a saved view in the store (private or shared, optionally pinned).
+     * 
+     * @param createSavedViewRequest  (required)
+     * @return APIcreateSavedViewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -236,7 +261,10 @@ public class SavedViewsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteSavedViewCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateSavedViewRequest createSavedView(CreateSavedViewRequest createSavedViewRequest) {
+        return new APIcreateSavedViewRequest(createSavedViewRequest);
+    }
+    private okhttp3.Call deleteSavedViewCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -297,85 +325,117 @@ public class SavedViewsApi {
 
     }
 
-    /**
-     * Delete a saved view preset.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteSavedView(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteSavedViewWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a saved view preset.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteSavedViewWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteSavedViewWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteSavedViewValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a saved view preset. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteSavedViewAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteSavedViewAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteSavedViewValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteSavedViewRequest {
+        private final UUID id;
+
+        private APIdeleteSavedViewRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteSavedView
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteSavedViewCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteSavedView request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteSavedViewWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteSavedView request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteSavedViewWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteSavedView request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteSavedViewAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listSavedViews
-     * @param resource  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete a saved view.
+     * 
+     * @param id  (required)
+     * @return APIdeleteSavedViewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -388,7 +448,10 @@ public class SavedViewsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSavedViewsCall(String resource, final ApiCallback _callback) throws ApiException {
+    public APIdeleteSavedViewRequest deleteSavedView(UUID id) {
+        return new APIdeleteSavedViewRequest(id);
+    }
+    private okhttp3.Call listSavedViewsCall(String resource, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -447,85 +510,125 @@ public class SavedViewsApi {
 
     }
 
-    /**
-     * List the seller&#39;s saved view presets.
-     * 
-     * @param resource  (optional)
-     * @return ListSavedViewsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSavedViewsResponse listSavedViews(String resource) throws ApiException {
-        ApiResponse<ListSavedViewsResponse> localVarResp = listSavedViewsWithHttpInfo(resource);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the seller&#39;s saved view presets.
-     * 
-     * @param resource  (optional)
-     * @return ApiResponse&lt;ListSavedViewsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSavedViewsResponse> listSavedViewsWithHttpInfo(String resource) throws ApiException {
+    private ApiResponse<ListSavedViewsResponse> listSavedViewsWithHttpInfo(String resource) throws ApiException {
         okhttp3.Call localVarCall = listSavedViewsValidateBeforeCall(resource, null);
         Type localVarReturnType = new TypeToken<ListSavedViewsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List the seller&#39;s saved view presets. (asynchronously)
-     * 
-     * @param resource  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSavedViewsAsync(String resource, final ApiCallback<ListSavedViewsResponse> _callback) throws ApiException {
+    private okhttp3.Call listSavedViewsAsync(String resource, final ApiCallback<ListSavedViewsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listSavedViewsValidateBeforeCall(resource, _callback);
         Type localVarReturnType = new TypeToken<ListSavedViewsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSavedViewsRequest {
+        private String resource;
+
+        private APIlistSavedViewsRequest() {
+        }
+
+        /**
+         * Set resource
+         * @param resource  (optional)
+         * @return APIlistSavedViewsRequest
+         */
+        public APIlistSavedViewsRequest resource(String resource) {
+            this.resource = resource;
+            return this;
+        }
+
+        /**
+         * Build call for listSavedViews
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSavedViewsCall(resource, _callback);
+        }
+
+        /**
+         * Execute listSavedViews request
+         * @return ListSavedViewsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSavedViewsResponse execute() throws ApiException {
+            ApiResponse<ListSavedViewsResponse> localVarResp = listSavedViewsWithHttpInfo(resource);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSavedViews request with HTTP info returned
+         * @return ApiResponse&lt;ListSavedViewsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSavedViewsResponse> executeWithHttpInfo() throws ApiException {
+            return listSavedViewsWithHttpInfo(resource);
+        }
+
+        /**
+         * Execute listSavedViews request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSavedViewsResponse> _callback) throws ApiException {
+            return listSavedViewsAsync(resource, _callback);
+        }
+    }
+
     /**
-     * Build call for updateSavedView
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+     * 
+     * @return APIlistSavedViewsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -538,7 +641,10 @@ public class SavedViewsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSavedViewCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistSavedViewsRequest listSavedViews() {
+        return new APIlistSavedViewsRequest();
+    }
+    private okhttp3.Call updateSavedViewCall(UUID id, UpdateSavedViewRequest updateSavedViewRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -553,7 +659,7 @@ public class SavedViewsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateSavedViewRequest;
 
         // create path and map variables
         String localVarPath = "/v1/saved-views/{id}"
@@ -574,7 +680,7 @@ public class SavedViewsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -586,73 +692,138 @@ public class SavedViewsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateSavedViewValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateSavedViewValidateBeforeCall(UUID id, UpdateSavedViewRequest updateSavedViewRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateSavedView(Async)");
         }
         
+        // verify the required parameter 'updateSavedViewRequest' is set
+        if (updateSavedViewRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateSavedViewRequest' when calling updateSavedView(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateSavedViewCall(id, _callback);
+        okhttp3.Call localVarCall = updateSavedViewCall(id, updateSavedViewRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a saved view preset.
-     * 
-     * @param id  (required)
-     * @return ListSavedViewsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSavedViewsItem updateSavedView(UUID id) throws ApiException {
-        ApiResponse<ListSavedViewsItem> localVarResp = updateSavedViewWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a saved view preset.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListSavedViewsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSavedViewsItem> updateSavedViewWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateSavedViewValidateBeforeCall(id, null);
+    private ApiResponse<ListSavedViewsItem> updateSavedViewWithHttpInfo(UUID id, UpdateSavedViewRequest updateSavedViewRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateSavedViewValidateBeforeCall(id, updateSavedViewRequest, null);
         Type localVarReturnType = new TypeToken<ListSavedViewsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateSavedViewAsync(UUID id, UpdateSavedViewRequest updateSavedViewRequest, final ApiCallback<ListSavedViewsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateSavedViewValidateBeforeCall(id, updateSavedViewRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListSavedViewsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateSavedViewRequest {
+        private final UUID id;
+        private final UpdateSavedViewRequest updateSavedViewRequest;
+
+        private APIupdateSavedViewRequest(UUID id, UpdateSavedViewRequest updateSavedViewRequest) {
+            this.id = id;
+            this.updateSavedViewRequest = updateSavedViewRequest;
+        }
+
+        /**
+         * Build call for updateSavedView
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateSavedViewCall(id, updateSavedViewRequest, _callback);
+        }
+
+        /**
+         * Execute updateSavedView request
+         * @return ListSavedViewsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSavedViewsItem execute() throws ApiException {
+            ApiResponse<ListSavedViewsItem> localVarResp = updateSavedViewWithHttpInfo(id, updateSavedViewRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateSavedView request with HTTP info returned
+         * @return ApiResponse&lt;ListSavedViewsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSavedViewsItem> executeWithHttpInfo() throws ApiException {
+            return updateSavedViewWithHttpInfo(id, updateSavedViewRequest);
+        }
+
+        /**
+         * Execute updateSavedView request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSavedViewsItem> _callback) throws ApiException {
+            return updateSavedViewAsync(id, updateSavedViewRequest, _callback);
+        }
+    }
+
     /**
-     * Update a saved view preset. (asynchronously)
+     * Update a saved view, or set it as your default.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateSavedViewRequest  (required)
+     * @return APIupdateSavedViewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -665,11 +836,7 @@ public class SavedViewsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSavedViewAsync(UUID id, final ApiCallback<ListSavedViewsItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateSavedViewValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<ListSavedViewsItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateSavedViewRequest updateSavedView(UUID id, UpdateSavedViewRequest updateSavedViewRequest) {
+        return new APIupdateSavedViewRequest(id, updateSavedViewRequest);
     }
 }

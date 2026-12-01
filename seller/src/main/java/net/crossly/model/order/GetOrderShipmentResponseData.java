@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetOrderShipmentResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetOrderShipmentResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -48,6 +48,10 @@ public class GetOrderShipmentResponseData {
   @SerializedName(SERIALIZED_NAME_SOURCE)
   private String source;
 
+  public static final String SERIALIZED_NAME_WEIGHT_OZ = "weightOz";
+  @SerializedName(SERIALIZED_NAME_WEIGHT_OZ)
+  private String weightOz;
+
   public static final String SERIALIZED_NAME_CARRIER = "carrier";
   @SerializedName(SERIALIZED_NAME_CARRIER)
   private String carrier;
@@ -64,9 +68,17 @@ public class GetOrderShipmentResponseData {
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
   private String orderId;
 
-  public static final String SERIALIZED_NAME_LABEL_COST_CENTS = "labelCostCents";
-  @SerializedName(SERIALIZED_NAME_LABEL_COST_CENTS)
-  private BigDecimal labelCostCents;
+  public static final String SERIALIZED_NAME_LENGTH_IN = "lengthIn";
+  @SerializedName(SERIALIZED_NAME_LENGTH_IN)
+  private String lengthIn;
+
+  public static final String SERIALIZED_NAME_WIDTH_IN = "widthIn";
+  @SerializedName(SERIALIZED_NAME_WIDTH_IN)
+  private String widthIn;
+
+  public static final String SERIALIZED_NAME_HEIGHT_IN = "heightIn";
+  @SerializedName(SERIALIZED_NAME_HEIGHT_IN)
+  private String heightIn;
 
   public static final String SERIALIZED_NAME_LABEL_URL = "labelUrl";
   @SerializedName(SERIALIZED_NAME_LABEL_URL)
@@ -75,6 +87,10 @@ public class GetOrderShipmentResponseData {
   public static final String SERIALIZED_NAME_LABEL_QR_URL = "labelQrUrl";
   @SerializedName(SERIALIZED_NAME_LABEL_QR_URL)
   private String labelQrUrl;
+
+  public static final String SERIALIZED_NAME_LABEL_COST_CENTS = "labelCostCents";
+  @SerializedName(SERIALIZED_NAME_LABEL_COST_CENTS)
+  private BigDecimal labelCostCents;
 
   public static final String SERIALIZED_NAME_SHIPPO_SHIPMENT_ID = "shippoShipmentId";
   @SerializedName(SERIALIZED_NAME_SHIPPO_SHIPMENT_ID)
@@ -87,6 +103,18 @@ public class GetOrderShipmentResponseData {
   public static final String SERIALIZED_NAME_VOIDED_AT = "voidedAt";
   @SerializedName(SERIALIZED_NAME_VOIDED_AT)
   private OffsetDateTime voidedAt;
+
+  public static final String SERIALIZED_NAME_PRESET_ID = "presetId";
+  @SerializedName(SERIALIZED_NAME_PRESET_ID)
+  private String presetId;
+
+  public static final String SERIALIZED_NAME_LABEL_PRINTED_AT = "labelPrintedAt";
+  @SerializedName(SERIALIZED_NAME_LABEL_PRINTED_AT)
+  private OffsetDateTime labelPrintedAt;
+
+  public static final String SERIALIZED_NAME_LABEL_PRINT_JOB_ID = "labelPrintJobId";
+  @SerializedName(SERIALIZED_NAME_LABEL_PRINT_JOB_ID)
+  private String labelPrintJobId;
 
   public GetOrderShipmentResponseData() { 
   }
@@ -183,6 +211,29 @@ public class GetOrderShipmentResponseData {
   }
 
 
+  public GetOrderShipmentResponseData weightOz(String weightOz) {
+    
+    this.weightOz = weightOz;
+    return this;
+  }
+
+   /**
+   * Get weightOz
+   * @return weightOz
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getWeightOz() {
+    return weightOz;
+  }
+
+
+  public void setWeightOz(String weightOz) {
+    this.weightOz = weightOz;
+  }
+
+
   public GetOrderShipmentResponseData carrier(String carrier) {
     
     this.carrier = carrier;
@@ -275,26 +326,72 @@ public class GetOrderShipmentResponseData {
   }
 
 
-  public GetOrderShipmentResponseData labelCostCents(BigDecimal labelCostCents) {
+  public GetOrderShipmentResponseData lengthIn(String lengthIn) {
     
-    this.labelCostCents = labelCostCents;
+    this.lengthIn = lengthIn;
     return this;
   }
 
    /**
-   * Get labelCostCents
-   * @return labelCostCents
+   * Get lengthIn
+   * @return lengthIn
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public BigDecimal getLabelCostCents() {
-    return labelCostCents;
+  public String getLengthIn() {
+    return lengthIn;
   }
 
 
-  public void setLabelCostCents(BigDecimal labelCostCents) {
-    this.labelCostCents = labelCostCents;
+  public void setLengthIn(String lengthIn) {
+    this.lengthIn = lengthIn;
+  }
+
+
+  public GetOrderShipmentResponseData widthIn(String widthIn) {
+    
+    this.widthIn = widthIn;
+    return this;
+  }
+
+   /**
+   * Get widthIn
+   * @return widthIn
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getWidthIn() {
+    return widthIn;
+  }
+
+
+  public void setWidthIn(String widthIn) {
+    this.widthIn = widthIn;
+  }
+
+
+  public GetOrderShipmentResponseData heightIn(String heightIn) {
+    
+    this.heightIn = heightIn;
+    return this;
+  }
+
+   /**
+   * Get heightIn
+   * @return heightIn
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getHeightIn() {
+    return heightIn;
+  }
+
+
+  public void setHeightIn(String heightIn) {
+    this.heightIn = heightIn;
   }
 
 
@@ -341,6 +438,29 @@ public class GetOrderShipmentResponseData {
 
   public void setLabelQrUrl(String labelQrUrl) {
     this.labelQrUrl = labelQrUrl;
+  }
+
+
+  public GetOrderShipmentResponseData labelCostCents(BigDecimal labelCostCents) {
+    
+    this.labelCostCents = labelCostCents;
+    return this;
+  }
+
+   /**
+   * Get labelCostCents
+   * @return labelCostCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getLabelCostCents() {
+    return labelCostCents;
+  }
+
+
+  public void setLabelCostCents(BigDecimal labelCostCents) {
+    this.labelCostCents = labelCostCents;
   }
 
 
@@ -413,6 +533,75 @@ public class GetOrderShipmentResponseData {
   }
 
 
+  public GetOrderShipmentResponseData presetId(String presetId) {
+    
+    this.presetId = presetId;
+    return this;
+  }
+
+   /**
+   * Get presetId
+   * @return presetId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getPresetId() {
+    return presetId;
+  }
+
+
+  public void setPresetId(String presetId) {
+    this.presetId = presetId;
+  }
+
+
+  public GetOrderShipmentResponseData labelPrintedAt(OffsetDateTime labelPrintedAt) {
+    
+    this.labelPrintedAt = labelPrintedAt;
+    return this;
+  }
+
+   /**
+   * Get labelPrintedAt
+   * @return labelPrintedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getLabelPrintedAt() {
+    return labelPrintedAt;
+  }
+
+
+  public void setLabelPrintedAt(OffsetDateTime labelPrintedAt) {
+    this.labelPrintedAt = labelPrintedAt;
+  }
+
+
+  public GetOrderShipmentResponseData labelPrintJobId(String labelPrintJobId) {
+    
+    this.labelPrintJobId = labelPrintJobId;
+    return this;
+  }
+
+   /**
+   * Get labelPrintJobId
+   * @return labelPrintJobId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getLabelPrintJobId() {
+    return labelPrintJobId;
+  }
+
+
+  public void setLabelPrintJobId(String labelPrintJobId) {
+    this.labelPrintJobId = labelPrintJobId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -426,16 +615,23 @@ public class GetOrderShipmentResponseData {
         Objects.equals(this.createdAt, getOrderShipmentResponseData.createdAt) &&
         Objects.equals(this.userId, getOrderShipmentResponseData.userId) &&
         Objects.equals(this.source, getOrderShipmentResponseData.source) &&
+        Objects.equals(this.weightOz, getOrderShipmentResponseData.weightOz) &&
         Objects.equals(this.carrier, getOrderShipmentResponseData.carrier) &&
         Objects.equals(this.service, getOrderShipmentResponseData.service) &&
         Objects.equals(this.trackingNumber, getOrderShipmentResponseData.trackingNumber) &&
         Objects.equals(this.orderId, getOrderShipmentResponseData.orderId) &&
-        Objects.equals(this.labelCostCents, getOrderShipmentResponseData.labelCostCents) &&
+        Objects.equals(this.lengthIn, getOrderShipmentResponseData.lengthIn) &&
+        Objects.equals(this.widthIn, getOrderShipmentResponseData.widthIn) &&
+        Objects.equals(this.heightIn, getOrderShipmentResponseData.heightIn) &&
         Objects.equals(this.labelUrl, getOrderShipmentResponseData.labelUrl) &&
         Objects.equals(this.labelQrUrl, getOrderShipmentResponseData.labelQrUrl) &&
+        Objects.equals(this.labelCostCents, getOrderShipmentResponseData.labelCostCents) &&
         Objects.equals(this.shippoShipmentId, getOrderShipmentResponseData.shippoShipmentId) &&
         Objects.equals(this.trackingRegisteredAt, getOrderShipmentResponseData.trackingRegisteredAt) &&
-        Objects.equals(this.voidedAt, getOrderShipmentResponseData.voidedAt);
+        Objects.equals(this.voidedAt, getOrderShipmentResponseData.voidedAt) &&
+        Objects.equals(this.presetId, getOrderShipmentResponseData.presetId) &&
+        Objects.equals(this.labelPrintedAt, getOrderShipmentResponseData.labelPrintedAt) &&
+        Objects.equals(this.labelPrintJobId, getOrderShipmentResponseData.labelPrintJobId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -444,7 +640,7 @@ public class GetOrderShipmentResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, source, carrier, service, trackingNumber, orderId, labelCostCents, labelUrl, labelQrUrl, shippoShipmentId, trackingRegisteredAt, voidedAt);
+    return Objects.hash(id, createdAt, userId, source, weightOz, carrier, service, trackingNumber, orderId, lengthIn, widthIn, heightIn, labelUrl, labelQrUrl, labelCostCents, shippoShipmentId, trackingRegisteredAt, voidedAt, presetId, labelPrintedAt, labelPrintJobId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -462,16 +658,23 @@ public class GetOrderShipmentResponseData {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    weightOz: ").append(toIndentedString(weightOz)).append("\n");
     sb.append("    carrier: ").append(toIndentedString(carrier)).append("\n");
     sb.append("    service: ").append(toIndentedString(service)).append("\n");
     sb.append("    trackingNumber: ").append(toIndentedString(trackingNumber)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
-    sb.append("    labelCostCents: ").append(toIndentedString(labelCostCents)).append("\n");
+    sb.append("    lengthIn: ").append(toIndentedString(lengthIn)).append("\n");
+    sb.append("    widthIn: ").append(toIndentedString(widthIn)).append("\n");
+    sb.append("    heightIn: ").append(toIndentedString(heightIn)).append("\n");
     sb.append("    labelUrl: ").append(toIndentedString(labelUrl)).append("\n");
     sb.append("    labelQrUrl: ").append(toIndentedString(labelQrUrl)).append("\n");
+    sb.append("    labelCostCents: ").append(toIndentedString(labelCostCents)).append("\n");
     sb.append("    shippoShipmentId: ").append(toIndentedString(shippoShipmentId)).append("\n");
     sb.append("    trackingRegisteredAt: ").append(toIndentedString(trackingRegisteredAt)).append("\n");
     sb.append("    voidedAt: ").append(toIndentedString(voidedAt)).append("\n");
+    sb.append("    presetId: ").append(toIndentedString(presetId)).append("\n");
+    sb.append("    labelPrintedAt: ").append(toIndentedString(labelPrintedAt)).append("\n");
+    sb.append("    labelPrintJobId: ").append(toIndentedString(labelPrintJobId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

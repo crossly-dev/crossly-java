@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,43 +27,73 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.cbx.CreateCbxAccrualPurchaseRequest;
 import net.crossly.model.cbx.CreateCbxAccrualPurchaseResponse;
+import net.crossly.model.cbx.CreateCbxAccrualRequest;
 import net.crossly.model.cbx.CreateCbxAccrualResponse;
+import net.crossly.model.cbx.CreateCbxAdCreditPurchaseRequest;
 import net.crossly.model.cbx.CreateCbxAdCreditPurchaseResponse;
 import net.crossly.model.cbx.CreateCbxAdCreditQuoteResponse;
+import net.crossly.model.cbx.CreateCbxAdCreditSpendRequest;
 import net.crossly.model.cbx.CreateCbxAdCreditSpendResponse;
 import net.crossly.model.cbx.CreateCbxBoostPauseResponse;
+import net.crossly.model.cbx.CreateCbxBoostRequest;
 import net.crossly.model.cbx.CreateCbxBoostResponse;
+import net.crossly.model.cbx.CreateCbxCampaignExecuteByCampaignIdRequest;
 import net.crossly.model.cbx.CreateCbxCampaignExecuteByCampaignIdResponse;
 import net.crossly.model.cbx.CreateCbxCampaignPreviewResponse;
+import net.crossly.model.cbx.CreateCbxCampaignRequest;
 import net.crossly.model.cbx.CreateCbxCampaignResponse;
+import net.crossly.model.cbx.CreateCbxClaimQuoteRequest;
 import net.crossly.model.cbx.CreateCbxClaimQuoteResponse;
+import net.crossly.model.cbx.CreateCbxClaimRequest;
 import net.crossly.model.cbx.CreateCbxClaimResponse;
 import net.crossly.model.cbx.CreateCbxClaimSendResponse;
+import net.crossly.model.cbx.CreateCbxCreditDrawRequest;
 import net.crossly.model.cbx.CreateCbxCreditDrawResponse;
+import net.crossly.model.cbx.CreateCbxCreditFreezeRequest;
 import net.crossly.model.cbx.CreateCbxCreditFreezeResponse;
 import net.crossly.model.cbx.CreateCbxCreditRefreshResponse;
+import net.crossly.model.cbx.CreateCbxCreditRepayRequest;
 import net.crossly.model.cbx.CreateCbxCreditRepayResponse;
 import net.crossly.model.cbx.CreateCbxDisbursementRuleCheckResponse;
+import net.crossly.model.cbx.CreateCbxDisbursementRuleRequest;
 import net.crossly.model.cbx.CreateCbxDisbursementRuleResponse;
+import net.crossly.model.cbx.CreateCbxEarnTierRequest;
 import net.crossly.model.cbx.CreateCbxEarnTierResponse;
+import net.crossly.model.cbx.CreateCbxRateQuoteRequest;
 import net.crossly.model.cbx.CreateCbxRateQuoteResponse;
+import net.crossly.model.cbx.CreateCbxRedemptionQuoteRequest;
 import net.crossly.model.cbx.CreateCbxRedemptionQuoteResponse;
+import net.crossly.model.cbx.CreateCbxRedemptionRequest;
 import net.crossly.model.cbx.CreateCbxRedemptionResponse;
+import net.crossly.model.cbx.CreateCbxReserveRequest;
 import net.crossly.model.cbx.CreateCbxReserveResponse;
+import net.crossly.model.cbx.CreateCbxRevenueSweepRequest;
 import net.crossly.model.cbx.CreateCbxRevenueSweepResponse;
+import net.crossly.model.cbx.CreateCbxSpendRequest;
 import net.crossly.model.cbx.CreateCbxSpendResponse;
 import net.crossly.model.cbx.CreateCbxSpendReverseResponse;
+import net.crossly.model.cbx.CreateCbxStakeTierRequest;
 import net.crossly.model.cbx.CreateCbxStakeTierResponse;
+import net.crossly.model.cbx.CreateCbxSubjectGrantRequest;
 import net.crossly.model.cbx.CreateCbxSubjectGrantResponse;
+import net.crossly.model.cbx.CreateCbxSubjectRequest;
 import net.crossly.model.cbx.CreateCbxSubjectResponse;
+import net.crossly.model.cbx.CreateCbxSubjectSpendPlanRequest;
 import net.crossly.model.cbx.CreateCbxSubjectSpendPlanResponse;
+import net.crossly.model.cbx.CreateCbxSubjectStakeRequest;
 import net.crossly.model.cbx.CreateCbxSubjectStakeResponse;
 import net.crossly.model.cbx.CreateCbxSubjectStakeUnstakeResponse;
+import net.crossly.model.cbx.CreateCbxWalletChallengeRequest;
 import net.crossly.model.cbx.CreateCbxWalletChallengeResponse;
+import net.crossly.model.cbx.CreateCbxWalletPaymentConfirmRequest;
 import net.crossly.model.cbx.CreateCbxWalletPaymentConfirmResponse;
+import net.crossly.model.cbx.CreateCbxWalletPaymentQuoteRequest;
 import net.crossly.model.cbx.CreateCbxWalletPaymentQuoteResponse;
+import net.crossly.model.cbx.CreateCbxWalletPaymentResolveRequest;
 import net.crossly.model.cbx.CreateCbxWalletPaymentResolveResponse;
+import net.crossly.model.cbx.CreateCbxWalletVerifyRequest;
 import net.crossly.model.cbx.CreateCbxWalletVerifyResponse;
 import net.crossly.model.world.CreateWorldSpaceJoinResponse;
 import net.crossly.model.common.Error;
@@ -91,6 +121,7 @@ import net.crossly.model.cbx.ListCbxStakeTiersResponse;
 import net.crossly.model.cbx.ListCbxSubjectGrantsResponse;
 import net.crossly.model.cbx.ListCbxSubjectLedgerResponse;
 import net.crossly.model.cbx.ListCbxWalletPaymentReviewResponse;
+import net.crossly.model.common.ReasonRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -135,24 +166,7 @@ public class CbxApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createCbxAccrual
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxAccrualCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxAccrualCall(CreateCbxAccrualRequest createCbxAccrualRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -167,7 +181,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxAccrualRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/accruals";
@@ -187,7 +201,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -199,89 +213,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxAccrualValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxAccrualValidateBeforeCall(CreateCbxAccrualRequest createCbxAccrualRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxAccrualRequest' is set
+        if (createCbxAccrualRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxAccrualRequest' when calling createCbxAccrual(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxAccrualCall(_callback);
+        okhttp3.Call localVarCall = createCbxAccrualCall(createCbxAccrualRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Record cashback a user earned, in cents.
-     * The accrual is PENDING until its maturation window closes, then converts to CBX at that moment&#39;s market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
-     * @return CreateCbxAccrualResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxAccrualResponse createCbxAccrual() throws ApiException {
-        ApiResponse<CreateCbxAccrualResponse> localVarResp = createCbxAccrualWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Record cashback a user earned, in cents.
-     * The accrual is PENDING until its maturation window closes, then converts to CBX at that moment&#39;s market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
-     * @return ApiResponse&lt;CreateCbxAccrualResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxAccrualResponse> createCbxAccrualWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxAccrualValidateBeforeCall(null);
+    private ApiResponse<CreateCbxAccrualResponse> createCbxAccrualWithHttpInfo(CreateCbxAccrualRequest createCbxAccrualRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxAccrualValidateBeforeCall(createCbxAccrualRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxAccrualResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Record cashback a user earned, in cents. (asynchronously)
-     * The accrual is PENDING until its maturation window closes, then converts to CBX at that moment&#39;s market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxAccrualAsync(final ApiCallback<CreateCbxAccrualResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxAccrualAsync(CreateCbxAccrualRequest createCbxAccrualRequest, final ApiCallback<CreateCbxAccrualResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxAccrualValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxAccrualValidateBeforeCall(createCbxAccrualRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxAccrualResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxAccrualRequest {
+        private final CreateCbxAccrualRequest createCbxAccrualRequest;
+
+        private APIcreateCbxAccrualRequest(CreateCbxAccrualRequest createCbxAccrualRequest) {
+            this.createCbxAccrualRequest = createCbxAccrualRequest;
+        }
+
+        /**
+         * Build call for createCbxAccrual
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxAccrualCall(createCbxAccrualRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxAccrual request
+         * @return CreateCbxAccrualResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxAccrualResponse execute() throws ApiException {
+            ApiResponse<CreateCbxAccrualResponse> localVarResp = createCbxAccrualWithHttpInfo(createCbxAccrualRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxAccrual request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxAccrualResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxAccrualResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxAccrualWithHttpInfo(createCbxAccrualRequest);
+        }
+
+        /**
+         * Execute createCbxAccrual request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxAccrualResponse> _callback) throws ApiException {
+            return createCbxAccrualAsync(createCbxAccrualRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxAccrualPurchase
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Record cashback a user earned, in cents.
+     * The accrual is PENDING until its maturation window closes, then converts to CBX at that moment&#39;s market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
+     * @param createCbxAccrualRequest  (required)
+     * @return APIcreateCbxAccrualRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -294,7 +349,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxAccrualPurchaseCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxAccrualRequest createCbxAccrual(CreateCbxAccrualRequest createCbxAccrualRequest) {
+        return new APIcreateCbxAccrualRequest(createCbxAccrualRequest);
+    }
+    private okhttp3.Call createCbxAccrualPurchaseCall(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -309,7 +367,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxAccrualPurchaseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/accruals/purchase";
@@ -329,7 +387,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -341,90 +399,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxAccrualPurchaseValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxAccrualPurchaseValidateBeforeCall(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxAccrualPurchaseRequest' is set
+        if (createCbxAccrualPurchaseRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxAccrualPurchaseRequest' when calling createCbxAccrualPurchase(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxAccrualPurchaseCall(_callback);
+        okhttp3.Call localVarCall = createCbxAccrualPurchaseCall(createCbxAccrualPurchaseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Accrue cashback for an order at the resolved rate.
-     * Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and &#x60;boostBudgetExhausted&#x60; is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
-     * @return CreateCbxAccrualPurchaseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxAccrualPurchaseResponse createCbxAccrualPurchase() throws ApiException {
-        ApiResponse<CreateCbxAccrualPurchaseResponse> localVarResp = createCbxAccrualPurchaseWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Accrue cashback for an order at the resolved rate.
-     * Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and &#x60;boostBudgetExhausted&#x60; is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
-     * @return ApiResponse&lt;CreateCbxAccrualPurchaseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxAccrualPurchaseResponse> createCbxAccrualPurchaseWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxAccrualPurchaseValidateBeforeCall(null);
+    private ApiResponse<CreateCbxAccrualPurchaseResponse> createCbxAccrualPurchaseWithHttpInfo(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxAccrualPurchaseValidateBeforeCall(createCbxAccrualPurchaseRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxAccrualPurchaseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Accrue cashback for an order at the resolved rate. (asynchronously)
-     * Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and &#x60;boostBudgetExhausted&#x60; is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxAccrualPurchaseAsync(final ApiCallback<CreateCbxAccrualPurchaseResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxAccrualPurchaseAsync(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest, final ApiCallback<CreateCbxAccrualPurchaseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxAccrualPurchaseValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxAccrualPurchaseValidateBeforeCall(createCbxAccrualPurchaseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxAccrualPurchaseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxAccrualPurchaseRequest {
+        private final CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest;
+
+        private APIcreateCbxAccrualPurchaseRequest(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest) {
+            this.createCbxAccrualPurchaseRequest = createCbxAccrualPurchaseRequest;
+        }
+
+        /**
+         * Build call for createCbxAccrualPurchase
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxAccrualPurchaseCall(createCbxAccrualPurchaseRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxAccrualPurchase request
+         * @return CreateCbxAccrualPurchaseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxAccrualPurchaseResponse execute() throws ApiException {
+            ApiResponse<CreateCbxAccrualPurchaseResponse> localVarResp = createCbxAccrualPurchaseWithHttpInfo(createCbxAccrualPurchaseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxAccrualPurchase request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxAccrualPurchaseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxAccrualPurchaseResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxAccrualPurchaseWithHttpInfo(createCbxAccrualPurchaseRequest);
+        }
+
+        /**
+         * Execute createCbxAccrualPurchase request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxAccrualPurchaseResponse> _callback) throws ApiException {
+            return createCbxAccrualPurchaseAsync(createCbxAccrualPurchaseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxAccrualReverse
-     * @param accrualId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Accrue cashback for an order at the resolved rate.
+     * Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and &#x60;boostBudgetExhausted&#x60; is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
+     * @param createCbxAccrualPurchaseRequest  (required)
+     * @return APIcreateCbxAccrualPurchaseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -437,7 +535,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxAccrualReverseCall(String accrualId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxAccrualPurchaseRequest createCbxAccrualPurchase(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest) {
+        return new APIcreateCbxAccrualPurchaseRequest(createCbxAccrualPurchaseRequest);
+    }
+    private okhttp3.Call createCbxAccrualReverseCall(String accrualId, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -452,7 +553,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = reasonRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/accruals/{accrualId}/reverse"
@@ -473,7 +574,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -485,97 +586,138 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxAccrualReverseValidateBeforeCall(String accrualId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxAccrualReverseValidateBeforeCall(String accrualId, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'accrualId' is set
         if (accrualId == null) {
             throw new ApiException("Missing the required parameter 'accrualId' when calling createCbxAccrualReverse(Async)");
         }
         
+        // verify the required parameter 'reasonRequest' is set
+        if (reasonRequest == null) {
+            throw new ApiException("Missing the required parameter 'reasonRequest' when calling createCbxAccrualReverse(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCbxAccrualReverseCall(accrualId, _callback);
+        okhttp3.Call localVarCall = createCbxAccrualReverseCall(accrualId, reasonRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Claw back a pending accrual — a refund, a cancellation, fraud.
-     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
-     * @param accrualId  (required)
-     * @return CreateCbxSpendReverseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSpendReverseResponse createCbxAccrualReverse(String accrualId) throws ApiException {
-        ApiResponse<CreateCbxSpendReverseResponse> localVarResp = createCbxAccrualReverseWithHttpInfo(accrualId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Claw back a pending accrual — a refund, a cancellation, fraud.
-     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
-     * @param accrualId  (required)
-     * @return ApiResponse&lt;CreateCbxSpendReverseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSpendReverseResponse> createCbxAccrualReverseWithHttpInfo(String accrualId) throws ApiException {
-        okhttp3.Call localVarCall = createCbxAccrualReverseValidateBeforeCall(accrualId, null);
+    private ApiResponse<CreateCbxSpendReverseResponse> createCbxAccrualReverseWithHttpInfo(String accrualId, ReasonRequest reasonRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxAccrualReverseValidateBeforeCall(accrualId, reasonRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxSpendReverseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Claw back a pending accrual — a refund, a cancellation, fraud. (asynchronously)
-     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
-     * @param accrualId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxAccrualReverseAsync(String accrualId, final ApiCallback<CreateCbxSpendReverseResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxAccrualReverseAsync(String accrualId, ReasonRequest reasonRequest, final ApiCallback<CreateCbxSpendReverseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxAccrualReverseValidateBeforeCall(accrualId, _callback);
+        okhttp3.Call localVarCall = createCbxAccrualReverseValidateBeforeCall(accrualId, reasonRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSpendReverseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxAccrualReverseRequest {
+        private final String accrualId;
+        private final ReasonRequest reasonRequest;
+
+        private APIcreateCbxAccrualReverseRequest(String accrualId, ReasonRequest reasonRequest) {
+            this.accrualId = accrualId;
+            this.reasonRequest = reasonRequest;
+        }
+
+        /**
+         * Build call for createCbxAccrualReverse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxAccrualReverseCall(accrualId, reasonRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxAccrualReverse request
+         * @return CreateCbxSpendReverseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSpendReverseResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSpendReverseResponse> localVarResp = createCbxAccrualReverseWithHttpInfo(accrualId, reasonRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxAccrualReverse request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSpendReverseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSpendReverseResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxAccrualReverseWithHttpInfo(accrualId, reasonRequest);
+        }
+
+        /**
+         * Execute createCbxAccrualReverse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSpendReverseResponse> _callback) throws ApiException {
+            return createCbxAccrualReverseAsync(accrualId, reasonRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxAdCreditPurchase
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Claw back a pending accrual — a refund, a cancellation, fraud.
+     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
+     * @param accrualId  (required)
+     * @param reasonRequest  (required)
+     * @return APIcreateCbxAccrualReverseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -588,7 +730,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxAdCreditPurchaseCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxAccrualReverseRequest createCbxAccrualReverse(String accrualId, ReasonRequest reasonRequest) {
+        return new APIcreateCbxAccrualReverseRequest(accrualId, reasonRequest);
+    }
+    private okhttp3.Call createCbxAdCreditPurchaseCall(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -603,7 +748,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxAdCreditPurchaseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/ad-credit/purchase";
@@ -623,7 +768,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -635,89 +780,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxAdCreditPurchaseValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxAdCreditPurchaseValidateBeforeCall(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxAdCreditPurchaseRequest' is set
+        if (createCbxAdCreditPurchaseRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxAdCreditPurchaseRequest' when calling createCbxAdCreditPurchase(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxAdCreditPurchaseCall(_callback);
+        okhttp3.Call localVarCall = createCbxAdCreditPurchaseCall(createCbxAdCreditPurchaseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Claim ad credit against a CBX transfer you sent.
-     * Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
-     * @return CreateCbxAdCreditPurchaseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxAdCreditPurchaseResponse createCbxAdCreditPurchase() throws ApiException {
-        ApiResponse<CreateCbxAdCreditPurchaseResponse> localVarResp = createCbxAdCreditPurchaseWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Claim ad credit against a CBX transfer you sent.
-     * Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
-     * @return ApiResponse&lt;CreateCbxAdCreditPurchaseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxAdCreditPurchaseResponse> createCbxAdCreditPurchaseWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxAdCreditPurchaseValidateBeforeCall(null);
+    private ApiResponse<CreateCbxAdCreditPurchaseResponse> createCbxAdCreditPurchaseWithHttpInfo(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxAdCreditPurchaseValidateBeforeCall(createCbxAdCreditPurchaseRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxAdCreditPurchaseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Claim ad credit against a CBX transfer you sent. (asynchronously)
-     * Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxAdCreditPurchaseAsync(final ApiCallback<CreateCbxAdCreditPurchaseResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxAdCreditPurchaseAsync(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest, final ApiCallback<CreateCbxAdCreditPurchaseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxAdCreditPurchaseValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxAdCreditPurchaseValidateBeforeCall(createCbxAdCreditPurchaseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxAdCreditPurchaseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxAdCreditPurchaseRequest {
+        private final CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest;
+
+        private APIcreateCbxAdCreditPurchaseRequest(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest) {
+            this.createCbxAdCreditPurchaseRequest = createCbxAdCreditPurchaseRequest;
+        }
+
+        /**
+         * Build call for createCbxAdCreditPurchase
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxAdCreditPurchaseCall(createCbxAdCreditPurchaseRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxAdCreditPurchase request
+         * @return CreateCbxAdCreditPurchaseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxAdCreditPurchaseResponse execute() throws ApiException {
+            ApiResponse<CreateCbxAdCreditPurchaseResponse> localVarResp = createCbxAdCreditPurchaseWithHttpInfo(createCbxAdCreditPurchaseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxAdCreditPurchase request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxAdCreditPurchaseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxAdCreditPurchaseResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxAdCreditPurchaseWithHttpInfo(createCbxAdCreditPurchaseRequest);
+        }
+
+        /**
+         * Execute createCbxAdCreditPurchase request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxAdCreditPurchaseResponse> _callback) throws ApiException {
+            return createCbxAdCreditPurchaseAsync(createCbxAdCreditPurchaseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxAdCreditQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Claim ad credit against a CBX transfer you sent.
+     * Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
+     * @param createCbxAdCreditPurchaseRequest  (required)
+     * @return APIcreateCbxAdCreditPurchaseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -730,7 +916,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxAdCreditQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchase(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest) {
+        return new APIcreateCbxAdCreditPurchaseRequest(createCbxAdCreditPurchaseRequest);
+    }
+    private okhttp3.Call createCbxAdCreditQuoteCall(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -745,7 +934,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxSubjectStakeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/ad-credit/quote";
@@ -765,7 +954,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -777,89 +966,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxAdCreditQuoteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxAdCreditQuoteValidateBeforeCall(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxSubjectStakeRequest' is set
+        if (createCbxSubjectStakeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxSubjectStakeRequest' when calling createCbxAdCreditQuote(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxAdCreditQuoteCall(_callback);
+        okhttp3.Call localVarCall = createCbxAdCreditQuoteCall(createCbxSubjectStakeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What a given number of tokens buys in ad credit.
-     * Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
-     * @return CreateCbxAdCreditQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxAdCreditQuoteResponse createCbxAdCreditQuote() throws ApiException {
-        ApiResponse<CreateCbxAdCreditQuoteResponse> localVarResp = createCbxAdCreditQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What a given number of tokens buys in ad credit.
-     * Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
-     * @return ApiResponse&lt;CreateCbxAdCreditQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxAdCreditQuoteResponse> createCbxAdCreditQuoteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxAdCreditQuoteValidateBeforeCall(null);
+    private ApiResponse<CreateCbxAdCreditQuoteResponse> createCbxAdCreditQuoteWithHttpInfo(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxAdCreditQuoteValidateBeforeCall(createCbxSubjectStakeRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxAdCreditQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What a given number of tokens buys in ad credit. (asynchronously)
-     * Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxAdCreditQuoteAsync(final ApiCallback<CreateCbxAdCreditQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxAdCreditQuoteAsync(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, final ApiCallback<CreateCbxAdCreditQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxAdCreditQuoteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxAdCreditQuoteValidateBeforeCall(createCbxSubjectStakeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxAdCreditQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxAdCreditQuoteRequest {
+        private final CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest;
+
+        private APIcreateCbxAdCreditQuoteRequest(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest) {
+            this.createCbxSubjectStakeRequest = createCbxSubjectStakeRequest;
+        }
+
+        /**
+         * Build call for createCbxAdCreditQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxAdCreditQuoteCall(createCbxSubjectStakeRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxAdCreditQuote request
+         * @return CreateCbxAdCreditQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxAdCreditQuoteResponse execute() throws ApiException {
+            ApiResponse<CreateCbxAdCreditQuoteResponse> localVarResp = createCbxAdCreditQuoteWithHttpInfo(createCbxSubjectStakeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxAdCreditQuote request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxAdCreditQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxAdCreditQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxAdCreditQuoteWithHttpInfo(createCbxSubjectStakeRequest);
+        }
+
+        /**
+         * Execute createCbxAdCreditQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxAdCreditQuoteResponse> _callback) throws ApiException {
+            return createCbxAdCreditQuoteAsync(createCbxSubjectStakeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxAdCreditSpend
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What a given number of tokens buys in ad credit.
+     * Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
+     * @param createCbxSubjectStakeRequest  (required)
+     * @return APIcreateCbxAdCreditQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -872,7 +1102,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxAdCreditSpendCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxAdCreditQuoteRequest createCbxAdCreditQuote(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest) {
+        return new APIcreateCbxAdCreditQuoteRequest(createCbxSubjectStakeRequest);
+    }
+    private okhttp3.Call createCbxAdCreditSpendCall(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -887,7 +1120,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxAdCreditSpendRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/ad-credit/spend";
@@ -907,7 +1140,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -919,89 +1152,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxAdCreditSpendValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxAdCreditSpendValidateBeforeCall(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxAdCreditSpendRequest' is set
+        if (createCbxAdCreditSpendRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxAdCreditSpendRequest' when calling createCbxAdCreditSpend(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxAdCreditSpendCall(_callback);
+        okhttp3.Call localVarCall = createCbxAdCreditSpendCall(createCbxAdCreditSpendRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Consume credit for a billing period.
-     * Spends what the balance covers and reports the rest as &#x60;shortfallCents&#x60; — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool&#39;s share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
-     * @return CreateCbxAdCreditSpendResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxAdCreditSpendResponse createCbxAdCreditSpend() throws ApiException {
-        ApiResponse<CreateCbxAdCreditSpendResponse> localVarResp = createCbxAdCreditSpendWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Consume credit for a billing period.
-     * Spends what the balance covers and reports the rest as &#x60;shortfallCents&#x60; — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool&#39;s share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
-     * @return ApiResponse&lt;CreateCbxAdCreditSpendResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxAdCreditSpendResponse> createCbxAdCreditSpendWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxAdCreditSpendValidateBeforeCall(null);
+    private ApiResponse<CreateCbxAdCreditSpendResponse> createCbxAdCreditSpendWithHttpInfo(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxAdCreditSpendValidateBeforeCall(createCbxAdCreditSpendRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxAdCreditSpendResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Consume credit for a billing period. (asynchronously)
-     * Spends what the balance covers and reports the rest as &#x60;shortfallCents&#x60; — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool&#39;s share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxAdCreditSpendAsync(final ApiCallback<CreateCbxAdCreditSpendResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxAdCreditSpendAsync(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest, final ApiCallback<CreateCbxAdCreditSpendResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxAdCreditSpendValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxAdCreditSpendValidateBeforeCall(createCbxAdCreditSpendRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxAdCreditSpendResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxAdCreditSpendRequest {
+        private final CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest;
+
+        private APIcreateCbxAdCreditSpendRequest(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest) {
+            this.createCbxAdCreditSpendRequest = createCbxAdCreditSpendRequest;
+        }
+
+        /**
+         * Build call for createCbxAdCreditSpend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxAdCreditSpendCall(createCbxAdCreditSpendRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxAdCreditSpend request
+         * @return CreateCbxAdCreditSpendResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxAdCreditSpendResponse execute() throws ApiException {
+            ApiResponse<CreateCbxAdCreditSpendResponse> localVarResp = createCbxAdCreditSpendWithHttpInfo(createCbxAdCreditSpendRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxAdCreditSpend request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxAdCreditSpendResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxAdCreditSpendResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxAdCreditSpendWithHttpInfo(createCbxAdCreditSpendRequest);
+        }
+
+        /**
+         * Execute createCbxAdCreditSpend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxAdCreditSpendResponse> _callback) throws ApiException {
+            return createCbxAdCreditSpendAsync(createCbxAdCreditSpendRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxBoost
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Consume credit for a billing period.
+     * Spends what the balance covers and reports the rest as &#x60;shortfallCents&#x60; — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool&#39;s share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
+     * @param createCbxAdCreditSpendRequest  (required)
+     * @return APIcreateCbxAdCreditSpendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1014,7 +1288,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxBoostCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxAdCreditSpendRequest createCbxAdCreditSpend(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest) {
+        return new APIcreateCbxAdCreditSpendRequest(createCbxAdCreditSpendRequest);
+    }
+    private okhttp3.Call createCbxBoostCall(CreateCbxBoostRequest createCbxBoostRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1029,7 +1306,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxBoostRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/boosts";
@@ -1049,7 +1326,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1061,90 +1338,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxBoostValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxBoostValidateBeforeCall(CreateCbxBoostRequest createCbxBoostRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxBoostRequest' is set
+        if (createCbxBoostRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxBoostRequest' when calling createCbxBoost(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxBoostCall(_callback);
+        okhttp3.Call localVarCall = createCbxBoostCall(createCbxBoostRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Fund elevated cashback on matching items.
-     * Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku &gt; collection &gt; category &gt; all). Kinds: all, category, sku, collection.
-     * @return CreateCbxBoostResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxBoostResponse createCbxBoost() throws ApiException {
-        ApiResponse<CreateCbxBoostResponse> localVarResp = createCbxBoostWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Fund elevated cashback on matching items.
-     * Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku &gt; collection &gt; category &gt; all). Kinds: all, category, sku, collection.
-     * @return ApiResponse&lt;CreateCbxBoostResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxBoostResponse> createCbxBoostWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxBoostValidateBeforeCall(null);
+    private ApiResponse<CreateCbxBoostResponse> createCbxBoostWithHttpInfo(CreateCbxBoostRequest createCbxBoostRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxBoostValidateBeforeCall(createCbxBoostRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxBoostResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Fund elevated cashback on matching items. (asynchronously)
-     * Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku &gt; collection &gt; category &gt; all). Kinds: all, category, sku, collection.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxBoostAsync(final ApiCallback<CreateCbxBoostResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxBoostAsync(CreateCbxBoostRequest createCbxBoostRequest, final ApiCallback<CreateCbxBoostResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxBoostValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxBoostValidateBeforeCall(createCbxBoostRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxBoostResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxBoostRequest {
+        private final CreateCbxBoostRequest createCbxBoostRequest;
+
+        private APIcreateCbxBoostRequest(CreateCbxBoostRequest createCbxBoostRequest) {
+            this.createCbxBoostRequest = createCbxBoostRequest;
+        }
+
+        /**
+         * Build call for createCbxBoost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxBoostCall(createCbxBoostRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxBoost request
+         * @return CreateCbxBoostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxBoostResponse execute() throws ApiException {
+            ApiResponse<CreateCbxBoostResponse> localVarResp = createCbxBoostWithHttpInfo(createCbxBoostRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxBoost request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxBoostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxBoostResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxBoostWithHttpInfo(createCbxBoostRequest);
+        }
+
+        /**
+         * Execute createCbxBoost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxBoostResponse> _callback) throws ApiException {
+            return createCbxBoostAsync(createCbxBoostRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxBoostPause
-     * @param boostId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Fund elevated cashback on matching items.
+     * Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku &gt; collection &gt; category &gt; all). Kinds: all, category, sku, collection.
+     * @param createCbxBoostRequest  (required)
+     * @return APIcreateCbxBoostRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1157,7 +1474,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxBoostPauseCall(String boostId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxBoostRequest createCbxBoost(CreateCbxBoostRequest createCbxBoostRequest) {
+        return new APIcreateCbxBoostRequest(createCbxBoostRequest);
+    }
+    private okhttp3.Call createCbxBoostPauseCall(String boostId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1218,84 +1538,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Stop a boost from matching further orders.
-     * Pausing does not refund anything — already-accrued cashback is a promise already made to a buyer, and unwinding it would take back cashback somebody was shown at checkout. The remaining budget simply stops being spendable.
-     * @param boostId  (required)
-     * @return CreateCbxBoostPauseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxBoostPauseResponse createCbxBoostPause(String boostId) throws ApiException {
-        ApiResponse<CreateCbxBoostPauseResponse> localVarResp = createCbxBoostPauseWithHttpInfo(boostId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stop a boost from matching further orders.
-     * Pausing does not refund anything — already-accrued cashback is a promise already made to a buyer, and unwinding it would take back cashback somebody was shown at checkout. The remaining budget simply stops being spendable.
-     * @param boostId  (required)
-     * @return ApiResponse&lt;CreateCbxBoostPauseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxBoostPauseResponse> createCbxBoostPauseWithHttpInfo(String boostId) throws ApiException {
+    private ApiResponse<CreateCbxBoostPauseResponse> createCbxBoostPauseWithHttpInfo(String boostId) throws ApiException {
         okhttp3.Call localVarCall = createCbxBoostPauseValidateBeforeCall(boostId, null);
         Type localVarReturnType = new TypeToken<CreateCbxBoostPauseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stop a boost from matching further orders. (asynchronously)
-     * Pausing does not refund anything — already-accrued cashback is a promise already made to a buyer, and unwinding it would take back cashback somebody was shown at checkout. The remaining budget simply stops being spendable.
-     * @param boostId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxBoostPauseAsync(String boostId, final ApiCallback<CreateCbxBoostPauseResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxBoostPauseAsync(String boostId, final ApiCallback<CreateCbxBoostPauseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxBoostPauseValidateBeforeCall(boostId, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxBoostPauseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxBoostPauseRequest {
+        private final String boostId;
+
+        private APIcreateCbxBoostPauseRequest(String boostId) {
+            this.boostId = boostId;
+        }
+
+        /**
+         * Build call for createCbxBoostPause
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxBoostPauseCall(boostId, _callback);
+        }
+
+        /**
+         * Execute createCbxBoostPause request
+         * @return CreateCbxBoostPauseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxBoostPauseResponse execute() throws ApiException {
+            ApiResponse<CreateCbxBoostPauseResponse> localVarResp = createCbxBoostPauseWithHttpInfo(boostId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxBoostPause request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxBoostPauseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxBoostPauseResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxBoostPauseWithHttpInfo(boostId);
+        }
+
+        /**
+         * Execute createCbxBoostPause request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxBoostPauseResponse> _callback) throws ApiException {
+            return createCbxBoostPauseAsync(boostId, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCampaign
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stop a boost from matching further orders.
+     * Pausing does not refund anything — already-accrued cashback is a promise already made to a buyer, and unwinding it would take back cashback somebody was shown at checkout. The remaining budget simply stops being spendable.
+     * @param boostId  (required)
+     * @return APIcreateCbxBoostPauseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1308,7 +1661,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCampaignCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxBoostPauseRequest createCbxBoostPause(String boostId) {
+        return new APIcreateCbxBoostPauseRequest(boostId);
+    }
+    private okhttp3.Call createCbxCampaignCall(CreateCbxCampaignRequest createCbxCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1323,7 +1679,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/campaigns";
@@ -1343,7 +1699,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1355,90 +1711,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxCampaignValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxCampaignValidateBeforeCall(CreateCbxCampaignRequest createCbxCampaignRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxCampaignRequest' is set
+        if (createCbxCampaignRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxCampaignRequest' when calling createCbxCampaign(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxCampaignCall(_callback);
+        okhttp3.Call localVarCall = createCbxCampaignCall(createCbxCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a campaign in draft.
-     * Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. &#x60;capPerSubject&#x60; is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
-     * @return CreateCbxCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxCampaignResponse createCbxCampaign() throws ApiException {
-        ApiResponse<CreateCbxCampaignResponse> localVarResp = createCbxCampaignWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a campaign in draft.
-     * Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. &#x60;capPerSubject&#x60; is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
-     * @return ApiResponse&lt;CreateCbxCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxCampaignResponse> createCbxCampaignWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxCampaignValidateBeforeCall(null);
+    private ApiResponse<CreateCbxCampaignResponse> createCbxCampaignWithHttpInfo(CreateCbxCampaignRequest createCbxCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxCampaignValidateBeforeCall(createCbxCampaignRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a campaign in draft. (asynchronously)
-     * Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. &#x60;capPerSubject&#x60; is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCampaignAsync(final ApiCallback<CreateCbxCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCampaignAsync(CreateCbxCampaignRequest createCbxCampaignRequest, final ApiCallback<CreateCbxCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxCampaignValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxCampaignValidateBeforeCall(createCbxCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCampaignRequest {
+        private final CreateCbxCampaignRequest createCbxCampaignRequest;
+
+        private APIcreateCbxCampaignRequest(CreateCbxCampaignRequest createCbxCampaignRequest) {
+            this.createCbxCampaignRequest = createCbxCampaignRequest;
+        }
+
+        /**
+         * Build call for createCbxCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCampaignCall(createCbxCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxCampaign request
+         * @return CreateCbxCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxCampaignResponse execute() throws ApiException {
+            ApiResponse<CreateCbxCampaignResponse> localVarResp = createCbxCampaignWithHttpInfo(createCbxCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCampaign request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCampaignWithHttpInfo(createCbxCampaignRequest);
+        }
+
+        /**
+         * Execute createCbxCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxCampaignResponse> _callback) throws ApiException {
+            return createCbxCampaignAsync(createCbxCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCampaignApprove
-     * @param campaignId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a campaign in draft.
+     * Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. &#x60;capPerSubject&#x60; is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
+     * @param createCbxCampaignRequest  (required)
+     * @return APIcreateCbxCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1451,7 +1847,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCampaignApproveCall(String campaignId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCampaignRequest createCbxCampaign(CreateCbxCampaignRequest createCbxCampaignRequest) {
+        return new APIcreateCbxCampaignRequest(createCbxCampaignRequest);
+    }
+    private okhttp3.Call createCbxCampaignApproveCall(String campaignId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1512,85 +1911,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Approve the previewed recipient list.
-     * 
-     * @param campaignId  (required)
-     * @return CreateWorldSpaceJoinResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldSpaceJoinResponse createCbxCampaignApprove(String campaignId) throws ApiException {
-        ApiResponse<CreateWorldSpaceJoinResponse> localVarResp = createCbxCampaignApproveWithHttpInfo(campaignId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Approve the previewed recipient list.
-     * 
-     * @param campaignId  (required)
-     * @return ApiResponse&lt;CreateWorldSpaceJoinResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldSpaceJoinResponse> createCbxCampaignApproveWithHttpInfo(String campaignId) throws ApiException {
+    private ApiResponse<CreateWorldSpaceJoinResponse> createCbxCampaignApproveWithHttpInfo(String campaignId) throws ApiException {
         okhttp3.Call localVarCall = createCbxCampaignApproveValidateBeforeCall(campaignId, null);
         Type localVarReturnType = new TypeToken<CreateWorldSpaceJoinResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Approve the previewed recipient list. (asynchronously)
-     * 
-     * @param campaignId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCampaignApproveAsync(String campaignId, final ApiCallback<CreateWorldSpaceJoinResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCampaignApproveAsync(String campaignId, final ApiCallback<CreateWorldSpaceJoinResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxCampaignApproveValidateBeforeCall(campaignId, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldSpaceJoinResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCampaignApproveRequest {
+        private final String campaignId;
+
+        private APIcreateCbxCampaignApproveRequest(String campaignId) {
+            this.campaignId = campaignId;
+        }
+
+        /**
+         * Build call for createCbxCampaignApprove
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCampaignApproveCall(campaignId, _callback);
+        }
+
+        /**
+         * Execute createCbxCampaignApprove request
+         * @return CreateWorldSpaceJoinResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldSpaceJoinResponse execute() throws ApiException {
+            ApiResponse<CreateWorldSpaceJoinResponse> localVarResp = createCbxCampaignApproveWithHttpInfo(campaignId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCampaignApprove request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldSpaceJoinResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldSpaceJoinResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCampaignApproveWithHttpInfo(campaignId);
+        }
+
+        /**
+         * Execute createCbxCampaignApprove request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldSpaceJoinResponse> _callback) throws ApiException {
+            return createCbxCampaignApproveAsync(campaignId, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCampaignExecuteByCampaignId
+     * Approve the previewed recipient list.
+     * 
      * @param campaignId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateCbxCampaignApproveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1603,7 +2034,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCampaignExecuteByCampaignIdCall(String campaignId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCampaignApproveRequest createCbxCampaignApprove(String campaignId) {
+        return new APIcreateCbxCampaignApproveRequest(campaignId);
+    }
+    private okhttp3.Call createCbxCampaignExecuteByCampaignIdCall(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1618,7 +2052,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxCampaignExecuteByCampaignIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/campaigns/{campaignId}/execute"
@@ -1639,7 +2073,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1651,98 +2085,138 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxCampaignExecuteByCampaignIdValidateBeforeCall(String campaignId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxCampaignExecuteByCampaignIdValidateBeforeCall(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'campaignId' is set
         if (campaignId == null) {
             throw new ApiException("Missing the required parameter 'campaignId' when calling createCbxCampaignExecuteByCampaignId(Async)");
         }
         
+        // verify the required parameter 'createCbxCampaignExecuteByCampaignIdRequest' is set
+        if (createCbxCampaignExecuteByCampaignIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxCampaignExecuteByCampaignIdRequest' when calling createCbxCampaignExecuteByCampaignId(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCbxCampaignExecuteByCampaignIdCall(campaignId, _callback);
+        okhttp3.Call localVarCall = createCbxCampaignExecuteByCampaignIdCall(campaignId, createCbxCampaignExecuteByCampaignIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Pay an approved campaign.
-     * Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
-     * @param campaignId  (required)
-     * @return CreateCbxCampaignExecuteByCampaignIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxCampaignExecuteByCampaignIdResponse createCbxCampaignExecuteByCampaignId(String campaignId) throws ApiException {
-        ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse> localVarResp = createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pay an approved campaign.
-     * Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
-     * @param campaignId  (required)
-     * @return ApiResponse&lt;CreateCbxCampaignExecuteByCampaignIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse> createCbxCampaignExecuteByCampaignIdWithHttpInfo(String campaignId) throws ApiException {
-        okhttp3.Call localVarCall = createCbxCampaignExecuteByCampaignIdValidateBeforeCall(campaignId, null);
+    private ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse> createCbxCampaignExecuteByCampaignIdWithHttpInfo(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxCampaignExecuteByCampaignIdValidateBeforeCall(campaignId, createCbxCampaignExecuteByCampaignIdRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxCampaignExecuteByCampaignIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Pay an approved campaign. (asynchronously)
-     * Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
-     * @param campaignId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCampaignExecuteByCampaignIdAsync(String campaignId, final ApiCallback<CreateCbxCampaignExecuteByCampaignIdResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCampaignExecuteByCampaignIdAsync(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest, final ApiCallback<CreateCbxCampaignExecuteByCampaignIdResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxCampaignExecuteByCampaignIdValidateBeforeCall(campaignId, _callback);
+        okhttp3.Call localVarCall = createCbxCampaignExecuteByCampaignIdValidateBeforeCall(campaignId, createCbxCampaignExecuteByCampaignIdRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxCampaignExecuteByCampaignIdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCampaignExecuteByCampaignIdRequest {
+        private final String campaignId;
+        private final CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest;
+
+        private APIcreateCbxCampaignExecuteByCampaignIdRequest(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest) {
+            this.campaignId = campaignId;
+            this.createCbxCampaignExecuteByCampaignIdRequest = createCbxCampaignExecuteByCampaignIdRequest;
+        }
+
+        /**
+         * Build call for createCbxCampaignExecuteByCampaignId
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCampaignExecuteByCampaignIdCall(campaignId, createCbxCampaignExecuteByCampaignIdRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxCampaignExecuteByCampaignId request
+         * @return CreateCbxCampaignExecuteByCampaignIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxCampaignExecuteByCampaignIdResponse execute() throws ApiException {
+            ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse> localVarResp = createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId, createCbxCampaignExecuteByCampaignIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCampaignExecuteByCampaignId request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxCampaignExecuteByCampaignIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId, createCbxCampaignExecuteByCampaignIdRequest);
+        }
+
+        /**
+         * Execute createCbxCampaignExecuteByCampaignId request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxCampaignExecuteByCampaignIdResponse> _callback) throws ApiException {
+            return createCbxCampaignExecuteByCampaignIdAsync(campaignId, createCbxCampaignExecuteByCampaignIdRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCampaignPreview
+     * Pay an approved campaign.
+     * Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
      * @param campaignId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createCbxCampaignExecuteByCampaignIdRequest  (required)
+     * @return APIcreateCbxCampaignExecuteByCampaignIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1755,7 +2229,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCampaignPreviewCall(String campaignId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignId(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest) {
+        return new APIcreateCbxCampaignExecuteByCampaignIdRequest(campaignId, createCbxCampaignExecuteByCampaignIdRequest);
+    }
+    private okhttp3.Call createCbxCampaignPreviewCall(String campaignId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1816,84 +2293,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Compute the recipient list without paying it.
-     * Returns every recipient and amount, plus a hash of the list. Re-previewing invalidates any prior approval by design — the approver signed off on a specific list, and if it has changed they have not approved what would now happen.
-     * @param campaignId  (required)
-     * @return CreateCbxCampaignPreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxCampaignPreviewResponse createCbxCampaignPreview(String campaignId) throws ApiException {
-        ApiResponse<CreateCbxCampaignPreviewResponse> localVarResp = createCbxCampaignPreviewWithHttpInfo(campaignId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Compute the recipient list without paying it.
-     * Returns every recipient and amount, plus a hash of the list. Re-previewing invalidates any prior approval by design — the approver signed off on a specific list, and if it has changed they have not approved what would now happen.
-     * @param campaignId  (required)
-     * @return ApiResponse&lt;CreateCbxCampaignPreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxCampaignPreviewResponse> createCbxCampaignPreviewWithHttpInfo(String campaignId) throws ApiException {
+    private ApiResponse<CreateCbxCampaignPreviewResponse> createCbxCampaignPreviewWithHttpInfo(String campaignId) throws ApiException {
         okhttp3.Call localVarCall = createCbxCampaignPreviewValidateBeforeCall(campaignId, null);
         Type localVarReturnType = new TypeToken<CreateCbxCampaignPreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Compute the recipient list without paying it. (asynchronously)
-     * Returns every recipient and amount, plus a hash of the list. Re-previewing invalidates any prior approval by design — the approver signed off on a specific list, and if it has changed they have not approved what would now happen.
-     * @param campaignId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCampaignPreviewAsync(String campaignId, final ApiCallback<CreateCbxCampaignPreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCampaignPreviewAsync(String campaignId, final ApiCallback<CreateCbxCampaignPreviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxCampaignPreviewValidateBeforeCall(campaignId, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxCampaignPreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCampaignPreviewRequest {
+        private final String campaignId;
+
+        private APIcreateCbxCampaignPreviewRequest(String campaignId) {
+            this.campaignId = campaignId;
+        }
+
+        /**
+         * Build call for createCbxCampaignPreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCampaignPreviewCall(campaignId, _callback);
+        }
+
+        /**
+         * Execute createCbxCampaignPreview request
+         * @return CreateCbxCampaignPreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxCampaignPreviewResponse execute() throws ApiException {
+            ApiResponse<CreateCbxCampaignPreviewResponse> localVarResp = createCbxCampaignPreviewWithHttpInfo(campaignId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCampaignPreview request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxCampaignPreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxCampaignPreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCampaignPreviewWithHttpInfo(campaignId);
+        }
+
+        /**
+         * Execute createCbxCampaignPreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxCampaignPreviewResponse> _callback) throws ApiException {
+            return createCbxCampaignPreviewAsync(campaignId, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxClaim
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Compute the recipient list without paying it.
+     * Returns every recipient and amount, plus a hash of the list. Re-previewing invalidates any prior approval by design — the approver signed off on a specific list, and if it has changed they have not approved what would now happen.
+     * @param campaignId  (required)
+     * @return APIcreateCbxCampaignPreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1906,7 +2416,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxClaimCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCampaignPreviewRequest createCbxCampaignPreview(String campaignId) {
+        return new APIcreateCbxCampaignPreviewRequest(campaignId);
+    }
+    private okhttp3.Call createCbxClaimCall(CreateCbxClaimRequest createCbxClaimRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1921,7 +2434,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxClaimRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/claims";
@@ -1941,7 +2454,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1953,89 +2466,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxClaimValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxClaimValidateBeforeCall(CreateCbxClaimRequest createCbxClaimRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxClaimRequest' is set
+        if (createCbxClaimRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxClaimRequest' when calling createCbxClaim(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxClaimCall(_callback);
+        okhttp3.Call localVarCall = createCbxClaimCall(createCbxClaimRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Reserve a claim. Debits the balance and queues the transfer.
-     * The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
-     * @return CreateCbxClaimResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxClaimResponse createCbxClaim() throws ApiException {
-        ApiResponse<CreateCbxClaimResponse> localVarResp = createCbxClaimWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reserve a claim. Debits the balance and queues the transfer.
-     * The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
-     * @return ApiResponse&lt;CreateCbxClaimResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxClaimResponse> createCbxClaimWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxClaimValidateBeforeCall(null);
+    private ApiResponse<CreateCbxClaimResponse> createCbxClaimWithHttpInfo(CreateCbxClaimRequest createCbxClaimRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxClaimValidateBeforeCall(createCbxClaimRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxClaimResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reserve a claim. Debits the balance and queues the transfer. (asynchronously)
-     * The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxClaimAsync(final ApiCallback<CreateCbxClaimResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxClaimAsync(CreateCbxClaimRequest createCbxClaimRequest, final ApiCallback<CreateCbxClaimResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxClaimValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxClaimValidateBeforeCall(createCbxClaimRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxClaimResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxClaimRequest {
+        private final CreateCbxClaimRequest createCbxClaimRequest;
+
+        private APIcreateCbxClaimRequest(CreateCbxClaimRequest createCbxClaimRequest) {
+            this.createCbxClaimRequest = createCbxClaimRequest;
+        }
+
+        /**
+         * Build call for createCbxClaim
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxClaimCall(createCbxClaimRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxClaim request
+         * @return CreateCbxClaimResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxClaimResponse execute() throws ApiException {
+            ApiResponse<CreateCbxClaimResponse> localVarResp = createCbxClaimWithHttpInfo(createCbxClaimRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxClaim request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxClaimResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxClaimResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxClaimWithHttpInfo(createCbxClaimRequest);
+        }
+
+        /**
+         * Execute createCbxClaim request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxClaimResponse> _callback) throws ApiException {
+            return createCbxClaimAsync(createCbxClaimRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxClaimQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Reserve a claim. Debits the balance and queues the transfer.
+     * The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
+     * @param createCbxClaimRequest  (required)
+     * @return APIcreateCbxClaimRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2048,7 +2602,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxClaimQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxClaimRequest createCbxClaim(CreateCbxClaimRequest createCbxClaimRequest) {
+        return new APIcreateCbxClaimRequest(createCbxClaimRequest);
+    }
+    private okhttp3.Call createCbxClaimQuoteCall(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2063,7 +2620,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxClaimQuoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/claims/quote";
@@ -2083,7 +2640,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2095,90 +2652,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxClaimQuoteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxClaimQuoteValidateBeforeCall(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxClaimQuoteRequest' is set
+        if (createCbxClaimQuoteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxClaimQuoteRequest' when calling createCbxClaimQuote(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxClaimQuoteCall(_callback);
+        okhttp3.Call localVarCall = createCbxClaimQuoteCall(createCbxClaimQuoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What a claim would cost, without committing to it.
-     * Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
-     * @return CreateCbxClaimQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxClaimQuoteResponse createCbxClaimQuote() throws ApiException {
-        ApiResponse<CreateCbxClaimQuoteResponse> localVarResp = createCbxClaimQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What a claim would cost, without committing to it.
-     * Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
-     * @return ApiResponse&lt;CreateCbxClaimQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxClaimQuoteResponse> createCbxClaimQuoteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxClaimQuoteValidateBeforeCall(null);
+    private ApiResponse<CreateCbxClaimQuoteResponse> createCbxClaimQuoteWithHttpInfo(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxClaimQuoteValidateBeforeCall(createCbxClaimQuoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxClaimQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What a claim would cost, without committing to it. (asynchronously)
-     * Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxClaimQuoteAsync(final ApiCallback<CreateCbxClaimQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxClaimQuoteAsync(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest, final ApiCallback<CreateCbxClaimQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxClaimQuoteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxClaimQuoteValidateBeforeCall(createCbxClaimQuoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxClaimQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxClaimQuoteRequest {
+        private final CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest;
+
+        private APIcreateCbxClaimQuoteRequest(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest) {
+            this.createCbxClaimQuoteRequest = createCbxClaimQuoteRequest;
+        }
+
+        /**
+         * Build call for createCbxClaimQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxClaimQuoteCall(createCbxClaimQuoteRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxClaimQuote request
+         * @return CreateCbxClaimQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxClaimQuoteResponse execute() throws ApiException {
+            ApiResponse<CreateCbxClaimQuoteResponse> localVarResp = createCbxClaimQuoteWithHttpInfo(createCbxClaimQuoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxClaimQuote request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxClaimQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxClaimQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxClaimQuoteWithHttpInfo(createCbxClaimQuoteRequest);
+        }
+
+        /**
+         * Execute createCbxClaimQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxClaimQuoteResponse> _callback) throws ApiException {
+            return createCbxClaimQuoteAsync(createCbxClaimQuoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxClaimSend
-     * @param claimId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What a claim would cost, without committing to it.
+     * Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
+     * @param createCbxClaimQuoteRequest  (required)
+     * @return APIcreateCbxClaimQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2191,7 +2788,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxClaimSendCall(String claimId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxClaimQuoteRequest createCbxClaimQuote(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest) {
+        return new APIcreateCbxClaimQuoteRequest(createCbxClaimQuoteRequest);
+    }
+    private okhttp3.Call createCbxClaimSendCall(String claimId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2252,84 +2852,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Send a reserved claim on chain.
-     * Re-checks every precondition rather than trusting the reservation: the delegation may have been revoked, the fee payer may have run dry, the address may have been flagged since. A response of &#x60;unconfirmed&#x60; means the transfer may have landed but confirmation was not observed — do NOT retry it, it needs reconciliation against the chain first.
-     * @param claimId  (required)
-     * @return CreateCbxClaimSendResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxClaimSendResponse createCbxClaimSend(String claimId) throws ApiException {
-        ApiResponse<CreateCbxClaimSendResponse> localVarResp = createCbxClaimSendWithHttpInfo(claimId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send a reserved claim on chain.
-     * Re-checks every precondition rather than trusting the reservation: the delegation may have been revoked, the fee payer may have run dry, the address may have been flagged since. A response of &#x60;unconfirmed&#x60; means the transfer may have landed but confirmation was not observed — do NOT retry it, it needs reconciliation against the chain first.
-     * @param claimId  (required)
-     * @return ApiResponse&lt;CreateCbxClaimSendResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxClaimSendResponse> createCbxClaimSendWithHttpInfo(String claimId) throws ApiException {
+    private ApiResponse<CreateCbxClaimSendResponse> createCbxClaimSendWithHttpInfo(String claimId) throws ApiException {
         okhttp3.Call localVarCall = createCbxClaimSendValidateBeforeCall(claimId, null);
         Type localVarReturnType = new TypeToken<CreateCbxClaimSendResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send a reserved claim on chain. (asynchronously)
-     * Re-checks every precondition rather than trusting the reservation: the delegation may have been revoked, the fee payer may have run dry, the address may have been flagged since. A response of &#x60;unconfirmed&#x60; means the transfer may have landed but confirmation was not observed — do NOT retry it, it needs reconciliation against the chain first.
-     * @param claimId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxClaimSendAsync(String claimId, final ApiCallback<CreateCbxClaimSendResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxClaimSendAsync(String claimId, final ApiCallback<CreateCbxClaimSendResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxClaimSendValidateBeforeCall(claimId, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxClaimSendResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxClaimSendRequest {
+        private final String claimId;
+
+        private APIcreateCbxClaimSendRequest(String claimId) {
+            this.claimId = claimId;
+        }
+
+        /**
+         * Build call for createCbxClaimSend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxClaimSendCall(claimId, _callback);
+        }
+
+        /**
+         * Execute createCbxClaimSend request
+         * @return CreateCbxClaimSendResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxClaimSendResponse execute() throws ApiException {
+            ApiResponse<CreateCbxClaimSendResponse> localVarResp = createCbxClaimSendWithHttpInfo(claimId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxClaimSend request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxClaimSendResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxClaimSendResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxClaimSendWithHttpInfo(claimId);
+        }
+
+        /**
+         * Execute createCbxClaimSend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxClaimSendResponse> _callback) throws ApiException {
+            return createCbxClaimSendAsync(claimId, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCreditDraw
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Send a reserved claim on chain.
+     * Re-checks every precondition rather than trusting the reservation: the delegation may have been revoked, the fee payer may have run dry, the address may have been flagged since. A response of &#x60;unconfirmed&#x60; means the transfer may have landed but confirmation was not observed — do NOT retry it, it needs reconciliation against the chain first.
+     * @param claimId  (required)
+     * @return APIcreateCbxClaimSendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2342,7 +2975,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCreditDrawCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxClaimSendRequest createCbxClaimSend(String claimId) {
+        return new APIcreateCbxClaimSendRequest(claimId);
+    }
+    private okhttp3.Call createCbxCreditDrawCall(CreateCbxCreditDrawRequest createCbxCreditDrawRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2357,7 +2993,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxCreditDrawRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/credit/draw";
@@ -2377,7 +3013,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2389,89 +3025,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxCreditDrawValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxCreditDrawValidateBeforeCall(CreateCbxCreditDrawRequest createCbxCreditDrawRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxCreditDrawRequest' is set
+        if (createCbxCreditDrawRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxCreditDrawRequest' when calling createCbxCreditDraw(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxCreditDrawCall(_callback);
+        okhttp3.Call localVarCall = createCbxCreditDrawCall(createCbxCreditDrawRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Draw against a line, receiving grant credit.
-     * The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
-     * @return CreateCbxCreditDrawResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxCreditDrawResponse createCbxCreditDraw() throws ApiException {
-        ApiResponse<CreateCbxCreditDrawResponse> localVarResp = createCbxCreditDrawWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Draw against a line, receiving grant credit.
-     * The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
-     * @return ApiResponse&lt;CreateCbxCreditDrawResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxCreditDrawResponse> createCbxCreditDrawWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxCreditDrawValidateBeforeCall(null);
+    private ApiResponse<CreateCbxCreditDrawResponse> createCbxCreditDrawWithHttpInfo(CreateCbxCreditDrawRequest createCbxCreditDrawRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxCreditDrawValidateBeforeCall(createCbxCreditDrawRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxCreditDrawResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Draw against a line, receiving grant credit. (asynchronously)
-     * The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCreditDrawAsync(final ApiCallback<CreateCbxCreditDrawResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCreditDrawAsync(CreateCbxCreditDrawRequest createCbxCreditDrawRequest, final ApiCallback<CreateCbxCreditDrawResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxCreditDrawValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxCreditDrawValidateBeforeCall(createCbxCreditDrawRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxCreditDrawResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCreditDrawRequest {
+        private final CreateCbxCreditDrawRequest createCbxCreditDrawRequest;
+
+        private APIcreateCbxCreditDrawRequest(CreateCbxCreditDrawRequest createCbxCreditDrawRequest) {
+            this.createCbxCreditDrawRequest = createCbxCreditDrawRequest;
+        }
+
+        /**
+         * Build call for createCbxCreditDraw
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCreditDrawCall(createCbxCreditDrawRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxCreditDraw request
+         * @return CreateCbxCreditDrawResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxCreditDrawResponse execute() throws ApiException {
+            ApiResponse<CreateCbxCreditDrawResponse> localVarResp = createCbxCreditDrawWithHttpInfo(createCbxCreditDrawRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCreditDraw request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxCreditDrawResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxCreditDrawResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCreditDrawWithHttpInfo(createCbxCreditDrawRequest);
+        }
+
+        /**
+         * Execute createCbxCreditDraw request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxCreditDrawResponse> _callback) throws ApiException {
+            return createCbxCreditDrawAsync(createCbxCreditDrawRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCreditFreeze
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Draw against a line, receiving grant credit.
+     * The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
+     * @param createCbxCreditDrawRequest  (required)
+     * @return APIcreateCbxCreditDrawRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2484,7 +3161,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCreditFreezeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCreditDrawRequest createCbxCreditDraw(CreateCbxCreditDrawRequest createCbxCreditDrawRequest) {
+        return new APIcreateCbxCreditDrawRequest(createCbxCreditDrawRequest);
+    }
+    private okhttp3.Call createCbxCreditFreezeCall(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2499,7 +3179,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxCreditFreezeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/credit/freeze";
@@ -2519,7 +3199,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2531,89 +3211,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxCreditFreezeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxCreditFreezeValidateBeforeCall(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxCreditFreezeRequest' is set
+        if (createCbxCreditFreezeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxCreditFreezeRequest' when calling createCbxCreditFreeze(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxCreditFreezeCall(_callback);
+        okhttp3.Call localVarCall = createCbxCreditFreezeCall(createCbxCreditFreezeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Stop new draws. Leaves the drawn balance on its terms.
-     * The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday&#39;s terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
-     * @return CreateCbxCreditFreezeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxCreditFreezeResponse createCbxCreditFreeze() throws ApiException {
-        ApiResponse<CreateCbxCreditFreezeResponse> localVarResp = createCbxCreditFreezeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stop new draws. Leaves the drawn balance on its terms.
-     * The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday&#39;s terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
-     * @return ApiResponse&lt;CreateCbxCreditFreezeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxCreditFreezeResponse> createCbxCreditFreezeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxCreditFreezeValidateBeforeCall(null);
+    private ApiResponse<CreateCbxCreditFreezeResponse> createCbxCreditFreezeWithHttpInfo(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxCreditFreezeValidateBeforeCall(createCbxCreditFreezeRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxCreditFreezeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stop new draws. Leaves the drawn balance on its terms. (asynchronously)
-     * The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday&#39;s terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCreditFreezeAsync(final ApiCallback<CreateCbxCreditFreezeResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCreditFreezeAsync(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest, final ApiCallback<CreateCbxCreditFreezeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxCreditFreezeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxCreditFreezeValidateBeforeCall(createCbxCreditFreezeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxCreditFreezeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCreditFreezeRequest {
+        private final CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest;
+
+        private APIcreateCbxCreditFreezeRequest(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest) {
+            this.createCbxCreditFreezeRequest = createCbxCreditFreezeRequest;
+        }
+
+        /**
+         * Build call for createCbxCreditFreeze
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCreditFreezeCall(createCbxCreditFreezeRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxCreditFreeze request
+         * @return CreateCbxCreditFreezeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxCreditFreezeResponse execute() throws ApiException {
+            ApiResponse<CreateCbxCreditFreezeResponse> localVarResp = createCbxCreditFreezeWithHttpInfo(createCbxCreditFreezeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCreditFreeze request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxCreditFreezeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxCreditFreezeResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCreditFreezeWithHttpInfo(createCbxCreditFreezeRequest);
+        }
+
+        /**
+         * Execute createCbxCreditFreeze request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxCreditFreezeResponse> _callback) throws ApiException {
+            return createCbxCreditFreezeAsync(createCbxCreditFreezeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCreditRefresh
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stop new draws. Leaves the drawn balance on its terms.
+     * The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday&#39;s terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
+     * @param createCbxCreditFreezeRequest  (required)
+     * @return APIcreateCbxCreditFreezeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2626,7 +3347,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCreditRefreshCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCreditFreezeRequest createCbxCreditFreeze(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest) {
+        return new APIcreateCbxCreditFreezeRequest(createCbxCreditFreezeRequest);
+    }
+    private okhttp3.Call createCbxCreditRefreshCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2681,81 +3405,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Recompute a limit from trading history and stake.
-     * The earned limit is a share of trailing SETTLED payout volume — money that actually reached the seller, not listed inventory or projected sales. The stake bonus is capped at a share of that, so a seller with no history gets nothing however much they stake. A frozen line stays frozen: freezing is a credit decision somebody made, and a recompute must not quietly undo it.
-     * @return CreateCbxCreditRefreshResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxCreditRefreshResponse createCbxCreditRefresh() throws ApiException {
-        ApiResponse<CreateCbxCreditRefreshResponse> localVarResp = createCbxCreditRefreshWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Recompute a limit from trading history and stake.
-     * The earned limit is a share of trailing SETTLED payout volume — money that actually reached the seller, not listed inventory or projected sales. The stake bonus is capped at a share of that, so a seller with no history gets nothing however much they stake. A frozen line stays frozen: freezing is a credit decision somebody made, and a recompute must not quietly undo it.
-     * @return ApiResponse&lt;CreateCbxCreditRefreshResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxCreditRefreshResponse> createCbxCreditRefreshWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateCbxCreditRefreshResponse> createCbxCreditRefreshWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createCbxCreditRefreshValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateCbxCreditRefreshResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Recompute a limit from trading history and stake. (asynchronously)
-     * The earned limit is a share of trailing SETTLED payout volume — money that actually reached the seller, not listed inventory or projected sales. The stake bonus is capped at a share of that, so a seller with no history gets nothing however much they stake. A frozen line stays frozen: freezing is a credit decision somebody made, and a recompute must not quietly undo it.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCreditRefreshAsync(final ApiCallback<CreateCbxCreditRefreshResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCreditRefreshAsync(final ApiCallback<CreateCbxCreditRefreshResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxCreditRefreshValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateCbxCreditRefreshResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCreditRefreshRequest {
+
+        private APIcreateCbxCreditRefreshRequest() {
+        }
+
+        /**
+         * Build call for createCbxCreditRefresh
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCreditRefreshCall(_callback);
+        }
+
+        /**
+         * Execute createCbxCreditRefresh request
+         * @return CreateCbxCreditRefreshResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxCreditRefreshResponse execute() throws ApiException {
+            ApiResponse<CreateCbxCreditRefreshResponse> localVarResp = createCbxCreditRefreshWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCreditRefresh request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxCreditRefreshResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxCreditRefreshResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCreditRefreshWithHttpInfo();
+        }
+
+        /**
+         * Execute createCbxCreditRefresh request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxCreditRefreshResponse> _callback) throws ApiException {
+            return createCbxCreditRefreshAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createCbxCreditRepay
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Recompute a limit from trading history and stake.
+     * The earned limit is a share of trailing SETTLED payout volume — money that actually reached the seller, not listed inventory or projected sales. The stake bonus is capped at a share of that, so a seller with no history gets nothing however much they stake. A frozen line stays frozen: freezing is a credit decision somebody made, and a recompute must not quietly undo it.
+     * @return APIcreateCbxCreditRefreshRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2768,7 +3525,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxCreditRepayCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCreditRefreshRequest createCbxCreditRefresh() {
+        return new APIcreateCbxCreditRefreshRequest();
+    }
+    private okhttp3.Call createCbxCreditRepayCall(CreateCbxCreditRepayRequest createCbxCreditRepayRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2783,7 +3543,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxCreditRepayRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/credit/repay";
@@ -2803,7 +3563,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2815,89 +3575,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxCreditRepayValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxCreditRepayValidateBeforeCall(CreateCbxCreditRepayRequest createCbxCreditRepayRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxCreditRepayRequest' is set
+        if (createCbxCreditRepayRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxCreditRepayRequest' when calling createCbxCreditRepay(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxCreditRepayCall(_callback);
+        okhttp3.Call localVarCall = createCbxCreditRepayCall(createCbxCreditRepayRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Apply a repayment to a line.
-     * &#x60;treasury&#x60; scope, which looks backwards next to a draw needing only &#x60;spend&#x60; and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
-     * @return CreateCbxCreditRepayResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxCreditRepayResponse createCbxCreditRepay() throws ApiException {
-        ApiResponse<CreateCbxCreditRepayResponse> localVarResp = createCbxCreditRepayWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Apply a repayment to a line.
-     * &#x60;treasury&#x60; scope, which looks backwards next to a draw needing only &#x60;spend&#x60; and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
-     * @return ApiResponse&lt;CreateCbxCreditRepayResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxCreditRepayResponse> createCbxCreditRepayWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxCreditRepayValidateBeforeCall(null);
+    private ApiResponse<CreateCbxCreditRepayResponse> createCbxCreditRepayWithHttpInfo(CreateCbxCreditRepayRequest createCbxCreditRepayRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxCreditRepayValidateBeforeCall(createCbxCreditRepayRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxCreditRepayResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Apply a repayment to a line. (asynchronously)
-     * &#x60;treasury&#x60; scope, which looks backwards next to a draw needing only &#x60;spend&#x60; and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxCreditRepayAsync(final ApiCallback<CreateCbxCreditRepayResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxCreditRepayAsync(CreateCbxCreditRepayRequest createCbxCreditRepayRequest, final ApiCallback<CreateCbxCreditRepayResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxCreditRepayValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxCreditRepayValidateBeforeCall(createCbxCreditRepayRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxCreditRepayResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxCreditRepayRequest {
+        private final CreateCbxCreditRepayRequest createCbxCreditRepayRequest;
+
+        private APIcreateCbxCreditRepayRequest(CreateCbxCreditRepayRequest createCbxCreditRepayRequest) {
+            this.createCbxCreditRepayRequest = createCbxCreditRepayRequest;
+        }
+
+        /**
+         * Build call for createCbxCreditRepay
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxCreditRepayCall(createCbxCreditRepayRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxCreditRepay request
+         * @return CreateCbxCreditRepayResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxCreditRepayResponse execute() throws ApiException {
+            ApiResponse<CreateCbxCreditRepayResponse> localVarResp = createCbxCreditRepayWithHttpInfo(createCbxCreditRepayRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxCreditRepay request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxCreditRepayResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxCreditRepayResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxCreditRepayWithHttpInfo(createCbxCreditRepayRequest);
+        }
+
+        /**
+         * Execute createCbxCreditRepay request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxCreditRepayResponse> _callback) throws ApiException {
+            return createCbxCreditRepayAsync(createCbxCreditRepayRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxDisbursementRule
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Apply a repayment to a line.
+     * &#x60;treasury&#x60; scope, which looks backwards next to a draw needing only &#x60;spend&#x60; and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
+     * @param createCbxCreditRepayRequest  (required)
+     * @return APIcreateCbxCreditRepayRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2910,7 +3711,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxDisbursementRuleCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxCreditRepayRequest createCbxCreditRepay(CreateCbxCreditRepayRequest createCbxCreditRepayRequest) {
+        return new APIcreateCbxCreditRepayRequest(createCbxCreditRepayRequest);
+    }
+    private okhttp3.Call createCbxDisbursementRuleCall(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2925,7 +3729,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxDisbursementRuleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/disbursement-rules";
@@ -2945,7 +3749,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2957,90 +3761,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxDisbursementRuleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxDisbursementRuleValidateBeforeCall(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxDisbursementRuleRequest' is set
+        if (createCbxDisbursementRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxDisbursementRuleRequest' when calling createCbxDisbursementRule(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxDisbursementRuleCall(_callback);
+        okhttp3.Call localVarCall = createCbxDisbursementRuleCall(createCbxDisbursementRuleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Fire a distribution when the events pool crosses a threshold.
-     * Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. &#x60;checkCadenceHours&#x60; bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. &#x60;distributeBps&#x60; is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
-     * @return CreateCbxDisbursementRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxDisbursementRuleResponse createCbxDisbursementRule() throws ApiException {
-        ApiResponse<CreateCbxDisbursementRuleResponse> localVarResp = createCbxDisbursementRuleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Fire a distribution when the events pool crosses a threshold.
-     * Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. &#x60;checkCadenceHours&#x60; bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. &#x60;distributeBps&#x60; is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
-     * @return ApiResponse&lt;CreateCbxDisbursementRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxDisbursementRuleResponse> createCbxDisbursementRuleWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxDisbursementRuleValidateBeforeCall(null);
+    private ApiResponse<CreateCbxDisbursementRuleResponse> createCbxDisbursementRuleWithHttpInfo(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxDisbursementRuleValidateBeforeCall(createCbxDisbursementRuleRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxDisbursementRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Fire a distribution when the events pool crosses a threshold. (asynchronously)
-     * Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. &#x60;checkCadenceHours&#x60; bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. &#x60;distributeBps&#x60; is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxDisbursementRuleAsync(final ApiCallback<CreateCbxDisbursementRuleResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxDisbursementRuleAsync(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest, final ApiCallback<CreateCbxDisbursementRuleResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxDisbursementRuleValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxDisbursementRuleValidateBeforeCall(createCbxDisbursementRuleRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxDisbursementRuleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxDisbursementRuleRequest {
+        private final CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest;
+
+        private APIcreateCbxDisbursementRuleRequest(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest) {
+            this.createCbxDisbursementRuleRequest = createCbxDisbursementRuleRequest;
+        }
+
+        /**
+         * Build call for createCbxDisbursementRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxDisbursementRuleCall(createCbxDisbursementRuleRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxDisbursementRule request
+         * @return CreateCbxDisbursementRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxDisbursementRuleResponse execute() throws ApiException {
+            ApiResponse<CreateCbxDisbursementRuleResponse> localVarResp = createCbxDisbursementRuleWithHttpInfo(createCbxDisbursementRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxDisbursementRule request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxDisbursementRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxDisbursementRuleResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxDisbursementRuleWithHttpInfo(createCbxDisbursementRuleRequest);
+        }
+
+        /**
+         * Execute createCbxDisbursementRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxDisbursementRuleResponse> _callback) throws ApiException {
+            return createCbxDisbursementRuleAsync(createCbxDisbursementRuleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxDisbursementRuleActive
-     * @param ruleId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Fire a distribution when the events pool crosses a threshold.
+     * Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. &#x60;checkCadenceHours&#x60; bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. &#x60;distributeBps&#x60; is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
+     * @param createCbxDisbursementRuleRequest  (required)
+     * @return APIcreateCbxDisbursementRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3053,7 +3897,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxDisbursementRuleActiveCall(String ruleId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxDisbursementRuleRequest createCbxDisbursementRule(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest) {
+        return new APIcreateCbxDisbursementRuleRequest(createCbxDisbursementRuleRequest);
+    }
+    private okhttp3.Call createCbxDisbursementRuleActiveCall(String ruleId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3114,85 +3961,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Enable or disable a rule.
-     * 
-     * @param ruleId  (required)
-     * @return CreateCbxDisbursementRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxDisbursementRuleResponse createCbxDisbursementRuleActive(String ruleId) throws ApiException {
-        ApiResponse<CreateCbxDisbursementRuleResponse> localVarResp = createCbxDisbursementRuleActiveWithHttpInfo(ruleId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Enable or disable a rule.
-     * 
-     * @param ruleId  (required)
-     * @return ApiResponse&lt;CreateCbxDisbursementRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxDisbursementRuleResponse> createCbxDisbursementRuleActiveWithHttpInfo(String ruleId) throws ApiException {
+    private ApiResponse<CreateCbxDisbursementRuleResponse> createCbxDisbursementRuleActiveWithHttpInfo(String ruleId) throws ApiException {
         okhttp3.Call localVarCall = createCbxDisbursementRuleActiveValidateBeforeCall(ruleId, null);
         Type localVarReturnType = new TypeToken<CreateCbxDisbursementRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Enable or disable a rule. (asynchronously)
-     * 
-     * @param ruleId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxDisbursementRuleActiveAsync(String ruleId, final ApiCallback<CreateCbxDisbursementRuleResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxDisbursementRuleActiveAsync(String ruleId, final ApiCallback<CreateCbxDisbursementRuleResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxDisbursementRuleActiveValidateBeforeCall(ruleId, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxDisbursementRuleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxDisbursementRuleActiveRequest {
+        private final String ruleId;
+
+        private APIcreateCbxDisbursementRuleActiveRequest(String ruleId) {
+            this.ruleId = ruleId;
+        }
+
+        /**
+         * Build call for createCbxDisbursementRuleActive
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxDisbursementRuleActiveCall(ruleId, _callback);
+        }
+
+        /**
+         * Execute createCbxDisbursementRuleActive request
+         * @return CreateCbxDisbursementRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxDisbursementRuleResponse execute() throws ApiException {
+            ApiResponse<CreateCbxDisbursementRuleResponse> localVarResp = createCbxDisbursementRuleActiveWithHttpInfo(ruleId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxDisbursementRuleActive request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxDisbursementRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxDisbursementRuleResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxDisbursementRuleActiveWithHttpInfo(ruleId);
+        }
+
+        /**
+         * Execute createCbxDisbursementRuleActive request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxDisbursementRuleResponse> _callback) throws ApiException {
+            return createCbxDisbursementRuleActiveAsync(ruleId, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxDisbursementRuleCheck
+     * Enable or disable a rule.
+     * 
      * @param ruleId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateCbxDisbursementRuleActiveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3205,7 +4084,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxDisbursementRuleCheckCall(String ruleId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxDisbursementRuleActiveRequest createCbxDisbursementRuleActive(String ruleId) {
+        return new APIcreateCbxDisbursementRuleActiveRequest(ruleId);
+    }
+    private okhttp3.Call createCbxDisbursementRuleCheckCall(String ruleId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3266,84 +4148,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Evaluate a rule now. Fires it if every gate passes.
-     * Gates in order: cadence, threshold, coverage. &#x60;outcome&#x60; names the one that stopped it — every evaluation is recorded including the declines, because \&quot;why didn&#39;t the event happen\&quot; is the question people ask and the answer is always a check that ran and said no. A missing or stale treasury snapshot declines on &#x60;coverage&#x60;: unknown coverage is not healthy coverage. Send dryRun to evaluate without opening a campaign or writing anything.
-     * @param ruleId  (required)
-     * @return CreateCbxDisbursementRuleCheckResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxDisbursementRuleCheckResponse createCbxDisbursementRuleCheck(String ruleId) throws ApiException {
-        ApiResponse<CreateCbxDisbursementRuleCheckResponse> localVarResp = createCbxDisbursementRuleCheckWithHttpInfo(ruleId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Evaluate a rule now. Fires it if every gate passes.
-     * Gates in order: cadence, threshold, coverage. &#x60;outcome&#x60; names the one that stopped it — every evaluation is recorded including the declines, because \&quot;why didn&#39;t the event happen\&quot; is the question people ask and the answer is always a check that ran and said no. A missing or stale treasury snapshot declines on &#x60;coverage&#x60;: unknown coverage is not healthy coverage. Send dryRun to evaluate without opening a campaign or writing anything.
-     * @param ruleId  (required)
-     * @return ApiResponse&lt;CreateCbxDisbursementRuleCheckResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxDisbursementRuleCheckResponse> createCbxDisbursementRuleCheckWithHttpInfo(String ruleId) throws ApiException {
+    private ApiResponse<CreateCbxDisbursementRuleCheckResponse> createCbxDisbursementRuleCheckWithHttpInfo(String ruleId) throws ApiException {
         okhttp3.Call localVarCall = createCbxDisbursementRuleCheckValidateBeforeCall(ruleId, null);
         Type localVarReturnType = new TypeToken<CreateCbxDisbursementRuleCheckResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Evaluate a rule now. Fires it if every gate passes. (asynchronously)
-     * Gates in order: cadence, threshold, coverage. &#x60;outcome&#x60; names the one that stopped it — every evaluation is recorded including the declines, because \&quot;why didn&#39;t the event happen\&quot; is the question people ask and the answer is always a check that ran and said no. A missing or stale treasury snapshot declines on &#x60;coverage&#x60;: unknown coverage is not healthy coverage. Send dryRun to evaluate without opening a campaign or writing anything.
-     * @param ruleId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxDisbursementRuleCheckAsync(String ruleId, final ApiCallback<CreateCbxDisbursementRuleCheckResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxDisbursementRuleCheckAsync(String ruleId, final ApiCallback<CreateCbxDisbursementRuleCheckResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxDisbursementRuleCheckValidateBeforeCall(ruleId, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxDisbursementRuleCheckResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxDisbursementRuleCheckRequest {
+        private final String ruleId;
+
+        private APIcreateCbxDisbursementRuleCheckRequest(String ruleId) {
+            this.ruleId = ruleId;
+        }
+
+        /**
+         * Build call for createCbxDisbursementRuleCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxDisbursementRuleCheckCall(ruleId, _callback);
+        }
+
+        /**
+         * Execute createCbxDisbursementRuleCheck request
+         * @return CreateCbxDisbursementRuleCheckResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxDisbursementRuleCheckResponse execute() throws ApiException {
+            ApiResponse<CreateCbxDisbursementRuleCheckResponse> localVarResp = createCbxDisbursementRuleCheckWithHttpInfo(ruleId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxDisbursementRuleCheck request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxDisbursementRuleCheckResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxDisbursementRuleCheckResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxDisbursementRuleCheckWithHttpInfo(ruleId);
+        }
+
+        /**
+         * Execute createCbxDisbursementRuleCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxDisbursementRuleCheckResponse> _callback) throws ApiException {
+            return createCbxDisbursementRuleCheckAsync(ruleId, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxEarnTier
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Evaluate a rule now. Fires it if every gate passes.
+     * Gates in order: cadence, threshold, coverage. &#x60;outcome&#x60; names the one that stopped it — every evaluation is recorded including the declines, because \&quot;why didn&#39;t the event happen\&quot; is the question people ask and the answer is always a check that ran and said no. A missing or stale treasury snapshot declines on &#x60;coverage&#x60;: unknown coverage is not healthy coverage. Send dryRun to evaluate without opening a campaign or writing anything.
+     * @param ruleId  (required)
+     * @return APIcreateCbxDisbursementRuleCheckRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3356,7 +4271,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxEarnTierCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxDisbursementRuleCheckRequest createCbxDisbursementRuleCheck(String ruleId) {
+        return new APIcreateCbxDisbursementRuleCheckRequest(ruleId);
+    }
+    private okhttp3.Call createCbxEarnTierCall(CreateCbxEarnTierRequest createCbxEarnTierRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3371,7 +4289,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxEarnTierRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/earn-tiers";
@@ -3391,7 +4309,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3403,89 +4321,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxEarnTierValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxEarnTierValidateBeforeCall(CreateCbxEarnTierRequest createCbxEarnTierRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxEarnTierRequest' is set
+        if (createCbxEarnTierRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxEarnTierRequest' when calling createCbxEarnTier(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxEarnTierCall(_callback);
+        okhttp3.Call localVarCall = createCbxEarnTierCall(createCbxEarnTierRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Define an earn term.
-     * Setting &#x60;isDefault&#x60; moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \&quot;what rate did this user get\&quot; depend on row order.
-     * @return CreateCbxEarnTierResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxEarnTierResponse createCbxEarnTier() throws ApiException {
-        ApiResponse<CreateCbxEarnTierResponse> localVarResp = createCbxEarnTierWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Define an earn term.
-     * Setting &#x60;isDefault&#x60; moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \&quot;what rate did this user get\&quot; depend on row order.
-     * @return ApiResponse&lt;CreateCbxEarnTierResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxEarnTierResponse> createCbxEarnTierWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxEarnTierValidateBeforeCall(null);
+    private ApiResponse<CreateCbxEarnTierResponse> createCbxEarnTierWithHttpInfo(CreateCbxEarnTierRequest createCbxEarnTierRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxEarnTierValidateBeforeCall(createCbxEarnTierRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxEarnTierResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Define an earn term. (asynchronously)
-     * Setting &#x60;isDefault&#x60; moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \&quot;what rate did this user get\&quot; depend on row order.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxEarnTierAsync(final ApiCallback<CreateCbxEarnTierResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxEarnTierAsync(CreateCbxEarnTierRequest createCbxEarnTierRequest, final ApiCallback<CreateCbxEarnTierResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxEarnTierValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxEarnTierValidateBeforeCall(createCbxEarnTierRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxEarnTierResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxEarnTierRequest {
+        private final CreateCbxEarnTierRequest createCbxEarnTierRequest;
+
+        private APIcreateCbxEarnTierRequest(CreateCbxEarnTierRequest createCbxEarnTierRequest) {
+            this.createCbxEarnTierRequest = createCbxEarnTierRequest;
+        }
+
+        /**
+         * Build call for createCbxEarnTier
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxEarnTierCall(createCbxEarnTierRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxEarnTier request
+         * @return CreateCbxEarnTierResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxEarnTierResponse execute() throws ApiException {
+            ApiResponse<CreateCbxEarnTierResponse> localVarResp = createCbxEarnTierWithHttpInfo(createCbxEarnTierRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxEarnTier request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxEarnTierResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxEarnTierResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxEarnTierWithHttpInfo(createCbxEarnTierRequest);
+        }
+
+        /**
+         * Execute createCbxEarnTier request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxEarnTierResponse> _callback) throws ApiException {
+            return createCbxEarnTierAsync(createCbxEarnTierRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxRateQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Define an earn term.
+     * Setting &#x60;isDefault&#x60; moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \&quot;what rate did this user get\&quot; depend on row order.
+     * @param createCbxEarnTierRequest  (required)
+     * @return APIcreateCbxEarnTierRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3498,7 +4457,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxRateQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxEarnTierRequest createCbxEarnTier(CreateCbxEarnTierRequest createCbxEarnTierRequest) {
+        return new APIcreateCbxEarnTierRequest(createCbxEarnTierRequest);
+    }
+    private okhttp3.Call createCbxRateQuoteCall(CreateCbxRateQuoteRequest createCbxRateQuoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3513,7 +4475,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxRateQuoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/rates/quote";
@@ -3533,7 +4495,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3545,89 +4507,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxRateQuoteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxRateQuoteValidateBeforeCall(CreateCbxRateQuoteRequest createCbxRateQuoteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxRateQuoteRequest' is set
+        if (createCbxRateQuoteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxRateQuoteRequest' when calling createCbxRateQuote(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxRateQuoteCall(_callback);
+        okhttp3.Call localVarCall = createCbxRateQuoteCall(createCbxRateQuoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What would this order earn, and why.
-     * Resolve the rate without accruing anything, so a checkout can show the real number and its reason. &#x60;source&#x60; tells you whether it came from your base rate, a tier, or a boost; &#x60;stakeBoostBps&#x60; is the part the user&#39;s own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
-     * @return CreateCbxRateQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxRateQuoteResponse createCbxRateQuote() throws ApiException {
-        ApiResponse<CreateCbxRateQuoteResponse> localVarResp = createCbxRateQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What would this order earn, and why.
-     * Resolve the rate without accruing anything, so a checkout can show the real number and its reason. &#x60;source&#x60; tells you whether it came from your base rate, a tier, or a boost; &#x60;stakeBoostBps&#x60; is the part the user&#39;s own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
-     * @return ApiResponse&lt;CreateCbxRateQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxRateQuoteResponse> createCbxRateQuoteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxRateQuoteValidateBeforeCall(null);
+    private ApiResponse<CreateCbxRateQuoteResponse> createCbxRateQuoteWithHttpInfo(CreateCbxRateQuoteRequest createCbxRateQuoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxRateQuoteValidateBeforeCall(createCbxRateQuoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxRateQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What would this order earn, and why. (asynchronously)
-     * Resolve the rate without accruing anything, so a checkout can show the real number and its reason. &#x60;source&#x60; tells you whether it came from your base rate, a tier, or a boost; &#x60;stakeBoostBps&#x60; is the part the user&#39;s own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxRateQuoteAsync(final ApiCallback<CreateCbxRateQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxRateQuoteAsync(CreateCbxRateQuoteRequest createCbxRateQuoteRequest, final ApiCallback<CreateCbxRateQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxRateQuoteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxRateQuoteValidateBeforeCall(createCbxRateQuoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxRateQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxRateQuoteRequest {
+        private final CreateCbxRateQuoteRequest createCbxRateQuoteRequest;
+
+        private APIcreateCbxRateQuoteRequest(CreateCbxRateQuoteRequest createCbxRateQuoteRequest) {
+            this.createCbxRateQuoteRequest = createCbxRateQuoteRequest;
+        }
+
+        /**
+         * Build call for createCbxRateQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxRateQuoteCall(createCbxRateQuoteRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxRateQuote request
+         * @return CreateCbxRateQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxRateQuoteResponse execute() throws ApiException {
+            ApiResponse<CreateCbxRateQuoteResponse> localVarResp = createCbxRateQuoteWithHttpInfo(createCbxRateQuoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxRateQuote request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxRateQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxRateQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxRateQuoteWithHttpInfo(createCbxRateQuoteRequest);
+        }
+
+        /**
+         * Execute createCbxRateQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxRateQuoteResponse> _callback) throws ApiException {
+            return createCbxRateQuoteAsync(createCbxRateQuoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxRedemption
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What would this order earn, and why.
+     * Resolve the rate without accruing anything, so a checkout can show the real number and its reason. &#x60;source&#x60; tells you whether it came from your base rate, a tier, or a boost; &#x60;stakeBoostBps&#x60; is the part the user&#39;s own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
+     * @param createCbxRateQuoteRequest  (required)
+     * @return APIcreateCbxRateQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3640,7 +4643,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxRedemptionCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxRateQuoteRequest createCbxRateQuote(CreateCbxRateQuoteRequest createCbxRateQuoteRequest) {
+        return new APIcreateCbxRateQuoteRequest(createCbxRateQuoteRequest);
+    }
+    private okhttp3.Call createCbxRedemptionCall(CreateCbxRedemptionRequest createCbxRedemptionRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3655,7 +4661,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxRedemptionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/redemptions";
@@ -3675,7 +4681,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3687,89 +4693,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxRedemptionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxRedemptionValidateBeforeCall(CreateCbxRedemptionRequest createCbxRedemptionRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxRedemptionRequest' is set
+        if (createCbxRedemptionRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxRedemptionRequest' when calling createCbxRedemption(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxRedemptionCall(_callback);
+        okhttp3.Call localVarCall = createCbxRedemptionCall(createCbxRedemptionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Pay for a service in CBX.
-     * Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
-     * @return CreateCbxRedemptionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxRedemptionResponse createCbxRedemption() throws ApiException {
-        ApiResponse<CreateCbxRedemptionResponse> localVarResp = createCbxRedemptionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pay for a service in CBX.
-     * Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
-     * @return ApiResponse&lt;CreateCbxRedemptionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxRedemptionResponse> createCbxRedemptionWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxRedemptionValidateBeforeCall(null);
+    private ApiResponse<CreateCbxRedemptionResponse> createCbxRedemptionWithHttpInfo(CreateCbxRedemptionRequest createCbxRedemptionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxRedemptionValidateBeforeCall(createCbxRedemptionRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxRedemptionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Pay for a service in CBX. (asynchronously)
-     * Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxRedemptionAsync(final ApiCallback<CreateCbxRedemptionResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxRedemptionAsync(CreateCbxRedemptionRequest createCbxRedemptionRequest, final ApiCallback<CreateCbxRedemptionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxRedemptionValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxRedemptionValidateBeforeCall(createCbxRedemptionRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxRedemptionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxRedemptionRequest {
+        private final CreateCbxRedemptionRequest createCbxRedemptionRequest;
+
+        private APIcreateCbxRedemptionRequest(CreateCbxRedemptionRequest createCbxRedemptionRequest) {
+            this.createCbxRedemptionRequest = createCbxRedemptionRequest;
+        }
+
+        /**
+         * Build call for createCbxRedemption
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxRedemptionCall(createCbxRedemptionRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxRedemption request
+         * @return CreateCbxRedemptionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxRedemptionResponse execute() throws ApiException {
+            ApiResponse<CreateCbxRedemptionResponse> localVarResp = createCbxRedemptionWithHttpInfo(createCbxRedemptionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxRedemption request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxRedemptionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxRedemptionResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxRedemptionWithHttpInfo(createCbxRedemptionRequest);
+        }
+
+        /**
+         * Execute createCbxRedemption request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxRedemptionResponse> _callback) throws ApiException {
+            return createCbxRedemptionAsync(createCbxRedemptionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxRedemptionQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Pay for a service in CBX.
+     * Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
+     * @param createCbxRedemptionRequest  (required)
+     * @return APIcreateCbxRedemptionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3782,7 +4829,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxRedemptionQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxRedemptionRequest createCbxRedemption(CreateCbxRedemptionRequest createCbxRedemptionRequest) {
+        return new APIcreateCbxRedemptionRequest(createCbxRedemptionRequest);
+    }
+    private okhttp3.Call createCbxRedemptionQuoteCall(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3797,7 +4847,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxRedemptionQuoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/redemptions/quote";
@@ -3817,7 +4867,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3829,89 +4879,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxRedemptionQuoteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxRedemptionQuoteValidateBeforeCall(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxRedemptionQuoteRequest' is set
+        if (createCbxRedemptionQuoteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxRedemptionQuoteRequest' when calling createCbxRedemptionQuote(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxRedemptionQuoteCall(_callback);
+        okhttp3.Call localVarCall = createCbxRedemptionQuoteCall(createCbxRedemptionQuoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What a service costs in tokens right now.
-     * Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
-     * @return CreateCbxRedemptionQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxRedemptionQuoteResponse createCbxRedemptionQuote() throws ApiException {
-        ApiResponse<CreateCbxRedemptionQuoteResponse> localVarResp = createCbxRedemptionQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What a service costs in tokens right now.
-     * Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
-     * @return ApiResponse&lt;CreateCbxRedemptionQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxRedemptionQuoteResponse> createCbxRedemptionQuoteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxRedemptionQuoteValidateBeforeCall(null);
+    private ApiResponse<CreateCbxRedemptionQuoteResponse> createCbxRedemptionQuoteWithHttpInfo(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxRedemptionQuoteValidateBeforeCall(createCbxRedemptionQuoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxRedemptionQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What a service costs in tokens right now. (asynchronously)
-     * Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxRedemptionQuoteAsync(final ApiCallback<CreateCbxRedemptionQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxRedemptionQuoteAsync(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest, final ApiCallback<CreateCbxRedemptionQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxRedemptionQuoteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxRedemptionQuoteValidateBeforeCall(createCbxRedemptionQuoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxRedemptionQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxRedemptionQuoteRequest {
+        private final CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest;
+
+        private APIcreateCbxRedemptionQuoteRequest(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest) {
+            this.createCbxRedemptionQuoteRequest = createCbxRedemptionQuoteRequest;
+        }
+
+        /**
+         * Build call for createCbxRedemptionQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxRedemptionQuoteCall(createCbxRedemptionQuoteRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxRedemptionQuote request
+         * @return CreateCbxRedemptionQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxRedemptionQuoteResponse execute() throws ApiException {
+            ApiResponse<CreateCbxRedemptionQuoteResponse> localVarResp = createCbxRedemptionQuoteWithHttpInfo(createCbxRedemptionQuoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxRedemptionQuote request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxRedemptionQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxRedemptionQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxRedemptionQuoteWithHttpInfo(createCbxRedemptionQuoteRequest);
+        }
+
+        /**
+         * Execute createCbxRedemptionQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxRedemptionQuoteResponse> _callback) throws ApiException {
+            return createCbxRedemptionQuoteAsync(createCbxRedemptionQuoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxReserve
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What a service costs in tokens right now.
+     * Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
+     * @param createCbxRedemptionQuoteRequest  (required)
+     * @return APIcreateCbxRedemptionQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3924,7 +5015,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxReserveCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxRedemptionQuoteRequest createCbxRedemptionQuote(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest) {
+        return new APIcreateCbxRedemptionQuoteRequest(createCbxRedemptionQuoteRequest);
+    }
+    private okhttp3.Call createCbxReserveCall(CreateCbxReserveRequest createCbxReserveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3939,7 +5033,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxReserveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/reserve";
@@ -3959,7 +5053,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3971,89 +5065,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxReserveValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxReserveValidateBeforeCall(CreateCbxReserveRequest createCbxReserveRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxReserveRequest' is set
+        if (createCbxReserveRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxReserveRequest' when calling createCbxReserve(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxReserveCall(_callback);
+        okhttp3.Call localVarCall = createCbxReserveCall(createCbxReserveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
-     * 
-     * @return CreateCbxReserveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxReserveResponse createCbxReserve() throws ApiException {
-        ApiResponse<CreateCbxReserveResponse> localVarResp = createCbxReserveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
-     * 
-     * @return ApiResponse&lt;CreateCbxReserveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxReserveResponse> createCbxReserveWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxReserveValidateBeforeCall(null);
+    private ApiResponse<CreateCbxReserveResponse> createCbxReserveWithHttpInfo(CreateCbxReserveRequest createCbxReserveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxReserveValidateBeforeCall(createCbxReserveRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxReserveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxReserveAsync(final ApiCallback<CreateCbxReserveResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxReserveAsync(CreateCbxReserveRequest createCbxReserveRequest, final ApiCallback<CreateCbxReserveResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxReserveValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxReserveValidateBeforeCall(createCbxReserveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxReserveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxReserveRequest {
+        private final CreateCbxReserveRequest createCbxReserveRequest;
+
+        private APIcreateCbxReserveRequest(CreateCbxReserveRequest createCbxReserveRequest) {
+            this.createCbxReserveRequest = createCbxReserveRequest;
+        }
+
+        /**
+         * Build call for createCbxReserve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxReserveCall(createCbxReserveRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxReserve request
+         * @return CreateCbxReserveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxReserveResponse execute() throws ApiException {
+            ApiResponse<CreateCbxReserveResponse> localVarResp = createCbxReserveWithHttpInfo(createCbxReserveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxReserve request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxReserveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxReserveResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxReserveWithHttpInfo(createCbxReserveRequest);
+        }
+
+        /**
+         * Execute createCbxReserve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxReserveResponse> _callback) throws ApiException {
+            return createCbxReserveAsync(createCbxReserveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxRevenueSweep
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
+     * 
+     * @param createCbxReserveRequest  (required)
+     * @return APIcreateCbxReserveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4066,7 +5201,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxRevenueSweepCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxReserveRequest createCbxReserve(CreateCbxReserveRequest createCbxReserveRequest) {
+        return new APIcreateCbxReserveRequest(createCbxReserveRequest);
+    }
+    private okhttp3.Call createCbxRevenueSweepCall(CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4081,7 +5219,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxRevenueSweepRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/revenue/sweep";
@@ -4101,7 +5239,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4113,89 +5251,133 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxRevenueSweepValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxRevenueSweepValidateBeforeCall(CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCbxRevenueSweepCall(_callback);
+        okhttp3.Call localVarCall = createCbxRevenueSweepCall(createCbxRevenueSweepRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Move accrued revenue from the reserve to your revenue wallet.
-     * Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
-     * @return CreateCbxRevenueSweepResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxRevenueSweepResponse createCbxRevenueSweep() throws ApiException {
-        ApiResponse<CreateCbxRevenueSweepResponse> localVarResp = createCbxRevenueSweepWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Move accrued revenue from the reserve to your revenue wallet.
-     * Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
-     * @return ApiResponse&lt;CreateCbxRevenueSweepResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxRevenueSweepResponse> createCbxRevenueSweepWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxRevenueSweepValidateBeforeCall(null);
+    private ApiResponse<CreateCbxRevenueSweepResponse> createCbxRevenueSweepWithHttpInfo(CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxRevenueSweepValidateBeforeCall(createCbxRevenueSweepRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxRevenueSweepResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Move accrued revenue from the reserve to your revenue wallet. (asynchronously)
-     * Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxRevenueSweepAsync(final ApiCallback<CreateCbxRevenueSweepResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxRevenueSweepAsync(CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest, final ApiCallback<CreateCbxRevenueSweepResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxRevenueSweepValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxRevenueSweepValidateBeforeCall(createCbxRevenueSweepRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxRevenueSweepResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxRevenueSweepRequest {
+        private CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest;
+
+        private APIcreateCbxRevenueSweepRequest() {
+        }
+
+        /**
+         * Set createCbxRevenueSweepRequest
+         * @param createCbxRevenueSweepRequest  (optional)
+         * @return APIcreateCbxRevenueSweepRequest
+         */
+        public APIcreateCbxRevenueSweepRequest createCbxRevenueSweepRequest(CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest) {
+            this.createCbxRevenueSweepRequest = createCbxRevenueSweepRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCbxRevenueSweep
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxRevenueSweepCall(createCbxRevenueSweepRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxRevenueSweep request
+         * @return CreateCbxRevenueSweepResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxRevenueSweepResponse execute() throws ApiException {
+            ApiResponse<CreateCbxRevenueSweepResponse> localVarResp = createCbxRevenueSweepWithHttpInfo(createCbxRevenueSweepRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxRevenueSweep request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxRevenueSweepResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxRevenueSweepResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxRevenueSweepWithHttpInfo(createCbxRevenueSweepRequest);
+        }
+
+        /**
+         * Execute createCbxRevenueSweep request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxRevenueSweepResponse> _callback) throws ApiException {
+            return createCbxRevenueSweepAsync(createCbxRevenueSweepRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxSpend
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Move accrued revenue from the reserve to your revenue wallet.
+     * Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
+     * @return APIcreateCbxRevenueSweepRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4208,7 +5390,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxSpendCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxRevenueSweepRequest createCbxRevenueSweep() {
+        return new APIcreateCbxRevenueSweepRequest();
+    }
+    private okhttp3.Call createCbxSpendCall(CreateCbxSpendRequest createCbxSpendRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4223,7 +5408,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxSpendRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/spends";
@@ -4243,7 +5428,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4255,90 +5440,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxSpendValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxSpendValidateBeforeCall(CreateCbxSpendRequest createCbxSpendRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxSpendRequest' is set
+        if (createCbxSpendRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxSpendRequest' when calling createCbxSpend(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxSpendCall(_callback);
+        okhttp3.Call localVarCall = createCbxSpendCall(createCbxSpendRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Redeem a user&#39;s CBX against an order.
-     * Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
-     * @return CreateCbxSpendResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSpendResponse createCbxSpend() throws ApiException {
-        ApiResponse<CreateCbxSpendResponse> localVarResp = createCbxSpendWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Redeem a user&#39;s CBX against an order.
-     * Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
-     * @return ApiResponse&lt;CreateCbxSpendResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSpendResponse> createCbxSpendWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxSpendValidateBeforeCall(null);
+    private ApiResponse<CreateCbxSpendResponse> createCbxSpendWithHttpInfo(CreateCbxSpendRequest createCbxSpendRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxSpendValidateBeforeCall(createCbxSpendRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxSpendResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Redeem a user&#39;s CBX against an order. (asynchronously)
-     * Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxSpendAsync(final ApiCallback<CreateCbxSpendResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxSpendAsync(CreateCbxSpendRequest createCbxSpendRequest, final ApiCallback<CreateCbxSpendResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxSpendValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxSpendValidateBeforeCall(createCbxSpendRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSpendResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxSpendRequest {
+        private final CreateCbxSpendRequest createCbxSpendRequest;
+
+        private APIcreateCbxSpendRequest(CreateCbxSpendRequest createCbxSpendRequest) {
+            this.createCbxSpendRequest = createCbxSpendRequest;
+        }
+
+        /**
+         * Build call for createCbxSpend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxSpendCall(createCbxSpendRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxSpend request
+         * @return CreateCbxSpendResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSpendResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSpendResponse> localVarResp = createCbxSpendWithHttpInfo(createCbxSpendRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxSpend request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSpendResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSpendResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxSpendWithHttpInfo(createCbxSpendRequest);
+        }
+
+        /**
+         * Execute createCbxSpend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSpendResponse> _callback) throws ApiException {
+            return createCbxSpendAsync(createCbxSpendRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxSpendReverse
-     * @param externalId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Redeem a user&#39;s CBX against an order.
+     * Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
+     * @param createCbxSpendRequest  (required)
+     * @return APIcreateCbxSpendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4351,7 +5576,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxSpendReverseCall(String externalId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxSpendRequest createCbxSpend(CreateCbxSpendRequest createCbxSpendRequest) {
+        return new APIcreateCbxSpendRequest(createCbxSpendRequest);
+    }
+    private okhttp3.Call createCbxSpendReverseCall(String externalId, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4366,7 +5594,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = reasonRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/spends/{externalId}/reverse"
@@ -4387,7 +5615,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4399,97 +5627,138 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxSpendReverseValidateBeforeCall(String externalId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxSpendReverseValidateBeforeCall(String externalId, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'externalId' is set
         if (externalId == null) {
             throw new ApiException("Missing the required parameter 'externalId' when calling createCbxSpendReverse(Async)");
         }
         
+        // verify the required parameter 'reasonRequest' is set
+        if (reasonRequest == null) {
+            throw new ApiException("Missing the required parameter 'reasonRequest' when calling createCbxSpendReverse(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCbxSpendReverseCall(externalId, _callback);
+        okhttp3.Call localVarCall = createCbxSpendReverseCall(externalId, reasonRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Refund a spend — give the tokens back and claw the skim back.
-     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
-     * @param externalId  (required)
-     * @return CreateCbxSpendReverseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSpendReverseResponse createCbxSpendReverse(String externalId) throws ApiException {
-        ApiResponse<CreateCbxSpendReverseResponse> localVarResp = createCbxSpendReverseWithHttpInfo(externalId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Refund a spend — give the tokens back and claw the skim back.
-     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
-     * @param externalId  (required)
-     * @return ApiResponse&lt;CreateCbxSpendReverseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSpendReverseResponse> createCbxSpendReverseWithHttpInfo(String externalId) throws ApiException {
-        okhttp3.Call localVarCall = createCbxSpendReverseValidateBeforeCall(externalId, null);
+    private ApiResponse<CreateCbxSpendReverseResponse> createCbxSpendReverseWithHttpInfo(String externalId, ReasonRequest reasonRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxSpendReverseValidateBeforeCall(externalId, reasonRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxSpendReverseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Refund a spend — give the tokens back and claw the skim back. (asynchronously)
-     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
-     * @param externalId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxSpendReverseAsync(String externalId, final ApiCallback<CreateCbxSpendReverseResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxSpendReverseAsync(String externalId, ReasonRequest reasonRequest, final ApiCallback<CreateCbxSpendReverseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxSpendReverseValidateBeforeCall(externalId, _callback);
+        okhttp3.Call localVarCall = createCbxSpendReverseValidateBeforeCall(externalId, reasonRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSpendReverseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxSpendReverseRequest {
+        private final String externalId;
+        private final ReasonRequest reasonRequest;
+
+        private APIcreateCbxSpendReverseRequest(String externalId, ReasonRequest reasonRequest) {
+            this.externalId = externalId;
+            this.reasonRequest = reasonRequest;
+        }
+
+        /**
+         * Build call for createCbxSpendReverse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxSpendReverseCall(externalId, reasonRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxSpendReverse request
+         * @return CreateCbxSpendReverseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSpendReverseResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSpendReverseResponse> localVarResp = createCbxSpendReverseWithHttpInfo(externalId, reasonRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxSpendReverse request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSpendReverseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSpendReverseResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxSpendReverseWithHttpInfo(externalId, reasonRequest);
+        }
+
+        /**
+         * Execute createCbxSpendReverse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSpendReverseResponse> _callback) throws ApiException {
+            return createCbxSpendReverseAsync(externalId, reasonRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxStakeTier
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Refund a spend — give the tokens back and claw the skim back.
+     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
+     * @param externalId  (required)
+     * @param reasonRequest  (required)
+     * @return APIcreateCbxSpendReverseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4502,7 +5771,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxStakeTierCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxSpendReverseRequest createCbxSpendReverse(String externalId, ReasonRequest reasonRequest) {
+        return new APIcreateCbxSpendReverseRequest(externalId, reasonRequest);
+    }
+    private okhttp3.Call createCbxStakeTierCall(CreateCbxStakeTierRequest createCbxStakeTierRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4517,7 +5789,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxStakeTierRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/stake-tiers";
@@ -4537,7 +5809,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4549,89 +5821,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxStakeTierValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxStakeTierValidateBeforeCall(CreateCbxStakeTierRequest createCbxStakeTierRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxStakeTierRequest' is set
+        if (createCbxStakeTierRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxStakeTierRequest' when calling createCbxStakeTier(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxStakeTierCall(_callback);
+        okhttp3.Call localVarCall = createCbxStakeTierCall(createCbxStakeTierRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Define a staking tier.
-     * A user gets the highest tier their amount clears. &#x60;cooldownDays&#x60; is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
-     * @return CreateCbxStakeTierResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxStakeTierResponse createCbxStakeTier() throws ApiException {
-        ApiResponse<CreateCbxStakeTierResponse> localVarResp = createCbxStakeTierWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Define a staking tier.
-     * A user gets the highest tier their amount clears. &#x60;cooldownDays&#x60; is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
-     * @return ApiResponse&lt;CreateCbxStakeTierResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxStakeTierResponse> createCbxStakeTierWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxStakeTierValidateBeforeCall(null);
+    private ApiResponse<CreateCbxStakeTierResponse> createCbxStakeTierWithHttpInfo(CreateCbxStakeTierRequest createCbxStakeTierRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxStakeTierValidateBeforeCall(createCbxStakeTierRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxStakeTierResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Define a staking tier. (asynchronously)
-     * A user gets the highest tier their amount clears. &#x60;cooldownDays&#x60; is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxStakeTierAsync(final ApiCallback<CreateCbxStakeTierResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxStakeTierAsync(CreateCbxStakeTierRequest createCbxStakeTierRequest, final ApiCallback<CreateCbxStakeTierResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxStakeTierValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxStakeTierValidateBeforeCall(createCbxStakeTierRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxStakeTierResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxStakeTierRequest {
+        private final CreateCbxStakeTierRequest createCbxStakeTierRequest;
+
+        private APIcreateCbxStakeTierRequest(CreateCbxStakeTierRequest createCbxStakeTierRequest) {
+            this.createCbxStakeTierRequest = createCbxStakeTierRequest;
+        }
+
+        /**
+         * Build call for createCbxStakeTier
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxStakeTierCall(createCbxStakeTierRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxStakeTier request
+         * @return CreateCbxStakeTierResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxStakeTierResponse execute() throws ApiException {
+            ApiResponse<CreateCbxStakeTierResponse> localVarResp = createCbxStakeTierWithHttpInfo(createCbxStakeTierRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxStakeTier request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxStakeTierResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxStakeTierResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxStakeTierWithHttpInfo(createCbxStakeTierRequest);
+        }
+
+        /**
+         * Execute createCbxStakeTier request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxStakeTierResponse> _callback) throws ApiException {
+            return createCbxStakeTierAsync(createCbxStakeTierRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxSubject
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Define a staking tier.
+     * A user gets the highest tier their amount clears. &#x60;cooldownDays&#x60; is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
+     * @param createCbxStakeTierRequest  (required)
+     * @return APIcreateCbxStakeTierRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4644,7 +5957,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxSubjectCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxStakeTierRequest createCbxStakeTier(CreateCbxStakeTierRequest createCbxStakeTierRequest) {
+        return new APIcreateCbxStakeTierRequest(createCbxStakeTierRequest);
+    }
+    private okhttp3.Call createCbxSubjectCall(CreateCbxSubjectRequest createCbxSubjectRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4659,7 +5975,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxSubjectRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/subjects";
@@ -4679,7 +5995,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4691,90 +6007,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxSubjectValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectValidateBeforeCall(CreateCbxSubjectRequest createCbxSubjectRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxSubjectRequest' is set
+        if (createCbxSubjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxSubjectRequest' when calling createCbxSubject(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxSubjectCall(_callback);
+        okhttp3.Call localVarCall = createCbxSubjectCall(createCbxSubjectRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Map one of your user ids to a CBX subject.
-     * Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \&quot;1\&quot; without collision.
-     * @return CreateCbxSubjectResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSubjectResponse createCbxSubject() throws ApiException {
-        ApiResponse<CreateCbxSubjectResponse> localVarResp = createCbxSubjectWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Map one of your user ids to a CBX subject.
-     * Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \&quot;1\&quot; without collision.
-     * @return ApiResponse&lt;CreateCbxSubjectResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSubjectResponse> createCbxSubjectWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxSubjectValidateBeforeCall(null);
+    private ApiResponse<CreateCbxSubjectResponse> createCbxSubjectWithHttpInfo(CreateCbxSubjectRequest createCbxSubjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxSubjectValidateBeforeCall(createCbxSubjectRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Map one of your user ids to a CBX subject. (asynchronously)
-     * Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \&quot;1\&quot; without collision.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxSubjectAsync(final ApiCallback<CreateCbxSubjectResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectAsync(CreateCbxSubjectRequest createCbxSubjectRequest, final ApiCallback<CreateCbxSubjectResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxSubjectValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxSubjectValidateBeforeCall(createCbxSubjectRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxSubjectRequest {
+        private final CreateCbxSubjectRequest createCbxSubjectRequest;
+
+        private APIcreateCbxSubjectRequest(CreateCbxSubjectRequest createCbxSubjectRequest) {
+            this.createCbxSubjectRequest = createCbxSubjectRequest;
+        }
+
+        /**
+         * Build call for createCbxSubject
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxSubjectCall(createCbxSubjectRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxSubject request
+         * @return CreateCbxSubjectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSubjectResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSubjectResponse> localVarResp = createCbxSubjectWithHttpInfo(createCbxSubjectRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxSubject request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSubjectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSubjectResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxSubjectWithHttpInfo(createCbxSubjectRequest);
+        }
+
+        /**
+         * Execute createCbxSubject request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSubjectResponse> _callback) throws ApiException {
+            return createCbxSubjectAsync(createCbxSubjectRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxSubjectGrant
-     * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Map one of your user ids to a CBX subject.
+     * Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \&quot;1\&quot; without collision.
+     * @param createCbxSubjectRequest  (required)
+     * @return APIcreateCbxSubjectRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4787,7 +6143,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxSubjectGrantCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxSubjectRequest createCbxSubject(CreateCbxSubjectRequest createCbxSubjectRequest) {
+        return new APIcreateCbxSubjectRequest(createCbxSubjectRequest);
+    }
+    private okhttp3.Call createCbxSubjectGrantCall(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4802,7 +6161,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxSubjectGrantRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/subjects/{subjectId}/grants"
@@ -4823,7 +6182,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4835,98 +6194,138 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxSubjectGrantValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectGrantValidateBeforeCall(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'subjectId' is set
         if (subjectId == null) {
             throw new ApiException("Missing the required parameter 'subjectId' when calling createCbxSubjectGrant(Async)");
         }
         
+        // verify the required parameter 'createCbxSubjectGrantRequest' is set
+        if (createCbxSubjectGrantRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxSubjectGrantRequest' when calling createCbxSubjectGrant(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCbxSubjectGrantCall(subjectId, _callback);
+        okhttp3.Call localVarCall = createCbxSubjectGrantCall(subjectId, createCbxSubjectGrantRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Issue grant credit — in-platform, non-withdrawable.
-     * Requires a funding &#x60;batchId&#x60; for every kind except &#x60;grant_makegood&#x60;. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
-     * @param subjectId  (required)
-     * @return CreateCbxSubjectGrantResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSubjectGrantResponse createCbxSubjectGrant(String subjectId) throws ApiException {
-        ApiResponse<CreateCbxSubjectGrantResponse> localVarResp = createCbxSubjectGrantWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Issue grant credit — in-platform, non-withdrawable.
-     * Requires a funding &#x60;batchId&#x60; for every kind except &#x60;grant_makegood&#x60;. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;CreateCbxSubjectGrantResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSubjectGrantResponse> createCbxSubjectGrantWithHttpInfo(String subjectId) throws ApiException {
-        okhttp3.Call localVarCall = createCbxSubjectGrantValidateBeforeCall(subjectId, null);
+    private ApiResponse<CreateCbxSubjectGrantResponse> createCbxSubjectGrantWithHttpInfo(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxSubjectGrantValidateBeforeCall(subjectId, createCbxSubjectGrantRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectGrantResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Issue grant credit — in-platform, non-withdrawable. (asynchronously)
-     * Requires a funding &#x60;batchId&#x60; for every kind except &#x60;grant_makegood&#x60;. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxSubjectGrantAsync(String subjectId, final ApiCallback<CreateCbxSubjectGrantResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectGrantAsync(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest, final ApiCallback<CreateCbxSubjectGrantResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxSubjectGrantValidateBeforeCall(subjectId, _callback);
+        okhttp3.Call localVarCall = createCbxSubjectGrantValidateBeforeCall(subjectId, createCbxSubjectGrantRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectGrantResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxSubjectGrantRequest {
+        private final String subjectId;
+        private final CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest;
+
+        private APIcreateCbxSubjectGrantRequest(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest) {
+            this.subjectId = subjectId;
+            this.createCbxSubjectGrantRequest = createCbxSubjectGrantRequest;
+        }
+
+        /**
+         * Build call for createCbxSubjectGrant
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxSubjectGrantCall(subjectId, createCbxSubjectGrantRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxSubjectGrant request
+         * @return CreateCbxSubjectGrantResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSubjectGrantResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSubjectGrantResponse> localVarResp = createCbxSubjectGrantWithHttpInfo(subjectId, createCbxSubjectGrantRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxSubjectGrant request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSubjectGrantResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSubjectGrantResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxSubjectGrantWithHttpInfo(subjectId, createCbxSubjectGrantRequest);
+        }
+
+        /**
+         * Execute createCbxSubjectGrant request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSubjectGrantResponse> _callback) throws ApiException {
+            return createCbxSubjectGrantAsync(subjectId, createCbxSubjectGrantRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxSubjectSpendPlan
+     * Issue grant credit — in-platform, non-withdrawable.
+     * Requires a funding &#x60;batchId&#x60; for every kind except &#x60;grant_makegood&#x60;. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
      * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createCbxSubjectGrantRequest  (required)
+     * @return APIcreateCbxSubjectGrantRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4939,7 +6338,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxSubjectSpendPlanCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxSubjectGrantRequest createCbxSubjectGrant(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest) {
+        return new APIcreateCbxSubjectGrantRequest(subjectId, createCbxSubjectGrantRequest);
+    }
+    private okhttp3.Call createCbxSubjectSpendPlanCall(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4954,7 +6356,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxSubjectSpendPlanRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/subjects/{subjectId}/spend-plan"
@@ -4975,7 +6377,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4987,98 +6389,138 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxSubjectSpendPlanValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectSpendPlanValidateBeforeCall(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'subjectId' is set
         if (subjectId == null) {
             throw new ApiException("Missing the required parameter 'subjectId' when calling createCbxSubjectSpendPlan(Async)");
         }
         
+        // verify the required parameter 'createCbxSubjectSpendPlanRequest' is set
+        if (createCbxSubjectSpendPlanRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxSubjectSpendPlanRequest' when calling createCbxSubjectSpendPlan(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCbxSubjectSpendPlanCall(subjectId, _callback);
+        okhttp3.Call localVarCall = createCbxSubjectSpendPlanCall(subjectId, createCbxSubjectSpendPlanRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Which balances would pay for a spend, and in what order.
-     * The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a &#x60;shortfallBaseUnits&#x60; rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
-     * @param subjectId  (required)
-     * @return CreateCbxSubjectSpendPlanResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSubjectSpendPlanResponse createCbxSubjectSpendPlan(String subjectId) throws ApiException {
-        ApiResponse<CreateCbxSubjectSpendPlanResponse> localVarResp = createCbxSubjectSpendPlanWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Which balances would pay for a spend, and in what order.
-     * The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a &#x60;shortfallBaseUnits&#x60; rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;CreateCbxSubjectSpendPlanResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSubjectSpendPlanResponse> createCbxSubjectSpendPlanWithHttpInfo(String subjectId) throws ApiException {
-        okhttp3.Call localVarCall = createCbxSubjectSpendPlanValidateBeforeCall(subjectId, null);
+    private ApiResponse<CreateCbxSubjectSpendPlanResponse> createCbxSubjectSpendPlanWithHttpInfo(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxSubjectSpendPlanValidateBeforeCall(subjectId, createCbxSubjectSpendPlanRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectSpendPlanResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Which balances would pay for a spend, and in what order. (asynchronously)
-     * The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a &#x60;shortfallBaseUnits&#x60; rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxSubjectSpendPlanAsync(String subjectId, final ApiCallback<CreateCbxSubjectSpendPlanResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectSpendPlanAsync(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest, final ApiCallback<CreateCbxSubjectSpendPlanResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxSubjectSpendPlanValidateBeforeCall(subjectId, _callback);
+        okhttp3.Call localVarCall = createCbxSubjectSpendPlanValidateBeforeCall(subjectId, createCbxSubjectSpendPlanRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectSpendPlanResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxSubjectSpendPlanRequest {
+        private final String subjectId;
+        private final CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest;
+
+        private APIcreateCbxSubjectSpendPlanRequest(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest) {
+            this.subjectId = subjectId;
+            this.createCbxSubjectSpendPlanRequest = createCbxSubjectSpendPlanRequest;
+        }
+
+        /**
+         * Build call for createCbxSubjectSpendPlan
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxSubjectSpendPlanCall(subjectId, createCbxSubjectSpendPlanRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxSubjectSpendPlan request
+         * @return CreateCbxSubjectSpendPlanResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSubjectSpendPlanResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSubjectSpendPlanResponse> localVarResp = createCbxSubjectSpendPlanWithHttpInfo(subjectId, createCbxSubjectSpendPlanRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxSubjectSpendPlan request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSubjectSpendPlanResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSubjectSpendPlanResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxSubjectSpendPlanWithHttpInfo(subjectId, createCbxSubjectSpendPlanRequest);
+        }
+
+        /**
+         * Execute createCbxSubjectSpendPlan request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSubjectSpendPlanResponse> _callback) throws ApiException {
+            return createCbxSubjectSpendPlanAsync(subjectId, createCbxSubjectSpendPlanRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxSubjectStake
+     * Which balances would pay for a spend, and in what order.
+     * The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a &#x60;shortfallBaseUnits&#x60; rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
      * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createCbxSubjectSpendPlanRequest  (required)
+     * @return APIcreateCbxSubjectSpendPlanRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5091,7 +6533,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxSubjectStakeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlan(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest) {
+        return new APIcreateCbxSubjectSpendPlanRequest(subjectId, createCbxSubjectSpendPlanRequest);
+    }
+    private okhttp3.Call createCbxSubjectStakeCall(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5106,7 +6551,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxSubjectStakeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/subjects/{subjectId}/stake"
@@ -5127,7 +6572,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5139,98 +6584,138 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxSubjectStakeValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectStakeValidateBeforeCall(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'subjectId' is set
         if (subjectId == null) {
             throw new ApiException("Missing the required parameter 'subjectId' when calling createCbxSubjectStake(Async)");
         }
         
+        // verify the required parameter 'createCbxSubjectStakeRequest' is set
+        if (createCbxSubjectStakeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxSubjectStakeRequest' when calling createCbxSubjectStake(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCbxSubjectStakeCall(subjectId, _callback);
+        okhttp3.Call localVarCall = createCbxSubjectStakeCall(subjectId, createCbxSubjectStakeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Lock a subject&#39;s tokens for a tier.
-     * Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
-     * @param subjectId  (required)
-     * @return CreateCbxSubjectStakeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSubjectStakeResponse createCbxSubjectStake(String subjectId) throws ApiException {
-        ApiResponse<CreateCbxSubjectStakeResponse> localVarResp = createCbxSubjectStakeWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Lock a subject&#39;s tokens for a tier.
-     * Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;CreateCbxSubjectStakeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSubjectStakeResponse> createCbxSubjectStakeWithHttpInfo(String subjectId) throws ApiException {
-        okhttp3.Call localVarCall = createCbxSubjectStakeValidateBeforeCall(subjectId, null);
+    private ApiResponse<CreateCbxSubjectStakeResponse> createCbxSubjectStakeWithHttpInfo(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxSubjectStakeValidateBeforeCall(subjectId, createCbxSubjectStakeRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectStakeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Lock a subject&#39;s tokens for a tier. (asynchronously)
-     * Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxSubjectStakeAsync(String subjectId, final ApiCallback<CreateCbxSubjectStakeResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectStakeAsync(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, final ApiCallback<CreateCbxSubjectStakeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxSubjectStakeValidateBeforeCall(subjectId, _callback);
+        okhttp3.Call localVarCall = createCbxSubjectStakeValidateBeforeCall(subjectId, createCbxSubjectStakeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectStakeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxSubjectStakeRequest {
+        private final String subjectId;
+        private final CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest;
+
+        private APIcreateCbxSubjectStakeRequest(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest) {
+            this.subjectId = subjectId;
+            this.createCbxSubjectStakeRequest = createCbxSubjectStakeRequest;
+        }
+
+        /**
+         * Build call for createCbxSubjectStake
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxSubjectStakeCall(subjectId, createCbxSubjectStakeRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxSubjectStake request
+         * @return CreateCbxSubjectStakeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSubjectStakeResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSubjectStakeResponse> localVarResp = createCbxSubjectStakeWithHttpInfo(subjectId, createCbxSubjectStakeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxSubjectStake request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSubjectStakeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSubjectStakeResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxSubjectStakeWithHttpInfo(subjectId, createCbxSubjectStakeRequest);
+        }
+
+        /**
+         * Execute createCbxSubjectStake request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSubjectStakeResponse> _callback) throws ApiException {
+            return createCbxSubjectStakeAsync(subjectId, createCbxSubjectStakeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxSubjectStakeUnstake
+     * Lock a subject&#39;s tokens for a tier.
+     * Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
      * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createCbxSubjectStakeRequest  (required)
+     * @return APIcreateCbxSubjectStakeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5243,7 +6728,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxSubjectStakeUnstakeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxSubjectStakeRequest createCbxSubjectStake(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest) {
+        return new APIcreateCbxSubjectStakeRequest(subjectId, createCbxSubjectStakeRequest);
+    }
+    private okhttp3.Call createCbxSubjectStakeUnstakeCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5304,84 +6792,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Start the cooldown. Tokens unlock when it elapses.
-     * The earn boost stops immediately; the tokens stay locked until &#x60;unlocksAt&#x60;. The cooldown is read from the tier as configured NOW, which is the one place a later config change is allowed to matter — holding somebody to a longer wait the merchant has since abandoned would be the worse behaviour.
-     * @param subjectId  (required)
-     * @return CreateCbxSubjectStakeUnstakeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxSubjectStakeUnstakeResponse createCbxSubjectStakeUnstake(String subjectId) throws ApiException {
-        ApiResponse<CreateCbxSubjectStakeUnstakeResponse> localVarResp = createCbxSubjectStakeUnstakeWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start the cooldown. Tokens unlock when it elapses.
-     * The earn boost stops immediately; the tokens stay locked until &#x60;unlocksAt&#x60;. The cooldown is read from the tier as configured NOW, which is the one place a later config change is allowed to matter — holding somebody to a longer wait the merchant has since abandoned would be the worse behaviour.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;CreateCbxSubjectStakeUnstakeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxSubjectStakeUnstakeResponse> createCbxSubjectStakeUnstakeWithHttpInfo(String subjectId) throws ApiException {
+    private ApiResponse<CreateCbxSubjectStakeUnstakeResponse> createCbxSubjectStakeUnstakeWithHttpInfo(String subjectId) throws ApiException {
         okhttp3.Call localVarCall = createCbxSubjectStakeUnstakeValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectStakeUnstakeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start the cooldown. Tokens unlock when it elapses. (asynchronously)
-     * The earn boost stops immediately; the tokens stay locked until &#x60;unlocksAt&#x60;. The cooldown is read from the tier as configured NOW, which is the one place a later config change is allowed to matter — holding somebody to a longer wait the merchant has since abandoned would be the worse behaviour.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxSubjectStakeUnstakeAsync(String subjectId, final ApiCallback<CreateCbxSubjectStakeUnstakeResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxSubjectStakeUnstakeAsync(String subjectId, final ApiCallback<CreateCbxSubjectStakeUnstakeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCbxSubjectStakeUnstakeValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxSubjectStakeUnstakeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxSubjectStakeUnstakeRequest {
+        private final String subjectId;
+
+        private APIcreateCbxSubjectStakeUnstakeRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for createCbxSubjectStakeUnstake
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxSubjectStakeUnstakeCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute createCbxSubjectStakeUnstake request
+         * @return CreateCbxSubjectStakeUnstakeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxSubjectStakeUnstakeResponse execute() throws ApiException {
+            ApiResponse<CreateCbxSubjectStakeUnstakeResponse> localVarResp = createCbxSubjectStakeUnstakeWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxSubjectStakeUnstake request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxSubjectStakeUnstakeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxSubjectStakeUnstakeResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxSubjectStakeUnstakeWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute createCbxSubjectStakeUnstake request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxSubjectStakeUnstakeResponse> _callback) throws ApiException {
+            return createCbxSubjectStakeUnstakeAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxWalletChallenge
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Start the cooldown. Tokens unlock when it elapses.
+     * The earn boost stops immediately; the tokens stay locked until &#x60;unlocksAt&#x60;. The cooldown is read from the tier as configured NOW, which is the one place a later config change is allowed to matter — holding somebody to a longer wait the merchant has since abandoned would be the worse behaviour.
+     * @param subjectId  (required)
+     * @return APIcreateCbxSubjectStakeUnstakeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5394,7 +6915,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxWalletChallengeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxSubjectStakeUnstakeRequest createCbxSubjectStakeUnstake(String subjectId) {
+        return new APIcreateCbxSubjectStakeUnstakeRequest(subjectId);
+    }
+    private okhttp3.Call createCbxWalletChallengeCall(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5409,7 +6933,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxWalletChallengeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/wallets/challenge";
@@ -5429,7 +6953,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5441,89 +6965,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxWalletChallengeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletChallengeValidateBeforeCall(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxWalletChallengeRequest' is set
+        if (createCbxWalletChallengeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxWalletChallengeRequest' when calling createCbxWalletChallenge(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxWalletChallengeCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletChallengeCall(createCbxWalletChallengeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Start wallet verification. Returns a message for the user to sign.
-     * Present the returned &#x60;message&#x60; verbatim to the user&#39;s wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
-     * @return CreateCbxWalletChallengeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxWalletChallengeResponse createCbxWalletChallenge() throws ApiException {
-        ApiResponse<CreateCbxWalletChallengeResponse> localVarResp = createCbxWalletChallengeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start wallet verification. Returns a message for the user to sign.
-     * Present the returned &#x60;message&#x60; verbatim to the user&#39;s wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
-     * @return ApiResponse&lt;CreateCbxWalletChallengeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxWalletChallengeResponse> createCbxWalletChallengeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxWalletChallengeValidateBeforeCall(null);
+    private ApiResponse<CreateCbxWalletChallengeResponse> createCbxWalletChallengeWithHttpInfo(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxWalletChallengeValidateBeforeCall(createCbxWalletChallengeRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxWalletChallengeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start wallet verification. Returns a message for the user to sign. (asynchronously)
-     * Present the returned &#x60;message&#x60; verbatim to the user&#39;s wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxWalletChallengeAsync(final ApiCallback<CreateCbxWalletChallengeResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletChallengeAsync(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest, final ApiCallback<CreateCbxWalletChallengeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxWalletChallengeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletChallengeValidateBeforeCall(createCbxWalletChallengeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxWalletChallengeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxWalletChallengeRequest {
+        private final CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest;
+
+        private APIcreateCbxWalletChallengeRequest(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest) {
+            this.createCbxWalletChallengeRequest = createCbxWalletChallengeRequest;
+        }
+
+        /**
+         * Build call for createCbxWalletChallenge
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxWalletChallengeCall(createCbxWalletChallengeRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxWalletChallenge request
+         * @return CreateCbxWalletChallengeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxWalletChallengeResponse execute() throws ApiException {
+            ApiResponse<CreateCbxWalletChallengeResponse> localVarResp = createCbxWalletChallengeWithHttpInfo(createCbxWalletChallengeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxWalletChallenge request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxWalletChallengeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxWalletChallengeResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxWalletChallengeWithHttpInfo(createCbxWalletChallengeRequest);
+        }
+
+        /**
+         * Execute createCbxWalletChallenge request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxWalletChallengeResponse> _callback) throws ApiException {
+            return createCbxWalletChallengeAsync(createCbxWalletChallengeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxWalletPaymentConfirm
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Start wallet verification. Returns a message for the user to sign.
+     * Present the returned &#x60;message&#x60; verbatim to the user&#39;s wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
+     * @param createCbxWalletChallengeRequest  (required)
+     * @return APIcreateCbxWalletChallengeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5536,7 +7101,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxWalletPaymentConfirmCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxWalletChallengeRequest createCbxWalletChallenge(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest) {
+        return new APIcreateCbxWalletChallengeRequest(createCbxWalletChallengeRequest);
+    }
+    private okhttp3.Call createCbxWalletPaymentConfirmCall(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5551,7 +7119,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxWalletPaymentConfirmRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/wallet-payments/confirm";
@@ -5571,7 +7139,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5583,89 +7151,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxWalletPaymentConfirmValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletPaymentConfirmValidateBeforeCall(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxWalletPaymentConfirmRequest' is set
+        if (createCbxWalletPaymentConfirmRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxWalletPaymentConfirmRequest' when calling createCbxWalletPaymentConfirm(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxWalletPaymentConfirmCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletPaymentConfirmCall(createCbxWalletPaymentConfirmRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Present the signature. Returns a ship / do-not-ship decision.
-     * Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response &#x60;releaseDecision&#x60; is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. &#x60;release&#x60; means ship. &#x60;review&#x60; means hold — a person needs to look, and that includes the case where no screening provider is configured. &#x60;refuse&#x60; means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
-     * @return CreateCbxWalletPaymentConfirmResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxWalletPaymentConfirmResponse createCbxWalletPaymentConfirm() throws ApiException {
-        ApiResponse<CreateCbxWalletPaymentConfirmResponse> localVarResp = createCbxWalletPaymentConfirmWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Present the signature. Returns a ship / do-not-ship decision.
-     * Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response &#x60;releaseDecision&#x60; is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. &#x60;release&#x60; means ship. &#x60;review&#x60; means hold — a person needs to look, and that includes the case where no screening provider is configured. &#x60;refuse&#x60; means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
-     * @return ApiResponse&lt;CreateCbxWalletPaymentConfirmResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxWalletPaymentConfirmResponse> createCbxWalletPaymentConfirmWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxWalletPaymentConfirmValidateBeforeCall(null);
+    private ApiResponse<CreateCbxWalletPaymentConfirmResponse> createCbxWalletPaymentConfirmWithHttpInfo(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxWalletPaymentConfirmValidateBeforeCall(createCbxWalletPaymentConfirmRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxWalletPaymentConfirmResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Present the signature. Returns a ship / do-not-ship decision. (asynchronously)
-     * Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response &#x60;releaseDecision&#x60; is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. &#x60;release&#x60; means ship. &#x60;review&#x60; means hold — a person needs to look, and that includes the case where no screening provider is configured. &#x60;refuse&#x60; means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxWalletPaymentConfirmAsync(final ApiCallback<CreateCbxWalletPaymentConfirmResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletPaymentConfirmAsync(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest, final ApiCallback<CreateCbxWalletPaymentConfirmResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxWalletPaymentConfirmValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletPaymentConfirmValidateBeforeCall(createCbxWalletPaymentConfirmRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxWalletPaymentConfirmResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxWalletPaymentConfirmRequest {
+        private final CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest;
+
+        private APIcreateCbxWalletPaymentConfirmRequest(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest) {
+            this.createCbxWalletPaymentConfirmRequest = createCbxWalletPaymentConfirmRequest;
+        }
+
+        /**
+         * Build call for createCbxWalletPaymentConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxWalletPaymentConfirmCall(createCbxWalletPaymentConfirmRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxWalletPaymentConfirm request
+         * @return CreateCbxWalletPaymentConfirmResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxWalletPaymentConfirmResponse execute() throws ApiException {
+            ApiResponse<CreateCbxWalletPaymentConfirmResponse> localVarResp = createCbxWalletPaymentConfirmWithHttpInfo(createCbxWalletPaymentConfirmRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxWalletPaymentConfirm request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxWalletPaymentConfirmResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxWalletPaymentConfirmResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxWalletPaymentConfirmWithHttpInfo(createCbxWalletPaymentConfirmRequest);
+        }
+
+        /**
+         * Execute createCbxWalletPaymentConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxWalletPaymentConfirmResponse> _callback) throws ApiException {
+            return createCbxWalletPaymentConfirmAsync(createCbxWalletPaymentConfirmRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxWalletPaymentQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Present the signature. Returns a ship / do-not-ship decision.
+     * Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response &#x60;releaseDecision&#x60; is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. &#x60;release&#x60; means ship. &#x60;review&#x60; means hold — a person needs to look, and that includes the case where no screening provider is configured. &#x60;refuse&#x60; means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
+     * @param createCbxWalletPaymentConfirmRequest  (required)
+     * @return APIcreateCbxWalletPaymentConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5678,7 +7287,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxWalletPaymentQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirm(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest) {
+        return new APIcreateCbxWalletPaymentConfirmRequest(createCbxWalletPaymentConfirmRequest);
+    }
+    private okhttp3.Call createCbxWalletPaymentQuoteCall(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5693,7 +7305,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxWalletPaymentQuoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/wallet-payments/quote";
@@ -5713,7 +7325,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5725,90 +7337,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxWalletPaymentQuoteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletPaymentQuoteValidateBeforeCall(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxWalletPaymentQuoteRequest' is set
+        if (createCbxWalletPaymentQuoteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxWalletPaymentQuoteRequest' when calling createCbxWalletPaymentQuote(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxWalletPaymentQuoteCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletPaymentQuoteCall(createCbxWalletPaymentQuoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Build a transfer for the buyer to sign themselves.
-     * Returns an unsigned, base64 transaction. The buyer&#39;s wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. &#x60;lastValidBlockHeight&#x60; is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. &#x60;payerCanCover&#x60; is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \&quot;no\&quot;. The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
-     * @return CreateCbxWalletPaymentQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxWalletPaymentQuoteResponse createCbxWalletPaymentQuote() throws ApiException {
-        ApiResponse<CreateCbxWalletPaymentQuoteResponse> localVarResp = createCbxWalletPaymentQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Build a transfer for the buyer to sign themselves.
-     * Returns an unsigned, base64 transaction. The buyer&#39;s wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. &#x60;lastValidBlockHeight&#x60; is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. &#x60;payerCanCover&#x60; is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \&quot;no\&quot;. The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
-     * @return ApiResponse&lt;CreateCbxWalletPaymentQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxWalletPaymentQuoteResponse> createCbxWalletPaymentQuoteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxWalletPaymentQuoteValidateBeforeCall(null);
+    private ApiResponse<CreateCbxWalletPaymentQuoteResponse> createCbxWalletPaymentQuoteWithHttpInfo(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxWalletPaymentQuoteValidateBeforeCall(createCbxWalletPaymentQuoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxWalletPaymentQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Build a transfer for the buyer to sign themselves. (asynchronously)
-     * Returns an unsigned, base64 transaction. The buyer&#39;s wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. &#x60;lastValidBlockHeight&#x60; is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. &#x60;payerCanCover&#x60; is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \&quot;no\&quot;. The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxWalletPaymentQuoteAsync(final ApiCallback<CreateCbxWalletPaymentQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletPaymentQuoteAsync(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest, final ApiCallback<CreateCbxWalletPaymentQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxWalletPaymentQuoteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletPaymentQuoteValidateBeforeCall(createCbxWalletPaymentQuoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxWalletPaymentQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxWalletPaymentQuoteRequest {
+        private final CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest;
+
+        private APIcreateCbxWalletPaymentQuoteRequest(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest) {
+            this.createCbxWalletPaymentQuoteRequest = createCbxWalletPaymentQuoteRequest;
+        }
+
+        /**
+         * Build call for createCbxWalletPaymentQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxWalletPaymentQuoteCall(createCbxWalletPaymentQuoteRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxWalletPaymentQuote request
+         * @return CreateCbxWalletPaymentQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxWalletPaymentQuoteResponse execute() throws ApiException {
+            ApiResponse<CreateCbxWalletPaymentQuoteResponse> localVarResp = createCbxWalletPaymentQuoteWithHttpInfo(createCbxWalletPaymentQuoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxWalletPaymentQuote request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxWalletPaymentQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxWalletPaymentQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxWalletPaymentQuoteWithHttpInfo(createCbxWalletPaymentQuoteRequest);
+        }
+
+        /**
+         * Execute createCbxWalletPaymentQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxWalletPaymentQuoteResponse> _callback) throws ApiException {
+            return createCbxWalletPaymentQuoteAsync(createCbxWalletPaymentQuoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxWalletPaymentResolve
-     * @param paymentId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Build a transfer for the buyer to sign themselves.
+     * Returns an unsigned, base64 transaction. The buyer&#39;s wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. &#x60;lastValidBlockHeight&#x60; is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. &#x60;payerCanCover&#x60; is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \&quot;no\&quot;. The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
+     * @param createCbxWalletPaymentQuoteRequest  (required)
+     * @return APIcreateCbxWalletPaymentQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5821,7 +7473,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxWalletPaymentResolveCall(String paymentId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuote(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest) {
+        return new APIcreateCbxWalletPaymentQuoteRequest(createCbxWalletPaymentQuoteRequest);
+    }
+    private okhttp3.Call createCbxWalletPaymentResolveCall(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5836,7 +7491,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxWalletPaymentResolveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/wallet-payments/{paymentId}/resolve"
@@ -5857,7 +7512,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5869,97 +7524,138 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxWalletPaymentResolveValidateBeforeCall(String paymentId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletPaymentResolveValidateBeforeCall(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'paymentId' is set
         if (paymentId == null) {
             throw new ApiException("Missing the required parameter 'paymentId' when calling createCbxWalletPaymentResolve(Async)");
         }
         
+        // verify the required parameter 'createCbxWalletPaymentResolveRequest' is set
+        if (createCbxWalletPaymentResolveRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxWalletPaymentResolveRequest' when calling createCbxWalletPaymentResolve(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCbxWalletPaymentResolveCall(paymentId, _callback);
+        okhttp3.Call localVarCall = createCbxWalletPaymentResolveCall(paymentId, createCbxWalletPaymentResolveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A human decides on a held payment.
-     * Only moves a payment OUT of &#x60;review&#x60;, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
-     * @param paymentId  (required)
-     * @return CreateCbxWalletPaymentResolveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxWalletPaymentResolveResponse createCbxWalletPaymentResolve(String paymentId) throws ApiException {
-        ApiResponse<CreateCbxWalletPaymentResolveResponse> localVarResp = createCbxWalletPaymentResolveWithHttpInfo(paymentId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A human decides on a held payment.
-     * Only moves a payment OUT of &#x60;review&#x60;, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
-     * @param paymentId  (required)
-     * @return ApiResponse&lt;CreateCbxWalletPaymentResolveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxWalletPaymentResolveResponse> createCbxWalletPaymentResolveWithHttpInfo(String paymentId) throws ApiException {
-        okhttp3.Call localVarCall = createCbxWalletPaymentResolveValidateBeforeCall(paymentId, null);
+    private ApiResponse<CreateCbxWalletPaymentResolveResponse> createCbxWalletPaymentResolveWithHttpInfo(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxWalletPaymentResolveValidateBeforeCall(paymentId, createCbxWalletPaymentResolveRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxWalletPaymentResolveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A human decides on a held payment. (asynchronously)
-     * Only moves a payment OUT of &#x60;review&#x60;, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
-     * @param paymentId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxWalletPaymentResolveAsync(String paymentId, final ApiCallback<CreateCbxWalletPaymentResolveResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletPaymentResolveAsync(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest, final ApiCallback<CreateCbxWalletPaymentResolveResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxWalletPaymentResolveValidateBeforeCall(paymentId, _callback);
+        okhttp3.Call localVarCall = createCbxWalletPaymentResolveValidateBeforeCall(paymentId, createCbxWalletPaymentResolveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxWalletPaymentResolveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxWalletPaymentResolveRequest {
+        private final String paymentId;
+        private final CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest;
+
+        private APIcreateCbxWalletPaymentResolveRequest(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest) {
+            this.paymentId = paymentId;
+            this.createCbxWalletPaymentResolveRequest = createCbxWalletPaymentResolveRequest;
+        }
+
+        /**
+         * Build call for createCbxWalletPaymentResolve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxWalletPaymentResolveCall(paymentId, createCbxWalletPaymentResolveRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxWalletPaymentResolve request
+         * @return CreateCbxWalletPaymentResolveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxWalletPaymentResolveResponse execute() throws ApiException {
+            ApiResponse<CreateCbxWalletPaymentResolveResponse> localVarResp = createCbxWalletPaymentResolveWithHttpInfo(paymentId, createCbxWalletPaymentResolveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxWalletPaymentResolve request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxWalletPaymentResolveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxWalletPaymentResolveResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxWalletPaymentResolveWithHttpInfo(paymentId, createCbxWalletPaymentResolveRequest);
+        }
+
+        /**
+         * Execute createCbxWalletPaymentResolve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxWalletPaymentResolveResponse> _callback) throws ApiException {
+            return createCbxWalletPaymentResolveAsync(paymentId, createCbxWalletPaymentResolveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCbxWalletVerify
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A human decides on a held payment.
+     * Only moves a payment OUT of &#x60;review&#x60;, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
+     * @param paymentId  (required)
+     * @param createCbxWalletPaymentResolveRequest  (required)
+     * @return APIcreateCbxWalletPaymentResolveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5972,7 +7668,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCbxWalletVerifyCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolve(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest) {
+        return new APIcreateCbxWalletPaymentResolveRequest(paymentId, createCbxWalletPaymentResolveRequest);
+    }
+    private okhttp3.Call createCbxWalletVerifyCall(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5987,7 +7686,7 @@ public class CbxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCbxWalletVerifyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cbx/wallets/verify";
@@ -6007,7 +7706,7 @@ public class CbxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -6019,89 +7718,130 @@ public class CbxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCbxWalletVerifyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletVerifyValidateBeforeCall(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCbxWalletVerifyRequest' is set
+        if (createCbxWalletVerifyRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCbxWalletVerifyRequest' when calling createCbxWalletVerify(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCbxWalletVerifyCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletVerifyCall(createCbxWalletVerifyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Complete wallet verification with the user&#39;s signature.
-     * The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
-     * @return CreateCbxWalletVerifyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCbxWalletVerifyResponse createCbxWalletVerify() throws ApiException {
-        ApiResponse<CreateCbxWalletVerifyResponse> localVarResp = createCbxWalletVerifyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Complete wallet verification with the user&#39;s signature.
-     * The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
-     * @return ApiResponse&lt;CreateCbxWalletVerifyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCbxWalletVerifyResponse> createCbxWalletVerifyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCbxWalletVerifyValidateBeforeCall(null);
+    private ApiResponse<CreateCbxWalletVerifyResponse> createCbxWalletVerifyWithHttpInfo(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCbxWalletVerifyValidateBeforeCall(createCbxWalletVerifyRequest, null);
         Type localVarReturnType = new TypeToken<CreateCbxWalletVerifyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Complete wallet verification with the user&#39;s signature. (asynchronously)
-     * The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCbxWalletVerifyAsync(final ApiCallback<CreateCbxWalletVerifyResponse> _callback) throws ApiException {
+    private okhttp3.Call createCbxWalletVerifyAsync(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest, final ApiCallback<CreateCbxWalletVerifyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCbxWalletVerifyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCbxWalletVerifyValidateBeforeCall(createCbxWalletVerifyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCbxWalletVerifyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCbxWalletVerifyRequest {
+        private final CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest;
+
+        private APIcreateCbxWalletVerifyRequest(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest) {
+            this.createCbxWalletVerifyRequest = createCbxWalletVerifyRequest;
+        }
+
+        /**
+         * Build call for createCbxWalletVerify
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCbxWalletVerifyCall(createCbxWalletVerifyRequest, _callback);
+        }
+
+        /**
+         * Execute createCbxWalletVerify request
+         * @return CreateCbxWalletVerifyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCbxWalletVerifyResponse execute() throws ApiException {
+            ApiResponse<CreateCbxWalletVerifyResponse> localVarResp = createCbxWalletVerifyWithHttpInfo(createCbxWalletVerifyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCbxWalletVerify request with HTTP info returned
+         * @return ApiResponse&lt;CreateCbxWalletVerifyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCbxWalletVerifyResponse> executeWithHttpInfo() throws ApiException {
+            return createCbxWalletVerifyWithHttpInfo(createCbxWalletVerifyRequest);
+        }
+
+        /**
+         * Execute createCbxWalletVerify request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCbxWalletVerifyResponse> _callback) throws ApiException {
+            return createCbxWalletVerifyAsync(createCbxWalletVerifyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getCbxAdCredit
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Complete wallet verification with the user&#39;s signature.
+     * The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
+     * @param createCbxWalletVerifyRequest  (required)
+     * @return APIcreateCbxWalletVerifyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6114,7 +7854,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxAdCreditCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCbxWalletVerifyRequest createCbxWalletVerify(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest) {
+        return new APIcreateCbxWalletVerifyRequest(createCbxWalletVerifyRequest);
+    }
+    private okhttp3.Call getCbxAdCreditCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6169,82 +7912,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Unspent advertising credit, in cents.
-     * Advertising is payable in CBX and nothing else. Your budget is denominated in dollars, priced at the spot when your payment finalized — deliberately NOT held as a token quantity, since a price move would otherwise silently change the budget you prepaid, making you a market participant because you bought ads. Credit is 1:1 with market value: with CBX the only way to pay there is nothing to discount against. Spendable on advertising only, and not refundable.
-     * @return GetCbxAdCreditResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxAdCreditResponse getCbxAdCredit() throws ApiException {
-        ApiResponse<GetCbxAdCreditResponse> localVarResp = getCbxAdCreditWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Unspent advertising credit, in cents.
-     * Advertising is payable in CBX and nothing else. Your budget is denominated in dollars, priced at the spot when your payment finalized — deliberately NOT held as a token quantity, since a price move would otherwise silently change the budget you prepaid, making you a market participant because you bought ads. Credit is 1:1 with market value: with CBX the only way to pay there is nothing to discount against. Spendable on advertising only, and not refundable.
-     * @return ApiResponse&lt;GetCbxAdCreditResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxAdCreditResponse> getCbxAdCreditWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCbxAdCreditResponse> getCbxAdCreditWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCbxAdCreditValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCbxAdCreditResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Unspent advertising credit, in cents. (asynchronously)
-     * Advertising is payable in CBX and nothing else. Your budget is denominated in dollars, priced at the spot when your payment finalized — deliberately NOT held as a token quantity, since a price move would otherwise silently change the budget you prepaid, making you a market participant because you bought ads. Credit is 1:1 with market value: with CBX the only way to pay there is nothing to discount against. Spendable on advertising only, and not refundable.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxAdCreditAsync(final ApiCallback<GetCbxAdCreditResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxAdCreditAsync(final ApiCallback<GetCbxAdCreditResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxAdCreditValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCbxAdCreditResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxAdCreditRequest {
+
+        private APIgetCbxAdCreditRequest() {
+        }
+
+        /**
+         * Build call for getCbxAdCredit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxAdCreditCall(_callback);
+        }
+
+        /**
+         * Execute getCbxAdCredit request
+         * @return GetCbxAdCreditResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxAdCreditResponse execute() throws ApiException {
+            ApiResponse<GetCbxAdCreditResponse> localVarResp = getCbxAdCreditWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxAdCredit request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxAdCreditResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxAdCreditResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxAdCreditWithHttpInfo();
+        }
+
+        /**
+         * Execute getCbxAdCredit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxAdCreditResponse> _callback) throws ApiException {
+            return getCbxAdCreditAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCbxClaim
-     * @param claimId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Unspent advertising credit, in cents.
+     * Advertising is payable in CBX and nothing else. Your budget is denominated in dollars, priced at the spot when your payment finalized — deliberately NOT held as a token quantity, since a price move would otherwise silently change the budget you prepaid, making you a market participant because you bought ads. Credit is 1:1 with market value: with CBX the only way to pay there is nothing to discount against. Spendable on advertising only, and not refundable.
+     * @return APIgetCbxAdCreditRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6257,7 +8032,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxClaimCall(String claimId, final ApiCallback _callback) throws ApiException {
+    public APIgetCbxAdCreditRequest getCbxAdCredit() {
+        return new APIgetCbxAdCreditRequest();
+    }
+    private okhttp3.Call getCbxClaimCall(String claimId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6318,84 +8096,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * A claim&#39;s current state.
-     * 
-     * @param claimId  (required)
-     * @return GetCbxClaimResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxClaimResponse getCbxClaim(String claimId) throws ApiException {
-        ApiResponse<GetCbxClaimResponse> localVarResp = getCbxClaimWithHttpInfo(claimId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A claim&#39;s current state.
-     * 
-     * @param claimId  (required)
-     * @return ApiResponse&lt;GetCbxClaimResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxClaimResponse> getCbxClaimWithHttpInfo(String claimId) throws ApiException {
+    private ApiResponse<GetCbxClaimResponse> getCbxClaimWithHttpInfo(String claimId) throws ApiException {
         okhttp3.Call localVarCall = getCbxClaimValidateBeforeCall(claimId, null);
         Type localVarReturnType = new TypeToken<GetCbxClaimResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A claim&#39;s current state. (asynchronously)
-     * 
-     * @param claimId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxClaimAsync(String claimId, final ApiCallback<GetCbxClaimResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxClaimAsync(String claimId, final ApiCallback<GetCbxClaimResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxClaimValidateBeforeCall(claimId, _callback);
         Type localVarReturnType = new TypeToken<GetCbxClaimResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxClaimRequest {
+        private final String claimId;
+
+        private APIgetCbxClaimRequest(String claimId) {
+            this.claimId = claimId;
+        }
+
+        /**
+         * Build call for getCbxClaim
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxClaimCall(claimId, _callback);
+        }
+
+        /**
+         * Execute getCbxClaim request
+         * @return GetCbxClaimResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxClaimResponse execute() throws ApiException {
+            ApiResponse<GetCbxClaimResponse> localVarResp = getCbxClaimWithHttpInfo(claimId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxClaim request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxClaimResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxClaimResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxClaimWithHttpInfo(claimId);
+        }
+
+        /**
+         * Execute getCbxClaim request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxClaimResponse> _callback) throws ApiException {
+            return getCbxClaimAsync(claimId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCbxCredit
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A claim&#39;s current state.
+     * 
+     * @param claimId  (required)
+     * @return APIgetCbxClaimRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6408,7 +8219,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxCreditCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCbxClaimRequest getCbxClaim(String claimId) {
+        return new APIgetCbxClaimRequest(claimId);
+    }
+    private okhttp3.Call getCbxCreditCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6463,81 +8277,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * A seller&#39;s wholesale credit line.
-     * Trade credit, not token-collateralized lending. The line is secured by receivables we already hold — the payout stream sits under a hold with an exposure ceiling — and secondarily by goods bought from our own wholesale channel. CBX is the alignment mechanism, not the collateral: a stake raises the limit and lowers the rate, bounded to a share of the earned limit so a price collapse can never remove the majority of a facility. The limit may FALL. A drawn balance is never accelerated or margin-called — there is no liquidation engine, no keeper and no oracle trigger anywhere in it.
-     * @return GetCbxCreditResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxCreditResponse getCbxCredit() throws ApiException {
-        ApiResponse<GetCbxCreditResponse> localVarResp = getCbxCreditWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * A seller&#39;s wholesale credit line.
-     * Trade credit, not token-collateralized lending. The line is secured by receivables we already hold — the payout stream sits under a hold with an exposure ceiling — and secondarily by goods bought from our own wholesale channel. CBX is the alignment mechanism, not the collateral: a stake raises the limit and lowers the rate, bounded to a share of the earned limit so a price collapse can never remove the majority of a facility. The limit may FALL. A drawn balance is never accelerated or margin-called — there is no liquidation engine, no keeper and no oracle trigger anywhere in it.
-     * @return ApiResponse&lt;GetCbxCreditResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxCreditResponse> getCbxCreditWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCbxCreditResponse> getCbxCreditWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCbxCreditValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCbxCreditResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A seller&#39;s wholesale credit line. (asynchronously)
-     * Trade credit, not token-collateralized lending. The line is secured by receivables we already hold — the payout stream sits under a hold with an exposure ceiling — and secondarily by goods bought from our own wholesale channel. CBX is the alignment mechanism, not the collateral: a stake raises the limit and lowers the rate, bounded to a share of the earned limit so a price collapse can never remove the majority of a facility. The limit may FALL. A drawn balance is never accelerated or margin-called — there is no liquidation engine, no keeper and no oracle trigger anywhere in it.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxCreditAsync(final ApiCallback<GetCbxCreditResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxCreditAsync(final ApiCallback<GetCbxCreditResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxCreditValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCbxCreditResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxCreditRequest {
+
+        private APIgetCbxCreditRequest() {
+        }
+
+        /**
+         * Build call for getCbxCredit
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxCreditCall(_callback);
+        }
+
+        /**
+         * Execute getCbxCredit request
+         * @return GetCbxCreditResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxCreditResponse execute() throws ApiException {
+            ApiResponse<GetCbxCreditResponse> localVarResp = getCbxCreditWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxCredit request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxCreditResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxCreditResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxCreditWithHttpInfo();
+        }
+
+        /**
+         * Execute getCbxCredit request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxCreditResponse> _callback) throws ApiException {
+            return getCbxCreditAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCbxMe
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A seller&#39;s wholesale credit line.
+     * Trade credit, not token-collateralized lending. The line is secured by receivables we already hold — the payout stream sits under a hold with an exposure ceiling — and secondarily by goods bought from our own wholesale channel. CBX is the alignment mechanism, not the collateral: a stake raises the limit and lowers the rate, bounded to a share of the earned limit so a price collapse can never remove the majority of a facility. The limit may FALL. A drawn balance is never accelerated or margin-called — there is no liquidation engine, no keeper and no oracle trigger anywhere in it.
+     * @return APIgetCbxCreditRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6550,7 +8397,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxMeCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCbxCreditRequest getCbxCredit() {
+        return new APIgetCbxCreditRequest();
+    }
+    private okhttp3.Call getCbxMeCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6605,81 +8455,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Identity check — which merchant this key belongs to, and its terms.
-     * Returns the economics your merchant is configured with, so an integration can display accurate terms rather than hard-coding ours. Note &#x60;claimsEnabled&#x60;: off means balances are store credit that cannot leave, which is the default and the smaller regulatory posture.
-     * @return GetCbxMeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxMeResponse getCbxMe() throws ApiException {
-        ApiResponse<GetCbxMeResponse> localVarResp = getCbxMeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Identity check — which merchant this key belongs to, and its terms.
-     * Returns the economics your merchant is configured with, so an integration can display accurate terms rather than hard-coding ours. Note &#x60;claimsEnabled&#x60;: off means balances are store credit that cannot leave, which is the default and the smaller regulatory posture.
-     * @return ApiResponse&lt;GetCbxMeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxMeResponse> getCbxMeWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCbxMeResponse> getCbxMeWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCbxMeValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCbxMeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Identity check — which merchant this key belongs to, and its terms. (asynchronously)
-     * Returns the economics your merchant is configured with, so an integration can display accurate terms rather than hard-coding ours. Note &#x60;claimsEnabled&#x60;: off means balances are store credit that cannot leave, which is the default and the smaller regulatory posture.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxMeAsync(final ApiCallback<GetCbxMeResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxMeAsync(final ApiCallback<GetCbxMeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxMeValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCbxMeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxMeRequest {
+
+        private APIgetCbxMeRequest() {
+        }
+
+        /**
+         * Build call for getCbxMe
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxMeCall(_callback);
+        }
+
+        /**
+         * Execute getCbxMe request
+         * @return GetCbxMeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxMeResponse execute() throws ApiException {
+            ApiResponse<GetCbxMeResponse> localVarResp = getCbxMeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxMe request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxMeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxMeResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxMeWithHttpInfo();
+        }
+
+        /**
+         * Execute getCbxMe request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxMeResponse> _callback) throws ApiException {
+            return getCbxMeAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCbxPool
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Identity check — which merchant this key belongs to, and its terms.
+     * Returns the economics your merchant is configured with, so an integration can display accurate terms rather than hard-coding ours. Note &#x60;claimsEnabled&#x60;: off means balances are store credit that cannot leave, which is the default and the smaller regulatory posture.
+     * @return APIgetCbxMeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6692,7 +8575,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxPoolCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCbxMeRequest getCbxMe() {
+        return new APIgetCbxMeRequest();
+    }
+    private okhttp3.Call getCbxPoolCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6747,81 +8633,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Your events-pool balance.
-     * Funded by the skim on in-marketplace CBX spending, the community share of withdrawal fees, and lapsed balances. Sponsor budgets are tracked separately and are not included here.
-     * @return GetCbxPoolResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxPoolResponse getCbxPool() throws ApiException {
-        ApiResponse<GetCbxPoolResponse> localVarResp = getCbxPoolWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your events-pool balance.
-     * Funded by the skim on in-marketplace CBX spending, the community share of withdrawal fees, and lapsed balances. Sponsor budgets are tracked separately and are not included here.
-     * @return ApiResponse&lt;GetCbxPoolResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxPoolResponse> getCbxPoolWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCbxPoolResponse> getCbxPoolWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCbxPoolValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCbxPoolResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your events-pool balance. (asynchronously)
-     * Funded by the skim on in-marketplace CBX spending, the community share of withdrawal fees, and lapsed balances. Sponsor budgets are tracked separately and are not included here.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxPoolAsync(final ApiCallback<GetCbxPoolResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxPoolAsync(final ApiCallback<GetCbxPoolResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxPoolValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCbxPoolResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxPoolRequest {
+
+        private APIgetCbxPoolRequest() {
+        }
+
+        /**
+         * Build call for getCbxPool
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxPoolCall(_callback);
+        }
+
+        /**
+         * Execute getCbxPool request
+         * @return GetCbxPoolResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxPoolResponse execute() throws ApiException {
+            ApiResponse<GetCbxPoolResponse> localVarResp = getCbxPoolWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxPool request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxPoolResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxPoolResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxPoolWithHttpInfo();
+        }
+
+        /**
+         * Execute getCbxPool request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxPoolResponse> _callback) throws ApiException {
+            return getCbxPoolAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCbxRevenue
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your events-pool balance.
+     * Funded by the skim on in-marketplace CBX spending, the community share of withdrawal fees, and lapsed balances. Sponsor budgets are tracked separately and are not included here.
+     * @return APIgetCbxPoolRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6834,7 +8753,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxRevenueCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCbxPoolRequest getCbxPool() {
+        return new APIgetCbxPoolRequest();
+    }
+    private okhttp3.Call getCbxRevenueCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6889,82 +8811,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Operator revenue accrued and not yet withdrawn.
-     * Your share of the spend skim plus your half of withdrawal fees, denominated in CBX. It sits inside the reserve until swept, which is why it is tracked here rather than inferred: without a number saying how much of the reserve is yours, there is no safe amount to take out.
-     * @return GetCbxRevenueResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxRevenueResponse getCbxRevenue() throws ApiException {
-        ApiResponse<GetCbxRevenueResponse> localVarResp = getCbxRevenueWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Operator revenue accrued and not yet withdrawn.
-     * Your share of the spend skim plus your half of withdrawal fees, denominated in CBX. It sits inside the reserve until swept, which is why it is tracked here rather than inferred: without a number saying how much of the reserve is yours, there is no safe amount to take out.
-     * @return ApiResponse&lt;GetCbxRevenueResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxRevenueResponse> getCbxRevenueWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCbxRevenueResponse> getCbxRevenueWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCbxRevenueValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCbxRevenueResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Operator revenue accrued and not yet withdrawn. (asynchronously)
-     * Your share of the spend skim plus your half of withdrawal fees, denominated in CBX. It sits inside the reserve until swept, which is why it is tracked here rather than inferred: without a number saying how much of the reserve is yours, there is no safe amount to take out.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxRevenueAsync(final ApiCallback<GetCbxRevenueResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxRevenueAsync(final ApiCallback<GetCbxRevenueResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxRevenueValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCbxRevenueResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxRevenueRequest {
+
+        private APIgetCbxRevenueRequest() {
+        }
+
+        /**
+         * Build call for getCbxRevenue
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxRevenueCall(_callback);
+        }
+
+        /**
+         * Execute getCbxRevenue request
+         * @return GetCbxRevenueResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxRevenueResponse execute() throws ApiException {
+            ApiResponse<GetCbxRevenueResponse> localVarResp = getCbxRevenueWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxRevenue request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxRevenueResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxRevenueResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxRevenueWithHttpInfo();
+        }
+
+        /**
+         * Execute getCbxRevenue request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxRevenueResponse> _callback) throws ApiException {
+            return getCbxRevenueAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCbxSubjectBalance
-     * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Operator revenue accrued and not yet withdrawn.
+     * Your share of the spend skim plus your half of withdrawal fees, denominated in CBX. It sits inside the reserve until swept, which is why it is tracked here rather than inferred: without a number saying how much of the reserve is yours, there is no safe amount to take out.
+     * @return APIgetCbxRevenueRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6977,7 +8931,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxSubjectBalanceCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIgetCbxRevenueRequest getCbxRevenue() {
+        return new APIgetCbxRevenueRequest();
+    }
+    private okhttp3.Call getCbxSubjectBalanceCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7038,85 +8995,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * What a subject holds: pending cents and available CBX.
-     * Two numbers because they are two different things. &#x60;pendingCents&#x60; is cashback earned but still inside its window — reversible, denominated in dollars, not yet tokens. &#x60;availableBaseUnits&#x60; is CBX they hold now. Amounts are strings because a token balance can exceed what a JSON number represents exactly.
-     * @param subjectId  (required)
-     * @return GetCbxSubjectBalanceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxSubjectBalanceResponse getCbxSubjectBalance(String subjectId) throws ApiException {
-        ApiResponse<GetCbxSubjectBalanceResponse> localVarResp = getCbxSubjectBalanceWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * What a subject holds: pending cents and available CBX.
-     * Two numbers because they are two different things. &#x60;pendingCents&#x60; is cashback earned but still inside its window — reversible, denominated in dollars, not yet tokens. &#x60;availableBaseUnits&#x60; is CBX they hold now. Amounts are strings because a token balance can exceed what a JSON number represents exactly.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;GetCbxSubjectBalanceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxSubjectBalanceResponse> getCbxSubjectBalanceWithHttpInfo(String subjectId) throws ApiException {
+    private ApiResponse<GetCbxSubjectBalanceResponse> getCbxSubjectBalanceWithHttpInfo(String subjectId) throws ApiException {
         okhttp3.Call localVarCall = getCbxSubjectBalanceValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCbxSubjectBalanceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What a subject holds: pending cents and available CBX. (asynchronously)
-     * Two numbers because they are two different things. &#x60;pendingCents&#x60; is cashback earned but still inside its window — reversible, denominated in dollars, not yet tokens. &#x60;availableBaseUnits&#x60; is CBX they hold now. Amounts are strings because a token balance can exceed what a JSON number represents exactly.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxSubjectBalanceAsync(String subjectId, final ApiCallback<GetCbxSubjectBalanceResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxSubjectBalanceAsync(String subjectId, final ApiCallback<GetCbxSubjectBalanceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxSubjectBalanceValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCbxSubjectBalanceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxSubjectBalanceRequest {
+        private final String subjectId;
+
+        private APIgetCbxSubjectBalanceRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCbxSubjectBalance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxSubjectBalanceCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCbxSubjectBalance request
+         * @return GetCbxSubjectBalanceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxSubjectBalanceResponse execute() throws ApiException {
+            ApiResponse<GetCbxSubjectBalanceResponse> localVarResp = getCbxSubjectBalanceWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxSubjectBalance request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxSubjectBalanceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxSubjectBalanceResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxSubjectBalanceWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCbxSubjectBalance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxSubjectBalanceResponse> _callback) throws ApiException {
+            return getCbxSubjectBalanceAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCbxSubjectBalanceBySubjectId
+     * What a subject holds: pending cents and available CBX.
+     * Two numbers because they are two different things. &#x60;pendingCents&#x60; is cashback earned but still inside its window — reversible, denominated in dollars, not yet tokens. &#x60;availableBaseUnits&#x60; is CBX they hold now. Amounts are strings because a token balance can exceed what a JSON number represents exactly.
      * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCbxSubjectBalanceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7129,7 +9118,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxSubjectBalanceBySubjectIdCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIgetCbxSubjectBalanceRequest getCbxSubjectBalance(String subjectId) {
+        return new APIgetCbxSubjectBalanceRequest(subjectId);
+    }
+    private okhttp3.Call getCbxSubjectBalanceBySubjectIdCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7190,85 +9182,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * All three balances a subject holds.
-     * EARNED is cashback and affiliate accruals — withdrawable once matured and above the claim floor. GRANTED is ad credit, wholesale draws and promos — spendable in your marketplace only, never withdrawable, so it creates no sell pressure. CONNECTED is the subject&#39;s own self-custodied CBX, reachable through a bounded delegation; it was never our liability and does not enter the reserve invariant. &#x60;connectedAvailableBaseUnits&#x60; is delegation HEADROOM, not a wallet balance — the subject may hold less than they approved, or have revoked on chain without telling us, so treat it as a ceiling and let the spend re-read the chain.
-     * @param subjectId  (required)
-     * @return GetCbxSubjectBalanceBySubjectIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxSubjectBalanceBySubjectIdResponse getCbxSubjectBalanceBySubjectId(String subjectId) throws ApiException {
-        ApiResponse<GetCbxSubjectBalanceBySubjectIdResponse> localVarResp = getCbxSubjectBalanceBySubjectIdWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * All three balances a subject holds.
-     * EARNED is cashback and affiliate accruals — withdrawable once matured and above the claim floor. GRANTED is ad credit, wholesale draws and promos — spendable in your marketplace only, never withdrawable, so it creates no sell pressure. CONNECTED is the subject&#39;s own self-custodied CBX, reachable through a bounded delegation; it was never our liability and does not enter the reserve invariant. &#x60;connectedAvailableBaseUnits&#x60; is delegation HEADROOM, not a wallet balance — the subject may hold less than they approved, or have revoked on chain without telling us, so treat it as a ceiling and let the spend re-read the chain.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;GetCbxSubjectBalanceBySubjectIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxSubjectBalanceBySubjectIdResponse> getCbxSubjectBalanceBySubjectIdWithHttpInfo(String subjectId) throws ApiException {
+    private ApiResponse<GetCbxSubjectBalanceBySubjectIdResponse> getCbxSubjectBalanceBySubjectIdWithHttpInfo(String subjectId) throws ApiException {
         okhttp3.Call localVarCall = getCbxSubjectBalanceBySubjectIdValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCbxSubjectBalanceBySubjectIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * All three balances a subject holds. (asynchronously)
-     * EARNED is cashback and affiliate accruals — withdrawable once matured and above the claim floor. GRANTED is ad credit, wholesale draws and promos — spendable in your marketplace only, never withdrawable, so it creates no sell pressure. CONNECTED is the subject&#39;s own self-custodied CBX, reachable through a bounded delegation; it was never our liability and does not enter the reserve invariant. &#x60;connectedAvailableBaseUnits&#x60; is delegation HEADROOM, not a wallet balance — the subject may hold less than they approved, or have revoked on chain without telling us, so treat it as a ceiling and let the spend re-read the chain.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxSubjectBalanceBySubjectIdAsync(String subjectId, final ApiCallback<GetCbxSubjectBalanceBySubjectIdResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxSubjectBalanceBySubjectIdAsync(String subjectId, final ApiCallback<GetCbxSubjectBalanceBySubjectIdResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxSubjectBalanceBySubjectIdValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCbxSubjectBalanceBySubjectIdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxSubjectBalanceBySubjectIdRequest {
+        private final String subjectId;
+
+        private APIgetCbxSubjectBalanceBySubjectIdRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCbxSubjectBalanceBySubjectId
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxSubjectBalanceBySubjectIdCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCbxSubjectBalanceBySubjectId request
+         * @return GetCbxSubjectBalanceBySubjectIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxSubjectBalanceBySubjectIdResponse execute() throws ApiException {
+            ApiResponse<GetCbxSubjectBalanceBySubjectIdResponse> localVarResp = getCbxSubjectBalanceBySubjectIdWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxSubjectBalanceBySubjectId request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxSubjectBalanceBySubjectIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxSubjectBalanceBySubjectIdResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxSubjectBalanceBySubjectIdWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCbxSubjectBalanceBySubjectId request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxSubjectBalanceBySubjectIdResponse> _callback) throws ApiException {
+            return getCbxSubjectBalanceBySubjectIdAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCbxSubjectSpent
+     * All three balances a subject holds.
+     * EARNED is cashback and affiliate accruals — withdrawable once matured and above the claim floor. GRANTED is ad credit, wholesale draws and promos — spendable in your marketplace only, never withdrawable, so it creates no sell pressure. CONNECTED is the subject&#39;s own self-custodied CBX, reachable through a bounded delegation; it was never our liability and does not enter the reserve invariant. &#x60;connectedAvailableBaseUnits&#x60; is delegation HEADROOM, not a wallet balance — the subject may hold less than they approved, or have revoked on chain without telling us, so treat it as a ceiling and let the spend re-read the chain.
      * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCbxSubjectBalanceBySubjectIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7281,7 +9305,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxSubjectSpentCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIgetCbxSubjectBalanceBySubjectIdRequest getCbxSubjectBalanceBySubjectId(String subjectId) {
+        return new APIgetCbxSubjectBalanceBySubjectIdRequest(subjectId);
+    }
+    private okhttp3.Call getCbxSubjectSpentCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7342,85 +9369,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Total CBX a subject has spent in your marketplace.
-     * 
-     * @param subjectId  (required)
-     * @return GetCbxSubjectSpentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxSubjectSpentResponse getCbxSubjectSpent(String subjectId) throws ApiException {
-        ApiResponse<GetCbxSubjectSpentResponse> localVarResp = getCbxSubjectSpentWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Total CBX a subject has spent in your marketplace.
-     * 
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;GetCbxSubjectSpentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxSubjectSpentResponse> getCbxSubjectSpentWithHttpInfo(String subjectId) throws ApiException {
+    private ApiResponse<GetCbxSubjectSpentResponse> getCbxSubjectSpentWithHttpInfo(String subjectId) throws ApiException {
         okhttp3.Call localVarCall = getCbxSubjectSpentValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCbxSubjectSpentResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Total CBX a subject has spent in your marketplace. (asynchronously)
-     * 
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxSubjectSpentAsync(String subjectId, final ApiCallback<GetCbxSubjectSpentResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxSubjectSpentAsync(String subjectId, final ApiCallback<GetCbxSubjectSpentResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxSubjectSpentValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCbxSubjectSpentResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxSubjectSpentRequest {
+        private final String subjectId;
+
+        private APIgetCbxSubjectSpentRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCbxSubjectSpent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxSubjectSpentCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCbxSubjectSpent request
+         * @return GetCbxSubjectSpentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxSubjectSpentResponse execute() throws ApiException {
+            ApiResponse<GetCbxSubjectSpentResponse> localVarResp = getCbxSubjectSpentWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxSubjectSpent request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxSubjectSpentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxSubjectSpentResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxSubjectSpentWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCbxSubjectSpent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxSubjectSpentResponse> _callback) throws ApiException {
+            return getCbxSubjectSpentAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCbxSubjectStake
+     * Total CBX a subject has spent in your marketplace.
+     * 
      * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCbxSubjectSpentRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7433,7 +9492,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxSubjectStakeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIgetCbxSubjectSpentRequest getCbxSubjectSpent(String subjectId) {
+        return new APIgetCbxSubjectSpentRequest(subjectId);
+    }
+    private okhttp3.Call getCbxSubjectStakeCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7494,85 +9556,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * A subject&#39;s staking state and spendable balance.
-     * &#x60;availableBaseUnits&#x60; is the number a checkout must use — balance minus anything locked. &#x60;earnBoostBps&#x60; reads zero once an unstake has been requested, because the boost ends with the commitment; &#x60;feeDiscountBps&#x60; survives the cooldown, since withdrawing is exactly what somebody in cooldown is trying to do.
-     * @param subjectId  (required)
-     * @return GetCbxSubjectStakeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxSubjectStakeResponse getCbxSubjectStake(String subjectId) throws ApiException {
-        ApiResponse<GetCbxSubjectStakeResponse> localVarResp = getCbxSubjectStakeWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A subject&#39;s staking state and spendable balance.
-     * &#x60;availableBaseUnits&#x60; is the number a checkout must use — balance minus anything locked. &#x60;earnBoostBps&#x60; reads zero once an unstake has been requested, because the boost ends with the commitment; &#x60;feeDiscountBps&#x60; survives the cooldown, since withdrawing is exactly what somebody in cooldown is trying to do.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;GetCbxSubjectStakeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxSubjectStakeResponse> getCbxSubjectStakeWithHttpInfo(String subjectId) throws ApiException {
+    private ApiResponse<GetCbxSubjectStakeResponse> getCbxSubjectStakeWithHttpInfo(String subjectId) throws ApiException {
         okhttp3.Call localVarCall = getCbxSubjectStakeValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCbxSubjectStakeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A subject&#39;s staking state and spendable balance. (asynchronously)
-     * &#x60;availableBaseUnits&#x60; is the number a checkout must use — balance minus anything locked. &#x60;earnBoostBps&#x60; reads zero once an unstake has been requested, because the boost ends with the commitment; &#x60;feeDiscountBps&#x60; survives the cooldown, since withdrawing is exactly what somebody in cooldown is trying to do.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxSubjectStakeAsync(String subjectId, final ApiCallback<GetCbxSubjectStakeResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxSubjectStakeAsync(String subjectId, final ApiCallback<GetCbxSubjectStakeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxSubjectStakeValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCbxSubjectStakeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxSubjectStakeRequest {
+        private final String subjectId;
+
+        private APIgetCbxSubjectStakeRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCbxSubjectStake
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxSubjectStakeCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCbxSubjectStake request
+         * @return GetCbxSubjectStakeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxSubjectStakeResponse execute() throws ApiException {
+            ApiResponse<GetCbxSubjectStakeResponse> localVarResp = getCbxSubjectStakeWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxSubjectStake request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxSubjectStakeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxSubjectStakeResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxSubjectStakeWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCbxSubjectStake request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxSubjectStakeResponse> _callback) throws ApiException {
+            return getCbxSubjectStakeAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCbxSubjectWallet
+     * A subject&#39;s staking state and spendable balance.
+     * &#x60;availableBaseUnits&#x60; is the number a checkout must use — balance minus anything locked. &#x60;earnBoostBps&#x60; reads zero once an unstake has been requested, because the boost ends with the commitment; &#x60;feeDiscountBps&#x60; survives the cooldown, since withdrawing is exactly what somebody in cooldown is trying to do.
      * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetCbxSubjectStakeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7585,7 +9679,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxSubjectWalletCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIgetCbxSubjectStakeRequest getCbxSubjectStake(String subjectId) {
+        return new APIgetCbxSubjectStakeRequest(subjectId);
+    }
+    private okhttp3.Call getCbxSubjectWalletCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7646,84 +9743,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * The verified payout address for a subject, if any.
-     * 
-     * @param subjectId  (required)
-     * @return GetCbxSubjectWalletResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxSubjectWalletResponse getCbxSubjectWallet(String subjectId) throws ApiException {
-        ApiResponse<GetCbxSubjectWalletResponse> localVarResp = getCbxSubjectWalletWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The verified payout address for a subject, if any.
-     * 
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;GetCbxSubjectWalletResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxSubjectWalletResponse> getCbxSubjectWalletWithHttpInfo(String subjectId) throws ApiException {
+    private ApiResponse<GetCbxSubjectWalletResponse> getCbxSubjectWalletWithHttpInfo(String subjectId) throws ApiException {
         okhttp3.Call localVarCall = getCbxSubjectWalletValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCbxSubjectWalletResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The verified payout address for a subject, if any. (asynchronously)
-     * 
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxSubjectWalletAsync(String subjectId, final ApiCallback<GetCbxSubjectWalletResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxSubjectWalletAsync(String subjectId, final ApiCallback<GetCbxSubjectWalletResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxSubjectWalletValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCbxSubjectWalletResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxSubjectWalletRequest {
+        private final String subjectId;
+
+        private APIgetCbxSubjectWalletRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCbxSubjectWallet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxSubjectWalletCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCbxSubjectWallet request
+         * @return GetCbxSubjectWalletResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxSubjectWalletResponse execute() throws ApiException {
+            ApiResponse<GetCbxSubjectWalletResponse> localVarResp = getCbxSubjectWalletWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxSubjectWallet request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxSubjectWalletResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxSubjectWalletResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxSubjectWalletWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCbxSubjectWallet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxSubjectWalletResponse> _callback) throws ApiException {
+            return getCbxSubjectWalletAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCbxTreasury
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The verified payout address for a subject, if any.
+     * 
+     * @param subjectId  (required)
+     * @return APIgetCbxSubjectWalletRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7736,7 +9866,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCbxTreasuryCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCbxSubjectWalletRequest getCbxSubjectWallet(String subjectId) {
+        return new APIgetCbxSubjectWalletRequest(subjectId);
+    }
+    private okhttp3.Call getCbxTreasuryCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7791,81 +9924,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Your most recent reserve reconciliation.
-     * Coverage is your reserve measured against what you owe your users, including claims already in flight. Below 100% your conversions stop — we will not credit balances that nothing backs. Claims and spends keep working, because those move value out and improve coverage.
-     * @return GetCbxTreasuryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCbxTreasuryResponse getCbxTreasury() throws ApiException {
-        ApiResponse<GetCbxTreasuryResponse> localVarResp = getCbxTreasuryWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your most recent reserve reconciliation.
-     * Coverage is your reserve measured against what you owe your users, including claims already in flight. Below 100% your conversions stop — we will not credit balances that nothing backs. Claims and spends keep working, because those move value out and improve coverage.
-     * @return ApiResponse&lt;GetCbxTreasuryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCbxTreasuryResponse> getCbxTreasuryWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCbxTreasuryResponse> getCbxTreasuryWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCbxTreasuryValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCbxTreasuryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your most recent reserve reconciliation. (asynchronously)
-     * Coverage is your reserve measured against what you owe your users, including claims already in flight. Below 100% your conversions stop — we will not credit balances that nothing backs. Claims and spends keep working, because those move value out and improve coverage.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCbxTreasuryAsync(final ApiCallback<GetCbxTreasuryResponse> _callback) throws ApiException {
+    private okhttp3.Call getCbxTreasuryAsync(final ApiCallback<GetCbxTreasuryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCbxTreasuryValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCbxTreasuryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCbxTreasuryRequest {
+
+        private APIgetCbxTreasuryRequest() {
+        }
+
+        /**
+         * Build call for getCbxTreasury
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCbxTreasuryCall(_callback);
+        }
+
+        /**
+         * Execute getCbxTreasury request
+         * @return GetCbxTreasuryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCbxTreasuryResponse execute() throws ApiException {
+            ApiResponse<GetCbxTreasuryResponse> localVarResp = getCbxTreasuryWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCbxTreasury request with HTTP info returned
+         * @return ApiResponse&lt;GetCbxTreasuryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCbxTreasuryResponse> executeWithHttpInfo() throws ApiException {
+            return getCbxTreasuryWithHttpInfo();
+        }
+
+        /**
+         * Execute getCbxTreasury request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCbxTreasuryResponse> _callback) throws ApiException {
+            return getCbxTreasuryAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxAdCreditLedger
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your most recent reserve reconciliation.
+     * Coverage is your reserve measured against what you owe your users, including claims already in flight. Below 100% your conversions stop — we will not credit balances that nothing backs. Claims and spends keep working, because those move value out and improve coverage.
+     * @return APIgetCbxTreasuryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7878,7 +10044,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxAdCreditLedgerCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCbxTreasuryRequest getCbxTreasury() {
+        return new APIgetCbxTreasuryRequest();
+    }
+    private okhttp3.Call listCbxAdCreditLedgerCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7933,81 +10102,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Ad-credit movements, newest first.
-     * Append-only. &#x60;purchase_cbx&#x60; and &#x60;grant&#x60; add; &#x60;ad_spend&#x60; and &#x60;expire&#x60; subtract. There is no refund kind and there will not be one: advertising credit exists to buy advertising, and any exit at face value turns it into a currency exchange.
-     * @return ListCbxAdCreditLedgerResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxAdCreditLedgerResponse listCbxAdCreditLedger() throws ApiException {
-        ApiResponse<ListCbxAdCreditLedgerResponse> localVarResp = listCbxAdCreditLedgerWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ad-credit movements, newest first.
-     * Append-only. &#x60;purchase_cbx&#x60; and &#x60;grant&#x60; add; &#x60;ad_spend&#x60; and &#x60;expire&#x60; subtract. There is no refund kind and there will not be one: advertising credit exists to buy advertising, and any exit at face value turns it into a currency exchange.
-     * @return ApiResponse&lt;ListCbxAdCreditLedgerResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxAdCreditLedgerResponse> listCbxAdCreditLedgerWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxAdCreditLedgerResponse> listCbxAdCreditLedgerWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxAdCreditLedgerValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxAdCreditLedgerResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ad-credit movements, newest first. (asynchronously)
-     * Append-only. &#x60;purchase_cbx&#x60; and &#x60;grant&#x60; add; &#x60;ad_spend&#x60; and &#x60;expire&#x60; subtract. There is no refund kind and there will not be one: advertising credit exists to buy advertising, and any exit at face value turns it into a currency exchange.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxAdCreditLedgerAsync(final ApiCallback<ListCbxAdCreditLedgerResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxAdCreditLedgerAsync(final ApiCallback<ListCbxAdCreditLedgerResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxAdCreditLedgerValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxAdCreditLedgerResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxAdCreditLedgerRequest {
+
+        private APIlistCbxAdCreditLedgerRequest() {
+        }
+
+        /**
+         * Build call for listCbxAdCreditLedger
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxAdCreditLedgerCall(_callback);
+        }
+
+        /**
+         * Execute listCbxAdCreditLedger request
+         * @return ListCbxAdCreditLedgerResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxAdCreditLedgerResponse execute() throws ApiException {
+            ApiResponse<ListCbxAdCreditLedgerResponse> localVarResp = listCbxAdCreditLedgerWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxAdCreditLedger request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxAdCreditLedgerResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxAdCreditLedgerResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxAdCreditLedgerWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxAdCreditLedger request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxAdCreditLedgerResponse> _callback) throws ApiException {
+            return listCbxAdCreditLedgerAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxBoosts
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ad-credit movements, newest first.
+     * Append-only. &#x60;purchase_cbx&#x60; and &#x60;grant&#x60; add; &#x60;ad_spend&#x60; and &#x60;expire&#x60; subtract. There is no refund kind and there will not be one: advertising credit exists to buy advertising, and any exit at face value turns it into a currency exchange.
+     * @return APIlistCbxAdCreditLedgerRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8020,7 +10222,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxBoostsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxAdCreditLedgerRequest listCbxAdCreditLedger() {
+        return new APIlistCbxAdCreditLedgerRequest();
+    }
+    private okhttp3.Call listCbxBoostsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8075,82 +10280,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Your funded cashback boosts, newest first.
-     * &#x60;spentCents&#x60; against &#x60;budgetCents&#x60; is the live burn. The budget is a hard ceiling enforced inside the accrual transaction, so a boost cannot overspend — when it runs out, matching orders quietly fall back to your base rate rather than failing or accruing zero.
-     * @return ListCbxBoostsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxBoostsResponse listCbxBoosts() throws ApiException {
-        ApiResponse<ListCbxBoostsResponse> localVarResp = listCbxBoostsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your funded cashback boosts, newest first.
-     * &#x60;spentCents&#x60; against &#x60;budgetCents&#x60; is the live burn. The budget is a hard ceiling enforced inside the accrual transaction, so a boost cannot overspend — when it runs out, matching orders quietly fall back to your base rate rather than failing or accruing zero.
-     * @return ApiResponse&lt;ListCbxBoostsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxBoostsResponse> listCbxBoostsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxBoostsResponse> listCbxBoostsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxBoostsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxBoostsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your funded cashback boosts, newest first. (asynchronously)
-     * &#x60;spentCents&#x60; against &#x60;budgetCents&#x60; is the live burn. The budget is a hard ceiling enforced inside the accrual transaction, so a boost cannot overspend — when it runs out, matching orders quietly fall back to your base rate rather than failing or accruing zero.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxBoostsAsync(final ApiCallback<ListCbxBoostsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxBoostsAsync(final ApiCallback<ListCbxBoostsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxBoostsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxBoostsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxBoostsRequest {
+
+        private APIlistCbxBoostsRequest() {
+        }
+
+        /**
+         * Build call for listCbxBoosts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxBoostsCall(_callback);
+        }
+
+        /**
+         * Execute listCbxBoosts request
+         * @return ListCbxBoostsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxBoostsResponse execute() throws ApiException {
+            ApiResponse<ListCbxBoostsResponse> localVarResp = listCbxBoostsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxBoosts request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxBoostsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxBoostsResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxBoostsWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxBoosts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxBoostsResponse> _callback) throws ApiException {
+            return listCbxBoostsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxCampaignPayouts
-     * @param campaignId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your funded cashback boosts, newest first.
+     * &#x60;spentCents&#x60; against &#x60;budgetCents&#x60; is the live burn. The budget is a hard ceiling enforced inside the accrual transaction, so a boost cannot overspend — when it runs out, matching orders quietly fall back to your base rate rather than failing or accruing zero.
+     * @return APIlistCbxBoostsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8163,7 +10400,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxCampaignPayoutsCall(String campaignId, final ApiCallback _callback) throws ApiException {
+    public APIlistCbxBoostsRequest listCbxBoosts() {
+        return new APIlistCbxBoostsRequest();
+    }
+    private okhttp3.Call listCbxCampaignPayoutsCall(String campaignId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8224,84 +10464,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * What a campaign actually paid, with the weight behind each amount.
-     * The weight is kept so a payout can be explained to the person who received it. \&quot;Why did I get this much\&quot; should have an answer that is not \&quot;the algorithm\&quot;.
-     * @param campaignId  (required)
-     * @return ListCbxCampaignPayoutsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxCampaignPayoutsResponse listCbxCampaignPayouts(String campaignId) throws ApiException {
-        ApiResponse<ListCbxCampaignPayoutsResponse> localVarResp = listCbxCampaignPayoutsWithHttpInfo(campaignId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * What a campaign actually paid, with the weight behind each amount.
-     * The weight is kept so a payout can be explained to the person who received it. \&quot;Why did I get this much\&quot; should have an answer that is not \&quot;the algorithm\&quot;.
-     * @param campaignId  (required)
-     * @return ApiResponse&lt;ListCbxCampaignPayoutsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxCampaignPayoutsResponse> listCbxCampaignPayoutsWithHttpInfo(String campaignId) throws ApiException {
+    private ApiResponse<ListCbxCampaignPayoutsResponse> listCbxCampaignPayoutsWithHttpInfo(String campaignId) throws ApiException {
         okhttp3.Call localVarCall = listCbxCampaignPayoutsValidateBeforeCall(campaignId, null);
         Type localVarReturnType = new TypeToken<ListCbxCampaignPayoutsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What a campaign actually paid, with the weight behind each amount. (asynchronously)
-     * The weight is kept so a payout can be explained to the person who received it. \&quot;Why did I get this much\&quot; should have an answer that is not \&quot;the algorithm\&quot;.
-     * @param campaignId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxCampaignPayoutsAsync(String campaignId, final ApiCallback<ListCbxCampaignPayoutsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxCampaignPayoutsAsync(String campaignId, final ApiCallback<ListCbxCampaignPayoutsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxCampaignPayoutsValidateBeforeCall(campaignId, _callback);
         Type localVarReturnType = new TypeToken<ListCbxCampaignPayoutsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxCampaignPayoutsRequest {
+        private final String campaignId;
+
+        private APIlistCbxCampaignPayoutsRequest(String campaignId) {
+            this.campaignId = campaignId;
+        }
+
+        /**
+         * Build call for listCbxCampaignPayouts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxCampaignPayoutsCall(campaignId, _callback);
+        }
+
+        /**
+         * Execute listCbxCampaignPayouts request
+         * @return ListCbxCampaignPayoutsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxCampaignPayoutsResponse execute() throws ApiException {
+            ApiResponse<ListCbxCampaignPayoutsResponse> localVarResp = listCbxCampaignPayoutsWithHttpInfo(campaignId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxCampaignPayouts request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxCampaignPayoutsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxCampaignPayoutsResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxCampaignPayoutsWithHttpInfo(campaignId);
+        }
+
+        /**
+         * Execute listCbxCampaignPayouts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxCampaignPayoutsResponse> _callback) throws ApiException {
+            return listCbxCampaignPayoutsAsync(campaignId, _callback);
+        }
+    }
+
     /**
-     * Build call for listCbxCampaigns
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What a campaign actually paid, with the weight behind each amount.
+     * The weight is kept so a payout can be explained to the person who received it. \&quot;Why did I get this much\&quot; should have an answer that is not \&quot;the algorithm\&quot;.
+     * @param campaignId  (required)
+     * @return APIlistCbxCampaignPayoutsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8314,7 +10587,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxCampaignsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxCampaignPayoutsRequest listCbxCampaignPayouts(String campaignId) {
+        return new APIlistCbxCampaignPayoutsRequest(campaignId);
+    }
+    private okhttp3.Call listCbxCampaignsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8369,81 +10645,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Your campaigns, newest first.
-     * 
-     * @return ListCbxCampaignsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxCampaignsResponse listCbxCampaigns() throws ApiException {
-        ApiResponse<ListCbxCampaignsResponse> localVarResp = listCbxCampaignsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your campaigns, newest first.
-     * 
-     * @return ApiResponse&lt;ListCbxCampaignsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxCampaignsResponse> listCbxCampaignsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxCampaignsResponse> listCbxCampaignsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxCampaignsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxCampaignsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your campaigns, newest first. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxCampaignsAsync(final ApiCallback<ListCbxCampaignsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxCampaignsAsync(final ApiCallback<ListCbxCampaignsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxCampaignsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxCampaignsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxCampaignsRequest {
+
+        private APIlistCbxCampaignsRequest() {
+        }
+
+        /**
+         * Build call for listCbxCampaigns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxCampaignsCall(_callback);
+        }
+
+        /**
+         * Execute listCbxCampaigns request
+         * @return ListCbxCampaignsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxCampaignsResponse execute() throws ApiException {
+            ApiResponse<ListCbxCampaignsResponse> localVarResp = listCbxCampaignsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxCampaigns request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxCampaignsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxCampaignsResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxCampaignsWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxCampaigns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxCampaignsResponse> _callback) throws ApiException {
+            return listCbxCampaignsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxDisbursementProgress
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your campaigns, newest first.
+     * 
+     * @return APIlistCbxCampaignsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8456,7 +10765,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxDisbursementProgressCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxCampaignsRequest listCbxCampaigns() {
+        return new APIlistCbxCampaignsRequest();
+    }
+    private okhttp3.Call listCbxDisbursementProgressCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8511,81 +10823,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * How close each rule is to firing — the public counter.
-     * Safe to show users. A climbing counter toward a known number is the reason to prefer cadence-plus-threshold over a pure threshold: people can see the pool rising and know roughly when the next event is possible. A trigger nobody can anticipate generates suspicion rather than anticipation.
-     * @return ListCbxDisbursementProgressResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxDisbursementProgressResponse listCbxDisbursementProgress() throws ApiException {
-        ApiResponse<ListCbxDisbursementProgressResponse> localVarResp = listCbxDisbursementProgressWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * How close each rule is to firing — the public counter.
-     * Safe to show users. A climbing counter toward a known number is the reason to prefer cadence-plus-threshold over a pure threshold: people can see the pool rising and know roughly when the next event is possible. A trigger nobody can anticipate generates suspicion rather than anticipation.
-     * @return ApiResponse&lt;ListCbxDisbursementProgressResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxDisbursementProgressResponse> listCbxDisbursementProgressWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxDisbursementProgressResponse> listCbxDisbursementProgressWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxDisbursementProgressValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxDisbursementProgressResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * How close each rule is to firing — the public counter. (asynchronously)
-     * Safe to show users. A climbing counter toward a known number is the reason to prefer cadence-plus-threshold over a pure threshold: people can see the pool rising and know roughly when the next event is possible. A trigger nobody can anticipate generates suspicion rather than anticipation.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxDisbursementProgressAsync(final ApiCallback<ListCbxDisbursementProgressResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxDisbursementProgressAsync(final ApiCallback<ListCbxDisbursementProgressResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxDisbursementProgressValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxDisbursementProgressResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxDisbursementProgressRequest {
+
+        private APIlistCbxDisbursementProgressRequest() {
+        }
+
+        /**
+         * Build call for listCbxDisbursementProgress
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxDisbursementProgressCall(_callback);
+        }
+
+        /**
+         * Execute listCbxDisbursementProgress request
+         * @return ListCbxDisbursementProgressResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxDisbursementProgressResponse execute() throws ApiException {
+            ApiResponse<ListCbxDisbursementProgressResponse> localVarResp = listCbxDisbursementProgressWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxDisbursementProgress request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxDisbursementProgressResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxDisbursementProgressResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxDisbursementProgressWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxDisbursementProgress request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxDisbursementProgressResponse> _callback) throws ApiException {
+            return listCbxDisbursementProgressAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxDisbursementRules
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * How close each rule is to firing — the public counter.
+     * Safe to show users. A climbing counter toward a known number is the reason to prefer cadence-plus-threshold over a pure threshold: people can see the pool rising and know roughly when the next event is possible. A trigger nobody can anticipate generates suspicion rather than anticipation.
+     * @return APIlistCbxDisbursementProgressRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8598,7 +10943,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxDisbursementRulesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxDisbursementProgressRequest listCbxDisbursementProgress() {
+        return new APIlistCbxDisbursementProgressRequest();
+    }
+    private okhttp3.Call listCbxDisbursementRulesCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8653,81 +11001,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Threshold rules that fire community distributions.
-     * 
-     * @return ListCbxDisbursementRulesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxDisbursementRulesResponse listCbxDisbursementRules() throws ApiException {
-        ApiResponse<ListCbxDisbursementRulesResponse> localVarResp = listCbxDisbursementRulesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Threshold rules that fire community distributions.
-     * 
-     * @return ApiResponse&lt;ListCbxDisbursementRulesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxDisbursementRulesResponse> listCbxDisbursementRulesWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxDisbursementRulesResponse> listCbxDisbursementRulesWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxDisbursementRulesValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxDisbursementRulesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Threshold rules that fire community distributions. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxDisbursementRulesAsync(final ApiCallback<ListCbxDisbursementRulesResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxDisbursementRulesAsync(final ApiCallback<ListCbxDisbursementRulesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxDisbursementRulesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxDisbursementRulesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxDisbursementRulesRequest {
+
+        private APIlistCbxDisbursementRulesRequest() {
+        }
+
+        /**
+         * Build call for listCbxDisbursementRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxDisbursementRulesCall(_callback);
+        }
+
+        /**
+         * Execute listCbxDisbursementRules request
+         * @return ListCbxDisbursementRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxDisbursementRulesResponse execute() throws ApiException {
+            ApiResponse<ListCbxDisbursementRulesResponse> localVarResp = listCbxDisbursementRulesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxDisbursementRules request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxDisbursementRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxDisbursementRulesResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxDisbursementRulesWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxDisbursementRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxDisbursementRulesResponse> _callback) throws ApiException {
+            return listCbxDisbursementRulesAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxEarnTiers
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Threshold rules that fire community distributions.
+     * 
+     * @return APIlistCbxDisbursementRulesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8740,7 +11121,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxEarnTiersCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxDisbursementRulesRequest listCbxDisbursementRules() {
+        return new APIlistCbxDisbursementRulesRequest();
+    }
+    private okhttp3.Call listCbxEarnTiersCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8795,81 +11179,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Earn terms on offer — longer maturation, higher rate.
-     * A term structure on a rebate, not a yield: the user chooses WHEN to be paid for a purchase they already made, and a longer wait earns more. Nothing accrues to a balance for being held. Show these at checkout so the choice is the user&#39;s — the rate is snapshot onto the accrual, so a tier edited later never reprices a promise already made.
-     * @return ListCbxEarnTiersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxEarnTiersResponse listCbxEarnTiers() throws ApiException {
-        ApiResponse<ListCbxEarnTiersResponse> localVarResp = listCbxEarnTiersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Earn terms on offer — longer maturation, higher rate.
-     * A term structure on a rebate, not a yield: the user chooses WHEN to be paid for a purchase they already made, and a longer wait earns more. Nothing accrues to a balance for being held. Show these at checkout so the choice is the user&#39;s — the rate is snapshot onto the accrual, so a tier edited later never reprices a promise already made.
-     * @return ApiResponse&lt;ListCbxEarnTiersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxEarnTiersResponse> listCbxEarnTiersWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxEarnTiersResponse> listCbxEarnTiersWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxEarnTiersValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxEarnTiersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Earn terms on offer — longer maturation, higher rate. (asynchronously)
-     * A term structure on a rebate, not a yield: the user chooses WHEN to be paid for a purchase they already made, and a longer wait earns more. Nothing accrues to a balance for being held. Show these at checkout so the choice is the user&#39;s — the rate is snapshot onto the accrual, so a tier edited later never reprices a promise already made.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxEarnTiersAsync(final ApiCallback<ListCbxEarnTiersResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxEarnTiersAsync(final ApiCallback<ListCbxEarnTiersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxEarnTiersValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxEarnTiersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxEarnTiersRequest {
+
+        private APIlistCbxEarnTiersRequest() {
+        }
+
+        /**
+         * Build call for listCbxEarnTiers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxEarnTiersCall(_callback);
+        }
+
+        /**
+         * Execute listCbxEarnTiers request
+         * @return ListCbxEarnTiersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxEarnTiersResponse execute() throws ApiException {
+            ApiResponse<ListCbxEarnTiersResponse> localVarResp = listCbxEarnTiersWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxEarnTiers request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxEarnTiersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxEarnTiersResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxEarnTiersWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxEarnTiers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxEarnTiersResponse> _callback) throws ApiException {
+            return listCbxEarnTiersAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxRedemptionServices
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Earn terms on offer — longer maturation, higher rate.
+     * A term structure on a rebate, not a yield: the user chooses WHEN to be paid for a purchase they already made, and a longer wait earns more. Nothing accrues to a balance for being held. Show these at checkout so the choice is the user&#39;s — the rate is snapshot onto the accrual, so a tier edited later never reprices a promise already made.
+     * @return APIlistCbxEarnTiersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8882,7 +11299,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxRedemptionServicesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxEarnTiersRequest listCbxEarnTiers() {
+        return new APIlistCbxEarnTiersRequest();
+    }
+    private okhttp3.Call listCbxRedemptionServicesCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8937,81 +11357,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Services payable in CBX, and the discount each carries.
-     * Paying in CBX costs less than paying in dollars, which is what makes anybody choose it. These are real services with real cost behind them rather than a sink invented to soak up supply — and sinks matter: supply is fixed, so tokens that only ever accumulate starve the market the protocol has to buy from.
-     * @return ListCbxRedemptionServicesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxRedemptionServicesResponse listCbxRedemptionServices() throws ApiException {
-        ApiResponse<ListCbxRedemptionServicesResponse> localVarResp = listCbxRedemptionServicesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Services payable in CBX, and the discount each carries.
-     * Paying in CBX costs less than paying in dollars, which is what makes anybody choose it. These are real services with real cost behind them rather than a sink invented to soak up supply — and sinks matter: supply is fixed, so tokens that only ever accumulate starve the market the protocol has to buy from.
-     * @return ApiResponse&lt;ListCbxRedemptionServicesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxRedemptionServicesResponse> listCbxRedemptionServicesWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxRedemptionServicesResponse> listCbxRedemptionServicesWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxRedemptionServicesValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxRedemptionServicesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Services payable in CBX, and the discount each carries. (asynchronously)
-     * Paying in CBX costs less than paying in dollars, which is what makes anybody choose it. These are real services with real cost behind them rather than a sink invented to soak up supply — and sinks matter: supply is fixed, so tokens that only ever accumulate starve the market the protocol has to buy from.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxRedemptionServicesAsync(final ApiCallback<ListCbxRedemptionServicesResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxRedemptionServicesAsync(final ApiCallback<ListCbxRedemptionServicesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxRedemptionServicesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxRedemptionServicesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxRedemptionServicesRequest {
+
+        private APIlistCbxRedemptionServicesRequest() {
+        }
+
+        /**
+         * Build call for listCbxRedemptionServices
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxRedemptionServicesCall(_callback);
+        }
+
+        /**
+         * Execute listCbxRedemptionServices request
+         * @return ListCbxRedemptionServicesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxRedemptionServicesResponse execute() throws ApiException {
+            ApiResponse<ListCbxRedemptionServicesResponse> localVarResp = listCbxRedemptionServicesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxRedemptionServices request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxRedemptionServicesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxRedemptionServicesResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxRedemptionServicesWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxRedemptionServices request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxRedemptionServicesResponse> _callback) throws ApiException {
+            return listCbxRedemptionServicesAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxStakeTiers
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Services payable in CBX, and the discount each carries.
+     * Paying in CBX costs less than paying in dollars, which is what makes anybody choose it. These are real services with real cost behind them rather than a sink invented to soak up supply — and sinks matter: supply is fixed, so tokens that only ever accumulate starve the market the protocol has to buy from.
+     * @return APIlistCbxRedemptionServicesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -9024,7 +11477,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxStakeTiersCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxRedemptionServicesRequest listCbxRedemptionServices() {
+        return new APIlistCbxRedemptionServicesRequest();
+    }
+    private okhttp3.Call listCbxStakeTiersCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -9079,82 +11535,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Staking tiers — what locking tokens buys.
-     * Staking pays NOTHING. It confers a lower withdrawal fee and a higher earn rate on future purchases: a discount for commitment, not a return on a holding. Staked tokens never leave the user — they stay in their balance and stay backed by the reserve — they simply become unspendable until unstaked.
-     * @return ListCbxStakeTiersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxStakeTiersResponse listCbxStakeTiers() throws ApiException {
-        ApiResponse<ListCbxStakeTiersResponse> localVarResp = listCbxStakeTiersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Staking tiers — what locking tokens buys.
-     * Staking pays NOTHING. It confers a lower withdrawal fee and a higher earn rate on future purchases: a discount for commitment, not a return on a holding. Staked tokens never leave the user — they stay in their balance and stay backed by the reserve — they simply become unspendable until unstaked.
-     * @return ApiResponse&lt;ListCbxStakeTiersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxStakeTiersResponse> listCbxStakeTiersWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxStakeTiersResponse> listCbxStakeTiersWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxStakeTiersValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxStakeTiersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Staking tiers — what locking tokens buys. (asynchronously)
-     * Staking pays NOTHING. It confers a lower withdrawal fee and a higher earn rate on future purchases: a discount for commitment, not a return on a holding. Staked tokens never leave the user — they stay in their balance and stay backed by the reserve — they simply become unspendable until unstaked.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxStakeTiersAsync(final ApiCallback<ListCbxStakeTiersResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxStakeTiersAsync(final ApiCallback<ListCbxStakeTiersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxStakeTiersValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCbxStakeTiersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxStakeTiersRequest {
+
+        private APIlistCbxStakeTiersRequest() {
+        }
+
+        /**
+         * Build call for listCbxStakeTiers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxStakeTiersCall(_callback);
+        }
+
+        /**
+         * Execute listCbxStakeTiers request
+         * @return ListCbxStakeTiersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxStakeTiersResponse execute() throws ApiException {
+            ApiResponse<ListCbxStakeTiersResponse> localVarResp = listCbxStakeTiersWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxStakeTiers request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxStakeTiersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxStakeTiersResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxStakeTiersWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxStakeTiers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxStakeTiersResponse> _callback) throws ApiException {
+            return listCbxStakeTiersAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCbxSubjectGrants
-     * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Staking tiers — what locking tokens buys.
+     * Staking pays NOTHING. It confers a lower withdrawal fee and a higher earn rate on future purchases: a discount for commitment, not a return on a holding. Staked tokens never leave the user — they stay in their balance and stay backed by the reserve — they simply become unspendable until unstaked.
+     * @return APIlistCbxStakeTiersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -9167,7 +11655,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxSubjectGrantsCall(String subjectId, final ApiCallback _callback) throws ApiException {
+    public APIlistCbxStakeTiersRequest listCbxStakeTiers() {
+        return new APIlistCbxStakeTiersRequest();
+    }
+    private okhttp3.Call listCbxSubjectGrantsCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -9228,86 +11719,117 @@ public class CbxApi {
 
     }
 
-    /**
-     * Live grants, soonest-expiring first.
-     * That ordering is the allocation order: a spend consumes the grant closest to lapsing, so value about to expire is used before value that will not. Grants with no expiry sort last.
-     * @param subjectId  (required)
-     * @return ListCbxSubjectGrantsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxSubjectGrantsResponse listCbxSubjectGrants(String subjectId) throws ApiException {
-        ApiResponse<ListCbxSubjectGrantsResponse> localVarResp = listCbxSubjectGrantsWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Live grants, soonest-expiring first.
-     * That ordering is the allocation order: a spend consumes the grant closest to lapsing, so value about to expire is used before value that will not. Grants with no expiry sort last.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;ListCbxSubjectGrantsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxSubjectGrantsResponse> listCbxSubjectGrantsWithHttpInfo(String subjectId) throws ApiException {
+    private ApiResponse<ListCbxSubjectGrantsResponse> listCbxSubjectGrantsWithHttpInfo(String subjectId) throws ApiException {
         okhttp3.Call localVarCall = listCbxSubjectGrantsValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<ListCbxSubjectGrantsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Live grants, soonest-expiring first. (asynchronously)
-     * That ordering is the allocation order: a spend consumes the grant closest to lapsing, so value about to expire is used before value that will not. Grants with no expiry sort last.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxSubjectGrantsAsync(String subjectId, final ApiCallback<ListCbxSubjectGrantsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxSubjectGrantsAsync(String subjectId, final ApiCallback<ListCbxSubjectGrantsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxSubjectGrantsValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<ListCbxSubjectGrantsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxSubjectGrantsRequest {
+        private final String subjectId;
+
+        private APIlistCbxSubjectGrantsRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for listCbxSubjectGrants
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxSubjectGrantsCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute listCbxSubjectGrants request
+         * @return ListCbxSubjectGrantsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxSubjectGrantsResponse execute() throws ApiException {
+            ApiResponse<ListCbxSubjectGrantsResponse> localVarResp = listCbxSubjectGrantsWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxSubjectGrants request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxSubjectGrantsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxSubjectGrantsResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxSubjectGrantsWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute listCbxSubjectGrants request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxSubjectGrantsResponse> _callback) throws ApiException {
+            return listCbxSubjectGrantsAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for listCbxSubjectLedger
+     * Live grants, soonest-expiring first.
+     * That ordering is the allocation order: a spend consumes the grant closest to lapsing, so value about to expire is used before value that will not. Grants with no expiry sort last.
      * @param subjectId  (required)
-     * @param limit  (optional, default to 50)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIlistCbxSubjectGrantsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -9320,7 +11842,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxSubjectLedgerCall(String subjectId, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistCbxSubjectGrantsRequest listCbxSubjectGrants(String subjectId) {
+        return new APIlistCbxSubjectGrantsRequest(subjectId);
+    }
+    private okhttp3.Call listCbxSubjectLedgerCall(String subjectId, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -9385,87 +11910,128 @@ public class CbxApi {
 
     }
 
-    /**
-     * A subject&#39;s CBX ledger, newest first.
-     * Append-only. The balance is the sum of these rows and there is no cached balance anywhere that could disagree with them.
-     * @param subjectId  (required)
-     * @param limit  (optional, default to 50)
-     * @return ListCbxSubjectLedgerResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxSubjectLedgerResponse listCbxSubjectLedger(String subjectId, Integer limit) throws ApiException {
-        ApiResponse<ListCbxSubjectLedgerResponse> localVarResp = listCbxSubjectLedgerWithHttpInfo(subjectId, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A subject&#39;s CBX ledger, newest first.
-     * Append-only. The balance is the sum of these rows and there is no cached balance anywhere that could disagree with them.
-     * @param subjectId  (required)
-     * @param limit  (optional, default to 50)
-     * @return ApiResponse&lt;ListCbxSubjectLedgerResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxSubjectLedgerResponse> listCbxSubjectLedgerWithHttpInfo(String subjectId, Integer limit) throws ApiException {
+    private ApiResponse<ListCbxSubjectLedgerResponse> listCbxSubjectLedgerWithHttpInfo(String subjectId, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listCbxSubjectLedgerValidateBeforeCall(subjectId, limit, null);
         Type localVarReturnType = new TypeToken<ListCbxSubjectLedgerResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A subject&#39;s CBX ledger, newest first. (asynchronously)
-     * Append-only. The balance is the sum of these rows and there is no cached balance anywhere that could disagree with them.
-     * @param subjectId  (required)
-     * @param limit  (optional, default to 50)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCbxSubjectLedgerAsync(String subjectId, Integer limit, final ApiCallback<ListCbxSubjectLedgerResponse> _callback) throws ApiException {
+    private okhttp3.Call listCbxSubjectLedgerAsync(String subjectId, Integer limit, final ApiCallback<ListCbxSubjectLedgerResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCbxSubjectLedgerValidateBeforeCall(subjectId, limit, _callback);
         Type localVarReturnType = new TypeToken<ListCbxSubjectLedgerResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCbxSubjectLedgerRequest {
+        private final String subjectId;
+        private Integer limit;
+
+        private APIlistCbxSubjectLedgerRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 50)
+         * @return APIlistCbxSubjectLedgerRequest
+         */
+        public APIlistCbxSubjectLedgerRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listCbxSubjectLedger
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxSubjectLedgerCall(subjectId, limit, _callback);
+        }
+
+        /**
+         * Execute listCbxSubjectLedger request
+         * @return ListCbxSubjectLedgerResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxSubjectLedgerResponse execute() throws ApiException {
+            ApiResponse<ListCbxSubjectLedgerResponse> localVarResp = listCbxSubjectLedgerWithHttpInfo(subjectId, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxSubjectLedger request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxSubjectLedgerResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxSubjectLedgerResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxSubjectLedgerWithHttpInfo(subjectId, limit);
+        }
+
+        /**
+         * Execute listCbxSubjectLedger request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxSubjectLedgerResponse> _callback) throws ApiException {
+            return listCbxSubjectLedgerAsync(subjectId, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listCbxWalletPaymentReview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A subject&#39;s CBX ledger, newest first.
+     * Append-only. The balance is the sum of these rows and there is no cached balance anywhere that could disagree with them.
+     * @param subjectId  (required)
+     * @return APIlistCbxSubjectLedgerRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -9478,7 +12044,10 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxWalletPaymentReviewCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCbxSubjectLedgerRequest listCbxSubjectLedger(String subjectId) {
+        return new APIlistCbxSubjectLedgerRequest(subjectId);
+    }
+    private okhttp3.Call listCbxWalletPaymentReviewCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -9533,57 +12102,114 @@ public class CbxApi {
 
     }
 
-    /**
-     * Payments held for a human — the ops queue.
-     * Every row here is money taken and goods not shipped, which is not a state to leave a buyer in without it appearing on a list. &#x60;riskLevel&#x60; and &#x60;riskExposures&#x60; are the verdict as recorded at the time, not re-derived — asking a provider again next month answers a different question than the one already decided.
-     * @return ListCbxWalletPaymentReviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCbxWalletPaymentReviewResponse listCbxWalletPaymentReview() throws ApiException {
-        ApiResponse<ListCbxWalletPaymentReviewResponse> localVarResp = listCbxWalletPaymentReviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Payments held for a human — the ops queue.
-     * Every row here is money taken and goods not shipped, which is not a state to leave a buyer in without it appearing on a list. &#x60;riskLevel&#x60; and &#x60;riskExposures&#x60; are the verdict as recorded at the time, not re-derived — asking a provider again next month answers a different question than the one already decided.
-     * @return ApiResponse&lt;ListCbxWalletPaymentReviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCbxWalletPaymentReviewResponse> listCbxWalletPaymentReviewWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCbxWalletPaymentReviewResponse> listCbxWalletPaymentReviewWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCbxWalletPaymentReviewValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCbxWalletPaymentReviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listCbxWalletPaymentReviewAsync(final ApiCallback<ListCbxWalletPaymentReviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listCbxWalletPaymentReviewValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListCbxWalletPaymentReviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistCbxWalletPaymentReviewRequest {
+
+        private APIlistCbxWalletPaymentReviewRequest() {
+        }
+
+        /**
+         * Build call for listCbxWalletPaymentReview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCbxWalletPaymentReviewCall(_callback);
+        }
+
+        /**
+         * Execute listCbxWalletPaymentReview request
+         * @return ListCbxWalletPaymentReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCbxWalletPaymentReviewResponse execute() throws ApiException {
+            ApiResponse<ListCbxWalletPaymentReviewResponse> localVarResp = listCbxWalletPaymentReviewWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCbxWalletPaymentReview request with HTTP info returned
+         * @return ApiResponse&lt;ListCbxWalletPaymentReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCbxWalletPaymentReviewResponse> executeWithHttpInfo() throws ApiException {
+            return listCbxWalletPaymentReviewWithHttpInfo();
+        }
+
+        /**
+         * Execute listCbxWalletPaymentReview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCbxWalletPaymentReviewResponse> _callback) throws ApiException {
+            return listCbxWalletPaymentReviewAsync(_callback);
+        }
+    }
+
     /**
-     * Payments held for a human — the ops queue. (asynchronously)
+     * Payments held for a human — the ops queue.
      * Every row here is money taken and goods not shipped, which is not a state to leave a buyer in without it appearing on a list. &#x60;riskLevel&#x60; and &#x60;riskExposures&#x60; are the verdict as recorded at the time, not re-derived — asking a provider again next month answers a different question than the one already decided.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistCbxWalletPaymentReviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -9596,11 +12222,7 @@ public class CbxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCbxWalletPaymentReviewAsync(final ApiCallback<ListCbxWalletPaymentReviewResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listCbxWalletPaymentReviewValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListCbxWalletPaymentReviewResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistCbxWalletPaymentReviewRequest listCbxWalletPaymentReview() {
+        return new APIlistCbxWalletPaymentReviewRequest();
     }
 }

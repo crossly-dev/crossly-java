@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,11 +27,17 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.cosm.CreateCosmDesignerChainAutoUnlockRequest;
 import net.crossly.model.cosm.CreateCosmDesignerChainAutoUnlockResponse;
+import net.crossly.model.cosm.CreateCosmDesignerChainUnlockRequest;
 import net.crossly.model.cosm.CreateCosmDesignerChainUnlockResponse;
+import net.crossly.model.cosm.CreateCosmDesignerMaterialiseConfirmRequest;
 import net.crossly.model.cosm.CreateCosmDesignerMaterialiseConfirmResponse;
+import net.crossly.model.cosm.CreateCosmDesignerMaterialiseReleaseRequest;
+import net.crossly.model.cosm.CreateCosmDesignerMaterialiseRequest;
 import net.crossly.model.cosm.CreateCosmDesignerMaterialiseResponse;
 import net.crossly.model.cosm.CreateCosmDesignerSubmitForReviewResponse;
+import net.crossly.model.cosm.CreateCosmDesignerTermRequest;
 import net.crossly.model.cosm.CreateCosmDesignerTermResponse;
 import net.crossly.model.world.CreateWorldJobShiftReleaseResponse;
 import net.crossly.model.common.Error;
@@ -97,25 +103,7 @@ public class DefaultApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createCosmDesignerChainAutoUnlock
-     * @param requestBody  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerChainAutoUnlockCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerChainAutoUnlockCall(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -130,7 +118,7 @@ public class DefaultApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestBody;
+        Object localVarPostBody = createCosmDesignerChainAutoUnlockRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/designer/chain-auto-unlock";
@@ -162,98 +150,130 @@ public class DefaultApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmDesignerChainAutoUnlockValidateBeforeCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerChainAutoUnlockValidateBeforeCall(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'requestBody' is set
-        if (requestBody == null) {
-            throw new ApiException("Missing the required parameter 'requestBody' when calling createCosmDesignerChainAutoUnlock(Async)");
+        // verify the required parameter 'createCosmDesignerChainAutoUnlockRequest' is set
+        if (createCosmDesignerChainAutoUnlockRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmDesignerChainAutoUnlockRequest' when calling createCosmDesignerChainAutoUnlock(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createCosmDesignerChainAutoUnlockCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerChainAutoUnlockCall(createCosmDesignerChainAutoUnlockRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * 
-     * Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
-     * @param requestBody  (required)
-     * @return CreateCosmDesignerChainAutoUnlockResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmDesignerChainAutoUnlockResponse createCosmDesignerChainAutoUnlock(Map<String, Object> requestBody) throws ApiException {
-        ApiResponse<CreateCosmDesignerChainAutoUnlockResponse> localVarResp = createCosmDesignerChainAutoUnlockWithHttpInfo(requestBody);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
-     * @param requestBody  (required)
-     * @return ApiResponse&lt;CreateCosmDesignerChainAutoUnlockResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmDesignerChainAutoUnlockResponse> createCosmDesignerChainAutoUnlockWithHttpInfo(Map<String, Object> requestBody) throws ApiException {
-        okhttp3.Call localVarCall = createCosmDesignerChainAutoUnlockValidateBeforeCall(requestBody, null);
+    private ApiResponse<CreateCosmDesignerChainAutoUnlockResponse> createCosmDesignerChainAutoUnlockWithHttpInfo(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmDesignerChainAutoUnlockValidateBeforeCall(createCosmDesignerChainAutoUnlockRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerChainAutoUnlockResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
-     * @param requestBody  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerChainAutoUnlockAsync(Map<String, Object> requestBody, final ApiCallback<CreateCosmDesignerChainAutoUnlockResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerChainAutoUnlockAsync(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest, final ApiCallback<CreateCosmDesignerChainAutoUnlockResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmDesignerChainAutoUnlockValidateBeforeCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerChainAutoUnlockValidateBeforeCall(createCosmDesignerChainAutoUnlockRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerChainAutoUnlockResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmDesignerChainAutoUnlockRequest {
+        private final CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest;
+
+        private APIcreateCosmDesignerChainAutoUnlockRequest(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest) {
+            this.createCosmDesignerChainAutoUnlockRequest = createCosmDesignerChainAutoUnlockRequest;
+        }
+
+        /**
+         * Build call for createCosmDesignerChainAutoUnlock
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmDesignerChainAutoUnlockCall(createCosmDesignerChainAutoUnlockRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmDesignerChainAutoUnlock request
+         * @return CreateCosmDesignerChainAutoUnlockResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmDesignerChainAutoUnlockResponse execute() throws ApiException {
+            ApiResponse<CreateCosmDesignerChainAutoUnlockResponse> localVarResp = createCosmDesignerChainAutoUnlockWithHttpInfo(createCosmDesignerChainAutoUnlockRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmDesignerChainAutoUnlock request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmDesignerChainAutoUnlockResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmDesignerChainAutoUnlockResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmDesignerChainAutoUnlockWithHttpInfo(createCosmDesignerChainAutoUnlockRequest);
+        }
+
+        /**
+         * Execute createCosmDesignerChainAutoUnlock request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmDesignerChainAutoUnlockResponse> _callback) throws ApiException {
+            return createCosmDesignerChainAutoUnlockAsync(createCosmDesignerChainAutoUnlockRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmDesignerChainUnlock
-     * @param requestBody  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
+     * @param createCosmDesignerChainAutoUnlockRequest  (required)
+     * @return APIcreateCosmDesignerChainAutoUnlockRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -266,7 +286,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmDesignerChainUnlockCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlock(CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest) {
+        return new APIcreateCosmDesignerChainAutoUnlockRequest(createCosmDesignerChainAutoUnlockRequest);
+    }
+    private okhttp3.Call createCosmDesignerChainUnlockCall(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -281,7 +304,7 @@ public class DefaultApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestBody;
+        Object localVarPostBody = createCosmDesignerChainUnlockRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/designer/chain-unlock";
@@ -313,98 +336,130 @@ public class DefaultApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmDesignerChainUnlockValidateBeforeCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerChainUnlockValidateBeforeCall(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'requestBody' is set
-        if (requestBody == null) {
-            throw new ApiException("Missing the required parameter 'requestBody' when calling createCosmDesignerChainUnlock(Async)");
+        // verify the required parameter 'createCosmDesignerChainUnlockRequest' is set
+        if (createCosmDesignerChainUnlockRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmDesignerChainUnlockRequest' when calling createCosmDesignerChainUnlock(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createCosmDesignerChainUnlockCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerChainUnlockCall(createCosmDesignerChainUnlockRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * 
-     * Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
-     * @param requestBody  (required)
-     * @return CreateCosmDesignerChainUnlockResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmDesignerChainUnlockResponse createCosmDesignerChainUnlock(Map<String, Object> requestBody) throws ApiException {
-        ApiResponse<CreateCosmDesignerChainUnlockResponse> localVarResp = createCosmDesignerChainUnlockWithHttpInfo(requestBody);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
-     * @param requestBody  (required)
-     * @return ApiResponse&lt;CreateCosmDesignerChainUnlockResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmDesignerChainUnlockResponse> createCosmDesignerChainUnlockWithHttpInfo(Map<String, Object> requestBody) throws ApiException {
-        okhttp3.Call localVarCall = createCosmDesignerChainUnlockValidateBeforeCall(requestBody, null);
+    private ApiResponse<CreateCosmDesignerChainUnlockResponse> createCosmDesignerChainUnlockWithHttpInfo(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmDesignerChainUnlockValidateBeforeCall(createCosmDesignerChainUnlockRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerChainUnlockResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
-     * @param requestBody  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerChainUnlockAsync(Map<String, Object> requestBody, final ApiCallback<CreateCosmDesignerChainUnlockResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerChainUnlockAsync(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest, final ApiCallback<CreateCosmDesignerChainUnlockResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmDesignerChainUnlockValidateBeforeCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerChainUnlockValidateBeforeCall(createCosmDesignerChainUnlockRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerChainUnlockResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmDesignerChainUnlockRequest {
+        private final CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest;
+
+        private APIcreateCosmDesignerChainUnlockRequest(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest) {
+            this.createCosmDesignerChainUnlockRequest = createCosmDesignerChainUnlockRequest;
+        }
+
+        /**
+         * Build call for createCosmDesignerChainUnlock
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmDesignerChainUnlockCall(createCosmDesignerChainUnlockRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmDesignerChainUnlock request
+         * @return CreateCosmDesignerChainUnlockResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmDesignerChainUnlockResponse execute() throws ApiException {
+            ApiResponse<CreateCosmDesignerChainUnlockResponse> localVarResp = createCosmDesignerChainUnlockWithHttpInfo(createCosmDesignerChainUnlockRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmDesignerChainUnlock request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmDesignerChainUnlockResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmDesignerChainUnlockResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmDesignerChainUnlockWithHttpInfo(createCosmDesignerChainUnlockRequest);
+        }
+
+        /**
+         * Execute createCosmDesignerChainUnlock request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmDesignerChainUnlockResponse> _callback) throws ApiException {
+            return createCosmDesignerChainUnlockAsync(createCosmDesignerChainUnlockRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmDesignerMaterialise
-     * @param requestBody  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
+     * @param createCosmDesignerChainUnlockRequest  (required)
+     * @return APIcreateCosmDesignerChainUnlockRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -417,7 +472,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmDesignerMaterialiseCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlock(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest) {
+        return new APIcreateCosmDesignerChainUnlockRequest(createCosmDesignerChainUnlockRequest);
+    }
+    private okhttp3.Call createCosmDesignerMaterialiseCall(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -432,7 +490,7 @@ public class DefaultApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestBody;
+        Object localVarPostBody = createCosmDesignerMaterialiseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/designer/materialise";
@@ -464,98 +522,130 @@ public class DefaultApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmDesignerMaterialiseValidateBeforeCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerMaterialiseValidateBeforeCall(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'requestBody' is set
-        if (requestBody == null) {
-            throw new ApiException("Missing the required parameter 'requestBody' when calling createCosmDesignerMaterialise(Async)");
+        // verify the required parameter 'createCosmDesignerMaterialiseRequest' is set
+        if (createCosmDesignerMaterialiseRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmDesignerMaterialiseRequest' when calling createCosmDesignerMaterialise(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseCall(createCosmDesignerMaterialiseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * 
-     * Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
-     * @param requestBody  (required)
-     * @return CreateCosmDesignerMaterialiseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmDesignerMaterialiseResponse createCosmDesignerMaterialise(Map<String, Object> requestBody) throws ApiException {
-        ApiResponse<CreateCosmDesignerMaterialiseResponse> localVarResp = createCosmDesignerMaterialiseWithHttpInfo(requestBody);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
-     * @param requestBody  (required)
-     * @return ApiResponse&lt;CreateCosmDesignerMaterialiseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmDesignerMaterialiseResponse> createCosmDesignerMaterialiseWithHttpInfo(Map<String, Object> requestBody) throws ApiException {
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseValidateBeforeCall(requestBody, null);
+    private ApiResponse<CreateCosmDesignerMaterialiseResponse> createCosmDesignerMaterialiseWithHttpInfo(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseValidateBeforeCall(createCosmDesignerMaterialiseRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerMaterialiseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
-     * @param requestBody  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerMaterialiseAsync(Map<String, Object> requestBody, final ApiCallback<CreateCosmDesignerMaterialiseResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerMaterialiseAsync(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest, final ApiCallback<CreateCosmDesignerMaterialiseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseValidateBeforeCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseValidateBeforeCall(createCosmDesignerMaterialiseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerMaterialiseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmDesignerMaterialiseRequest {
+        private final CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest;
+
+        private APIcreateCosmDesignerMaterialiseRequest(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest) {
+            this.createCosmDesignerMaterialiseRequest = createCosmDesignerMaterialiseRequest;
+        }
+
+        /**
+         * Build call for createCosmDesignerMaterialise
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmDesignerMaterialiseCall(createCosmDesignerMaterialiseRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialise request
+         * @return CreateCosmDesignerMaterialiseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmDesignerMaterialiseResponse execute() throws ApiException {
+            ApiResponse<CreateCosmDesignerMaterialiseResponse> localVarResp = createCosmDesignerMaterialiseWithHttpInfo(createCosmDesignerMaterialiseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialise request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmDesignerMaterialiseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmDesignerMaterialiseResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmDesignerMaterialiseWithHttpInfo(createCosmDesignerMaterialiseRequest);
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialise request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmDesignerMaterialiseResponse> _callback) throws ApiException {
+            return createCosmDesignerMaterialiseAsync(createCosmDesignerMaterialiseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmDesignerMaterialiseConfirm
-     * @param requestBody  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
+     * @param createCosmDesignerMaterialiseRequest  (required)
+     * @return APIcreateCosmDesignerMaterialiseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -568,7 +658,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmDesignerMaterialiseConfirmCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialise(CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest) {
+        return new APIcreateCosmDesignerMaterialiseRequest(createCosmDesignerMaterialiseRequest);
+    }
+    private okhttp3.Call createCosmDesignerMaterialiseConfirmCall(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -583,7 +676,7 @@ public class DefaultApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestBody;
+        Object localVarPostBody = createCosmDesignerMaterialiseConfirmRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/designer/materialise/confirm";
@@ -615,98 +708,130 @@ public class DefaultApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmDesignerMaterialiseConfirmValidateBeforeCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerMaterialiseConfirmValidateBeforeCall(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'requestBody' is set
-        if (requestBody == null) {
-            throw new ApiException("Missing the required parameter 'requestBody' when calling createCosmDesignerMaterialiseConfirm(Async)");
+        // verify the required parameter 'createCosmDesignerMaterialiseConfirmRequest' is set
+        if (createCosmDesignerMaterialiseConfirmRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmDesignerMaterialiseConfirmRequest' when calling createCosmDesignerMaterialiseConfirm(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseConfirmCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseConfirmCall(createCosmDesignerMaterialiseConfirmRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * 
-     * Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
-     * @param requestBody  (required)
-     * @return CreateCosmDesignerMaterialiseConfirmResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmDesignerMaterialiseConfirmResponse createCosmDesignerMaterialiseConfirm(Map<String, Object> requestBody) throws ApiException {
-        ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse> localVarResp = createCosmDesignerMaterialiseConfirmWithHttpInfo(requestBody);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
-     * @param requestBody  (required)
-     * @return ApiResponse&lt;CreateCosmDesignerMaterialiseConfirmResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse> createCosmDesignerMaterialiseConfirmWithHttpInfo(Map<String, Object> requestBody) throws ApiException {
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseConfirmValidateBeforeCall(requestBody, null);
+    private ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse> createCosmDesignerMaterialiseConfirmWithHttpInfo(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseConfirmValidateBeforeCall(createCosmDesignerMaterialiseConfirmRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerMaterialiseConfirmResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
-     * @param requestBody  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerMaterialiseConfirmAsync(Map<String, Object> requestBody, final ApiCallback<CreateCosmDesignerMaterialiseConfirmResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerMaterialiseConfirmAsync(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest, final ApiCallback<CreateCosmDesignerMaterialiseConfirmResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseConfirmValidateBeforeCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseConfirmValidateBeforeCall(createCosmDesignerMaterialiseConfirmRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerMaterialiseConfirmResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmDesignerMaterialiseConfirmRequest {
+        private final CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest;
+
+        private APIcreateCosmDesignerMaterialiseConfirmRequest(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest) {
+            this.createCosmDesignerMaterialiseConfirmRequest = createCosmDesignerMaterialiseConfirmRequest;
+        }
+
+        /**
+         * Build call for createCosmDesignerMaterialiseConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmDesignerMaterialiseConfirmCall(createCosmDesignerMaterialiseConfirmRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialiseConfirm request
+         * @return CreateCosmDesignerMaterialiseConfirmResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmDesignerMaterialiseConfirmResponse execute() throws ApiException {
+            ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse> localVarResp = createCosmDesignerMaterialiseConfirmWithHttpInfo(createCosmDesignerMaterialiseConfirmRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialiseConfirm request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmDesignerMaterialiseConfirmResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmDesignerMaterialiseConfirmWithHttpInfo(createCosmDesignerMaterialiseConfirmRequest);
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialiseConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmDesignerMaterialiseConfirmResponse> _callback) throws ApiException {
+            return createCosmDesignerMaterialiseConfirmAsync(createCosmDesignerMaterialiseConfirmRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmDesignerMaterialiseRelease
-     * @param requestBody  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
+     * @param createCosmDesignerMaterialiseConfirmRequest  (required)
+     * @return APIcreateCosmDesignerMaterialiseConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -719,7 +844,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmDesignerMaterialiseReleaseCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirm(CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest) {
+        return new APIcreateCosmDesignerMaterialiseConfirmRequest(createCosmDesignerMaterialiseConfirmRequest);
+    }
+    private okhttp3.Call createCosmDesignerMaterialiseReleaseCall(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -734,7 +862,7 @@ public class DefaultApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestBody;
+        Object localVarPostBody = createCosmDesignerMaterialiseReleaseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/designer/materialise/release";
@@ -766,98 +894,130 @@ public class DefaultApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmDesignerMaterialiseReleaseValidateBeforeCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerMaterialiseReleaseValidateBeforeCall(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'requestBody' is set
-        if (requestBody == null) {
-            throw new ApiException("Missing the required parameter 'requestBody' when calling createCosmDesignerMaterialiseRelease(Async)");
+        // verify the required parameter 'createCosmDesignerMaterialiseReleaseRequest' is set
+        if (createCosmDesignerMaterialiseReleaseRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmDesignerMaterialiseReleaseRequest' when calling createCosmDesignerMaterialiseRelease(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseReleaseCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseReleaseCall(createCosmDesignerMaterialiseReleaseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * 
-     * Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
-     * @param requestBody  (required)
-     * @return CreateWorldJobShiftReleaseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldJobShiftReleaseResponse createCosmDesignerMaterialiseRelease(Map<String, Object> requestBody) throws ApiException {
-        ApiResponse<CreateWorldJobShiftReleaseResponse> localVarResp = createCosmDesignerMaterialiseReleaseWithHttpInfo(requestBody);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
-     * @param requestBody  (required)
-     * @return ApiResponse&lt;CreateWorldJobShiftReleaseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldJobShiftReleaseResponse> createCosmDesignerMaterialiseReleaseWithHttpInfo(Map<String, Object> requestBody) throws ApiException {
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseReleaseValidateBeforeCall(requestBody, null);
+    private ApiResponse<CreateWorldJobShiftReleaseResponse> createCosmDesignerMaterialiseReleaseWithHttpInfo(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseReleaseValidateBeforeCall(createCosmDesignerMaterialiseReleaseRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldJobShiftReleaseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
-     * @param requestBody  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerMaterialiseReleaseAsync(Map<String, Object> requestBody, final ApiCallback<CreateWorldJobShiftReleaseResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerMaterialiseReleaseAsync(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest, final ApiCallback<CreateWorldJobShiftReleaseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmDesignerMaterialiseReleaseValidateBeforeCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerMaterialiseReleaseValidateBeforeCall(createCosmDesignerMaterialiseReleaseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldJobShiftReleaseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmDesignerMaterialiseReleaseRequest {
+        private final CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest;
+
+        private APIcreateCosmDesignerMaterialiseReleaseRequest(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest) {
+            this.createCosmDesignerMaterialiseReleaseRequest = createCosmDesignerMaterialiseReleaseRequest;
+        }
+
+        /**
+         * Build call for createCosmDesignerMaterialiseRelease
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmDesignerMaterialiseReleaseCall(createCosmDesignerMaterialiseReleaseRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialiseRelease request
+         * @return CreateWorldJobShiftReleaseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldJobShiftReleaseResponse execute() throws ApiException {
+            ApiResponse<CreateWorldJobShiftReleaseResponse> localVarResp = createCosmDesignerMaterialiseReleaseWithHttpInfo(createCosmDesignerMaterialiseReleaseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialiseRelease request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldJobShiftReleaseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldJobShiftReleaseResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmDesignerMaterialiseReleaseWithHttpInfo(createCosmDesignerMaterialiseReleaseRequest);
+        }
+
+        /**
+         * Execute createCosmDesignerMaterialiseRelease request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldJobShiftReleaseResponse> _callback) throws ApiException {
+            return createCosmDesignerMaterialiseReleaseAsync(createCosmDesignerMaterialiseReleaseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmDesignerSubmitForReview
-     * @param requestBody  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
+     * @param createCosmDesignerMaterialiseReleaseRequest  (required)
+     * @return APIcreateCosmDesignerMaterialiseReleaseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -870,7 +1030,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmDesignerSubmitForReviewCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseRelease(CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest) {
+        return new APIcreateCosmDesignerMaterialiseReleaseRequest(createCosmDesignerMaterialiseReleaseRequest);
+    }
+    private okhttp3.Call createCosmDesignerSubmitForReviewCall(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -885,7 +1048,7 @@ public class DefaultApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestBody;
+        Object localVarPostBody = createCosmDesignerChainUnlockRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/designer/submit-for-review";
@@ -917,98 +1080,130 @@ public class DefaultApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmDesignerSubmitForReviewValidateBeforeCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerSubmitForReviewValidateBeforeCall(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'requestBody' is set
-        if (requestBody == null) {
-            throw new ApiException("Missing the required parameter 'requestBody' when calling createCosmDesignerSubmitForReview(Async)");
+        // verify the required parameter 'createCosmDesignerChainUnlockRequest' is set
+        if (createCosmDesignerChainUnlockRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmDesignerChainUnlockRequest' when calling createCosmDesignerSubmitForReview(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createCosmDesignerSubmitForReviewCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerSubmitForReviewCall(createCosmDesignerChainUnlockRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * 
-     * Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
-     * @param requestBody  (required)
-     * @return CreateCosmDesignerSubmitForReviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmDesignerSubmitForReviewResponse createCosmDesignerSubmitForReview(Map<String, Object> requestBody) throws ApiException {
-        ApiResponse<CreateCosmDesignerSubmitForReviewResponse> localVarResp = createCosmDesignerSubmitForReviewWithHttpInfo(requestBody);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
-     * @param requestBody  (required)
-     * @return ApiResponse&lt;CreateCosmDesignerSubmitForReviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmDesignerSubmitForReviewResponse> createCosmDesignerSubmitForReviewWithHttpInfo(Map<String, Object> requestBody) throws ApiException {
-        okhttp3.Call localVarCall = createCosmDesignerSubmitForReviewValidateBeforeCall(requestBody, null);
+    private ApiResponse<CreateCosmDesignerSubmitForReviewResponse> createCosmDesignerSubmitForReviewWithHttpInfo(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmDesignerSubmitForReviewValidateBeforeCall(createCosmDesignerChainUnlockRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerSubmitForReviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
-     * @param requestBody  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerSubmitForReviewAsync(Map<String, Object> requestBody, final ApiCallback<CreateCosmDesignerSubmitForReviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerSubmitForReviewAsync(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest, final ApiCallback<CreateCosmDesignerSubmitForReviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmDesignerSubmitForReviewValidateBeforeCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerSubmitForReviewValidateBeforeCall(createCosmDesignerChainUnlockRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerSubmitForReviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmDesignerSubmitForReviewRequest {
+        private final CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest;
+
+        private APIcreateCosmDesignerSubmitForReviewRequest(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest) {
+            this.createCosmDesignerChainUnlockRequest = createCosmDesignerChainUnlockRequest;
+        }
+
+        /**
+         * Build call for createCosmDesignerSubmitForReview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmDesignerSubmitForReviewCall(createCosmDesignerChainUnlockRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmDesignerSubmitForReview request
+         * @return CreateCosmDesignerSubmitForReviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmDesignerSubmitForReviewResponse execute() throws ApiException {
+            ApiResponse<CreateCosmDesignerSubmitForReviewResponse> localVarResp = createCosmDesignerSubmitForReviewWithHttpInfo(createCosmDesignerChainUnlockRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmDesignerSubmitForReview request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmDesignerSubmitForReviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmDesignerSubmitForReviewResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmDesignerSubmitForReviewWithHttpInfo(createCosmDesignerChainUnlockRequest);
+        }
+
+        /**
+         * Execute createCosmDesignerSubmitForReview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmDesignerSubmitForReviewResponse> _callback) throws ApiException {
+            return createCosmDesignerSubmitForReviewAsync(createCosmDesignerChainUnlockRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmDesignerTerm
-     * @param requestBody  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
+     * @param createCosmDesignerChainUnlockRequest  (required)
+     * @return APIcreateCosmDesignerSubmitForReviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1021,7 +1216,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmDesignerTermCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmDesignerSubmitForReviewRequest createCosmDesignerSubmitForReview(CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest) {
+        return new APIcreateCosmDesignerSubmitForReviewRequest(createCosmDesignerChainUnlockRequest);
+    }
+    private okhttp3.Call createCosmDesignerTermCall(CreateCosmDesignerTermRequest createCosmDesignerTermRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1036,7 +1234,7 @@ public class DefaultApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestBody;
+        Object localVarPostBody = createCosmDesignerTermRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/designer/terms";
@@ -1068,98 +1266,130 @@ public class DefaultApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmDesignerTermValidateBeforeCall(Map<String, Object> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerTermValidateBeforeCall(CreateCosmDesignerTermRequest createCosmDesignerTermRequest, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'requestBody' is set
-        if (requestBody == null) {
-            throw new ApiException("Missing the required parameter 'requestBody' when calling createCosmDesignerTerm(Async)");
+        // verify the required parameter 'createCosmDesignerTermRequest' is set
+        if (createCosmDesignerTermRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmDesignerTermRequest' when calling createCosmDesignerTerm(Async)");
         }
         
 
-        okhttp3.Call localVarCall = createCosmDesignerTermCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerTermCall(createCosmDesignerTermRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * 
-     * Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
-     * @param requestBody  (required)
-     * @return CreateCosmDesignerTermResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmDesignerTermResponse createCosmDesignerTerm(Map<String, Object> requestBody) throws ApiException {
-        ApiResponse<CreateCosmDesignerTermResponse> localVarResp = createCosmDesignerTermWithHttpInfo(requestBody);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
-     * @param requestBody  (required)
-     * @return ApiResponse&lt;CreateCosmDesignerTermResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmDesignerTermResponse> createCosmDesignerTermWithHttpInfo(Map<String, Object> requestBody) throws ApiException {
-        okhttp3.Call localVarCall = createCosmDesignerTermValidateBeforeCall(requestBody, null);
+    private ApiResponse<CreateCosmDesignerTermResponse> createCosmDesignerTermWithHttpInfo(CreateCosmDesignerTermRequest createCosmDesignerTermRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmDesignerTermValidateBeforeCall(createCosmDesignerTermRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerTermResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
-     * @param requestBody  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmDesignerTermAsync(Map<String, Object> requestBody, final ApiCallback<CreateCosmDesignerTermResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmDesignerTermAsync(CreateCosmDesignerTermRequest createCosmDesignerTermRequest, final ApiCallback<CreateCosmDesignerTermResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmDesignerTermValidateBeforeCall(requestBody, _callback);
+        okhttp3.Call localVarCall = createCosmDesignerTermValidateBeforeCall(createCosmDesignerTermRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmDesignerTermResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmDesignerTermRequest {
+        private final CreateCosmDesignerTermRequest createCosmDesignerTermRequest;
+
+        private APIcreateCosmDesignerTermRequest(CreateCosmDesignerTermRequest createCosmDesignerTermRequest) {
+            this.createCosmDesignerTermRequest = createCosmDesignerTermRequest;
+        }
+
+        /**
+         * Build call for createCosmDesignerTerm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmDesignerTermCall(createCosmDesignerTermRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmDesignerTerm request
+         * @return CreateCosmDesignerTermResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmDesignerTermResponse execute() throws ApiException {
+            ApiResponse<CreateCosmDesignerTermResponse> localVarResp = createCosmDesignerTermWithHttpInfo(createCosmDesignerTermRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmDesignerTerm request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmDesignerTermResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmDesignerTermResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmDesignerTermWithHttpInfo(createCosmDesignerTermRequest);
+        }
+
+        /**
+         * Execute createCosmDesignerTerm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmDesignerTermResponse> _callback) throws ApiException {
+            return createCosmDesignerTermAsync(createCosmDesignerTermRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmDesignerCopyState
-     * @param ownershipId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
+     * @param createCosmDesignerTermRequest  (required)
+     * @return APIcreateCosmDesignerTermRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1172,7 +1402,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmDesignerCopyStateCall(UUID ownershipId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmDesignerTermRequest createCosmDesignerTerm(CreateCosmDesignerTermRequest createCosmDesignerTermRequest) {
+        return new APIcreateCosmDesignerTermRequest(createCosmDesignerTermRequest);
+    }
+    private okhttp3.Call getCosmDesignerCopyStateCall(UUID ownershipId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1236,85 +1469,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * Where a copy currently is: held (in-world, wearable, listable for COSM), minting (locked while a mint is in flight) or materialised (an NFT in the holder wallet). A copy is in exactly one of these, never two.
-     * @param ownershipId  (required)
-     * @return GetCosmDesignerCopyStateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmDesignerCopyStateResponse getCosmDesignerCopyState(UUID ownershipId) throws ApiException {
-        ApiResponse<GetCosmDesignerCopyStateResponse> localVarResp = getCosmDesignerCopyStateWithHttpInfo(ownershipId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * Where a copy currently is: held (in-world, wearable, listable for COSM), minting (locked while a mint is in flight) or materialised (an NFT in the holder wallet). A copy is in exactly one of these, never two.
-     * @param ownershipId  (required)
-     * @return ApiResponse&lt;GetCosmDesignerCopyStateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmDesignerCopyStateResponse> getCosmDesignerCopyStateWithHttpInfo(UUID ownershipId) throws ApiException {
+    private ApiResponse<GetCosmDesignerCopyStateResponse> getCosmDesignerCopyStateWithHttpInfo(UUID ownershipId) throws ApiException {
         okhttp3.Call localVarCall = getCosmDesignerCopyStateValidateBeforeCall(ownershipId, null);
         Type localVarReturnType = new TypeToken<GetCosmDesignerCopyStateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * Where a copy currently is: held (in-world, wearable, listable for COSM), minting (locked while a mint is in flight) or materialised (an NFT in the holder wallet). A copy is in exactly one of these, never two.
-     * @param ownershipId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmDesignerCopyStateAsync(UUID ownershipId, final ApiCallback<GetCosmDesignerCopyStateResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmDesignerCopyStateAsync(UUID ownershipId, final ApiCallback<GetCosmDesignerCopyStateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCosmDesignerCopyStateValidateBeforeCall(ownershipId, _callback);
         Type localVarReturnType = new TypeToken<GetCosmDesignerCopyStateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmDesignerCopyStateRequest {
+        private final UUID ownershipId;
+
+        private APIgetCosmDesignerCopyStateRequest(UUID ownershipId) {
+            this.ownershipId = ownershipId;
+        }
+
+        /**
+         * Build call for getCosmDesignerCopyState
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmDesignerCopyStateCall(ownershipId, _callback);
+        }
+
+        /**
+         * Execute getCosmDesignerCopyState request
+         * @return GetCosmDesignerCopyStateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmDesignerCopyStateResponse execute() throws ApiException {
+            ApiResponse<GetCosmDesignerCopyStateResponse> localVarResp = getCosmDesignerCopyStateWithHttpInfo(ownershipId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmDesignerCopyState request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmDesignerCopyStateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmDesignerCopyStateResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmDesignerCopyStateWithHttpInfo(ownershipId);
+        }
+
+        /**
+         * Execute getCosmDesignerCopyState request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmDesignerCopyStateResponse> _callback) throws ApiException {
+            return getCosmDesignerCopyStateAsync(ownershipId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmDesignerEarning
-     * @param subjectId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * Where a copy currently is: held (in-world, wearable, listable for COSM), minting (locked while a mint is in flight) or materialised (an NFT in the holder wallet). A copy is in exactly one of these, never two.
+     * @param ownershipId  (required)
+     * @return APIgetCosmDesignerCopyStateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1327,7 +1592,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmDesignerEarningCall(UUID subjectId, final ApiCallback _callback) throws ApiException {
+    public APIgetCosmDesignerCopyStateRequest getCosmDesignerCopyState(UUID ownershipId) {
+        return new APIgetCosmDesignerCopyStateRequest(ownershipId);
+    }
+    private okhttp3.Call getCosmDesignerEarningCall(UUID subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1391,85 +1659,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * What a designer has earned, in both denominations. COSM royalties come from COSM-priced sales; cash earnings come from cash-priced sales and are funded by the buyer payment itself. The two are never converted into one another, and COSM is never cashed out.
-     * @param subjectId  (required)
-     * @return GetCosmDesignerEarningResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmDesignerEarningResponse getCosmDesignerEarning(UUID subjectId) throws ApiException {
-        ApiResponse<GetCosmDesignerEarningResponse> localVarResp = getCosmDesignerEarningWithHttpInfo(subjectId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * What a designer has earned, in both denominations. COSM royalties come from COSM-priced sales; cash earnings come from cash-priced sales and are funded by the buyer payment itself. The two are never converted into one another, and COSM is never cashed out.
-     * @param subjectId  (required)
-     * @return ApiResponse&lt;GetCosmDesignerEarningResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmDesignerEarningResponse> getCosmDesignerEarningWithHttpInfo(UUID subjectId) throws ApiException {
+    private ApiResponse<GetCosmDesignerEarningResponse> getCosmDesignerEarningWithHttpInfo(UUID subjectId) throws ApiException {
         okhttp3.Call localVarCall = getCosmDesignerEarningValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCosmDesignerEarningResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * What a designer has earned, in both denominations. COSM royalties come from COSM-priced sales; cash earnings come from cash-priced sales and are funded by the buyer payment itself. The two are never converted into one another, and COSM is never cashed out.
-     * @param subjectId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmDesignerEarningAsync(UUID subjectId, final ApiCallback<GetCosmDesignerEarningResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmDesignerEarningAsync(UUID subjectId, final ApiCallback<GetCosmDesignerEarningResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCosmDesignerEarningValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCosmDesignerEarningResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmDesignerEarningRequest {
+        private final UUID subjectId;
+
+        private APIgetCosmDesignerEarningRequest(UUID subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCosmDesignerEarning
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmDesignerEarningCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCosmDesignerEarning request
+         * @return GetCosmDesignerEarningResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmDesignerEarningResponse execute() throws ApiException {
+            ApiResponse<GetCosmDesignerEarningResponse> localVarResp = getCosmDesignerEarningWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmDesignerEarning request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmDesignerEarningResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmDesignerEarningResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmDesignerEarningWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCosmDesignerEarning request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmDesignerEarningResponse> _callback) throws ApiException {
+            return getCosmDesignerEarningAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmDesignerTerm
-     * @param cosmeticId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * What a designer has earned, in both denominations. COSM royalties come from COSM-priced sales; cash earnings come from cash-priced sales and are funded by the buyer payment itself. The two are never converted into one another, and COSM is never cashed out.
+     * @param subjectId  (required)
+     * @return APIgetCosmDesignerEarningRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1482,7 +1782,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmDesignerTermCall(UUID cosmeticId, final ApiCallback _callback) throws ApiException {
+    public APIgetCosmDesignerEarningRequest getCosmDesignerEarning(UUID subjectId) {
+        return new APIgetCosmDesignerEarningRequest(subjectId);
+    }
+    private okhttp3.Call getCosmDesignerTermCall(UUID cosmeticId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1546,85 +1849,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * The published terms for a design: resale, price window, secondary royalty and collaborator splits. Also reports the platform rates a designer does not control, and whether the terms are enforceable on chain — inside Crossly every rule is enforced, but a third-party marketplace honours a royalty voluntarily at best.
-     * @param cosmeticId  (required)
-     * @return GetCosmDesignerTermResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmDesignerTermResponse getCosmDesignerTerm(UUID cosmeticId) throws ApiException {
-        ApiResponse<GetCosmDesignerTermResponse> localVarResp = getCosmDesignerTermWithHttpInfo(cosmeticId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * The published terms for a design: resale, price window, secondary royalty and collaborator splits. Also reports the platform rates a designer does not control, and whether the terms are enforceable on chain — inside Crossly every rule is enforced, but a third-party marketplace honours a royalty voluntarily at best.
-     * @param cosmeticId  (required)
-     * @return ApiResponse&lt;GetCosmDesignerTermResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmDesignerTermResponse> getCosmDesignerTermWithHttpInfo(UUID cosmeticId) throws ApiException {
+    private ApiResponse<GetCosmDesignerTermResponse> getCosmDesignerTermWithHttpInfo(UUID cosmeticId) throws ApiException {
         okhttp3.Call localVarCall = getCosmDesignerTermValidateBeforeCall(cosmeticId, null);
         Type localVarReturnType = new TypeToken<GetCosmDesignerTermResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * The published terms for a design: resale, price window, secondary royalty and collaborator splits. Also reports the platform rates a designer does not control, and whether the terms are enforceable on chain — inside Crossly every rule is enforced, but a third-party marketplace honours a royalty voluntarily at best.
-     * @param cosmeticId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmDesignerTermAsync(UUID cosmeticId, final ApiCallback<GetCosmDesignerTermResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmDesignerTermAsync(UUID cosmeticId, final ApiCallback<GetCosmDesignerTermResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCosmDesignerTermValidateBeforeCall(cosmeticId, _callback);
         Type localVarReturnType = new TypeToken<GetCosmDesignerTermResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmDesignerTermRequest {
+        private final UUID cosmeticId;
+
+        private APIgetCosmDesignerTermRequest(UUID cosmeticId) {
+            this.cosmeticId = cosmeticId;
+        }
+
+        /**
+         * Build call for getCosmDesignerTerm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmDesignerTermCall(cosmeticId, _callback);
+        }
+
+        /**
+         * Execute getCosmDesignerTerm request
+         * @return GetCosmDesignerTermResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmDesignerTermResponse execute() throws ApiException {
+            ApiResponse<GetCosmDesignerTermResponse> localVarResp = getCosmDesignerTermWithHttpInfo(cosmeticId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmDesignerTerm request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmDesignerTermResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmDesignerTermResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmDesignerTermWithHttpInfo(cosmeticId);
+        }
+
+        /**
+         * Execute getCosmDesignerTerm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmDesignerTermResponse> _callback) throws ApiException {
+            return getCosmDesignerTermAsync(cosmeticId, _callback);
+        }
+    }
+
     /**
-     * Build call for getListingVariationGroup
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * The published terms for a design: resale, price window, secondary royalty and collaborator splits. Also reports the platform rates a designer does not control, and whether the terms are enforceable on chain — inside Crossly every rule is enforced, but a third-party marketplace honours a royalty voluntarily at best.
+     * @param cosmeticId  (required)
+     * @return APIgetCosmDesignerTermRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1637,7 +1972,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getListingVariationGroupCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetCosmDesignerTermRequest getCosmDesignerTerm(UUID cosmeticId) {
+        return new APIgetCosmDesignerTermRequest(cosmeticId);
+    }
+    private okhttp3.Call getListingVariationGroupCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1698,84 +2036,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return GetListingVariationGroupResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetListingVariationGroupResponse getListingVariationGroup(String id) throws ApiException {
-        ApiResponse<GetListingVariationGroupResponse> localVarResp = getListingVariationGroupWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetListingVariationGroupResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetListingVariationGroupResponse> getListingVariationGroupWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetListingVariationGroupResponse> getListingVariationGroupWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getListingVariationGroupValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetListingVariationGroupResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getListingVariationGroupAsync(String id, final ApiCallback<GetListingVariationGroupResponse> _callback) throws ApiException {
+    private okhttp3.Call getListingVariationGroupAsync(String id, final ApiCallback<GetListingVariationGroupResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getListingVariationGroupValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetListingVariationGroupResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetListingVariationGroupRequest {
+        private final String id;
+
+        private APIgetListingVariationGroupRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getListingVariationGroup
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getListingVariationGroupCall(id, _callback);
+        }
+
+        /**
+         * Execute getListingVariationGroup request
+         * @return GetListingVariationGroupResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetListingVariationGroupResponse execute() throws ApiException {
+            ApiResponse<GetListingVariationGroupResponse> localVarResp = getListingVariationGroupWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getListingVariationGroup request with HTTP info returned
+         * @return ApiResponse&lt;GetListingVariationGroupResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetListingVariationGroupResponse> executeWithHttpInfo() throws ApiException {
+            return getListingVariationGroupWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getListingVariationGroup request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetListingVariationGroupResponse> _callback) throws ApiException {
+            return getListingVariationGroupAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getMarketMetalSpotHistory
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @param id  (required)
+     * @return APIgetListingVariationGroupRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1788,7 +2159,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMarketMetalSpotHistoryCall(final ApiCallback _callback) throws ApiException {
+    public APIgetListingVariationGroupRequest getListingVariationGroup(String id) {
+        return new APIgetListingVariationGroupRequest(id);
+    }
+    private okhttp3.Call getMarketMetalSpotHistoryCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1843,82 +2217,114 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @return GetMarketMetalSpotHistoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMarketMetalSpotHistoryResponse getMarketMetalSpotHistory() throws ApiException {
-        ApiResponse<GetMarketMetalSpotHistoryResponse> localVarResp = getMarketMetalSpotHistoryWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @return ApiResponse&lt;GetMarketMetalSpotHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMarketMetalSpotHistoryResponse> getMarketMetalSpotHistoryWithHttpInfo() throws ApiException {
+    private ApiResponse<GetMarketMetalSpotHistoryResponse> getMarketMetalSpotHistoryWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getMarketMetalSpotHistoryValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetMarketMetalSpotHistoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMarketMetalSpotHistoryAsync(final ApiCallback<GetMarketMetalSpotHistoryResponse> _callback) throws ApiException {
+    private okhttp3.Call getMarketMetalSpotHistoryAsync(final ApiCallback<GetMarketMetalSpotHistoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMarketMetalSpotHistoryValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetMarketMetalSpotHistoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMarketMetalSpotHistoryRequest {
+
+        private APIgetMarketMetalSpotHistoryRequest() {
+        }
+
+        /**
+         * Build call for getMarketMetalSpotHistory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMarketMetalSpotHistoryCall(_callback);
+        }
+
+        /**
+         * Execute getMarketMetalSpotHistory request
+         * @return GetMarketMetalSpotHistoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMarketMetalSpotHistoryResponse execute() throws ApiException {
+            ApiResponse<GetMarketMetalSpotHistoryResponse> localVarResp = getMarketMetalSpotHistoryWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMarketMetalSpotHistory request with HTTP info returned
+         * @return ApiResponse&lt;GetMarketMetalSpotHistoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMarketMetalSpotHistoryResponse> executeWithHttpInfo() throws ApiException {
+            return getMarketMetalSpotHistoryWithHttpInfo();
+        }
+
+        /**
+         * Execute getMarketMetalSpotHistory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMarketMetalSpotHistoryResponse> _callback) throws ApiException {
+            return getMarketMetalSpotHistoryAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getMarketProduct
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @return APIgetMarketMetalSpotHistoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1931,7 +2337,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMarketProductCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetMarketMetalSpotHistoryRequest getMarketMetalSpotHistory() {
+        return new APIgetMarketMetalSpotHistoryRequest();
+    }
+    private okhttp3.Call getMarketProductCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1992,85 +2401,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return GetMarketProductResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMarketProductResponse getMarketProduct(String id) throws ApiException {
-        ApiResponse<GetMarketProductResponse> localVarResp = getMarketProductWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetMarketProductResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMarketProductResponse> getMarketProductWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetMarketProductResponse> getMarketProductWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getMarketProductValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetMarketProductResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMarketProductAsync(String id, final ApiCallback<GetMarketProductResponse> _callback) throws ApiException {
+    private okhttp3.Call getMarketProductAsync(String id, final ApiCallback<GetMarketProductResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMarketProductValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetMarketProductResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMarketProductRequest {
+        private final String id;
+
+        private APIgetMarketProductRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getMarketProduct
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMarketProductCall(id, _callback);
+        }
+
+        /**
+         * Execute getMarketProduct request
+         * @return GetMarketProductResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMarketProductResponse execute() throws ApiException {
+            ApiResponse<GetMarketProductResponse> localVarResp = getMarketProductWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMarketProduct request with HTTP info returned
+         * @return ApiResponse&lt;GetMarketProductResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMarketProductResponse> executeWithHttpInfo() throws ApiException {
+            return getMarketProductWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getMarketProduct request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMarketProductResponse> _callback) throws ApiException {
+            return getMarketProductAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getMarketProductRelated
+     * 
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetMarketProductRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2083,7 +2524,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMarketProductRelatedCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetMarketProductRequest getMarketProduct(String id) {
+        return new APIgetMarketProductRequest(id);
+    }
+    private okhttp3.Call getMarketProductRelatedCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2144,84 +2588,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return GetMarketProductRelatedResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMarketProductRelatedResponse getMarketProductRelated(String id) throws ApiException {
-        ApiResponse<GetMarketProductRelatedResponse> localVarResp = getMarketProductRelatedWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetMarketProductRelatedResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMarketProductRelatedResponse> getMarketProductRelatedWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetMarketProductRelatedResponse> getMarketProductRelatedWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getMarketProductRelatedValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetMarketProductRelatedResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMarketProductRelatedAsync(String id, final ApiCallback<GetMarketProductRelatedResponse> _callback) throws ApiException {
+    private okhttp3.Call getMarketProductRelatedAsync(String id, final ApiCallback<GetMarketProductRelatedResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMarketProductRelatedValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetMarketProductRelatedResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMarketProductRelatedRequest {
+        private final String id;
+
+        private APIgetMarketProductRelatedRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getMarketProductRelated
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMarketProductRelatedCall(id, _callback);
+        }
+
+        /**
+         * Execute getMarketProductRelated request
+         * @return GetMarketProductRelatedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMarketProductRelatedResponse execute() throws ApiException {
+            ApiResponse<GetMarketProductRelatedResponse> localVarResp = getMarketProductRelatedWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMarketProductRelated request with HTTP info returned
+         * @return ApiResponse&lt;GetMarketProductRelatedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMarketProductRelatedResponse> executeWithHttpInfo() throws ApiException {
+            return getMarketProductRelatedWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getMarketProductRelated request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMarketProductRelatedResponse> _callback) throws ApiException {
+            return getMarketProductRelatedAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getMarketScrapQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @param id  (required)
+     * @return APIgetMarketProductRelatedRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2234,7 +2711,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMarketScrapQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIgetMarketProductRelatedRequest getMarketProductRelated(String id) {
+        return new APIgetMarketProductRelatedRequest(id);
+    }
+    private okhttp3.Call getMarketScrapQuoteCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2289,82 +2769,114 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @return GetMarketScrapQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMarketScrapQuoteResponse getMarketScrapQuote() throws ApiException {
-        ApiResponse<GetMarketScrapQuoteResponse> localVarResp = getMarketScrapQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @return ApiResponse&lt;GetMarketScrapQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMarketScrapQuoteResponse> getMarketScrapQuoteWithHttpInfo() throws ApiException {
+    private ApiResponse<GetMarketScrapQuoteResponse> getMarketScrapQuoteWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getMarketScrapQuoteValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetMarketScrapQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMarketScrapQuoteAsync(final ApiCallback<GetMarketScrapQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call getMarketScrapQuoteAsync(final ApiCallback<GetMarketScrapQuoteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMarketScrapQuoteValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetMarketScrapQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMarketScrapQuoteRequest {
+
+        private APIgetMarketScrapQuoteRequest() {
+        }
+
+        /**
+         * Build call for getMarketScrapQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMarketScrapQuoteCall(_callback);
+        }
+
+        /**
+         * Execute getMarketScrapQuote request
+         * @return GetMarketScrapQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMarketScrapQuoteResponse execute() throws ApiException {
+            ApiResponse<GetMarketScrapQuoteResponse> localVarResp = getMarketScrapQuoteWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMarketScrapQuote request with HTTP info returned
+         * @return ApiResponse&lt;GetMarketScrapQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMarketScrapQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return getMarketScrapQuoteWithHttpInfo();
+        }
+
+        /**
+         * Execute getMarketScrapQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMarketScrapQuoteResponse> _callback) throws ApiException {
+            return getMarketScrapQuoteAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getMarketVariantBook
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @return APIgetMarketScrapQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2377,7 +2889,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMarketVariantBookCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetMarketScrapQuoteRequest getMarketScrapQuote() {
+        return new APIgetMarketScrapQuoteRequest();
+    }
+    private okhttp3.Call getMarketVariantBookCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2438,85 +2953,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return GetMarketVariantBookResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMarketVariantBookResponse getMarketVariantBook(String id) throws ApiException {
-        ApiResponse<GetMarketVariantBookResponse> localVarResp = getMarketVariantBookWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetMarketVariantBookResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMarketVariantBookResponse> getMarketVariantBookWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetMarketVariantBookResponse> getMarketVariantBookWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getMarketVariantBookValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetMarketVariantBookResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMarketVariantBookAsync(String id, final ApiCallback<GetMarketVariantBookResponse> _callback) throws ApiException {
+    private okhttp3.Call getMarketVariantBookAsync(String id, final ApiCallback<GetMarketVariantBookResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMarketVariantBookValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetMarketVariantBookResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMarketVariantBookRequest {
+        private final String id;
+
+        private APIgetMarketVariantBookRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getMarketVariantBook
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMarketVariantBookCall(id, _callback);
+        }
+
+        /**
+         * Execute getMarketVariantBook request
+         * @return GetMarketVariantBookResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMarketVariantBookResponse execute() throws ApiException {
+            ApiResponse<GetMarketVariantBookResponse> localVarResp = getMarketVariantBookWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMarketVariantBook request with HTTP info returned
+         * @return ApiResponse&lt;GetMarketVariantBookResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMarketVariantBookResponse> executeWithHttpInfo() throws ApiException {
+            return getMarketVariantBookWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getMarketVariantBook request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMarketVariantBookResponse> _callback) throws ApiException {
+            return getMarketVariantBookAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getVariationGroup
+     * 
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetMarketVariantBookRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2529,7 +3076,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getVariationGroupCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetMarketVariantBookRequest getMarketVariantBook(String id) {
+        return new APIgetMarketVariantBookRequest(id);
+    }
+    private okhttp3.Call getVariationGroupCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2590,85 +3140,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ListVariationGroupsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListVariationGroupsItem getVariationGroup(String id) throws ApiException {
-        ApiResponse<ListVariationGroupsItem> localVarResp = getVariationGroupWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListVariationGroupsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListVariationGroupsItem> getVariationGroupWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<ListVariationGroupsItem> getVariationGroupWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getVariationGroupValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListVariationGroupsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getVariationGroupAsync(String id, final ApiCallback<ListVariationGroupsItem> _callback) throws ApiException {
+    private okhttp3.Call getVariationGroupAsync(String id, final ApiCallback<ListVariationGroupsItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getVariationGroupValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListVariationGroupsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetVariationGroupRequest {
+        private final String id;
+
+        private APIgetVariationGroupRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getVariationGroup
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getVariationGroupCall(id, _callback);
+        }
+
+        /**
+         * Execute getVariationGroup request
+         * @return ListVariationGroupsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListVariationGroupsItem execute() throws ApiException {
+            ApiResponse<ListVariationGroupsItem> localVarResp = getVariationGroupWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getVariationGroup request with HTTP info returned
+         * @return ApiResponse&lt;ListVariationGroupsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListVariationGroupsItem> executeWithHttpInfo() throws ApiException {
+            return getVariationGroupWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getVariationGroup request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListVariationGroupsItem> _callback) throws ApiException {
+            return getVariationGroupAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getVariationGroupPublishPlan
+     * 
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetVariationGroupRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2681,7 +3263,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getVariationGroupPublishPlanCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetVariationGroupRequest getVariationGroup(String id) {
+        return new APIgetVariationGroupRequest(id);
+    }
+    private okhttp3.Call getVariationGroupPublishPlanCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2742,84 +3327,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return GetVariationGroupPublishPlanResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetVariationGroupPublishPlanResponse getVariationGroupPublishPlan(String id) throws ApiException {
-        ApiResponse<GetVariationGroupPublishPlanResponse> localVarResp = getVariationGroupPublishPlanWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetVariationGroupPublishPlanResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetVariationGroupPublishPlanResponse> getVariationGroupPublishPlanWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetVariationGroupPublishPlanResponse> getVariationGroupPublishPlanWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getVariationGroupPublishPlanValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetVariationGroupPublishPlanResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getVariationGroupPublishPlanAsync(String id, final ApiCallback<GetVariationGroupPublishPlanResponse> _callback) throws ApiException {
+    private okhttp3.Call getVariationGroupPublishPlanAsync(String id, final ApiCallback<GetVariationGroupPublishPlanResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getVariationGroupPublishPlanValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetVariationGroupPublishPlanResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetVariationGroupPublishPlanRequest {
+        private final String id;
+
+        private APIgetVariationGroupPublishPlanRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getVariationGroupPublishPlan
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getVariationGroupPublishPlanCall(id, _callback);
+        }
+
+        /**
+         * Execute getVariationGroupPublishPlan request
+         * @return GetVariationGroupPublishPlanResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetVariationGroupPublishPlanResponse execute() throws ApiException {
+            ApiResponse<GetVariationGroupPublishPlanResponse> localVarResp = getVariationGroupPublishPlanWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getVariationGroupPublishPlan request with HTTP info returned
+         * @return ApiResponse&lt;GetVariationGroupPublishPlanResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetVariationGroupPublishPlanResponse> executeWithHttpInfo() throws ApiException {
+            return getVariationGroupPublishPlanWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getVariationGroupPublishPlan request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetVariationGroupPublishPlanResponse> _callback) throws ApiException {
+            return getVariationGroupPublishPlanAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listMarketBullion
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @param id  (required)
+     * @return APIgetVariationGroupPublishPlanRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2832,7 +3450,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMarketBullionCall(final ApiCallback _callback) throws ApiException {
+    public APIgetVariationGroupPublishPlanRequest getVariationGroupPublishPlan(String id) {
+        return new APIgetVariationGroupPublishPlanRequest(id);
+    }
+    private okhttp3.Call listMarketBullionCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2887,81 +3508,114 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @return ListMarketBullionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMarketBullionResponse listMarketBullion() throws ApiException {
-        ApiResponse<ListMarketBullionResponse> localVarResp = listMarketBullionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @return ApiResponse&lt;ListMarketBullionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMarketBullionResponse> listMarketBullionWithHttpInfo() throws ApiException {
+    private ApiResponse<ListMarketBullionResponse> listMarketBullionWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listMarketBullionValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListMarketBullionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMarketBullionAsync(final ApiCallback<ListMarketBullionResponse> _callback) throws ApiException {
+    private okhttp3.Call listMarketBullionAsync(final ApiCallback<ListMarketBullionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMarketBullionValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListMarketBullionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMarketBullionRequest {
+
+        private APIlistMarketBullionRequest() {
+        }
+
+        /**
+         * Build call for listMarketBullion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketBullionCall(_callback);
+        }
+
+        /**
+         * Execute listMarketBullion request
+         * @return ListMarketBullionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketBullionResponse execute() throws ApiException {
+            ApiResponse<ListMarketBullionResponse> localVarResp = listMarketBullionWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketBullion request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketBullionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketBullionResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketBullionWithHttpInfo();
+        }
+
+        /**
+         * Execute listMarketBullion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketBullionResponse> _callback) throws ApiException {
+            return listMarketBullionAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listMarketGraders
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @return APIlistMarketBullionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2974,7 +3628,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMarketGradersCall(final ApiCallback _callback) throws ApiException {
+    public APIlistMarketBullionRequest listMarketBullion() {
+        return new APIlistMarketBullionRequest();
+    }
+    private okhttp3.Call listMarketGradersCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3029,81 +3686,114 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @return ListMarketGradersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMarketGradersResponse listMarketGraders() throws ApiException {
-        ApiResponse<ListMarketGradersResponse> localVarResp = listMarketGradersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @return ApiResponse&lt;ListMarketGradersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMarketGradersResponse> listMarketGradersWithHttpInfo() throws ApiException {
+    private ApiResponse<ListMarketGradersResponse> listMarketGradersWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listMarketGradersValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListMarketGradersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMarketGradersAsync(final ApiCallback<ListMarketGradersResponse> _callback) throws ApiException {
+    private okhttp3.Call listMarketGradersAsync(final ApiCallback<ListMarketGradersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMarketGradersValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListMarketGradersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMarketGradersRequest {
+
+        private APIlistMarketGradersRequest() {
+        }
+
+        /**
+         * Build call for listMarketGraders
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketGradersCall(_callback);
+        }
+
+        /**
+         * Execute listMarketGraders request
+         * @return ListMarketGradersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketGradersResponse execute() throws ApiException {
+            ApiResponse<ListMarketGradersResponse> localVarResp = listMarketGradersWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketGraders request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketGradersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketGradersResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketGradersWithHttpInfo();
+        }
+
+        /**
+         * Execute listMarketGraders request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketGradersResponse> _callback) throws ApiException {
+            return listMarketGradersAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listMarketMetalSpot
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @return APIlistMarketGradersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3116,7 +3806,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMarketMetalSpotCall(final ApiCallback _callback) throws ApiException {
+    public APIlistMarketGradersRequest listMarketGraders() {
+        return new APIlistMarketGradersRequest();
+    }
+    private okhttp3.Call listMarketMetalSpotCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3171,81 +3864,114 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @return ListMarketMetalSpotResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMarketMetalSpotResponse listMarketMetalSpot() throws ApiException {
-        ApiResponse<ListMarketMetalSpotResponse> localVarResp = listMarketMetalSpotWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @return ApiResponse&lt;ListMarketMetalSpotResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMarketMetalSpotResponse> listMarketMetalSpotWithHttpInfo() throws ApiException {
+    private ApiResponse<ListMarketMetalSpotResponse> listMarketMetalSpotWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listMarketMetalSpotValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListMarketMetalSpotResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMarketMetalSpotAsync(final ApiCallback<ListMarketMetalSpotResponse> _callback) throws ApiException {
+    private okhttp3.Call listMarketMetalSpotAsync(final ApiCallback<ListMarketMetalSpotResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMarketMetalSpotValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListMarketMetalSpotResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMarketMetalSpotRequest {
+
+        private APIlistMarketMetalSpotRequest() {
+        }
+
+        /**
+         * Build call for listMarketMetalSpot
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketMetalSpotCall(_callback);
+        }
+
+        /**
+         * Execute listMarketMetalSpot request
+         * @return ListMarketMetalSpotResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketMetalSpotResponse execute() throws ApiException {
+            ApiResponse<ListMarketMetalSpotResponse> localVarResp = listMarketMetalSpotWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketMetalSpot request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketMetalSpotResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketMetalSpotResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketMetalSpotWithHttpInfo();
+        }
+
+        /**
+         * Execute listMarketMetalSpot request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketMetalSpotResponse> _callback) throws ApiException {
+            return listMarketMetalSpotAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listMarketProducts
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @return APIlistMarketMetalSpotRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3258,7 +3984,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMarketProductsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistMarketMetalSpotRequest listMarketMetalSpot() {
+        return new APIlistMarketMetalSpotRequest();
+    }
+    private okhttp3.Call listMarketProductsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3313,82 +4042,114 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @return ListMarketProductsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMarketProductsResponse listMarketProducts() throws ApiException {
-        ApiResponse<ListMarketProductsResponse> localVarResp = listMarketProductsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @return ApiResponse&lt;ListMarketProductsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMarketProductsResponse> listMarketProductsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListMarketProductsResponse> listMarketProductsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listMarketProductsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListMarketProductsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMarketProductsAsync(final ApiCallback<ListMarketProductsResponse> _callback) throws ApiException {
+    private okhttp3.Call listMarketProductsAsync(final ApiCallback<ListMarketProductsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMarketProductsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListMarketProductsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMarketProductsRequest {
+
+        private APIlistMarketProductsRequest() {
+        }
+
+        /**
+         * Build call for listMarketProducts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketProductsCall(_callback);
+        }
+
+        /**
+         * Execute listMarketProducts request
+         * @return ListMarketProductsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketProductsResponse execute() throws ApiException {
+            ApiResponse<ListMarketProductsResponse> localVarResp = listMarketProductsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketProducts request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketProductsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketProductsResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketProductsWithHttpInfo();
+        }
+
+        /**
+         * Execute listMarketProducts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketProductsResponse> _callback) throws ApiException {
+            return listMarketProductsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listMarketVariantTiers
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @return APIlistMarketProductsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3401,7 +4162,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMarketVariantTiersCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistMarketProductsRequest listMarketProducts() {
+        return new APIlistMarketProductsRequest();
+    }
+    private okhttp3.Call listMarketVariantTiersCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3462,84 +4226,117 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ListMarketVariantTiersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMarketVariantTiersResponse listMarketVariantTiers(String id) throws ApiException {
-        ApiResponse<ListMarketVariantTiersResponse> localVarResp = listMarketVariantTiersWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListMarketVariantTiersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMarketVariantTiersResponse> listMarketVariantTiersWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<ListMarketVariantTiersResponse> listMarketVariantTiersWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = listMarketVariantTiersValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListMarketVariantTiersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     *  (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMarketVariantTiersAsync(String id, final ApiCallback<ListMarketVariantTiersResponse> _callback) throws ApiException {
+    private okhttp3.Call listMarketVariantTiersAsync(String id, final ApiCallback<ListMarketVariantTiersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMarketVariantTiersValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListMarketVariantTiersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMarketVariantTiersRequest {
+        private final String id;
+
+        private APIlistMarketVariantTiersRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listMarketVariantTiers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketVariantTiersCall(id, _callback);
+        }
+
+        /**
+         * Execute listMarketVariantTiers request
+         * @return ListMarketVariantTiersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketVariantTiersResponse execute() throws ApiException {
+            ApiResponse<ListMarketVariantTiersResponse> localVarResp = listMarketVariantTiersWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketVariantTiers request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketVariantTiersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketVariantTiersResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketVariantTiersWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listMarketVariantTiers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketVariantTiersResponse> _callback) throws ApiException {
+            return listMarketVariantTiersAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listVariationGroups
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * 
+     * 
+     * @param id  (required)
+     * @return APIlistMarketVariantTiersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3552,7 +4349,10 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listVariationGroupsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistMarketVariantTiersRequest listMarketVariantTiers(String id) {
+        return new APIlistMarketVariantTiersRequest(id);
+    }
+    private okhttp3.Call listVariationGroupsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3607,57 +4407,114 @@ public class DefaultApi {
 
     }
 
-    /**
-     * 
-     * 
-     * @return ListVariationGroupsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListVariationGroupsResponse listVariationGroups() throws ApiException {
-        ApiResponse<ListVariationGroupsResponse> localVarResp = listVariationGroupsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * 
-     * 
-     * @return ApiResponse&lt;ListVariationGroupsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListVariationGroupsResponse> listVariationGroupsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListVariationGroupsResponse> listVariationGroupsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listVariationGroupsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListVariationGroupsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listVariationGroupsAsync(final ApiCallback<ListVariationGroupsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listVariationGroupsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListVariationGroupsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistVariationGroupsRequest {
+
+        private APIlistVariationGroupsRequest() {
+        }
+
+        /**
+         * Build call for listVariationGroups
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listVariationGroupsCall(_callback);
+        }
+
+        /**
+         * Execute listVariationGroups request
+         * @return ListVariationGroupsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListVariationGroupsResponse execute() throws ApiException {
+            ApiResponse<ListVariationGroupsResponse> localVarResp = listVariationGroupsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listVariationGroups request with HTTP info returned
+         * @return ApiResponse&lt;ListVariationGroupsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListVariationGroupsResponse> executeWithHttpInfo() throws ApiException {
+            return listVariationGroupsWithHttpInfo();
+        }
+
+        /**
+         * Execute listVariationGroups request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListVariationGroupsResponse> _callback) throws ApiException {
+            return listVariationGroupsAsync(_callback);
+        }
+    }
+
     /**
-     *  (asynchronously)
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * 
+     * @return APIlistVariationGroupsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3670,11 +4527,7 @@ public class DefaultApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listVariationGroupsAsync(final ApiCallback<ListVariationGroupsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listVariationGroupsValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListVariationGroupsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistVariationGroupsRequest listVariationGroups() {
+        return new APIlistVariationGroupsRequest();
     }
 }

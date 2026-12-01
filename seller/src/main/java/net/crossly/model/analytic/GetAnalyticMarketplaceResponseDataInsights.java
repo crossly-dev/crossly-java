@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import net.crossly.model.analytic.GetAnalyticMarketplaceResponseDataInsightsAction;
+import net.crossly.model.analytic.GetAnalyticMarketplaceResponseDataInsightsSubject;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetAnalyticMarketplaceResponseDataInsights
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAnalyticMarketplaceResponseDataInsights {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -151,6 +152,16 @@ public class GetAnalyticMarketplaceResponseDataInsights {
     
     AVGOFFERPCTOFASK("avgOfferPctOfAsk"),
     
+    OFFERSSENT("offersSent"),
+    
+    OFFERCONVERTRATE("offerConvertRate"),
+    
+    OFFERGROSSSALES("offerGrossSales"),
+    
+    OFFERNETPROFIT("offerNetProfit"),
+    
+    OFFERDISCOUNTGIVEN("offerDiscountGiven"),
+    
     VIEWS("views"),
     
     FAVORITES("favorites"),
@@ -212,6 +223,10 @@ public class GetAnalyticMarketplaceResponseDataInsights {
   public static final String SERIALIZED_NAME_ACTION = "action";
   @SerializedName(SERIALIZED_NAME_ACTION)
   private GetAnalyticMarketplaceResponseDataInsightsAction action;
+
+  public static final String SERIALIZED_NAME_SUBJECT = "subject";
+  @SerializedName(SERIALIZED_NAME_SUBJECT)
+  private GetAnalyticMarketplaceResponseDataInsightsSubject subject;
 
   public GetAnalyticMarketplaceResponseDataInsights() { 
   }
@@ -354,6 +369,29 @@ public class GetAnalyticMarketplaceResponseDataInsights {
   }
 
 
+  public GetAnalyticMarketplaceResponseDataInsights subject(GetAnalyticMarketplaceResponseDataInsightsSubject subject) {
+    
+    this.subject = subject;
+    return this;
+  }
+
+   /**
+   * Get subject
+   * @return subject
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetAnalyticMarketplaceResponseDataInsightsSubject getSubject() {
+    return subject;
+  }
+
+
+  public void setSubject(GetAnalyticMarketplaceResponseDataInsightsSubject subject) {
+    this.subject = subject;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -368,7 +406,8 @@ public class GetAnalyticMarketplaceResponseDataInsights {
         Objects.equals(this.title, getAnalyticMarketplaceResponseDataInsights.title) &&
         Objects.equals(this.body, getAnalyticMarketplaceResponseDataInsights.body) &&
         Objects.equals(this.metricId, getAnalyticMarketplaceResponseDataInsights.metricId) &&
-        Objects.equals(this.action, getAnalyticMarketplaceResponseDataInsights.action);
+        Objects.equals(this.action, getAnalyticMarketplaceResponseDataInsights.action) &&
+        Objects.equals(this.subject, getAnalyticMarketplaceResponseDataInsights.subject);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -377,7 +416,7 @@ public class GetAnalyticMarketplaceResponseDataInsights {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, severity, title, body, metricId, action);
+    return Objects.hash(id, severity, title, body, metricId, action, subject);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -397,6 +436,7 @@ public class GetAnalyticMarketplaceResponseDataInsights {
     sb.append("    body: ").append(toIndentedString(body)).append("\n");
     sb.append("    metricId: ").append(toIndentedString(metricId)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
+    sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("}");
     return sb.toString();
   }

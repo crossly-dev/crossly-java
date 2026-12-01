@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,12 +29,13 @@ import java.util.List;
 import java.util.Map;
 import net.crossly.model.branding.CreateBrandingDropResponseDataDropConfig;
 import net.crossly.model.branding.ListBrandingDropsItemCounts;
+import net.crossly.model.branding.ListBrandingDropsItemLinkedGroupBuy;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateBrandingDropResponseDataDrop
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateBrandingDropResponseDataDrop {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -69,13 +70,13 @@ public class CreateBrandingDropResponseDataDrop {
     
     PAUSED("paused"),
     
+    OVER("over"),
+    
     HIDDEN("hidden"),
     
     ANNOUNCED("announced"),
     
-    COUNTDOWN("countdown"),
-    
-    OVER("over");
+    COUNTDOWN("countdown");
 
     private String value;
 
@@ -198,6 +199,22 @@ public class CreateBrandingDropResponseDataDrop {
   public static final String SERIALIZED_NAME_HREF = "href";
   @SerializedName(SERIALIZED_NAME_HREF)
   private String href;
+
+  public static final String SERIALIZED_NAME_LINKED_GROUP_BUY = "linkedGroupBuy";
+  @SerializedName(SERIALIZED_NAME_LINKED_GROUP_BUY)
+  private ListBrandingDropsItemLinkedGroupBuy linkedGroupBuy;
+
+  public static final String SERIALIZED_NAME_RESTOCK_LISTINGS = "restockListings";
+  @SerializedName(SERIALIZED_NAME_RESTOCK_LISTINGS)
+  private List<Map<String, Object>> restockListings = null;
+
+  public static final String SERIALIZED_NAME_RELEASE_PLATFORMS = "releasePlatforms";
+  @SerializedName(SERIALIZED_NAME_RELEASE_PLATFORMS)
+  private List<String> releasePlatforms = new ArrayList<String>();
+
+  public static final String SERIALIZED_NAME_RELEASES = "releases";
+  @SerializedName(SERIALIZED_NAME_RELEASES)
+  private List<Map<String, Object>> releases = null;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -841,6 +858,119 @@ public class CreateBrandingDropResponseDataDrop {
   }
 
 
+  public CreateBrandingDropResponseDataDrop linkedGroupBuy(ListBrandingDropsItemLinkedGroupBuy linkedGroupBuy) {
+    
+    this.linkedGroupBuy = linkedGroupBuy;
+    return this;
+  }
+
+   /**
+   * Get linkedGroupBuy
+   * @return linkedGroupBuy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public ListBrandingDropsItemLinkedGroupBuy getLinkedGroupBuy() {
+    return linkedGroupBuy;
+  }
+
+
+  public void setLinkedGroupBuy(ListBrandingDropsItemLinkedGroupBuy linkedGroupBuy) {
+    this.linkedGroupBuy = linkedGroupBuy;
+  }
+
+
+  public CreateBrandingDropResponseDataDrop restockListings(List<Map<String, Object>> restockListings) {
+    
+    this.restockListings = restockListings;
+    return this;
+  }
+
+  public CreateBrandingDropResponseDataDrop addRestockListingsItem(Map<String, Object> restockListingsItem) {
+    if (this.restockListings == null) {
+      this.restockListings = new ArrayList<Map<String, Object>>();
+    }
+    this.restockListings.add(restockListingsItem);
+    return this;
+  }
+
+   /**
+   * E5: the drop&#39;s Crossly listings with their stock now; only set by getSellerDrop.
+   * @return restockListings
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.")
+
+  public List<Map<String, Object>> getRestockListings() {
+    return restockListings;
+  }
+
+
+  public void setRestockListings(List<Map<String, Object>> restockListings) {
+    this.restockListings = restockListings;
+  }
+
+
+  public CreateBrandingDropResponseDataDrop releasePlatforms(List<String> releasePlatforms) {
+    
+    this.releasePlatforms = releasePlatforms;
+    return this;
+  }
+
+  public CreateBrandingDropResponseDataDrop addReleasePlatformsItem(String releasePlatformsItem) {
+    this.releasePlatforms.add(releasePlatformsItem);
+    return this;
+  }
+
+   /**
+   * Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
+   * @return releasePlatforms
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).")
+
+  public List<String> getReleasePlatforms() {
+    return releasePlatforms;
+  }
+
+
+  public void setReleasePlatforms(List<String> releasePlatforms) {
+    this.releasePlatforms = releasePlatforms;
+  }
+
+
+  public CreateBrandingDropResponseDataDrop releases(List<Map<String, Object>> releases) {
+    
+    this.releases = releases;
+    return this;
+  }
+
+  public CreateBrandingDropResponseDataDrop addReleasesItem(Map<String, Object> releasesItem) {
+    if (this.releases == null) {
+      this.releases = new ArrayList<Map<String, Object>>();
+    }
+    this.releases.add(releasesItem);
+    return this;
+  }
+
+   /**
+   * Drop everywhere: each marketplace&#39;s release state from the publish results; only set by getSellerDrop.
+   * @return releases
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.")
+
+  public List<Map<String, Object>> getReleases() {
+    return releases;
+  }
+
+
+  public void setReleases(List<Map<String, Object>> releases) {
+    this.releases = releases;
+  }
+
+
   public CreateBrandingDropResponseDataDrop createdAt(String createdAt) {
     
     this.createdAt = createdAt;
@@ -923,6 +1053,10 @@ public class CreateBrandingDropResponseDataDrop {
         Objects.equals(this.unitsAvailable, createBrandingDropResponseDataDrop.unitsAvailable) &&
         Objects.equals(this.currentPriceCents, createBrandingDropResponseDataDrop.currentPriceCents) &&
         Objects.equals(this.href, createBrandingDropResponseDataDrop.href) &&
+        Objects.equals(this.linkedGroupBuy, createBrandingDropResponseDataDrop.linkedGroupBuy) &&
+        Objects.equals(this.restockListings, createBrandingDropResponseDataDrop.restockListings) &&
+        Objects.equals(this.releasePlatforms, createBrandingDropResponseDataDrop.releasePlatforms) &&
+        Objects.equals(this.releases, createBrandingDropResponseDataDrop.releases) &&
         Objects.equals(this.createdAt, createBrandingDropResponseDataDrop.createdAt) &&
         Objects.equals(this.updatedAt, createBrandingDropResponseDataDrop.updatedAt);
   }
@@ -933,7 +1067,7 @@ public class CreateBrandingDropResponseDataDrop {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, coverImageUrl, storefrontId, status, phase, format, placements, announceAt, countdownAt, dropAt, endsAt, pausedAt, timezone, liveStreamId, eventId, spatialDropId, featuredStatus, partnerId, reviewNote, config, waves, counts, unitsAvailable, currentPriceCents, href, createdAt, updatedAt);
+    return Objects.hash(id, name, description, coverImageUrl, storefrontId, status, phase, format, placements, announceAt, countdownAt, dropAt, endsAt, pausedAt, timezone, liveStreamId, eventId, spatialDropId, featuredStatus, partnerId, reviewNote, config, waves, counts, unitsAvailable, currentPriceCents, href, linkedGroupBuy, restockListings, releasePlatforms, releases, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -974,6 +1108,10 @@ public class CreateBrandingDropResponseDataDrop {
     sb.append("    unitsAvailable: ").append(toIndentedString(unitsAvailable)).append("\n");
     sb.append("    currentPriceCents: ").append(toIndentedString(currentPriceCents)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
+    sb.append("    linkedGroupBuy: ").append(toIndentedString(linkedGroupBuy)).append("\n");
+    sb.append("    restockListings: ").append(toIndentedString(restockListings)).append("\n");
+    sb.append("    releasePlatforms: ").append(toIndentedString(releasePlatforms)).append("\n");
+    sb.append("    releases: ").append(toIndentedString(releases)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("}");

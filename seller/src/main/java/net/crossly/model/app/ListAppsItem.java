@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,14 +26,14 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import net.crossly.model.common.LabelUrl;
 import net.crossly.model.app.ListAppsItemCapabilities;
-import net.crossly.model.app.ListAppsItemDocsLinks;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListAppsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListAppsItem {
   public static final String SERIALIZED_NAME_CLIENT_ID = "clientId";
   @SerializedName(SERIALIZED_NAME_CLIENT_ID)
@@ -202,7 +202,7 @@ public class ListAppsItem {
 
   public static final String SERIALIZED_NAME_DOCS_LINKS = "docsLinks";
   @SerializedName(SERIALIZED_NAME_DOCS_LINKS)
-  private List<ListAppsItemDocsLinks> docsLinks = new ArrayList<ListAppsItemDocsLinks>();
+  private List<LabelUrl> docsLinks = new ArrayList<LabelUrl>();
 
   public static final String SERIALIZED_NAME_INSTALL_COUNT = "installCount";
   @SerializedName(SERIALIZED_NAME_INSTALL_COUNT)
@@ -901,13 +901,13 @@ public class ListAppsItem {
   }
 
 
-  public ListAppsItem docsLinks(List<ListAppsItemDocsLinks> docsLinks) {
+  public ListAppsItem docsLinks(List<LabelUrl> docsLinks) {
     
     this.docsLinks = docsLinks;
     return this;
   }
 
-  public ListAppsItem addDocsLinksItem(ListAppsItemDocsLinks docsLinksItem) {
+  public ListAppsItem addDocsLinksItem(LabelUrl docsLinksItem) {
     this.docsLinks.add(docsLinksItem);
     return this;
   }
@@ -919,12 +919,12 @@ public class ListAppsItem {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<ListAppsItemDocsLinks> getDocsLinks() {
+  public List<LabelUrl> getDocsLinks() {
     return docsLinks;
   }
 
 
-  public void setDocsLinks(List<ListAppsItemDocsLinks> docsLinks) {
+  public void setDocsLinks(List<LabelUrl> docsLinks) {
     this.docsLinks = docsLinks;
   }
 

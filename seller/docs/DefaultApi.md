@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 <a name="createCosmDesignerChainAutoUnlock"></a>
 # **createCosmDesignerChainAutoUnlock**
-> CreateCosmDesignerChainAutoUnlockResponse createCosmDesignerChainAutoUnlock(requestBody)
+> CreateCosmDesignerChainAutoUnlockResponse createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest).execute();
 
 
 
@@ -58,9 +58,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
-    Map<String, Object> requestBody = null; // Map<String, Object> | 
+    CreateCosmDesignerChainAutoUnlockRequest createCosmDesignerChainAutoUnlockRequest = new CreateCosmDesignerChainAutoUnlockRequest(); // CreateCosmDesignerChainAutoUnlockRequest | 
     try {
-      CreateCosmDesignerChainAutoUnlockResponse result = apiInstance.createCosmDesignerChainAutoUnlock(requestBody);
+      CreateCosmDesignerChainAutoUnlockResponse result = apiInstance.createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#createCosmDesignerChainAutoUnlock");
@@ -77,7 +78,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map&lt;String, Object&gt;**|  |
+ **createCosmDesignerChainAutoUnlockRequest** | **CreateCosmDesignerChainAutoUnlockRequest**|  |
 
 ### Return type
 
@@ -105,7 +106,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmDesignerChainUnlock"></a>
 # **createCosmDesignerChainUnlock**
-> CreateCosmDesignerChainUnlockResponse createCosmDesignerChainUnlock(requestBody)
+> CreateCosmDesignerChainUnlockResponse createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest).execute();
 
 
 
@@ -131,9 +132,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
-    Map<String, Object> requestBody = null; // Map<String, Object> | 
+    CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest = new CreateCosmDesignerChainUnlockRequest(); // CreateCosmDesignerChainUnlockRequest | 
     try {
-      CreateCosmDesignerChainUnlockResponse result = apiInstance.createCosmDesignerChainUnlock(requestBody);
+      CreateCosmDesignerChainUnlockResponse result = apiInstance.createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#createCosmDesignerChainUnlock");
@@ -150,7 +152,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map&lt;String, Object&gt;**|  |
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -178,7 +180,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmDesignerMaterialise"></a>
 # **createCosmDesignerMaterialise**
-> CreateCosmDesignerMaterialiseResponse createCosmDesignerMaterialise(requestBody)
+> CreateCosmDesignerMaterialiseResponse createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest).execute();
 
 
 
@@ -204,9 +206,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
-    Map<String, Object> requestBody = null; // Map<String, Object> | 
+    CreateCosmDesignerMaterialiseRequest createCosmDesignerMaterialiseRequest = new CreateCosmDesignerMaterialiseRequest(); // CreateCosmDesignerMaterialiseRequest | 
     try {
-      CreateCosmDesignerMaterialiseResponse result = apiInstance.createCosmDesignerMaterialise(requestBody);
+      CreateCosmDesignerMaterialiseResponse result = apiInstance.createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#createCosmDesignerMaterialise");
@@ -223,7 +226,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map&lt;String, Object&gt;**|  |
+ **createCosmDesignerMaterialiseRequest** | **CreateCosmDesignerMaterialiseRequest**|  |
 
 ### Return type
 
@@ -251,7 +254,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmDesignerMaterialiseConfirm"></a>
 # **createCosmDesignerMaterialiseConfirm**
-> CreateCosmDesignerMaterialiseConfirmResponse createCosmDesignerMaterialiseConfirm(requestBody)
+> CreateCosmDesignerMaterialiseConfirmResponse createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest).execute();
 
 
 
@@ -277,9 +280,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
-    Map<String, Object> requestBody = null; // Map<String, Object> | 
+    CreateCosmDesignerMaterialiseConfirmRequest createCosmDesignerMaterialiseConfirmRequest = new CreateCosmDesignerMaterialiseConfirmRequest(); // CreateCosmDesignerMaterialiseConfirmRequest | 
     try {
-      CreateCosmDesignerMaterialiseConfirmResponse result = apiInstance.createCosmDesignerMaterialiseConfirm(requestBody);
+      CreateCosmDesignerMaterialiseConfirmResponse result = apiInstance.createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#createCosmDesignerMaterialiseConfirm");
@@ -296,7 +300,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map&lt;String, Object&gt;**|  |
+ **createCosmDesignerMaterialiseConfirmRequest** | **CreateCosmDesignerMaterialiseConfirmRequest**|  |
 
 ### Return type
 
@@ -324,7 +328,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmDesignerMaterialiseRelease"></a>
 # **createCosmDesignerMaterialiseRelease**
-> CreateWorldJobShiftReleaseResponse createCosmDesignerMaterialiseRelease(requestBody)
+> CreateWorldJobShiftReleaseResponse createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest).execute();
 
 
 
@@ -350,9 +354,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
-    Map<String, Object> requestBody = null; // Map<String, Object> | 
+    CreateCosmDesignerMaterialiseReleaseRequest createCosmDesignerMaterialiseReleaseRequest = new CreateCosmDesignerMaterialiseReleaseRequest(); // CreateCosmDesignerMaterialiseReleaseRequest | 
     try {
-      CreateWorldJobShiftReleaseResponse result = apiInstance.createCosmDesignerMaterialiseRelease(requestBody);
+      CreateWorldJobShiftReleaseResponse result = apiInstance.createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#createCosmDesignerMaterialiseRelease");
@@ -369,7 +374,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map&lt;String, Object&gt;**|  |
+ **createCosmDesignerMaterialiseReleaseRequest** | **CreateCosmDesignerMaterialiseReleaseRequest**|  |
 
 ### Return type
 
@@ -397,7 +402,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmDesignerSubmitForReview"></a>
 # **createCosmDesignerSubmitForReview**
-> CreateCosmDesignerSubmitForReviewResponse createCosmDesignerSubmitForReview(requestBody)
+> CreateCosmDesignerSubmitForReviewResponse createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest).execute();
 
 
 
@@ -423,9 +428,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
-    Map<String, Object> requestBody = null; // Map<String, Object> | 
+    CreateCosmDesignerChainUnlockRequest createCosmDesignerChainUnlockRequest = new CreateCosmDesignerChainUnlockRequest(); // CreateCosmDesignerChainUnlockRequest | 
     try {
-      CreateCosmDesignerSubmitForReviewResponse result = apiInstance.createCosmDesignerSubmitForReview(requestBody);
+      CreateCosmDesignerSubmitForReviewResponse result = apiInstance.createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#createCosmDesignerSubmitForReview");
@@ -442,7 +448,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map&lt;String, Object&gt;**|  |
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -470,7 +476,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmDesignerTerm"></a>
 # **createCosmDesignerTerm**
-> CreateCosmDesignerTermResponse createCosmDesignerTerm(requestBody)
+> CreateCosmDesignerTermResponse createCosmDesignerTerm(createCosmDesignerTermRequest).execute();
 
 
 
@@ -496,9 +502,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
-    Map<String, Object> requestBody = null; // Map<String, Object> | 
+    CreateCosmDesignerTermRequest createCosmDesignerTermRequest = new CreateCosmDesignerTermRequest(); // CreateCosmDesignerTermRequest | 
     try {
-      CreateCosmDesignerTermResponse result = apiInstance.createCosmDesignerTerm(requestBody);
+      CreateCosmDesignerTermResponse result = apiInstance.createCosmDesignerTerm(createCosmDesignerTermRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#createCosmDesignerTerm");
@@ -515,7 +522,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **Map&lt;String, Object&gt;**|  |
+ **createCosmDesignerTermRequest** | **CreateCosmDesignerTermRequest**|  |
 
 ### Return type
 
@@ -543,7 +550,7 @@ Name | Type | Description  | Notes
 
 <a name="getCosmDesignerCopyState"></a>
 # **getCosmDesignerCopyState**
-> GetCosmDesignerCopyStateResponse getCosmDesignerCopyState(ownershipId)
+> GetCosmDesignerCopyStateResponse getCosmDesignerCopyState(ownershipId).execute();
 
 
 
@@ -571,7 +578,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     UUID ownershipId = UUID.randomUUID(); // UUID | 
     try {
-      GetCosmDesignerCopyStateResponse result = apiInstance.getCosmDesignerCopyState(ownershipId);
+      GetCosmDesignerCopyStateResponse result = apiInstance.getCosmDesignerCopyState(ownershipId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getCosmDesignerCopyState");
@@ -616,7 +624,7 @@ Name | Type | Description  | Notes
 
 <a name="getCosmDesignerEarning"></a>
 # **getCosmDesignerEarning**
-> GetCosmDesignerEarningResponse getCosmDesignerEarning(subjectId)
+> GetCosmDesignerEarningResponse getCosmDesignerEarning(subjectId).execute();
 
 
 
@@ -644,7 +652,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     UUID subjectId = UUID.randomUUID(); // UUID | 
     try {
-      GetCosmDesignerEarningResponse result = apiInstance.getCosmDesignerEarning(subjectId);
+      GetCosmDesignerEarningResponse result = apiInstance.getCosmDesignerEarning(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getCosmDesignerEarning");
@@ -689,7 +698,7 @@ Name | Type | Description  | Notes
 
 <a name="getCosmDesignerTerm"></a>
 # **getCosmDesignerTerm**
-> GetCosmDesignerTermResponse getCosmDesignerTerm(cosmeticId)
+> GetCosmDesignerTermResponse getCosmDesignerTerm(cosmeticId).execute();
 
 
 
@@ -717,7 +726,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     UUID cosmeticId = UUID.randomUUID(); // UUID | 
     try {
-      GetCosmDesignerTermResponse result = apiInstance.getCosmDesignerTerm(cosmeticId);
+      GetCosmDesignerTermResponse result = apiInstance.getCosmDesignerTerm(cosmeticId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getCosmDesignerTerm");
@@ -762,7 +772,7 @@ Name | Type | Description  | Notes
 
 <a name="getListingVariationGroup"></a>
 # **getListingVariationGroup**
-> GetListingVariationGroupResponse getListingVariationGroup(id)
+> GetListingVariationGroupResponse getListingVariationGroup(id).execute();
 
 
 
@@ -788,7 +798,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetListingVariationGroupResponse result = apiInstance.getListingVariationGroup(id);
+      GetListingVariationGroupResponse result = apiInstance.getListingVariationGroup(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getListingVariationGroup");
@@ -833,7 +844,7 @@ Name | Type | Description  | Notes
 
 <a name="getMarketMetalSpotHistory"></a>
 # **getMarketMetalSpotHistory**
-> GetMarketMetalSpotHistoryResponse getMarketMetalSpotHistory()
+> GetMarketMetalSpotHistoryResponse getMarketMetalSpotHistory().execute();
 
 
 
@@ -858,7 +869,8 @@ public class Example {
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
-      GetMarketMetalSpotHistoryResponse result = apiInstance.getMarketMetalSpotHistory();
+      GetMarketMetalSpotHistoryResponse result = apiInstance.getMarketMetalSpotHistory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getMarketMetalSpotHistory");
@@ -900,7 +912,7 @@ This endpoint does not need any parameter.
 
 <a name="getMarketProduct"></a>
 # **getMarketProduct**
-> GetMarketProductResponse getMarketProduct(id)
+> GetMarketProductResponse getMarketProduct(id).execute();
 
 
 
@@ -926,7 +938,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetMarketProductResponse result = apiInstance.getMarketProduct(id);
+      GetMarketProductResponse result = apiInstance.getMarketProduct(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getMarketProduct");
@@ -971,7 +984,7 @@ Name | Type | Description  | Notes
 
 <a name="getMarketProductRelated"></a>
 # **getMarketProductRelated**
-> GetMarketProductRelatedResponse getMarketProductRelated(id)
+> GetMarketProductRelatedResponse getMarketProductRelated(id).execute();
 
 
 
@@ -997,7 +1010,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetMarketProductRelatedResponse result = apiInstance.getMarketProductRelated(id);
+      GetMarketProductRelatedResponse result = apiInstance.getMarketProductRelated(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getMarketProductRelated");
@@ -1042,7 +1056,7 @@ Name | Type | Description  | Notes
 
 <a name="getMarketScrapQuote"></a>
 # **getMarketScrapQuote**
-> GetMarketScrapQuoteResponse getMarketScrapQuote()
+> GetMarketScrapQuoteResponse getMarketScrapQuote().execute();
 
 
 
@@ -1067,7 +1081,8 @@ public class Example {
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
-      GetMarketScrapQuoteResponse result = apiInstance.getMarketScrapQuote();
+      GetMarketScrapQuoteResponse result = apiInstance.getMarketScrapQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getMarketScrapQuote");
@@ -1109,7 +1124,7 @@ This endpoint does not need any parameter.
 
 <a name="getMarketVariantBook"></a>
 # **getMarketVariantBook**
-> GetMarketVariantBookResponse getMarketVariantBook(id)
+> GetMarketVariantBookResponse getMarketVariantBook(id).execute();
 
 
 
@@ -1135,7 +1150,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetMarketVariantBookResponse result = apiInstance.getMarketVariantBook(id);
+      GetMarketVariantBookResponse result = apiInstance.getMarketVariantBook(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getMarketVariantBook");
@@ -1180,7 +1196,7 @@ Name | Type | Description  | Notes
 
 <a name="getVariationGroup"></a>
 # **getVariationGroup**
-> ListVariationGroupsItem getVariationGroup(id)
+> ListVariationGroupsItem getVariationGroup(id).execute();
 
 
 
@@ -1206,7 +1222,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVariationGroupsItem result = apiInstance.getVariationGroup(id);
+      ListVariationGroupsItem result = apiInstance.getVariationGroup(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getVariationGroup");
@@ -1251,7 +1268,7 @@ Name | Type | Description  | Notes
 
 <a name="getVariationGroupPublishPlan"></a>
 # **getVariationGroupPublishPlan**
-> GetVariationGroupPublishPlanResponse getVariationGroupPublishPlan(id)
+> GetVariationGroupPublishPlanResponse getVariationGroupPublishPlan(id).execute();
 
 
 
@@ -1277,7 +1294,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVariationGroupPublishPlanResponse result = apiInstance.getVariationGroupPublishPlan(id);
+      GetVariationGroupPublishPlanResponse result = apiInstance.getVariationGroupPublishPlan(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#getVariationGroupPublishPlan");
@@ -1322,7 +1340,7 @@ Name | Type | Description  | Notes
 
 <a name="listMarketBullion"></a>
 # **listMarketBullion**
-> ListMarketBullionResponse listMarketBullion()
+> ListMarketBullionResponse listMarketBullion().execute();
 
 
 
@@ -1347,7 +1365,8 @@ public class Example {
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
-      ListMarketBullionResponse result = apiInstance.listMarketBullion();
+      ListMarketBullionResponse result = apiInstance.listMarketBullion()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#listMarketBullion");
@@ -1389,7 +1408,7 @@ This endpoint does not need any parameter.
 
 <a name="listMarketGraders"></a>
 # **listMarketGraders**
-> ListMarketGradersResponse listMarketGraders()
+> ListMarketGradersResponse listMarketGraders().execute();
 
 
 
@@ -1414,7 +1433,8 @@ public class Example {
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
-      ListMarketGradersResponse result = apiInstance.listMarketGraders();
+      ListMarketGradersResponse result = apiInstance.listMarketGraders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#listMarketGraders");
@@ -1456,7 +1476,7 @@ This endpoint does not need any parameter.
 
 <a name="listMarketMetalSpot"></a>
 # **listMarketMetalSpot**
-> ListMarketMetalSpotResponse listMarketMetalSpot()
+> ListMarketMetalSpotResponse listMarketMetalSpot().execute();
 
 
 
@@ -1481,7 +1501,8 @@ public class Example {
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
-      ListMarketMetalSpotResponse result = apiInstance.listMarketMetalSpot();
+      ListMarketMetalSpotResponse result = apiInstance.listMarketMetalSpot()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#listMarketMetalSpot");
@@ -1523,7 +1544,7 @@ This endpoint does not need any parameter.
 
 <a name="listMarketProducts"></a>
 # **listMarketProducts**
-> ListMarketProductsResponse listMarketProducts()
+> ListMarketProductsResponse listMarketProducts().execute();
 
 
 
@@ -1548,7 +1569,8 @@ public class Example {
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
-      ListMarketProductsResponse result = apiInstance.listMarketProducts();
+      ListMarketProductsResponse result = apiInstance.listMarketProducts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#listMarketProducts");
@@ -1590,7 +1612,7 @@ This endpoint does not need any parameter.
 
 <a name="listMarketVariantTiers"></a>
 # **listMarketVariantTiers**
-> ListMarketVariantTiersResponse listMarketVariantTiers(id)
+> ListMarketVariantTiersResponse listMarketVariantTiers(id).execute();
 
 
 
@@ -1616,7 +1638,8 @@ public class Example {
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListMarketVariantTiersResponse result = apiInstance.listMarketVariantTiers(id);
+      ListMarketVariantTiersResponse result = apiInstance.listMarketVariantTiers(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#listMarketVariantTiers");
@@ -1661,7 +1684,7 @@ Name | Type | Description  | Notes
 
 <a name="listVariationGroups"></a>
 # **listVariationGroups**
-> ListVariationGroupsResponse listVariationGroups()
+> ListVariationGroupsResponse listVariationGroups().execute();
 
 
 
@@ -1686,7 +1709,8 @@ public class Example {
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
-      ListVariationGroupsResponse result = apiInstance.listVariationGroups();
+      ListVariationGroupsResponse result = apiInstance.listVariationGroups()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DefaultApi#listVariationGroups");

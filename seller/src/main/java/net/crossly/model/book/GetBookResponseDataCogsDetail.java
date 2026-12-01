@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBookResponseDataCogsDetail
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetBookResponseDataCogsDetail {
   public static final String SERIALIZED_NAME_BEGINNING_INVENTORY_CENTS = "beginningInventoryCents";
   @SerializedName(SERIALIZED_NAME_BEGINNING_INVENTORY_CENTS)
@@ -51,6 +51,14 @@ public class GetBookResponseDataCogsDetail {
   public static final String SERIALIZED_NAME_SOLD_COGS_CENTS = "soldCogsCents";
   @SerializedName(SERIALIZED_NAME_SOLD_COGS_CENTS)
   private BigDecimal soldCogsCents;
+
+  public static final String SERIALIZED_NAME_WRITE_OFF_CENTS = "writeOffCents";
+  @SerializedName(SERIALIZED_NAME_WRITE_OFF_CENTS)
+  private BigDecimal writeOffCents;
+
+  public static final String SERIALIZED_NAME_WRITE_OFFS = "writeOffs";
+  @SerializedName(SERIALIZED_NAME_WRITE_OFFS)
+  private BigDecimal writeOffs;
 
   public static final String SERIALIZED_NAME_SOLD_WITHOUT_COST = "soldWithoutCost";
   @SerializedName(SERIALIZED_NAME_SOLD_WITHOUT_COST)
@@ -93,11 +101,11 @@ public class GetBookResponseDataCogsDetail {
   }
 
    /**
-   * Get purchasesCents
+   * Line 36: items that entered inventory in the window at their cost, plus Inventory purchases expenses.
    * @return purchasesCents
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(required = true, value = "Line 36: items that entered inventory in the window at their cost, plus Inventory purchases expenses.")
 
   public BigDecimal getPurchasesCents() {
     return purchasesCents;
@@ -178,6 +186,52 @@ public class GetBookResponseDataCogsDetail {
   }
 
 
+  public GetBookResponseDataCogsDetail writeOffCents(BigDecimal writeOffCents) {
+    
+    this.writeOffCents = writeOffCents;
+    return this;
+  }
+
+   /**
+   * Lost / written-off stock at its cost (the \&quot;Inventory written off\&quot; line 4 cost); 0 with none.
+   * @return writeOffCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Lost / written-off stock at its cost (the \"Inventory written off\" line 4 cost); 0 with none.")
+
+  public BigDecimal getWriteOffCents() {
+    return writeOffCents;
+  }
+
+
+  public void setWriteOffCents(BigDecimal writeOffCents) {
+    this.writeOffCents = writeOffCents;
+  }
+
+
+  public GetBookResponseDataCogsDetail writeOffs(BigDecimal writeOffs) {
+    
+    this.writeOffs = writeOffs;
+    return this;
+  }
+
+   /**
+   * How many write-off adjustments make it up.
+   * @return writeOffs
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "How many write-off adjustments make it up.")
+
+  public BigDecimal getWriteOffs() {
+    return writeOffs;
+  }
+
+
+  public void setWriteOffs(BigDecimal writeOffs) {
+    this.writeOffs = writeOffs;
+  }
+
+
   public GetBookResponseDataCogsDetail soldWithoutCost(BigDecimal soldWithoutCost) {
     
     this.soldWithoutCost = soldWithoutCost;
@@ -238,6 +292,8 @@ public class GetBookResponseDataCogsDetail {
         Objects.equals(this.endingInventoryCents, getBookResponseDataCogsDetail.endingInventoryCents) &&
         Objects.equals(this.derivedCogsCents, getBookResponseDataCogsDetail.derivedCogsCents) &&
         Objects.equals(this.soldCogsCents, getBookResponseDataCogsDetail.soldCogsCents) &&
+        Objects.equals(this.writeOffCents, getBookResponseDataCogsDetail.writeOffCents) &&
+        Objects.equals(this.writeOffs, getBookResponseDataCogsDetail.writeOffs) &&
         Objects.equals(this.soldWithoutCost, getBookResponseDataCogsDetail.soldWithoutCost) &&
         Objects.equals(this.snapshotCoverage, getBookResponseDataCogsDetail.snapshotCoverage);
   }
@@ -248,7 +304,7 @@ public class GetBookResponseDataCogsDetail {
 
   @Override
   public int hashCode() {
-    return Objects.hash(beginningInventoryCents, purchasesCents, endingInventoryCents, derivedCogsCents, soldCogsCents, soldWithoutCost, snapshotCoverage);
+    return Objects.hash(beginningInventoryCents, purchasesCents, endingInventoryCents, derivedCogsCents, soldCogsCents, writeOffCents, writeOffs, soldWithoutCost, snapshotCoverage);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -267,6 +323,8 @@ public class GetBookResponseDataCogsDetail {
     sb.append("    endingInventoryCents: ").append(toIndentedString(endingInventoryCents)).append("\n");
     sb.append("    derivedCogsCents: ").append(toIndentedString(derivedCogsCents)).append("\n");
     sb.append("    soldCogsCents: ").append(toIndentedString(soldCogsCents)).append("\n");
+    sb.append("    writeOffCents: ").append(toIndentedString(writeOffCents)).append("\n");
+    sb.append("    writeOffs: ").append(toIndentedString(writeOffs)).append("\n");
     sb.append("    soldWithoutCost: ").append(toIndentedString(soldWithoutCost)).append("\n");
     sb.append("    snapshotCoverage: ").append(toIndentedString(snapshotCoverage)).append("\n");
     sb.append("}");

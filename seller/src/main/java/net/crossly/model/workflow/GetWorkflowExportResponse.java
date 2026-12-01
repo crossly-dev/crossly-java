@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,8 +32,12 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetWorkflowExportResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorkflowExportResponse {
+  public static final String SERIALIZED_NAME_$_SCHEMA = "$schema";
+  @SerializedName(SERIALIZED_NAME_$_SCHEMA)
+  private String $schema;
+
   public static final String SERIALIZED_NAME_FORMAT = "format";
   @SerializedName(SERIALIZED_NAME_FORMAT)
   private String format;
@@ -72,6 +76,29 @@ public class GetWorkflowExportResponse {
 
   public GetWorkflowExportResponse() { 
   }
+
+  public GetWorkflowExportResponse $schema(String $schema) {
+    
+    this.$schema = $schema;
+    return this;
+  }
+
+   /**
+   * The published JSON Schema (workflow-v1.json), so an editor validates a downloaded file. Ignored on import.
+   * @return $schema
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "The published JSON Schema (workflow-v1.json), so an editor validates a downloaded file. Ignored on import.")
+
+  public String get$Schema() {
+    return $schema;
+  }
+
+
+  public void set$Schema(String $schema) {
+    this.$schema = $schema;
+  }
+
 
   public GetWorkflowExportResponse format(String format) {
     
@@ -299,7 +326,8 @@ public class GetWorkflowExportResponse {
       return false;
     }
     GetWorkflowExportResponse getWorkflowExportResponse = (GetWorkflowExportResponse) o;
-    return Objects.equals(this.format, getWorkflowExportResponse.format) &&
+    return Objects.equals(this.$schema, getWorkflowExportResponse.$schema) &&
+        Objects.equals(this.format, getWorkflowExportResponse.format) &&
         Objects.equals(this.exportVersion, getWorkflowExportResponse.exportVersion) &&
         Objects.equals(this.exportedAt, getWorkflowExportResponse.exportedAt) &&
         Objects.equals(this.name, getWorkflowExportResponse.name) &&
@@ -316,7 +344,7 @@ public class GetWorkflowExportResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(format, exportVersion, exportedAt, name, description, tags, templateId, graph, stripped);
+    return Objects.hash($schema, format, exportVersion, exportedAt, name, description, tags, templateId, graph, stripped);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -330,6 +358,7 @@ public class GetWorkflowExportResponse {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetWorkflowExportResponse {\n");
+    sb.append("    $schema: ").append(toIndentedString($schema)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    exportVersion: ").append(toIndentedString(exportVersion)).append("\n");
     sb.append("    exportedAt: ").append(toIndentedString(exportedAt)).append("\n");

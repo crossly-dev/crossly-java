@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,53 +23,53 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import net.crossly.model.analytic.GetAnalyticOverviewResponseDataKpisNetSales;
+import net.crossly.model.analytic.GetAnalyticOfferResponseDataKpisOffers;
 
 /**
  * GetAnalyticOverviewResponseDataKpis
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAnalyticOverviewResponseDataKpis {
   public static final String SERIALIZED_NAME_NET_SALES = "netSales";
   @SerializedName(SERIALIZED_NAME_NET_SALES)
-  private GetAnalyticOverviewResponseDataKpisNetSales netSales;
+  private GetAnalyticOfferResponseDataKpisOffers netSales;
 
   public static final String SERIALIZED_NAME_NET_PROFIT = "netProfit";
   @SerializedName(SERIALIZED_NAME_NET_PROFIT)
-  private GetAnalyticOverviewResponseDataKpisNetSales netProfit;
+  private GetAnalyticOfferResponseDataKpisOffers netProfit;
 
   public static final String SERIALIZED_NAME_UNITS_SOLD = "unitsSold";
   @SerializedName(SERIALIZED_NAME_UNITS_SOLD)
-  private GetAnalyticOverviewResponseDataKpisNetSales unitsSold;
+  private GetAnalyticOfferResponseDataKpisOffers unitsSold;
 
   public static final String SERIALIZED_NAME_ASP = "asp";
   @SerializedName(SERIALIZED_NAME_ASP)
-  private GetAnalyticOverviewResponseDataKpisNetSales asp;
+  private GetAnalyticOfferResponseDataKpisOffers asp;
 
   public static final String SERIALIZED_NAME_MARGIN_RATE = "marginRate";
   @SerializedName(SERIALIZED_NAME_MARGIN_RATE)
-  private GetAnalyticOverviewResponseDataKpisNetSales marginRate;
+  private GetAnalyticOfferResponseDataKpisOffers marginRate;
 
   public static final String SERIALIZED_NAME_SELL_THROUGH_RATE = "sellThroughRate";
   @SerializedName(SERIALIZED_NAME_SELL_THROUGH_RATE)
-  private GetAnalyticOverviewResponseDataKpisNetSales sellThroughRate;
+  private GetAnalyticOfferResponseDataKpisOffers sellThroughRate;
 
   public static final String SERIALIZED_NAME_MEDIAN_DAYS_TO_SELL = "medianDaysToSell";
   @SerializedName(SERIALIZED_NAME_MEDIAN_DAYS_TO_SELL)
-  private GetAnalyticOverviewResponseDataKpisNetSales medianDaysToSell;
+  private GetAnalyticOfferResponseDataKpisOffers medianDaysToSell;
 
   public static final String SERIALIZED_NAME_ACTIVE_LISTINGS = "activeListings";
   @SerializedName(SERIALIZED_NAME_ACTIVE_LISTINGS)
-  private GetAnalyticOverviewResponseDataKpisNetSales activeListings;
+  private GetAnalyticOfferResponseDataKpisOffers activeListings;
 
   public static final String SERIALIZED_NAME_TAKE_RATE = "takeRate";
   @SerializedName(SERIALIZED_NAME_TAKE_RATE)
-  private GetAnalyticOverviewResponseDataKpisNetSales takeRate;
+  private GetAnalyticOfferResponseDataKpisOffers takeRate;
 
   public GetAnalyticOverviewResponseDataKpis() { 
   }
 
-  public GetAnalyticOverviewResponseDataKpis netSales(GetAnalyticOverviewResponseDataKpisNetSales netSales) {
+  public GetAnalyticOverviewResponseDataKpis netSales(GetAnalyticOfferResponseDataKpisOffers netSales) {
     
     this.netSales = netSales;
     return this;
@@ -82,17 +82,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getNetSales() {
+  public GetAnalyticOfferResponseDataKpisOffers getNetSales() {
     return netSales;
   }
 
 
-  public void setNetSales(GetAnalyticOverviewResponseDataKpisNetSales netSales) {
+  public void setNetSales(GetAnalyticOfferResponseDataKpisOffers netSales) {
     this.netSales = netSales;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis netProfit(GetAnalyticOverviewResponseDataKpisNetSales netProfit) {
+  public GetAnalyticOverviewResponseDataKpis netProfit(GetAnalyticOfferResponseDataKpisOffers netProfit) {
     
     this.netProfit = netProfit;
     return this;
@@ -105,17 +105,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getNetProfit() {
+  public GetAnalyticOfferResponseDataKpisOffers getNetProfit() {
     return netProfit;
   }
 
 
-  public void setNetProfit(GetAnalyticOverviewResponseDataKpisNetSales netProfit) {
+  public void setNetProfit(GetAnalyticOfferResponseDataKpisOffers netProfit) {
     this.netProfit = netProfit;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis unitsSold(GetAnalyticOverviewResponseDataKpisNetSales unitsSold) {
+  public GetAnalyticOverviewResponseDataKpis unitsSold(GetAnalyticOfferResponseDataKpisOffers unitsSold) {
     
     this.unitsSold = unitsSold;
     return this;
@@ -128,17 +128,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getUnitsSold() {
+  public GetAnalyticOfferResponseDataKpisOffers getUnitsSold() {
     return unitsSold;
   }
 
 
-  public void setUnitsSold(GetAnalyticOverviewResponseDataKpisNetSales unitsSold) {
+  public void setUnitsSold(GetAnalyticOfferResponseDataKpisOffers unitsSold) {
     this.unitsSold = unitsSold;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis asp(GetAnalyticOverviewResponseDataKpisNetSales asp) {
+  public GetAnalyticOverviewResponseDataKpis asp(GetAnalyticOfferResponseDataKpisOffers asp) {
     
     this.asp = asp;
     return this;
@@ -151,17 +151,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getAsp() {
+  public GetAnalyticOfferResponseDataKpisOffers getAsp() {
     return asp;
   }
 
 
-  public void setAsp(GetAnalyticOverviewResponseDataKpisNetSales asp) {
+  public void setAsp(GetAnalyticOfferResponseDataKpisOffers asp) {
     this.asp = asp;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis marginRate(GetAnalyticOverviewResponseDataKpisNetSales marginRate) {
+  public GetAnalyticOverviewResponseDataKpis marginRate(GetAnalyticOfferResponseDataKpisOffers marginRate) {
     
     this.marginRate = marginRate;
     return this;
@@ -174,17 +174,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getMarginRate() {
+  public GetAnalyticOfferResponseDataKpisOffers getMarginRate() {
     return marginRate;
   }
 
 
-  public void setMarginRate(GetAnalyticOverviewResponseDataKpisNetSales marginRate) {
+  public void setMarginRate(GetAnalyticOfferResponseDataKpisOffers marginRate) {
     this.marginRate = marginRate;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis sellThroughRate(GetAnalyticOverviewResponseDataKpisNetSales sellThroughRate) {
+  public GetAnalyticOverviewResponseDataKpis sellThroughRate(GetAnalyticOfferResponseDataKpisOffers sellThroughRate) {
     
     this.sellThroughRate = sellThroughRate;
     return this;
@@ -197,17 +197,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getSellThroughRate() {
+  public GetAnalyticOfferResponseDataKpisOffers getSellThroughRate() {
     return sellThroughRate;
   }
 
 
-  public void setSellThroughRate(GetAnalyticOverviewResponseDataKpisNetSales sellThroughRate) {
+  public void setSellThroughRate(GetAnalyticOfferResponseDataKpisOffers sellThroughRate) {
     this.sellThroughRate = sellThroughRate;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis medianDaysToSell(GetAnalyticOverviewResponseDataKpisNetSales medianDaysToSell) {
+  public GetAnalyticOverviewResponseDataKpis medianDaysToSell(GetAnalyticOfferResponseDataKpisOffers medianDaysToSell) {
     
     this.medianDaysToSell = medianDaysToSell;
     return this;
@@ -220,17 +220,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getMedianDaysToSell() {
+  public GetAnalyticOfferResponseDataKpisOffers getMedianDaysToSell() {
     return medianDaysToSell;
   }
 
 
-  public void setMedianDaysToSell(GetAnalyticOverviewResponseDataKpisNetSales medianDaysToSell) {
+  public void setMedianDaysToSell(GetAnalyticOfferResponseDataKpisOffers medianDaysToSell) {
     this.medianDaysToSell = medianDaysToSell;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis activeListings(GetAnalyticOverviewResponseDataKpisNetSales activeListings) {
+  public GetAnalyticOverviewResponseDataKpis activeListings(GetAnalyticOfferResponseDataKpisOffers activeListings) {
     
     this.activeListings = activeListings;
     return this;
@@ -243,17 +243,17 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getActiveListings() {
+  public GetAnalyticOfferResponseDataKpisOffers getActiveListings() {
     return activeListings;
   }
 
 
-  public void setActiveListings(GetAnalyticOverviewResponseDataKpisNetSales activeListings) {
+  public void setActiveListings(GetAnalyticOfferResponseDataKpisOffers activeListings) {
     this.activeListings = activeListings;
   }
 
 
-  public GetAnalyticOverviewResponseDataKpis takeRate(GetAnalyticOverviewResponseDataKpisNetSales takeRate) {
+  public GetAnalyticOverviewResponseDataKpis takeRate(GetAnalyticOfferResponseDataKpisOffers takeRate) {
     
     this.takeRate = takeRate;
     return this;
@@ -266,12 +266,12 @@ public class GetAnalyticOverviewResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getTakeRate() {
+  public GetAnalyticOfferResponseDataKpisOffers getTakeRate() {
     return takeRate;
   }
 
 
-  public void setTakeRate(GetAnalyticOverviewResponseDataKpisNetSales takeRate) {
+  public void setTakeRate(GetAnalyticOfferResponseDataKpisOffers takeRate) {
     this.takeRate = takeRate;
   }
 

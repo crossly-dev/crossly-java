@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,7 +34,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetConnectionHealthResponseAccounts
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetConnectionHealthResponseAccounts {
   public static final String SERIALIZED_NAME_PLATFORM_NAME = "platformName";
   @SerializedName(SERIALIZED_NAME_PLATFORM_NAME)
@@ -55,6 +55,59 @@ public class GetConnectionHealthResponseAccounts {
   public static final String SERIALIZED_NAME_PLATFORM_USERNAME = "platformUsername";
   @SerializedName(SERIALIZED_NAME_PLATFORM_USERNAME)
   private String platformUsername;
+
+  /**
+   * The row&#39;s own status (null &#x3D; never connected). The CN1 alert sweep reads it: only an &#x60;active&#x60; account alerts here, a needs_reauth one is connection_incidents&#39;.
+   */
+  @JsonAdapter(AccountStatusEnum.Adapter.class)
+  public enum AccountStatusEnum {
+    ACTIVE("active"),
+    
+    ARCHIVED("archived"),
+    
+    NEEDS_REAUTH("needs_reauth");
+
+    private String value;
+
+    AccountStatusEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static AccountStatusEnum fromValue(String value) {
+      for (AccountStatusEnum b : AccountStatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<AccountStatusEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final AccountStatusEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public AccountStatusEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return AccountStatusEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_ACCOUNT_STATUS = "accountStatus";
+  @SerializedName(SERIALIZED_NAME_ACCOUNT_STATUS)
+  private AccountStatusEnum accountStatus;
 
   public static final String SERIALIZED_NAME_SUMMARY = "summary";
   @SerializedName(SERIALIZED_NAME_SUMMARY)
@@ -148,15 +201,15 @@ public class GetConnectionHealthResponseAccounts {
    */
   @JsonAdapter(SeverityEnum.Adapter.class)
   public enum SeverityEnum {
+    UNKNOWN("unknown"),
+    
     INFO("info"),
     
-    UNKNOWN("unknown"),
+    OK("ok"),
     
     ERROR("error"),
     
-    WARN("warn"),
-    
-    OK("ok");
+    WARN("warn");
 
     private String value;
 
@@ -205,9 +258,9 @@ public class GetConnectionHealthResponseAccounts {
    */
   @JsonAdapter(AudienceEnum.Adapter.class)
   public enum AudienceEnum {
-    SELLER("seller"),
-    
     CROSSLY("crossly"),
+    
+    SELLER("seller"),
     
     NOBODY("nobody");
 
@@ -376,6 +429,29 @@ public class GetConnectionHealthResponseAccounts {
 
   public void setPlatformUsername(String platformUsername) {
     this.platformUsername = platformUsername;
+  }
+
+
+  public GetConnectionHealthResponseAccounts accountStatus(AccountStatusEnum accountStatus) {
+    
+    this.accountStatus = accountStatus;
+    return this;
+  }
+
+   /**
+   * The row&#39;s own status (null &#x3D; never connected). The CN1 alert sweep reads it: only an &#x60;active&#x60; account alerts here, a needs_reauth one is connection_incidents&#39;.
+   * @return accountStatus
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.")
+
+  public AccountStatusEnum getAccountStatus() {
+    return accountStatus;
+  }
+
+
+  public void setAccountStatus(AccountStatusEnum accountStatus) {
+    this.accountStatus = accountStatus;
   }
 
 
@@ -628,6 +704,7 @@ public class GetConnectionHealthResponseAccounts {
         Objects.equals(this.accountSlot, getConnectionHealthResponseAccounts.accountSlot) &&
         Objects.equals(this.label, getConnectionHealthResponseAccounts.label) &&
         Objects.equals(this.platformUsername, getConnectionHealthResponseAccounts.platformUsername) &&
+        Objects.equals(this.accountStatus, getConnectionHealthResponseAccounts.accountStatus) &&
         Objects.equals(this.summary, getConnectionHealthResponseAccounts.summary) &&
         Objects.equals(this.action, getConnectionHealthResponseAccounts.action) &&
         Objects.equals(this.liveness, getConnectionHealthResponseAccounts.liveness) &&
@@ -646,7 +723,7 @@ public class GetConnectionHealthResponseAccounts {
 
   @Override
   public int hashCode() {
-    return Objects.hash(platformName, accountId, accountSlot, label, platformUsername, summary, action, liveness, browser, platform, state, severity, audience, anchors, notes);
+    return Objects.hash(platformName, accountId, accountSlot, label, platformUsername, accountStatus, summary, action, liveness, browser, platform, state, severity, audience, anchors, notes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -665,6 +742,7 @@ public class GetConnectionHealthResponseAccounts {
     sb.append("    accountSlot: ").append(toIndentedString(accountSlot)).append("\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
     sb.append("    platformUsername: ").append(toIndentedString(platformUsername)).append("\n");
+    sb.append("    accountStatus: ").append(toIndentedString(accountStatus)).append("\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    liveness: ").append(toIndentedString(liveness)).append("\n");

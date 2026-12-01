@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperiencePlacePackage"></a>
 # **createWorldExperiencePlacePackage**
-> CreateWorldExperiencePlacePackageResponse createWorldExperiencePlacePackage(experienceId, placeId)
+> CreateWorldExperiencePlacePackageResponse createWorldExperiencePlacePackage(experienceId, placeId).createWorldExperiencePlacePackageRequest(createWorldExperiencePlacePackageRequest).execute();
 
 Insert a copy of a package (default: the newest version, auto-update on).
 
@@ -46,8 +46,11 @@ public class Example {
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
+    CreateWorldExperiencePlacePackageRequest createWorldExperiencePlacePackageRequest = new CreateWorldExperiencePlacePackageRequest(); // CreateWorldExperiencePlacePackageRequest | 
     try {
-      CreateWorldExperiencePlacePackageResponse result = apiInstance.createWorldExperiencePlacePackage(experienceId, placeId);
+      CreateWorldExperiencePlacePackageResponse result = apiInstance.createWorldExperiencePlacePackage(experienceId, placeId)
+            .createWorldExperiencePlacePackageRequest(createWorldExperiencePlacePackageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#createWorldExperiencePlacePackage");
@@ -66,6 +69,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **placeId** | **String**|  |
+ **createWorldExperiencePlacePackageRequest** | **CreateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -77,7 +81,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -93,7 +97,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperiencePlacePackageUpdate"></a>
 # **createWorldExperiencePlacePackageUpdate**
-> CreateWorldExperiencePlacePackageUpdateResponse createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId)
+> CreateWorldExperiencePlacePackageUpdateResponse createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId).createWorldExperiencePlacePackageUpdateRequest(createWorldExperiencePlacePackageUpdateRequest).execute();
 
 Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
 
@@ -120,8 +124,11 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     String nodeId = "nodeId_example"; // String | 
+    CreateWorldExperiencePlacePackageUpdateRequest createWorldExperiencePlacePackageUpdateRequest = new CreateWorldExperiencePlacePackageUpdateRequest(); // CreateWorldExperiencePlacePackageUpdateRequest | 
     try {
-      CreateWorldExperiencePlacePackageUpdateResponse result = apiInstance.createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId);
+      CreateWorldExperiencePlacePackageUpdateResponse result = apiInstance.createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId)
+            .createWorldExperiencePlacePackageUpdateRequest(createWorldExperiencePlacePackageUpdateRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#createWorldExperiencePlacePackageUpdate");
@@ -141,6 +148,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  |
  **placeId** | **String**|  |
  **nodeId** | **String**|  |
+ **createWorldExperiencePlacePackageUpdateRequest** | **CreateWorldExperiencePlacePackageUpdateRequest**|  | [optional]
 
 ### Return type
 
@@ -152,7 +160,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -168,7 +176,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPackage"></a>
 # **createWorldPackage**
-> GetWorldPackageResponse createWorldPackage()
+> GetWorldPackageResponse createWorldPackage().createWorldPackageRequest(createWorldPackageRequest).execute();
 
 Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
 
@@ -192,8 +200,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
+    CreateWorldPackageRequest createWorldPackageRequest = new CreateWorldPackageRequest(); // CreateWorldPackageRequest | 
     try {
-      GetWorldPackageResponse result = apiInstance.createWorldPackage();
+      GetWorldPackageResponse result = apiInstance.createWorldPackage()
+            .createWorldPackageRequest(createWorldPackageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#createWorldPackage");
@@ -207,7 +218,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPackageRequest** | **CreateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -219,7 +233,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -235,7 +249,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldPackageToolbox"></a>
 # **createWorldPackageToolbox**
-> CreateWorldPackageToolboxResponse createWorldPackageToolbox(packageId)
+> CreateWorldPackageToolboxResponse createWorldPackageToolbox(packageId).createWorldPackageToolboxRequest(createWorldPackageToolboxRequest).execute();
 
 List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
 
@@ -260,8 +274,11 @@ public class Example {
 
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
     String packageId = "packageId_example"; // String | 
+    CreateWorldPackageToolboxRequest createWorldPackageToolboxRequest = new CreateWorldPackageToolboxRequest(); // CreateWorldPackageToolboxRequest | 
     try {
-      CreateWorldPackageToolboxResponse result = apiInstance.createWorldPackageToolbox(packageId);
+      CreateWorldPackageToolboxResponse result = apiInstance.createWorldPackageToolbox(packageId)
+            .createWorldPackageToolboxRequest(createWorldPackageToolboxRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#createWorldPackageToolbox");
@@ -279,6 +296,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **String**|  |
+ **createWorldPackageToolboxRequest** | **CreateWorldPackageToolboxRequest**|  | [optional]
 
 ### Return type
 
@@ -290,7 +308,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -306,7 +324,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPackageVersion"></a>
 # **createWorldPackageVersion**
-> CreateWorldPackageVersionResponse createWorldPackageVersion(packageId)
+> CreateWorldPackageVersionResponse createWorldPackageVersion(packageId).createWorldPackageVersionRequest(createWorldPackageVersionRequest).execute();
 
 Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
 
@@ -331,8 +349,11 @@ public class Example {
 
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
     String packageId = "packageId_example"; // String | 
+    CreateWorldPackageVersionRequest createWorldPackageVersionRequest = new CreateWorldPackageVersionRequest(); // CreateWorldPackageVersionRequest | 
     try {
-      CreateWorldPackageVersionResponse result = apiInstance.createWorldPackageVersion(packageId);
+      CreateWorldPackageVersionResponse result = apiInstance.createWorldPackageVersion(packageId)
+            .createWorldPackageVersionRequest(createWorldPackageVersionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#createWorldPackageVersion");
@@ -350,6 +371,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **String**|  |
+ **createWorldPackageVersionRequest** | **CreateWorldPackageVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -361,7 +383,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -377,7 +399,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldPackage"></a>
 # **deleteWorldPackage**
-> DeleteWorldPackageResponse deleteWorldPackage(packageId)
+> DeleteWorldPackageResponse deleteWorldPackage(packageId).execute();
 
 Archive a package. Copies in places keep working; they just stop receiving updates.
 
@@ -403,7 +425,8 @@ public class Example {
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
     String packageId = "packageId_example"; // String | 
     try {
-      DeleteWorldPackageResponse result = apiInstance.deleteWorldPackage(packageId);
+      DeleteWorldPackageResponse result = apiInstance.deleteWorldPackage(packageId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#deleteWorldPackage");
@@ -448,7 +471,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPackage"></a>
 # **getWorldPackage**
-> GetWorldPackageResponse getWorldPackage(packageId)
+> GetWorldPackageResponse getWorldPackage(packageId).execute();
 
 A package with its versions.
 
@@ -474,7 +497,8 @@ public class Example {
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
     String packageId = "packageId_example"; // String | 
     try {
-      GetWorldPackageResponse result = apiInstance.getWorldPackage(packageId);
+      GetWorldPackageResponse result = apiInstance.getWorldPackage(packageId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#getWorldPackage");
@@ -519,7 +543,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPackageVersion"></a>
 # **getWorldPackageVersion**
-> GetWorldPackageVersionResponse getWorldPackageVersion(packageId, number)
+> GetWorldPackageVersionResponse getWorldPackageVersion(packageId, number).execute();
 
 One version, with its payload (one root node in place JSON).
 
@@ -546,7 +570,8 @@ public class Example {
     String packageId = "packageId_example"; // String | 
     String number = "number_example"; // String | 
     try {
-      GetWorldPackageVersionResponse result = apiInstance.getWorldPackageVersion(packageId, number);
+      GetWorldPackageVersionResponse result = apiInstance.getWorldPackageVersion(packageId, number)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#getWorldPackageVersion");
@@ -592,7 +617,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperiencePlacePackages"></a>
 # **listWorldExperiencePlacePackages**
-> ListWorldExperiencePlacePackagesResponse listWorldExperiencePlacePackages(experienceId, placeId)
+> ListWorldExperiencePlacePackagesResponse listWorldExperiencePlacePackages(experienceId, placeId).execute();
 
 Package copies in a place: version, newest version, modified, auto-update.
 
@@ -619,7 +644,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     try {
-      ListWorldExperiencePlacePackagesResponse result = apiInstance.listWorldExperiencePlacePackages(experienceId, placeId);
+      ListWorldExperiencePlacePackagesResponse result = apiInstance.listWorldExperiencePlacePackages(experienceId, placeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#listWorldExperiencePlacePackages");
@@ -665,7 +691,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPackages"></a>
 # **listWorldPackages**
-> ListWorldPackagesResponse listWorldPackages()
+> ListWorldPackagesResponse listWorldPackages().archived(archived).execute();
 
 Your package library: reusable models and modules, newest first, with how many places hold copies.
 
@@ -689,8 +715,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
+    Boolean archived = true; // Boolean | 
     try {
-      ListWorldPackagesResponse result = apiInstance.listWorldPackages();
+      ListWorldPackagesResponse result = apiInstance.listWorldPackages()
+            .archived(archived)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#listWorldPackages");
@@ -704,7 +733,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **Boolean**|  | [optional]
 
 ### Return type
 
@@ -732,7 +764,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldExperiencePlacePackage"></a>
 # **updateWorldExperiencePlacePackage**
-> UpdateWorldExperiencePlacePackageResponse updateWorldExperiencePlacePackage(experienceId, placeId, nodeId)
+> UpdateWorldExperiencePlacePackageResponse updateWorldExperiencePlacePackage(experienceId, placeId, nodeId).updateWorldExperiencePlacePackageRequest(updateWorldExperiencePlacePackageRequest).execute();
 
 Turn auto-update on or off for one copy.
 
@@ -759,8 +791,11 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String placeId = "placeId_example"; // String | 
     String nodeId = "nodeId_example"; // String | 
+    UpdateWorldExperiencePlacePackageRequest updateWorldExperiencePlacePackageRequest = new UpdateWorldExperiencePlacePackageRequest(); // UpdateWorldExperiencePlacePackageRequest | 
     try {
-      UpdateWorldExperiencePlacePackageResponse result = apiInstance.updateWorldExperiencePlacePackage(experienceId, placeId, nodeId);
+      UpdateWorldExperiencePlacePackageResponse result = apiInstance.updateWorldExperiencePlacePackage(experienceId, placeId, nodeId)
+            .updateWorldExperiencePlacePackageRequest(updateWorldExperiencePlacePackageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#updateWorldExperiencePlacePackage");
@@ -780,6 +815,7 @@ Name | Type | Description  | Notes
  **experienceId** | **String**|  |
  **placeId** | **String**|  |
  **nodeId** | **String**|  |
+ **updateWorldExperiencePlacePackageRequest** | **UpdateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -791,7 +827,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -807,7 +843,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldPackage"></a>
 # **updateWorldPackage**
-> DeleteWorldPackageResponse updateWorldPackage(packageId)
+> DeleteWorldPackageResponse updateWorldPackage(packageId).updateWorldPackageRequest(updateWorldPackageRequest).execute();
 
 Rename a package or change its description.
 
@@ -832,8 +868,11 @@ public class Example {
 
     WorldsPackagesApi apiInstance = new WorldsPackagesApi(defaultClient);
     String packageId = "packageId_example"; // String | 
+    UpdateWorldPackageRequest updateWorldPackageRequest = new UpdateWorldPackageRequest(); // UpdateWorldPackageRequest | 
     try {
-      DeleteWorldPackageResponse result = apiInstance.updateWorldPackage(packageId);
+      DeleteWorldPackageResponse result = apiInstance.updateWorldPackage(packageId)
+            .updateWorldPackageRequest(updateWorldPackageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsPackagesApi#updateWorldPackage");
@@ -851,6 +890,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **String**|  |
+ **updateWorldPackageRequest** | **UpdateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -862,7 +902,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListStorefrontSectionsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListStorefrontSectionsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -50,13 +50,17 @@ public class ListStorefrontSectionsItem {
   @SerializedName(SERIALIZED_NAME_USER_ID)
   private String userId;
 
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  private String title;
-
   public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
   private String storefrontId;
+
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  private String kind;
+
+  public static final String SERIALIZED_NAME_TITLE = "title";
+  @SerializedName(SERIALIZED_NAME_TITLE)
+  private String title;
 
   public static final String SERIALIZED_NAME_VISIBLE = "visible";
   @SerializedName(SERIALIZED_NAME_VISIBLE)
@@ -65,10 +69,6 @@ public class ListStorefrontSectionsItem {
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
   private BigDecimal position;
-
-  public static final String SERIALIZED_NAME_KIND = "kind";
-  @SerializedName(SERIALIZED_NAME_KIND)
-  private String kind;
 
   public static final String SERIALIZED_NAME_LISTING_IDS = "listingIds";
   @SerializedName(SERIALIZED_NAME_LISTING_IDS)
@@ -169,29 +169,6 @@ public class ListStorefrontSectionsItem {
   }
 
 
-  public ListStorefrontSectionsItem title(String title) {
-    
-    this.title = title;
-    return this;
-  }
-
-   /**
-   * Get title
-   * @return title
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getTitle() {
-    return title;
-  }
-
-
-  public void setTitle(String title) {
-    this.title = title;
-  }
-
-
   public ListStorefrontSectionsItem storefrontId(String storefrontId) {
     
     this.storefrontId = storefrontId;
@@ -212,6 +189,52 @@ public class ListStorefrontSectionsItem {
 
   public void setStorefrontId(String storefrontId) {
     this.storefrontId = storefrontId;
+  }
+
+
+  public ListStorefrontSectionsItem kind(String kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getKind() {
+    return kind;
+  }
+
+
+  public void setKind(String kind) {
+    this.kind = kind;
+  }
+
+
+  public ListStorefrontSectionsItem title(String title) {
+    
+    this.title = title;
+    return this;
+  }
+
+   /**
+   * Get title
+   * @return title
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getTitle() {
+    return title;
+  }
+
+
+  public void setTitle(String title) {
+    this.title = title;
   }
 
 
@@ -261,29 +284,6 @@ public class ListStorefrontSectionsItem {
   }
 
 
-  public ListStorefrontSectionsItem kind(String kind) {
-    
-    this.kind = kind;
-    return this;
-  }
-
-   /**
-   * Get kind
-   * @return kind
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getKind() {
-    return kind;
-  }
-
-
-  public void setKind(String kind) {
-    this.kind = kind;
-  }
-
-
   public ListStorefrontSectionsItem listingIds(List<String> listingIds) {
     
     this.listingIds = listingIds;
@@ -325,11 +325,11 @@ public class ListStorefrontSectionsItem {
         Objects.equals(this.createdAt, listStorefrontSectionsItem.createdAt) &&
         Objects.equals(this.updatedAt, listStorefrontSectionsItem.updatedAt) &&
         Objects.equals(this.userId, listStorefrontSectionsItem.userId) &&
-        Objects.equals(this.title, listStorefrontSectionsItem.title) &&
         Objects.equals(this.storefrontId, listStorefrontSectionsItem.storefrontId) &&
+        Objects.equals(this.kind, listStorefrontSectionsItem.kind) &&
+        Objects.equals(this.title, listStorefrontSectionsItem.title) &&
         Objects.equals(this.visible, listStorefrontSectionsItem.visible) &&
         Objects.equals(this.position, listStorefrontSectionsItem.position) &&
-        Objects.equals(this.kind, listStorefrontSectionsItem.kind) &&
         Objects.equals(this.listingIds, listStorefrontSectionsItem.listingIds);
   }
 
@@ -339,7 +339,7 @@ public class ListStorefrontSectionsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, userId, title, storefrontId, visible, position, kind, listingIds);
+    return Objects.hash(id, createdAt, updatedAt, userId, storefrontId, kind, title, visible, position, listingIds);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -357,11 +357,11 @@ public class ListStorefrontSectionsItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    visible: ").append(toIndentedString(visible)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
-    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    listingIds: ").append(toIndentedString(listingIds)).append("\n");
     sb.append("}");
     return sb.toString();

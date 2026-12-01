@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,11 +23,12 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateWebhookTestResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWebhookTestResponse {
   public static final String SERIALIZED_NAME_OK = "ok";
   @SerializedName(SERIALIZED_NAME_OK)
@@ -36,6 +37,10 @@ public class CreateWebhookTestResponse {
   public static final String SERIALIZED_NAME_DELIVERY_ID = "deliveryId";
   @SerializedName(SERIALIZED_NAME_DELIVERY_ID)
   private String deliveryId;
+
+  public static final String SERIALIZED_NAME_MESSAGE = "message";
+  @SerializedName(SERIALIZED_NAME_MESSAGE)
+  private String message;
 
   public CreateWebhookTestResponse() { 
   }
@@ -73,8 +78,8 @@ public class CreateWebhookTestResponse {
    * Get deliveryId
    * @return deliveryId
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
   public String getDeliveryId() {
     return deliveryId;
@@ -83,6 +88,29 @@ public class CreateWebhookTestResponse {
 
   public void setDeliveryId(String deliveryId) {
     this.deliveryId = deliveryId;
+  }
+
+
+  public CreateWebhookTestResponse message(String message) {
+    
+    this.message = message;
+    return this;
+  }
+
+   /**
+   * Get message
+   * @return message
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getMessage() {
+    return message;
+  }
+
+
+  public void setMessage(String message) {
+    this.message = message;
   }
 
 
@@ -96,12 +124,24 @@ public class CreateWebhookTestResponse {
     }
     CreateWebhookTestResponse createWebhookTestResponse = (CreateWebhookTestResponse) o;
     return Objects.equals(this.ok, createWebhookTestResponse.ok) &&
-        Objects.equals(this.deliveryId, createWebhookTestResponse.deliveryId);
+        Objects.equals(this.deliveryId, createWebhookTestResponse.deliveryId) &&
+        Objects.equals(this.message, createWebhookTestResponse.message);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ok, deliveryId);
+    return Objects.hash(ok, deliveryId, message);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -110,6 +150,7 @@ public class CreateWebhookTestResponse {
     sb.append("class CreateWebhookTestResponse {\n");
     sb.append("    ok: ").append(toIndentedString(ok)).append("\n");
     sb.append("    deliveryId: ").append(toIndentedString(deliveryId)).append("\n");
+    sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
     return sb.toString();
   }

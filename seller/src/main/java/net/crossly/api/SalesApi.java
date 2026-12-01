@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.common.CreateSaleBulkDeleteRequest;
 import net.crossly.model.common.CreateSaleBulkDeleteResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.common.ListSalesResponse;
@@ -74,24 +75,7 @@ public class SalesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createSaleBulkDelete
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSaleBulkDeleteCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSaleBulkDeleteCall(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -106,7 +90,7 @@ public class SalesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSaleBulkDeleteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sales/bulk-delete";
@@ -126,7 +110,7 @@ public class SalesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -138,89 +122,130 @@ public class SalesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSaleBulkDeleteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSaleBulkDeleteValidateBeforeCall(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSaleBulkDeleteRequest' is set
+        if (createSaleBulkDeleteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSaleBulkDeleteRequest' when calling createSaleBulkDelete(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSaleBulkDeleteCall(_callback);
+        okhttp3.Call localVarCall = createSaleBulkDeleteCall(createSaleBulkDeleteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Bulk soft-delete sales rows.
-     * 
-     * @return CreateSaleBulkDeleteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSaleBulkDeleteResponse createSaleBulkDelete() throws ApiException {
-        ApiResponse<CreateSaleBulkDeleteResponse> localVarResp = createSaleBulkDeleteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Bulk soft-delete sales rows.
-     * 
-     * @return ApiResponse&lt;CreateSaleBulkDeleteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSaleBulkDeleteResponse> createSaleBulkDeleteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSaleBulkDeleteValidateBeforeCall(null);
+    private ApiResponse<CreateSaleBulkDeleteResponse> createSaleBulkDeleteWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSaleBulkDeleteValidateBeforeCall(createSaleBulkDeleteRequest, null);
         Type localVarReturnType = new TypeToken<CreateSaleBulkDeleteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Bulk soft-delete sales rows. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSaleBulkDeleteAsync(final ApiCallback<CreateSaleBulkDeleteResponse> _callback) throws ApiException {
+    private okhttp3.Call createSaleBulkDeleteAsync(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback<CreateSaleBulkDeleteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSaleBulkDeleteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSaleBulkDeleteValidateBeforeCall(createSaleBulkDeleteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSaleBulkDeleteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSaleBulkDeleteRequest {
+        private final CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest;
+
+        private APIcreateSaleBulkDeleteRequest(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) {
+            this.createSaleBulkDeleteRequest = createSaleBulkDeleteRequest;
+        }
+
+        /**
+         * Build call for createSaleBulkDelete
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSaleBulkDeleteCall(createSaleBulkDeleteRequest, _callback);
+        }
+
+        /**
+         * Execute createSaleBulkDelete request
+         * @return CreateSaleBulkDeleteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSaleBulkDeleteResponse execute() throws ApiException {
+            ApiResponse<CreateSaleBulkDeleteResponse> localVarResp = createSaleBulkDeleteWithHttpInfo(createSaleBulkDeleteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSaleBulkDelete request with HTTP info returned
+         * @return ApiResponse&lt;CreateSaleBulkDeleteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSaleBulkDeleteResponse> executeWithHttpInfo() throws ApiException {
+            return createSaleBulkDeleteWithHttpInfo(createSaleBulkDeleteRequest);
+        }
+
+        /**
+         * Execute createSaleBulkDelete request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSaleBulkDeleteResponse> _callback) throws ApiException {
+            return createSaleBulkDeleteAsync(createSaleBulkDeleteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for listSales
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Bulk soft-delete sales rows.
+     * 
+     * @param createSaleBulkDeleteRequest  (required)
+     * @return APIcreateSaleBulkDeleteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -233,7 +258,10 @@ public class SalesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSalesCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSaleBulkDeleteRequest createSaleBulkDelete(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) {
+        return new APIcreateSaleBulkDeleteRequest(createSaleBulkDeleteRequest);
+    }
+    private okhttp3.Call listSalesCall(Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -259,6 +287,14 @@ public class SalesApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -280,65 +316,144 @@ public class SalesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listSalesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listSalesValidateBeforeCall(Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listSalesCall(_callback);
+        okhttp3.Call localVarCall = listSalesCall(page, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List sales (each unique sale event).
-     * 
-     * @return ListSalesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSalesResponse listSales() throws ApiException {
-        ApiResponse<ListSalesResponse> localVarResp = listSalesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List sales (each unique sale event).
-     * 
-     * @return ApiResponse&lt;ListSalesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSalesResponse> listSalesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listSalesValidateBeforeCall(null);
+    private ApiResponse<ListSalesResponse> listSalesWithHttpInfo(Integer page, Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = listSalesValidateBeforeCall(page, limit, null);
         Type localVarReturnType = new TypeToken<ListSalesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listSalesAsync(Integer page, Integer limit, final ApiCallback<ListSalesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listSalesValidateBeforeCall(page, limit, _callback);
+        Type localVarReturnType = new TypeToken<ListSalesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistSalesRequest {
+        private Integer page;
+        private Integer limit;
+
+        private APIlistSalesRequest() {
+        }
+
+        /**
+         * Set page
+         * @param page  (optional, default to 1)
+         * @return APIlistSalesRequest
+         */
+        public APIlistSalesRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistSalesRequest
+         */
+        public APIlistSalesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listSales
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSalesCall(page, limit, _callback);
+        }
+
+        /**
+         * Execute listSales request
+         * @return ListSalesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSalesResponse execute() throws ApiException {
+            ApiResponse<ListSalesResponse> localVarResp = listSalesWithHttpInfo(page, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSales request with HTTP info returned
+         * @return ApiResponse&lt;ListSalesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSalesResponse> executeWithHttpInfo() throws ApiException {
+            return listSalesWithHttpInfo(page, limit);
+        }
+
+        /**
+         * Execute listSales request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSalesResponse> _callback) throws ApiException {
+            return listSalesAsync(page, limit, _callback);
+        }
+    }
+
     /**
-     * List sales (each unique sale event). (asynchronously)
+     * List sales (each unique sale event).
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistSalesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -351,11 +466,7 @@ public class SalesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSalesAsync(final ApiCallback<ListSalesResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listSalesValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListSalesResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistSalesRequest listSales() {
+        return new APIlistSalesRequest();
     }
 }

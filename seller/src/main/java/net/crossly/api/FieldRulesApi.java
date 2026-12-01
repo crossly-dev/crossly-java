@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,12 +27,16 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.field.CreateFieldRulePreviewRequest;
 import net.crossly.model.field.CreateFieldRulePreviewResponse;
+import net.crossly.model.field.CreateFieldRuleReorderRequest;
+import net.crossly.model.field.CreateFieldRuleRequest;
 import net.crossly.model.common.Error;
 import net.crossly.model.field.ListFieldRulesItem;
 import net.crossly.model.field.ListFieldRulesResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
+import net.crossly.model.field.UpdateFieldRuleRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -77,24 +81,7 @@ public class FieldRulesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createFieldRule
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFieldRuleCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFieldRuleCall(CreateFieldRuleRequest createFieldRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -109,7 +96,7 @@ public class FieldRulesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFieldRuleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/field-rules";
@@ -129,7 +116,7 @@ public class FieldRulesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -141,89 +128,130 @@ public class FieldRulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFieldRuleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFieldRuleValidateBeforeCall(CreateFieldRuleRequest createFieldRuleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFieldRuleRequest' is set
+        if (createFieldRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFieldRuleRequest' when calling createFieldRule(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFieldRuleCall(_callback);
+        okhttp3.Call localVarCall = createFieldRuleCall(createFieldRuleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a per-channel field rule.
-     * 
-     * @return ListFieldRulesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFieldRulesItem createFieldRule() throws ApiException {
-        ApiResponse<ListFieldRulesItem> localVarResp = createFieldRuleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a per-channel field rule.
-     * 
-     * @return ApiResponse&lt;ListFieldRulesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFieldRulesItem> createFieldRuleWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFieldRuleValidateBeforeCall(null);
+    private ApiResponse<ListFieldRulesItem> createFieldRuleWithHttpInfo(CreateFieldRuleRequest createFieldRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFieldRuleValidateBeforeCall(createFieldRuleRequest, null);
         Type localVarReturnType = new TypeToken<ListFieldRulesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a per-channel field rule. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFieldRuleAsync(final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
+    private okhttp3.Call createFieldRuleAsync(CreateFieldRuleRequest createFieldRuleRequest, final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFieldRuleValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFieldRuleValidateBeforeCall(createFieldRuleRequest, _callback);
         Type localVarReturnType = new TypeToken<ListFieldRulesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFieldRuleRequest {
+        private final CreateFieldRuleRequest createFieldRuleRequest;
+
+        private APIcreateFieldRuleRequest(CreateFieldRuleRequest createFieldRuleRequest) {
+            this.createFieldRuleRequest = createFieldRuleRequest;
+        }
+
+        /**
+         * Build call for createFieldRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFieldRuleCall(createFieldRuleRequest, _callback);
+        }
+
+        /**
+         * Execute createFieldRule request
+         * @return ListFieldRulesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFieldRulesItem execute() throws ApiException {
+            ApiResponse<ListFieldRulesItem> localVarResp = createFieldRuleWithHttpInfo(createFieldRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFieldRule request with HTTP info returned
+         * @return ApiResponse&lt;ListFieldRulesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFieldRulesItem> executeWithHttpInfo() throws ApiException {
+            return createFieldRuleWithHttpInfo(createFieldRuleRequest);
+        }
+
+        /**
+         * Execute createFieldRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
+            return createFieldRuleAsync(createFieldRuleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFieldRulePreview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a per-channel field rule.
+     * 
+     * @param createFieldRuleRequest  (required)
+     * @return APIcreateFieldRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -236,7 +264,10 @@ public class FieldRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFieldRulePreviewCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFieldRuleRequest createFieldRule(CreateFieldRuleRequest createFieldRuleRequest) {
+        return new APIcreateFieldRuleRequest(createFieldRuleRequest);
+    }
+    private okhttp3.Call createFieldRulePreviewCall(CreateFieldRulePreviewRequest createFieldRulePreviewRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -251,7 +282,7 @@ public class FieldRulesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFieldRulePreviewRequest;
 
         // create path and map variables
         String localVarPath = "/v1/field-rules/preview";
@@ -271,7 +302,7 @@ public class FieldRulesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -283,89 +314,130 @@ public class FieldRulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFieldRulePreviewValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFieldRulePreviewValidateBeforeCall(CreateFieldRulePreviewRequest createFieldRulePreviewRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFieldRulePreviewRequest' is set
+        if (createFieldRulePreviewRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFieldRulePreviewRequest' when calling createFieldRulePreview(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFieldRulePreviewCall(_callback);
+        okhttp3.Call localVarCall = createFieldRulePreviewCall(createFieldRulePreviewRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Preview field-rule output for a listing on one channel.
-     * 
-     * @return CreateFieldRulePreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFieldRulePreviewResponse createFieldRulePreview() throws ApiException {
-        ApiResponse<CreateFieldRulePreviewResponse> localVarResp = createFieldRulePreviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Preview field-rule output for a listing on one channel.
-     * 
-     * @return ApiResponse&lt;CreateFieldRulePreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFieldRulePreviewResponse> createFieldRulePreviewWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFieldRulePreviewValidateBeforeCall(null);
+    private ApiResponse<CreateFieldRulePreviewResponse> createFieldRulePreviewWithHttpInfo(CreateFieldRulePreviewRequest createFieldRulePreviewRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFieldRulePreviewValidateBeforeCall(createFieldRulePreviewRequest, null);
         Type localVarReturnType = new TypeToken<CreateFieldRulePreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Preview field-rule output for a listing on one channel. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFieldRulePreviewAsync(final ApiCallback<CreateFieldRulePreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createFieldRulePreviewAsync(CreateFieldRulePreviewRequest createFieldRulePreviewRequest, final ApiCallback<CreateFieldRulePreviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFieldRulePreviewValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFieldRulePreviewValidateBeforeCall(createFieldRulePreviewRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFieldRulePreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFieldRulePreviewRequest {
+        private final CreateFieldRulePreviewRequest createFieldRulePreviewRequest;
+
+        private APIcreateFieldRulePreviewRequest(CreateFieldRulePreviewRequest createFieldRulePreviewRequest) {
+            this.createFieldRulePreviewRequest = createFieldRulePreviewRequest;
+        }
+
+        /**
+         * Build call for createFieldRulePreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFieldRulePreviewCall(createFieldRulePreviewRequest, _callback);
+        }
+
+        /**
+         * Execute createFieldRulePreview request
+         * @return CreateFieldRulePreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFieldRulePreviewResponse execute() throws ApiException {
+            ApiResponse<CreateFieldRulePreviewResponse> localVarResp = createFieldRulePreviewWithHttpInfo(createFieldRulePreviewRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFieldRulePreview request with HTTP info returned
+         * @return ApiResponse&lt;CreateFieldRulePreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFieldRulePreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createFieldRulePreviewWithHttpInfo(createFieldRulePreviewRequest);
+        }
+
+        /**
+         * Execute createFieldRulePreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFieldRulePreviewResponse> _callback) throws ApiException {
+            return createFieldRulePreviewAsync(createFieldRulePreviewRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFieldRuleReorder
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Preview field-rule output for a listing on one channel.
+     * 
+     * @param createFieldRulePreviewRequest  (required)
+     * @return APIcreateFieldRulePreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -378,7 +450,10 @@ public class FieldRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFieldRuleReorderCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFieldRulePreviewRequest createFieldRulePreview(CreateFieldRulePreviewRequest createFieldRulePreviewRequest) {
+        return new APIcreateFieldRulePreviewRequest(createFieldRulePreviewRequest);
+    }
+    private okhttp3.Call createFieldRuleReorderCall(CreateFieldRuleReorderRequest createFieldRuleReorderRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -393,7 +468,7 @@ public class FieldRulesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFieldRuleReorderRequest;
 
         // create path and map variables
         String localVarPath = "/v1/field-rules/reorder";
@@ -413,7 +488,7 @@ public class FieldRulesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -425,90 +500,130 @@ public class FieldRulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFieldRuleReorderValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFieldRuleReorderValidateBeforeCall(CreateFieldRuleReorderRequest createFieldRuleReorderRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFieldRuleReorderRequest' is set
+        if (createFieldRuleReorderRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFieldRuleReorderRequest' when calling createFieldRuleReorder(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFieldRuleReorderCall(_callback);
+        okhttp3.Call localVarCall = createFieldRuleReorderCall(createFieldRuleReorderRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the run order of several field rules.
-     * 
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createFieldRuleReorder() throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createFieldRuleReorderWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the run order of several field rules.
-     * 
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createFieldRuleReorderWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFieldRuleReorderValidateBeforeCall(null);
+    private ApiResponse<OkResponse> createFieldRuleReorderWithHttpInfo(CreateFieldRuleReorderRequest createFieldRuleReorderRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFieldRuleReorderValidateBeforeCall(createFieldRuleReorderRequest, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the run order of several field rules. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFieldRuleReorderAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createFieldRuleReorderAsync(CreateFieldRuleReorderRequest createFieldRuleReorderRequest, final ApiCallback<OkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFieldRuleReorderValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFieldRuleReorderValidateBeforeCall(createFieldRuleReorderRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFieldRuleReorderRequest {
+        private final CreateFieldRuleReorderRequest createFieldRuleReorderRequest;
+
+        private APIcreateFieldRuleReorderRequest(CreateFieldRuleReorderRequest createFieldRuleReorderRequest) {
+            this.createFieldRuleReorderRequest = createFieldRuleReorderRequest;
+        }
+
+        /**
+         * Build call for createFieldRuleReorder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFieldRuleReorderCall(createFieldRuleReorderRequest, _callback);
+        }
+
+        /**
+         * Execute createFieldRuleReorder request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = createFieldRuleReorderWithHttpInfo(createFieldRuleReorderRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFieldRuleReorder request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return createFieldRuleReorderWithHttpInfo(createFieldRuleReorderRequest);
+        }
+
+        /**
+         * Execute createFieldRuleReorder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return createFieldRuleReorderAsync(createFieldRuleReorderRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteFieldRule
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set the run order of several field rules.
+     * 
+     * @param createFieldRuleReorderRequest  (required)
+     * @return APIcreateFieldRuleReorderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -521,7 +636,10 @@ public class FieldRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteFieldRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateFieldRuleReorderRequest createFieldRuleReorder(CreateFieldRuleReorderRequest createFieldRuleReorderRequest) {
+        return new APIcreateFieldRuleReorderRequest(createFieldRuleReorderRequest);
+    }
+    private okhttp3.Call deleteFieldRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -582,85 +700,117 @@ public class FieldRulesApi {
 
     }
 
-    /**
-     * Delete a field rule.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteFieldRule(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteFieldRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a field rule.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteFieldRuleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteFieldRuleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteFieldRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a field rule. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteFieldRuleAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteFieldRuleAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteFieldRuleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteFieldRuleRequest {
+        private final UUID id;
+
+        private APIdeleteFieldRuleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteFieldRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteFieldRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteFieldRule request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteFieldRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteFieldRule request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteFieldRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteFieldRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteFieldRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getFieldRule
+     * Delete a field rule.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteFieldRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -673,7 +823,10 @@ public class FieldRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFieldRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteFieldRuleRequest deleteFieldRule(UUID id) {
+        return new APIdeleteFieldRuleRequest(id);
+    }
+    private okhttp3.Call getFieldRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -734,85 +887,117 @@ public class FieldRulesApi {
 
     }
 
-    /**
-     * Get one field rule.
-     * 
-     * @param id  (required)
-     * @return ListFieldRulesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFieldRulesItem getFieldRule(UUID id) throws ApiException {
-        ApiResponse<ListFieldRulesItem> localVarResp = getFieldRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one field rule.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListFieldRulesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFieldRulesItem> getFieldRuleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<ListFieldRulesItem> getFieldRuleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getFieldRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListFieldRulesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one field rule. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFieldRuleAsync(UUID id, final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
+    private okhttp3.Call getFieldRuleAsync(UUID id, final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFieldRuleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListFieldRulesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFieldRuleRequest {
+        private final UUID id;
+
+        private APIgetFieldRuleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getFieldRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFieldRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute getFieldRule request
+         * @return ListFieldRulesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFieldRulesItem execute() throws ApiException {
+            ApiResponse<ListFieldRulesItem> localVarResp = getFieldRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFieldRule request with HTTP info returned
+         * @return ApiResponse&lt;ListFieldRulesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFieldRulesItem> executeWithHttpInfo() throws ApiException {
+            return getFieldRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getFieldRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
+            return getFieldRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listFieldRules
-     * @param platform  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get one field rule.
+     * 
+     * @param id  (required)
+     * @return APIgetFieldRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -825,7 +1010,10 @@ public class FieldRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listFieldRulesCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIgetFieldRuleRequest getFieldRule(UUID id) {
+        return new APIgetFieldRuleRequest(id);
+    }
+    private okhttp3.Call listFieldRulesCall(String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -884,85 +1072,125 @@ public class FieldRulesApi {
 
     }
 
-    /**
-     * List the seller&#39;s per-channel field rules.
-     * 
-     * @param platform  (optional)
-     * @return ListFieldRulesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFieldRulesResponse listFieldRules(String platform) throws ApiException {
-        ApiResponse<ListFieldRulesResponse> localVarResp = listFieldRulesWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the seller&#39;s per-channel field rules.
-     * 
-     * @param platform  (optional)
-     * @return ApiResponse&lt;ListFieldRulesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFieldRulesResponse> listFieldRulesWithHttpInfo(String platform) throws ApiException {
+    private ApiResponse<ListFieldRulesResponse> listFieldRulesWithHttpInfo(String platform) throws ApiException {
         okhttp3.Call localVarCall = listFieldRulesValidateBeforeCall(platform, null);
         Type localVarReturnType = new TypeToken<ListFieldRulesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List the seller&#39;s per-channel field rules. (asynchronously)
-     * 
-     * @param platform  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listFieldRulesAsync(String platform, final ApiCallback<ListFieldRulesResponse> _callback) throws ApiException {
+    private okhttp3.Call listFieldRulesAsync(String platform, final ApiCallback<ListFieldRulesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listFieldRulesValidateBeforeCall(platform, _callback);
         Type localVarReturnType = new TypeToken<ListFieldRulesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistFieldRulesRequest {
+        private String platform;
+
+        private APIlistFieldRulesRequest() {
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIlistFieldRulesRequest
+         */
+        public APIlistFieldRulesRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Build call for listFieldRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listFieldRulesCall(platform, _callback);
+        }
+
+        /**
+         * Execute listFieldRules request
+         * @return ListFieldRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFieldRulesResponse execute() throws ApiException {
+            ApiResponse<ListFieldRulesResponse> localVarResp = listFieldRulesWithHttpInfo(platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listFieldRules request with HTTP info returned
+         * @return ApiResponse&lt;ListFieldRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFieldRulesResponse> executeWithHttpInfo() throws ApiException {
+            return listFieldRulesWithHttpInfo(platform);
+        }
+
+        /**
+         * Execute listFieldRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFieldRulesResponse> _callback) throws ApiException {
+            return listFieldRulesAsync(platform, _callback);
+        }
+    }
+
     /**
-     * Build call for updateFieldRule
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List the seller&#39;s per-channel field rules.
+     * 
+     * @return APIlistFieldRulesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -975,7 +1203,10 @@ public class FieldRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateFieldRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistFieldRulesRequest listFieldRules() {
+        return new APIlistFieldRulesRequest();
+    }
+    private okhttp3.Call updateFieldRuleCall(UUID id, UpdateFieldRuleRequest updateFieldRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -990,7 +1221,7 @@ public class FieldRulesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateFieldRuleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/field-rules/{id}"
@@ -1011,7 +1242,7 @@ public class FieldRulesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1023,73 +1254,138 @@ public class FieldRulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateFieldRuleValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateFieldRuleValidateBeforeCall(UUID id, UpdateFieldRuleRequest updateFieldRuleRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateFieldRule(Async)");
         }
         
+        // verify the required parameter 'updateFieldRuleRequest' is set
+        if (updateFieldRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateFieldRuleRequest' when calling updateFieldRule(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateFieldRuleCall(id, _callback);
+        okhttp3.Call localVarCall = updateFieldRuleCall(id, updateFieldRuleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a field rule.
-     * 
-     * @param id  (required)
-     * @return ListFieldRulesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFieldRulesItem updateFieldRule(UUID id) throws ApiException {
-        ApiResponse<ListFieldRulesItem> localVarResp = updateFieldRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a field rule.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListFieldRulesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFieldRulesItem> updateFieldRuleWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateFieldRuleValidateBeforeCall(id, null);
+    private ApiResponse<ListFieldRulesItem> updateFieldRuleWithHttpInfo(UUID id, UpdateFieldRuleRequest updateFieldRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateFieldRuleValidateBeforeCall(id, updateFieldRuleRequest, null);
         Type localVarReturnType = new TypeToken<ListFieldRulesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateFieldRuleAsync(UUID id, UpdateFieldRuleRequest updateFieldRuleRequest, final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateFieldRuleValidateBeforeCall(id, updateFieldRuleRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListFieldRulesItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateFieldRuleRequest {
+        private final UUID id;
+        private final UpdateFieldRuleRequest updateFieldRuleRequest;
+
+        private APIupdateFieldRuleRequest(UUID id, UpdateFieldRuleRequest updateFieldRuleRequest) {
+            this.id = id;
+            this.updateFieldRuleRequest = updateFieldRuleRequest;
+        }
+
+        /**
+         * Build call for updateFieldRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateFieldRuleCall(id, updateFieldRuleRequest, _callback);
+        }
+
+        /**
+         * Execute updateFieldRule request
+         * @return ListFieldRulesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFieldRulesItem execute() throws ApiException {
+            ApiResponse<ListFieldRulesItem> localVarResp = updateFieldRuleWithHttpInfo(id, updateFieldRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateFieldRule request with HTTP info returned
+         * @return ApiResponse&lt;ListFieldRulesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFieldRulesItem> executeWithHttpInfo() throws ApiException {
+            return updateFieldRuleWithHttpInfo(id, updateFieldRuleRequest);
+        }
+
+        /**
+         * Execute updateFieldRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
+            return updateFieldRuleAsync(id, updateFieldRuleRequest, _callback);
+        }
+    }
+
     /**
-     * Update a field rule. (asynchronously)
+     * Update a field rule.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateFieldRuleRequest  (required)
+     * @return APIupdateFieldRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1102,11 +1398,7 @@ public class FieldRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateFieldRuleAsync(UUID id, final ApiCallback<ListFieldRulesItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateFieldRuleValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<ListFieldRulesItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateFieldRuleRequest updateFieldRule(UUID id, UpdateFieldRuleRequest updateFieldRuleRequest) {
+        return new APIupdateFieldRuleRequest(id, updateFieldRuleRequest);
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListWholesaleCatalogsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWholesaleCatalogsItem {
   public static final String SERIALIZED_NAME_ITEM_COUNT = "itemCount";
   @SerializedName(SERIALIZED_NAME_ITEM_COUNT)
@@ -70,10 +70,6 @@ public class ListWholesaleCatalogsItem {
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
 
-  public static final String SERIALIZED_NAME_LISTED_AT = "listedAt";
-  @SerializedName(SERIALIZED_NAME_LISTED_AT)
-  private OffsetDateTime listedAt;
-
   public static final String SERIALIZED_NAME_SLUG = "slug";
   @SerializedName(SERIALIZED_NAME_SLUG)
   private String slug;
@@ -82,6 +78,10 @@ public class ListWholesaleCatalogsItem {
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
   private String storefrontId;
 
+  public static final String SERIALIZED_NAME_LISTED_AT = "listedAt";
+  @SerializedName(SERIALIZED_NAME_LISTED_AT)
+  private OffsetDateTime listedAt;
+
   public static final String SERIALIZED_NAME_MIN_ORDER_QUANTITY = "minOrderQuantity";
   @SerializedName(SERIALIZED_NAME_MIN_ORDER_QUANTITY)
   private BigDecimal minOrderQuantity;
@@ -89,6 +89,10 @@ public class ListWholesaleCatalogsItem {
   public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
+
+  public static final String SERIALIZED_NAME_VISIBILITY = "visibility";
+  @SerializedName(SERIALIZED_NAME_VISIBILITY)
+  private String visibility;
 
   public static final String SERIALIZED_NAME_COVER_IMAGE_URL = "coverImageUrl";
   @SerializedName(SERIALIZED_NAME_COVER_IMAGE_URL)
@@ -102,17 +106,13 @@ public class ListWholesaleCatalogsItem {
   @SerializedName(SERIALIZED_NAME_LISTED)
   private Boolean listed;
 
-  public static final String SERIALIZED_NAME_VISIBILITY = "visibility";
-  @SerializedName(SERIALIZED_NAME_VISIBILITY)
-  private String visibility;
+  public static final String SERIALIZED_NAME_SHIPPING_PRESET_ID = "shippingPresetId";
+  @SerializedName(SERIALIZED_NAME_SHIPPING_PRESET_ID)
+  private String shippingPresetId;
 
   public static final String SERIALIZED_NAME_RETURN_PRESET_ID = "returnPresetId";
   @SerializedName(SERIALIZED_NAME_RETURN_PRESET_ID)
   private String returnPresetId;
-
-  public static final String SERIALIZED_NAME_SHIPPING_PRESET_ID = "shippingPresetId";
-  @SerializedName(SERIALIZED_NAME_SHIPPING_PRESET_ID)
-  private String shippingPresetId;
 
   public static final String SERIALIZED_NAME_PAYMENT_PRESET_ID = "paymentPresetId";
   @SerializedName(SERIALIZED_NAME_PAYMENT_PRESET_ID)
@@ -380,29 +380,6 @@ public class ListWholesaleCatalogsItem {
   }
 
 
-  public ListWholesaleCatalogsItem listedAt(OffsetDateTime listedAt) {
-    
-    this.listedAt = listedAt;
-    return this;
-  }
-
-   /**
-   * Get listedAt
-   * @return listedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getListedAt() {
-    return listedAt;
-  }
-
-
-  public void setListedAt(OffsetDateTime listedAt) {
-    this.listedAt = listedAt;
-  }
-
-
   public ListWholesaleCatalogsItem slug(String slug) {
     
     this.slug = slug;
@@ -449,6 +426,29 @@ public class ListWholesaleCatalogsItem {
   }
 
 
+  public ListWholesaleCatalogsItem listedAt(OffsetDateTime listedAt) {
+    
+    this.listedAt = listedAt;
+    return this;
+  }
+
+   /**
+   * Get listedAt
+   * @return listedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getListedAt() {
+    return listedAt;
+  }
+
+
+  public void setListedAt(OffsetDateTime listedAt) {
+    this.listedAt = listedAt;
+  }
+
+
   public ListWholesaleCatalogsItem minOrderQuantity(BigDecimal minOrderQuantity) {
     
     this.minOrderQuantity = minOrderQuantity;
@@ -492,6 +492,29 @@ public class ListWholesaleCatalogsItem {
 
   public void setSellerUserId(String sellerUserId) {
     this.sellerUserId = sellerUserId;
+  }
+
+
+  public ListWholesaleCatalogsItem visibility(String visibility) {
+    
+    this.visibility = visibility;
+    return this;
+  }
+
+   /**
+   * Get visibility
+   * @return visibility
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getVisibility() {
+    return visibility;
+  }
+
+
+  public void setVisibility(String visibility) {
+    this.visibility = visibility;
   }
 
 
@@ -564,26 +587,26 @@ public class ListWholesaleCatalogsItem {
   }
 
 
-  public ListWholesaleCatalogsItem visibility(String visibility) {
+  public ListWholesaleCatalogsItem shippingPresetId(String shippingPresetId) {
     
-    this.visibility = visibility;
+    this.shippingPresetId = shippingPresetId;
     return this;
   }
 
    /**
-   * Get visibility
-   * @return visibility
+   * Get shippingPresetId
+   * @return shippingPresetId
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
-  public String getVisibility() {
-    return visibility;
+  public String getShippingPresetId() {
+    return shippingPresetId;
   }
 
 
-  public void setVisibility(String visibility) {
-    this.visibility = visibility;
+  public void setShippingPresetId(String shippingPresetId) {
+    this.shippingPresetId = shippingPresetId;
   }
 
 
@@ -607,29 +630,6 @@ public class ListWholesaleCatalogsItem {
 
   public void setReturnPresetId(String returnPresetId) {
     this.returnPresetId = returnPresetId;
-  }
-
-
-  public ListWholesaleCatalogsItem shippingPresetId(String shippingPresetId) {
-    
-    this.shippingPresetId = shippingPresetId;
-    return this;
-  }
-
-   /**
-   * Get shippingPresetId
-   * @return shippingPresetId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getShippingPresetId() {
-    return shippingPresetId;
-  }
-
-
-  public void setShippingPresetId(String shippingPresetId) {
-    this.shippingPresetId = shippingPresetId;
   }
 
 
@@ -978,17 +978,17 @@ public class ListWholesaleCatalogsItem {
         Objects.equals(this.createdAt, listWholesaleCatalogsItem.createdAt) &&
         Objects.equals(this.updatedAt, listWholesaleCatalogsItem.updatedAt) &&
         Objects.equals(this.description, listWholesaleCatalogsItem.description) &&
-        Objects.equals(this.listedAt, listWholesaleCatalogsItem.listedAt) &&
         Objects.equals(this.slug, listWholesaleCatalogsItem.slug) &&
         Objects.equals(this.storefrontId, listWholesaleCatalogsItem.storefrontId) &&
+        Objects.equals(this.listedAt, listWholesaleCatalogsItem.listedAt) &&
         Objects.equals(this.minOrderQuantity, listWholesaleCatalogsItem.minOrderQuantity) &&
         Objects.equals(this.sellerUserId, listWholesaleCatalogsItem.sellerUserId) &&
+        Objects.equals(this.visibility, listWholesaleCatalogsItem.visibility) &&
         Objects.equals(this.coverImageUrl, listWholesaleCatalogsItem.coverImageUrl) &&
         Objects.equals(this.minOrderCents, listWholesaleCatalogsItem.minOrderCents) &&
         Objects.equals(this.listed, listWholesaleCatalogsItem.listed) &&
-        Objects.equals(this.visibility, listWholesaleCatalogsItem.visibility) &&
-        Objects.equals(this.returnPresetId, listWholesaleCatalogsItem.returnPresetId) &&
         Objects.equals(this.shippingPresetId, listWholesaleCatalogsItem.shippingPresetId) &&
+        Objects.equals(this.returnPresetId, listWholesaleCatalogsItem.returnPresetId) &&
         Objects.equals(this.paymentPresetId, listWholesaleCatalogsItem.paymentPresetId) &&
         Objects.equals(this.autoApprove, listWholesaleCatalogsItem.autoApprove) &&
         Objects.equals(this.requiresBusinessVerification, listWholesaleCatalogsItem.requiresBusinessVerification) &&
@@ -1011,7 +1011,7 @@ public class ListWholesaleCatalogsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(itemCount, grantCount, pendingRequests, id, name, active, createdAt, updatedAt, description, listedAt, slug, storefrontId, minOrderQuantity, sellerUserId, coverImageUrl, minOrderCents, listed, visibility, returnPresetId, shippingPresetId, paymentPresetId, autoApprove, requiresBusinessVerification, directoryCategories, shipsFromRegion, directoryBlurb, boostedUntil, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta);
+    return Objects.hash(itemCount, grantCount, pendingRequests, id, name, active, createdAt, updatedAt, description, slug, storefrontId, listedAt, minOrderQuantity, sellerUserId, visibility, coverImageUrl, minOrderCents, listed, shippingPresetId, returnPresetId, paymentPresetId, autoApprove, requiresBusinessVerification, directoryCategories, shipsFromRegion, directoryBlurb, boostedUntil, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1034,17 +1034,17 @@ public class ListWholesaleCatalogsItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
-    sb.append("    listedAt: ").append(toIndentedString(listedAt)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    listedAt: ").append(toIndentedString(listedAt)).append("\n");
     sb.append("    minOrderQuantity: ").append(toIndentedString(minOrderQuantity)).append("\n");
     sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    visibility: ").append(toIndentedString(visibility)).append("\n");
     sb.append("    coverImageUrl: ").append(toIndentedString(coverImageUrl)).append("\n");
     sb.append("    minOrderCents: ").append(toIndentedString(minOrderCents)).append("\n");
     sb.append("    listed: ").append(toIndentedString(listed)).append("\n");
-    sb.append("    visibility: ").append(toIndentedString(visibility)).append("\n");
-    sb.append("    returnPresetId: ").append(toIndentedString(returnPresetId)).append("\n");
     sb.append("    shippingPresetId: ").append(toIndentedString(shippingPresetId)).append("\n");
+    sb.append("    returnPresetId: ").append(toIndentedString(returnPresetId)).append("\n");
     sb.append("    paymentPresetId: ").append(toIndentedString(paymentPresetId)).append("\n");
     sb.append("    autoApprove: ").append(toIndentedString(autoApprove)).append("\n");
     sb.append("    requiresBusinessVerification: ").append(toIndentedString(requiresBusinessVerification)).append("\n");

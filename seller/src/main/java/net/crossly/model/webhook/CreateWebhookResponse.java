@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,15 +23,18 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.threeten.bp.OffsetDateTime;
 
 /**
  * CreateWebhookResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWebhookResponse {
   public static final String SERIALIZED_NAME_SECRET = "secret";
   @SerializedName(SERIALIZED_NAME_SECRET)
@@ -41,6 +44,10 @@ public class CreateWebhookResponse {
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
 
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  private String name;
+
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
   private OffsetDateTime createdAt;
@@ -48,6 +55,91 @@ public class CreateWebhookResponse {
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
+  /**
+   * Gets or Sets kind
+   */
+  @JsonAdapter(KindEnum.Adapter.class)
+  public enum KindEnum {
+    JSON("json"),
+    
+    TEAMS("teams"),
+    
+    DISCORD("discord"),
+    
+    SLACK("slack"),
+    
+    TELEGRAM("telegram"),
+    
+    GOOGLE_CHAT("google_chat"),
+    
+    MATTERMOST("mattermost"),
+    
+    BASECAMP("basecamp"),
+    
+    ZAPIER("zapier");
+
+    private String value;
+
+    KindEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static KindEnum fromValue(String value) {
+      for (KindEnum b : KindEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<KindEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final KindEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public KindEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return KindEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  private KindEnum kind;
+
+  public static final String SERIALIZED_NAME_ENABLED = "enabled";
+  @SerializedName(SERIALIZED_NAME_ENABLED)
+  private Boolean enabled;
+
+  public static final String SERIALIZED_NAME_CONSECUTIVE_FAILURES = "consecutiveFailures";
+  @SerializedName(SERIALIZED_NAME_CONSECUTIVE_FAILURES)
+  private BigDecimal consecutiveFailures;
+
+  public static final String SERIALIZED_NAME_LAST_ERROR = "lastError";
+  @SerializedName(SERIALIZED_NAME_LAST_ERROR)
+  private String lastError;
+
+  public static final String SERIALIZED_NAME_LAST_ERROR_AT = "lastErrorAt";
+  @SerializedName(SERIALIZED_NAME_LAST_ERROR_AT)
+  private OffsetDateTime lastErrorAt;
 
   public static final String SERIALIZED_NAME_EVENTS = "events";
   @SerializedName(SERIALIZED_NAME_EVENTS)
@@ -57,9 +149,33 @@ public class CreateWebhookResponse {
   @SerializedName(SERIALIZED_NAME_URL)
   private String url;
 
-  public static final String SERIALIZED_NAME_ENABLED = "enabled";
-  @SerializedName(SERIALIZED_NAME_ENABLED)
-  private Boolean enabled;
+  public static final String SERIALIZED_NAME_SECRET_ROTATED_AT = "secretRotatedAt";
+  @SerializedName(SERIALIZED_NAME_SECRET_ROTATED_AT)
+  private OffsetDateTime secretRotatedAt;
+
+  public static final String SERIALIZED_NAME_LAST_DELIVERY_AT = "lastDeliveryAt";
+  @SerializedName(SERIALIZED_NAME_LAST_DELIVERY_AT)
+  private OffsetDateTime lastDeliveryAt;
+
+  public static final String SERIALIZED_NAME_OAUTH_APP_ID = "oauthAppId";
+  @SerializedName(SERIALIZED_NAME_OAUTH_APP_ID)
+  private String oauthAppId;
+
+  public static final String SERIALIZED_NAME_DESTINATION = "destination";
+  @SerializedName(SERIALIZED_NAME_DESTINATION)
+  private Map<String, Object> destination = new HashMap<String, Object>();
+
+  public static final String SERIALIZED_NAME_EVENT_DELIVERY = "eventDelivery";
+  @SerializedName(SERIALIZED_NAME_EVENT_DELIVERY)
+  private Boolean eventDelivery;
+
+  public static final String SERIALIZED_NAME_HAS_BOT_TOKEN = "hasBotToken";
+  @SerializedName(SERIALIZED_NAME_HAS_BOT_TOKEN)
+  private Boolean hasBotToken;
+
+  public static final String SERIALIZED_NAME_HEADER_NAMES = "headerNames";
+  @SerializedName(SERIALIZED_NAME_HEADER_NAMES)
+  private List<String> headerNames = new ArrayList<String>();
 
   public CreateWebhookResponse() { 
   }
@@ -74,8 +190,8 @@ public class CreateWebhookResponse {
    * Get secret
    * @return secret
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
   public String getSecret() {
     return secret;
@@ -107,6 +223,29 @@ public class CreateWebhookResponse {
 
   public void setId(String id) {
     this.id = id;
+  }
+
+
+  public CreateWebhookResponse name(String name) {
+    
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getName() {
+    return name;
+  }
+
+
+  public void setName(String name) {
+    this.name = name;
   }
 
 
@@ -153,6 +292,144 @@ public class CreateWebhookResponse {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+
+  public CreateWebhookResponse storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
+  public CreateWebhookResponse kind(KindEnum kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public KindEnum getKind() {
+    return kind;
+  }
+
+
+  public void setKind(KindEnum kind) {
+    this.kind = kind;
+  }
+
+
+  public CreateWebhookResponse enabled(Boolean enabled) {
+    
+    this.enabled = enabled;
+    return this;
+  }
+
+   /**
+   * Get enabled
+   * @return enabled
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getEnabled() {
+    return enabled;
+  }
+
+
+  public void setEnabled(Boolean enabled) {
+    this.enabled = enabled;
+  }
+
+
+  public CreateWebhookResponse consecutiveFailures(BigDecimal consecutiveFailures) {
+    
+    this.consecutiveFailures = consecutiveFailures;
+    return this;
+  }
+
+   /**
+   * Get consecutiveFailures
+   * @return consecutiveFailures
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getConsecutiveFailures() {
+    return consecutiveFailures;
+  }
+
+
+  public void setConsecutiveFailures(BigDecimal consecutiveFailures) {
+    this.consecutiveFailures = consecutiveFailures;
+  }
+
+
+  public CreateWebhookResponse lastError(String lastError) {
+    
+    this.lastError = lastError;
+    return this;
+  }
+
+   /**
+   * Get lastError
+   * @return lastError
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getLastError() {
+    return lastError;
+  }
+
+
+  public void setLastError(String lastError) {
+    this.lastError = lastError;
+  }
+
+
+  public CreateWebhookResponse lastErrorAt(OffsetDateTime lastErrorAt) {
+    
+    this.lastErrorAt = lastErrorAt;
+    return this;
+  }
+
+   /**
+   * Get lastErrorAt
+   * @return lastErrorAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getLastErrorAt() {
+    return lastErrorAt;
+  }
+
+
+  public void setLastErrorAt(OffsetDateTime lastErrorAt) {
+    this.lastErrorAt = lastErrorAt;
   }
 
 
@@ -207,26 +484,174 @@ public class CreateWebhookResponse {
   }
 
 
-  public CreateWebhookResponse enabled(Boolean enabled) {
+  public CreateWebhookResponse secretRotatedAt(OffsetDateTime secretRotatedAt) {
     
-    this.enabled = enabled;
+    this.secretRotatedAt = secretRotatedAt;
     return this;
   }
 
    /**
-   * Get enabled
-   * @return enabled
+   * Get secretRotatedAt
+   * @return secretRotatedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getSecretRotatedAt() {
+    return secretRotatedAt;
+  }
+
+
+  public void setSecretRotatedAt(OffsetDateTime secretRotatedAt) {
+    this.secretRotatedAt = secretRotatedAt;
+  }
+
+
+  public CreateWebhookResponse lastDeliveryAt(OffsetDateTime lastDeliveryAt) {
+    
+    this.lastDeliveryAt = lastDeliveryAt;
+    return this;
+  }
+
+   /**
+   * Get lastDeliveryAt
+   * @return lastDeliveryAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getLastDeliveryAt() {
+    return lastDeliveryAt;
+  }
+
+
+  public void setLastDeliveryAt(OffsetDateTime lastDeliveryAt) {
+    this.lastDeliveryAt = lastDeliveryAt;
+  }
+
+
+  public CreateWebhookResponse oauthAppId(String oauthAppId) {
+    
+    this.oauthAppId = oauthAppId;
+    return this;
+  }
+
+   /**
+   * Get oauthAppId
+   * @return oauthAppId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getOauthAppId() {
+    return oauthAppId;
+  }
+
+
+  public void setOauthAppId(String oauthAppId) {
+    this.oauthAppId = oauthAppId;
+  }
+
+
+  public CreateWebhookResponse destination(Map<String, Object> destination) {
+    
+    this.destination = destination;
+    return this;
+  }
+
+  public CreateWebhookResponse putDestinationItem(String key, Object destinationItem) {
+    this.destination.put(key, destinationItem);
+    return this;
+  }
+
+   /**
+   * Get destination
+   * @return destination
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public Boolean getEnabled() {
-    return enabled;
+  public Map<String, Object> getDestination() {
+    return destination;
   }
 
 
-  public void setEnabled(Boolean enabled) {
-    this.enabled = enabled;
+  public void setDestination(Map<String, Object> destination) {
+    this.destination = destination;
+  }
+
+
+  public CreateWebhookResponse eventDelivery(Boolean eventDelivery) {
+    
+    this.eventDelivery = eventDelivery;
+    return this;
+  }
+
+   /**
+   * Get eventDelivery
+   * @return eventDelivery
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getEventDelivery() {
+    return eventDelivery;
+  }
+
+
+  public void setEventDelivery(Boolean eventDelivery) {
+    this.eventDelivery = eventDelivery;
+  }
+
+
+  public CreateWebhookResponse hasBotToken(Boolean hasBotToken) {
+    
+    this.hasBotToken = hasBotToken;
+    return this;
+  }
+
+   /**
+   * Get hasBotToken
+   * @return hasBotToken
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getHasBotToken() {
+    return hasBotToken;
+  }
+
+
+  public void setHasBotToken(Boolean hasBotToken) {
+    this.hasBotToken = hasBotToken;
+  }
+
+
+  public CreateWebhookResponse headerNames(List<String> headerNames) {
+    
+    this.headerNames = headerNames;
+    return this;
+  }
+
+  public CreateWebhookResponse addHeaderNamesItem(String headerNamesItem) {
+    this.headerNames.add(headerNamesItem);
+    return this;
+  }
+
+   /**
+   * json: the custom header NAMES (values are credentials and never leave the api).
+   * @return headerNames
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "json: the custom header NAMES (values are credentials and never leave the api).")
+
+  public List<String> getHeaderNames() {
+    return headerNames;
+  }
+
+
+  public void setHeaderNames(List<String> headerNames) {
+    this.headerNames = headerNames;
   }
 
 
@@ -241,11 +666,24 @@ public class CreateWebhookResponse {
     CreateWebhookResponse createWebhookResponse = (CreateWebhookResponse) o;
     return Objects.equals(this.secret, createWebhookResponse.secret) &&
         Objects.equals(this.id, createWebhookResponse.id) &&
+        Objects.equals(this.name, createWebhookResponse.name) &&
         Objects.equals(this.createdAt, createWebhookResponse.createdAt) &&
         Objects.equals(this.description, createWebhookResponse.description) &&
+        Objects.equals(this.storefrontId, createWebhookResponse.storefrontId) &&
+        Objects.equals(this.kind, createWebhookResponse.kind) &&
+        Objects.equals(this.enabled, createWebhookResponse.enabled) &&
+        Objects.equals(this.consecutiveFailures, createWebhookResponse.consecutiveFailures) &&
+        Objects.equals(this.lastError, createWebhookResponse.lastError) &&
+        Objects.equals(this.lastErrorAt, createWebhookResponse.lastErrorAt) &&
         Objects.equals(this.events, createWebhookResponse.events) &&
         Objects.equals(this.url, createWebhookResponse.url) &&
-        Objects.equals(this.enabled, createWebhookResponse.enabled);
+        Objects.equals(this.secretRotatedAt, createWebhookResponse.secretRotatedAt) &&
+        Objects.equals(this.lastDeliveryAt, createWebhookResponse.lastDeliveryAt) &&
+        Objects.equals(this.oauthAppId, createWebhookResponse.oauthAppId) &&
+        Objects.equals(this.destination, createWebhookResponse.destination) &&
+        Objects.equals(this.eventDelivery, createWebhookResponse.eventDelivery) &&
+        Objects.equals(this.hasBotToken, createWebhookResponse.hasBotToken) &&
+        Objects.equals(this.headerNames, createWebhookResponse.headerNames);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -254,7 +692,7 @@ public class CreateWebhookResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(secret, id, createdAt, description, events, url, enabled);
+    return Objects.hash(secret, id, name, createdAt, description, storefrontId, kind, enabled, consecutiveFailures, lastError, lastErrorAt, events, url, secretRotatedAt, lastDeliveryAt, oauthAppId, destination, eventDelivery, hasBotToken, headerNames);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -270,11 +708,24 @@ public class CreateWebhookResponse {
     sb.append("class CreateWebhookResponse {\n");
     sb.append("    secret: ").append(toIndentedString(secret)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    consecutiveFailures: ").append(toIndentedString(consecutiveFailures)).append("\n");
+    sb.append("    lastError: ").append(toIndentedString(lastError)).append("\n");
+    sb.append("    lastErrorAt: ").append(toIndentedString(lastErrorAt)).append("\n");
     sb.append("    events: ").append(toIndentedString(events)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
-    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    secretRotatedAt: ").append(toIndentedString(secretRotatedAt)).append("\n");
+    sb.append("    lastDeliveryAt: ").append(toIndentedString(lastDeliveryAt)).append("\n");
+    sb.append("    oauthAppId: ").append(toIndentedString(oauthAppId)).append("\n");
+    sb.append("    destination: ").append(toIndentedString(destination)).append("\n");
+    sb.append("    eventDelivery: ").append(toIndentedString(eventDelivery)).append("\n");
+    sb.append("    hasBotToken: ").append(toIndentedString(hasBotToken)).append("\n");
+    sb.append("    headerNames: ").append(toIndentedString(headerNames)).append("\n");
     sb.append("}");
     return sb.toString();
   }

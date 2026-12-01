@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 <a name="createSaleBulkDelete"></a>
 # **createSaleBulkDelete**
-> CreateSaleBulkDeleteResponse createSaleBulkDelete()
+> CreateSaleBulkDeleteResponse createSaleBulkDelete(createSaleBulkDeleteRequest).execute();
 
 Bulk soft-delete sales rows.
 
@@ -34,8 +34,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SalesApi apiInstance = new SalesApi(defaultClient);
+    CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest = new CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
     try {
-      CreateSaleBulkDeleteResponse result = apiInstance.createSaleBulkDelete();
+      CreateSaleBulkDeleteResponse result = apiInstance.createSaleBulkDelete(createSaleBulkDeleteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SalesApi#createSaleBulkDelete");
@@ -49,7 +51,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -61,7 +66,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -77,7 +82,7 @@ This endpoint does not need any parameter.
 
 <a name="listSales"></a>
 # **listSales**
-> ListSalesResponse listSales()
+> ListSalesResponse listSales().page(page).limit(limit).execute();
 
 List sales (each unique sale event).
 
@@ -101,8 +106,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SalesApi apiInstance = new SalesApi(defaultClient);
+    Integer page = 1; // Integer | 
+    Integer limit = 25; // Integer | 
     try {
-      ListSalesResponse result = apiInstance.listSales();
+      ListSalesResponse result = apiInstance.listSales()
+            .page(page)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SalesApi#listSales");
@@ -116,7 +126,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **Integer**|  | [optional] [default to 1]
+ **limit** | **Integer**|  | [optional] [default to 25]
 
 ### Return type
 

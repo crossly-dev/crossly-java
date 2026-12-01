@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,13 +23,16 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import net.crossly.model.listing.ListListingsItemPricingAvgAsking;
+import net.crossly.model.listing.ListListingsItemPricingByPlatform;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListListingsItemPricing
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListListingsItemPricing {
   public static final String SERIALIZED_NAME_AVG_ASKING = "avgAsking";
   @SerializedName(SERIALIZED_NAME_AVG_ASKING)
@@ -38,6 +41,10 @@ public class ListListingsItemPricing {
   public static final String SERIALIZED_NAME_AVG_SALE = "avgSale";
   @SerializedName(SERIALIZED_NAME_AVG_SALE)
   private ListListingsItemPricingAvgAsking avgSale;
+
+  public static final String SERIALIZED_NAME_BY_PLATFORM = "byPlatform";
+  @SerializedName(SERIALIZED_NAME_BY_PLATFORM)
+  private List<ListListingsItemPricingByPlatform> byPlatform = null;
 
   public ListListingsItemPricing() { 
   }
@@ -88,6 +95,37 @@ public class ListListingsItemPricing {
   }
 
 
+  public ListListingsItemPricing byPlatform(List<ListListingsItemPricingByPlatform> byPlatform) {
+    
+    this.byPlatform = byPlatform;
+    return this;
+  }
+
+  public ListListingsItemPricing addByPlatformItem(ListListingsItemPricingByPlatform byPlatformItem) {
+    if (this.byPlatform == null) {
+      this.byPlatform = new ArrayList<ListListingsItemPricingByPlatform>();
+    }
+    this.byPlatform.add(byPlatformItem);
+    return this;
+  }
+
+   /**
+   * The asking price per marketplace (the dashboard grid&#39;s pinned \&quot;&lt;platform&gt; price\&quot; columns, shared listings-grid-layout.ts). Only when the caller asks for it (&#x60;rowPricingFor&#x60; opts.byPlatform): the public v1 list keeps its two averages.
+   * @return byPlatform
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The asking price per marketplace (the dashboard grid's pinned \"<platform> price\" columns, shared listings-grid-layout.ts). Only when the caller asks for it (`rowPricingFor` opts.byPlatform): the public v1 list keeps its two averages.")
+
+  public List<ListListingsItemPricingByPlatform> getByPlatform() {
+    return byPlatform;
+  }
+
+
+  public void setByPlatform(List<ListListingsItemPricingByPlatform> byPlatform) {
+    this.byPlatform = byPlatform;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -98,7 +136,8 @@ public class ListListingsItemPricing {
     }
     ListListingsItemPricing listListingsItemPricing = (ListListingsItemPricing) o;
     return Objects.equals(this.avgAsking, listListingsItemPricing.avgAsking) &&
-        Objects.equals(this.avgSale, listListingsItemPricing.avgSale);
+        Objects.equals(this.avgSale, listListingsItemPricing.avgSale) &&
+        Objects.equals(this.byPlatform, listListingsItemPricing.byPlatform);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -107,7 +146,7 @@ public class ListListingsItemPricing {
 
   @Override
   public int hashCode() {
-    return Objects.hash(avgAsking, avgSale);
+    return Objects.hash(avgAsking, avgSale, byPlatform);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -123,6 +162,7 @@ public class ListListingsItemPricing {
     sb.append("class ListListingsItemPricing {\n");
     sb.append("    avgAsking: ").append(toIndentedString(avgAsking)).append("\n");
     sb.append("    avgSale: ").append(toIndentedString(avgSale)).append("\n");
+    sb.append("    byPlatform: ").append(toIndentedString(byPlatform)).append("\n");
     sb.append("}");
     return sb.toString();
   }

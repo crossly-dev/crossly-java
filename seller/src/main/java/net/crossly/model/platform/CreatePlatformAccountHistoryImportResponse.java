@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,15 +24,22 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreatePlatformAccountHistoryImportResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreatePlatformAccountHistoryImportResponse {
   public static final String SERIALIZED_NAME_PENDING_ACCOUNTS = "pendingAccounts";
   @SerializedName(SERIALIZED_NAME_PENDING_ACCOUNTS)
   private BigDecimal pendingAccounts;
+
+  public static final String SERIALIZED_NAME_ACCOUNT_IDS = "accountIds";
+  @SerializedName(SERIALIZED_NAME_ACCOUNT_IDS)
+  private List<String> accountIds = null;
 
   public static final String SERIALIZED_NAME_LEDGER_FIRED = "ledgerFired";
   @SerializedName(SERIALIZED_NAME_LEDGER_FIRED)
@@ -41,6 +48,10 @@ public class CreatePlatformAccountHistoryImportResponse {
   public static final String SERIALIZED_NAME_LISTINGS_FIRED = "listingsFired";
   @SerializedName(SERIALIZED_NAME_LISTINGS_FIRED)
   private Boolean listingsFired;
+
+  public static final String SERIALIZED_NAME_MESSAGES_FIRED = "messagesFired";
+  @SerializedName(SERIALIZED_NAME_MESSAGES_FIRED)
+  private Boolean messagesFired;
 
   public static final String SERIALIZED_NAME_OK = "ok";
   @SerializedName(SERIALIZED_NAME_OK)
@@ -69,6 +80,37 @@ public class CreatePlatformAccountHistoryImportResponse {
 
   public void setPendingAccounts(BigDecimal pendingAccounts) {
     this.pendingAccounts = pendingAccounts;
+  }
+
+
+  public CreatePlatformAccountHistoryImportResponse accountIds(List<String> accountIds) {
+    
+    this.accountIds = accountIds;
+    return this;
+  }
+
+  public CreatePlatformAccountHistoryImportResponse addAccountIdsItem(String accountIdsItem) {
+    if (this.accountIds == null) {
+      this.accountIds = new ArrayList<String>();
+    }
+    this.accountIds.add(accountIdsItem);
+    return this;
+  }
+
+   /**
+   * The account rows the window was saved on (user_platform_accounts / platform_connections ids).
+   * @return accountIds
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The account rows the window was saved on (user_platform_accounts / platform_connections ids).")
+
+  public List<String> getAccountIds() {
+    return accountIds;
+  }
+
+
+  public void setAccountIds(List<String> accountIds) {
+    this.accountIds = accountIds;
   }
 
 
@@ -118,6 +160,29 @@ public class CreatePlatformAccountHistoryImportResponse {
   }
 
 
+  public CreatePlatformAccountHistoryImportResponse messagesFired(Boolean messagesFired) {
+    
+    this.messagesFired = messagesFired;
+    return this;
+  }
+
+   /**
+   * Get messagesFired
+   * @return messagesFired
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public Boolean getMessagesFired() {
+    return messagesFired;
+  }
+
+
+  public void setMessagesFired(Boolean messagesFired) {
+    this.messagesFired = messagesFired;
+  }
+
+
   public CreatePlatformAccountHistoryImportResponse ok(Boolean ok) {
     
     this.ok = ok;
@@ -151,14 +216,27 @@ public class CreatePlatformAccountHistoryImportResponse {
     }
     CreatePlatformAccountHistoryImportResponse createPlatformAccountHistoryImportResponse = (CreatePlatformAccountHistoryImportResponse) o;
     return Objects.equals(this.pendingAccounts, createPlatformAccountHistoryImportResponse.pendingAccounts) &&
+        Objects.equals(this.accountIds, createPlatformAccountHistoryImportResponse.accountIds) &&
         Objects.equals(this.ledgerFired, createPlatformAccountHistoryImportResponse.ledgerFired) &&
         Objects.equals(this.listingsFired, createPlatformAccountHistoryImportResponse.listingsFired) &&
+        Objects.equals(this.messagesFired, createPlatformAccountHistoryImportResponse.messagesFired) &&
         Objects.equals(this.ok, createPlatformAccountHistoryImportResponse.ok);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pendingAccounts, ledgerFired, listingsFired, ok);
+    return Objects.hash(pendingAccounts, accountIds, ledgerFired, listingsFired, messagesFired, ok);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -166,8 +244,10 @@ public class CreatePlatformAccountHistoryImportResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreatePlatformAccountHistoryImportResponse {\n");
     sb.append("    pendingAccounts: ").append(toIndentedString(pendingAccounts)).append("\n");
+    sb.append("    accountIds: ").append(toIndentedString(accountIds)).append("\n");
     sb.append("    ledgerFired: ").append(toIndentedString(ledgerFired)).append("\n");
     sb.append("    listingsFired: ").append(toIndentedString(listingsFired)).append("\n");
+    sb.append("    messagesFired: ").append(toIndentedString(messagesFired)).append("\n");
     sb.append("    ok: ").append(toIndentedString(ok)).append("\n");
     sb.append("}");
     return sb.toString();

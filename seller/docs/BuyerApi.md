@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 <a name="createSpatialAuctionRoomBid"></a>
 # **createSpatialAuctionRoomBid**
-> CreateSpatialAuctionRoomBidResponse createSpatialAuctionRoomBid(sceneId)
+> CreateSpatialAuctionRoomBidResponse createSpatialAuctionRoomBid(sceneId, createSpatialAuctionRoomBidRequest).execute();
 
 Bid on the lot currently up in a room.
 
@@ -36,8 +36,10 @@ public class Example {
 
     BuyerApi apiInstance = new BuyerApi(defaultClient);
     UUID sceneId = UUID.randomUUID(); // UUID | 
+    CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest = new CreateSpatialAuctionRoomBidRequest(); // CreateSpatialAuctionRoomBidRequest | 
     try {
-      CreateSpatialAuctionRoomBidResponse result = apiInstance.createSpatialAuctionRoomBid(sceneId);
+      CreateSpatialAuctionRoomBidResponse result = apiInstance.createSpatialAuctionRoomBid(sceneId, createSpatialAuctionRoomBidRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerApi#createSpatialAuctionRoomBid");
@@ -55,6 +57,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sceneId** | **UUID**|  |
+ **createSpatialAuctionRoomBidRequest** | **CreateSpatialAuctionRoomBidRequest**|  |
 
 ### Return type
 
@@ -66,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

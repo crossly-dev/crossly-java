@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,14 +27,43 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
 import net.crossly.model.team.CreateTeamAcceptResponse;
+import net.crossly.model.team.CreateTeamInvite2Request;
+import net.crossly.model.team.CreateTeamInvite2Response;
+import net.crossly.model.team.CreateTeamInviteRequest;
 import net.crossly.model.team.CreateTeamInviteResponse;
 import net.crossly.model.team.CreateTeamLeaveResponse;
+import net.crossly.model.team.CreateTeamMemberStoreRequest;
+import net.crossly.model.team.CreateTeamRevokeRequest;
 import net.crossly.model.team.CreateTeamRevokeResponse;
+import net.crossly.model.team.CreateTeamRoleRequest;
+import net.crossly.model.team.CreateTeamRoleResponse;
+import net.crossly.model.live.DeleteLiveClipResponse;
+import net.crossly.model.team.DeleteTeamRoleResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.common.GetAssigneeResponse;
+import net.crossly.model.team.GetTeamAlertRoutingResponse;
+import net.crossly.model.team.GetTeamMemberGovernanceResponse;
+import net.crossly.model.team.GetTeamMemberResponse;
 import net.crossly.model.team.GetTeamResponse;
+import net.crossly.model.team.GetTeamRoleResponse;
+import net.crossly.model.team.GetTeamSecurityResponse;
+import net.crossly.model.team.ListTeamInvitesResponse;
+import net.crossly.model.team.ListTeamMembersResponse;
+import net.crossly.model.team.ListTeamRolesResponse;
+import net.crossly.model.team.ListTeamStoresResponse;
 import net.crossly.model.common.OkResponse;
+import net.crossly.model.common.TeamMemberStoreResponse;
+import net.crossly.model.common.TokenObject;
 import java.util.UUID;
+import net.crossly.model.team.UpdateTeamAlertRoutingRequest;
+import net.crossly.model.team.UpdateTeamAlertRoutingResponse;
+import net.crossly.model.team.UpdateTeamMemberGovernanceRequest;
+import net.crossly.model.team.UpdateTeamMemberStoreRequest;
+import net.crossly.model.team.UpdateTeamRequest;
+import net.crossly.model.team.UpdateTeamRoleRequest;
+import net.crossly.model.team.UpdateTeamSecurityRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -79,24 +108,7 @@ public class TeamApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createTeamAccept
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTeamAcceptCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTeamAcceptCall(TokenObject tokenObject, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -111,7 +123,7 @@ public class TeamApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = tokenObject;
 
         // create path and map variables
         String localVarPath = "/v1/team/accept";
@@ -131,7 +143,7 @@ public class TeamApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -143,89 +155,130 @@ public class TeamApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTeamAcceptValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTeamAcceptValidateBeforeCall(TokenObject tokenObject, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'tokenObject' is set
+        if (tokenObject == null) {
+            throw new ApiException("Missing the required parameter 'tokenObject' when calling createTeamAccept(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createTeamAcceptCall(_callback);
+        okhttp3.Call localVarCall = createTeamAcceptCall(tokenObject, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Accept a team invitation by the raw token from its link.
-     * 
-     * @return CreateTeamAcceptResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTeamAcceptResponse createTeamAccept() throws ApiException {
-        ApiResponse<CreateTeamAcceptResponse> localVarResp = createTeamAcceptWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Accept a team invitation by the raw token from its link.
-     * 
-     * @return ApiResponse&lt;CreateTeamAcceptResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTeamAcceptResponse> createTeamAcceptWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createTeamAcceptValidateBeforeCall(null);
+    private ApiResponse<CreateTeamAcceptResponse> createTeamAcceptWithHttpInfo(TokenObject tokenObject) throws ApiException {
+        okhttp3.Call localVarCall = createTeamAcceptValidateBeforeCall(tokenObject, null);
         Type localVarReturnType = new TypeToken<CreateTeamAcceptResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Accept a team invitation by the raw token from its link. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTeamAcceptAsync(final ApiCallback<CreateTeamAcceptResponse> _callback) throws ApiException {
+    private okhttp3.Call createTeamAcceptAsync(TokenObject tokenObject, final ApiCallback<CreateTeamAcceptResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTeamAcceptValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createTeamAcceptValidateBeforeCall(tokenObject, _callback);
         Type localVarReturnType = new TypeToken<CreateTeamAcceptResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTeamAcceptRequest {
+        private final TokenObject tokenObject;
+
+        private APIcreateTeamAcceptRequest(TokenObject tokenObject) {
+            this.tokenObject = tokenObject;
+        }
+
+        /**
+         * Build call for createTeamAccept
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTeamAcceptCall(tokenObject, _callback);
+        }
+
+        /**
+         * Execute createTeamAccept request
+         * @return CreateTeamAcceptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTeamAcceptResponse execute() throws ApiException {
+            ApiResponse<CreateTeamAcceptResponse> localVarResp = createTeamAcceptWithHttpInfo(tokenObject);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTeamAccept request with HTTP info returned
+         * @return ApiResponse&lt;CreateTeamAcceptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTeamAcceptResponse> executeWithHttpInfo() throws ApiException {
+            return createTeamAcceptWithHttpInfo(tokenObject);
+        }
+
+        /**
+         * Execute createTeamAccept request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTeamAcceptResponse> _callback) throws ApiException {
+            return createTeamAcceptAsync(tokenObject, _callback);
+        }
+    }
+
     /**
-     * Build call for createTeamInvite
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Accept a team invitation by the raw token from its link.
+     * 
+     * @param tokenObject  (required)
+     * @return APIcreateTeamAcceptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -238,7 +291,10 @@ public class TeamApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTeamInviteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateTeamAcceptRequest createTeamAccept(TokenObject tokenObject) {
+        return new APIcreateTeamAcceptRequest(tokenObject);
+    }
+    private okhttp3.Call createTeamInviteCall(CreateTeamInviteRequest createTeamInviteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -253,7 +309,193 @@ public class TeamApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createTeamInviteRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/invites";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTeamInviteValidateBeforeCall(CreateTeamInviteRequest createTeamInviteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTeamInviteRequest' is set
+        if (createTeamInviteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTeamInviteRequest' when calling createTeamInvite(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createTeamInviteCall(createTeamInviteRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateTeamInviteResponse> createTeamInviteWithHttpInfo(CreateTeamInviteRequest createTeamInviteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTeamInviteValidateBeforeCall(createTeamInviteRequest, null);
+        Type localVarReturnType = new TypeToken<CreateTeamInviteResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createTeamInviteAsync(CreateTeamInviteRequest createTeamInviteRequest, final ApiCallback<CreateTeamInviteResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTeamInviteValidateBeforeCall(createTeamInviteRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateTeamInviteResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateTeamInviteRequest {
+        private final CreateTeamInviteRequest createTeamInviteRequest;
+
+        private APIcreateTeamInviteRequest(CreateTeamInviteRequest createTeamInviteRequest) {
+            this.createTeamInviteRequest = createTeamInviteRequest;
+        }
+
+        /**
+         * Build call for createTeamInvite
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTeamInviteCall(createTeamInviteRequest, _callback);
+        }
+
+        /**
+         * Execute createTeamInvite request
+         * @return CreateTeamInviteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTeamInviteResponse execute() throws ApiException {
+            ApiResponse<CreateTeamInviteResponse> localVarResp = createTeamInviteWithHttpInfo(createTeamInviteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTeamInvite request with HTTP info returned
+         * @return ApiResponse&lt;CreateTeamInviteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTeamInviteResponse> executeWithHttpInfo() throws ApiException {
+            return createTeamInviteWithHttpInfo(createTeamInviteRequest);
+        }
+
+        /**
+         * Execute createTeamInvite request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTeamInviteResponse> _callback) throws ApiException {
+            return createTeamInviteAsync(createTeamInviteRequest, _callback);
+        }
+    }
+
+    /**
+     * Invite someone to one or more stores, each with its permissions; returns the one-time accept URL.
+     * 
+     * @param createTeamInviteRequest  (required)
+     * @return APIcreateTeamInviteRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateTeamInviteRequest createTeamInvite(CreateTeamInviteRequest createTeamInviteRequest) {
+        return new APIcreateTeamInviteRequest(createTeamInviteRequest);
+    }
+    private okhttp3.Call createTeamInvite2Call(CreateTeamInvite2Request createTeamInvite2Request, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createTeamInvite2Request;
 
         // create path and map variables
         String localVarPath = "/v1/team/invite";
@@ -273,7 +515,7 @@ public class TeamApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -285,89 +527,130 @@ public class TeamApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTeamInviteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createTeamInvite2ValidateBeforeCall(CreateTeamInvite2Request createTeamInvite2Request, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTeamInvite2Request' is set
+        if (createTeamInvite2Request == null) {
+            throw new ApiException("Missing the required parameter 'createTeamInvite2Request' when calling createTeamInvite2(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createTeamInviteCall(_callback);
+        okhttp3.Call localVarCall = createTeamInvite2Call(createTeamInvite2Request, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Issue a team invitation; returns the one-time accept URL (nothing is emailed).
-     * 
-     * @return CreateTeamInviteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTeamInviteResponse createTeamInvite() throws ApiException {
-        ApiResponse<CreateTeamInviteResponse> localVarResp = createTeamInviteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Issue a team invitation; returns the one-time accept URL (nothing is emailed).
-     * 
-     * @return ApiResponse&lt;CreateTeamInviteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTeamInviteResponse> createTeamInviteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createTeamInviteValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<CreateTeamInviteResponse>(){}.getType();
+    private ApiResponse<CreateTeamInvite2Response> createTeamInvite2WithHttpInfo(CreateTeamInvite2Request createTeamInvite2Request) throws ApiException {
+        okhttp3.Call localVarCall = createTeamInvite2ValidateBeforeCall(createTeamInvite2Request, null);
+        Type localVarReturnType = new TypeToken<CreateTeamInvite2Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Issue a team invitation; returns the one-time accept URL (nothing is emailed). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTeamInviteAsync(final ApiCallback<CreateTeamInviteResponse> _callback) throws ApiException {
+    private okhttp3.Call createTeamInvite2Async(CreateTeamInvite2Request createTeamInvite2Request, final ApiCallback<CreateTeamInvite2Response> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTeamInviteValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreateTeamInviteResponse>(){}.getType();
+        okhttp3.Call localVarCall = createTeamInvite2ValidateBeforeCall(createTeamInvite2Request, _callback);
+        Type localVarReturnType = new TypeToken<CreateTeamInvite2Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTeamInvite2Request {
+        private final CreateTeamInvite2Request createTeamInvite2Request;
+
+        private APIcreateTeamInvite2Request(CreateTeamInvite2Request createTeamInvite2Request) {
+            this.createTeamInvite2Request = createTeamInvite2Request;
+        }
+
+        /**
+         * Build call for createTeamInvite2
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTeamInvite2Call(createTeamInvite2Request, _callback);
+        }
+
+        /**
+         * Execute createTeamInvite2 request
+         * @return CreateTeamInvite2Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTeamInvite2Response execute() throws ApiException {
+            ApiResponse<CreateTeamInvite2Response> localVarResp = createTeamInvite2WithHttpInfo(createTeamInvite2Request);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTeamInvite2 request with HTTP info returned
+         * @return ApiResponse&lt;CreateTeamInvite2Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTeamInvite2Response> executeWithHttpInfo() throws ApiException {
+            return createTeamInvite2WithHttpInfo(createTeamInvite2Request);
+        }
+
+        /**
+         * Execute createTeamInvite2 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTeamInvite2Response> _callback) throws ApiException {
+            return createTeamInvite2Async(createTeamInvite2Request, _callback);
+        }
+    }
+
     /**
-     * Build call for createTeamLeave
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Issue a team invitation; returns the one-time accept URL (nothing is emailed).
+     * 
+     * @param createTeamInvite2Request  (required)
+     * @return APIcreateTeamInvite2Request
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -380,7 +663,10 @@ public class TeamApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTeamLeaveCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateTeamInvite2Request createTeamInvite2(CreateTeamInvite2Request createTeamInvite2Request) {
+        return new APIcreateTeamInvite2Request(createTeamInvite2Request);
+    }
+    private okhttp3.Call createTeamLeaveCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -435,81 +721,114 @@ public class TeamApi {
 
     }
 
-    /**
-     * Leave every team this user is currently a member of.
-     * 
-     * @return CreateTeamLeaveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTeamLeaveResponse createTeamLeave() throws ApiException {
-        ApiResponse<CreateTeamLeaveResponse> localVarResp = createTeamLeaveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Leave every team this user is currently a member of.
-     * 
-     * @return ApiResponse&lt;CreateTeamLeaveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTeamLeaveResponse> createTeamLeaveWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateTeamLeaveResponse> createTeamLeaveWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createTeamLeaveValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateTeamLeaveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Leave every team this user is currently a member of. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTeamLeaveAsync(final ApiCallback<CreateTeamLeaveResponse> _callback) throws ApiException {
+    private okhttp3.Call createTeamLeaveAsync(final ApiCallback<CreateTeamLeaveResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTeamLeaveValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateTeamLeaveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateTeamLeaveRequest {
+
+        private APIcreateTeamLeaveRequest() {
+        }
+
+        /**
+         * Build call for createTeamLeave
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTeamLeaveCall(_callback);
+        }
+
+        /**
+         * Execute createTeamLeave request
+         * @return CreateTeamLeaveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTeamLeaveResponse execute() throws ApiException {
+            ApiResponse<CreateTeamLeaveResponse> localVarResp = createTeamLeaveWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTeamLeave request with HTTP info returned
+         * @return ApiResponse&lt;CreateTeamLeaveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTeamLeaveResponse> executeWithHttpInfo() throws ApiException {
+            return createTeamLeaveWithHttpInfo();
+        }
+
+        /**
+         * Execute createTeamLeave request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTeamLeaveResponse> _callback) throws ApiException {
+            return createTeamLeaveAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createTeamRevoke
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Leave every team this user is currently a member of.
+     * 
+     * @return APIcreateTeamLeaveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -522,7 +841,577 @@ public class TeamApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTeamRevokeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateTeamLeaveRequest createTeamLeave() {
+        return new APIcreateTeamLeaveRequest();
+    }
+    private okhttp3.Call createTeamMemberStoreCall(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createTeamMemberStoreRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/members/{id}/stores"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTeamMemberStoreValidateBeforeCall(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createTeamMemberStore(Async)");
+        }
+        
+        // verify the required parameter 'createTeamMemberStoreRequest' is set
+        if (createTeamMemberStoreRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTeamMemberStoreRequest' when calling createTeamMemberStore(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createTeamMemberStoreCall(id, createTeamMemberStoreRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<TeamMemberStoreResponse> createTeamMemberStoreWithHttpInfo(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTeamMemberStoreValidateBeforeCall(id, createTeamMemberStoreRequest, null);
+        Type localVarReturnType = new TypeToken<TeamMemberStoreResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createTeamMemberStoreAsync(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest, final ApiCallback<TeamMemberStoreResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTeamMemberStoreValidateBeforeCall(id, createTeamMemberStoreRequest, _callback);
+        Type localVarReturnType = new TypeToken<TeamMemberStoreResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateTeamMemberStoreRequest {
+        private final String id;
+        private final CreateTeamMemberStoreRequest createTeamMemberStoreRequest;
+
+        private APIcreateTeamMemberStoreRequest(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest) {
+            this.id = id;
+            this.createTeamMemberStoreRequest = createTeamMemberStoreRequest;
+        }
+
+        /**
+         * Build call for createTeamMemberStore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTeamMemberStoreCall(id, createTeamMemberStoreRequest, _callback);
+        }
+
+        /**
+         * Execute createTeamMemberStore request
+         * @return TeamMemberStoreResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public TeamMemberStoreResponse execute() throws ApiException {
+            ApiResponse<TeamMemberStoreResponse> localVarResp = createTeamMemberStoreWithHttpInfo(id, createTeamMemberStoreRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTeamMemberStore request with HTTP info returned
+         * @return ApiResponse&lt;TeamMemberStoreResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TeamMemberStoreResponse> executeWithHttpInfo() throws ApiException {
+            return createTeamMemberStoreWithHttpInfo(id, createTeamMemberStoreRequest);
+        }
+
+        /**
+         * Execute createTeamMemberStore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TeamMemberStoreResponse> _callback) throws ApiException {
+            return createTeamMemberStoreAsync(id, createTeamMemberStoreRequest, _callback);
+        }
+    }
+
+    /**
+     * Add a team member to a store with its permissions.
+     * 
+     * @param id  (required)
+     * @param createTeamMemberStoreRequest  (required)
+     * @return APIcreateTeamMemberStoreRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateTeamMemberStoreRequest createTeamMemberStore(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest) {
+        return new APIcreateTeamMemberStoreRequest(id, createTeamMemberStoreRequest);
+    }
+    private okhttp3.Call createTeamRevokeCall(CreateTeamRevokeRequest createTeamRevokeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createTeamRevokeRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/revoke";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTeamRevokeValidateBeforeCall(CreateTeamRevokeRequest createTeamRevokeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTeamRevokeRequest' is set
+        if (createTeamRevokeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTeamRevokeRequest' when calling createTeamRevoke(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createTeamRevokeCall(createTeamRevokeRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateTeamRevokeResponse> createTeamRevokeWithHttpInfo(CreateTeamRevokeRequest createTeamRevokeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTeamRevokeValidateBeforeCall(createTeamRevokeRequest, null);
+        Type localVarReturnType = new TypeToken<CreateTeamRevokeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createTeamRevokeAsync(CreateTeamRevokeRequest createTeamRevokeRequest, final ApiCallback<CreateTeamRevokeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTeamRevokeValidateBeforeCall(createTeamRevokeRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateTeamRevokeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateTeamRevokeRequest {
+        private final CreateTeamRevokeRequest createTeamRevokeRequest;
+
+        private APIcreateTeamRevokeRequest(CreateTeamRevokeRequest createTeamRevokeRequest) {
+            this.createTeamRevokeRequest = createTeamRevokeRequest;
+        }
+
+        /**
+         * Build call for createTeamRevoke
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTeamRevokeCall(createTeamRevokeRequest, _callback);
+        }
+
+        /**
+         * Execute createTeamRevoke request
+         * @return CreateTeamRevokeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTeamRevokeResponse execute() throws ApiException {
+            ApiResponse<CreateTeamRevokeResponse> localVarResp = createTeamRevokeWithHttpInfo(createTeamRevokeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTeamRevoke request with HTTP info returned
+         * @return ApiResponse&lt;CreateTeamRevokeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTeamRevokeResponse> executeWithHttpInfo() throws ApiException {
+            return createTeamRevokeWithHttpInfo(createTeamRevokeRequest);
+        }
+
+        /**
+         * Execute createTeamRevoke request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTeamRevokeResponse> _callback) throws ApiException {
+            return createTeamRevokeAsync(createTeamRevokeRequest, _callback);
+        }
+    }
+
+    /**
+     * Revoke a pending invite OR an active team member.
+     * 
+     * @param createTeamRevokeRequest  (required)
+     * @return APIcreateTeamRevokeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateTeamRevokeRequest createTeamRevoke(CreateTeamRevokeRequest createTeamRevokeRequest) {
+        return new APIcreateTeamRevokeRequest(createTeamRevokeRequest);
+    }
+    private okhttp3.Call createTeamRoleCall(CreateTeamRoleRequest createTeamRoleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createTeamRoleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/roles";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTeamRoleValidateBeforeCall(CreateTeamRoleRequest createTeamRoleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createTeamRoleRequest' is set
+        if (createTeamRoleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createTeamRoleRequest' when calling createTeamRole(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createTeamRoleCall(createTeamRoleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateTeamRoleResponse> createTeamRoleWithHttpInfo(CreateTeamRoleRequest createTeamRoleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTeamRoleValidateBeforeCall(createTeamRoleRequest, null);
+        Type localVarReturnType = new TypeToken<CreateTeamRoleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createTeamRoleAsync(CreateTeamRoleRequest createTeamRoleRequest, final ApiCallback<CreateTeamRoleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTeamRoleValidateBeforeCall(createTeamRoleRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateTeamRoleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateTeamRoleRequest {
+        private final CreateTeamRoleRequest createTeamRoleRequest;
+
+        private APIcreateTeamRoleRequest(CreateTeamRoleRequest createTeamRoleRequest) {
+            this.createTeamRoleRequest = createTeamRoleRequest;
+        }
+
+        /**
+         * Build call for createTeamRole
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createTeamRoleCall(createTeamRoleRequest, _callback);
+        }
+
+        /**
+         * Execute createTeamRole request
+         * @return CreateTeamRoleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTeamRoleResponse execute() throws ApiException {
+            ApiResponse<CreateTeamRoleResponse> localVarResp = createTeamRoleWithHttpInfo(createTeamRoleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createTeamRole request with HTTP info returned
+         * @return ApiResponse&lt;CreateTeamRoleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTeamRoleResponse> executeWithHttpInfo() throws ApiException {
+            return createTeamRoleWithHttpInfo(createTeamRoleRequest);
+        }
+
+        /**
+         * Execute createTeamRole request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTeamRoleResponse> _callback) throws ApiException {
+            return createTeamRoleAsync(createTeamRoleRequest, _callback);
+        }
+    }
+
+    /**
+     * Save a custom team role: a name and the store permissions it holds.
+     * 
+     * @param createTeamRoleRequest  (required)
+     * @return APIcreateTeamRoleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateTeamRoleRequest createTeamRole(CreateTeamRoleRequest createTeamRoleRequest) {
+        return new APIcreateTeamRoleRequest(createTeamRoleRequest);
+    }
+    private okhttp3.Call deleteTeamMemberStoreCall(String id, String store, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -540,7 +1429,9 @@ public class TeamApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/team/revoke";
+        String localVarPath = "/v1/team/members/{id}/stores/{store}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()))
+            .replaceAll("\\{" + "store" + "\\}", localVarApiClient.escapeString(store.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -565,93 +1456,142 @@ public class TeamApi {
         }
 
         String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createTeamRevokeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteTeamMemberStoreValidateBeforeCall(String id, String store, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteTeamMemberStore(Async)");
+        }
+        
+        // verify the required parameter 'store' is set
+        if (store == null) {
+            throw new ApiException("Missing the required parameter 'store' when calling deleteTeamMemberStore(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createTeamRevokeCall(_callback);
+        okhttp3.Call localVarCall = deleteTeamMemberStoreCall(id, store, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Revoke a pending invite OR an active team member.
-     * 
-     * @return CreateTeamRevokeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateTeamRevokeResponse createTeamRevoke() throws ApiException {
-        ApiResponse<CreateTeamRevokeResponse> localVarResp = createTeamRevokeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Revoke a pending invite OR an active team member.
-     * 
-     * @return ApiResponse&lt;CreateTeamRevokeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateTeamRevokeResponse> createTeamRevokeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createTeamRevokeValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<CreateTeamRevokeResponse>(){}.getType();
+    private ApiResponse<DeleteLiveClipResponse> deleteTeamMemberStoreWithHttpInfo(String id, String store) throws ApiException {
+        okhttp3.Call localVarCall = deleteTeamMemberStoreValidateBeforeCall(id, store, null);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Revoke a pending invite OR an active team member. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createTeamRevokeAsync(final ApiCallback<CreateTeamRevokeResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteTeamMemberStoreAsync(String id, String store, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTeamRevokeValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreateTeamRevokeResponse>(){}.getType();
+        okhttp3.Call localVarCall = deleteTeamMemberStoreValidateBeforeCall(id, store, _callback);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteTeamMemberStoreRequest {
+        private final String id;
+        private final String store;
+
+        private APIdeleteTeamMemberStoreRequest(String id, String store) {
+            this.id = id;
+            this.store = store;
+        }
+
+        /**
+         * Build call for deleteTeamMemberStore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteTeamMemberStoreCall(id, store, _callback);
+        }
+
+        /**
+         * Execute deleteTeamMemberStore request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteTeamMemberStoreWithHttpInfo(id, store);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteTeamMemberStore request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteTeamMemberStoreWithHttpInfo(id, store);
+        }
+
+        /**
+         * Execute deleteTeamMemberStore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteTeamMemberStoreAsync(id, store, _callback);
+        }
+    }
+
     /**
-     * Build call for getTeam
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Remove a team member from one store (their other stores stay).
+     * 
+     * @param id  (required)
+     * @param store  (required)
+     * @return APIdeleteTeamMemberStoreRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -664,7 +1604,375 @@ public class TeamApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTeamCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteTeamMemberStoreRequest deleteTeamMemberStore(String id, String store) {
+        return new APIdeleteTeamMemberStoreRequest(id, store);
+    }
+    private okhttp3.Call deleteTeamRoleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/roles/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteTeamRoleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteTeamRole(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteTeamRoleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteTeamRoleResponse> deleteTeamRoleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteTeamRoleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteTeamRoleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteTeamRoleAsync(String id, final ApiCallback<DeleteTeamRoleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteTeamRoleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteTeamRoleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteTeamRoleRequest {
+        private final String id;
+
+        private APIdeleteTeamRoleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteTeamRole
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteTeamRoleCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteTeamRole request
+         * @return DeleteTeamRoleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteTeamRoleResponse execute() throws ApiException {
+            ApiResponse<DeleteTeamRoleResponse> localVarResp = deleteTeamRoleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteTeamRole request with HTTP info returned
+         * @return ApiResponse&lt;DeleteTeamRoleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteTeamRoleResponse> executeWithHttpInfo() throws ApiException {
+            return deleteTeamRoleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteTeamRole request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteTeamRoleResponse> _callback) throws ApiException {
+            return deleteTeamRoleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete a saved team role; grants following it keep what they hold, as custom grants.
+     * 
+     * @param id  (required)
+     * @return APIdeleteTeamRoleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteTeamRoleRequest deleteTeamRole(String id) {
+        return new APIdeleteTeamRoleRequest(id);
+    }
+    private okhttp3.Call getAssigneeCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/assignees";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAssigneeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAssigneeCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAssigneeResponse> getAssigneeWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAssigneeValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAssigneeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAssigneeAsync(final ApiCallback<GetAssigneeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAssigneeValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAssigneeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAssigneeRequest {
+
+        private APIgetAssigneeRequest() {
+        }
+
+        /**
+         * Build call for getAssignee
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAssigneeCall(_callback);
+        }
+
+        /**
+         * Execute getAssignee request
+         * @return GetAssigneeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAssigneeResponse execute() throws ApiException {
+            ApiResponse<GetAssigneeResponse> localVarResp = getAssigneeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAssignee request with HTTP info returned
+         * @return ApiResponse&lt;GetAssigneeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAssigneeResponse> executeWithHttpInfo() throws ApiException {
+            return getAssigneeWithHttpInfo();
+        }
+
+        /**
+         * Execute getAssignee request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAssigneeResponse> _callback) throws ApiException {
+            return getAssigneeAsync(_callback);
+        }
+    }
+
+    /**
+     * The teammates work can be assigned to (active seats; isMe marks yours).
+     * 
+     * @return APIgetAssigneeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAssigneeRequest getAssignee() {
+        return new APIgetAssigneeRequest();
+    }
+    private okhttp3.Call getTeamCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -719,82 +2027,114 @@ public class TeamApi {
 
     }
 
-    /**
-     * List pending team invitations + active members.
-     * 
-     * @return GetTeamResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTeamResponse getTeam() throws ApiException {
-        ApiResponse<GetTeamResponse> localVarResp = getTeamWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List pending team invitations + active members.
-     * 
-     * @return ApiResponse&lt;GetTeamResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTeamResponse> getTeamWithHttpInfo() throws ApiException {
+    private ApiResponse<GetTeamResponse> getTeamWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getTeamValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetTeamResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List pending team invitations + active members. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTeamAsync(final ApiCallback<GetTeamResponse> _callback) throws ApiException {
+    private okhttp3.Call getTeamAsync(final ApiCallback<GetTeamResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTeamValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetTeamResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTeamRequest {
+
+        private APIgetTeamRequest() {
+        }
+
+        /**
+         * Build call for getTeam
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTeamCall(_callback);
+        }
+
+        /**
+         * Execute getTeam request
+         * @return GetTeamResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamResponse execute() throws ApiException {
+            ApiResponse<GetTeamResponse> localVarResp = getTeamWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTeam request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamResponse> executeWithHttpInfo() throws ApiException {
+            return getTeamWithHttpInfo();
+        }
+
+        /**
+         * Execute getTeam request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamResponse> _callback) throws ApiException {
+            return getTeamAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateTeam
-     * @param memberId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List pending team invitations + active members.
+     * 
+     * @return APIgetTeamRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -807,7 +2147,10 @@ public class TeamApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateTeamCall(UUID memberId, final ApiCallback _callback) throws ApiException {
+    public APIgetTeamRequest getTeam() {
+        return new APIgetTeamRequest();
+    }
+    private okhttp3.Call getTeamAlertRoutingCall(String storefrontId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -825,8 +2168,201 @@ public class TeamApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/team/{memberId}"
-            .replaceAll("\\{" + "memberId" + "\\}", localVarApiClient.escapeString(memberId.toString()));
+        String localVarPath = "/v1/team/alert-routing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (storefrontId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("storefrontId", storefrontId));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTeamAlertRoutingValidateBeforeCall(String storefrontId, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getTeamAlertRoutingCall(storefrontId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetTeamAlertRoutingResponse> getTeamAlertRoutingWithHttpInfo(String storefrontId) throws ApiException {
+        okhttp3.Call localVarCall = getTeamAlertRoutingValidateBeforeCall(storefrontId, null);
+        Type localVarReturnType = new TypeToken<GetTeamAlertRoutingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTeamAlertRoutingAsync(String storefrontId, final ApiCallback<GetTeamAlertRoutingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTeamAlertRoutingValidateBeforeCall(storefrontId, _callback);
+        Type localVarReturnType = new TypeToken<GetTeamAlertRoutingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTeamAlertRoutingRequest {
+        private String storefrontId;
+
+        private APIgetTeamAlertRoutingRequest() {
+        }
+
+        /**
+         * Set storefrontId
+         * @param storefrontId  (optional)
+         * @return APIgetTeamAlertRoutingRequest
+         */
+        public APIgetTeamAlertRoutingRequest storefrontId(String storefrontId) {
+            this.storefrontId = storefrontId;
+            return this;
+        }
+
+        /**
+         * Build call for getTeamAlertRouting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTeamAlertRoutingCall(storefrontId, _callback);
+        }
+
+        /**
+         * Execute getTeamAlertRouting request
+         * @return GetTeamAlertRoutingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamAlertRoutingResponse execute() throws ApiException {
+            ApiResponse<GetTeamAlertRoutingResponse> localVarResp = getTeamAlertRoutingWithHttpInfo(storefrontId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTeamAlertRouting request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamAlertRoutingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamAlertRoutingResponse> executeWithHttpInfo() throws ApiException {
+            return getTeamAlertRoutingWithHttpInfo(storefrontId);
+        }
+
+        /**
+         * Execute getTeamAlertRouting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamAlertRoutingResponse> _callback) throws ApiException {
+            return getTeamAlertRoutingAsync(storefrontId, _callback);
+        }
+    }
+
+    /**
+     * Who gets each alert group of a store: the owner, routed teammates, and the teammates&#39; channels.
+     * 
+     * @return APIgetTeamAlertRoutingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTeamAlertRoutingRequest getTeamAlertRouting() {
+        return new APIgetTeamAlertRoutingRequest();
+    }
+    private okhttp3.Call getTeamMemberCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/members/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -851,77 +2387,2044 @@ public class TeamApi {
         }
 
         String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTeamMemberValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getTeamMember(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getTeamMemberCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetTeamMemberResponse> getTeamMemberWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getTeamMemberValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetTeamMemberResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTeamMemberAsync(String id, final ApiCallback<GetTeamMemberResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTeamMemberValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetTeamMemberResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTeamMemberRequest {
+        private final String id;
+
+        private APIgetTeamMemberRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTeamMember
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTeamMemberCall(id, _callback);
+        }
+
+        /**
+         * Execute getTeamMember request
+         * @return GetTeamMemberResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamMemberResponse execute() throws ApiException {
+            ApiResponse<GetTeamMemberResponse> localVarResp = getTeamMemberWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTeamMember request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamMemberResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamMemberResponse> executeWithHttpInfo() throws ApiException {
+            return getTeamMemberWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTeamMember request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamMemberResponse> _callback) throws ApiException {
+            return getTeamMemberAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One team member: added, last active and the stores they staff.
+     * 
+     * @param id  (required)
+     * @return APIgetTeamMemberRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTeamMemberRequest getTeamMember(String id) {
+        return new APIgetTeamMemberRequest(id);
+    }
+    private okhttp3.Call getTeamMemberGovernanceCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/members/{id}/governance"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTeamMemberGovernanceValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getTeamMemberGovernance(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getTeamMemberGovernanceCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetTeamMemberGovernanceResponse> getTeamMemberGovernanceWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getTeamMemberGovernanceValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetTeamMemberGovernanceResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTeamMemberGovernanceAsync(String id, final ApiCallback<GetTeamMemberGovernanceResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTeamMemberGovernanceValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetTeamMemberGovernanceResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTeamMemberGovernanceRequest {
+        private final String id;
+
+        private APIgetTeamMemberGovernanceRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTeamMemberGovernance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTeamMemberGovernanceCall(id, _callback);
+        }
+
+        /**
+         * Execute getTeamMemberGovernance request
+         * @return GetTeamMemberGovernanceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamMemberGovernanceResponse execute() throws ApiException {
+            ApiResponse<GetTeamMemberGovernanceResponse> localVarResp = getTeamMemberGovernanceWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTeamMemberGovernance request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamMemberGovernanceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamMemberGovernanceResponse> executeWithHttpInfo() throws ApiException {
+            return getTeamMemberGovernanceWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTeamMemberGovernance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamMemberGovernanceResponse> _callback) throws ApiException {
+            return getTeamMemberGovernanceAsync(id, _callback);
+        }
+    }
+
+    /**
+     * A teammate&#39;s access window (end date) and working hours.
+     * 
+     * @param id  (required)
+     * @return APIgetTeamMemberGovernanceRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTeamMemberGovernanceRequest getTeamMemberGovernance(String id) {
+        return new APIgetTeamMemberGovernanceRequest(id);
+    }
+    private okhttp3.Call getTeamMemberStoreCall(String id, String store, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/members/{id}/stores/{store}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()))
+            .replaceAll("\\{" + "store" + "\\}", localVarApiClient.escapeString(store.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTeamMemberStoreValidateBeforeCall(String id, String store, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getTeamMemberStore(Async)");
+        }
+        
+        // verify the required parameter 'store' is set
+        if (store == null) {
+            throw new ApiException("Missing the required parameter 'store' when calling getTeamMemberStore(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getTeamMemberStoreCall(id, store, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<TeamMemberStoreResponse> getTeamMemberStoreWithHttpInfo(String id, String store) throws ApiException {
+        okhttp3.Call localVarCall = getTeamMemberStoreValidateBeforeCall(id, store, null);
+        Type localVarReturnType = new TypeToken<TeamMemberStoreResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTeamMemberStoreAsync(String id, String store, final ApiCallback<TeamMemberStoreResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTeamMemberStoreValidateBeforeCall(id, store, _callback);
+        Type localVarReturnType = new TypeToken<TeamMemberStoreResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTeamMemberStoreRequest {
+        private final String id;
+        private final String store;
+
+        private APIgetTeamMemberStoreRequest(String id, String store) {
+            this.id = id;
+            this.store = store;
+        }
+
+        /**
+         * Build call for getTeamMemberStore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTeamMemberStoreCall(id, store, _callback);
+        }
+
+        /**
+         * Execute getTeamMemberStore request
+         * @return TeamMemberStoreResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public TeamMemberStoreResponse execute() throws ApiException {
+            ApiResponse<TeamMemberStoreResponse> localVarResp = getTeamMemberStoreWithHttpInfo(id, store);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTeamMemberStore request with HTTP info returned
+         * @return ApiResponse&lt;TeamMemberStoreResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TeamMemberStoreResponse> executeWithHttpInfo() throws ApiException {
+            return getTeamMemberStoreWithHttpInfo(id, store);
+        }
+
+        /**
+         * Execute getTeamMemberStore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TeamMemberStoreResponse> _callback) throws ApiException {
+            return getTeamMemberStoreAsync(id, store, _callback);
+        }
+    }
+
+    /**
+     * A member&#39;s permissions and limits in one store (&#x60;all&#x60; &#x3D; all current and future stores).
+     * 
+     * @param id  (required)
+     * @param store  (required)
+     * @return APIgetTeamMemberStoreRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTeamMemberStoreRequest getTeamMemberStore(String id, String store) {
+        return new APIgetTeamMemberStoreRequest(id, store);
+    }
+    private okhttp3.Call getTeamRoleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/roles/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTeamRoleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getTeamRole(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getTeamRoleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetTeamRoleResponse> getTeamRoleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getTeamRoleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetTeamRoleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTeamRoleAsync(String id, final ApiCallback<GetTeamRoleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTeamRoleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetTeamRoleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTeamRoleRequest {
+        private final String id;
+
+        private APIgetTeamRoleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTeamRole
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTeamRoleCall(id, _callback);
+        }
+
+        /**
+         * Execute getTeamRole request
+         * @return GetTeamRoleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamRoleResponse execute() throws ApiException {
+            ApiResponse<GetTeamRoleResponse> localVarResp = getTeamRoleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTeamRole request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamRoleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamRoleResponse> executeWithHttpInfo() throws ApiException {
+            return getTeamRoleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getTeamRole request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamRoleResponse> _callback) throws ApiException {
+            return getTeamRoleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One saved team role with the store grants following it.
+     * 
+     * @param id  (required)
+     * @return APIgetTeamRoleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTeamRoleRequest getTeamRole(String id) {
+        return new APIgetTeamRoleRequest(id);
+    }
+    private okhttp3.Call getTeamSecurityCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/security";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTeamSecurityValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getTeamSecurityCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetTeamSecurityResponse> getTeamSecurityWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getTeamSecurityValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetTeamSecurityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTeamSecurityAsync(final ApiCallback<GetTeamSecurityResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTeamSecurityValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetTeamSecurityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTeamSecurityRequest {
+
+        private APIgetTeamSecurityRequest() {
+        }
+
+        /**
+         * Build call for getTeamSecurity
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTeamSecurityCall(_callback);
+        }
+
+        /**
+         * Execute getTeamSecurity request
+         * @return GetTeamSecurityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamSecurityResponse execute() throws ApiException {
+            ApiResponse<GetTeamSecurityResponse> localVarResp = getTeamSecurityWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTeamSecurity request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamSecurityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamSecurityResponse> executeWithHttpInfo() throws ApiException {
+            return getTeamSecurityWithHttpInfo();
+        }
+
+        /**
+         * Execute getTeamSecurity request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamSecurityResponse> _callback) throws ApiException {
+            return getTeamSecurityAsync(_callback);
+        }
+    }
+
+    /**
+     * The team&#39;s two-step sign-in rule, with which teammates have a second factor.
+     * 
+     * @return APIgetTeamSecurityRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTeamSecurityRequest getTeamSecurity() {
+        return new APIgetTeamSecurityRequest();
+    }
+    private okhttp3.Call listTeamInvitesCall(String store, String status, String sort, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/invites";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (store != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("store", store));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTeamInvitesValidateBeforeCall(String store, String status, String sort, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listTeamInvitesCall(store, status, sort, q, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListTeamInvitesResponse> listTeamInvitesWithHttpInfo(String store, String status, String sort, String q, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listTeamInvitesValidateBeforeCall(store, status, sort, q, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListTeamInvitesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTeamInvitesAsync(String store, String status, String sort, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListTeamInvitesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTeamInvitesValidateBeforeCall(store, status, sort, q, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListTeamInvitesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTeamInvitesRequest {
+        private String store;
+        private String status;
+        private String sort;
+        private String q;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistTeamInvitesRequest() {
+        }
+
+        /**
+         * Set store
+         * @param store  (optional)
+         * @return APIlistTeamInvitesRequest
+         */
+        public APIlistTeamInvitesRequest store(String store) {
+            this.store = store;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistTeamInvitesRequest
+         */
+        public APIlistTeamInvitesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort  (optional)
+         * @return APIlistTeamInvitesRequest
+         */
+        public APIlistTeamInvitesRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistTeamInvitesRequest
+         */
+        public APIlistTeamInvitesRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistTeamInvitesRequest
+         */
+        public APIlistTeamInvitesRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistTeamInvitesRequest
+         */
+        public APIlistTeamInvitesRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listTeamInvites
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTeamInvitesCall(store, status, sort, q, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listTeamInvites request
+         * @return ListTeamInvitesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTeamInvitesResponse execute() throws ApiException {
+            ApiResponse<ListTeamInvitesResponse> localVarResp = listTeamInvitesWithHttpInfo(store, status, sort, q, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTeamInvites request with HTTP info returned
+         * @return ApiResponse&lt;ListTeamInvitesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTeamInvitesResponse> executeWithHttpInfo() throws ApiException {
+            return listTeamInvitesWithHttpInfo(store, status, sort, q, page, pageSize);
+        }
+
+        /**
+         * Execute listTeamInvites request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTeamInvitesResponse> _callback) throws ApiException {
+            return listTeamInvitesAsync(store, status, sort, q, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * List team invitations with the stores each adds the person to.
+     * 
+     * @return APIlistTeamInvitesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTeamInvitesRequest listTeamInvites() {
+        return new APIlistTeamInvitesRequest();
+    }
+    private okhttp3.Call listTeamMembersCall(String store, String role, String permission, String status, String lastActive, String sort, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/members";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (store != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("store", store));
+        }
+
+        if (role != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("role", role));
+        }
+
+        if (permission != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("permission", permission));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (lastActive != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("lastActive", lastActive));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTeamMembersValidateBeforeCall(String store, String role, String permission, String status, String lastActive, String sort, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listTeamMembersCall(store, role, permission, status, lastActive, sort, q, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListTeamMembersResponse> listTeamMembersWithHttpInfo(String store, String role, String permission, String status, String lastActive, String sort, String q, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listTeamMembersValidateBeforeCall(store, role, permission, status, lastActive, sort, q, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListTeamMembersResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTeamMembersAsync(String store, String role, String permission, String status, String lastActive, String sort, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListTeamMembersResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTeamMembersValidateBeforeCall(store, role, permission, status, lastActive, sort, q, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListTeamMembersResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTeamMembersRequest {
+        private String store;
+        private String role;
+        private String permission;
+        private String status;
+        private String lastActive;
+        private String sort;
+        private String q;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistTeamMembersRequest() {
+        }
+
+        /**
+         * Set store
+         * @param store A store id, or &#39;all&#39; (members holding the all-stores entry). (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest store(String store) {
+            this.store = store;
+            return this;
+        }
+
+        /**
+         * Set role
+         * @param role A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers). (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest role(String role) {
+            this.role = role;
+            return this;
+        }
+
+        /**
+         * Set permission
+         * @param permission  (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest permission(String permission) {
+            this.permission = permission;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet. (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set lastActive
+         * @param lastActive  (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest lastActive(String lastActive) {
+            this.lastActive = lastActive;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort  (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistTeamMembersRequest
+         */
+        public APIlistTeamMembersRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listTeamMembers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTeamMembersCall(store, role, permission, status, lastActive, sort, q, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listTeamMembers request
+         * @return ListTeamMembersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTeamMembersResponse execute() throws ApiException {
+            ApiResponse<ListTeamMembersResponse> localVarResp = listTeamMembersWithHttpInfo(store, role, permission, status, lastActive, sort, q, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTeamMembers request with HTTP info returned
+         * @return ApiResponse&lt;ListTeamMembersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTeamMembersResponse> executeWithHttpInfo() throws ApiException {
+            return listTeamMembersWithHttpInfo(store, role, permission, status, lastActive, sort, q, page, pageSize);
+        }
+
+        /**
+         * Execute listTeamMembers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTeamMembersResponse> _callback) throws ApiException {
+            return listTeamMembersAsync(store, role, permission, status, lastActive, sort, q, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * List team members with the stores each staffs (search, store, preset, permission, status, last active).
+     * 
+     * @return APIlistTeamMembersRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTeamMembersRequest listTeamMembers() {
+        return new APIlistTeamMembersRequest();
+    }
+    private okhttp3.Call listTeamRolesCall(BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/roles";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTeamRolesValidateBeforeCall(BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listTeamRolesCall(page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListTeamRolesResponse> listTeamRolesWithHttpInfo(BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listTeamRolesValidateBeforeCall(page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListTeamRolesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTeamRolesAsync(BigDecimal page, BigDecimal pageSize, final ApiCallback<ListTeamRolesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTeamRolesValidateBeforeCall(page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListTeamRolesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTeamRolesRequest {
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistTeamRolesRequest() {
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistTeamRolesRequest
+         */
+        public APIlistTeamRolesRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistTeamRolesRequest
+         */
+        public APIlistTeamRolesRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listTeamRoles
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTeamRolesCall(page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listTeamRoles request
+         * @return ListTeamRolesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTeamRolesResponse execute() throws ApiException {
+            ApiResponse<ListTeamRolesResponse> localVarResp = listTeamRolesWithHttpInfo(page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTeamRoles request with HTTP info returned
+         * @return ApiResponse&lt;ListTeamRolesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTeamRolesResponse> executeWithHttpInfo() throws ApiException {
+            return listTeamRolesWithHttpInfo(page, pageSize);
+        }
+
+        /**
+         * Execute listTeamRoles request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTeamRolesResponse> _callback) throws ApiException {
+            return listTeamRolesAsync(page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * List the saved custom team roles, each with how many store grants follow it.
+     * 
+     * @return APIlistTeamRolesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTeamRolesRequest listTeamRoles() {
+        return new APIlistTeamRolesRequest();
+    }
+    private okhttp3.Call listTeamStoresCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/stores";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTeamStoresValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listTeamStoresCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListTeamStoresResponse> listTeamStoresWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listTeamStoresValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListTeamStoresResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTeamStoresAsync(final ApiCallback<ListTeamStoresResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTeamStoresValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListTeamStoresResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTeamStoresRequest {
+
+        private APIlistTeamStoresRequest() {
+        }
+
+        /**
+         * Build call for listTeamStores
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTeamStoresCall(_callback);
+        }
+
+        /**
+         * Execute listTeamStores request
+         * @return ListTeamStoresResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTeamStoresResponse execute() throws ApiException {
+            ApiResponse<ListTeamStoresResponse> localVarResp = listTeamStoresWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTeamStores request with HTTP info returned
+         * @return ApiResponse&lt;ListTeamStoresResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTeamStoresResponse> executeWithHttpInfo() throws ApiException {
+            return listTeamStoresWithHttpInfo();
+        }
+
+        /**
+         * Execute listTeamStores request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTeamStoresResponse> _callback) throws ApiException {
+            return listTeamStoresAsync(_callback);
+        }
+    }
+
+    /**
+     * The stores whose team you may see, invite to and manage.
+     * 
+     * @return APIlistTeamStoresRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTeamStoresRequest listTeamStores() {
+        return new APIlistTeamStoresRequest();
+    }
+    private okhttp3.Call updateTeamCall(UUID memberId, UpdateTeamRequest updateTeamRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateTeamRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/{memberId}"
+            .replaceAll("\\{" + "memberId" + "\\}", localVarApiClient.escapeString(memberId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
         return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateTeamValidateBeforeCall(UUID memberId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateTeamValidateBeforeCall(UUID memberId, UpdateTeamRequest updateTeamRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'memberId' is set
         if (memberId == null) {
             throw new ApiException("Missing the required parameter 'memberId' when calling updateTeam(Async)");
         }
         
+        // verify the required parameter 'updateTeamRequest' is set
+        if (updateTeamRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateTeamRequest' when calling updateTeam(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateTeamCall(memberId, _callback);
+        okhttp3.Call localVarCall = updateTeamCall(memberId, updateTeamRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a team member&#39;s scopes (owner only).
-     * 
-     * @param memberId  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse updateTeam(UUID memberId) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = updateTeamWithHttpInfo(memberId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a team member&#39;s scopes (owner only).
-     * 
-     * @param memberId  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> updateTeamWithHttpInfo(UUID memberId) throws ApiException {
-        okhttp3.Call localVarCall = updateTeamValidateBeforeCall(memberId, null);
+    private ApiResponse<OkResponse> updateTeamWithHttpInfo(UUID memberId, UpdateTeamRequest updateTeamRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateTeamValidateBeforeCall(memberId, updateTeamRequest, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateTeamAsync(UUID memberId, UpdateTeamRequest updateTeamRequest, final ApiCallback<OkResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateTeamValidateBeforeCall(memberId, updateTeamRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateTeamRequest {
+        private final UUID memberId;
+        private final UpdateTeamRequest updateTeamRequest;
+
+        private APIupdateTeamRequest(UUID memberId, UpdateTeamRequest updateTeamRequest) {
+            this.memberId = memberId;
+            this.updateTeamRequest = updateTeamRequest;
+        }
+
+        /**
+         * Build call for updateTeam
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateTeamCall(memberId, updateTeamRequest, _callback);
+        }
+
+        /**
+         * Execute updateTeam request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = updateTeamWithHttpInfo(memberId, updateTeamRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateTeam request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return updateTeamWithHttpInfo(memberId, updateTeamRequest);
+        }
+
+        /**
+         * Execute updateTeam request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return updateTeamAsync(memberId, updateTeamRequest, _callback);
+        }
+    }
+
     /**
-     * Update a team member&#39;s scopes (owner only). (asynchronously)
+     * Update a team member&#39;s scopes (owner only).
      * 
      * @param memberId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateTeamRequest  (required)
+     * @return APIupdateTeamRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -934,11 +4437,973 @@ public class TeamApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateTeamAsync(UUID memberId, final ApiCallback<OkResponse> _callback) throws ApiException {
+    public APIupdateTeamRequest updateTeam(UUID memberId, UpdateTeamRequest updateTeamRequest) {
+        return new APIupdateTeamRequest(memberId, updateTeamRequest);
+    }
+    private okhttp3.Call updateTeamAlertRoutingCall(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = updateTeamValidateBeforeCall(memberId, _callback);
-        Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateTeamAlertRoutingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/alert-routing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateTeamAlertRoutingValidateBeforeCall(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateTeamAlertRoutingRequest' is set
+        if (updateTeamAlertRoutingRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateTeamAlertRoutingRequest' when calling updateTeamAlertRouting(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateTeamAlertRoutingCall(updateTeamAlertRoutingRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateTeamAlertRoutingResponse> updateTeamAlertRoutingWithHttpInfo(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateTeamAlertRoutingValidateBeforeCall(updateTeamAlertRoutingRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateTeamAlertRoutingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateTeamAlertRoutingAsync(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest, final ApiCallback<UpdateTeamAlertRoutingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateTeamAlertRoutingValidateBeforeCall(updateTeamAlertRoutingRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateTeamAlertRoutingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateTeamAlertRoutingRequest {
+        private final UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest;
+
+        private APIupdateTeamAlertRoutingRequest(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest) {
+            this.updateTeamAlertRoutingRequest = updateTeamAlertRoutingRequest;
+        }
+
+        /**
+         * Build call for updateTeamAlertRouting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateTeamAlertRoutingCall(updateTeamAlertRoutingRequest, _callback);
+        }
+
+        /**
+         * Execute updateTeamAlertRouting request
+         * @return UpdateTeamAlertRoutingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateTeamAlertRoutingResponse execute() throws ApiException {
+            ApiResponse<UpdateTeamAlertRoutingResponse> localVarResp = updateTeamAlertRoutingWithHttpInfo(updateTeamAlertRoutingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateTeamAlertRouting request with HTTP info returned
+         * @return ApiResponse&lt;UpdateTeamAlertRoutingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateTeamAlertRoutingResponse> executeWithHttpInfo() throws ApiException {
+            return updateTeamAlertRoutingWithHttpInfo(updateTeamAlertRoutingRequest);
+        }
+
+        /**
+         * Execute updateTeamAlertRouting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateTeamAlertRoutingResponse> _callback) throws ApiException {
+            return updateTeamAlertRoutingAsync(updateTeamAlertRoutingRequest, _callback);
+        }
+    }
+
+    /**
+     * Set who gets one alert group&#39;s alerts in a store (teammates, the owner, channels).
+     * 
+     * @param updateTeamAlertRoutingRequest  (required)
+     * @return APIupdateTeamAlertRoutingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateTeamAlertRoutingRequest updateTeamAlertRouting(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest) {
+        return new APIupdateTeamAlertRoutingRequest(updateTeamAlertRoutingRequest);
+    }
+    private okhttp3.Call updateTeamMemberGovernanceCall(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateTeamMemberGovernanceRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/members/{id}/governance"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateTeamMemberGovernanceValidateBeforeCall(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateTeamMemberGovernance(Async)");
+        }
+        
+        // verify the required parameter 'updateTeamMemberGovernanceRequest' is set
+        if (updateTeamMemberGovernanceRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateTeamMemberGovernanceRequest' when calling updateTeamMemberGovernance(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateTeamMemberGovernanceCall(id, updateTeamMemberGovernanceRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetTeamMemberGovernanceResponse> updateTeamMemberGovernanceWithHttpInfo(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateTeamMemberGovernanceValidateBeforeCall(id, updateTeamMemberGovernanceRequest, null);
+        Type localVarReturnType = new TypeToken<GetTeamMemberGovernanceResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateTeamMemberGovernanceAsync(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest, final ApiCallback<GetTeamMemberGovernanceResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateTeamMemberGovernanceValidateBeforeCall(id, updateTeamMemberGovernanceRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetTeamMemberGovernanceResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateTeamMemberGovernanceRequest {
+        private final String id;
+        private final UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest;
+
+        private APIupdateTeamMemberGovernanceRequest(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest) {
+            this.id = id;
+            this.updateTeamMemberGovernanceRequest = updateTeamMemberGovernanceRequest;
+        }
+
+        /**
+         * Build call for updateTeamMemberGovernance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateTeamMemberGovernanceCall(id, updateTeamMemberGovernanceRequest, _callback);
+        }
+
+        /**
+         * Execute updateTeamMemberGovernance request
+         * @return GetTeamMemberGovernanceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamMemberGovernanceResponse execute() throws ApiException {
+            ApiResponse<GetTeamMemberGovernanceResponse> localVarResp = updateTeamMemberGovernanceWithHttpInfo(id, updateTeamMemberGovernanceRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateTeamMemberGovernance request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamMemberGovernanceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamMemberGovernanceResponse> executeWithHttpInfo() throws ApiException {
+            return updateTeamMemberGovernanceWithHttpInfo(id, updateTeamMemberGovernanceRequest);
+        }
+
+        /**
+         * Execute updateTeamMemberGovernance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamMemberGovernanceResponse> _callback) throws ApiException {
+            return updateTeamMemberGovernanceAsync(id, updateTeamMemberGovernanceRequest, _callback);
+        }
+    }
+
+    /**
+     * Set or clear a teammate&#39;s access window (end date) and working hours.
+     * 
+     * @param id  (required)
+     * @param updateTeamMemberGovernanceRequest  (required)
+     * @return APIupdateTeamMemberGovernanceRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateTeamMemberGovernanceRequest updateTeamMemberGovernance(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest) {
+        return new APIupdateTeamMemberGovernanceRequest(id, updateTeamMemberGovernanceRequest);
+    }
+    private okhttp3.Call updateTeamMemberStoreCall(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateTeamMemberStoreRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/members/{id}/stores/{store}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()))
+            .replaceAll("\\{" + "store" + "\\}", localVarApiClient.escapeString(store.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateTeamMemberStoreValidateBeforeCall(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateTeamMemberStore(Async)");
+        }
+        
+        // verify the required parameter 'store' is set
+        if (store == null) {
+            throw new ApiException("Missing the required parameter 'store' when calling updateTeamMemberStore(Async)");
+        }
+        
+        // verify the required parameter 'updateTeamMemberStoreRequest' is set
+        if (updateTeamMemberStoreRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateTeamMemberStoreRequest' when calling updateTeamMemberStore(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateTeamMemberStoreCall(id, store, updateTeamMemberStoreRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<TeamMemberStoreResponse> updateTeamMemberStoreWithHttpInfo(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateTeamMemberStoreValidateBeforeCall(id, store, updateTeamMemberStoreRequest, null);
+        Type localVarReturnType = new TypeToken<TeamMemberStoreResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateTeamMemberStoreAsync(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest, final ApiCallback<TeamMemberStoreResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateTeamMemberStoreValidateBeforeCall(id, store, updateTeamMemberStoreRequest, _callback);
+        Type localVarReturnType = new TypeToken<TeamMemberStoreResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateTeamMemberStoreRequest {
+        private final String id;
+        private final String store;
+        private final UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest;
+
+        private APIupdateTeamMemberStoreRequest(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest) {
+            this.id = id;
+            this.store = store;
+            this.updateTeamMemberStoreRequest = updateTeamMemberStoreRequest;
+        }
+
+        /**
+         * Build call for updateTeamMemberStore
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateTeamMemberStoreCall(id, store, updateTeamMemberStoreRequest, _callback);
+        }
+
+        /**
+         * Execute updateTeamMemberStore request
+         * @return TeamMemberStoreResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public TeamMemberStoreResponse execute() throws ApiException {
+            ApiResponse<TeamMemberStoreResponse> localVarResp = updateTeamMemberStoreWithHttpInfo(id, store, updateTeamMemberStoreRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateTeamMemberStore request with HTTP info returned
+         * @return ApiResponse&lt;TeamMemberStoreResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TeamMemberStoreResponse> executeWithHttpInfo() throws ApiException {
+            return updateTeamMemberStoreWithHttpInfo(id, store, updateTeamMemberStoreRequest);
+        }
+
+        /**
+         * Execute updateTeamMemberStore request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TeamMemberStoreResponse> _callback) throws ApiException {
+            return updateTeamMemberStoreAsync(id, store, updateTeamMemberStoreRequest, _callback);
+        }
+    }
+
+    /**
+     * Set a member&#39;s permissions and limits in one store.
+     * 
+     * @param id  (required)
+     * @param store  (required)
+     * @param updateTeamMemberStoreRequest  (required)
+     * @return APIupdateTeamMemberStoreRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateTeamMemberStoreRequest updateTeamMemberStore(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest) {
+        return new APIupdateTeamMemberStoreRequest(id, store, updateTeamMemberStoreRequest);
+    }
+    private okhttp3.Call updateTeamRoleCall(String id, UpdateTeamRoleRequest updateTeamRoleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateTeamRoleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/roles/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateTeamRoleValidateBeforeCall(String id, UpdateTeamRoleRequest updateTeamRoleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateTeamRole(Async)");
+        }
+        
+        // verify the required parameter 'updateTeamRoleRequest' is set
+        if (updateTeamRoleRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateTeamRoleRequest' when calling updateTeamRole(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateTeamRoleCall(id, updateTeamRoleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateTeamRoleResponse> updateTeamRoleWithHttpInfo(String id, UpdateTeamRoleRequest updateTeamRoleRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateTeamRoleValidateBeforeCall(id, updateTeamRoleRequest, null);
+        Type localVarReturnType = new TypeToken<CreateTeamRoleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateTeamRoleAsync(String id, UpdateTeamRoleRequest updateTeamRoleRequest, final ApiCallback<CreateTeamRoleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateTeamRoleValidateBeforeCall(id, updateTeamRoleRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateTeamRoleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateTeamRoleRequest {
+        private final String id;
+        private final UpdateTeamRoleRequest updateTeamRoleRequest;
+
+        private APIupdateTeamRoleRequest(String id, UpdateTeamRoleRequest updateTeamRoleRequest) {
+            this.id = id;
+            this.updateTeamRoleRequest = updateTeamRoleRequest;
+        }
+
+        /**
+         * Build call for updateTeamRole
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateTeamRoleCall(id, updateTeamRoleRequest, _callback);
+        }
+
+        /**
+         * Execute updateTeamRole request
+         * @return CreateTeamRoleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateTeamRoleResponse execute() throws ApiException {
+            ApiResponse<CreateTeamRoleResponse> localVarResp = updateTeamRoleWithHttpInfo(id, updateTeamRoleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateTeamRole request with HTTP info returned
+         * @return ApiResponse&lt;CreateTeamRoleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateTeamRoleResponse> executeWithHttpInfo() throws ApiException {
+            return updateTeamRoleWithHttpInfo(id, updateTeamRoleRequest);
+        }
+
+        /**
+         * Execute updateTeamRole request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateTeamRoleResponse> _callback) throws ApiException {
+            return updateTeamRoleAsync(id, updateTeamRoleRequest, _callback);
+        }
+    }
+
+    /**
+     * Change a saved team role; a permission change reaches every store grant following it.
+     * 
+     * @param id  (required)
+     * @param updateTeamRoleRequest  (required)
+     * @return APIupdateTeamRoleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateTeamRoleRequest updateTeamRole(String id, UpdateTeamRoleRequest updateTeamRoleRequest) {
+        return new APIupdateTeamRoleRequest(id, updateTeamRoleRequest);
+    }
+    private okhttp3.Call updateTeamSecurityCall(UpdateTeamSecurityRequest updateTeamSecurityRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateTeamSecurityRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/team/security";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateTeamSecurityValidateBeforeCall(UpdateTeamSecurityRequest updateTeamSecurityRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateTeamSecurityRequest' is set
+        if (updateTeamSecurityRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateTeamSecurityRequest' when calling updateTeamSecurity(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateTeamSecurityCall(updateTeamSecurityRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetTeamSecurityResponse> updateTeamSecurityWithHttpInfo(UpdateTeamSecurityRequest updateTeamSecurityRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateTeamSecurityValidateBeforeCall(updateTeamSecurityRequest, null);
+        Type localVarReturnType = new TypeToken<GetTeamSecurityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateTeamSecurityAsync(UpdateTeamSecurityRequest updateTeamSecurityRequest, final ApiCallback<GetTeamSecurityResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateTeamSecurityValidateBeforeCall(updateTeamSecurityRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetTeamSecurityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateTeamSecurityRequest {
+        private final UpdateTeamSecurityRequest updateTeamSecurityRequest;
+
+        private APIupdateTeamSecurityRequest(UpdateTeamSecurityRequest updateTeamSecurityRequest) {
+            this.updateTeamSecurityRequest = updateTeamSecurityRequest;
+        }
+
+        /**
+         * Build call for updateTeamSecurity
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateTeamSecurityCall(updateTeamSecurityRequest, _callback);
+        }
+
+        /**
+         * Execute updateTeamSecurity request
+         * @return GetTeamSecurityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTeamSecurityResponse execute() throws ApiException {
+            ApiResponse<GetTeamSecurityResponse> localVarResp = updateTeamSecurityWithHttpInfo(updateTeamSecurityRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateTeamSecurity request with HTTP info returned
+         * @return ApiResponse&lt;GetTeamSecurityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTeamSecurityResponse> executeWithHttpInfo() throws ApiException {
+            return updateTeamSecurityWithHttpInfo(updateTeamSecurityRequest);
+        }
+
+        /**
+         * Execute updateTeamSecurity request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTeamSecurityResponse> _callback) throws ApiException {
+            return updateTeamSecurityAsync(updateTeamSecurityRequest, _callback);
+        }
+    }
+
+    /**
+     * Require (or stop requiring) two-step sign-in of every teammate.
+     * 
+     * @param updateTeamSecurityRequest  (required)
+     * @return APIupdateTeamSecurityRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateTeamSecurityRequest updateTeamSecurity(UpdateTeamSecurityRequest updateTeamSecurityRequest) {
+        return new APIupdateTeamSecurityRequest(updateTeamSecurityRequest);
     }
 }

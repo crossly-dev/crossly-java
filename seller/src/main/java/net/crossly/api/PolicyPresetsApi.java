@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,13 +27,24 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import net.crossly.model.common.CreateGeoLocationCheckResponse;
+import net.crossly.model.geo.CreateGeoLocationCheckRequest;
+import net.crossly.model.geo.CreateGeoLocationCheckResponse;
+import net.crossly.model.policy.CreatePolicyPresetRequest;
 import net.crossly.model.policy.CreatePolicyPresetResponse;
 import net.crossly.model.policy.DeletePolicyPresetResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.policy.GetPolicyGeneralResponse;
+import net.crossly.model.policy.GetPolicyPresetResponse;
 import net.crossly.model.policy.GetPolicyResponse;
+import net.crossly.model.policy.ListPolicyPresetAccountsResponse;
+import net.crossly.model.policy.ListPolicyPresetsItem;
 import net.crossly.model.policy.ListPolicyPresetsResponse;
 import java.util.UUID;
+import net.crossly.model.policy.UpdatePolicyGeneralRequest;
+import net.crossly.model.policy.UpdatePolicyGeneralResponse;
+import net.crossly.model.policy.UpdatePolicyPresetApplicationRequest;
+import net.crossly.model.policy.UpdatePolicyPresetApplicationResponse;
+import net.crossly.model.policy.UpdatePolicyPresetRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -78,24 +89,7 @@ public class PolicyPresetsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createGeoLocationCheck
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGeoLocationCheckCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGeoLocationCheckCall(CreateGeoLocationCheckRequest createGeoLocationCheckRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -110,7 +104,7 @@ public class PolicyPresetsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGeoLocationCheckRequest;
 
         // create path and map variables
         String localVarPath = "/v1/geo/location-check";
@@ -130,7 +124,7 @@ public class PolicyPresetsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -142,89 +136,130 @@ public class PolicyPresetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createGeoLocationCheckValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGeoLocationCheckValidateBeforeCall(CreateGeoLocationCheckRequest createGeoLocationCheckRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createGeoLocationCheckRequest' is set
+        if (createGeoLocationCheckRequest == null) {
+            throw new ApiException("Missing the required parameter 'createGeoLocationCheckRequest' when calling createGeoLocationCheck(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createGeoLocationCheckCall(_callback);
+        okhttp3.Call localVarCall = createGeoLocationCheckCall(createGeoLocationCheckRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Check whether a shipping policy ships to an address.
-     * Pass an unsaved &#x60;policy&#x60; draft or a &#x60;presetId&#x60; (neither &#x3D; your default shipping policy), an &#x60;address&#x60;, and optionally &#x60;consolidateVia&#x60; (a ship-together hub). Returns &#x60;ships&#x60;, and when it does not: &#x60;reason&#x60;, &#x60;stage&#x60; (buyer | hub), &#x60;message&#x60; and the deciding &#x60;rule&#x60;. &#x60;partial&#x60; means a fuller address (state, ZIP) could change the answer. A draft that is not a valid shipping policy is a 422; a presetId that is not yours is a 404.
-     * @return CreateGeoLocationCheckResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateGeoLocationCheckResponse createGeoLocationCheck() throws ApiException {
-        ApiResponse<CreateGeoLocationCheckResponse> localVarResp = createGeoLocationCheckWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Check whether a shipping policy ships to an address.
-     * Pass an unsaved &#x60;policy&#x60; draft or a &#x60;presetId&#x60; (neither &#x3D; your default shipping policy), an &#x60;address&#x60;, and optionally &#x60;consolidateVia&#x60; (a ship-together hub). Returns &#x60;ships&#x60;, and when it does not: &#x60;reason&#x60;, &#x60;stage&#x60; (buyer | hub), &#x60;message&#x60; and the deciding &#x60;rule&#x60;. &#x60;partial&#x60; means a fuller address (state, ZIP) could change the answer. A draft that is not a valid shipping policy is a 422; a presetId that is not yours is a 404.
-     * @return ApiResponse&lt;CreateGeoLocationCheckResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateGeoLocationCheckResponse> createGeoLocationCheckWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createGeoLocationCheckValidateBeforeCall(null);
+    private ApiResponse<CreateGeoLocationCheckResponse> createGeoLocationCheckWithHttpInfo(CreateGeoLocationCheckRequest createGeoLocationCheckRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGeoLocationCheckValidateBeforeCall(createGeoLocationCheckRequest, null);
         Type localVarReturnType = new TypeToken<CreateGeoLocationCheckResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Check whether a shipping policy ships to an address. (asynchronously)
-     * Pass an unsaved &#x60;policy&#x60; draft or a &#x60;presetId&#x60; (neither &#x3D; your default shipping policy), an &#x60;address&#x60;, and optionally &#x60;consolidateVia&#x60; (a ship-together hub). Returns &#x60;ships&#x60;, and when it does not: &#x60;reason&#x60;, &#x60;stage&#x60; (buyer | hub), &#x60;message&#x60; and the deciding &#x60;rule&#x60;. &#x60;partial&#x60; means a fuller address (state, ZIP) could change the answer. A draft that is not a valid shipping policy is a 422; a presetId that is not yours is a 404.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGeoLocationCheckAsync(final ApiCallback<CreateGeoLocationCheckResponse> _callback) throws ApiException {
+    private okhttp3.Call createGeoLocationCheckAsync(CreateGeoLocationCheckRequest createGeoLocationCheckRequest, final ApiCallback<CreateGeoLocationCheckResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createGeoLocationCheckValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createGeoLocationCheckValidateBeforeCall(createGeoLocationCheckRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateGeoLocationCheckResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGeoLocationCheckRequest {
+        private final CreateGeoLocationCheckRequest createGeoLocationCheckRequest;
+
+        private APIcreateGeoLocationCheckRequest(CreateGeoLocationCheckRequest createGeoLocationCheckRequest) {
+            this.createGeoLocationCheckRequest = createGeoLocationCheckRequest;
+        }
+
+        /**
+         * Build call for createGeoLocationCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGeoLocationCheckCall(createGeoLocationCheckRequest, _callback);
+        }
+
+        /**
+         * Execute createGeoLocationCheck request
+         * @return CreateGeoLocationCheckResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateGeoLocationCheckResponse execute() throws ApiException {
+            ApiResponse<CreateGeoLocationCheckResponse> localVarResp = createGeoLocationCheckWithHttpInfo(createGeoLocationCheckRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGeoLocationCheck request with HTTP info returned
+         * @return ApiResponse&lt;CreateGeoLocationCheckResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateGeoLocationCheckResponse> executeWithHttpInfo() throws ApiException {
+            return createGeoLocationCheckWithHttpInfo(createGeoLocationCheckRequest);
+        }
+
+        /**
+         * Execute createGeoLocationCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateGeoLocationCheckResponse> _callback) throws ApiException {
+            return createGeoLocationCheckAsync(createGeoLocationCheckRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createPolicyPreset
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Check whether a shipping policy ships to an address.
+     * Pass an unsaved &#x60;policy&#x60; draft or a &#x60;presetId&#x60; (neither &#x3D; your default shipping policy), an &#x60;address&#x60;, and optionally &#x60;consolidateVia&#x60; (a ship-together hub). Returns &#x60;ships&#x60;, and when it does not: &#x60;reason&#x60;, &#x60;stage&#x60; (buyer | hub), &#x60;message&#x60; and the deciding &#x60;rule&#x60;. &#x60;partial&#x60; means a fuller address (state, ZIP) could change the answer. A draft that is not a valid shipping policy is a 422; a presetId that is not yours is a 404.
+     * @param createGeoLocationCheckRequest  (required)
+     * @return APIcreateGeoLocationCheckRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -237,7 +272,196 @@ public class PolicyPresetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPolicyPresetCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateGeoLocationCheckRequest createGeoLocationCheck(CreateGeoLocationCheckRequest createGeoLocationCheckRequest) {
+        return new APIcreateGeoLocationCheckRequest(createGeoLocationCheckRequest);
+    }
+    private okhttp3.Call createPolicyPresetCall(CreatePolicyPresetRequest createPolicyPresetRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createPolicyPresetRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/policy-presets";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createPolicyPresetValidateBeforeCall(CreatePolicyPresetRequest createPolicyPresetRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createPolicyPresetRequest' is set
+        if (createPolicyPresetRequest == null) {
+            throw new ApiException("Missing the required parameter 'createPolicyPresetRequest' when calling createPolicyPreset(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createPolicyPresetCall(createPolicyPresetRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreatePolicyPresetResponse> createPolicyPresetWithHttpInfo(CreatePolicyPresetRequest createPolicyPresetRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPolicyPresetValidateBeforeCall(createPolicyPresetRequest, null);
+        Type localVarReturnType = new TypeToken<CreatePolicyPresetResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createPolicyPresetAsync(CreatePolicyPresetRequest createPolicyPresetRequest, final ApiCallback<CreatePolicyPresetResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createPolicyPresetValidateBeforeCall(createPolicyPresetRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreatePolicyPresetResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreatePolicyPresetRequest {
+        private final CreatePolicyPresetRequest createPolicyPresetRequest;
+
+        private APIcreatePolicyPresetRequest(CreatePolicyPresetRequest createPolicyPresetRequest) {
+            this.createPolicyPresetRequest = createPolicyPresetRequest;
+        }
+
+        /**
+         * Build call for createPolicyPreset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPolicyPresetCall(createPolicyPresetRequest, _callback);
+        }
+
+        /**
+         * Execute createPolicyPreset request
+         * @return CreatePolicyPresetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePolicyPresetResponse execute() throws ApiException {
+            ApiResponse<CreatePolicyPresetResponse> localVarResp = createPolicyPresetWithHttpInfo(createPolicyPresetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPolicyPreset request with HTTP info returned
+         * @return ApiResponse&lt;CreatePolicyPresetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePolicyPresetResponse> executeWithHttpInfo() throws ApiException {
+            return createPolicyPresetWithHttpInfo(createPolicyPresetRequest);
+        }
+
+        /**
+         * Execute createPolicyPreset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePolicyPresetResponse> _callback) throws ApiException {
+            return createPolicyPresetAsync(createPolicyPresetRequest, _callback);
+        }
+    }
+
+    /**
+     * Create a return / shipping / payment / pricing policy preset.
+     * 
+     * @param createPolicyPresetRequest  (required)
+     * @return APIcreatePolicyPresetRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreatePolicyPresetRequest createPolicyPreset(CreatePolicyPresetRequest createPolicyPresetRequest) {
+        return new APIcreatePolicyPresetRequest(createPolicyPresetRequest);
+    }
+    private okhttp3.Call createPolicyPresetDuplicateCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -255,7 +479,8 @@ public class PolicyPresetsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/policy-presets";
+        String localVarPath = "/v1/policy-presets/{id}/duplicate"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -284,90 +509,130 @@ public class PolicyPresetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createPolicyPresetValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPolicyPresetDuplicateValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createPolicyPresetDuplicate(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createPolicyPresetCall(_callback);
+        okhttp3.Call localVarCall = createPolicyPresetDuplicateCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a return / shipping / payment policy preset.
-     * 
-     * @return CreatePolicyPresetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePolicyPresetResponse createPolicyPreset() throws ApiException {
-        ApiResponse<CreatePolicyPresetResponse> localVarResp = createPolicyPresetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a return / shipping / payment policy preset.
-     * 
-     * @return ApiResponse&lt;CreatePolicyPresetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePolicyPresetResponse> createPolicyPresetWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createPolicyPresetValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<CreatePolicyPresetResponse>(){}.getType();
+    private ApiResponse<ListPolicyPresetsItem> createPolicyPresetDuplicateWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createPolicyPresetDuplicateValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<ListPolicyPresetsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a return / shipping / payment policy preset. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPolicyPresetAsync(final ApiCallback<CreatePolicyPresetResponse> _callback) throws ApiException {
+    private okhttp3.Call createPolicyPresetDuplicateAsync(UUID id, final ApiCallback<ListPolicyPresetsItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createPolicyPresetValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreatePolicyPresetResponse>(){}.getType();
+        okhttp3.Call localVarCall = createPolicyPresetDuplicateValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<ListPolicyPresetsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePolicyPresetDuplicateRequest {
+        private final UUID id;
+
+        private APIcreatePolicyPresetDuplicateRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createPolicyPresetDuplicate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPolicyPresetDuplicateCall(id, _callback);
+        }
+
+        /**
+         * Execute createPolicyPresetDuplicate request
+         * @return ListPolicyPresetsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPolicyPresetsItem execute() throws ApiException {
+            ApiResponse<ListPolicyPresetsItem> localVarResp = createPolicyPresetDuplicateWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPolicyPresetDuplicate request with HTTP info returned
+         * @return ApiResponse&lt;ListPolicyPresetsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPolicyPresetsItem> executeWithHttpInfo() throws ApiException {
+            return createPolicyPresetDuplicateWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createPolicyPresetDuplicate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPolicyPresetsItem> _callback) throws ApiException {
+            return createPolicyPresetDuplicateAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deletePolicyPreset
+     * Copy a policy preset (\&quot;&lt;name&gt; (copy)\&quot;, never the default; a pricing copy applies nowhere yet).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreatePolicyPresetDuplicateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -380,7 +645,10 @@ public class PolicyPresetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deletePolicyPresetCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreatePolicyPresetDuplicateRequest createPolicyPresetDuplicate(UUID id) {
+        return new APIcreatePolicyPresetDuplicateRequest(id);
+    }
+    private okhttp3.Call deletePolicyPresetCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -441,84 +709,117 @@ public class PolicyPresetsApi {
 
     }
 
-    /**
-     * Delete a policy preset. Listings that used it switch to the default preset of its kind.
-     * 
-     * @param id  (required)
-     * @return DeletePolicyPresetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeletePolicyPresetResponse deletePolicyPreset(UUID id) throws ApiException {
-        ApiResponse<DeletePolicyPresetResponse> localVarResp = deletePolicyPresetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a policy preset. Listings that used it switch to the default preset of its kind.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeletePolicyPresetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeletePolicyPresetResponse> deletePolicyPresetWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<DeletePolicyPresetResponse> deletePolicyPresetWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deletePolicyPresetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeletePolicyPresetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a policy preset. Listings that used it switch to the default preset of its kind. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deletePolicyPresetAsync(UUID id, final ApiCallback<DeletePolicyPresetResponse> _callback) throws ApiException {
+    private okhttp3.Call deletePolicyPresetAsync(UUID id, final ApiCallback<DeletePolicyPresetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deletePolicyPresetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeletePolicyPresetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeletePolicyPresetRequest {
+        private final UUID id;
+
+        private APIdeletePolicyPresetRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deletePolicyPreset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deletePolicyPresetCall(id, _callback);
+        }
+
+        /**
+         * Execute deletePolicyPreset request
+         * @return DeletePolicyPresetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeletePolicyPresetResponse execute() throws ApiException {
+            ApiResponse<DeletePolicyPresetResponse> localVarResp = deletePolicyPresetWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePolicyPreset request with HTTP info returned
+         * @return ApiResponse&lt;DeletePolicyPresetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeletePolicyPresetResponse> executeWithHttpInfo() throws ApiException {
+            return deletePolicyPresetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deletePolicyPreset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeletePolicyPresetResponse> _callback) throws ApiException {
+            return deletePolicyPresetAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getPolicy
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete a policy preset. Listings that used it switch to the default preset of its kind.
+     * 
+     * @param id  (required)
+     * @return APIdeletePolicyPresetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -531,7 +832,10 @@ public class PolicyPresetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPolicyCall(final ApiCallback _callback) throws ApiException {
+    public APIdeletePolicyPresetRequest deletePolicyPreset(UUID id) {
+        return new APIdeletePolicyPresetRequest(id);
+    }
+    private okhttp3.Call getPolicyCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -586,82 +890,114 @@ public class PolicyPresetsApi {
 
     }
 
-    /**
-     * The seller&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default.
-     * Pass a preset &#x60;id&#x60; as &#x60;policies.shippingPresetId&#x60; / &#x60;returnPresetId&#x60; / &#x60;paymentPresetId&#x60; on POST or PATCH /v1/listings (null &#x3D; the marketplace&#39;s own default). A kind you omit uses &#x60;defaultPresetId&#x60;.
-     * @return GetPolicyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPolicyResponse getPolicy() throws ApiException {
-        ApiResponse<GetPolicyResponse> localVarResp = getPolicyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The seller&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default.
-     * Pass a preset &#x60;id&#x60; as &#x60;policies.shippingPresetId&#x60; / &#x60;returnPresetId&#x60; / &#x60;paymentPresetId&#x60; on POST or PATCH /v1/listings (null &#x3D; the marketplace&#39;s own default). A kind you omit uses &#x60;defaultPresetId&#x60;.
-     * @return ApiResponse&lt;GetPolicyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPolicyResponse> getPolicyWithHttpInfo() throws ApiException {
+    private ApiResponse<GetPolicyResponse> getPolicyWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getPolicyValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetPolicyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The seller&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default. (asynchronously)
-     * Pass a preset &#x60;id&#x60; as &#x60;policies.shippingPresetId&#x60; / &#x60;returnPresetId&#x60; / &#x60;paymentPresetId&#x60; on POST or PATCH /v1/listings (null &#x3D; the marketplace&#39;s own default). A kind you omit uses &#x60;defaultPresetId&#x60;.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPolicyAsync(final ApiCallback<GetPolicyResponse> _callback) throws ApiException {
+    private okhttp3.Call getPolicyAsync(final ApiCallback<GetPolicyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPolicyValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetPolicyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPolicyRequest {
+
+        private APIgetPolicyRequest() {
+        }
+
+        /**
+         * Build call for getPolicy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPolicyCall(_callback);
+        }
+
+        /**
+         * Execute getPolicy request
+         * @return GetPolicyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPolicyResponse execute() throws ApiException {
+            ApiResponse<GetPolicyResponse> localVarResp = getPolicyWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPolicy request with HTTP info returned
+         * @return ApiResponse&lt;GetPolicyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPolicyResponse> executeWithHttpInfo() throws ApiException {
+            return getPolicyWithHttpInfo();
+        }
+
+        /**
+         * Execute getPolicy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPolicyResponse> _callback) throws ApiException {
+            return getPolicyAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listPolicyPresets
-     * @param kind  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The store&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default (X-Storefront-Id, else the default store).
+     * Pass a preset &#x60;id&#x60; as &#x60;policies.shippingPresetId&#x60; / &#x60;returnPresetId&#x60; / &#x60;paymentPresetId&#x60; on POST or PATCH /v1/listings (null &#x3D; the marketplace&#39;s own default). A kind you omit uses &#x60;defaultPresetId&#x60;.
+     * @return APIgetPolicyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -674,7 +1010,553 @@ public class PolicyPresetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listPolicyPresetsCall(String kind, final ApiCallback _callback) throws ApiException {
+    public APIgetPolicyRequest getPolicy() {
+        return new APIgetPolicyRequest();
+    }
+    private okhttp3.Call getPolicyGeneralCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/policies/general";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getPolicyGeneralValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getPolicyGeneralCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetPolicyGeneralResponse> getPolicyGeneralWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getPolicyGeneralValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetPolicyGeneralResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getPolicyGeneralAsync(final ApiCallback<GetPolicyGeneralResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getPolicyGeneralValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetPolicyGeneralResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetPolicyGeneralRequest {
+
+        private APIgetPolicyGeneralRequest() {
+        }
+
+        /**
+         * Build call for getPolicyGeneral
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPolicyGeneralCall(_callback);
+        }
+
+        /**
+         * Execute getPolicyGeneral request
+         * @return GetPolicyGeneralResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPolicyGeneralResponse execute() throws ApiException {
+            ApiResponse<GetPolicyGeneralResponse> localVarResp = getPolicyGeneralWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPolicyGeneral request with HTTP info returned
+         * @return ApiResponse&lt;GetPolicyGeneralResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPolicyGeneralResponse> executeWithHttpInfo() throws ApiException {
+            return getPolicyGeneralWithHttpInfo();
+        }
+
+        /**
+         * Execute getPolicyGeneral request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPolicyGeneralResponse> _callback) throws ApiException {
+            return getPolicyGeneralAsync(_callback);
+        }
+    }
+
+    /**
+     * Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
+     * 
+     * @return APIgetPolicyGeneralRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetPolicyGeneralRequest getPolicyGeneral() {
+        return new APIgetPolicyGeneralRequest();
+    }
+    private okhttp3.Call getPolicyPresetCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/policy-presets/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getPolicyPresetValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getPolicyPreset(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getPolicyPresetCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetPolicyPresetResponse> getPolicyPresetWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = getPolicyPresetValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetPolicyPresetResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getPolicyPresetAsync(UUID id, final ApiCallback<GetPolicyPresetResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getPolicyPresetValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetPolicyPresetResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetPolicyPresetRequest {
+        private final UUID id;
+
+        private APIgetPolicyPresetRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getPolicyPreset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPolicyPresetCall(id, _callback);
+        }
+
+        /**
+         * Execute getPolicyPreset request
+         * @return GetPolicyPresetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPolicyPresetResponse execute() throws ApiException {
+            ApiResponse<GetPolicyPresetResponse> localVarResp = getPolicyPresetWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPolicyPreset request with HTTP info returned
+         * @return ApiResponse&lt;GetPolicyPresetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPolicyPresetResponse> executeWithHttpInfo() throws ApiException {
+            return getPolicyPresetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getPolicyPreset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPolicyPresetResponse> _callback) throws ApiException {
+            return getPolicyPresetAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace&#39;s own setting / default for that marketplace) with what each marketplace receives, and its history.
+     * 
+     * @param id  (required)
+     * @return APIgetPolicyPresetRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetPolicyPresetRequest getPolicyPreset(UUID id) {
+        return new APIgetPolicyPresetRequest(id);
+    }
+    private okhttp3.Call listPolicyPresetAccountsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/policy-presets/accounts";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listPolicyPresetAccountsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listPolicyPresetAccountsCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListPolicyPresetAccountsResponse> listPolicyPresetAccountsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listPolicyPresetAccountsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListPolicyPresetAccountsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listPolicyPresetAccountsAsync(final ApiCallback<ListPolicyPresetAccountsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listPolicyPresetAccountsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListPolicyPresetAccountsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistPolicyPresetAccountsRequest {
+
+        private APIlistPolicyPresetAccountsRequest() {
+        }
+
+        /**
+         * Build call for listPolicyPresetAccounts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPolicyPresetAccountsCall(_callback);
+        }
+
+        /**
+         * Execute listPolicyPresetAccounts request
+         * @return ListPolicyPresetAccountsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPolicyPresetAccountsResponse execute() throws ApiException {
+            ApiResponse<ListPolicyPresetAccountsResponse> localVarResp = listPolicyPresetAccountsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPolicyPresetAccounts request with HTTP info returned
+         * @return ApiResponse&lt;ListPolicyPresetAccountsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPolicyPresetAccountsResponse> executeWithHttpInfo() throws ApiException {
+            return listPolicyPresetAccountsWithHttpInfo();
+        }
+
+        /**
+         * Execute listPolicyPresetAccounts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPolicyPresetAccountsResponse> _callback) throws ApiException {
+            return listPolicyPresetAccountsAsync(_callback);
+        }
+    }
+
+    /**
+     * The connected platform accounts a policy can apply to (\&quot;Where this applies\&quot;).
+     * 
+     * @return APIlistPolicyPresetAccountsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistPolicyPresetAccountsRequest listPolicyPresetAccounts() {
+        return new APIlistPolicyPresetAccountsRequest();
+    }
+    private okhttp3.Call listPolicyPresetsCall(String kind, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -733,85 +1615,125 @@ public class PolicyPresetsApi {
 
     }
 
-    /**
-     * List the seller&#39;s return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
-     * 
-     * @param kind  (optional)
-     * @return ListPolicyPresetsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListPolicyPresetsResponse listPolicyPresets(String kind) throws ApiException {
-        ApiResponse<ListPolicyPresetsResponse> localVarResp = listPolicyPresetsWithHttpInfo(kind);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the seller&#39;s return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
-     * 
-     * @param kind  (optional)
-     * @return ApiResponse&lt;ListPolicyPresetsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListPolicyPresetsResponse> listPolicyPresetsWithHttpInfo(String kind) throws ApiException {
+    private ApiResponse<ListPolicyPresetsResponse> listPolicyPresetsWithHttpInfo(String kind) throws ApiException {
         okhttp3.Call localVarCall = listPolicyPresetsValidateBeforeCall(kind, null);
         Type localVarReturnType = new TypeToken<ListPolicyPresetsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List the seller&#39;s return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default). (asynchronously)
-     * 
-     * @param kind  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listPolicyPresetsAsync(String kind, final ApiCallback<ListPolicyPresetsResponse> _callback) throws ApiException {
+    private okhttp3.Call listPolicyPresetsAsync(String kind, final ApiCallback<ListPolicyPresetsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listPolicyPresetsValidateBeforeCall(kind, _callback);
         Type localVarReturnType = new TypeToken<ListPolicyPresetsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistPolicyPresetsRequest {
+        private String kind;
+
+        private APIlistPolicyPresetsRequest() {
+        }
+
+        /**
+         * Set kind
+         * @param kind  (optional)
+         * @return APIlistPolicyPresetsRequest
+         */
+        public APIlistPolicyPresetsRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Build call for listPolicyPresets
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPolicyPresetsCall(kind, _callback);
+        }
+
+        /**
+         * Execute listPolicyPresets request
+         * @return ListPolicyPresetsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPolicyPresetsResponse execute() throws ApiException {
+            ApiResponse<ListPolicyPresetsResponse> localVarResp = listPolicyPresetsWithHttpInfo(kind);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPolicyPresets request with HTTP info returned
+         * @return ApiResponse&lt;ListPolicyPresetsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPolicyPresetsResponse> executeWithHttpInfo() throws ApiException {
+            return listPolicyPresetsWithHttpInfo(kind);
+        }
+
+        /**
+         * Execute listPolicyPresets request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPolicyPresetsResponse> _callback) throws ApiException {
+            return listPolicyPresetsAsync(kind, _callback);
+        }
+    }
+
     /**
-     * Build call for updatePolicyPreset
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List the seller&#39;s return / shipping / payment / pricing policy presets (no kind &#x3D; the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
+     * 
+     * @return APIlistPolicyPresetsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -824,7 +1746,10 @@ public class PolicyPresetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePolicyPresetCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistPolicyPresetsRequest listPolicyPresets() {
+        return new APIlistPolicyPresetsRequest();
+    }
+    private okhttp3.Call updatePolicyGeneralCall(UpdatePolicyGeneralRequest updatePolicyGeneralRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -839,7 +1764,193 @@ public class PolicyPresetsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updatePolicyGeneralRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/policies/general";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updatePolicyGeneralValidateBeforeCall(UpdatePolicyGeneralRequest updatePolicyGeneralRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updatePolicyGeneralRequest' is set
+        if (updatePolicyGeneralRequest == null) {
+            throw new ApiException("Missing the required parameter 'updatePolicyGeneralRequest' when calling updatePolicyGeneral(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updatePolicyGeneralCall(updatePolicyGeneralRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdatePolicyGeneralResponse> updatePolicyGeneralWithHttpInfo(UpdatePolicyGeneralRequest updatePolicyGeneralRequest) throws ApiException {
+        okhttp3.Call localVarCall = updatePolicyGeneralValidateBeforeCall(updatePolicyGeneralRequest, null);
+        Type localVarReturnType = new TypeToken<UpdatePolicyGeneralResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updatePolicyGeneralAsync(UpdatePolicyGeneralRequest updatePolicyGeneralRequest, final ApiCallback<UpdatePolicyGeneralResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePolicyGeneralValidateBeforeCall(updatePolicyGeneralRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdatePolicyGeneralResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdatePolicyGeneralRequest {
+        private final UpdatePolicyGeneralRequest updatePolicyGeneralRequest;
+
+        private APIupdatePolicyGeneralRequest(UpdatePolicyGeneralRequest updatePolicyGeneralRequest) {
+            this.updatePolicyGeneralRequest = updatePolicyGeneralRequest;
+        }
+
+        /**
+         * Build call for updatePolicyGeneral
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePolicyGeneralCall(updatePolicyGeneralRequest, _callback);
+        }
+
+        /**
+         * Execute updatePolicyGeneral request
+         * @return UpdatePolicyGeneralResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdatePolicyGeneralResponse execute() throws ApiException {
+            ApiResponse<UpdatePolicyGeneralResponse> localVarResp = updatePolicyGeneralWithHttpInfo(updatePolicyGeneralRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePolicyGeneral request with HTTP info returned
+         * @return ApiResponse&lt;UpdatePolicyGeneralResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdatePolicyGeneralResponse> executeWithHttpInfo() throws ApiException {
+            return updatePolicyGeneralWithHttpInfo(updatePolicyGeneralRequest);
+        }
+
+        /**
+         * Execute updatePolicyGeneral request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdatePolicyGeneralResponse> _callback) throws ApiException {
+            return updatePolicyGeneralAsync(updatePolicyGeneralRequest, _callback);
+        }
+    }
+
+    /**
+     * Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.
+     * 
+     * @param updatePolicyGeneralRequest  (required)
+     * @return APIupdatePolicyGeneralRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdatePolicyGeneralRequest updatePolicyGeneral(UpdatePolicyGeneralRequest updatePolicyGeneralRequest) {
+        return new APIupdatePolicyGeneralRequest(updatePolicyGeneralRequest);
+    }
+    private okhttp3.Call updatePolicyPresetCall(UUID id, UpdatePolicyPresetRequest updatePolicyPresetRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updatePolicyPresetRequest;
 
         // create path and map variables
         String localVarPath = "/v1/policy-presets/{id}"
@@ -860,7 +1971,7 @@ public class PolicyPresetsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -872,73 +1983,138 @@ public class PolicyPresetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updatePolicyPresetValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updatePolicyPresetValidateBeforeCall(UUID id, UpdatePolicyPresetRequest updatePolicyPresetRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updatePolicyPreset(Async)");
         }
         
+        // verify the required parameter 'updatePolicyPresetRequest' is set
+        if (updatePolicyPresetRequest == null) {
+            throw new ApiException("Missing the required parameter 'updatePolicyPresetRequest' when calling updatePolicyPreset(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updatePolicyPresetCall(id, _callback);
+        okhttp3.Call localVarCall = updatePolicyPresetCall(id, updatePolicyPresetRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a policy preset.
-     * 
-     * @param id  (required)
-     * @return CreatePolicyPresetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePolicyPresetResponse updatePolicyPreset(UUID id) throws ApiException {
-        ApiResponse<CreatePolicyPresetResponse> localVarResp = updatePolicyPresetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a policy preset.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatePolicyPresetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePolicyPresetResponse> updatePolicyPresetWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updatePolicyPresetValidateBeforeCall(id, null);
+    private ApiResponse<CreatePolicyPresetResponse> updatePolicyPresetWithHttpInfo(UUID id, UpdatePolicyPresetRequest updatePolicyPresetRequest) throws ApiException {
+        okhttp3.Call localVarCall = updatePolicyPresetValidateBeforeCall(id, updatePolicyPresetRequest, null);
         Type localVarReturnType = new TypeToken<CreatePolicyPresetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updatePolicyPresetAsync(UUID id, UpdatePolicyPresetRequest updatePolicyPresetRequest, final ApiCallback<CreatePolicyPresetResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePolicyPresetValidateBeforeCall(id, updatePolicyPresetRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreatePolicyPresetResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdatePolicyPresetRequest {
+        private final UUID id;
+        private final UpdatePolicyPresetRequest updatePolicyPresetRequest;
+
+        private APIupdatePolicyPresetRequest(UUID id, UpdatePolicyPresetRequest updatePolicyPresetRequest) {
+            this.id = id;
+            this.updatePolicyPresetRequest = updatePolicyPresetRequest;
+        }
+
+        /**
+         * Build call for updatePolicyPreset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePolicyPresetCall(id, updatePolicyPresetRequest, _callback);
+        }
+
+        /**
+         * Execute updatePolicyPreset request
+         * @return CreatePolicyPresetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePolicyPresetResponse execute() throws ApiException {
+            ApiResponse<CreatePolicyPresetResponse> localVarResp = updatePolicyPresetWithHttpInfo(id, updatePolicyPresetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePolicyPreset request with HTTP info returned
+         * @return ApiResponse&lt;CreatePolicyPresetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePolicyPresetResponse> executeWithHttpInfo() throws ApiException {
+            return updatePolicyPresetWithHttpInfo(id, updatePolicyPresetRequest);
+        }
+
+        /**
+         * Execute updatePolicyPreset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePolicyPresetResponse> _callback) throws ApiException {
+            return updatePolicyPresetAsync(id, updatePolicyPresetRequest, _callback);
+        }
+    }
+
     /**
-     * Update a policy preset. (asynchronously)
+     * Update a policy preset.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updatePolicyPresetRequest  (required)
+     * @return APIupdatePolicyPresetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -951,11 +2127,202 @@ public class PolicyPresetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePolicyPresetAsync(UUID id, final ApiCallback<CreatePolicyPresetResponse> _callback) throws ApiException {
+    public APIupdatePolicyPresetRequest updatePolicyPreset(UUID id, UpdatePolicyPresetRequest updatePolicyPresetRequest) {
+        return new APIupdatePolicyPresetRequest(id, updatePolicyPresetRequest);
+    }
+    private okhttp3.Call updatePolicyPresetApplicationCall(UUID id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = updatePolicyPresetValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreatePolicyPresetResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updatePolicyPresetApplicationRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/policy-presets/{id}/applications"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updatePolicyPresetApplicationValidateBeforeCall(UUID id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updatePolicyPresetApplication(Async)");
+        }
+        
+        // verify the required parameter 'updatePolicyPresetApplicationRequest' is set
+        if (updatePolicyPresetApplicationRequest == null) {
+            throw new ApiException("Missing the required parameter 'updatePolicyPresetApplicationRequest' when calling updatePolicyPresetApplication(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updatePolicyPresetApplicationCall(id, updatePolicyPresetApplicationRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdatePolicyPresetApplicationResponse> updatePolicyPresetApplicationWithHttpInfo(UUID id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest) throws ApiException {
+        okhttp3.Call localVarCall = updatePolicyPresetApplicationValidateBeforeCall(id, updatePolicyPresetApplicationRequest, null);
+        Type localVarReturnType = new TypeToken<UpdatePolicyPresetApplicationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updatePolicyPresetApplicationAsync(UUID id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest, final ApiCallback<UpdatePolicyPresetApplicationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePolicyPresetApplicationValidateBeforeCall(id, updatePolicyPresetApplicationRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdatePolicyPresetApplicationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdatePolicyPresetApplicationRequest {
+        private final UUID id;
+        private final UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest;
+
+        private APIupdatePolicyPresetApplicationRequest(UUID id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest) {
+            this.id = id;
+            this.updatePolicyPresetApplicationRequest = updatePolicyPresetApplicationRequest;
+        }
+
+        /**
+         * Build call for updatePolicyPresetApplication
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePolicyPresetApplicationCall(id, updatePolicyPresetApplicationRequest, _callback);
+        }
+
+        /**
+         * Execute updatePolicyPresetApplication request
+         * @return UpdatePolicyPresetApplicationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdatePolicyPresetApplicationResponse execute() throws ApiException {
+            ApiResponse<UpdatePolicyPresetApplicationResponse> localVarResp = updatePolicyPresetApplicationWithHttpInfo(id, updatePolicyPresetApplicationRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePolicyPresetApplication request with HTTP info returned
+         * @return ApiResponse&lt;UpdatePolicyPresetApplicationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdatePolicyPresetApplicationResponse> executeWithHttpInfo() throws ApiException {
+            return updatePolicyPresetApplicationWithHttpInfo(id, updatePolicyPresetApplicationRequest);
+        }
+
+        /**
+         * Execute updatePolicyPresetApplication request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdatePolicyPresetApplicationResponse> _callback) throws ApiException {
+            return updatePolicyPresetApplicationAsync(id, updatePolicyPresetApplicationRequest, _callback);
+        }
+    }
+
+    /**
+     * Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace&#39;s own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).
+     * 
+     * @param id  (required)
+     * @param updatePolicyPresetApplicationRequest  (required)
+     * @return APIupdatePolicyPresetApplicationRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdatePolicyPresetApplicationRequest updatePolicyPresetApplication(UUID id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest) {
+        return new APIupdatePolicyPresetApplicationRequest(id, updatePolicyPresetApplicationRequest);
     }
 }

@@ -29,7 +29,7 @@ import java.math.BigDecimal;
  * The renter can buy the deposit down: pay &#x60;feeCents&#x60; (per day when perDay) and the deposit drops to &#x60;depositAfterCents&#x60;.
  */
 @ApiModel(description = "The renter can buy the deposit down: pay `feeCents` (per day when perDay) and the deposit drops to `depositAfterCents`.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerCatalogListingRentalResponseDataOptionsDamageWaiver {
   public static final String SERIALIZED_NAME_ENABLED = "enabled";
   @SerializedName(SERIALIZED_NAME_ENABLED)

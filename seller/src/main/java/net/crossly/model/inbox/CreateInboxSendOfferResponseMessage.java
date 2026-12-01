@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateInboxSendOfferResponseMessage
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateInboxSendOfferResponseMessage {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -55,13 +55,13 @@ public class CreateInboxSendOfferResponseMessage {
    */
   @JsonAdapter(OfferStatusEnum.Adapter.class)
   public enum OfferStatusEnum {
+    EXPIRED("expired"),
+    
     PENDING("pending"),
     
     ACCEPTED("accepted"),
     
     DECLINED("declined"),
-    
-    EXPIRED("expired"),
     
     VOIDED("voided");
 
@@ -284,6 +284,14 @@ public class CreateInboxSendOfferResponseMessage {
   public static final String SERIALIZED_NAME_AUTOMATION = "automation";
   @SerializedName(SERIALIZED_NAME_AUTOMATION)
   private AutomationEnum automation;
+
+  public static final String SERIALIZED_NAME_AUTOMATION_WORKFLOW_ID = "automationWorkflowId";
+  @SerializedName(SERIALIZED_NAME_AUTOMATION_WORKFLOW_ID)
+  private String automationWorkflowId;
+
+  public static final String SERIALIZED_NAME_AUTOMATION_RUN_ID = "automationRunId";
+  @SerializedName(SERIALIZED_NAME_AUTOMATION_RUN_ID)
+  private String automationRunId;
 
   public CreateInboxSendOfferResponseMessage() { 
   }
@@ -894,6 +902,52 @@ public class CreateInboxSendOfferResponseMessage {
   }
 
 
+  public CreateInboxSendOfferResponseMessage automationWorkflowId(String automationWorkflowId) {
+    
+    this.automationWorkflowId = automationWorkflowId;
+    return this;
+  }
+
+   /**
+   * Get automationWorkflowId
+   * @return automationWorkflowId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAutomationWorkflowId() {
+    return automationWorkflowId;
+  }
+
+
+  public void setAutomationWorkflowId(String automationWorkflowId) {
+    this.automationWorkflowId = automationWorkflowId;
+  }
+
+
+  public CreateInboxSendOfferResponseMessage automationRunId(String automationRunId) {
+    
+    this.automationRunId = automationRunId;
+    return this;
+  }
+
+   /**
+   * Get automationRunId
+   * @return automationRunId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAutomationRunId() {
+    return automationRunId;
+  }
+
+
+  public void setAutomationRunId(String automationRunId) {
+    this.automationRunId = automationRunId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -928,7 +982,9 @@ public class CreateInboxSendOfferResponseMessage {
         Objects.equals(this.readAt, createInboxSendOfferResponseMessage.readAt) &&
         Objects.equals(this.deliveryStatus, createInboxSendOfferResponseMessage.deliveryStatus) &&
         Objects.equals(this.deliveryError, createInboxSendOfferResponseMessage.deliveryError) &&
-        Objects.equals(this.automation, createInboxSendOfferResponseMessage.automation);
+        Objects.equals(this.automation, createInboxSendOfferResponseMessage.automation) &&
+        Objects.equals(this.automationWorkflowId, createInboxSendOfferResponseMessage.automationWorkflowId) &&
+        Objects.equals(this.automationRunId, createInboxSendOfferResponseMessage.automationRunId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -937,7 +993,7 @@ public class CreateInboxSendOfferResponseMessage {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, videoUrl, syncedAt, offerAmount, offerStatus, conversationId, platformMessageId, sender, body, authorUserId, attachments, sentAt, aiIntent, aiUrgency, aiScamScore, aiSuggestedReply, aiTriagedAt, stickerId, gifUrl, videoThumbUrl, voiceUrl, voiceDurationSeconds, readAt, deliveryStatus, deliveryError, automation);
+    return Objects.hash(id, videoUrl, syncedAt, offerAmount, offerStatus, conversationId, platformMessageId, sender, body, authorUserId, attachments, sentAt, aiIntent, aiUrgency, aiScamScore, aiSuggestedReply, aiTriagedAt, stickerId, gifUrl, videoThumbUrl, voiceUrl, voiceDurationSeconds, readAt, deliveryStatus, deliveryError, automation, automationWorkflowId, automationRunId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -977,6 +1033,8 @@ public class CreateInboxSendOfferResponseMessage {
     sb.append("    deliveryStatus: ").append(toIndentedString(deliveryStatus)).append("\n");
     sb.append("    deliveryError: ").append(toIndentedString(deliveryError)).append("\n");
     sb.append("    automation: ").append(toIndentedString(automation)).append("\n");
+    sb.append("    automationWorkflowId: ").append(toIndentedString(automationWorkflowId)).append("\n");
+    sb.append("    automationRunId: ").append(toIndentedString(automationRunId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

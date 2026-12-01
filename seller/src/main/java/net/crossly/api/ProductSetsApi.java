@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,13 +27,17 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.product.CreateProductSetBulkRequest;
 import net.crossly.model.product.CreateProductSetBulkResponse;
+import net.crossly.model.product.CreateProductSetMemberRequest;
+import net.crossly.model.product.CreateProductSetRequest;
 import net.crossly.model.common.Error;
 import net.crossly.model.product.ListProductSetMembersResponse;
 import net.crossly.model.product.ListProductSetsItem;
 import net.crossly.model.product.ListProductSetsResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
+import net.crossly.model.product.UpdateProductSetRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -78,24 +82,7 @@ public class ProductSetsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createProductSet
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductSetCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductSetCall(CreateProductSetRequest createProductSetRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -110,7 +97,7 @@ public class ProductSetsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductSetRequest;
 
         // create path and map variables
         String localVarPath = "/v1/product-sets";
@@ -130,7 +117,7 @@ public class ProductSetsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -142,90 +129,130 @@ public class ProductSetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductSetValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductSetValidateBeforeCall(CreateProductSetRequest createProductSetRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createProductSetRequest' is set
+        if (createProductSetRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductSetRequest' when calling createProductSet(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createProductSetCall(_callback);
+        okhttp3.Call localVarCall = createProductSetCall(createProductSetRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a product set (filters, explicit picks, or both).
-     * 
-     * @return ListProductSetsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListProductSetsItem createProductSet() throws ApiException {
-        ApiResponse<ListProductSetsItem> localVarResp = createProductSetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a product set (filters, explicit picks, or both).
-     * 
-     * @return ApiResponse&lt;ListProductSetsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListProductSetsItem> createProductSetWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createProductSetValidateBeforeCall(null);
+    private ApiResponse<ListProductSetsItem> createProductSetWithHttpInfo(CreateProductSetRequest createProductSetRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductSetValidateBeforeCall(createProductSetRequest, null);
         Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a product set (filters, explicit picks, or both). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductSetAsync(final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+    private okhttp3.Call createProductSetAsync(CreateProductSetRequest createProductSetRequest, final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductSetValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createProductSetValidateBeforeCall(createProductSetRequest, _callback);
         Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductSetRequest {
+        private final CreateProductSetRequest createProductSetRequest;
+
+        private APIcreateProductSetRequest(CreateProductSetRequest createProductSetRequest) {
+            this.createProductSetRequest = createProductSetRequest;
+        }
+
+        /**
+         * Build call for createProductSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductSetCall(createProductSetRequest, _callback);
+        }
+
+        /**
+         * Execute createProductSet request
+         * @return ListProductSetsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListProductSetsItem execute() throws ApiException {
+            ApiResponse<ListProductSetsItem> localVarResp = createProductSetWithHttpInfo(createProductSetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductSet request with HTTP info returned
+         * @return ApiResponse&lt;ListProductSetsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListProductSetsItem> executeWithHttpInfo() throws ApiException {
+            return createProductSetWithHttpInfo(createProductSetRequest);
+        }
+
+        /**
+         * Execute createProductSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+            return createProductSetAsync(createProductSetRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductSetBulk
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a product set (filters, explicit picks, or both).
+     * 
+     * @param createProductSetRequest  (required)
+     * @return APIcreateProductSetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -238,7 +265,10 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductSetBulkCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductSetRequest createProductSet(CreateProductSetRequest createProductSetRequest) {
+        return new APIcreateProductSetRequest(createProductSetRequest);
+    }
+    private okhttp3.Call createProductSetBulkCall(UUID id, CreateProductSetBulkRequest createProductSetBulkRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -253,7 +283,7 @@ public class ProductSetsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductSetBulkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/product-sets/{id}/bulk"
@@ -274,7 +304,7 @@ public class ProductSetsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -286,98 +316,138 @@ public class ProductSetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductSetBulkValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductSetBulkValidateBeforeCall(UUID id, CreateProductSetBulkRequest createProductSetBulkRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createProductSetBulk(Async)");
         }
         
+        // verify the required parameter 'createProductSetBulkRequest' is set
+        if (createProductSetBulkRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductSetBulkRequest' when calling createProductSetBulk(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createProductSetBulkCall(id, _callback);
+        okhttp3.Call localVarCall = createProductSetBulkCall(id, createProductSetBulkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
-     * 
-     * @param id  (required)
-     * @return CreateProductSetBulkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductSetBulkResponse createProductSetBulk(UUID id) throws ApiException {
-        ApiResponse<CreateProductSetBulkResponse> localVarResp = createProductSetBulkWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateProductSetBulkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductSetBulkResponse> createProductSetBulkWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createProductSetBulkValidateBeforeCall(id, null);
+    private ApiResponse<CreateProductSetBulkResponse> createProductSetBulkWithHttpInfo(UUID id, CreateProductSetBulkRequest createProductSetBulkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductSetBulkValidateBeforeCall(id, createProductSetBulkRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductSetBulkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Run a bulk action (delist / relist / check-status) against the set&#39;s current members. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductSetBulkAsync(UUID id, final ApiCallback<CreateProductSetBulkResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductSetBulkAsync(UUID id, CreateProductSetBulkRequest createProductSetBulkRequest, final ApiCallback<CreateProductSetBulkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductSetBulkValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createProductSetBulkValidateBeforeCall(id, createProductSetBulkRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductSetBulkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductSetBulkRequest {
+        private final UUID id;
+        private final CreateProductSetBulkRequest createProductSetBulkRequest;
+
+        private APIcreateProductSetBulkRequest(UUID id, CreateProductSetBulkRequest createProductSetBulkRequest) {
+            this.id = id;
+            this.createProductSetBulkRequest = createProductSetBulkRequest;
+        }
+
+        /**
+         * Build call for createProductSetBulk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductSetBulkCall(id, createProductSetBulkRequest, _callback);
+        }
+
+        /**
+         * Execute createProductSetBulk request
+         * @return CreateProductSetBulkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductSetBulkResponse execute() throws ApiException {
+            ApiResponse<CreateProductSetBulkResponse> localVarResp = createProductSetBulkWithHttpInfo(id, createProductSetBulkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductSetBulk request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductSetBulkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductSetBulkResponse> executeWithHttpInfo() throws ApiException {
+            return createProductSetBulkWithHttpInfo(id, createProductSetBulkRequest);
+        }
+
+        /**
+         * Execute createProductSetBulk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductSetBulkResponse> _callback) throws ApiException {
+            return createProductSetBulkAsync(id, createProductSetBulkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductSetMember
+     * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createProductSetBulkRequest  (required)
+     * @return APIcreateProductSetBulkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -390,7 +460,10 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductSetMemberCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductSetBulkRequest createProductSetBulk(UUID id, CreateProductSetBulkRequest createProductSetBulkRequest) {
+        return new APIcreateProductSetBulkRequest(id, createProductSetBulkRequest);
+    }
+    private okhttp3.Call createProductSetMemberCall(UUID id, CreateProductSetMemberRequest createProductSetMemberRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -405,7 +478,7 @@ public class ProductSetsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductSetMemberRequest;
 
         // create path and map variables
         String localVarPath = "/v1/product-sets/{id}/members"
@@ -426,7 +499,7 @@ public class ProductSetsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -438,98 +511,138 @@ public class ProductSetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductSetMemberValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductSetMemberValidateBeforeCall(UUID id, CreateProductSetMemberRequest createProductSetMemberRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createProductSetMember(Async)");
         }
         
+        // verify the required parameter 'createProductSetMemberRequest' is set
+        if (createProductSetMemberRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductSetMemberRequest' when calling createProductSetMember(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createProductSetMemberCall(id, _callback);
+        okhttp3.Call localVarCall = createProductSetMemberCall(id, createProductSetMemberRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add / exclude / remove explicit picks for a set.
-     * 
-     * @param id  (required)
-     * @return ListProductSetsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListProductSetsItem createProductSetMember(UUID id) throws ApiException {
-        ApiResponse<ListProductSetsItem> localVarResp = createProductSetMemberWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add / exclude / remove explicit picks for a set.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListProductSetsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListProductSetsItem> createProductSetMemberWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createProductSetMemberValidateBeforeCall(id, null);
+    private ApiResponse<ListProductSetsItem> createProductSetMemberWithHttpInfo(UUID id, CreateProductSetMemberRequest createProductSetMemberRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductSetMemberValidateBeforeCall(id, createProductSetMemberRequest, null);
         Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add / exclude / remove explicit picks for a set. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductSetMemberAsync(UUID id, final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+    private okhttp3.Call createProductSetMemberAsync(UUID id, CreateProductSetMemberRequest createProductSetMemberRequest, final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductSetMemberValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createProductSetMemberValidateBeforeCall(id, createProductSetMemberRequest, _callback);
         Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductSetMemberRequest {
+        private final UUID id;
+        private final CreateProductSetMemberRequest createProductSetMemberRequest;
+
+        private APIcreateProductSetMemberRequest(UUID id, CreateProductSetMemberRequest createProductSetMemberRequest) {
+            this.id = id;
+            this.createProductSetMemberRequest = createProductSetMemberRequest;
+        }
+
+        /**
+         * Build call for createProductSetMember
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductSetMemberCall(id, createProductSetMemberRequest, _callback);
+        }
+
+        /**
+         * Execute createProductSetMember request
+         * @return ListProductSetsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListProductSetsItem execute() throws ApiException {
+            ApiResponse<ListProductSetsItem> localVarResp = createProductSetMemberWithHttpInfo(id, createProductSetMemberRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductSetMember request with HTTP info returned
+         * @return ApiResponse&lt;ListProductSetsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListProductSetsItem> executeWithHttpInfo() throws ApiException {
+            return createProductSetMemberWithHttpInfo(id, createProductSetMemberRequest);
+        }
+
+        /**
+         * Execute createProductSetMember request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+            return createProductSetMemberAsync(id, createProductSetMemberRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteProductSet
+     * Add / exclude / remove explicit picks for a set.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createProductSetMemberRequest  (required)
+     * @return APIcreateProductSetMemberRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -542,7 +655,10 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteProductSetCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductSetMemberRequest createProductSetMember(UUID id, CreateProductSetMemberRequest createProductSetMemberRequest) {
+        return new APIcreateProductSetMemberRequest(id, createProductSetMemberRequest);
+    }
+    private okhttp3.Call deleteProductSetCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -603,85 +719,117 @@ public class ProductSetsApi {
 
     }
 
-    /**
-     * Delete a product set (its id is also dropped from any channel exclusion lists).
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteProductSet(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteProductSetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a product set (its id is also dropped from any channel exclusion lists).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteProductSetWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteProductSetWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteProductSetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a product set (its id is also dropped from any channel exclusion lists). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteProductSetAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteProductSetAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteProductSetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteProductSetRequest {
+        private final UUID id;
+
+        private APIdeleteProductSetRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteProductSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteProductSetCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteProductSet request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteProductSetWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteProductSet request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteProductSetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteProductSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteProductSetAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getProductSet
+     * Delete a product set (its id is also dropped from any channel exclusion lists).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteProductSetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -694,7 +842,10 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductSetCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteProductSetRequest deleteProductSet(UUID id) {
+        return new APIdeleteProductSetRequest(id);
+    }
+    private okhttp3.Call getProductSetCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -755,87 +906,117 @@ public class ProductSetsApi {
 
     }
 
-    /**
-     * Get one product set (its filters and pick counts).
-     * 
-     * @param id  (required)
-     * @return ListProductSetsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListProductSetsItem getProductSet(UUID id) throws ApiException {
-        ApiResponse<ListProductSetsItem> localVarResp = getProductSetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one product set (its filters and pick counts).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListProductSetsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListProductSetsItem> getProductSetWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<ListProductSetsItem> getProductSetWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getProductSetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one product set (its filters and pick counts). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductSetAsync(UUID id, final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+    private okhttp3.Call getProductSetAsync(UUID id, final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductSetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductSetRequest {
+        private final UUID id;
+
+        private APIgetProductSetRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getProductSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductSetCall(id, _callback);
+        }
+
+        /**
+         * Execute getProductSet request
+         * @return ListProductSetsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListProductSetsItem execute() throws ApiException {
+            ApiResponse<ListProductSetsItem> localVarResp = getProductSetWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductSet request with HTTP info returned
+         * @return ApiResponse&lt;ListProductSetsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListProductSetsItem> executeWithHttpInfo() throws ApiException {
+            return getProductSetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getProductSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+            return getProductSetAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listProductSetMembers
+     * Get one product set (its filters and pick counts).
+     * 
      * @param id  (required)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetProductSetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -848,7 +1029,10 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listProductSetMembersCall(UUID id, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIgetProductSetRequest getProductSet(UUID id) {
+        return new APIgetProductSetRequest(id);
+    }
+    private okhttp3.Call listProductSetMembersCall(UUID id, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -917,90 +1101,139 @@ public class ProductSetsApi {
 
     }
 
-    /**
-     * Evaluate a set now and return a page of its member listings.
-     * 
-     * @param id  (required)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @return ListProductSetMembersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListProductSetMembersResponse listProductSetMembers(UUID id, Integer page, Integer limit) throws ApiException {
-        ApiResponse<ListProductSetMembersResponse> localVarResp = listProductSetMembersWithHttpInfo(id, page, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Evaluate a set now and return a page of its member listings.
-     * 
-     * @param id  (required)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @return ApiResponse&lt;ListProductSetMembersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListProductSetMembersResponse> listProductSetMembersWithHttpInfo(UUID id, Integer page, Integer limit) throws ApiException {
+    private ApiResponse<ListProductSetMembersResponse> listProductSetMembersWithHttpInfo(UUID id, Integer page, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listProductSetMembersValidateBeforeCall(id, page, limit, null);
         Type localVarReturnType = new TypeToken<ListProductSetMembersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Evaluate a set now and return a page of its member listings. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param page  (optional)
-     * @param limit  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listProductSetMembersAsync(UUID id, Integer page, Integer limit, final ApiCallback<ListProductSetMembersResponse> _callback) throws ApiException {
+    private okhttp3.Call listProductSetMembersAsync(UUID id, Integer page, Integer limit, final ApiCallback<ListProductSetMembersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listProductSetMembersValidateBeforeCall(id, page, limit, _callback);
         Type localVarReturnType = new TypeToken<ListProductSetMembersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistProductSetMembersRequest {
+        private final UUID id;
+        private Integer page;
+        private Integer limit;
+
+        private APIlistProductSetMembersRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistProductSetMembersRequest
+         */
+        public APIlistProductSetMembersRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistProductSetMembersRequest
+         */
+        public APIlistProductSetMembersRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listProductSetMembers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listProductSetMembersCall(id, page, limit, _callback);
+        }
+
+        /**
+         * Execute listProductSetMembers request
+         * @return ListProductSetMembersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListProductSetMembersResponse execute() throws ApiException {
+            ApiResponse<ListProductSetMembersResponse> localVarResp = listProductSetMembersWithHttpInfo(id, page, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listProductSetMembers request with HTTP info returned
+         * @return ApiResponse&lt;ListProductSetMembersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListProductSetMembersResponse> executeWithHttpInfo() throws ApiException {
+            return listProductSetMembersWithHttpInfo(id, page, limit);
+        }
+
+        /**
+         * Execute listProductSetMembers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListProductSetMembersResponse> _callback) throws ApiException {
+            return listProductSetMembersAsync(id, page, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listProductSets
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Evaluate a set now and return a page of its member listings.
+     * 
+     * @param id  (required)
+     * @return APIlistProductSetMembersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1013,7 +1246,10 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listProductSetsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistProductSetMembersRequest listProductSetMembers(UUID id) {
+        return new APIlistProductSetMembersRequest(id);
+    }
+    private okhttp3.Call listProductSetsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1068,82 +1304,114 @@ public class ProductSetsApi {
 
     }
 
-    /**
-     * List your saved product sets with their live member counts.
-     * 
-     * @return ListProductSetsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListProductSetsResponse listProductSets() throws ApiException {
-        ApiResponse<ListProductSetsResponse> localVarResp = listProductSetsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List your saved product sets with their live member counts.
-     * 
-     * @return ApiResponse&lt;ListProductSetsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListProductSetsResponse> listProductSetsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListProductSetsResponse> listProductSetsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listProductSetsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListProductSetsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List your saved product sets with their live member counts. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listProductSetsAsync(final ApiCallback<ListProductSetsResponse> _callback) throws ApiException {
+    private okhttp3.Call listProductSetsAsync(final ApiCallback<ListProductSetsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listProductSetsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListProductSetsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistProductSetsRequest {
+
+        private APIlistProductSetsRequest() {
+        }
+
+        /**
+         * Build call for listProductSets
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listProductSetsCall(_callback);
+        }
+
+        /**
+         * Execute listProductSets request
+         * @return ListProductSetsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListProductSetsResponse execute() throws ApiException {
+            ApiResponse<ListProductSetsResponse> localVarResp = listProductSetsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listProductSets request with HTTP info returned
+         * @return ApiResponse&lt;ListProductSetsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListProductSetsResponse> executeWithHttpInfo() throws ApiException {
+            return listProductSetsWithHttpInfo();
+        }
+
+        /**
+         * Execute listProductSets request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListProductSetsResponse> _callback) throws ApiException {
+            return listProductSetsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateProductSet
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List your saved product sets with their live member counts.
+     * 
+     * @return APIlistProductSetsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1156,7 +1424,10 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateProductSetCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistProductSetsRequest listProductSets() {
+        return new APIlistProductSetsRequest();
+    }
+    private okhttp3.Call updateProductSetCall(UUID id, UpdateProductSetRequest updateProductSetRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1171,7 +1442,7 @@ public class ProductSetsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateProductSetRequest;
 
         // create path and map variables
         String localVarPath = "/v1/product-sets/{id}"
@@ -1192,7 +1463,7 @@ public class ProductSetsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1204,73 +1475,138 @@ public class ProductSetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateProductSetValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateProductSetValidateBeforeCall(UUID id, UpdateProductSetRequest updateProductSetRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateProductSet(Async)");
         }
         
+        // verify the required parameter 'updateProductSetRequest' is set
+        if (updateProductSetRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateProductSetRequest' when calling updateProductSet(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateProductSetCall(id, _callback);
+        okhttp3.Call localVarCall = updateProductSetCall(id, updateProductSetRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a set: rename, description, or replace its filters.
-     * 
-     * @param id  (required)
-     * @return ListProductSetsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListProductSetsItem updateProductSet(UUID id) throws ApiException {
-        ApiResponse<ListProductSetsItem> localVarResp = updateProductSetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a set: rename, description, or replace its filters.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListProductSetsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListProductSetsItem> updateProductSetWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateProductSetValidateBeforeCall(id, null);
+    private ApiResponse<ListProductSetsItem> updateProductSetWithHttpInfo(UUID id, UpdateProductSetRequest updateProductSetRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateProductSetValidateBeforeCall(id, updateProductSetRequest, null);
         Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateProductSetAsync(UUID id, UpdateProductSetRequest updateProductSetRequest, final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateProductSetValidateBeforeCall(id, updateProductSetRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateProductSetRequest {
+        private final UUID id;
+        private final UpdateProductSetRequest updateProductSetRequest;
+
+        private APIupdateProductSetRequest(UUID id, UpdateProductSetRequest updateProductSetRequest) {
+            this.id = id;
+            this.updateProductSetRequest = updateProductSetRequest;
+        }
+
+        /**
+         * Build call for updateProductSet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateProductSetCall(id, updateProductSetRequest, _callback);
+        }
+
+        /**
+         * Execute updateProductSet request
+         * @return ListProductSetsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListProductSetsItem execute() throws ApiException {
+            ApiResponse<ListProductSetsItem> localVarResp = updateProductSetWithHttpInfo(id, updateProductSetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateProductSet request with HTTP info returned
+         * @return ApiResponse&lt;ListProductSetsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListProductSetsItem> executeWithHttpInfo() throws ApiException {
+            return updateProductSetWithHttpInfo(id, updateProductSetRequest);
+        }
+
+        /**
+         * Execute updateProductSet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
+            return updateProductSetAsync(id, updateProductSetRequest, _callback);
+        }
+    }
+
     /**
-     * Update a set: rename, description, or replace its filters. (asynchronously)
+     * Update a set: rename, description, or replace its filters.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateProductSetRequest  (required)
+     * @return APIupdateProductSetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1283,11 +1619,7 @@ public class ProductSetsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateProductSetAsync(UUID id, final ApiCallback<ListProductSetsItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateProductSetValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<ListProductSetsItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateProductSetRequest updateProductSet(UUID id, UpdateProductSetRequest updateProductSetRequest) {
+        return new APIupdateProductSetRequest(id, updateProductSetRequest);
     }
 }

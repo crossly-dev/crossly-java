@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="getCreatorRewardFormula"></a>
 # **getCreatorRewardFormula**
-> GetCreatorRewardFormulaResponse getCreatorRewardFormula()
+> GetCreatorRewardFormulaResponse getCreatorRewardFormula().execute();
 
 The Creator Rewards formula: the pool&#39;s share of Crossly&#39;s Crossly Carnival take in force, the counting rules, and any scheduled change (announced at least 90 days ahead).
 
@@ -38,7 +38,8 @@ public class Example {
 
     CreatorRewardsApi apiInstance = new CreatorRewardsApi(defaultClient);
     try {
-      GetCreatorRewardFormulaResponse result = apiInstance.getCreatorRewardFormula();
+      GetCreatorRewardFormulaResponse result = apiInstance.getCreatorRewardFormula()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorRewardsApi#getCreatorRewardFormula");
@@ -80,7 +81,7 @@ This endpoint does not need any parameter.
 
 <a name="getCreatorRewardMe"></a>
 # **getCreatorRewardMe**
-> GetCreatorRewardMeResponse getCreatorRewardMe(month)
+> GetCreatorRewardMeResponse getCreatorRewardMe(month).execute();
 
 One month of your Creator Rewards (YYYY-MM).
 
@@ -106,7 +107,8 @@ public class Example {
     CreatorRewardsApi apiInstance = new CreatorRewardsApi(defaultClient);
     String month = "month_example"; // String | 
     try {
-      GetCreatorRewardMeResponse result = apiInstance.getCreatorRewardMe(month);
+      GetCreatorRewardMeResponse result = apiInstance.getCreatorRewardMe(month)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorRewardsApi#getCreatorRewardMe");
@@ -151,7 +153,7 @@ Name | Type | Description  | Notes
 
 <a name="getPublicCreatorRewardReconciliation"></a>
 # **getPublicCreatorRewardReconciliation**
-> GetPublicCreatorRewardReconciliationResponse getPublicCreatorRewardReconciliation(limit)
+> GetPublicCreatorRewardReconciliationResponse getPublicCreatorRewardReconciliation().limit(limit).execute();
 
 Public monthly reconciliation of Creator Rewards (no auth): per month the pool funded from Crossly&#39;s take, carried in, distributed, paid (from the ledger), carried over, the formula version and weights, eligible experiences and every check; plus the formula in force and scheduled changes (90-day notice).
 
@@ -172,7 +174,9 @@ public class Example {
     CreatorRewardsApi apiInstance = new CreatorRewardsApi(defaultClient);
     Integer limit = 56; // Integer | Months to return, newest first (default 24).
     try {
-      GetPublicCreatorRewardReconciliationResponse result = apiInstance.getPublicCreatorRewardReconciliation(limit);
+      GetPublicCreatorRewardReconciliationResponse result = apiInstance.getPublicCreatorRewardReconciliation()
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorRewardsApi#getPublicCreatorRewardReconciliation");
@@ -217,7 +221,7 @@ No authorization required
 
 <a name="listCreatorRewardMe"></a>
 # **listCreatorRewardMe**
-> ListCreatorRewardMeResponse listCreatorRewardMe()
+> ListCreatorRewardMeResponse listCreatorRewardMe().execute();
 
 Your Creator Rewards: each month, each experience you own or are paid for (counted minutes and players, exclusions, its amount, your part).
 
@@ -242,7 +246,8 @@ public class Example {
 
     CreatorRewardsApi apiInstance = new CreatorRewardsApi(defaultClient);
     try {
-      ListCreatorRewardMeResponse result = apiInstance.listCreatorRewardMe();
+      ListCreatorRewardMeResponse result = apiInstance.listCreatorRewardMe()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorRewardsApi#listCreatorRewardMe");
@@ -284,7 +289,7 @@ This endpoint does not need any parameter.
 
 <a name="listCreatorRewardMonths"></a>
 # **listCreatorRewardMonths**
-> ListCreatorRewardMonthsResponse listCreatorRewardMonths()
+> ListCreatorRewardMonthsResponse listCreatorRewardMonths().execute();
 
 Every calculated month: Crossly&#39;s take, the funded share, the pool, what was distributed and carried, counted minutes and exclusions by reason.
 
@@ -309,7 +314,8 @@ public class Example {
 
     CreatorRewardsApi apiInstance = new CreatorRewardsApi(defaultClient);
     try {
-      ListCreatorRewardMonthsResponse result = apiInstance.listCreatorRewardMonths();
+      ListCreatorRewardMonthsResponse result = apiInstance.listCreatorRewardMonths()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorRewardsApi#listCreatorRewardMonths");

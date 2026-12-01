@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,14 +27,23 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.listing.CreateListingCommandCompleteRequest;
+import net.crossly.model.listing.CreateListingCommandFailRequest;
+import net.crossly.model.listing.CreateListingEvent2Request;
 import net.crossly.model.listing.CreateListingEvent2Response;
+import net.crossly.model.listing.CreateListingEventRequest;
 import net.crossly.model.listing.CreateListingEventResponse;
+import net.crossly.model.listing.CreateListingLinkBulkRequest;
 import net.crossly.model.listing.CreateListingLinkBulkResponse;
+import net.crossly.model.listing.CreateListingLinkRequest;
 import net.crossly.model.listing.CreateListingLinkResponse;
+import net.crossly.model.listing.CreateListingPlatformRecloneRequest;
 import net.crossly.model.listing.CreateListingPlatformRecloneResponse;
 import net.crossly.model.listing.CreateListingPlatformTakeOverResponse;
 import net.crossly.model.listing.CreateListingUnlinkResponse;
+import net.crossly.model.order.CreateOrderEventRequest;
 import net.crossly.model.order.CreateOrderEventResponse;
+import net.crossly.model.order.CreateOrderTakeOverRequest;
 import net.crossly.model.order.CreateOrderTakeOverResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.listing.GetListingManagementResponse;
@@ -86,25 +95,7 @@ public class AppManagedListingsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createListingCommandAck
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingCommandAckCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingCommandAckCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -165,85 +156,117 @@ public class AppManagedListingsApi {
 
     }
 
-    /**
-     * Acknowledge a command (you will act on it). Extends its deadline: 24 h for listing commands; tracking 2 h, cancel 4 h, refund 24 h, message 1 h.
-     * 
-     * @param id  (required)
-     * @return ListListingCommandsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListListingCommandsItem createListingCommandAck(UUID id) throws ApiException {
-        ApiResponse<ListListingCommandsItem> localVarResp = createListingCommandAckWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Acknowledge a command (you will act on it). Extends its deadline: 24 h for listing commands; tracking 2 h, cancel 4 h, refund 24 h, message 1 h.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListListingCommandsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListListingCommandsItem> createListingCommandAckWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<ListListingCommandsItem> createListingCommandAckWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createListingCommandAckValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListListingCommandsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Acknowledge a command (you will act on it). Extends its deadline: 24 h for listing commands; tracking 2 h, cancel 4 h, refund 24 h, message 1 h. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingCommandAckAsync(UUID id, final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
+    private okhttp3.Call createListingCommandAckAsync(UUID id, final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createListingCommandAckValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListListingCommandsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingCommandAckRequest {
+        private final UUID id;
+
+        private APIcreateListingCommandAckRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createListingCommandAck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingCommandAckCall(id, _callback);
+        }
+
+        /**
+         * Execute createListingCommandAck request
+         * @return ListListingCommandsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListListingCommandsItem execute() throws ApiException {
+            ApiResponse<ListListingCommandsItem> localVarResp = createListingCommandAckWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingCommandAck request with HTTP info returned
+         * @return ApiResponse&lt;ListListingCommandsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListListingCommandsItem> executeWithHttpInfo() throws ApiException {
+            return createListingCommandAckWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createListingCommandAck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
+            return createListingCommandAckAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingCommandComplete
+     * Acknowledge a command (you will act on it). Extends its deadline: 24 h for listing commands; tracking 2 h, cancel 4 h, refund 24 h, message 1 h.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateListingCommandAckRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -256,7 +279,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingCommandCompleteCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingCommandAckRequest createListingCommandAck(UUID id) {
+        return new APIcreateListingCommandAckRequest(id);
+    }
+    private okhttp3.Call createListingCommandCompleteCall(UUID id, CreateListingCommandCompleteRequest createListingCommandCompleteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -271,7 +297,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingCommandCompleteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-commands/{id}/complete"
@@ -292,7 +318,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -304,7 +330,7 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingCommandCompleteValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingCommandCompleteValidateBeforeCall(UUID id, CreateListingCommandCompleteRequest createListingCommandCompleteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -312,90 +338,133 @@ public class AppManagedListingsApi {
         }
         
 
-        okhttp3.Call localVarCall = createListingCommandCompleteCall(id, _callback);
+        okhttp3.Call localVarCall = createListingCommandCompleteCall(id, createListingCommandCompleteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
-     * 
-     * @param id  (required)
-     * @return ListListingCommandsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListListingCommandsItem createListingCommandComplete(UUID id) throws ApiException {
-        ApiResponse<ListListingCommandsItem> localVarResp = createListingCommandCompleteWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListListingCommandsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListListingCommandsItem> createListingCommandCompleteWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createListingCommandCompleteValidateBeforeCall(id, null);
+    private ApiResponse<ListListingCommandsItem> createListingCommandCompleteWithHttpInfo(UUID id, CreateListingCommandCompleteRequest createListingCommandCompleteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingCommandCompleteValidateBeforeCall(id, createListingCommandCompleteRequest, null);
         Type localVarReturnType = new TypeToken<ListListingCommandsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingCommandCompleteAsync(UUID id, final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
+    private okhttp3.Call createListingCommandCompleteAsync(UUID id, CreateListingCommandCompleteRequest createListingCommandCompleteRequest, final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingCommandCompleteValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createListingCommandCompleteValidateBeforeCall(id, createListingCommandCompleteRequest, _callback);
         Type localVarReturnType = new TypeToken<ListListingCommandsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingCommandCompleteRequest {
+        private final UUID id;
+        private CreateListingCommandCompleteRequest createListingCommandCompleteRequest;
+
+        private APIcreateListingCommandCompleteRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createListingCommandCompleteRequest
+         * @param createListingCommandCompleteRequest  (optional)
+         * @return APIcreateListingCommandCompleteRequest
+         */
+        public APIcreateListingCommandCompleteRequest createListingCommandCompleteRequest(CreateListingCommandCompleteRequest createListingCommandCompleteRequest) {
+            this.createListingCommandCompleteRequest = createListingCommandCompleteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createListingCommandComplete
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingCommandCompleteCall(id, createListingCommandCompleteRequest, _callback);
+        }
+
+        /**
+         * Execute createListingCommandComplete request
+         * @return ListListingCommandsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListListingCommandsItem execute() throws ApiException {
+            ApiResponse<ListListingCommandsItem> localVarResp = createListingCommandCompleteWithHttpInfo(id, createListingCommandCompleteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingCommandComplete request with HTTP info returned
+         * @return ApiResponse&lt;ListListingCommandsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListListingCommandsItem> executeWithHttpInfo() throws ApiException {
+            return createListingCommandCompleteWithHttpInfo(id, createListingCommandCompleteRequest);
+        }
+
+        /**
+         * Execute createListingCommandComplete request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
+            return createListingCommandCompleteAsync(id, createListingCommandCompleteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingCommandFail
+     * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateListingCommandCompleteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -408,7 +477,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingCommandFailCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingCommandCompleteRequest createListingCommandComplete(UUID id) {
+        return new APIcreateListingCommandCompleteRequest(id);
+    }
+    private okhttp3.Call createListingCommandFailCall(UUID id, CreateListingCommandFailRequest createListingCommandFailRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -423,7 +495,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingCommandFailRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-commands/{id}/fail"
@@ -444,7 +516,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -456,98 +528,138 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingCommandFailValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingCommandFailValidateBeforeCall(UUID id, CreateListingCommandFailRequest createListingCommandFailRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createListingCommandFail(Async)");
         }
         
+        // verify the required parameter 'createListingCommandFailRequest' is set
+        if (createListingCommandFailRequest == null) {
+            throw new ApiException("Missing the required parameter 'createListingCommandFailRequest' when calling createListingCommandFail(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createListingCommandFailCall(id, _callback);
+        okhttp3.Call localVarCall = createListingCommandFailCall(id, createListingCommandFailRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Report a command failed, with a reason the seller will see.
-     * 
-     * @param id  (required)
-     * @return ListListingCommandsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListListingCommandsItem createListingCommandFail(UUID id) throws ApiException {
-        ApiResponse<ListListingCommandsItem> localVarResp = createListingCommandFailWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Report a command failed, with a reason the seller will see.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListListingCommandsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListListingCommandsItem> createListingCommandFailWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createListingCommandFailValidateBeforeCall(id, null);
+    private ApiResponse<ListListingCommandsItem> createListingCommandFailWithHttpInfo(UUID id, CreateListingCommandFailRequest createListingCommandFailRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingCommandFailValidateBeforeCall(id, createListingCommandFailRequest, null);
         Type localVarReturnType = new TypeToken<ListListingCommandsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Report a command failed, with a reason the seller will see. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingCommandFailAsync(UUID id, final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
+    private okhttp3.Call createListingCommandFailAsync(UUID id, CreateListingCommandFailRequest createListingCommandFailRequest, final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingCommandFailValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createListingCommandFailValidateBeforeCall(id, createListingCommandFailRequest, _callback);
         Type localVarReturnType = new TypeToken<ListListingCommandsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingCommandFailRequest {
+        private final UUID id;
+        private final CreateListingCommandFailRequest createListingCommandFailRequest;
+
+        private APIcreateListingCommandFailRequest(UUID id, CreateListingCommandFailRequest createListingCommandFailRequest) {
+            this.id = id;
+            this.createListingCommandFailRequest = createListingCommandFailRequest;
+        }
+
+        /**
+         * Build call for createListingCommandFail
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingCommandFailCall(id, createListingCommandFailRequest, _callback);
+        }
+
+        /**
+         * Execute createListingCommandFail request
+         * @return ListListingCommandsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListListingCommandsItem execute() throws ApiException {
+            ApiResponse<ListListingCommandsItem> localVarResp = createListingCommandFailWithHttpInfo(id, createListingCommandFailRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingCommandFail request with HTTP info returned
+         * @return ApiResponse&lt;ListListingCommandsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListListingCommandsItem> executeWithHttpInfo() throws ApiException {
+            return createListingCommandFailWithHttpInfo(id, createListingCommandFailRequest);
+        }
+
+        /**
+         * Execute createListingCommandFail request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListListingCommandsItem> _callback) throws ApiException {
+            return createListingCommandFailAsync(id, createListingCommandFailRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingEvent
+     * Report a command failed, with a reason the seller will see.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createListingCommandFailRequest  (required)
+     * @return APIcreateListingCommandFailRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -560,7 +672,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingEventCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingCommandFailRequest createListingCommandFail(UUID id, CreateListingCommandFailRequest createListingCommandFailRequest) {
+        return new APIcreateListingCommandFailRequest(id, createListingCommandFailRequest);
+    }
+    private okhttp3.Call createListingEventCall(UUID id, CreateListingEventRequest createListingEventRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -575,7 +690,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingEventRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listings/{id}/events"
@@ -596,7 +711,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -608,97 +723,138 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingEventValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingEventValidateBeforeCall(UUID id, CreateListingEventRequest createListingEventRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createListingEvent(Async)");
         }
         
+        // verify the required parameter 'createListingEventRequest' is set
+        if (createListingEventRequest == null) {
+            throw new ApiException("Missing the required parameter 'createListingEventRequest' when calling createListingEvent(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createListingEventCall(id, _callback);
+        okhttp3.Call localVarCall = createListingEventCall(id, createListingEventRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
-     * Idempotent on &#x60;eventId&#x60;. State events apply only when &#x60;sequence&#x60; is higher than the last applied one (else &#x60;stale&#x60;, ignored). &#x60;item.sold&#x60; runs Crossly&#39;s sale cascade (other channels delist) and is never dropped as stale.
-     * @param id  (required)
-     * @return CreateListingEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingEventResponse createListingEvent(UUID id) throws ApiException {
-        ApiResponse<CreateListingEventResponse> localVarResp = createListingEventWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
-     * Idempotent on &#x60;eventId&#x60;. State events apply only when &#x60;sequence&#x60; is higher than the last applied one (else &#x60;stale&#x60;, ignored). &#x60;item.sold&#x60; runs Crossly&#39;s sale cascade (other channels delist) and is never dropped as stale.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateListingEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingEventResponse> createListingEventWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createListingEventValidateBeforeCall(id, null);
+    private ApiResponse<CreateListingEventResponse> createListingEventWithHttpInfo(UUID id, CreateListingEventRequest createListingEventRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingEventValidateBeforeCall(id, createListingEventRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages. (asynchronously)
-     * Idempotent on &#x60;eventId&#x60;. State events apply only when &#x60;sequence&#x60; is higher than the last applied one (else &#x60;stale&#x60;, ignored). &#x60;item.sold&#x60; runs Crossly&#39;s sale cascade (other channels delist) and is never dropped as stale.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingEventAsync(UUID id, final ApiCallback<CreateListingEventResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingEventAsync(UUID id, CreateListingEventRequest createListingEventRequest, final ApiCallback<CreateListingEventResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingEventValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createListingEventValidateBeforeCall(id, createListingEventRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingEventRequest {
+        private final UUID id;
+        private final CreateListingEventRequest createListingEventRequest;
+
+        private APIcreateListingEventRequest(UUID id, CreateListingEventRequest createListingEventRequest) {
+            this.id = id;
+            this.createListingEventRequest = createListingEventRequest;
+        }
+
+        /**
+         * Build call for createListingEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingEventCall(id, createListingEventRequest, _callback);
+        }
+
+        /**
+         * Execute createListingEvent request
+         * @return CreateListingEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingEventResponse execute() throws ApiException {
+            ApiResponse<CreateListingEventResponse> localVarResp = createListingEventWithHttpInfo(id, createListingEventRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingEvent request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingEventResponse> executeWithHttpInfo() throws ApiException {
+            return createListingEventWithHttpInfo(id, createListingEventRequest);
+        }
+
+        /**
+         * Execute createListingEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingEventResponse> _callback) throws ApiException {
+            return createListingEventAsync(id, createListingEventRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingEvent2
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
+     * Idempotent on &#x60;eventId&#x60;. State events apply only when &#x60;sequence&#x60; is higher than the last applied one (else &#x60;stale&#x60;, ignored). &#x60;item.sold&#x60; runs Crossly&#39;s sale cascade (other channels delist) and is never dropped as stale.
+     * @param id  (required)
+     * @param createListingEventRequest  (required)
+     * @return APIcreateListingEventRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -711,7 +867,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingEvent2Call(final ApiCallback _callback) throws ApiException {
+    public APIcreateListingEventRequest createListingEvent(UUID id, CreateListingEventRequest createListingEventRequest) {
+        return new APIcreateListingEventRequest(id, createListingEventRequest);
+    }
+    private okhttp3.Call createListingEvent2Call(CreateListingEvent2Request createListingEvent2Request, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -726,7 +885,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingEvent2Request;
 
         // create path and map variables
         String localVarPath = "/v1/listings/events";
@@ -746,7 +905,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -758,89 +917,130 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingEvent2ValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingEvent2ValidateBeforeCall(CreateListingEvent2Request createListingEvent2Request, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createListingEvent2Request' is set
+        if (createListingEvent2Request == null) {
+            throw new ApiException("Missing the required parameter 'createListingEvent2Request' when calling createListingEvent2(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createListingEvent2Call(_callback);
+        okhttp3.Call localVarCall = createListingEvent2Call(createListingEvent2Request, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
-     * 
-     * @return CreateListingEvent2Response
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingEvent2Response createListingEvent2() throws ApiException {
-        ApiResponse<CreateListingEvent2Response> localVarResp = createListingEvent2WithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
-     * 
-     * @return ApiResponse&lt;CreateListingEvent2Response&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingEvent2Response> createListingEvent2WithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createListingEvent2ValidateBeforeCall(null);
+    private ApiResponse<CreateListingEvent2Response> createListingEvent2WithHttpInfo(CreateListingEvent2Request createListingEvent2Request) throws ApiException {
+        okhttp3.Call localVarCall = createListingEvent2ValidateBeforeCall(createListingEvent2Request, null);
         Type localVarReturnType = new TypeToken<CreateListingEvent2Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingEvent2Async(final ApiCallback<CreateListingEvent2Response> _callback) throws ApiException {
+    private okhttp3.Call createListingEvent2Async(CreateListingEvent2Request createListingEvent2Request, final ApiCallback<CreateListingEvent2Response> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingEvent2ValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createListingEvent2ValidateBeforeCall(createListingEvent2Request, _callback);
         Type localVarReturnType = new TypeToken<CreateListingEvent2Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingEvent2Request {
+        private final CreateListingEvent2Request createListingEvent2Request;
+
+        private APIcreateListingEvent2Request(CreateListingEvent2Request createListingEvent2Request) {
+            this.createListingEvent2Request = createListingEvent2Request;
+        }
+
+        /**
+         * Build call for createListingEvent2
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingEvent2Call(createListingEvent2Request, _callback);
+        }
+
+        /**
+         * Execute createListingEvent2 request
+         * @return CreateListingEvent2Response
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingEvent2Response execute() throws ApiException {
+            ApiResponse<CreateListingEvent2Response> localVarResp = createListingEvent2WithHttpInfo(createListingEvent2Request);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingEvent2 request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingEvent2Response&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingEvent2Response> executeWithHttpInfo() throws ApiException {
+            return createListingEvent2WithHttpInfo(createListingEvent2Request);
+        }
+
+        /**
+         * Execute createListingEvent2 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingEvent2Response> _callback) throws ApiException {
+            return createListingEvent2Async(createListingEvent2Request, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingLink
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
+     * 
+     * @param createListingEvent2Request  (required)
+     * @return APIcreateListingEvent2Request
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -853,7 +1053,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingLinkCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateListingEvent2Request createListingEvent2(CreateListingEvent2Request createListingEvent2Request) {
+        return new APIcreateListingEvent2Request(createListingEvent2Request);
+    }
+    private okhttp3.Call createListingLinkCall(CreateListingLinkRequest createListingLinkRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -868,7 +1071,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingLinkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listings/link";
@@ -888,7 +1091,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -900,89 +1103,130 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingLinkValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingLinkValidateBeforeCall(CreateListingLinkRequest createListingLinkRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createListingLinkRequest' is set
+        if (createListingLinkRequest == null) {
+            throw new ApiException("Missing the required parameter 'createListingLinkRequest' when calling createListingLink(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createListingLinkCall(_callback);
+        okhttp3.Call localVarCall = createListingLinkCall(createListingLinkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
-     * Direct when Crossly holds the seller&#39;s own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus &#x60;snapshot&#x60;. The listing shows \&quot;Managed by &lt;your app&gt;\&quot;. Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
-     * @return CreateListingLinkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingLinkResponse createListingLink() throws ApiException {
-        ApiResponse<CreateListingLinkResponse> localVarResp = createListingLinkWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
-     * Direct when Crossly holds the seller&#39;s own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus &#x60;snapshot&#x60;. The listing shows \&quot;Managed by &lt;your app&gt;\&quot;. Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
-     * @return ApiResponse&lt;CreateListingLinkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingLinkResponse> createListingLinkWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createListingLinkValidateBeforeCall(null);
+    private ApiResponse<CreateListingLinkResponse> createListingLinkWithHttpInfo(CreateListingLinkRequest createListingLinkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingLinkValidateBeforeCall(createListingLinkRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingLinkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent. (asynchronously)
-     * Direct when Crossly holds the seller&#39;s own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus &#x60;snapshot&#x60;. The listing shows \&quot;Managed by &lt;your app&gt;\&quot;. Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingLinkAsync(final ApiCallback<CreateListingLinkResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingLinkAsync(CreateListingLinkRequest createListingLinkRequest, final ApiCallback<CreateListingLinkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingLinkValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createListingLinkValidateBeforeCall(createListingLinkRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingLinkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingLinkRequest {
+        private final CreateListingLinkRequest createListingLinkRequest;
+
+        private APIcreateListingLinkRequest(CreateListingLinkRequest createListingLinkRequest) {
+            this.createListingLinkRequest = createListingLinkRequest;
+        }
+
+        /**
+         * Build call for createListingLink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingLinkCall(createListingLinkRequest, _callback);
+        }
+
+        /**
+         * Execute createListingLink request
+         * @return CreateListingLinkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingLinkResponse execute() throws ApiException {
+            ApiResponse<CreateListingLinkResponse> localVarResp = createListingLinkWithHttpInfo(createListingLinkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingLink request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingLinkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingLinkResponse> executeWithHttpInfo() throws ApiException {
+            return createListingLinkWithHttpInfo(createListingLinkRequest);
+        }
+
+        /**
+         * Execute createListingLink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingLinkResponse> _callback) throws ApiException {
+            return createListingLinkAsync(createListingLinkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingLinkBulk
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
+     * Direct when Crossly holds the seller&#39;s own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus &#x60;snapshot&#x60;. The listing shows \&quot;Managed by &lt;your app&gt;\&quot;. Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
+     * @param createListingLinkRequest  (required)
+     * @return APIcreateListingLinkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -995,7 +1239,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingLinkBulkCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateListingLinkRequest createListingLink(CreateListingLinkRequest createListingLinkRequest) {
+        return new APIcreateListingLinkRequest(createListingLinkRequest);
+    }
+    private okhttp3.Call createListingLinkBulkCall(CreateListingLinkBulkRequest createListingLinkBulkRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1010,7 +1257,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingLinkBulkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listings/link/bulk";
@@ -1030,7 +1277,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1042,91 +1289,130 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingLinkBulkValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingLinkBulkValidateBeforeCall(CreateListingLinkBulkRequest createListingLinkBulkRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createListingLinkBulkRequest' is set
+        if (createListingLinkBulkRequest == null) {
+            throw new ApiException("Missing the required parameter 'createListingLinkBulkRequest' when calling createListingLinkBulk(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createListingLinkBulkCall(_callback);
+        okhttp3.Call localVarCall = createListingLinkBulkCall(createListingLinkBulkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
-     * 
-     * @return CreateListingLinkBulkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingLinkBulkResponse createListingLinkBulk() throws ApiException {
-        ApiResponse<CreateListingLinkBulkResponse> localVarResp = createListingLinkBulkWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
-     * 
-     * @return ApiResponse&lt;CreateListingLinkBulkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingLinkBulkResponse> createListingLinkBulkWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createListingLinkBulkValidateBeforeCall(null);
+    private ApiResponse<CreateListingLinkBulkResponse> createListingLinkBulkWithHttpInfo(CreateListingLinkBulkRequest createListingLinkBulkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingLinkBulkValidateBeforeCall(createListingLinkBulkRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingLinkBulkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingLinkBulkAsync(final ApiCallback<CreateListingLinkBulkResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingLinkBulkAsync(CreateListingLinkBulkRequest createListingLinkBulkRequest, final ApiCallback<CreateListingLinkBulkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingLinkBulkValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createListingLinkBulkValidateBeforeCall(createListingLinkBulkRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingLinkBulkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingLinkBulkRequest {
+        private final CreateListingLinkBulkRequest createListingLinkBulkRequest;
+
+        private APIcreateListingLinkBulkRequest(CreateListingLinkBulkRequest createListingLinkBulkRequest) {
+            this.createListingLinkBulkRequest = createListingLinkBulkRequest;
+        }
+
+        /**
+         * Build call for createListingLinkBulk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingLinkBulkCall(createListingLinkBulkRequest, _callback);
+        }
+
+        /**
+         * Execute createListingLinkBulk request
+         * @return CreateListingLinkBulkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingLinkBulkResponse execute() throws ApiException {
+            ApiResponse<CreateListingLinkBulkResponse> localVarResp = createListingLinkBulkWithHttpInfo(createListingLinkBulkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingLinkBulk request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingLinkBulkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingLinkBulkResponse> executeWithHttpInfo() throws ApiException {
+            return createListingLinkBulkWithHttpInfo(createListingLinkBulkRequest);
+        }
+
+        /**
+         * Execute createListingLinkBulk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingLinkBulkResponse> _callback) throws ApiException {
+            return createListingLinkBulkAsync(createListingLinkBulkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingPlatformReclone
-     * @param id  (required)
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
+     * 
+     * @param createListingLinkBulkRequest  (required)
+     * @return APIcreateListingLinkBulkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1139,7 +1425,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingPlatformRecloneCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingLinkBulkRequest createListingLinkBulk(CreateListingLinkBulkRequest createListingLinkBulkRequest) {
+        return new APIcreateListingLinkBulkRequest(createListingLinkBulkRequest);
+    }
+    private okhttp3.Call createListingPlatformRecloneCall(UUID id, String platform, CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1154,7 +1443,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingPlatformRecloneRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listings/{id}/platforms/{platform}/reclone"
@@ -1176,7 +1465,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1188,7 +1477,7 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingPlatformRecloneValidateBeforeCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingPlatformRecloneValidateBeforeCall(UUID id, String platform, CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1201,94 +1490,136 @@ public class AppManagedListingsApi {
         }
         
 
-        okhttp3.Call localVarCall = createListingPlatformRecloneCall(id, platform, _callback);
+        okhttp3.Call localVarCall = createListingPlatformRecloneCall(id, platform, createListingPlatformRecloneRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * End this marketplace item and relist it under Crossly. Requires consent: true.
-     * Loses the item&#39;s watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
-     * @param id  (required)
-     * @param platform  (required)
-     * @return CreateListingPlatformRecloneResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingPlatformRecloneResponse createListingPlatformReclone(UUID id, String platform) throws ApiException {
-        ApiResponse<CreateListingPlatformRecloneResponse> localVarResp = createListingPlatformRecloneWithHttpInfo(id, platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * End this marketplace item and relist it under Crossly. Requires consent: true.
-     * Loses the item&#39;s watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
-     * @param id  (required)
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreateListingPlatformRecloneResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingPlatformRecloneResponse> createListingPlatformRecloneWithHttpInfo(UUID id, String platform) throws ApiException {
-        okhttp3.Call localVarCall = createListingPlatformRecloneValidateBeforeCall(id, platform, null);
+    private ApiResponse<CreateListingPlatformRecloneResponse> createListingPlatformRecloneWithHttpInfo(UUID id, String platform, CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingPlatformRecloneValidateBeforeCall(id, platform, createListingPlatformRecloneRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingPlatformRecloneResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * End this marketplace item and relist it under Crossly. Requires consent: true. (asynchronously)
-     * Loses the item&#39;s watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
-     * @param id  (required)
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingPlatformRecloneAsync(UUID id, String platform, final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingPlatformRecloneAsync(UUID id, String platform, CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest, final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingPlatformRecloneValidateBeforeCall(id, platform, _callback);
+        okhttp3.Call localVarCall = createListingPlatformRecloneValidateBeforeCall(id, platform, createListingPlatformRecloneRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingPlatformRecloneResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingPlatformRecloneRequest {
+        private final UUID id;
+        private final String platform;
+        private CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest;
+
+        private APIcreateListingPlatformRecloneRequest(UUID id, String platform) {
+            this.id = id;
+            this.platform = platform;
+        }
+
+        /**
+         * Set createListingPlatformRecloneRequest
+         * @param createListingPlatformRecloneRequest  (optional)
+         * @return APIcreateListingPlatformRecloneRequest
+         */
+        public APIcreateListingPlatformRecloneRequest createListingPlatformRecloneRequest(CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest) {
+            this.createListingPlatformRecloneRequest = createListingPlatformRecloneRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createListingPlatformReclone
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingPlatformRecloneCall(id, platform, createListingPlatformRecloneRequest, _callback);
+        }
+
+        /**
+         * Execute createListingPlatformReclone request
+         * @return CreateListingPlatformRecloneResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingPlatformRecloneResponse execute() throws ApiException {
+            ApiResponse<CreateListingPlatformRecloneResponse> localVarResp = createListingPlatformRecloneWithHttpInfo(id, platform, createListingPlatformRecloneRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingPlatformReclone request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingPlatformRecloneResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingPlatformRecloneResponse> executeWithHttpInfo() throws ApiException {
+            return createListingPlatformRecloneWithHttpInfo(id, platform, createListingPlatformRecloneRequest);
+        }
+
+        /**
+         * Execute createListingPlatformReclone request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
+            return createListingPlatformRecloneAsync(id, platform, createListingPlatformRecloneRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingPlatformRecloneCancel
+     * End this marketplace item and relist it under Crossly. Requires consent: true.
+     * Loses the item&#39;s watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
      * @param id  (required)
      * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateListingPlatformRecloneRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1301,7 +1632,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingPlatformRecloneCancelCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingPlatformRecloneRequest createListingPlatformReclone(UUID id, String platform) {
+        return new APIcreateListingPlatformRecloneRequest(id, platform);
+    }
+    private okhttp3.Call createListingPlatformRecloneCancelCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1368,89 +1702,120 @@ public class AppManagedListingsApi {
 
     }
 
-    /**
-     * Cancel a relist still waiting for you to end the old item.
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @return CreateListingPlatformRecloneResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingPlatformRecloneResponse createListingPlatformRecloneCancel(UUID id, String platform) throws ApiException {
-        ApiResponse<CreateListingPlatformRecloneResponse> localVarResp = createListingPlatformRecloneCancelWithHttpInfo(id, platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel a relist still waiting for you to end the old item.
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreateListingPlatformRecloneResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingPlatformRecloneResponse> createListingPlatformRecloneCancelWithHttpInfo(UUID id, String platform) throws ApiException {
+    private ApiResponse<CreateListingPlatformRecloneResponse> createListingPlatformRecloneCancelWithHttpInfo(UUID id, String platform) throws ApiException {
         okhttp3.Call localVarCall = createListingPlatformRecloneCancelValidateBeforeCall(id, platform, null);
         Type localVarReturnType = new TypeToken<CreateListingPlatformRecloneResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel a relist still waiting for you to end the old item. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingPlatformRecloneCancelAsync(UUID id, String platform, final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingPlatformRecloneCancelAsync(UUID id, String platform, final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createListingPlatformRecloneCancelValidateBeforeCall(id, platform, _callback);
         Type localVarReturnType = new TypeToken<CreateListingPlatformRecloneResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingPlatformRecloneCancelRequest {
+        private final UUID id;
+        private final String platform;
+
+        private APIcreateListingPlatformRecloneCancelRequest(UUID id, String platform) {
+            this.id = id;
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for createListingPlatformRecloneCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingPlatformRecloneCancelCall(id, platform, _callback);
+        }
+
+        /**
+         * Execute createListingPlatformRecloneCancel request
+         * @return CreateListingPlatformRecloneResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingPlatformRecloneResponse execute() throws ApiException {
+            ApiResponse<CreateListingPlatformRecloneResponse> localVarResp = createListingPlatformRecloneCancelWithHttpInfo(id, platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingPlatformRecloneCancel request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingPlatformRecloneResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingPlatformRecloneResponse> executeWithHttpInfo() throws ApiException {
+            return createListingPlatformRecloneCancelWithHttpInfo(id, platform);
+        }
+
+        /**
+         * Execute createListingPlatformRecloneCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
+            return createListingPlatformRecloneCancelAsync(id, platform, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingPlatformRecloneSellerEnded
+     * Cancel a relist still waiting for you to end the old item.
+     * 
      * @param id  (required)
      * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateListingPlatformRecloneCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1463,7 +1828,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingPlatformRecloneSellerEndedCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingPlatformRecloneCancelRequest createListingPlatformRecloneCancel(UUID id, String platform) {
+        return new APIcreateListingPlatformRecloneCancelRequest(id, platform);
+    }
+    private okhttp3.Call createListingPlatformRecloneSellerEndedCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1530,89 +1898,120 @@ public class AppManagedListingsApi {
 
     }
 
-    /**
-     * You ended the old item on the marketplace yourself (Done).
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @return CreateListingPlatformRecloneResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingPlatformRecloneResponse createListingPlatformRecloneSellerEnded(UUID id, String platform) throws ApiException {
-        ApiResponse<CreateListingPlatformRecloneResponse> localVarResp = createListingPlatformRecloneSellerEndedWithHttpInfo(id, platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * You ended the old item on the marketplace yourself (Done).
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreateListingPlatformRecloneResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingPlatformRecloneResponse> createListingPlatformRecloneSellerEndedWithHttpInfo(UUID id, String platform) throws ApiException {
+    private ApiResponse<CreateListingPlatformRecloneResponse> createListingPlatformRecloneSellerEndedWithHttpInfo(UUID id, String platform) throws ApiException {
         okhttp3.Call localVarCall = createListingPlatformRecloneSellerEndedValidateBeforeCall(id, platform, null);
         Type localVarReturnType = new TypeToken<CreateListingPlatformRecloneResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * You ended the old item on the marketplace yourself (Done). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingPlatformRecloneSellerEndedAsync(UUID id, String platform, final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingPlatformRecloneSellerEndedAsync(UUID id, String platform, final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createListingPlatformRecloneSellerEndedValidateBeforeCall(id, platform, _callback);
         Type localVarReturnType = new TypeToken<CreateListingPlatformRecloneResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingPlatformRecloneSellerEndedRequest {
+        private final UUID id;
+        private final String platform;
+
+        private APIcreateListingPlatformRecloneSellerEndedRequest(UUID id, String platform) {
+            this.id = id;
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for createListingPlatformRecloneSellerEnded
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingPlatformRecloneSellerEndedCall(id, platform, _callback);
+        }
+
+        /**
+         * Execute createListingPlatformRecloneSellerEnded request
+         * @return CreateListingPlatformRecloneResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingPlatformRecloneResponse execute() throws ApiException {
+            ApiResponse<CreateListingPlatformRecloneResponse> localVarResp = createListingPlatformRecloneSellerEndedWithHttpInfo(id, platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingPlatformRecloneSellerEnded request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingPlatformRecloneResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingPlatformRecloneResponse> executeWithHttpInfo() throws ApiException {
+            return createListingPlatformRecloneSellerEndedWithHttpInfo(id, platform);
+        }
+
+        /**
+         * Execute createListingPlatformRecloneSellerEnded request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingPlatformRecloneResponse> _callback) throws ApiException {
+            return createListingPlatformRecloneSellerEndedAsync(id, platform, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingPlatformTakeOver
+     * You ended the old item on the marketplace yourself (Done).
+     * 
      * @param id  (required)
      * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateListingPlatformRecloneSellerEndedRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1625,7 +2024,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingPlatformTakeOverCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingPlatformRecloneSellerEndedRequest createListingPlatformRecloneSellerEnded(UUID id, String platform) {
+        return new APIcreateListingPlatformRecloneSellerEndedRequest(id, platform);
+    }
+    private okhttp3.Call createListingPlatformTakeOverCall(UUID id, String platform, CreateOrderTakeOverRequest createOrderTakeOverRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1640,7 +2042,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createOrderTakeOverRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listings/{id}/platforms/{platform}/take-over"
@@ -1662,7 +2064,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1674,7 +2076,7 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingPlatformTakeOverValidateBeforeCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingPlatformTakeOverValidateBeforeCall(UUID id, String platform, CreateOrderTakeOverRequest createOrderTakeOverRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1687,93 +2089,136 @@ public class AppManagedListingsApi {
         }
         
 
-        okhttp3.Call localVarCall = createListingPlatformTakeOverCall(id, platform, _callback);
+        okhttp3.Call localVarCall = createListingPlatformTakeOverCall(id, platform, createOrderTakeOverRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
-     * Verifies the item is on your connected account first. mode &#39;direct&#39; (default) keeps the app as manager; &#39;full&#39; also unlinks it (listing.unlinked reason &#39;taken_over&#39;; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
-     * @param id  (required)
-     * @param platform  (required)
-     * @return CreateListingPlatformTakeOverResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingPlatformTakeOverResponse createListingPlatformTakeOver(UUID id, String platform) throws ApiException {
-        ApiResponse<CreateListingPlatformTakeOverResponse> localVarResp = createListingPlatformTakeOverWithHttpInfo(id, platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
-     * Verifies the item is on your connected account first. mode &#39;direct&#39; (default) keeps the app as manager; &#39;full&#39; also unlinks it (listing.unlinked reason &#39;taken_over&#39;; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
-     * @param id  (required)
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreateListingPlatformTakeOverResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingPlatformTakeOverResponse> createListingPlatformTakeOverWithHttpInfo(UUID id, String platform) throws ApiException {
-        okhttp3.Call localVarCall = createListingPlatformTakeOverValidateBeforeCall(id, platform, null);
+    private ApiResponse<CreateListingPlatformTakeOverResponse> createListingPlatformTakeOverWithHttpInfo(UUID id, String platform, CreateOrderTakeOverRequest createOrderTakeOverRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingPlatformTakeOverValidateBeforeCall(id, platform, createOrderTakeOverRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingPlatformTakeOverResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection). (asynchronously)
-     * Verifies the item is on your connected account first. mode &#39;direct&#39; (default) keeps the app as manager; &#39;full&#39; also unlinks it (listing.unlinked reason &#39;taken_over&#39;; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
-     * @param id  (required)
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingPlatformTakeOverAsync(UUID id, String platform, final ApiCallback<CreateListingPlatformTakeOverResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingPlatformTakeOverAsync(UUID id, String platform, CreateOrderTakeOverRequest createOrderTakeOverRequest, final ApiCallback<CreateListingPlatformTakeOverResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingPlatformTakeOverValidateBeforeCall(id, platform, _callback);
+        okhttp3.Call localVarCall = createListingPlatformTakeOverValidateBeforeCall(id, platform, createOrderTakeOverRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingPlatformTakeOverResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingPlatformTakeOverRequest {
+        private final UUID id;
+        private final String platform;
+        private CreateOrderTakeOverRequest createOrderTakeOverRequest;
+
+        private APIcreateListingPlatformTakeOverRequest(UUID id, String platform) {
+            this.id = id;
+            this.platform = platform;
+        }
+
+        /**
+         * Set createOrderTakeOverRequest
+         * @param createOrderTakeOverRequest  (optional)
+         * @return APIcreateListingPlatformTakeOverRequest
+         */
+        public APIcreateListingPlatformTakeOverRequest createOrderTakeOverRequest(CreateOrderTakeOverRequest createOrderTakeOverRequest) {
+            this.createOrderTakeOverRequest = createOrderTakeOverRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createListingPlatformTakeOver
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingPlatformTakeOverCall(id, platform, createOrderTakeOverRequest, _callback);
+        }
+
+        /**
+         * Execute createListingPlatformTakeOver request
+         * @return CreateListingPlatformTakeOverResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingPlatformTakeOverResponse execute() throws ApiException {
+            ApiResponse<CreateListingPlatformTakeOverResponse> localVarResp = createListingPlatformTakeOverWithHttpInfo(id, platform, createOrderTakeOverRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingPlatformTakeOver request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingPlatformTakeOverResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingPlatformTakeOverResponse> executeWithHttpInfo() throws ApiException {
+            return createListingPlatformTakeOverWithHttpInfo(id, platform, createOrderTakeOverRequest);
+        }
+
+        /**
+         * Execute createListingPlatformTakeOver request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingPlatformTakeOverResponse> _callback) throws ApiException {
+            return createListingPlatformTakeOverAsync(id, platform, createOrderTakeOverRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingUnlink
+     * Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
+     * Verifies the item is on your connected account first. mode &#39;direct&#39; (default) keeps the app as manager; &#39;full&#39; also unlinks it (listing.unlinked reason &#39;taken_over&#39;; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param platform  (required)
+     * @return APIcreateListingPlatformTakeOverRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1786,7 +2231,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingUnlinkCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingPlatformTakeOverRequest createListingPlatformTakeOver(UUID id, String platform) {
+        return new APIcreateListingPlatformTakeOverRequest(id, platform);
+    }
+    private okhttp3.Call createListingUnlinkCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1847,84 +2295,117 @@ public class AppManagedListingsApi {
 
     }
 
-    /**
-     * Stop the app managing this listing. It stays live everywhere; the app&#39;s Crossly Shop fee ends for future sales.
-     * 
-     * @param id  (required)
-     * @return CreateListingUnlinkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingUnlinkResponse createListingUnlink(UUID id) throws ApiException {
-        ApiResponse<CreateListingUnlinkResponse> localVarResp = createListingUnlinkWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stop the app managing this listing. It stays live everywhere; the app&#39;s Crossly Shop fee ends for future sales.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateListingUnlinkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingUnlinkResponse> createListingUnlinkWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<CreateListingUnlinkResponse> createListingUnlinkWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createListingUnlinkValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateListingUnlinkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stop the app managing this listing. It stays live everywhere; the app&#39;s Crossly Shop fee ends for future sales. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingUnlinkAsync(UUID id, final ApiCallback<CreateListingUnlinkResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingUnlinkAsync(UUID id, final ApiCallback<CreateListingUnlinkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createListingUnlinkValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateListingUnlinkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingUnlinkRequest {
+        private final UUID id;
+
+        private APIcreateListingUnlinkRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createListingUnlink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingUnlinkCall(id, _callback);
+        }
+
+        /**
+         * Execute createListingUnlink request
+         * @return CreateListingUnlinkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingUnlinkResponse execute() throws ApiException {
+            ApiResponse<CreateListingUnlinkResponse> localVarResp = createListingUnlinkWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingUnlink request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingUnlinkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingUnlinkResponse> executeWithHttpInfo() throws ApiException {
+            return createListingUnlinkWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createListingUnlink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingUnlinkResponse> _callback) throws ApiException {
+            return createListingUnlinkAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createOrderEvent
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stop the app managing this listing. It stays live everywhere; the app&#39;s Crossly Shop fee ends for future sales.
+     * 
+     * @param id  (required)
+     * @return APIcreateListingUnlinkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1937,7 +2418,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createOrderEventCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateListingUnlinkRequest createListingUnlink(UUID id) {
+        return new APIcreateListingUnlinkRequest(id);
+    }
+    private okhttp3.Call createOrderEventCall(CreateOrderEventRequest createOrderEventRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1952,7 +2436,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createOrderEventRequest;
 
         // create path and map variables
         String localVarPath = "/v1/orders/events";
@@ -1972,7 +2456,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1984,90 +2468,130 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createOrderEventValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createOrderEventValidateBeforeCall(CreateOrderEventRequest createOrderEventRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createOrderEventRequest' is set
+        if (createOrderEventRequest == null) {
+            throw new ApiException("Missing the required parameter 'createOrderEventRequest' when calling createOrderEvent(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createOrderEventCall(_callback);
+        okhttp3.Call localVarCall = createOrderEventCall(createOrderEventRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
-     * 
-     * @return CreateOrderEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateOrderEventResponse createOrderEvent() throws ApiException {
-        ApiResponse<CreateOrderEventResponse> localVarResp = createOrderEventWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
-     * 
-     * @return ApiResponse&lt;CreateOrderEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateOrderEventResponse> createOrderEventWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createOrderEventValidateBeforeCall(null);
+    private ApiResponse<CreateOrderEventResponse> createOrderEventWithHttpInfo(CreateOrderEventRequest createOrderEventRequest) throws ApiException {
+        okhttp3.Call localVarCall = createOrderEventValidateBeforeCall(createOrderEventRequest, null);
         Type localVarReturnType = new TypeToken<CreateOrderEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createOrderEventAsync(final ApiCallback<CreateOrderEventResponse> _callback) throws ApiException {
+    private okhttp3.Call createOrderEventAsync(CreateOrderEventRequest createOrderEventRequest, final ApiCallback<CreateOrderEventResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createOrderEventValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createOrderEventValidateBeforeCall(createOrderEventRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateOrderEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateOrderEventRequest {
+        private final CreateOrderEventRequest createOrderEventRequest;
+
+        private APIcreateOrderEventRequest(CreateOrderEventRequest createOrderEventRequest) {
+            this.createOrderEventRequest = createOrderEventRequest;
+        }
+
+        /**
+         * Build call for createOrderEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createOrderEventCall(createOrderEventRequest, _callback);
+        }
+
+        /**
+         * Execute createOrderEvent request
+         * @return CreateOrderEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateOrderEventResponse execute() throws ApiException {
+            ApiResponse<CreateOrderEventResponse> localVarResp = createOrderEventWithHttpInfo(createOrderEventRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createOrderEvent request with HTTP info returned
+         * @return ApiResponse&lt;CreateOrderEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateOrderEventResponse> executeWithHttpInfo() throws ApiException {
+            return createOrderEventWithHttpInfo(createOrderEventRequest);
+        }
+
+        /**
+         * Execute createOrderEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateOrderEventResponse> _callback) throws ApiException {
+            return createOrderEventAsync(createOrderEventRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createOrderTakeOver
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
+     * 
+     * @param createOrderEventRequest  (required)
+     * @return APIcreateOrderEventRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2080,7 +2604,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createOrderTakeOverCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateOrderEventRequest createOrderEvent(CreateOrderEventRequest createOrderEventRequest) {
+        return new APIcreateOrderEventRequest(createOrderEventRequest);
+    }
+    private okhttp3.Call createOrderTakeOverCall(UUID id, CreateOrderTakeOverRequest createOrderTakeOverRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2095,7 +2622,7 @@ public class AppManagedListingsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createOrderTakeOverRequest;
 
         // create path and map variables
         String localVarPath = "/v1/orders/{id}/take-over"
@@ -2116,7 +2643,7 @@ public class AppManagedListingsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2128,7 +2655,7 @@ public class AppManagedListingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createOrderTakeOverValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createOrderTakeOverValidateBeforeCall(UUID id, CreateOrderTakeOverRequest createOrderTakeOverRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -2136,90 +2663,133 @@ public class AppManagedListingsApi {
         }
         
 
-        okhttp3.Call localVarCall = createOrderTakeOverCall(id, _callback);
+        okhttp3.Call localVarCall = createOrderTakeOverCall(id, createOrderTakeOverRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Take over the app-managed item behind an order; its actions then go through your own connection.
-     * 
-     * @param id  (required)
-     * @return CreateOrderTakeOverResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateOrderTakeOverResponse createOrderTakeOver(UUID id) throws ApiException {
-        ApiResponse<CreateOrderTakeOverResponse> localVarResp = createOrderTakeOverWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take over the app-managed item behind an order; its actions then go through your own connection.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateOrderTakeOverResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateOrderTakeOverResponse> createOrderTakeOverWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createOrderTakeOverValidateBeforeCall(id, null);
+    private ApiResponse<CreateOrderTakeOverResponse> createOrderTakeOverWithHttpInfo(UUID id, CreateOrderTakeOverRequest createOrderTakeOverRequest) throws ApiException {
+        okhttp3.Call localVarCall = createOrderTakeOverValidateBeforeCall(id, createOrderTakeOverRequest, null);
         Type localVarReturnType = new TypeToken<CreateOrderTakeOverResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take over the app-managed item behind an order; its actions then go through your own connection. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createOrderTakeOverAsync(UUID id, final ApiCallback<CreateOrderTakeOverResponse> _callback) throws ApiException {
+    private okhttp3.Call createOrderTakeOverAsync(UUID id, CreateOrderTakeOverRequest createOrderTakeOverRequest, final ApiCallback<CreateOrderTakeOverResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createOrderTakeOverValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createOrderTakeOverValidateBeforeCall(id, createOrderTakeOverRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateOrderTakeOverResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateOrderTakeOverRequest {
+        private final UUID id;
+        private CreateOrderTakeOverRequest createOrderTakeOverRequest;
+
+        private APIcreateOrderTakeOverRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createOrderTakeOverRequest
+         * @param createOrderTakeOverRequest  (optional)
+         * @return APIcreateOrderTakeOverRequest
+         */
+        public APIcreateOrderTakeOverRequest createOrderTakeOverRequest(CreateOrderTakeOverRequest createOrderTakeOverRequest) {
+            this.createOrderTakeOverRequest = createOrderTakeOverRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createOrderTakeOver
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createOrderTakeOverCall(id, createOrderTakeOverRequest, _callback);
+        }
+
+        /**
+         * Execute createOrderTakeOver request
+         * @return CreateOrderTakeOverResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateOrderTakeOverResponse execute() throws ApiException {
+            ApiResponse<CreateOrderTakeOverResponse> localVarResp = createOrderTakeOverWithHttpInfo(id, createOrderTakeOverRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createOrderTakeOver request with HTTP info returned
+         * @return ApiResponse&lt;CreateOrderTakeOverResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateOrderTakeOverResponse> executeWithHttpInfo() throws ApiException {
+            return createOrderTakeOverWithHttpInfo(id, createOrderTakeOverRequest);
+        }
+
+        /**
+         * Execute createOrderTakeOver request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateOrderTakeOverResponse> _callback) throws ApiException {
+            return createOrderTakeOverAsync(id, createOrderTakeOverRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getListingManagement
+     * Take over the app-managed item behind an order; its actions then go through your own connection.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateOrderTakeOverRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2232,7 +2802,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getListingManagementCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateOrderTakeOverRequest createOrderTakeOver(UUID id) {
+        return new APIcreateOrderTakeOverRequest(id);
+    }
+    private okhttp3.Call getListingManagementCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2293,86 +2866,117 @@ public class AppManagedListingsApi {
 
     }
 
-    /**
-     * Which app manages this listing (null when none). Its fee is charged only on Crossly Shop sales, never on eBay or other marketplaces.
-     * 
-     * @param id  (required)
-     * @return GetListingManagementResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetListingManagementResponse getListingManagement(UUID id) throws ApiException {
-        ApiResponse<GetListingManagementResponse> localVarResp = getListingManagementWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Which app manages this listing (null when none). Its fee is charged only on Crossly Shop sales, never on eBay or other marketplaces.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetListingManagementResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetListingManagementResponse> getListingManagementWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetListingManagementResponse> getListingManagementWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getListingManagementValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetListingManagementResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Which app manages this listing (null when none). Its fee is charged only on Crossly Shop sales, never on eBay or other marketplaces. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getListingManagementAsync(UUID id, final ApiCallback<GetListingManagementResponse> _callback) throws ApiException {
+    private okhttp3.Call getListingManagementAsync(UUID id, final ApiCallback<GetListingManagementResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getListingManagementValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetListingManagementResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetListingManagementRequest {
+        private final UUID id;
+
+        private APIgetListingManagementRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getListingManagement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getListingManagementCall(id, _callback);
+        }
+
+        /**
+         * Execute getListingManagement request
+         * @return GetListingManagementResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetListingManagementResponse execute() throws ApiException {
+            ApiResponse<GetListingManagementResponse> localVarResp = getListingManagementWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getListingManagement request with HTTP info returned
+         * @return ApiResponse&lt;GetListingManagementResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetListingManagementResponse> executeWithHttpInfo() throws ApiException {
+            return getListingManagementWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getListingManagement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetListingManagementResponse> _callback) throws ApiException {
+            return getListingManagementAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getListingPlatformReclone
+     * Which app manages this listing (null when none). Its fee is charged only on Crossly Shop sales, never on eBay or other marketplaces.
+     * 
      * @param id  (required)
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetListingManagementRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2385,7 +2989,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getListingPlatformRecloneCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+    public APIgetListingManagementRequest getListingManagement(UUID id) {
+        return new APIgetListingManagementRequest(id);
+    }
+    private okhttp3.Call getListingPlatformRecloneCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2452,91 +3059,120 @@ public class AppManagedListingsApi {
 
     }
 
-    /**
-     * The latest relist-under-Crossly run for this listing on a platform (null when none).
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @return GetListingPlatformRecloneResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetListingPlatformRecloneResponse getListingPlatformReclone(UUID id, String platform) throws ApiException {
-        ApiResponse<GetListingPlatformRecloneResponse> localVarResp = getListingPlatformRecloneWithHttpInfo(id, platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The latest relist-under-Crossly run for this listing on a platform (null when none).
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @return ApiResponse&lt;GetListingPlatformRecloneResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetListingPlatformRecloneResponse> getListingPlatformRecloneWithHttpInfo(UUID id, String platform) throws ApiException {
+    private ApiResponse<GetListingPlatformRecloneResponse> getListingPlatformRecloneWithHttpInfo(UUID id, String platform) throws ApiException {
         okhttp3.Call localVarCall = getListingPlatformRecloneValidateBeforeCall(id, platform, null);
         Type localVarReturnType = new TypeToken<GetListingPlatformRecloneResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The latest relist-under-Crossly run for this listing on a platform (null when none). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getListingPlatformRecloneAsync(UUID id, String platform, final ApiCallback<GetListingPlatformRecloneResponse> _callback) throws ApiException {
+    private okhttp3.Call getListingPlatformRecloneAsync(UUID id, String platform, final ApiCallback<GetListingPlatformRecloneResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getListingPlatformRecloneValidateBeforeCall(id, platform, _callback);
         Type localVarReturnType = new TypeToken<GetListingPlatformRecloneResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetListingPlatformRecloneRequest {
+        private final UUID id;
+        private final String platform;
+
+        private APIgetListingPlatformRecloneRequest(UUID id, String platform) {
+            this.id = id;
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for getListingPlatformReclone
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getListingPlatformRecloneCall(id, platform, _callback);
+        }
+
+        /**
+         * Execute getListingPlatformReclone request
+         * @return GetListingPlatformRecloneResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetListingPlatformRecloneResponse execute() throws ApiException {
+            ApiResponse<GetListingPlatformRecloneResponse> localVarResp = getListingPlatformRecloneWithHttpInfo(id, platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getListingPlatformReclone request with HTTP info returned
+         * @return ApiResponse&lt;GetListingPlatformRecloneResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetListingPlatformRecloneResponse> executeWithHttpInfo() throws ApiException {
+            return getListingPlatformRecloneWithHttpInfo(id, platform);
+        }
+
+        /**
+         * Execute getListingPlatformReclone request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetListingPlatformRecloneResponse> _callback) throws ApiException {
+            return getListingPlatformRecloneAsync(id, platform, _callback);
+        }
+    }
+
     /**
-     * Build call for listListingCommands
-     * @param state Comma-separated: pending, acked, completed, failed, expired, cancelled (optional)
-     * @param type Comma-separated: delist, update, relist, submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer (optional)
-     * @param limit  (optional)
-     * @param page  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The latest relist-under-Crossly run for this listing on a platform (null when none).
+     * 
+     * @param id  (required)
+     * @param platform  (required)
+     * @return APIgetListingPlatformRecloneRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2549,7 +3185,10 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listListingCommandsCall(String state, String type, Integer limit, Integer page, final ApiCallback _callback) throws ApiException {
+    public APIgetListingPlatformRecloneRequest getListingPlatformReclone(UUID id, String platform) {
+        return new APIgetListingPlatformRecloneRequest(id, platform);
+    }
+    private okhttp3.Call listListingCommandsCall(String state, String type, Integer limit, Integer page, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2620,69 +3259,158 @@ public class AppManagedListingsApi {
 
     }
 
-    /**
-     * Your app&#39;s listing (delist/update/relist) and order (submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer) commands for this seller (default: open ones), oldest first.
-     * 
-     * @param state Comma-separated: pending, acked, completed, failed, expired, cancelled (optional)
-     * @param type Comma-separated: delist, update, relist, submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer (optional)
-     * @param limit  (optional)
-     * @param page  (optional)
-     * @return ListListingCommandsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListListingCommandsResponse listListingCommands(String state, String type, Integer limit, Integer page) throws ApiException {
-        ApiResponse<ListListingCommandsResponse> localVarResp = listListingCommandsWithHttpInfo(state, type, limit, page);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your app&#39;s listing (delist/update/relist) and order (submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer) commands for this seller (default: open ones), oldest first.
-     * 
-     * @param state Comma-separated: pending, acked, completed, failed, expired, cancelled (optional)
-     * @param type Comma-separated: delist, update, relist, submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer (optional)
-     * @param limit  (optional)
-     * @param page  (optional)
-     * @return ApiResponse&lt;ListListingCommandsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListListingCommandsResponse> listListingCommandsWithHttpInfo(String state, String type, Integer limit, Integer page) throws ApiException {
+    private ApiResponse<ListListingCommandsResponse> listListingCommandsWithHttpInfo(String state, String type, Integer limit, Integer page) throws ApiException {
         okhttp3.Call localVarCall = listListingCommandsValidateBeforeCall(state, type, limit, page, null);
         Type localVarReturnType = new TypeToken<ListListingCommandsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listListingCommandsAsync(String state, String type, Integer limit, Integer page, final ApiCallback<ListListingCommandsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listListingCommandsValidateBeforeCall(state, type, limit, page, _callback);
+        Type localVarReturnType = new TypeToken<ListListingCommandsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistListingCommandsRequest {
+        private String state;
+        private String type;
+        private Integer limit;
+        private Integer page;
+
+        private APIlistListingCommandsRequest() {
+        }
+
+        /**
+         * Set state
+         * @param state Comma-separated: pending, acked, completed, failed, expired, cancelled (optional)
+         * @return APIlistListingCommandsRequest
+         */
+        public APIlistListingCommandsRequest state(String state) {
+            this.state = state;
+            return this;
+        }
+
+        /**
+         * Set type
+         * @param type Comma-separated: delist, update, relist, submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer (optional)
+         * @return APIlistListingCommandsRequest
+         */
+        public APIlistListingCommandsRequest type(String type) {
+            this.type = type;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistListingCommandsRequest
+         */
+        public APIlistListingCommandsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistListingCommandsRequest
+         */
+        public APIlistListingCommandsRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Build call for listListingCommands
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listListingCommandsCall(state, type, limit, page, _callback);
+        }
+
+        /**
+         * Execute listListingCommands request
+         * @return ListListingCommandsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListListingCommandsResponse execute() throws ApiException {
+            ApiResponse<ListListingCommandsResponse> localVarResp = listListingCommandsWithHttpInfo(state, type, limit, page);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listListingCommands request with HTTP info returned
+         * @return ApiResponse&lt;ListListingCommandsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListListingCommandsResponse> executeWithHttpInfo() throws ApiException {
+            return listListingCommandsWithHttpInfo(state, type, limit, page);
+        }
+
+        /**
+         * Execute listListingCommands request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListListingCommandsResponse> _callback) throws ApiException {
+            return listListingCommandsAsync(state, type, limit, page, _callback);
+        }
+    }
+
     /**
-     * Your app&#39;s listing (delist/update/relist) and order (submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer) commands for this seller (default: open ones), oldest first. (asynchronously)
+     * Your app&#39;s listing (delist/update/relist) and order (submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer) commands for this seller (default: open ones), oldest first.
      * 
-     * @param state Comma-separated: pending, acked, completed, failed, expired, cancelled (optional)
-     * @param type Comma-separated: delist, update, relist, submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer (optional)
-     * @param limit  (optional)
-     * @param page  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistListingCommandsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2695,11 +3423,7 @@ public class AppManagedListingsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listListingCommandsAsync(String state, String type, Integer limit, Integer page, final ApiCallback<ListListingCommandsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listListingCommandsValidateBeforeCall(state, type, limit, page, _callback);
-        Type localVarReturnType = new TypeToken<ListListingCommandsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistListingCommandsRequest listListingCommands() {
+        return new APIlistListingCommandsRequest();
     }
 }

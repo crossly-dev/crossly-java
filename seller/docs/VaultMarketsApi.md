@@ -524,6 +524,7 @@ Method | HTTP request | Description
 [**listVaultMarketGradeToVault**](VaultMarketsApi.md#listVaultMarketGradeToVault) | **GET** /v1/vault-markets/grade-to-vault | Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
 [**listVaultMarketGrading**](VaultMarketsApi.md#listVaultMarketGrading) | **GET** /v1/vault-markets/grading | Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 [**listVaultMarketHallLenders**](VaultMarketsApi.md#listVaultMarketHallLenders) | **GET** /v1/vault-markets/hall/lenders | The vault units lent to this week&#39;s Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \&quot;a collector\&quot;), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
+[**listVaultMarketHoldingSellSources**](VaultMarketsApi.md#listVaultMarketHoldingSellSources) | **GET** /v1/vault-markets/holdings/sell-sources | Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
 [**listVaultMarketHoldings**](VaultMarketsApi.md#listVaultMarketHoldings) | **GET** /v1/vault-markets/holdings | Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (&#x60;valueCents&#x60; with &#x60;valueSource&#x60; mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (&#x60;actions&#x60;). Units sold or shipped home in the last 90 days have &#x60;past: true&#x60;. &#x60;meta&#x60; carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 [**listVaultMarketIndexCommitteeMinutes**](VaultMarketsApi.md#listVaultMarketIndexCommitteeMinutes) | **GET** /v1/vault-markets/index-committee/minutes | Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 [**listVaultMarketIndexComplaints**](VaultMarketsApi.md#listVaultMarketIndexComplaints) | **GET** /v1/vault-markets/index-complaints | Your complaints and their answers, newest first.
@@ -682,7 +683,7 @@ Method | HTTP request | Description
 
 <a name="createVaultLend"></a>
 # **createVaultLend**
-> CreateVaultLendResponse createVaultLend(id)
+> CreateVaultLendResponse createVaultLend(id).execute();
 
 Turn lending on or off for a unit you own in the vault, optionally with your minimum borrow rate (APR in basis points). Returns &#x60;{ lendEnabled, minAprBps }&#x60;.
 
@@ -708,7 +709,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultLendResponse result = apiInstance.createVaultLend(id);
+      CreateVaultLendResponse result = apiInstance.createVaultLend(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultLend");
@@ -753,7 +755,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketAccount"></a>
 # **createVaultMarketAccount**
-> StatusResponse createVaultMarketAccount()
+> StatusResponse createVaultMarketAccount().execute();
 
 Open your account at the custodian partner (once). Returns &#x60;{ status }&#x60;; the custodian verifies it before it is active.
 
@@ -778,7 +780,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      StatusResponse result = apiInstance.createVaultMarketAccount();
+      StatusResponse result = apiInstance.createVaultMarketAccount()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAccount");
@@ -820,7 +823,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAdminMark"></a>
 # **createVaultMarketAdminMark**
-> CreateVaultMarketAdminMarkResponse createVaultMarketAdminMark()
+> CreateVaultMarketAdminMarkResponse createVaultMarketAdminMark().execute();
 
 Upload your fund administrator&#39;s prices (&#x60;administrator&#x60;, &#x60;marks: [{ bookKey, day, cents }]&#x60;). Shown beside Crossly&#39;s marks and labelled as yours; they never change a Crossly figure.
 
@@ -845,7 +848,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketAdminMarkResponse result = apiInstance.createVaultMarketAdminMark();
+      CreateVaultMarketAdminMarkResponse result = apiInstance.createVaultMarketAdminMark()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAdminMark");
@@ -887,7 +891,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAdvance"></a>
 # **createVaultMarketAdvance**
-> GetVaultMarketCreditResponse createVaultMarketAdvance()
+> GetVaultMarketCreditResponse createVaultMarketAdvance().execute();
 
 Take an advance against a vault unit that is listed for sale: paid into your custodian account, netted from the sale. Free for 60 days, then the pool rate. Needs a verified ID.
 
@@ -912,7 +916,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketAdvance();
+      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketAdvance()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAdvance");
@@ -954,7 +959,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAdvanceRelist"></a>
 # **createVaultMarketAdvanceRelist**
-> CreateVaultMarketAdvanceRelistResponse createVaultMarketAdvanceRelist(id)
+> CreateVaultMarketAdvanceRelistResponse createVaultMarketAdvanceRelist(id).execute();
 
 Relist an advance&#39;s unit at a new price (never so low its sale could not repay the advance).
 
@@ -980,7 +985,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketAdvanceRelistResponse result = apiInstance.createVaultMarketAdvanceRelist(id);
+      CreateVaultMarketAdvanceRelistResponse result = apiInstance.createVaultMarketAdvanceRelist(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAdvanceRelist");
@@ -1025,7 +1031,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketAgentDraftCancel"></a>
 # **createVaultMarketAgentDraftCancel**
-> CreateVaultMarketAgentDraftCancelResponse createVaultMarketAgentDraftCancel(id)
+> CreateVaultMarketAgentDraftCancelResponse createVaultMarketAgentDraftCancel(id).execute();
 
 Throw a drafted order away (only while it is still a draft). Returns { ok, draft }.
 
@@ -1051,7 +1057,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketAgentDraftCancelResponse result = apiInstance.createVaultMarketAgentDraftCancel(id);
+      CreateVaultMarketAgentDraftCancelResponse result = apiInstance.createVaultMarketAgentDraftCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAgentDraftCancel");
@@ -1096,7 +1103,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketAgentWatch"></a>
 # **createVaultMarketAgentWatch**
-> CreateVaultMarketAgentWatchResponse createVaultMarketAgentWatch()
+> CreateVaultMarketAgentWatchResponse createVaultMarketAgentWatch().execute();
 
 Watch a book key: tell me once when its best bid, lowest ask, last trade or market price crosses a price (cents). Leave out direction for \&quot;crosses\&quot; (whichever way it has to move). Never trades. At most 50 live, each for 90 days.
 
@@ -1121,7 +1128,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketAgentWatchResponse result = apiInstance.createVaultMarketAgentWatch();
+      CreateVaultMarketAgentWatchResponse result = apiInstance.createVaultMarketAgentWatch()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAgentWatch");
@@ -1163,7 +1171,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAlert"></a>
 # **createVaultMarketAlert**
-> ListVaultMarketAlertsItem createVaultMarketAlert()
+> ListVaultMarketAlertsItem createVaultMarketAlert().execute();
 
 Alert me when a key&#39;s market price goes above or below a price (fires once).
 
@@ -1188,7 +1196,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAlertsItem result = apiInstance.createVaultMarketAlert();
+      ListVaultMarketAlertsItem result = apiInstance.createVaultMarketAlert()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAlert");
@@ -1230,7 +1239,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAlertPrefTest"></a>
 # **createVaultMarketAlertPrefTest**
-> CreateVaultMarketAlertPrefTestResponse createVaultMarketAlertPrefTest()
+> CreateVaultMarketAlertPrefTestResponse createVaultMarketAlertPrefTest().execute();
 
 Send yourself one test alert of a &#x60;kind&#x60; through your own switches. Returns &#x60;{ sent, kind, plan }&#x60;, where plan says per channel: send, off, quiet (held by quiet hours) or unavailable.
 
@@ -1255,7 +1264,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketAlertPrefTestResponse result = apiInstance.createVaultMarketAlertPrefTest();
+      CreateVaultMarketAlertPrefTestResponse result = apiInstance.createVaultMarketAlertPrefTest()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAlertPrefTest");
@@ -1297,7 +1307,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAuctionLot"></a>
 # **createVaultMarketAuctionLot**
-> CreateVaultMarketAuctionLotResponse createVaultMarketAuctionLot()
+> CreateVaultMarketAuctionLotResponse createVaultMarketAuctionLot().execute();
 
 Consign a stored, authenticated unit to the next weekly or premier event, with an optional opening price and reserve. The unit is held until the close. Returns &#x60;{ lotId, eventId, endsAt }&#x60;.
 
@@ -1322,7 +1332,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketAuctionLotResponse result = apiInstance.createVaultMarketAuctionLot();
+      CreateVaultMarketAuctionLotResponse result = apiInstance.createVaultMarketAuctionLot()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAuctionLot");
@@ -1364,7 +1375,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAuctionLotBid"></a>
 # **createVaultMarketAuctionLotBid**
-> CreateVaultMarketAuctionLotBidResponse createVaultMarketAuctionLotBid(id)
+> CreateVaultMarketAuctionLotBidResponse createVaultMarketAuctionLotBid(id).execute();
 
 Leave or raise your maximum on a lot; the system bids for you up to it. A bid in the last 2 minutes extends the lot by 2 minutes. The winner&#39;s saved card is charged at the close through the order book. ID needed above $10,000.
 
@@ -1390,7 +1401,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketAuctionLotBidResponse result = apiInstance.createVaultMarketAuctionLotBid(id);
+      CreateVaultMarketAuctionLotBidResponse result = apiInstance.createVaultMarketAuctionLotBid(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAuctionLotBid");
@@ -1435,7 +1447,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketAuctionLotWithdraw"></a>
 # **createVaultMarketAuctionLotWithdraw**
-> OkResponse createVaultMarketAuctionLotWithdraw(id)
+> OkResponse createVaultMarketAuctionLotWithdraw(id).execute();
 
 Withdraw your lot before any bid; the unit goes back on your shelf. Returns &#x60;{ ok }&#x60;.
 
@@ -1461,7 +1473,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.createVaultMarketAuctionLotWithdraw(id);
+      OkResponse result = apiInstance.createVaultMarketAuctionLotWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAuctionLotWithdraw");
@@ -1506,7 +1519,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketAutoBuyPause"></a>
 # **createVaultMarketAutoBuyPause**
-> CreateVaultMarketAutoBuyPauseResponse createVaultMarketAutoBuyPause()
+> CreateVaultMarketAutoBuyPauseResponse createVaultMarketAutoBuyPause().execute();
 
 Pause Auto-buy with payouts: the budget and want list stay; no payouts are counted and nothing is bought.
 
@@ -1531,7 +1544,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketAutoBuyPauseResponse result = apiInstance.createVaultMarketAutoBuyPause();
+      CreateVaultMarketAutoBuyPauseResponse result = apiInstance.createVaultMarketAutoBuyPause()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAutoBuyPause");
@@ -1573,7 +1587,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketAutoBuyResume"></a>
 # **createVaultMarketAutoBuyResume**
-> CreateVaultMarketAutoBuyResumeResponse createVaultMarketAutoBuyResume()
+> CreateVaultMarketAutoBuyResumeResponse createVaultMarketAutoBuyResume().execute();
 
 Resume Auto-buy with payouts: payouts released from now on count.
 
@@ -1598,7 +1612,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketAutoBuyResumeResponse result = apiInstance.createVaultMarketAutoBuyResume();
+      CreateVaultMarketAutoBuyResumeResponse result = apiInstance.createVaultMarketAutoBuyResume()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketAutoBuyResume");
@@ -1640,7 +1655,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketBlock"></a>
 # **createVaultMarketBlock**
-> ListVaultMarketBlocksItem createVaultMarketBlock()
+> ListVaultMarketBlocksItem createVaultMarketBlock(createVaultMarketBlockRequest).execute();
 
 Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
 
@@ -1664,8 +1679,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketBlockRequest createVaultMarketBlockRequest = new CreateVaultMarketBlockRequest(); // CreateVaultMarketBlockRequest | 
     try {
-      ListVaultMarketBlocksItem result = apiInstance.createVaultMarketBlock();
+      ListVaultMarketBlocksItem result = apiInstance.createVaultMarketBlock(createVaultMarketBlockRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketBlock");
@@ -1679,7 +1696,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketBlockRequest** | **CreateVaultMarketBlockRequest**|  |
 
 ### Return type
 
@@ -1691,7 +1711,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1707,7 +1727,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketBlockAllocate"></a>
 # **createVaultMarketBlockAllocate**
-> CreateVaultMarketBlockAllocateResponse createVaultMarketBlockAllocate(orderId)
+> CreateVaultMarketBlockAllocateResponse createVaultMarketBlockAllocate(orderId).execute();
 
 Allocate a done block now (the keeper does it too). Returns &#x60;{ outcome, block }&#x60;: allocated, waiting (a payment or transfer is not settled yet), nothing_filled or none.
 
@@ -1733,7 +1753,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String orderId = "orderId_example"; // String | 
     try {
-      CreateVaultMarketBlockAllocateResponse result = apiInstance.createVaultMarketBlockAllocate(orderId);
+      CreateVaultMarketBlockAllocateResponse result = apiInstance.createVaultMarketBlockAllocate(orderId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketBlockAllocate");
@@ -1778,7 +1799,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketBullionFamilyPeg"></a>
 # **createVaultMarketBullionFamilyPeg**
-> ListVaultMarketBullionFamilyPegsItem createVaultMarketBullionFamilyPeg()
+> ListVaultMarketBullionFamilyPegsItem createVaultMarketBullionFamilyPeg().execute();
 
 Set a family-wide spot-pegged quote: one \&quot;any 1 oz gold coin\&quot; quote resting on each product book of a bullion family at the chosen condition (DS, VNDS or Used). When any leg fills it comes off the others and goes back on only for what is left; two fills at once are settled one at a time against what is left. A bid pays from your custodian account. Replaces your live family quote on the same family, condition and side. ID required.
 
@@ -1803,7 +1824,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketBullionFamilyPegsItem result = apiInstance.createVaultMarketBullionFamilyPeg();
+      ListVaultMarketBullionFamilyPegsItem result = apiInstance.createVaultMarketBullionFamilyPeg()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketBullionFamilyPeg");
@@ -1845,7 +1867,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketBullionPeg"></a>
 # **createVaultMarketBullionPeg**
-> ListVaultMarketBullionPegsItem createVaultMarketBullionPeg()
+> ListVaultMarketBullionPegsItem createVaultMarketBullionPeg().execute();
 
 Set a spot-pegged maker quote on a bullion book key: \&quot;spot plus or minus N cents\&quot; or \&quot;plus or minus N basis points\&quot;, with an optional floor and cap. It rests as a pro limit order re-priced every spot tick and is pulled while spot is stale. Replaces your live quote on the same key and side. ID required.
 
@@ -1870,7 +1892,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketBullionPegsItem result = apiInstance.createVaultMarketBullionPeg();
+      ListVaultMarketBullionPegsItem result = apiInstance.createVaultMarketBullionPeg()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketBullionPeg");
@@ -1912,7 +1935,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketCollectionWorthWatch"></a>
 # **createVaultMarketCollectionWorthWatch**
-> CreateVaultMarketCollectionWorthWatchResponse createVaultMarketCollectionWorthWatch()
+> CreateVaultMarketCollectionWorthWatchResponse createVaultMarketCollectionWorthWatch().execute();
 
 Watch every collection item that sits on a vault book key (up to the watchlist cap). Returns &#x60;{ watched, skipped }&#x60;.
 
@@ -1937,7 +1960,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketCollectionWorthWatchResponse result = apiInstance.createVaultMarketCollectionWorthWatch();
+      CreateVaultMarketCollectionWorthWatchResponse result = apiInstance.createVaultMarketCollectionWorthWatch()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketCollectionWorthWatch");
@@ -1979,7 +2003,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketCreatorAttribution"></a>
 # **createVaultMarketCreatorAttribution**
-> CreateVaultMarketCreatorAttributionResponse createVaultMarketCreatorAttribution()
+> CreateVaultMarketCreatorAttributionResponse createVaultMarketCreatorAttribution().execute();
 
 Use a creator code: the creator earns a capped share of the fee Crossly keeps on your Vault Markets trades for a limited window (paid by Crossly, never by you). Only for people new to Vault Markets, once, and never your own code.
 
@@ -2004,7 +2028,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketCreatorAttributionResponse result = apiInstance.createVaultMarketCreatorAttribution();
+      CreateVaultMarketCreatorAttributionResponse result = apiInstance.createVaultMarketCreatorAttribution()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketCreatorAttribution");
@@ -2046,7 +2071,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketCreatorCohostInviteRespond"></a>
 # **createVaultMarketCreatorCohostInviteRespond**
-> CreateVaultMarketCreatorCohostInviteRespondResponse createVaultMarketCreatorCohostInviteRespond(id)
+> CreateVaultMarketCreatorCohostInviteRespondResponse createVaultMarketCreatorCohostInviteRespond(id).execute();
 
 For creators: accept or decline an invite to co-host a Market Open launch show (&#x60;accept&#x60; true or false). Accepting needs your vault room verified and adds you to the show as a co-host; your room and the Commons then say you co-host it, with the creator-programme disclosure when it applies.
 
@@ -2072,7 +2097,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketCreatorCohostInviteRespondResponse result = apiInstance.createVaultMarketCreatorCohostInviteRespond(id);
+      CreateVaultMarketCreatorCohostInviteRespondResponse result = apiInstance.createVaultMarketCreatorCohostInviteRespond(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketCreatorCohostInviteRespond");
@@ -2117,7 +2143,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketCreditRepay"></a>
 # **createVaultMarketCreditRepay**
-> CreateVaultMarketCreditRepayResponse createVaultMarketCreditRepay(id)
+> CreateVaultMarketCreditRepayResponse createVaultMarketCreditRepay(id).execute();
 
 Repay from your custodian account, interest first. Omit &#x60;amountCents&#x60; to repay everything; pass &#x60;requestId&#x60; to make a retry safe. Repaid in full, the items are free.
 
@@ -2143,7 +2169,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketCreditRepayResponse result = apiInstance.createVaultMarketCreditRepay(id);
+      CreateVaultMarketCreditRepayResponse result = apiInstance.createVaultMarketCreditRepay(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketCreditRepay");
@@ -2188,7 +2215,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketDcmLink"></a>
 # **createVaultMarketDcmLink**
-> CreateVaultMarketDcmLinkResponse createVaultMarketDcmLink()
+> CreateVaultMarketDcmLinkResponse createVaultMarketDcmLink(createVaultMarketDcmLinkRequest).execute();
 
 Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
 
@@ -2212,8 +2239,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketDcmLinkRequest createVaultMarketDcmLinkRequest = new CreateVaultMarketDcmLinkRequest(); // CreateVaultMarketDcmLinkRequest | 
     try {
-      CreateVaultMarketDcmLinkResponse result = apiInstance.createVaultMarketDcmLink();
+      CreateVaultMarketDcmLinkResponse result = apiInstance.createVaultMarketDcmLink(createVaultMarketDcmLinkRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDcmLink");
@@ -2227,7 +2256,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmLinkRequest** | **CreateVaultMarketDcmLinkRequest**|  |
 
 ### Return type
 
@@ -2239,7 +2271,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2255,7 +2287,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketDcmUnlink"></a>
 # **createVaultMarketDcmUnlink**
-> CreateVaultMarketDcmUnlinkResponse createVaultMarketDcmUnlink()
+> CreateVaultMarketDcmUnlinkResponse createVaultMarketDcmUnlink().createVaultMarketDcmUnlinkRequest(createVaultMarketDcmUnlinkRequest).execute();
 
 Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
 
@@ -2279,8 +2311,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketDcmUnlinkRequest createVaultMarketDcmUnlinkRequest = new CreateVaultMarketDcmUnlinkRequest(); // CreateVaultMarketDcmUnlinkRequest | 
     try {
-      CreateVaultMarketDcmUnlinkResponse result = apiInstance.createVaultMarketDcmUnlink();
+      CreateVaultMarketDcmUnlinkResponse result = apiInstance.createVaultMarketDcmUnlink()
+            .createVaultMarketDcmUnlinkRequest(createVaultMarketDcmUnlinkRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDcmUnlink");
@@ -2294,7 +2329,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmUnlinkRequest** | **CreateVaultMarketDcmUnlinkRequest**|  | [optional]
 
 ### Return type
 
@@ -2306,7 +2344,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2322,7 +2360,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketDealerApply"></a>
 # **createVaultMarketDealerApply**
-> CreateVaultMarketDealerApplyResponse createVaultMarketDealerApply()
+> CreateVaultMarketDealerApplyResponse createVaultMarketDealerApply().execute();
 
 Apply to be a dealer (ID check first). Ops review; approved dealers get raised limits and their bids show as dealer bids.
 
@@ -2347,7 +2385,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketDealerApplyResponse result = apiInstance.createVaultMarketDealerApply();
+      CreateVaultMarketDealerApplyResponse result = apiInstance.createVaultMarketDealerApply()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDealerApply");
@@ -2389,7 +2428,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketDealerBid"></a>
 # **createVaultMarketDealerBid**
-> CreateVaultMarketProOrderResponse createVaultMarketDealerBid()
+> CreateVaultMarketProOrderResponse createVaultMarketDealerBid().execute();
 
 Place a standing dealer bid: a resting GTC/GTD limit buy, flagged as a dealer bid. Approved dealers only.
 
@@ -2414,7 +2453,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketDealerBid();
+      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketDealerBid()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDealerBid");
@@ -2456,7 +2496,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketDealerPool"></a>
 # **createVaultMarketDealerPool**
-> ListVaultMarketDealerPoolsItem createVaultMarketDealerPool()
+> ListVaultMarketDealerPoolsItem createVaultMarketDealerPool().execute();
 
 Open a curve pool on a key (approved dealers, ID checked): linear (delta in cents) or exponential (delta in bps), spot, fee, levels per side, units it may sell, and a buy budget from your custodian account. Its ladder goes up at once.
 
@@ -2481,7 +2521,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketDealerPoolsItem result = apiInstance.createVaultMarketDealerPool();
+      ListVaultMarketDealerPoolsItem result = apiInstance.createVaultMarketDealerPool()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDealerPool");
@@ -2523,7 +2564,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketDealerPoolClose"></a>
 # **createVaultMarketDealerPoolClose**
-> ListVaultMarketDealerPoolsItem createVaultMarketDealerPoolClose(id)
+> ListVaultMarketDealerPoolsItem createVaultMarketDealerPoolClose(id).execute();
 
 Close a curve pool: its legs come off the book; what filled stays filled.
 
@@ -2549,7 +2590,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketDealerPoolsItem result = apiInstance.createVaultMarketDealerPoolClose(id);
+      ListVaultMarketDealerPoolsItem result = apiInstance.createVaultMarketDealerPoolClose(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDealerPoolClose");
@@ -2594,7 +2636,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketDealerPoolPreview"></a>
 # **createVaultMarketDealerPoolPreview**
-> CreateVaultMarketDealerPoolPreviewResponse createVaultMarketDealerPoolPreview()
+> CreateVaultMarketDealerPoolPreviewResponse createVaultMarketDealerPoolPreview().execute();
 
 The bids and asks a set of curve settings would show, and why each side stops where it does. Places nothing.
 
@@ -2619,7 +2661,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketDealerPoolPreviewResponse result = apiInstance.createVaultMarketDealerPoolPreview();
+      CreateVaultMarketDealerPoolPreviewResponse result = apiInstance.createVaultMarketDealerPoolPreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDealerPoolPreview");
@@ -2661,7 +2704,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketDeposit"></a>
 # **createVaultMarketDeposit**
-> CreateVaultMarketDepositResponse createVaultMarketDeposit()
+> CreateVaultMarketDepositResponse createVaultMarketDeposit().execute();
 
 Open a ship-in deposit for an ungraded catalogue item (&#x60;skuId&#x60;, &#x60;variantId&#x60;, &#x60;condition&#x60; DS / VNDS / Used). It is inbound until the vault receives and checks it, then stored in your name. Returns &#x60;{ vaultItem: { id, status } }&#x60;.
 
@@ -2686,7 +2729,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketDepositResponse result = apiInstance.createVaultMarketDeposit();
+      CreateVaultMarketDepositResponse result = apiInstance.createVaultMarketDeposit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDeposit");
@@ -2728,7 +2772,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketDonation"></a>
 # **createVaultMarketDonation**
-> CreateVaultMarketDonationResponse createVaultMarketDonation()
+> CreateVaultMarketDonationResponse createVaultMarketDonation().execute();
 
 Give a unit to Crossly Cares (once the charity can receive; otherwise its gate message). Returns &#x60;{ id, markCents }&#x60;.
 
@@ -2753,7 +2797,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketDonationResponse result = apiInstance.createVaultMarketDonation();
+      CreateVaultMarketDonationResponse result = apiInstance.createVaultMarketDonation()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketDonation");
@@ -2795,7 +2840,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketEntity"></a>
 # **createVaultMarketEntity**
-> CreateVaultMarketEntityResponse createVaultMarketEntity()
+> CreateVaultMarketEntityResponse createVaultMarketEntity(createVaultMarketEntityRequest).execute();
 
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
 
@@ -2819,8 +2864,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketEntityRequest createVaultMarketEntityRequest = new CreateVaultMarketEntityRequest(); // CreateVaultMarketEntityRequest | 
     try {
-      CreateVaultMarketEntityResponse result = apiInstance.createVaultMarketEntity();
+      CreateVaultMarketEntityResponse result = apiInstance.createVaultMarketEntity(createVaultMarketEntityRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntity");
@@ -2834,7 +2881,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketEntityRequest** | **CreateVaultMarketEntityRequest**|  |
 
 ### Return type
 
@@ -2846,7 +2896,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2862,7 +2912,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketEntityEcp"></a>
 # **createVaultMarketEntityEcp**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntityEcp(id)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntityEcp(id).execute();
 
 Admin: record the entity&#39;s attestation that it is an eligible contract participant. Raising its caps is still an ops decision.
 
@@ -2888,7 +2938,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntityEcp(id);
+      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntityEcp(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntityEcp");
@@ -2933,7 +2984,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketEntityHalt"></a>
 # **createVaultMarketEntityHalt**
-> CreateVaultMarketEntityHaltResponse createVaultMarketEntityHalt(id)
+> CreateVaultMarketEntityHaltResponse createVaultMarketEntityHalt(id, createVaultMarketEntityHaltRequest).execute();
 
 Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
 
@@ -2958,8 +3009,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketEntityHaltRequest createVaultMarketEntityHaltRequest = new CreateVaultMarketEntityHaltRequest(); // CreateVaultMarketEntityHaltRequest | 
     try {
-      CreateVaultMarketEntityHaltResponse result = apiInstance.createVaultMarketEntityHalt(id);
+      CreateVaultMarketEntityHaltResponse result = apiInstance.createVaultMarketEntityHalt(id, createVaultMarketEntityHaltRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntityHalt");
@@ -2977,6 +3030,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketEntityHaltRequest** | **CreateVaultMarketEntityHaltRequest**|  |
 
 ### Return type
 
@@ -2988,7 +3042,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3004,7 +3058,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketEntityHaltClear"></a>
 # **createVaultMarketEntityHaltClear**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntityHaltClear(id, haltId)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntityHaltClear(id, haltId).execute();
 
 Admin or risk: lift a firm halt.
 
@@ -3031,7 +3085,8 @@ public class Example {
     String id = "id_example"; // String | 
     String haltId = "haltId_example"; // String | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntityHaltClear(id, haltId);
+      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntityHaltClear(id, haltId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntityHaltClear");
@@ -3077,7 +3132,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketEntityInvitation"></a>
 # **createVaultMarketEntityInvitation**
-> GetVaultMarketEntityResponse createVaultMarketEntityInvitation(id)
+> GetVaultMarketEntityResponse createVaultMarketEntityInvitation(id, createWorldSpaceRequestByUserIdRequest).execute();
 
 Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
 
@@ -3102,8 +3157,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldSpaceRequestByUserIdRequest createWorldSpaceRequestByUserIdRequest = new CreateWorldSpaceRequestByUserIdRequest(); // CreateWorldSpaceRequestByUserIdRequest | 
     try {
-      GetVaultMarketEntityResponse result = apiInstance.createVaultMarketEntityInvitation(id);
+      GetVaultMarketEntityResponse result = apiInstance.createVaultMarketEntityInvitation(id, createWorldSpaceRequestByUserIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntityInvitation");
@@ -3121,6 +3178,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest**|  |
 
 ### Return type
 
@@ -3132,7 +3190,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3148,7 +3206,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketEntityKyb"></a>
 # **createVaultMarketEntityKyb**
-> CreateVaultMarketEntityKybResponse createVaultMarketEntityKyb(id)
+> CreateVaultMarketEntityKybResponse createVaultMarketEntityKyb(id).execute();
 
 Refresh the entity&#39;s KYB status from the custodian (and its onboarding link while KYB is open).
 
@@ -3174,7 +3232,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketEntityKybResponse result = apiInstance.createVaultMarketEntityKyb(id);
+      CreateVaultMarketEntityKybResponse result = apiInstance.createVaultMarketEntityKyb(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntityKyb");
@@ -3219,7 +3278,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketEntityMember"></a>
 # **createVaultMarketEntityMember**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntityMember(id)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntityMember(id, createVaultMarketEntityMemberRequest).execute();
 
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
 
@@ -3244,8 +3303,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketEntityMemberRequest createVaultMarketEntityMemberRequest = new CreateVaultMarketEntityMemberRequest(); // CreateVaultMarketEntityMemberRequest | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntityMember(id);
+      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntityMember(id, createVaultMarketEntityMemberRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntityMember");
@@ -3263,6 +3324,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketEntityMemberRequest** | **CreateVaultMarketEntityMemberRequest**|  |
 
 ### Return type
 
@@ -3274,7 +3336,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3290,7 +3352,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketEntitySubaccount"></a>
 # **createVaultMarketEntitySubaccount**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccount(id)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccount(id, createVaultMarketEntitySubaccountRequest).execute();
 
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
 
@@ -3315,8 +3377,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketEntitySubaccountRequest createVaultMarketEntitySubaccountRequest = new CreateVaultMarketEntitySubaccountRequest(); // CreateVaultMarketEntitySubaccountRequest | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntitySubaccount(id);
+      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntitySubaccount(id, createVaultMarketEntitySubaccountRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntitySubaccount");
@@ -3334,6 +3398,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketEntitySubaccountRequest** | **CreateVaultMarketEntitySubaccountRequest**|  |
 
 ### Return type
 
@@ -3345,7 +3410,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3361,7 +3426,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketEntitySubaccountClose"></a>
 # **createVaultMarketEntitySubaccountClose**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccountClose(id, subId)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccountClose(id, subId).execute();
 
 Admin: close a sub-account that holds nothing and has no open orders.
 
@@ -3388,7 +3453,8 @@ public class Example {
     String id = "id_example"; // String | 
     String subId = "subId_example"; // String | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntitySubaccountClose(id, subId);
+      GetVaultMarketEntityByIdResponse result = apiInstance.createVaultMarketEntitySubaccountClose(id, subId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketEntitySubaccountClose");
@@ -3434,7 +3500,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketFollowCopyWatchAlertRead"></a>
 # **createVaultMarketFollowCopyWatchAlertRead**
-> CreateVaultMarketFollowCopyWatchAlertReadResponse createVaultMarketFollowCopyWatchAlertRead()
+> CreateVaultMarketFollowCopyWatchAlertReadResponse createVaultMarketFollowCopyWatchAlertRead().execute();
 
 Mark every copy-watch alert read. Returns &#x60;{ marked }&#x60;.
 
@@ -3459,7 +3525,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketFollowCopyWatchAlertReadResponse result = apiInstance.createVaultMarketFollowCopyWatchAlertRead();
+      CreateVaultMarketFollowCopyWatchAlertReadResponse result = apiInstance.createVaultMarketFollowCopyWatchAlertRead()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketFollowCopyWatchAlertRead");
@@ -3501,7 +3568,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketGift"></a>
 # **createVaultMarketGift**
-> CreateVaultMarketGiftResponse createVaultMarketGift()
+> CreateVaultMarketGiftResponse createVaultMarketGift().execute();
 
 Give a unit in your vault to another Crossly user (by @username or email). It stays on its shelf; they have 7 days to accept. ID needed above $1,000 at the mark. Returns &#x60;{ id, expiresAt }&#x60;.
 
@@ -3526,7 +3593,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketGiftResponse result = apiInstance.createVaultMarketGift();
+      CreateVaultMarketGiftResponse result = apiInstance.createVaultMarketGift()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGift");
@@ -3568,7 +3636,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketGiftAccept"></a>
 # **createVaultMarketGiftAccept**
-> StatusResponse createVaultMarketGiftAccept(id)
+> StatusResponse createVaultMarketGiftAccept(id).execute();
 
 Accept a gift: the unit becomes yours in place. Returns &#x60;{ status }&#x60;.
 
@@ -3594,7 +3662,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      StatusResponse result = apiInstance.createVaultMarketGiftAccept(id);
+      StatusResponse result = apiInstance.createVaultMarketGiftAccept(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGiftAccept");
@@ -3639,7 +3708,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGiftCancel"></a>
 # **createVaultMarketGiftCancel**
-> StatusResponse createVaultMarketGiftCancel(id)
+> StatusResponse createVaultMarketGiftCancel(id).execute();
 
 Cancel a gift you sent before it is accepted. Returns &#x60;{ status }&#x60;.
 
@@ -3665,7 +3734,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      StatusResponse result = apiInstance.createVaultMarketGiftCancel(id);
+      StatusResponse result = apiInstance.createVaultMarketGiftCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGiftCancel");
@@ -3710,7 +3780,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGiftDecline"></a>
 # **createVaultMarketGiftDecline**
-> StatusResponse createVaultMarketGiftDecline(id)
+> StatusResponse createVaultMarketGiftDecline(id).execute();
 
 Decline a gift: the unit stays with the giver. Returns &#x60;{ status }&#x60;.
 
@@ -3736,7 +3806,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      StatusResponse result = apiInstance.createVaultMarketGiftDecline(id);
+      StatusResponse result = apiInstance.createVaultMarketGiftDecline(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGiftDecline");
@@ -3781,7 +3852,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGradeToVault"></a>
 # **createVaultMarketGradeToVault**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVault()
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVault().createVaultMarketGradeToVaultRequest(createVaultMarketGradeToVaultRequest).execute();
 
 Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
 
@@ -3805,8 +3876,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketGradeToVaultRequest createVaultMarketGradeToVaultRequest = new CreateVaultMarketGradeToVaultRequest(); // CreateVaultMarketGradeToVaultRequest | 
     try {
-      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVault();
+      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVault()
+            .createVaultMarketGradeToVaultRequest(createVaultMarketGradeToVaultRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGradeToVault");
@@ -3820,7 +3894,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketGradeToVaultRequest** | **CreateVaultMarketGradeToVaultRequest**|  | [optional]
 
 ### Return type
 
@@ -3832,7 +3909,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3848,7 +3925,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketGradeToVaultBook"></a>
 # **createVaultMarketGradeToVaultBook**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultBook(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultBook(id).createVaultMarketGradeToVaultBookRequest(createVaultMarketGradeToVaultBookRequest).execute();
 
 Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
 
@@ -3873,8 +3950,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketGradeToVaultBookRequest createVaultMarketGradeToVaultBookRequest = new CreateVaultMarketGradeToVaultBookRequest(); // CreateVaultMarketGradeToVaultBookRequest | 
     try {
-      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultBook(id);
+      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultBook(id)
+            .createVaultMarketGradeToVaultBookRequest(createVaultMarketGradeToVaultBookRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGradeToVaultBook");
@@ -3892,6 +3972,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketGradeToVaultBookRequest** | **CreateVaultMarketGradeToVaultBookRequest**|  | [optional]
 
 ### Return type
 
@@ -3903,7 +3984,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3919,7 +4000,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGradeToVaultCancel"></a>
 # **createVaultMarketGradeToVaultCancel**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultCancel(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultCancel(id).execute();
 
 Stop the flow before the card goes to the grader (still picked, or its slot only reserved: nothing was charged).
 
@@ -3945,7 +4026,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultCancel(id);
+      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGradeToVaultCancel");
@@ -3990,7 +4072,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGradeToVaultKeep"></a>
 # **createVaultMarketGradeToVaultKeep**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultKeep(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultKeep(id).execute();
 
 Keep the graded unit in your vault without listing it. The flow ends; list it any time from the vault.
 
@@ -4016,7 +4098,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultKeep(id);
+      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultKeep(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGradeToVaultKeep");
@@ -4061,7 +4144,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGradeToVaultList"></a>
 # **createVaultMarketGradeToVaultList**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultList(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultList(id).createVaultMarketGradeToVaultListRequest(createVaultMarketGradeToVaultListRequest).execute();
 
 Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
 
@@ -4086,8 +4169,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketGradeToVaultListRequest createVaultMarketGradeToVaultListRequest = new CreateVaultMarketGradeToVaultListRequest(); // CreateVaultMarketGradeToVaultListRequest | 
     try {
-      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultList(id);
+      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultList(id)
+            .createVaultMarketGradeToVaultListRequest(createVaultMarketGradeToVaultListRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGradeToVaultList");
@@ -4105,6 +4191,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketGradeToVaultListRequest** | **CreateVaultMarketGradeToVaultListRequest**|  | [optional]
 
 ### Return type
 
@@ -4116,7 +4203,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4132,7 +4219,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGradeToVaultShipped"></a>
 # **createVaultMarketGradeToVaultShipped**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultShipped(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultShipped(id).createGradingSubmissionShippedRequest(createGradingSubmissionShippedRequest).execute();
 
 You mailed the card to the grading hub (an inventory card, once its run locked).
 
@@ -4157,8 +4244,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest = new CreateGradingSubmissionShippedRequest(); // CreateGradingSubmissionShippedRequest | 
     try {
-      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultShipped(id);
+      ListVaultMarketGradeToVaultItem result = apiInstance.createVaultMarketGradeToVaultShipped(id)
+            .createGradingSubmissionShippedRequest(createGradingSubmissionShippedRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGradeToVaultShipped");
@@ -4176,6 +4266,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createGradingSubmissionShippedRequest** | **CreateGradingSubmissionShippedRequest**|  | [optional]
 
 ### Return type
 
@@ -4187,7 +4278,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4203,7 +4294,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketGrading"></a>
 # **createVaultMarketGrading**
-> CreateVaultMarketGradingResponse createVaultMarketGrading()
+> CreateVaultMarketGradingResponse createVaultMarketGrading().execute();
 
 Send a raw vault unit on the grading hub&#39;s shelf to a Grading Run (&#x60;runId&#x60;). It is held until it comes back, graded, to the same vault item. The slot is free; your saved card is charged only if the run locks.
 
@@ -4228,7 +4319,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketGradingResponse result = apiInstance.createVaultMarketGrading();
+      CreateVaultMarketGradingResponse result = apiInstance.createVaultMarketGrading()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGrading");
@@ -4270,7 +4362,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketGradingPull"></a>
 # **createVaultMarketGradingPull**
-> StatusResponse createVaultMarketGradingPull(submissionId)
+> StatusResponse createVaultMarketGradingPull(submissionId).execute();
 
 Pull a vault unit out of its run before the run locks (nothing was charged). It goes back on the shelf.
 
@@ -4296,7 +4388,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String submissionId = "submissionId_example"; // String | 
     try {
-      StatusResponse result = apiInstance.createVaultMarketGradingPull(submissionId);
+      StatusResponse result = apiInstance.createVaultMarketGradingPull(submissionId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketGradingPull");
@@ -4341,7 +4434,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketHallLoan"></a>
 # **createVaultMarketHallLoan**
-> CreateVaultMarketHallLoanResponse createVaultMarketHallLoan()
+> CreateVaultMarketHallLoanResponse createVaultMarketHallLoan().execute();
 
 Lend a unit in your Crossly vault to the Hall of Grails: { vaultItemId, credit: &#39;name&#39; | &#39;anonymous&#39; }. A standing loan of display rights only: the unit goes on a plinth, under a plate naming you (or \&quot;a collector\&quot;), in every weekly exhibition whose category it fits. It never moves and stays yours to list, sell or withdraw. Earns reputation per exhibition shown; no cash. Resumes a loan you opted out of while it still shows.
 
@@ -4366,7 +4459,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketHallLoanResponse result = apiInstance.createVaultMarketHallLoan();
+      CreateVaultMarketHallLoanResponse result = apiInstance.createVaultMarketHallLoan()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketHallLoan");
@@ -4408,7 +4502,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketHallLoanCredit"></a>
 # **createVaultMarketHallLoanCredit**
-> CreateVaultMarketHallLoanCreditResponse createVaultMarketHallLoanCredit(id)
+> CreateVaultMarketHallLoanCreditResponse createVaultMarketHallLoanCredit(id).execute();
 
 Change how the plate on a lent unit&#39;s plinth names you, from now: { credit: &#39;name&#39; } (your display name) or { credit: &#39;anonymous&#39; } (\&quot;a collector\&quot;).
 
@@ -4434,7 +4528,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketHallLoanCreditResponse result = apiInstance.createVaultMarketHallLoanCredit(id);
+      CreateVaultMarketHallLoanCreditResponse result = apiInstance.createVaultMarketHallLoanCredit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketHallLoanCredit");
@@ -4479,7 +4574,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketHallLoanOptOut"></a>
 # **createVaultMarketHallLoanOptOut**
-> CreateVaultMarketHallLoanOptOutResponse createVaultMarketHallLoanOptOut(id)
+> CreateVaultMarketHallLoanOptOutResponse createVaultMarketHallLoanOptOut(id).execute();
 
 Opt a Hall of Grails loan out, at any time. A unit on a plinth this week finishes this exhibition (status ending, showingUntil); otherwise the loan ends now (status ended).
 
@@ -4505,7 +4600,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketHallLoanOptOutResponse result = apiInstance.createVaultMarketHallLoanOptOut(id);
+      CreateVaultMarketHallLoanOptOutResponse result = apiInstance.createVaultMarketHallLoanOptOut(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketHallLoanOptOut");
@@ -4550,7 +4646,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketIdentityStart"></a>
 # **createVaultMarketIdentityStart**
-> CreateVaultMarketIdentityStartResponse createVaultMarketIdentityStart()
+> CreateVaultMarketIdentityStartResponse createVaultMarketIdentityStart().execute();
 
 Start (or resume) the one-time ID check the money features and larger orders need. Returns &#x60;{ url }&#x60; to open, or &#x60;{ alreadyVerified: true }&#x60;.
 
@@ -4575,7 +4671,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketIdentityStartResponse result = apiInstance.createVaultMarketIdentityStart();
+      CreateVaultMarketIdentityStartResponse result = apiInstance.createVaultMarketIdentityStart()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketIdentityStart");
@@ -4617,7 +4714,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketIndex"></a>
 # **createVaultMarketIndex**
-> GetVaultMarketIndexResponse createVaultMarketIndex()
+> GetVaultMarketIndexResponse createVaultMarketIndex().execute();
 
 Make an index of your own: 1 to 50 book keys, weighted by mark or equally. Up to 10 per account.
 
@@ -4642,7 +4739,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketIndexResponse result = apiInstance.createVaultMarketIndex();
+      GetVaultMarketIndexResponse result = apiInstance.createVaultMarketIndex()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketIndex");
@@ -4684,7 +4782,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketIndexBuy"></a>
 # **createVaultMarketIndexBuy**
-> CreateVaultMarketIndexBuyResponse createVaultMarketIndexBuy(slug)
+> CreateVaultMarketIndexBuyResponse createVaultMarketIndexBuy(slug).execute();
 
 Buy the basket: one limit buy per key in the index for 1-5 whole units each, at most &#x60;maxBpsOverMark&#x60; over each key&#39;s mark, IOC or GTC. Every unit is a real item that lands in your vault. Idempotent on &#x60;clientBasketId&#x60;; returns a result per key.
 
@@ -4710,7 +4808,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      CreateVaultMarketIndexBuyResponse result = apiInstance.createVaultMarketIndexBuy(slug);
+      CreateVaultMarketIndexBuyResponse result = apiInstance.createVaultMarketIndexBuy(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketIndexBuy");
@@ -4755,7 +4854,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketIndexComplaint"></a>
 # **createVaultMarketIndexComplaint**
-> CreateVaultMarketIndexComplaintResponse createVaultMarketIndexComplaint()
+> CreateVaultMarketIndexComplaintResponse createVaultMarketIndexComplaint().execute();
 
 File a complaint about an index or the method (&#x60;slug&#x60; optional). Every complaint is answered. Returns &#x60;{ id, status, createdAt }&#x60;.
 
@@ -4780,7 +4879,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketIndexComplaintResponse result = apiInstance.createVaultMarketIndexComplaint();
+      CreateVaultMarketIndexComplaintResponse result = apiInstance.createVaultMarketIndexComplaint()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketIndexComplaint");
@@ -4822,7 +4922,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketIndexConsultationComment"></a>
 # **createVaultMarketIndexConsultationComment**
-> OkResponse createVaultMarketIndexConsultationComment(id)
+> OkResponse createVaultMarketIndexConsultationComment(id).execute();
 
 Comment on an open consultation (5 to 5,000 characters; up to 5 per person). Comments are published without your name. Returns &#x60;{ ok }&#x60;.
 
@@ -4848,7 +4948,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.createVaultMarketIndexConsultationComment(id);
+      OkResponse result = apiInstance.createVaultMarketIndexConsultationComment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketIndexConsultationComment");
@@ -4893,7 +4994,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketInstantExit"></a>
 # **createVaultMarketInstantExit**
-> CreateVaultMarketInstantExitResponse createVaultMarketInstantExit()
+> CreateVaultMarketInstantExitResponse createVaultMarketInstantExit().execute();
 
 Sell a unit now at the quoted price: a sell IOC at &#x60;priceCents&#x60; through the pro engine. Refused, with the new quote, if the best bid dropped below it. Crossly never buys or funds it.
 
@@ -4918,7 +5019,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketInstantExitResponse result = apiInstance.createVaultMarketInstantExit();
+      CreateVaultMarketInstantExitResponse result = apiInstance.createVaultMarketInstantExit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketInstantExit");
@@ -4960,7 +5062,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketJoint"></a>
 # **createVaultMarketJoint**
-> CreateVaultMarketJointResponse createVaultMarketJoint()
+> CreateVaultMarketJointResponse createVaultMarketJoint().execute();
 
 Open a joint vault (ID first): you hold full rights and accept the current joint terms. &#x60;invite&#x60; sends invitations (@username or email, each with view, trade or full rights). Returns &#x60;{ id, status, invited }&#x60;.
 
@@ -4985,7 +5087,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketJointResponse result = apiInstance.createVaultMarketJoint();
+      CreateVaultMarketJointResponse result = apiInstance.createVaultMarketJoint()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJoint");
@@ -5027,7 +5130,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketJointClose"></a>
 # **createVaultMarketJointClose**
-> CreateVaultMarketJointCloseResponse createVaultMarketJointClose(id)
+> CreateVaultMarketJointCloseResponse createVaultMarketJointClose(id).execute();
 
 Close the joint vault (full rights): open joint orders are cancelled and every unit goes back to its owner. Returns &#x60;{ status, unitsReturned }&#x60;.
 
@@ -5053,7 +5156,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketJointCloseResponse result = apiInstance.createVaultMarketJointClose(id);
+      CreateVaultMarketJointCloseResponse result = apiInstance.createVaultMarketJointClose(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointClose");
@@ -5098,7 +5202,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointInvite"></a>
 # **createVaultMarketJointInvite**
-> CreateVaultMarketJointInviteResponse createVaultMarketJointInvite(id)
+> CreateVaultMarketJointInviteResponse createVaultMarketJointInvite(id).execute();
 
 Invite a Crossly user (full rights only). They have 14 days and show ID to join. Returns &#x60;{ userId, rights, expiresAt }&#x60;.
 
@@ -5124,7 +5228,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketJointInviteResponse result = apiInstance.createVaultMarketJointInvite(id);
+      CreateVaultMarketJointInviteResponse result = apiInstance.createVaultMarketJointInvite(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointInvite");
@@ -5169,7 +5274,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointMemberRemove"></a>
 # **createVaultMarketJointMemberRemove**
-> CreateVaultMarketJointMemberRemoveResponse createVaultMarketJointMemberRemove(id, userId)
+> CreateVaultMarketJointMemberRemoveResponse createVaultMarketJointMemberRemove(id, userId).execute();
 
 Remove a member (full rights), or leave when userId is you. Their units go back to their own account and their joint orders are cancelled. Returns &#x60;{ userId, status, unitsReturned, jointStatus }&#x60;.
 
@@ -5196,7 +5301,8 @@ public class Example {
     String id = "id_example"; // String | 
     String userId = "userId_example"; // String | 
     try {
-      CreateVaultMarketJointMemberRemoveResponse result = apiInstance.createVaultMarketJointMemberRemove(id, userId);
+      CreateVaultMarketJointMemberRemoveResponse result = apiInstance.createVaultMarketJointMemberRemove(id, userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointMemberRemove");
@@ -5242,7 +5348,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointMemberRight"></a>
 # **createVaultMarketJointMemberRight**
-> CreateVaultMarketJointMemberRightResponse createVaultMarketJointMemberRight(id, userId)
+> CreateVaultMarketJointMemberRightResponse createVaultMarketJointMemberRight(id, userId).execute();
 
 Set a member rights to view, trade or full (full rights only; the vault always keeps a full member). Returns &#x60;{ userId, rights }&#x60;.
 
@@ -5269,7 +5375,8 @@ public class Example {
     String id = "id_example"; // String | 
     String userId = "userId_example"; // String | 
     try {
-      CreateVaultMarketJointMemberRightResponse result = apiInstance.createVaultMarketJointMemberRight(id, userId);
+      CreateVaultMarketJointMemberRightResponse result = apiInstance.createVaultMarketJointMemberRight(id, userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointMemberRight");
@@ -5315,7 +5422,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointRespond"></a>
 # **createVaultMarketJointRespond**
-> CreateVaultMarketJointRespondResponse createVaultMarketJointRespond(id)
+> CreateVaultMarketJointRespondResponse createVaultMarketJointRespond(id).execute();
 
 Accept (ID first; accepts the current joint terms) or decline an invitation. Returns &#x60;{ status }&#x60;.
 
@@ -5341,7 +5448,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketJointRespondResponse result = apiInstance.createVaultMarketJointRespond(id);
+      CreateVaultMarketJointRespondResponse result = apiInstance.createVaultMarketJointRespond(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointRespond");
@@ -5386,7 +5494,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointTerm"></a>
 # **createVaultMarketJointTerm**
-> TermsVersionResponse createVaultMarketJointTerm(id)
+> TermsVersionResponse createVaultMarketJointTerm(id).execute();
 
 Accept the current joint terms (needed to trade after the terms version changes). Returns &#x60;{ termsVersion }&#x60;.
 
@@ -5412,7 +5520,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      TermsVersionResponse result = apiInstance.createVaultMarketJointTerm(id);
+      TermsVersionResponse result = apiInstance.createVaultMarketJointTerm(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointTerm");
@@ -5457,7 +5566,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointTrade"></a>
 # **createVaultMarketJointTrade**
-> CreateVaultMarketJointTradeResponse createVaultMarketJointTrade(id)
+> CreateVaultMarketJointTradeResponse createVaultMarketJointTrade(id).execute();
 
 Place a limit order for the joint vault (trade or full rights, ID shown). A buy (bookKey) is placed on you, paid from your own Vault Markets account, and what it buys is booked to the joint vault. A sell (vaultItemId of a unit in it) is placed on the unit owner of record, who gets the proceeds; pre-trade checks run against you too. Returns &#x60;{ tradeId, side, bookKey, ownerUserId, order }&#x60;.
 
@@ -5483,7 +5592,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketJointTradeResponse result = apiInstance.createVaultMarketJointTrade(id);
+      CreateVaultMarketJointTradeResponse result = apiInstance.createVaultMarketJointTrade(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointTrade");
@@ -5528,7 +5638,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointTradeCancel"></a>
 # **createVaultMarketJointTradeCancel**
-> CreateVaultMarketJointTradeCancelResponse createVaultMarketJointTradeCancel(id, tradeId)
+> CreateVaultMarketJointTradeCancelResponse createVaultMarketJointTradeCancel(id, tradeId).execute();
 
 Cancel a working joint order (trade or full rights); what filled stays filled. Returns &#x60;{ tradeId, order }&#x60;.
 
@@ -5555,7 +5665,8 @@ public class Example {
     String id = "id_example"; // String | 
     String tradeId = "tradeId_example"; // String | 
     try {
-      CreateVaultMarketJointTradeCancelResponse result = apiInstance.createVaultMarketJointTradeCancel(id, tradeId);
+      CreateVaultMarketJointTradeCancelResponse result = apiInstance.createVaultMarketJointTradeCancel(id, tradeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointTradeCancel");
@@ -5601,7 +5712,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointUnit"></a>
 # **createVaultMarketJointUnit**
-> CreateVaultMarketJointUnitResponse createVaultMarketJointUnit(id)
+> CreateVaultMarketJointUnitResponse createVaultMarketJointUnit(id).execute();
 
 Put units you own into the joint vault (each stored and free). They keep you as owner of record and stay on the shelf. Returns &#x60;{ added, vaultItemIds }&#x60;.
 
@@ -5627,7 +5738,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketJointUnitResponse result = apiInstance.createVaultMarketJointUnit(id);
+      CreateVaultMarketJointUnitResponse result = apiInstance.createVaultMarketJointUnit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointUnit");
@@ -5672,7 +5784,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketJointUnitRemove"></a>
 # **createVaultMarketJointUnitRemove**
-> CreateVaultMarketJointUnitRemoveResponse createVaultMarketJointUnitRemove(id)
+> CreateVaultMarketJointUnitRemoveResponse createVaultMarketJointUnitRemove(id).execute();
 
 Take units out of the joint vault, back to their owner own account (yours at any rights; anyone else with full rights). Returns &#x60;{ removed, vaultItemIds }&#x60;.
 
@@ -5698,7 +5810,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketJointUnitRemoveResponse result = apiInstance.createVaultMarketJointUnitRemove(id);
+      CreateVaultMarketJointUnitRemoveResponse result = apiInstance.createVaultMarketJointUnitRemove(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketJointUnitRemove");
@@ -5743,7 +5856,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLargeTraderReportFile"></a>
 # **createVaultMarketLargeTraderReportFile**
-> ListVaultMarketLargeTraderReportsItem createVaultMarketLargeTraderReportFile(id)
+> ListVaultMarketLargeTraderReportsItem createVaultMarketLargeTraderReportFile(id).execute();
 
 File (or amend, or refile) a large-trader report: why you hold it (purpose), who you act for, other accounts you control, whether you plan to add, and a statement of 20+ characters. Returns the report.
 
@@ -5769,7 +5882,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketLargeTraderReportsItem result = apiInstance.createVaultMarketLargeTraderReportFile(id);
+      ListVaultMarketLargeTraderReportsItem result = apiInstance.createVaultMarketLargeTraderReportFile(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLargeTraderReportFile");
@@ -5814,7 +5928,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLearnQuiz"></a>
 # **createVaultMarketLearnQuiz**
-> CreateVaultMarketLearnQuizResponse createVaultMarketLearnQuiz(concept)
+> CreateVaultMarketLearnQuizResponse createVaultMarketLearnQuiz(concept).execute();
 
 Answer a concept&#39;s quiz (&#x60;answers&#x60;: the chosen choice index per question). Graded on the server; 5 tries an hour.
 
@@ -5840,7 +5954,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String concept = "concept_example"; // String | 
     try {
-      CreateVaultMarketLearnQuizResponse result = apiInstance.createVaultMarketLearnQuiz(concept);
+      CreateVaultMarketLearnQuizResponse result = apiInstance.createVaultMarketLearnQuiz(concept)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLearnQuiz");
@@ -5885,7 +6000,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLiveStreamFeaturedLot"></a>
 # **createVaultMarketLiveStreamFeaturedLot**
-> OkResponse createVaultMarketLiveStreamFeaturedLot(id)
+> OkResponse createVaultMarketLiveStreamFeaturedLot(id).execute();
 
 Feature an open lot on your live show (or &#x60;lotId: null&#x60; to take it off). Viewers hear LIVE_PIN_CHANGED. Returns &#x60;{ ok }&#x60;.
 
@@ -5911,7 +6026,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.createVaultMarketLiveStreamFeaturedLot(id);
+      OkResponse result = apiInstance.createVaultMarketLiveStreamFeaturedLot(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLiveStreamFeaturedLot");
@@ -5956,7 +6072,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLoan"></a>
 # **createVaultMarketLoan**
-> GetVaultMarketCreditResponse createVaultMarketLoan()
+> GetVaultMarketCreditResponse createVaultMarketLoan().execute();
 
 Borrow against stored vault units: they are pledged (no listing, lending or withdrawal) and the market pool lends &#x60;amountCents&#x60; into your custodian account. Needs a verified ID.
 
@@ -5981,7 +6097,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketLoan();
+      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketLoan()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLoan");
@@ -6023,7 +6140,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketLoanRecall"></a>
 # **createVaultMarketLoanRecall**
-> CreateVaultMarketLoanRecallResponse createVaultMarketLoanRecall(id)
+> CreateVaultMarketLoanRecallResponse createVaultMarketLoanRecall(id).execute();
 
 Recall a lent unit: the short has 3 days to return one. Returns &#x60;{ recallDueAt }&#x60;.
 
@@ -6049,7 +6166,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketLoanRecallResponse result = apiInstance.createVaultMarketLoanRecall(id);
+      CreateVaultMarketLoanRecallResponse result = apiInstance.createVaultMarketLoanRecall(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLoanRecall");
@@ -6094,7 +6212,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLoanUnit"></a>
 # **createVaultMarketLoanUnit**
-> GetVaultMarketCreditResponse createVaultMarketLoanUnit(id)
+> GetVaultMarketCreditResponse createVaultMarketLoanUnit(id).execute();
 
 Pledge more stored units to a loan (answers a loan call, or makes room).
 
@@ -6120,7 +6238,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketLoanUnit(id);
+      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketLoanUnit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLoanUnit");
@@ -6165,7 +6284,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLoanUnitRelease"></a>
 # **createVaultMarketLoanUnitRelease**
-> GetVaultMarketCreditResponse createVaultMarketLoanUnitRelease(id, vaultItemId)
+> GetVaultMarketCreditResponse createVaultMarketLoanUnitRelease(id, vaultItemId).execute();
 
 Free one pledged unit, if what is owed still fits inside the other units&#39; limit.
 
@@ -6192,7 +6311,8 @@ public class Example {
     String id = "id_example"; // String | 
     String vaultItemId = "vaultItemId_example"; // String | 
     try {
-      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketLoanUnitRelease(id, vaultItemId);
+      GetVaultMarketCreditResponse result = apiInstance.createVaultMarketLoanUnitRelease(id, vaultItemId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLoanUnitRelease");
@@ -6238,7 +6358,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLoanUnitSell"></a>
 # **createVaultMarketLoanUnitSell**
-> CreateVaultMarketLoanUnitSellResponse createVaultMarketLoanUnitSell(id, vaultItemId)
+> CreateVaultMarketLoanUnitSellResponse createVaultMarketLoanUnitSell(id, vaultItemId).execute();
 
 Sell a pledged unit to repay its loan: it is listed at &#x60;priceCents&#x60; (at least the sale floor) and stays pledged until it sells; the proceeds repay the loan first and the rest is yours. Calling it again re-prices it.
 
@@ -6265,7 +6385,8 @@ public class Example {
     String id = "id_example"; // String | 
     String vaultItemId = "vaultItemId_example"; // String | 
     try {
-      CreateVaultMarketLoanUnitSellResponse result = apiInstance.createVaultMarketLoanUnitSell(id, vaultItemId);
+      CreateVaultMarketLoanUnitSellResponse result = apiInstance.createVaultMarketLoanUnitSell(id, vaultItemId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLoanUnitSell");
@@ -6311,7 +6432,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketLocate"></a>
 # **createVaultMarketLocate**
-> ListVaultMarketLocateMineItem createVaultMarketLocate()
+> ListVaultMarketLocateMineItem createVaultMarketLocate().execute();
 
 Hold up to &#x60;qty&#x60; lendable units of &#x60;bookKey&#x60; for 15 minutes so a short can open against them (&#x60;termDays&#x60; 30/90 for a term loan). Needs lending (VAULT_LENDING_TERMS_VERSION) and the ID check. Returns the locate with how many units it holds.
 
@@ -6336,7 +6457,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketLocateMineItem result = apiInstance.createVaultMarketLocate();
+      ListVaultMarketLocateMineItem result = apiInstance.createVaultMarketLocate()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLocate");
@@ -6378,7 +6500,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketLong"></a>
 # **createVaultMarketLong**
-> CreateVaultMarketLongResponse createVaultMarketLong()
+> CreateVaultMarketLongResponse createVaultMarketLong().execute();
 
 Buy &#x60;units&#x60; units (default 1; at most 25/10/3/1 by liquidity tier A/B/C/D) into your vault with leverage (up to 2x) from the market staking pool, paying up to &#x60;maxCents&#x60; each. A partial fill opens with the units bought and the rest is cancelled. Returns &#x60;{ positionId, matched, units }&#x60;.
 
@@ -6403,7 +6525,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketLongResponse result = apiInstance.createVaultMarketLong();
+      CreateVaultMarketLongResponse result = apiInstance.createVaultMarketLong()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketLong");
@@ -6445,7 +6568,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketMidpoint"></a>
 # **createVaultMarketMidpoint**
-> ListVaultMarketMidpointItem createVaultMarketMidpoint()
+> ListVaultMarketMidpointItem createVaultMarketMidpoint().execute();
 
 A hidden block order that trades only at the firm-book midpoint, with another midpoint order of at least your minimum size.
 
@@ -6470,7 +6593,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketMidpointItem result = apiInstance.createVaultMarketMidpoint();
+      ListVaultMarketMidpointItem result = apiInstance.createVaultMarketMidpoint()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketMidpoint");
@@ -6512,7 +6636,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketMidpointCancel"></a>
 # **createVaultMarketMidpointCancel**
-> ListVaultMarketMidpointItem createVaultMarketMidpointCancel(id)
+> ListVaultMarketMidpointItem createVaultMarketMidpointCancel(id).execute();
 
 Cancel a midpoint order.
 
@@ -6538,7 +6662,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketMidpointItem result = apiInstance.createVaultMarketMidpointCancel(id);
+      ListVaultMarketMidpointItem result = apiInstance.createVaultMarketMidpointCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketMidpointCancel");
@@ -6583,7 +6708,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketMmDmm"></a>
 # **createVaultMarketMmDmm**
-> CreateVaultMarketMmLpResponse createVaultMarketMmDmm()
+> CreateVaultMarketMmLpResponse createVaultMarketMmDmm().execute();
 
 Apply to be the designated market maker on a tier B or C key. Ops approves; one per key.
 
@@ -6608,7 +6733,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketMmLpResponse result = apiInstance.createVaultMarketMmDmm();
+      CreateVaultMarketMmLpResponse result = apiInstance.createVaultMarketMmDmm()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketMmDmm");
@@ -6650,7 +6776,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketMmLeave"></a>
 # **createVaultMarketMmLeave**
-> CreateVaultMarketMmLpResponse createVaultMarketMmLeave(id)
+> CreateVaultMarketMmLpResponse createVaultMarketMmLeave(id).execute();
 
 Leave a market-maker programme.
 
@@ -6676,7 +6802,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketMmLpResponse result = apiInstance.createVaultMarketMmLeave(id);
+      CreateVaultMarketMmLpResponse result = apiInstance.createVaultMarketMmLeave(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketMmLeave");
@@ -6721,7 +6848,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketMmLp"></a>
 # **createVaultMarketMmLp**
-> CreateVaultMarketMmLpResponse createVaultMarketMmLp()
+> CreateVaultMarketMmLpResponse createVaultMarketMmLp().execute();
 
 Join a key as a Registered Liquidity Provider (ID needed). Meeting coverage earns the LP rates.
 
@@ -6746,7 +6873,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketMmLpResponse result = apiInstance.createVaultMarketMmLp();
+      CreateVaultMarketMmLpResponse result = apiInstance.createVaultMarketMmLp()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketMmLp");
@@ -6788,7 +6916,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketMmMassCancel"></a>
 # **createVaultMarketMmMassCancel**
-> CreateVaultMarketMmMassCancelResponse createVaultMarketMmMassCancel()
+> CreateVaultMarketMmMassCancelResponse createVaultMarketMmMassCancel().execute();
 
 Cancel every open order (one key, or only quotes) and every resting leg in one statement: nothing fills between the first cancel and the last.
 
@@ -6813,7 +6941,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketMmMassCancelResponse result = apiInstance.createVaultMarketMmMassCancel();
+      CreateVaultMarketMmMassCancelResponse result = apiInstance.createVaultMarketMmMassCancel()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketMmMassCancel");
@@ -6855,7 +6984,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketMmMmpReset"></a>
 # **createVaultMarketMmMmpReset**
-> GetVaultMarketMmMmpResponse createVaultMarketMmMmpReset()
+> GetVaultMarketMmMmpResponse createVaultMarketMmMmpReset().execute();
 
 End a market-maker protection freeze early.
 
@@ -6880,7 +7009,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketMmMmpResponse result = apiInstance.createVaultMarketMmMmpReset();
+      GetVaultMarketMmMmpResponse result = apiInstance.createVaultMarketMmMmpReset()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketMmMmpReset");
@@ -6922,7 +7052,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOpeningWaitlist"></a>
 # **createVaultMarketOpeningWaitlist**
-> CreateVaultMarketOpeningWaitlistResponse createVaultMarketOpeningWaitlist(slug)
+> CreateVaultMarketOpeningWaitlistResponse createVaultMarketOpeningWaitlist(slug).execute();
 
 Join a key&#39;s waitlist, optionally with a friend&#39;s invite code (&#x60;ref&#x60;). Inviting moves you up the queue; nobody is paid. Returns your place and your own code.
 
@@ -6948,7 +7078,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      CreateVaultMarketOpeningWaitlistResponse result = apiInstance.createVaultMarketOpeningWaitlist(slug);
+      CreateVaultMarketOpeningWaitlistResponse result = apiInstance.createVaultMarketOpeningWaitlist(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOpeningWaitlist");
@@ -6993,7 +7124,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionCombo"></a>
 # **createVaultMarketOptionCombo**
-> CreateVaultMarketOptionComboResponse createVaultMarketOptionCombo()
+> CreateVaultMarketOptionComboResponse createVaultMarketOptionCombo(createVaultMarketOptionComboRequest).execute();
 
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
 
@@ -7017,8 +7148,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketOptionComboRequest createVaultMarketOptionComboRequest = new CreateVaultMarketOptionComboRequest(); // CreateVaultMarketOptionComboRequest | 
     try {
-      CreateVaultMarketOptionComboResponse result = apiInstance.createVaultMarketOptionCombo();
+      CreateVaultMarketOptionComboResponse result = apiInstance.createVaultMarketOptionCombo(createVaultMarketOptionComboRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionCombo");
@@ -7032,7 +7165,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionComboRequest** | **CreateVaultMarketOptionComboRequest**|  |
 
 ### Return type
 
@@ -7044,7 +7180,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7060,7 +7196,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionComboCancel"></a>
 # **createVaultMarketOptionComboCancel**
-> ListVaultMarketOptionCombosItem createVaultMarketOptionComboCancel(id)
+> ListVaultMarketOptionCombosItem createVaultMarketOptionComboCancel(id).execute();
 
 Cancel a working strategy.
 
@@ -7086,7 +7222,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketOptionCombosItem result = apiInstance.createVaultMarketOptionComboCancel(id);
+      ListVaultMarketOptionCombosItem result = apiInstance.createVaultMarketOptionComboCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionComboCancel");
@@ -7131,7 +7268,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionComboRfq"></a>
 # **createVaultMarketOptionComboRfq**
-> CreateVaultMarketOptionComboRfqResponse createVaultMarketOptionComboRfq()
+> CreateVaultMarketOptionComboRfqResponse createVaultMarketOptionComboRfq().execute();
 
 Ask makers for a firm net price on a whole strategy (legs, quantity, an optional limit that is never shown). Crossly venue only.
 
@@ -7156,7 +7293,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketOptionComboRfqResponse result = apiInstance.createVaultMarketOptionComboRfq();
+      CreateVaultMarketOptionComboRfqResponse result = apiInstance.createVaultMarketOptionComboRfq()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionComboRfq");
@@ -7198,7 +7336,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionComboRfqAccept"></a>
 # **createVaultMarketOptionComboRfqAccept**
-> CreateVaultMarketOptionComboRfqAcceptResponse createVaultMarketOptionComboRfqAccept(id)
+> CreateVaultMarketOptionComboRfqAcceptResponse createVaultMarketOptionComboRfqAccept(id).execute();
 
 Take a live, firm answer: both strategies go through the normal path (margin, pre-trade risk), every leg at once.
 
@@ -7224,7 +7362,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketOptionComboRfqAcceptResponse result = apiInstance.createVaultMarketOptionComboRfqAccept(id);
+      CreateVaultMarketOptionComboRfqAcceptResponse result = apiInstance.createVaultMarketOptionComboRfqAccept(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionComboRfqAccept");
@@ -7269,7 +7408,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionComboRfqCancel"></a>
 # **createVaultMarketOptionComboRfqCancel**
-> IdStatusResponse createVaultMarketOptionComboRfqCancel(id)
+> IdStatusResponse createVaultMarketOptionComboRfqCancel(id).execute();
 
 Cancel your open strategy quote request.
 
@@ -7295,7 +7434,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      IdStatusResponse result = apiInstance.createVaultMarketOptionComboRfqCancel(id);
+      IdStatusResponse result = apiInstance.createVaultMarketOptionComboRfqCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionComboRfqCancel");
@@ -7340,7 +7480,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionComboRfqRespond"></a>
 # **createVaultMarketOptionComboRfqRespond**
-> CreateVaultMarketOptionRfqRespondResponse createVaultMarketOptionComboRfqRespond(id)
+> CreateVaultMarketOptionRfqRespondResponse createVaultMarketOptionComboRfqRespond(id).execute();
 
 Answer a strategy quote request with a firm net price per unit in the canonical terms, good for 60 seconds; a new answer replaces your last.
 
@@ -7366,7 +7506,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketOptionRfqRespondResponse result = apiInstance.createVaultMarketOptionComboRfqRespond(id);
+      CreateVaultMarketOptionRfqRespondResponse result = apiInstance.createVaultMarketOptionComboRfqRespond(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionComboRfqRespond");
@@ -7411,7 +7552,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionComboRfqResponseWithdraw"></a>
 # **createVaultMarketOptionComboRfqResponseWithdraw**
-> IdStatusResponse createVaultMarketOptionComboRfqResponseWithdraw(id)
+> IdStatusResponse createVaultMarketOptionComboRfqResponseWithdraw(id).execute();
 
 Withdraw your live answer to a strategy quote request.
 
@@ -7437,7 +7578,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      IdStatusResponse result = apiInstance.createVaultMarketOptionComboRfqResponseWithdraw(id);
+      IdStatusResponse result = apiInstance.createVaultMarketOptionComboRfqResponseWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionComboRfqResponseWithdraw");
@@ -7482,7 +7624,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionCoveredCall"></a>
 # **createVaultMarketOptionCoveredCall**
-> CreateVaultMarketOptionCoveredCallResponse createVaultMarketOptionCoveredCall()
+> CreateVaultMarketOptionCoveredCallResponse createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest).execute();
 
 Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
 
@@ -7506,8 +7648,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketOptionCoveredCallRequest createVaultMarketOptionCoveredCallRequest = new CreateVaultMarketOptionCoveredCallRequest(); // CreateVaultMarketOptionCoveredCallRequest | 
     try {
-      CreateVaultMarketOptionCoveredCallResponse result = apiInstance.createVaultMarketOptionCoveredCall();
+      CreateVaultMarketOptionCoveredCallResponse result = apiInstance.createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionCoveredCall");
@@ -7521,7 +7665,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionCoveredCallRequest** | **CreateVaultMarketOptionCoveredCallRequest**|  |
 
 ### Return type
 
@@ -7533,7 +7680,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7549,7 +7696,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionCoveredCallRelease"></a>
 # **createVaultMarketOptionCoveredCallRelease**
-> CreateVaultMarketOptionCoveredCallReleaseResponse createVaultMarketOptionCoveredCallRelease(id)
+> CreateVaultMarketOptionCoveredCallReleaseResponse createVaultMarketOptionCoveredCallRelease(id).execute();
 
 Free a covered call&#39;s vault unit once the call it covers is closed (or covered by other units).
 
@@ -7575,7 +7722,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketOptionCoveredCallReleaseResponse result = apiInstance.createVaultMarketOptionCoveredCallRelease(id);
+      CreateVaultMarketOptionCoveredCallReleaseResponse result = apiInstance.createVaultMarketOptionCoveredCallRelease(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionCoveredCallRelease");
@@ -7620,7 +7768,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionMmHeartbeat"></a>
 # **createVaultMarketOptionMmHeartbeat**
-> CreateVaultMarketOptionMmHeartbeatResponse createVaultMarketOptionMmHeartbeat()
+> CreateVaultMarketOptionMmHeartbeatResponse createVaultMarketOptionMmHeartbeat().execute();
 
 Keep your option quotes alive (cancel-on-disconnect pulls them after 30 s without a heartbeat).
 
@@ -7645,7 +7793,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketOptionMmHeartbeatResponse result = apiInstance.createVaultMarketOptionMmHeartbeat();
+      CreateVaultMarketOptionMmHeartbeatResponse result = apiInstance.createVaultMarketOptionMmHeartbeat()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionMmHeartbeat");
@@ -7687,7 +7836,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionMmQuote"></a>
 # **createVaultMarketOptionMmQuote**
-> CreateVaultMarketOptionMmQuoteResponse createVaultMarketOptionMmQuote()
+> CreateVaultMarketOptionMmQuoteResponse createVaultMarketOptionMmQuote().execute();
 
 Set (replace) a two-sided quote on an option contract: &#x60;bid&#x60; and / or &#x60;ask&#x60; each { priceCents, quantity in contracts }, posted as post-only GTC orders on the Crossly venue. Market-maker protection counts their fills; a quote inside 20% of its mid earns liquidity rewards (CBX).
 
@@ -7712,7 +7861,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketOptionMmQuoteResponse result = apiInstance.createVaultMarketOptionMmQuote();
+      CreateVaultMarketOptionMmQuoteResponse result = apiInstance.createVaultMarketOptionMmQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionMmQuote");
@@ -7754,7 +7904,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionMmQuotePull"></a>
 # **createVaultMarketOptionMmQuotePull**
-> DeleteVaultMarketProQuoteResponse createVaultMarketOptionMmQuotePull()
+> DeleteVaultMarketProQuoteResponse createVaultMarketOptionMmQuotePull().execute();
 
 Pull your option quotes on one contract (&#x60;contractId&#x60;) or all of them.
 
@@ -7779,7 +7929,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      DeleteVaultMarketProQuoteResponse result = apiInstance.createVaultMarketOptionMmQuotePull();
+      DeleteVaultMarketProQuoteResponse result = apiInstance.createVaultMarketOptionMmQuotePull()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionMmQuotePull");
@@ -7821,7 +7972,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionOrder"></a>
 # **createVaultMarketOptionOrder**
-> CreateVaultMarketOptionOrderResponse createVaultMarketOptionOrder()
+> CreateVaultMarketOptionOrderResponse createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest).execute();
 
 Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
 
@@ -7845,8 +7996,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketOptionOrderRequest createVaultMarketOptionOrderRequest = new CreateVaultMarketOptionOrderRequest(); // CreateVaultMarketOptionOrderRequest | 
     try {
-      CreateVaultMarketOptionOrderResponse result = apiInstance.createVaultMarketOptionOrder();
+      CreateVaultMarketOptionOrderResponse result = apiInstance.createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionOrder");
@@ -7860,7 +8013,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionOrderRequest** | **CreateVaultMarketOptionOrderRequest**|  |
 
 ### Return type
 
@@ -7872,7 +8028,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7888,7 +8044,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionOrderCancel"></a>
 # **createVaultMarketOptionOrderCancel**
-> CreateVaultMarketOptionOrderCancelResponse createVaultMarketOptionOrderCancel(id)
+> CreateVaultMarketOptionOrderCancelResponse createVaultMarketOptionOrderCancel(id).execute();
 
 Cancel a working options order (on the partner venue it is cancelled there first). A liquidation order cannot be cancelled.
 
@@ -7914,7 +8070,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketOptionOrderCancelResponse result = apiInstance.createVaultMarketOptionOrderCancel(id);
+      CreateVaultMarketOptionOrderCancelResponse result = apiInstance.createVaultMarketOptionOrderCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionOrderCancel");
@@ -7959,7 +8116,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionPracticeCombo"></a>
 # **createVaultMarketOptionPracticeCombo**
-> CreateVaultMarketOptionPracticeComboResponse createVaultMarketOptionPracticeCombo()
+> CreateVaultMarketOptionPracticeComboResponse createVaultMarketOptionPracticeCombo().execute();
 
 A practice strategy (play money): the same ticket as a real one, filled at the practice maker&#39;s quotes when the net is inside the limit.
 
@@ -7984,7 +8141,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketOptionPracticeComboResponse result = apiInstance.createVaultMarketOptionPracticeCombo();
+      CreateVaultMarketOptionPracticeComboResponse result = apiInstance.createVaultMarketOptionPracticeCombo()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionPracticeCombo");
@@ -8026,7 +8184,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionPracticeOrder"></a>
 # **createVaultMarketOptionPracticeOrder**
-> CreateVaultMarketOptionPracticeOrderResponse createVaultMarketOptionPracticeOrder()
+> CreateVaultMarketOptionPracticeOrderResponse createVaultMarketOptionPracticeOrder().execute();
 
 Place a practice options order (the same ticket as a real one; fills against the practice maker at the reference vol). Play money only.
 
@@ -8051,7 +8209,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketOptionPracticeOrderResponse result = apiInstance.createVaultMarketOptionPracticeOrder();
+      CreateVaultMarketOptionPracticeOrderResponse result = apiInstance.createVaultMarketOptionPracticeOrder()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionPracticeOrder");
@@ -8093,7 +8252,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionPracticeOrderCancel"></a>
 # **createVaultMarketOptionPracticeOrderCancel**
-> ListVaultMarketOptionPracticeOrdersItem createVaultMarketOptionPracticeOrderCancel(id)
+> ListVaultMarketOptionPracticeOrdersItem createVaultMarketOptionPracticeOrderCancel(id).execute();
 
 Cancel a working practice options order.
 
@@ -8119,7 +8278,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketOptionPracticeOrdersItem result = apiInstance.createVaultMarketOptionPracticeOrderCancel(id);
+      ListVaultMarketOptionPracticeOrdersItem result = apiInstance.createVaultMarketOptionPracticeOrderCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionPracticeOrderCancel");
@@ -8164,7 +8324,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionPracticeReset"></a>
 # **createVaultMarketOptionPracticeReset**
-> GetVaultMarketOptionPracticeResponse createVaultMarketOptionPracticeReset()
+> GetVaultMarketOptionPracticeResponse createVaultMarketOptionPracticeReset().execute();
 
 Start the options practice account again with $10,000: positions and working orders are cleared.
 
@@ -8189,7 +8349,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionPracticeResponse result = apiInstance.createVaultMarketOptionPracticeReset();
+      GetVaultMarketOptionPracticeResponse result = apiInstance.createVaultMarketOptionPracticeReset()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionPracticeReset");
@@ -8231,7 +8392,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionQuote"></a>
 # **createVaultMarketOptionQuote**
-> CreateVaultMarketOptionQuoteResponse createVaultMarketOptionQuote()
+> CreateVaultMarketOptionQuoteResponse createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest).execute();
 
 Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
 
@@ -8255,8 +8416,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketOptionQuoteRequest createVaultMarketOptionQuoteRequest = new CreateVaultMarketOptionQuoteRequest(); // CreateVaultMarketOptionQuoteRequest | 
     try {
-      CreateVaultMarketOptionQuoteResponse result = apiInstance.createVaultMarketOptionQuote();
+      CreateVaultMarketOptionQuoteResponse result = apiInstance.createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionQuote");
@@ -8270,7 +8433,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionQuoteRequest** | **CreateVaultMarketOptionQuoteRequest**|  |
 
 ### Return type
 
@@ -8282,7 +8448,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -8298,7 +8464,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionRfq"></a>
 # **createVaultMarketOptionRfq**
-> CreateVaultMarketRfqResponse createVaultMarketOptionRfq()
+> CreateVaultMarketRfqResponse createVaultMarketOptionRfq().execute();
 
 Ask for a quote on an option contract: &#x60;side&#x60;, &#x60;quantity&#x60; in contracts, an optional &#x60;limitCents&#x60; (never shown). Makers quoting the series, the underlying&#39;s DMM and LPs and approved dealers are told anonymously; answers are firm for 60 s.
 
@@ -8323,7 +8489,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketRfqResponse result = apiInstance.createVaultMarketOptionRfq();
+      CreateVaultMarketRfqResponse result = apiInstance.createVaultMarketOptionRfq()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionRfq");
@@ -8365,7 +8532,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionRfqAccept"></a>
 # **createVaultMarketOptionRfqAccept**
-> CreateVaultMarketOptionRfqAcceptResponse createVaultMarketOptionRfqAccept(id)
+> CreateVaultMarketOptionRfqAcceptResponse createVaultMarketOptionRfqAccept(id).execute();
 
 Take a live answer (&#x60;responseId&#x60;) to your option quote request: it trades through the options book at that price or better, with margin and self-trade prevention.
 
@@ -8391,7 +8558,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketOptionRfqAcceptResponse result = apiInstance.createVaultMarketOptionRfqAccept(id);
+      CreateVaultMarketOptionRfqAcceptResponse result = apiInstance.createVaultMarketOptionRfqAccept(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionRfqAccept");
@@ -8436,7 +8604,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionRfqCancel"></a>
 # **createVaultMarketOptionRfqCancel**
-> IdStatusResponse createVaultMarketOptionRfqCancel(id)
+> IdStatusResponse createVaultMarketOptionRfqCancel(id).execute();
 
 Cancel your open option quote request.
 
@@ -8462,7 +8630,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      IdStatusResponse result = apiInstance.createVaultMarketOptionRfqCancel(id);
+      IdStatusResponse result = apiInstance.createVaultMarketOptionRfqCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionRfqCancel");
@@ -8507,7 +8676,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionRfqRespond"></a>
 # **createVaultMarketOptionRfqRespond**
-> CreateVaultMarketOptionRfqRespondResponse createVaultMarketOptionRfqRespond(id)
+> CreateVaultMarketOptionRfqRespondResponse createVaultMarketOptionRfqRespond(id).execute();
 
 Answer an option quote request with a firm price per contract for its full size (good for 60 s; a new answer replaces your last).
 
@@ -8533,7 +8702,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketOptionRfqRespondResponse result = apiInstance.createVaultMarketOptionRfqRespond(id);
+      CreateVaultMarketOptionRfqRespondResponse result = apiInstance.createVaultMarketOptionRfqRespond(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionRfqRespond");
@@ -8578,7 +8748,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionRfqResponseWithdraw"></a>
 # **createVaultMarketOptionRfqResponseWithdraw**
-> IdStatusResponse createVaultMarketOptionRfqResponseWithdraw(id)
+> IdStatusResponse createVaultMarketOptionRfqResponseWithdraw(id).execute();
 
 Withdraw your live answer to an option quote request.
 
@@ -8604,7 +8774,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      IdStatusResponse result = apiInstance.createVaultMarketOptionRfqResponseWithdraw(id);
+      IdStatusResponse result = apiInstance.createVaultMarketOptionRfqResponseWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionRfqResponseWithdraw");
@@ -8649,7 +8820,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketOptionRoll"></a>
 # **createVaultMarketOptionRoll**
-> CreateVaultMarketOptionRollResponse createVaultMarketOptionRoll()
+> CreateVaultMarketOptionRollResponse createVaultMarketOptionRoll(createVaultMarketOptionRollRequest).execute();
 
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
 
@@ -8673,8 +8844,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketOptionRollRequest createVaultMarketOptionRollRequest = new CreateVaultMarketOptionRollRequest(); // CreateVaultMarketOptionRollRequest | 
     try {
-      CreateVaultMarketOptionRollResponse result = apiInstance.createVaultMarketOptionRoll();
+      CreateVaultMarketOptionRollResponse result = apiInstance.createVaultMarketOptionRoll(createVaultMarketOptionRollRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionRoll");
@@ -8688,7 +8861,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionRollRequest** | **CreateVaultMarketOptionRollRequest**|  |
 
 ### Return type
 
@@ -8700,7 +8876,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -8716,7 +8892,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketOptionStrategyPreview"></a>
 # **createVaultMarketOptionStrategyPreview**
-> CreateVaultMarketOptionStrategyPreviewResponse createVaultMarketOptionStrategyPreview()
+> CreateVaultMarketOptionStrategyPreviewResponse createVaultMarketOptionStrategyPreview().execute();
 
 Preview a strategy before placing it: by template (underlying, kind, direction, strikes, expiries) or by legs. Returns each leg at its bid / ask, the net per unit (+ debit, - credit), the payoff at the first expiry, max profit and max loss (null &#x3D; unbounded), breakevens, net Greeks, and the scenario margin of the whole strategy next to its legs margined one by one.
 
@@ -8741,7 +8917,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketOptionStrategyPreviewResponse result = apiInstance.createVaultMarketOptionStrategyPreview();
+      CreateVaultMarketOptionStrategyPreviewResponse result = apiInstance.createVaultMarketOptionStrategyPreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketOptionStrategyPreview");
@@ -8783,7 +8960,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketP2pLoanCall"></a>
 # **createVaultMarketP2pLoanCall**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanCall(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanCall(id).execute();
 
 Lender: call the loan (once it is a day old). A refinancing auction runs for about 30 hours, the rate a new lender gets climbing to the ceiling; repaid or refinanced, you are paid in full; neither by the end, the unit moves to your vault.
 
@@ -8809,7 +8986,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanCall(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanCall(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pLoanCall");
@@ -8854,7 +9032,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketP2pLoanCancelCall"></a>
 # **createVaultMarketP2pLoanCancelCall**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanCancelCall(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanCancelCall(id).execute();
 
 Lender: take back your call before any other lender has taken the loan over. The refinancing auction stops and the loan carries on as before on its terms.
 
@@ -8880,7 +9058,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanCancelCall(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanCancelCall(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pLoanCancelCall");
@@ -8925,7 +9104,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketP2pLoanRefiAuction"></a>
 # **createVaultMarketP2pLoanRefiAuction**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuction(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuction(id).createVaultMarketP2pLoanRefiAuctionRequest(createVaultMarketP2pLoanRefiAuctionRequest).execute();
 
 Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
 
@@ -8950,8 +9129,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketP2pLoanRefiAuctionRequest createVaultMarketP2pLoanRefiAuctionRequest = new CreateVaultMarketP2pLoanRefiAuctionRequest(); // CreateVaultMarketP2pLoanRefiAuctionRequest | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRefiAuction(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRefiAuction(id)
+            .createVaultMarketP2pLoanRefiAuctionRequest(createVaultMarketP2pLoanRefiAuctionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pLoanRefiAuction");
@@ -8969,6 +9151,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketP2pLoanRefiAuctionRequest** | **CreateVaultMarketP2pLoanRefiAuctionRequest**|  | [optional]
 
 ### Return type
 
@@ -8980,7 +9163,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -8996,7 +9179,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketP2pLoanRefiAuctionCancel"></a>
 # **createVaultMarketP2pLoanRefiAuctionCancel**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuctionCancel(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuctionCancel(id).execute();
 
 Borrower: stop looking for a cheaper lender before anyone has taken the loan over. The loan carries on unchanged.
 
@@ -9022,7 +9205,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRefiAuctionCancel(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRefiAuctionCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pLoanRefiAuctionCancel");
@@ -9067,7 +9251,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketP2pLoanRefinance"></a>
 # **createVaultMarketP2pLoanRefinance**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefinance(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefinance(id).createVaultMarketP2pLoanRefinanceRequest(createVaultMarketP2pLoanRefinanceRequest).execute();
 
 Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -9092,8 +9276,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketP2pLoanRefinanceRequest createVaultMarketP2pLoanRefinanceRequest = new CreateVaultMarketP2pLoanRefinanceRequest(); // CreateVaultMarketP2pLoanRefinanceRequest | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRefinance(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRefinance(id)
+            .createVaultMarketP2pLoanRefinanceRequest(createVaultMarketP2pLoanRefinanceRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pLoanRefinance");
@@ -9111,6 +9298,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketP2pLoanRefinanceRequest** | **CreateVaultMarketP2pLoanRefinanceRequest**|  | [optional]
 
 ### Return type
 
@@ -9122,7 +9310,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -9138,7 +9326,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketP2pLoanRepay"></a>
 # **createVaultMarketP2pLoanRepay**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRepay(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRepay(id).createVaultMarketP2pLoanRepayRequest(createVaultMarketP2pLoanRepayRequest).execute();
 
 Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -9163,8 +9351,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketP2pLoanRepayRequest createVaultMarketP2pLoanRepayRequest = new CreateVaultMarketP2pLoanRepayRequest(); // CreateVaultMarketP2pLoanRepayRequest | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRepay(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pLoanRepay(id)
+            .createVaultMarketP2pLoanRepayRequest(createVaultMarketP2pLoanRepayRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pLoanRepay");
@@ -9182,6 +9373,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketP2pLoanRepayRequest** | **CreateVaultMarketP2pLoanRepayRequest**|  | [optional]
 
 ### Return type
 
@@ -9193,7 +9385,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -9209,7 +9401,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketP2pOffer"></a>
 # **createVaultMarketP2pOffer**
-> ListVaultMarketP2pOffersItem createVaultMarketP2pOffer()
+> ListVaultMarketP2pOffersItem createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest).execute();
 
 Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
 
@@ -9233,8 +9425,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketP2pOfferRequest createVaultMarketP2pOfferRequest = new CreateVaultMarketP2pOfferRequest(); // CreateVaultMarketP2pOfferRequest | 
     try {
-      ListVaultMarketP2pOffersItem result = apiInstance.createVaultMarketP2pOffer();
+      ListVaultMarketP2pOffersItem result = apiInstance.createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pOffer");
@@ -9248,7 +9442,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketP2pOfferRequest** | **CreateVaultMarketP2pOfferRequest**|  |
 
 ### Return type
 
@@ -9260,7 +9457,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -9276,7 +9473,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketP2pOfferCancel"></a>
 # **createVaultMarketP2pOfferCancel**
-> ListVaultMarketP2pOffersItem createVaultMarketP2pOfferCancel(id)
+> ListVaultMarketP2pOffersItem createVaultMarketP2pOfferCancel(id).execute();
 
 Withdraw one of your open offers. Loans already taken from it carry on.
 
@@ -9302,7 +9499,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketP2pOffersItem result = apiInstance.createVaultMarketP2pOfferCancel(id);
+      ListVaultMarketP2pOffersItem result = apiInstance.createVaultMarketP2pOfferCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pOfferCancel");
@@ -9347,7 +9545,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketP2pOfferTake"></a>
 # **createVaultMarketP2pOfferTake**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pOfferTake(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pOfferTake(id, createVaultMarketP2pOfferTakeRequest).execute();
 
 Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -9372,8 +9570,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketP2pOfferTakeRequest createVaultMarketP2pOfferTakeRequest = new CreateVaultMarketP2pOfferTakeRequest(); // CreateVaultMarketP2pOfferTakeRequest | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pOfferTake(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.createVaultMarketP2pOfferTake(id, createVaultMarketP2pOfferTakeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketP2pOfferTake");
@@ -9391,6 +9591,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketP2pOfferTakeRequest** | **CreateVaultMarketP2pOfferTakeRequest**|  |
 
 ### Return type
 
@@ -9402,7 +9603,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -9418,7 +9619,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPaperMissionMarkCheck"></a>
 # **createVaultMarketPaperMissionMarkCheck**
-> CreateVaultMarketPaperMissionMarkCheckResponse createVaultMarketPaperMissionMarkCheck()
+> CreateVaultMarketPaperMissionMarkCheckResponse createVaultMarketPaperMissionMarkCheck().execute();
 
 Answer the \&quot;Read the mark\&quot; mission: the quality letter (A, B or C) you read on a market page, checked against the stored mark. One answer per market, 10 a day. Returns &#x60;{ bookKey, answer, correct, quality, mission, next }&#x60;.
 
@@ -9443,7 +9644,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPaperMissionMarkCheckResponse result = apiInstance.createVaultMarketPaperMissionMarkCheck();
+      CreateVaultMarketPaperMissionMarkCheckResponse result = apiInstance.createVaultMarketPaperMissionMarkCheck()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPaperMissionMarkCheck");
@@ -9485,7 +9687,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPaperOrder"></a>
 # **createVaultMarketPaperOrder**
-> CreateVaultMarketPaperOrderResponse createVaultMarketPaperOrder()
+> CreateVaultMarketPaperOrderResponse createVaultMarketPaperOrder().execute();
 
 Place a paper order (play money only). It takes visible real liquidity now at book prices with the taker fee simulated; a GTC limit rests the rest with a queue-position estimate, filled later as the real tape reaches it. Sells only paper units you hold (no paper shorts). Never touches the real book. Returns &#x60;{ order, fills }&#x60;.
 
@@ -9510,7 +9712,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPaperOrderResponse result = apiInstance.createVaultMarketPaperOrder();
+      CreateVaultMarketPaperOrderResponse result = apiInstance.createVaultMarketPaperOrder()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPaperOrder");
@@ -9552,7 +9755,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPaperOrderCancel"></a>
 # **createVaultMarketPaperOrderCancel**
-> CreateVaultMarketPaperOrderCancelResponse createVaultMarketPaperOrderCancel(id)
+> CreateVaultMarketPaperOrderCancelResponse createVaultMarketPaperOrderCancel(id).execute();
 
 Cancel a working paper order: the play cash or paper units it held come back. Returns &#x60;{ order }&#x60;.
 
@@ -9578,7 +9781,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPaperOrderCancelResponse result = apiInstance.createVaultMarketPaperOrderCancel(id);
+      CreateVaultMarketPaperOrderCancelResponse result = apiInstance.createVaultMarketPaperOrderCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPaperOrderCancel");
@@ -9623,7 +9827,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPaperReset"></a>
 # **createVaultMarketPaperReset**
-> CreateVaultMarketPaperResetResponse createVaultMarketPaperReset()
+> CreateVaultMarketPaperResetResponse createVaultMarketPaperReset().execute();
 
 Reset your paper account to $10,000 of play money: working paper orders are cancelled, paper positions cleared, and your leaderboard week starts again. Once a day.
 
@@ -9648,7 +9852,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPaperResetResponse result = apiInstance.createVaultMarketPaperReset();
+      CreateVaultMarketPaperResetResponse result = apiInstance.createVaultMarketPaperReset()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPaperReset");
@@ -9690,7 +9895,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPartnerApply"></a>
 # **createVaultMarketPartnerApply**
-> CreateVaultMarketPartnerApplyResponse createVaultMarketPartnerApply()
+> CreateVaultMarketPartnerApplyResponse createVaultMarketPartnerApply().execute();
 
 Apply as a Vault Drop-off Partner (a card shop that takes walk-ins for the vault). Needs the one-time ID check; ops approve.
 
@@ -9715,7 +9920,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPartnerApplyResponse result = apiInstance.createVaultMarketPartnerApply();
+      CreateVaultMarketPartnerApplyResponse result = apiInstance.createVaultMarketPartnerApply()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPartnerApply");
@@ -9757,7 +9963,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPartnerBatch"></a>
 # **createVaultMarketPartnerBatch**
-> CreateVaultMarketPartnerBatchResponse createVaultMarketPartnerBatch()
+> CreateVaultMarketPartnerBatchResponse createVaultMarketPartnerBatch().execute();
 
 An approved partner sends walk-ins in under its code: each item (catalogue variant, condition, grade, photos) becomes an inbound vault unit; the box gets one prepaid label. The partner earns a capped share of Crossly&#39;s fee on each unit&#39;s first sale.
 
@@ -9782,7 +9988,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPartnerBatchResponse result = apiInstance.createVaultMarketPartnerBatch();
+      CreateVaultMarketPartnerBatchResponse result = apiInstance.createVaultMarketPartnerBatch()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPartnerBatch");
@@ -9824,7 +10031,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPoolStake"></a>
 # **createVaultMarketPoolStake**
-> CreateVaultMarketPoolStakeResponse createVaultMarketPoolStake()
+> CreateVaultMarketPoolStakeResponse createVaultMarketPoolStake().execute();
 
 Stake CBX you hold at the custodian into the market pool (base units, as a string). Returns &#x60;{ stakeId, shares }&#x60;.
 
@@ -9849,7 +10056,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPoolStakeResponse result = apiInstance.createVaultMarketPoolStake();
+      CreateVaultMarketPoolStakeResponse result = apiInstance.createVaultMarketPoolStake()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPoolStake");
@@ -9891,7 +10099,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPoolStakeUnstake"></a>
 # **createVaultMarketPoolStakeUnstake**
-> CreateVaultMarketPoolStakeUnstakeResponse createVaultMarketPoolStakeUnstake(id)
+> CreateVaultMarketPoolStakeUnstakeResponse createVaultMarketPoolStakeUnstake(id).execute();
 
 Unstake: paid out after the 7-day cooldown. Returns &#x60;{ cooldownUntil }&#x60;.
 
@@ -9917,7 +10125,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPoolStakeUnstakeResponse result = apiInstance.createVaultMarketPoolStakeUnstake(id);
+      CreateVaultMarketPoolStakeUnstakeResponse result = apiInstance.createVaultMarketPoolStakeUnstake(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPoolStakeUnstake");
@@ -9962,7 +10171,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPortfolioMarginEnroll"></a>
 # **createVaultMarketPortfolioMarginEnroll**
-> CreateVaultMarketPortfolioMarginEnrollResponse createVaultMarketPortfolioMarginEnroll()
+> CreateVaultMarketPortfolioMarginEnrollResponse createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest).execute();
 
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
 
@@ -9986,8 +10195,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketPortfolioMarginLeaveRequest createVaultMarketPortfolioMarginLeaveRequest = new CreateVaultMarketPortfolioMarginLeaveRequest(); // CreateVaultMarketPortfolioMarginLeaveRequest | 
     try {
-      CreateVaultMarketPortfolioMarginEnrollResponse result = apiInstance.createVaultMarketPortfolioMarginEnroll();
+      CreateVaultMarketPortfolioMarginEnrollResponse result = apiInstance.createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPortfolioMarginEnroll");
@@ -10001,7 +10212,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -10013,7 +10227,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -10029,7 +10243,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPortfolioMarginLeave"></a>
 # **createVaultMarketPortfolioMarginLeave**
-> CreateVaultMarketPortfolioMarginLeaveResponse createVaultMarketPortfolioMarginLeave()
+> CreateVaultMarketPortfolioMarginLeaveResponse createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest).execute();
 
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
 
@@ -10053,8 +10267,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketPortfolioMarginLeaveRequest createVaultMarketPortfolioMarginLeaveRequest = new CreateVaultMarketPortfolioMarginLeaveRequest(); // CreateVaultMarketPortfolioMarginLeaveRequest | 
     try {
-      CreateVaultMarketPortfolioMarginLeaveResponse result = apiInstance.createVaultMarketPortfolioMarginLeave();
+      CreateVaultMarketPortfolioMarginLeaveResponse result = apiInstance.createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPortfolioMarginLeave");
@@ -10068,7 +10284,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -10080,7 +10299,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -10096,7 +10315,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPortfolioMarginWhatIf"></a>
 # **createVaultMarketPortfolioMarginWhatIf**
-> CreateVaultMarketPortfolioMarginWhatIfResponse createVaultMarketPortfolioMarginWhatIf()
+> CreateVaultMarketPortfolioMarginWhatIfResponse createVaultMarketPortfolioMarginWhatIf().execute();
 
 The portfolio margin requirement of a firm sub-account before and after a trade (&#x60;bookKey&#x60;, &#x60;side&#x60; buy or sell, &#x60;units&#x60;), at the Crossly mark with fees left out. Changes nothing.
 
@@ -10121,7 +10340,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPortfolioMarginWhatIfResponse result = apiInstance.createVaultMarketPortfolioMarginWhatIf();
+      CreateVaultMarketPortfolioMarginWhatIfResponse result = apiInstance.createVaultMarketPortfolioMarginWhatIf()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPortfolioMarginWhatIf");
@@ -10163,7 +10383,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPositionCancel"></a>
 # **createVaultMarketPositionCancel**
-> OkResponse createVaultMarketPositionCancel(id)
+> OkResponse createVaultMarketPositionCancel(id).execute();
 
 Cancel the working order: an unfilled opening order cancels the position; an unfilled cover or close leaves it open. Returns &#x60;{ ok }&#x60;.
 
@@ -10189,7 +10409,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.createVaultMarketPositionCancel(id);
+      OkResponse result = apiInstance.createVaultMarketPositionCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPositionCancel");
@@ -10234,7 +10455,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPositionClose"></a>
 # **createVaultMarketPositionClose**
-> CreateVaultMarketPositionCloseResponse createVaultMarketPositionClose(id)
+> CreateVaultMarketPositionCloseResponse createVaultMarketPositionClose(id).execute();
 
 Close a leveraged long: all its units, or &#x60;units&#x60; of them, each sold for at least &#x60;minCents&#x60;; each sale repays the pool first.
 
@@ -10260,7 +10481,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPositionCloseResponse result = apiInstance.createVaultMarketPositionClose(id);
+      CreateVaultMarketPositionCloseResponse result = apiInstance.createVaultMarketPositionClose(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPositionClose");
@@ -10305,7 +10527,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPositionCollateral"></a>
 # **createVaultMarketPositionCollateral**
-> CreateVaultMarketPositionCollateralResponse createVaultMarketPositionCollateral(id)
+> CreateVaultMarketPositionCollateralResponse createVaultMarketPositionCollateral(id).execute();
 
 Answer a margin call: a short posts more collateral (USD, or CBX at half value); a leveraged long pays down its pool loan. Returns the position.
 
@@ -10331,7 +10553,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPositionCollateralResponse result = apiInstance.createVaultMarketPositionCollateral(id);
+      CreateVaultMarketPositionCollateralResponse result = apiInstance.createVaultMarketPositionCollateral(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPositionCollateral");
@@ -10376,7 +10599,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPositionCover"></a>
 # **createVaultMarketPositionCover**
-> CreateVaultMarketPositionCloseResponse createVaultMarketPositionCover(id)
+> CreateVaultMarketPositionCloseResponse createVaultMarketPositionCover(id).execute();
 
 Cover a short: all its units, or &#x60;units&#x60; of them, each buying any unit of the key into the vault for up to &#x60;maxCents&#x60;; each goes back to its lender.
 
@@ -10402,7 +10625,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPositionCloseResponse result = apiInstance.createVaultMarketPositionCover(id);
+      CreateVaultMarketPositionCloseResponse result = apiInstance.createVaultMarketPositionCover(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPositionCover");
@@ -10447,7 +10671,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionAccount"></a>
 # **createVaultMarketPredictionAccount**
-> CreateVaultMarketPredictionAccountResponse createVaultMarketPredictionAccount()
+> CreateVaultMarketPredictionAccountResponse createVaultMarketPredictionAccount().execute();
 
 Open your account at the live prediction venue (the partner DCM, or your own segregated account at the settlement bank). Returns &#x60;{ venue, status, opened }&#x60;.
 
@@ -10472,7 +10696,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionAccountResponse result = apiInstance.createVaultMarketPredictionAccount();
+      CreateVaultMarketPredictionAccountResponse result = apiInstance.createVaultMarketPredictionAccount()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionAccount");
@@ -10514,7 +10739,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionAlert"></a>
 # **createVaultMarketPredictionAlert**
-> CreateVaultMarketPredictionAlertResponse createVaultMarketPredictionAlert()
+> CreateVaultMarketPredictionAlertResponse createVaultMarketPredictionAlert().execute();
 
 Tell me when a market&#39;s probability crosses a level: &#x60;{ marketId, levelPercent, direction }&#x60;. Returns the alert.
 
@@ -10539,7 +10764,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionAlertResponse result = apiInstance.createVaultMarketPredictionAlert();
+      CreateVaultMarketPredictionAlertResponse result = apiInstance.createVaultMarketPredictionAlert()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionAlert");
@@ -10581,7 +10807,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionCard"></a>
 # **createVaultMarketPredictionCard**
-> CreateVaultMarketPredictionCardResponse createVaultMarketPredictionCard()
+> CreateVaultMarketPredictionCardResponse createVaultMarketPredictionCard().execute();
 
 Make an \&quot;I called it\&quot; share card for a position of yours that settled in your favour (&#x60;showAmounts&#x60; to include what you paid and won). Returns the card with its public URL.
 
@@ -10606,7 +10832,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionCardResponse result = apiInstance.createVaultMarketPredictionCard();
+      CreateVaultMarketPredictionCardResponse result = apiInstance.createVaultMarketPredictionCard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionCard");
@@ -10648,7 +10875,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionComboRfq"></a>
 # **createVaultMarketPredictionComboRfq**
-> CreateVaultMarketPredictionComboRfqResponse createVaultMarketPredictionComboRfq()
+> CreateVaultMarketPredictionComboRfqResponse createVaultMarketPredictionComboRfq().execute();
 
 Ask makers for a price on a combo: 2 to 6 legs (a market and a side each) on different underlyings, a size, and an optional limit makers never see. Pays $1 a contract if every leg comes true. &#x60;venue&#x60; paper or live.
 
@@ -10673,7 +10900,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionComboRfqResponse result = apiInstance.createVaultMarketPredictionComboRfq();
+      CreateVaultMarketPredictionComboRfqResponse result = apiInstance.createVaultMarketPredictionComboRfq()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionComboRfq");
@@ -10715,7 +10943,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionComboRfqAccept"></a>
 # **createVaultMarketPredictionComboRfqAccept**
-> ListVaultMarketPredictionCombosItem createVaultMarketPredictionComboRfqAccept(id)
+> ListVaultMarketPredictionCombosItem createVaultMarketPredictionComboRfqAccept(id).execute();
 
 Take one live, firm answer to your combo request (&#x60;quoteId&#x60;): both stakes are locked and the combo opens. Returns the combo.
 
@@ -10741,7 +10969,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPredictionCombosItem result = apiInstance.createVaultMarketPredictionComboRfqAccept(id);
+      ListVaultMarketPredictionCombosItem result = apiInstance.createVaultMarketPredictionComboRfqAccept(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionComboRfqAccept");
@@ -10786,7 +11015,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionComboRfqCancel"></a>
 # **createVaultMarketPredictionComboRfqCancel**
-> ListVaultMarketPredictionComboRfqsItem createVaultMarketPredictionComboRfqCancel(id)
+> ListVaultMarketPredictionComboRfqsItem createVaultMarketPredictionComboRfqCancel(id).execute();
 
 Withdraw your combo request; its answers are withdrawn too.
 
@@ -10812,7 +11041,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPredictionComboRfqsItem result = apiInstance.createVaultMarketPredictionComboRfqCancel(id);
+      ListVaultMarketPredictionComboRfqsItem result = apiInstance.createVaultMarketPredictionComboRfqCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionComboRfqCancel");
@@ -10857,7 +11087,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionComboRfqQuote"></a>
 # **createVaultMarketPredictionComboRfqQuote**
-> CreateVaultMarketPredictionComboRfqQuoteResponse createVaultMarketPredictionComboRfqQuote(id)
+> CreateVaultMarketPredictionComboRfqQuoteResponse createVaultMarketPredictionComboRfqQuote(id).execute();
 
 Answer a combo request with a firm price a contract for the full size (good for 30 seconds; a new answer replaces yours). Real money needs an active prediction maker programme or approved dealer status.
 
@@ -10883,7 +11113,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionComboRfqQuoteResponse result = apiInstance.createVaultMarketPredictionComboRfqQuote(id);
+      CreateVaultMarketPredictionComboRfqQuoteResponse result = apiInstance.createVaultMarketPredictionComboRfqQuote(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionComboRfqQuote");
@@ -10928,7 +11159,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionComment"></a>
 # **createVaultMarketPredictionComment**
-> CreateVaultMarketPredictionCommentResponse createVaultMarketPredictionComment()
+> CreateVaultMarketPredictionCommentResponse createVaultMarketPredictionComment().execute();
 
 Comment on a market or a series, or reply to a comment (&#x60;parentId&#x60;). Moderated like every comment on Crossly.
 
@@ -10953,7 +11184,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionCommentResponse result = apiInstance.createVaultMarketPredictionComment();
+      CreateVaultMarketPredictionCommentResponse result = apiInstance.createVaultMarketPredictionComment()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionComment");
@@ -10995,7 +11227,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionCommentReport"></a>
 # **createVaultMarketPredictionCommentReport**
-> CreateVaultMarketPredictionCommentReportResponse createVaultMarketPredictionCommentReport(id)
+> CreateVaultMarketPredictionCommentReportResponse createVaultMarketPredictionCommentReport(id).execute();
 
 Report a comment with a reason; enough reports hide it until ops look.
 
@@ -11021,7 +11253,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionCommentReportResponse result = apiInstance.createVaultMarketPredictionCommentReport(id);
+      CreateVaultMarketPredictionCommentReportResponse result = apiInstance.createVaultMarketPredictionCommentReport(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionCommentReport");
@@ -11066,7 +11299,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionConversion"></a>
 # **createVaultMarketPredictionConversion**
-> CreateVaultMarketPredictionConversionResponse createVaultMarketPredictionConversion()
+> CreateVaultMarketPredictionConversionResponse createVaultMarketPredictionConversion().execute();
 
 Split ($1 a set buys one Yes in every bucket of an expiry), merge (one Yes in every bucket gives back $1 a set before settlement) or convert (No in one bucket becomes Yes in every other) on a full bucket set. &#x60;venue&#x60; paper or live. Returns the conversion and the event after it.
 
@@ -11091,7 +11324,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionConversionResponse result = apiInstance.createVaultMarketPredictionConversion();
+      CreateVaultMarketPredictionConversionResponse result = apiInstance.createVaultMarketPredictionConversion()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionConversion");
@@ -11133,7 +11367,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionForecast"></a>
 # **createVaultMarketPredictionForecast**
-> CreateVaultMarketPredictionForecastResponse createVaultMarketPredictionForecast()
+> CreateVaultMarketPredictionForecastResponse createVaultMarketPredictionForecast().execute();
 
 Forecast a market: &#x60;probabilityPercent&#x60; 0 to 100. The one standing when trading closes is scored (Brier).
 
@@ -11158,7 +11392,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionForecastResponse result = apiInstance.createVaultMarketPredictionForecast();
+      CreateVaultMarketPredictionForecastResponse result = apiInstance.createVaultMarketPredictionForecast()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionForecast");
@@ -11200,7 +11435,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionForecasterFollow"></a>
 # **createVaultMarketPredictionForecasterFollow**
-> CreateVaultMarketPredictionForecasterFollowResponse createVaultMarketPredictionForecasterFollow(id)
+> CreateVaultMarketPredictionForecasterFollowResponse createVaultMarketPredictionForecasterFollow(id).execute();
 
 Follow a public forecaster: you are told when they open a position or forecast (copy-watch only; nothing is ever traded for you).
 
@@ -11226,7 +11461,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionForecasterFollowResponse result = apiInstance.createVaultMarketPredictionForecasterFollow(id);
+      CreateVaultMarketPredictionForecasterFollowResponse result = apiInstance.createVaultMarketPredictionForecasterFollow(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionForecasterFollow");
@@ -11271,7 +11507,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionMaker"></a>
 # **createVaultMarketPredictionMaker**
-> ListVaultMarketPredictionMakersItem createVaultMarketPredictionMaker()
+> ListVaultMarketPredictionMakersItem createVaultMarketPredictionMaker().execute();
 
 Apply to make markets in prediction ladders (one series, or all with &#x60;seriesId&#x60; null). Needs the ID check; ops approve. Returns the application.
 
@@ -11296,7 +11532,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionMakersItem result = apiInstance.createVaultMarketPredictionMaker();
+      ListVaultMarketPredictionMakersItem result = apiInstance.createVaultMarketPredictionMaker()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionMaker");
@@ -11338,7 +11575,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionMakerQuote"></a>
 # **createVaultMarketPredictionMakerQuote**
-> CreateVaultMarketPredictionMakerQuoteResponse createVaultMarketPredictionMakerQuote()
+> CreateVaultMarketPredictionMakerQuoteResponse createVaultMarketPredictionMakerQuote().execute();
 
 Mass quote: replace your resting maker quotes on up to 50 markets with one Yes bid and one Yes ask each (post-only; an ask rests as a No bid at 100 minus it). Live quotes need an active maker programme. Returns what rests.
 
@@ -11363,7 +11600,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionMakerQuoteResponse result = apiInstance.createVaultMarketPredictionMakerQuote();
+      CreateVaultMarketPredictionMakerQuoteResponse result = apiInstance.createVaultMarketPredictionMakerQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionMakerQuote");
@@ -11405,7 +11643,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionOrder"></a>
 # **createVaultMarketPredictionOrder**
-> CreateVaultMarketPredictionOrderResponse createVaultMarketPredictionOrder()
+> CreateVaultMarketPredictionOrderResponse createVaultMarketPredictionOrder().execute();
 
 Place a prediction order: buy_yes, sell_yes, buy_no or sell_no; limit (priceCents 1-99 in the action&#39;s own terms) or market (IOC 10 cents through the best price); GTC, GTD (expiresAt) or IOC; post-only. Sells only what you hold. &#x60;venue&#x60; paper (practice) or live (503 until a venue is registered). Returns the order with its fills.
 
@@ -11430,7 +11668,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionOrderResponse result = apiInstance.createVaultMarketPredictionOrder();
+      CreateVaultMarketPredictionOrderResponse result = apiInstance.createVaultMarketPredictionOrder()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionOrder");
@@ -11472,7 +11711,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionOrderAmend"></a>
 # **createVaultMarketPredictionOrderAmend**
-> CreateVaultMarketPredictionOrderAmendResponse createVaultMarketPredictionOrderAmend(id)
+> CreateVaultMarketPredictionOrderAmendResponse createVaultMarketPredictionOrderAmend(id).execute();
 
 Amend a resting order&#39;s price (in its own terms) and/or whole size. It keeps its place in the queue only when the size goes down at the same price; otherwise it is re-queued and may trade at once. Returns the order with &#x60;keptPriority&#x60;.
 
@@ -11498,7 +11737,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionOrderAmendResponse result = apiInstance.createVaultMarketPredictionOrderAmend(id);
+      CreateVaultMarketPredictionOrderAmendResponse result = apiInstance.createVaultMarketPredictionOrderAmend(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionOrderAmend");
@@ -11543,7 +11783,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionOrderBatch"></a>
 # **createVaultMarketPredictionOrderBatch**
-> CreateVaultMarketPredictionOrderBatchResponse createVaultMarketPredictionOrderBatch()
+> CreateVaultMarketPredictionOrderBatchResponse createVaultMarketPredictionOrderBatch().execute();
 
 Place up to 20 orders in one call; each answers on its own (&#x60;results[]&#x60;), one refused never stops the rest.
 
@@ -11568,7 +11808,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionOrderBatchResponse result = apiInstance.createVaultMarketPredictionOrderBatch();
+      CreateVaultMarketPredictionOrderBatchResponse result = apiInstance.createVaultMarketPredictionOrderBatch()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionOrderBatch");
@@ -11610,7 +11851,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionOrderBatchCancel"></a>
 # **createVaultMarketPredictionOrderBatchCancel**
-> CreateVaultMarketPredictionOrderBatchCancelResponse createVaultMarketPredictionOrderBatchCancel()
+> CreateVaultMarketPredictionOrderBatchCancelResponse createVaultMarketPredictionOrderBatchCancel().execute();
 
 Cancel up to 20 orders in one call; each answers on its own.
 
@@ -11635,7 +11876,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionOrderBatchCancelResponse result = apiInstance.createVaultMarketPredictionOrderBatchCancel();
+      CreateVaultMarketPredictionOrderBatchCancelResponse result = apiInstance.createVaultMarketPredictionOrderBatchCancel()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionOrderBatchCancel");
@@ -11677,7 +11919,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionOrderCancel"></a>
 # **createVaultMarketPredictionOrderCancel**
-> CreateVaultMarketPredictionOrderResponse createVaultMarketPredictionOrderCancel(id)
+> CreateVaultMarketPredictionOrderResponse createVaultMarketPredictionOrderCancel(id).execute();
 
 Cancel a working prediction order; the money (or practice money) it locked comes back. Returns the order.
 
@@ -11703,7 +11945,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionOrderResponse result = apiInstance.createVaultMarketPredictionOrderCancel(id);
+      CreateVaultMarketPredictionOrderResponse result = apiInstance.createVaultMarketPredictionOrderCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionOrderCancel");
@@ -11748,7 +11991,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionOrderCancelAll"></a>
 # **createVaultMarketPredictionOrderCancelAll**
-> CreateVaultMarketProOrderCancelAllResponse createVaultMarketPredictionOrderCancelAll()
+> CreateVaultMarketProOrderCancelAllResponse createVaultMarketPredictionOrderCancelAll().execute();
 
 Cancel every working prediction order you have, or only those on one market (&#x60;marketId&#x60;). Returns &#x60;{ cancelled }&#x60;.
 
@@ -11773,7 +12016,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketProOrderCancelAllResponse result = apiInstance.createVaultMarketPredictionOrderCancelAll();
+      CreateVaultMarketProOrderCancelAllResponse result = apiInstance.createVaultMarketPredictionOrderCancelAll()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionOrderCancelAll");
@@ -11815,7 +12059,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionPaperReset"></a>
 # **createVaultMarketPredictionPaperReset**
-> CreateVaultMarketPredictionPaperResetResponse createVaultMarketPredictionPaperReset()
+> CreateVaultMarketPredictionPaperResetResponse createVaultMarketPredictionPaperReset().execute();
 
 Reset your practice prediction account to $1,000 of play money: working practice orders cancelled, practice positions cleared. Once a day.
 
@@ -11840,7 +12084,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionPaperResetResponse result = apiInstance.createVaultMarketPredictionPaperReset();
+      CreateVaultMarketPredictionPaperResetResponse result = apiInstance.createVaultMarketPredictionPaperReset()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionPaperReset");
@@ -11882,7 +12127,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionPositionClose"></a>
 # **createVaultMarketPredictionPositionClose**
-> CreateVaultMarketPredictionOrderResponse createVaultMarketPredictionPositionClose()
+> CreateVaultMarketPredictionOrderResponse createVaultMarketPredictionPositionClose().execute();
 
 Close a position: your resting sells on the market are cancelled and everything you hold is sold now (market, 10-cent band) or at &#x60;priceCents&#x60;. Returns the sell order.
 
@@ -11907,7 +12152,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionOrderResponse result = apiInstance.createVaultMarketPredictionPositionClose();
+      CreateVaultMarketPredictionOrderResponse result = apiInstance.createVaultMarketPredictionPositionClose()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionPositionClose");
@@ -11949,7 +12195,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionPositionCloseAll"></a>
 # **createVaultMarketPredictionPositionCloseAll**
-> CreateVaultMarketPredictionPositionCloseAllResponse createVaultMarketPredictionPositionCloseAll()
+> CreateVaultMarketPredictionPositionCloseAllResponse createVaultMarketPredictionPositionCloseAll().execute();
 
 Sell all: close every open position on a venue, or only one event&#39;s (&#x60;eventId&#x60;). Each answers on its own.
 
@@ -11974,7 +12220,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionPositionCloseAllResponse result = apiInstance.createVaultMarketPredictionPositionCloseAll();
+      CreateVaultMarketPredictionPositionCloseAllResponse result = apiInstance.createVaultMarketPredictionPositionCloseAll()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionPositionCloseAll");
@@ -12016,7 +12263,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionProposal"></a>
 # **createVaultMarketPredictionProposal**
-> ListVaultMarketPredictionProposalsItem createVaultMarketPredictionProposal()
+> ListVaultMarketPredictionProposalsItem createVaultMarketPredictionProposal().execute();
 
 Propose a market: an index slug or a book key, a shape (close at or above / at or below, between, touch), its strike(s) and an expiry. Ops review it; once listed you earn the creator share of Crossly&#39;s take on its fees.
 
@@ -12041,7 +12288,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionProposalsItem result = apiInstance.createVaultMarketPredictionProposal();
+      ListVaultMarketPredictionProposalsItem result = apiInstance.createVaultMarketPredictionProposal()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionProposal");
@@ -12083,7 +12331,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionProposalCheck"></a>
 # **createVaultMarketPredictionProposalCheck**
-> CreateVaultMarketPredictionProposalCheckResponse createVaultMarketPredictionProposalCheck()
+> CreateVaultMarketPredictionProposalCheckResponse createVaultMarketPredictionProposalCheck().execute();
 
 Check a market proposal without sending it: whether the underlying may carry markets (a built-in index or a tier A key), and what is wrong with the strike or expiry.
 
@@ -12108,7 +12356,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionProposalCheckResponse result = apiInstance.createVaultMarketPredictionProposalCheck();
+      CreateVaultMarketPredictionProposalCheckResponse result = apiInstance.createVaultMarketPredictionProposalCheck()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionProposalCheck");
@@ -12150,7 +12399,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPredictionProposalWithdraw"></a>
 # **createVaultMarketPredictionProposalWithdraw**
-> ListVaultMarketPredictionProposalsItem createVaultMarketPredictionProposalWithdraw(id)
+> ListVaultMarketPredictionProposalsItem createVaultMarketPredictionProposalWithdraw(id).execute();
 
 Withdraw a proposal still waiting for review.
 
@@ -12176,7 +12425,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPredictionProposalsItem result = apiInstance.createVaultMarketPredictionProposalWithdraw(id);
+      ListVaultMarketPredictionProposalsItem result = apiInstance.createVaultMarketPredictionProposalWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionProposalWithdraw");
@@ -12221,7 +12471,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionSettlementDispute"></a>
 # **createVaultMarketPredictionSettlementDispute**
-> CreateVaultMarketPredictionSettlementDisputeResponse createVaultMarketPredictionSettlementDispute(id)
+> CreateVaultMarketPredictionSettlementDisputeResponse createVaultMarketPredictionSettlementDispute(id).execute();
 
 Dispute a settlement inside its 24-hour review window (you must hold a position in the market). Payout waits for the venue&#39;s decision. Returns &#x60;{ settlementId, status }&#x60;.
 
@@ -12247,7 +12497,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionSettlementDisputeResponse result = apiInstance.createVaultMarketPredictionSettlementDispute(id);
+      CreateVaultMarketPredictionSettlementDisputeResponse result = apiInstance.createVaultMarketPredictionSettlementDispute(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionSettlementDispute");
@@ -12292,7 +12543,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketPredictionTerm"></a>
 # **createVaultMarketPredictionTerm**
-> CreateVaultMarketPredictionTermResponse createVaultMarketPredictionTerm()
+> CreateVaultMarketPredictionTermResponse createVaultMarketPredictionTerm().execute();
 
 Accept the current prediction-market contract terms (PREDICTION_TERMS_VERSION), needed for every real-money order. Returns &#x60;{ termsVersion, venue }&#x60;.
 
@@ -12317,7 +12568,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPredictionTermResponse result = apiInstance.createVaultMarketPredictionTerm();
+      CreateVaultMarketPredictionTermResponse result = apiInstance.createVaultMarketPredictionTerm()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPredictionTerm");
@@ -12359,7 +12611,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPriceWidget"></a>
 # **createVaultMarketPriceWidget**
-> ListVaultMarketPriceWidgetsItem createVaultMarketPriceWidget()
+> ListVaultMarketPriceWidgetsItem createVaultMarketPriceWidget().execute();
 
 Make a price widget for one vault market (&#x60;kind&#x60; mark + &#x60;bookKey&#x60;) or one public index (&#x60;kind&#x60; index + &#x60;indexSlug&#x60;): range, layout (compact or chart), theme (auto, light, dark), optionally your own affiliate code for the link back and the sites allowed to show it (empty &#x3D; any). Returns the widget with its snippets.
 
@@ -12384,7 +12636,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPriceWidgetsItem result = apiInstance.createVaultMarketPriceWidget();
+      ListVaultMarketPriceWidgetsItem result = apiInstance.createVaultMarketPriceWidget()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPriceWidget");
@@ -12426,7 +12679,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketPriceWidgetPreview"></a>
 # **createVaultMarketPriceWidgetPreview**
-> CreateVaultMarketPriceWidgetPreviewResponse createVaultMarketPriceWidgetPreview()
+> CreateVaultMarketPriceWidgetPreviewResponse createVaultMarketPriceWidgetPreview().execute();
 
 What a widget would show before you save it: &#x60;view&#x60; (value, move, quality, n, as-of, link back) and &#x60;html&#x60;, the exact page the iframe serves. Nothing is stored.
 
@@ -12451,7 +12704,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketPriceWidgetPreviewResponse result = apiInstance.createVaultMarketPriceWidgetPreview();
+      CreateVaultMarketPriceWidgetPreviewResponse result = apiInstance.createVaultMarketPriceWidgetPreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketPriceWidgetPreview");
@@ -12493,7 +12747,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProBracket"></a>
 # **createVaultMarketProBracket**
-> CreateVaultMarketProBracketResponse createVaultMarketProBracket()
+> CreateVaultMarketProBracketResponse createVaultMarketProBracket().execute();
 
 A buy order with a take-profit and/or stop-loss attached; the exits arm as an OCO pair for what the entry fills.
 
@@ -12518,7 +12772,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketProBracketResponse result = apiInstance.createVaultMarketProBracket();
+      CreateVaultMarketProBracketResponse result = apiInstance.createVaultMarketProBracket()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProBracket");
@@ -12560,7 +12815,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProLinkCancel"></a>
 # **createVaultMarketProLinkCancel**
-> ListVaultMarketProLinksItem createVaultMarketProLinkCancel(id)
+> ListVaultMarketProLinksItem createVaultMarketProLinkCancel(id).execute();
 
 Cancel a linked order: its open child orders come off; a bracket&#39;s entry stays.
 
@@ -12586,7 +12841,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketProLinksItem result = apiInstance.createVaultMarketProLinkCancel(id);
+      ListVaultMarketProLinksItem result = apiInstance.createVaultMarketProLinkCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProLinkCancel");
@@ -12631,7 +12887,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketProOco"></a>
 # **createVaultMarketProOco**
-> CreateVaultMarketProOcoResponse createVaultMarketProOco()
+> CreateVaultMarketProOcoResponse createVaultMarketProOco().execute();
 
 Two orders on one key, one cancels the other: when one fills or its stop triggers, the other is cancelled (a partial fill shrinks it).
 
@@ -12656,7 +12912,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketProOcoResponse result = apiInstance.createVaultMarketProOco();
+      CreateVaultMarketProOcoResponse result = apiInstance.createVaultMarketProOco()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProOco");
@@ -12698,7 +12955,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProOrder"></a>
 # **createVaultMarketProOrder**
-> CreateVaultMarketProOrderResponse createVaultMarketProOrder()
+> CreateVaultMarketProOrderResponse createVaultMarketProOrder(createVaultMarketProOrderRequest).execute();
 
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
 
@@ -12722,8 +12979,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketProOrderRequest createVaultMarketProOrderRequest = new CreateVaultMarketProOrderRequest(); // CreateVaultMarketProOrderRequest | 
     try {
-      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketProOrder();
+      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketProOrder(createVaultMarketProOrderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProOrder");
@@ -12737,7 +12996,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderRequest** | **CreateVaultMarketProOrderRequest**|  |
 
 ### Return type
 
@@ -12749,7 +13011,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -12765,7 +13027,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProOrderCancel"></a>
 # **createVaultMarketProOrderCancel**
-> CreateVaultMarketProOrderResponse createVaultMarketProOrderCancel(id)
+> CreateVaultMarketProOrderResponse createVaultMarketProOrderCancel(id).execute();
 
 Cancel an order; what filled stays filled.
 
@@ -12791,7 +13053,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketProOrderCancel(id);
+      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketProOrderCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProOrderCancel");
@@ -12836,7 +13099,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketProOrderCancelAll"></a>
 # **createVaultMarketProOrderCancelAll**
-> CreateVaultMarketProOrderCancelAllResponse createVaultMarketProOrderCancelAll()
+> CreateVaultMarketProOrderCancelAllResponse createVaultMarketProOrderCancelAll().createVaultMarketProOrderCancelAllRequest(createVaultMarketProOrderCancelAllRequest).execute();
 
 Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
 
@@ -12860,8 +13123,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketProOrderCancelAllRequest createVaultMarketProOrderCancelAllRequest = new CreateVaultMarketProOrderCancelAllRequest(); // CreateVaultMarketProOrderCancelAllRequest | 
     try {
-      CreateVaultMarketProOrderCancelAllResponse result = apiInstance.createVaultMarketProOrderCancelAll();
+      CreateVaultMarketProOrderCancelAllResponse result = apiInstance.createVaultMarketProOrderCancelAll()
+            .createVaultMarketProOrderCancelAllRequest(createVaultMarketProOrderCancelAllRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProOrderCancelAll");
@@ -12875,7 +13141,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderCancelAllRequest** | **CreateVaultMarketProOrderCancelAllRequest**|  | [optional]
 
 ### Return type
 
@@ -12887,7 +13156,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -12903,7 +13172,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProOrderReplace"></a>
 # **createVaultMarketProOrderReplace**
-> CreateVaultMarketProOrderResponse createVaultMarketProOrderReplace(id)
+> CreateVaultMarketProOrderResponse createVaultMarketProOrderReplace(id).execute();
 
 Amend an order&#39;s price, stop or quantity (cancel-replace: it re-queues at its new price).
 
@@ -12929,7 +13198,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketProOrderReplace(id);
+      CreateVaultMarketProOrderResponse result = apiInstance.createVaultMarketProOrderReplace(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProOrderReplace");
@@ -12974,7 +13244,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketProQuote"></a>
 # **createVaultMarketProQuote**
-> CreateVaultMarketProQuoteResponse createVaultMarketProQuote()
+> CreateVaultMarketProQuoteResponse createVaultMarketProQuote().execute();
 
 Market makers: set a two-sided post-only quote on a book key (replaces the last). With cancel-on-disconnect (default) heartbeat every 30 s or it is pulled.
 
@@ -12999,7 +13269,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketProQuoteResponse result = apiInstance.createVaultMarketProQuote();
+      CreateVaultMarketProQuoteResponse result = apiInstance.createVaultMarketProQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProQuote");
@@ -13041,7 +13312,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProQuoteHeartbeat"></a>
 # **createVaultMarketProQuoteHeartbeat**
-> CreateVaultMarketOptionMmHeartbeatResponse createVaultMarketProQuoteHeartbeat()
+> CreateVaultMarketOptionMmHeartbeatResponse createVaultMarketProQuoteHeartbeat().execute();
 
 Keep your quotes alive (cancel-on-disconnect). Returns &#x60;{ quotes, at }&#x60;.
 
@@ -13066,7 +13337,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketOptionMmHeartbeatResponse result = apiInstance.createVaultMarketProQuoteHeartbeat();
+      CreateVaultMarketOptionMmHeartbeatResponse result = apiInstance.createVaultMarketProQuoteHeartbeat()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProQuoteHeartbeat");
@@ -13108,7 +13380,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProTrailingStop"></a>
 # **createVaultMarketProTrailingStop**
-> CreateVaultMarketProTrailingStopResponse createVaultMarketProTrailingStop()
+> CreateVaultMarketProTrailingStopResponse createVaultMarketProTrailingStop().execute();
 
 A trailing stop: its stop follows the best price since it was placed, &#x60;trailBps&#x60; or &#x60;trailCents&#x60; behind (under the high for a sell, over the low for a buy).
 
@@ -13133,7 +13405,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketProTrailingStopResponse result = apiInstance.createVaultMarketProTrailingStop();
+      CreateVaultMarketProTrailingStopResponse result = apiInstance.createVaultMarketProTrailingStop()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProTrailingStop");
@@ -13175,7 +13448,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketProfileFollow"></a>
 # **createVaultMarketProfileFollow**
-> CreateVaultMarketProfileFollowResponse createVaultMarketProfileFollow(handle)
+> CreateVaultMarketProfileFollowResponse createVaultMarketProfileFollow(handle).execute();
 
 Follow someone with a public vault: their new vault buys appear in your feed. No copy trading.
 
@@ -13201,7 +13474,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String handle = "handle_example"; // String | 
     try {
-      CreateVaultMarketProfileFollowResponse result = apiInstance.createVaultMarketProfileFollow(handle);
+      CreateVaultMarketProfileFollowResponse result = apiInstance.createVaultMarketProfileFollow(handle)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketProfileFollow");
@@ -13246,7 +13520,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketRecurring"></a>
 # **createVaultMarketRecurring**
-> ListVaultMarketRecurringItem createVaultMarketRecurring()
+> ListVaultMarketRecurringItem createVaultMarketRecurring().execute();
 
 Start a recurring buy: one whole unit of a key every week, two weeks or month, at no more than &#x60;maxPriceCents&#x60; and/or the mark plus &#x60;capBpsOverMark&#x60;; card (with an optional backup) or custodian; optional auto-lend.
 
@@ -13271,7 +13545,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketRecurringItem result = apiInstance.createVaultMarketRecurring();
+      ListVaultMarketRecurringItem result = apiInstance.createVaultMarketRecurring()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketRecurring");
@@ -13313,7 +13588,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketRfq"></a>
 # **createVaultMarketRfq**
-> CreateVaultMarketRfqResponse createVaultMarketRfq()
+> CreateVaultMarketRfqResponse createVaultMarketRfq().execute();
 
 Ask for a quote on a block: dealers, the key&#39;s DMM and LPs, and holders are told, anonymously. Answers are firm for 60 s. Your limit is never shown.
 
@@ -13338,7 +13613,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketRfqResponse result = apiInstance.createVaultMarketRfq();
+      CreateVaultMarketRfqResponse result = apiInstance.createVaultMarketRfq()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketRfq");
@@ -13380,7 +13656,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketRfqAccept"></a>
 # **createVaultMarketRfqAccept**
-> CreateVaultMarketRfqAcceptResponse createVaultMarketRfqAccept(id)
+> CreateVaultMarketRfqAcceptResponse createVaultMarketRfqAccept(id).execute();
 
 Take one answer: it fills as a block through the normal fill path (fees by role, self-trade prevention, halts, LULD).
 
@@ -13406,7 +13682,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketRfqAcceptResponse result = apiInstance.createVaultMarketRfqAccept(id);
+      CreateVaultMarketRfqAcceptResponse result = apiInstance.createVaultMarketRfqAccept(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketRfqAccept");
@@ -13451,7 +13728,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketRfqCancel"></a>
 # **createVaultMarketRfqCancel**
-> ListVaultMarketRfqItem createVaultMarketRfqCancel(id)
+> ListVaultMarketRfqItem createVaultMarketRfqCancel(id).execute();
 
 Cancel your open quote request.
 
@@ -13477,7 +13754,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketRfqItem result = apiInstance.createVaultMarketRfqCancel(id);
+      ListVaultMarketRfqItem result = apiInstance.createVaultMarketRfqCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketRfqCancel");
@@ -13522,7 +13800,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketRfqRespond"></a>
 # **createVaultMarketRfqRespond**
-> CreateVaultMarketRfqRespondResponse createVaultMarketRfqRespond(id)
+> CreateVaultMarketRfqRespondResponse createVaultMarketRfqRespond(id).execute();
 
 Answer a quote request for the full quantity with a firm price, good for 60 s. Selling needs the units free in your vault; buying pays from your Vault Markets custodian account.
 
@@ -13548,7 +13826,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketRfqRespondResponse result = apiInstance.createVaultMarketRfqRespond(id);
+      CreateVaultMarketRfqRespondResponse result = apiInstance.createVaultMarketRfqRespond(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketRfqRespond");
@@ -13593,7 +13872,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketRfqResponseWithdraw"></a>
 # **createVaultMarketRfqResponseWithdraw**
-> CreateVaultMarketRfqRespondResponse createVaultMarketRfqResponseWithdraw(id)
+> CreateVaultMarketRfqRespondResponse createVaultMarketRfqResponseWithdraw(id).execute();
 
 Withdraw your live answer to a quote request.
 
@@ -13619,7 +13898,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketRfqRespondResponse result = apiInstance.createVaultMarketRfqResponseWithdraw(id);
+      CreateVaultMarketRfqRespondResponse result = apiInstance.createVaultMarketRfqResponseWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketRfqResponseWithdraw");
@@ -13664,7 +13944,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketSetGoal"></a>
 # **createVaultMarketSetGoal**
-> GetVaultMarketSetGoalResponse createVaultMarketSetGoal()
+> GetVaultMarketSetGoalResponse createVaultMarketSetGoal().execute();
 
 Start a goal on a catalogue set (category, brandSlug, modelSlug from the set search), optionally with a target: one condition, and any grade, ungraded, or one exact grade. One live goal per set.
 
@@ -13689,7 +13969,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSetGoalResponse result = apiInstance.createVaultMarketSetGoal();
+      GetVaultMarketSetGoalResponse result = apiInstance.createVaultMarketSetGoal()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSetGoal");
@@ -13731,7 +14012,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketSetGoalBasket"></a>
 # **createVaultMarketSetGoalBasket**
-> ListVaultMarketSetGoalBasketsItem createVaultMarketSetGoalBasket(id)
+> ListVaultMarketSetGoalBasketsItem createVaultMarketSetGoalBasket(id).execute();
 
 Place the \&quot;complete my set\&quot; basket bid: one GTC limit buy per missing piece, under a hard budget, paid by one of your saved cards or your custodian account. Every leg passes pre-trade risk and the ID line like any order. Idempotent on clientBasketId. One working basket per goal; its legs are cancelled once the set is complete.
 
@@ -13757,7 +14038,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketSetGoalBasketsItem result = apiInstance.createVaultMarketSetGoalBasket(id);
+      ListVaultMarketSetGoalBasketsItem result = apiInstance.createVaultMarketSetGoalBasket(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSetGoalBasket");
@@ -13802,7 +14084,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketSetGoalBasketCancel"></a>
 # **createVaultMarketSetGoalBasketCancel**
-> ListVaultMarketSetGoalBasketsItem createVaultMarketSetGoalBasketCancel(id)
+> ListVaultMarketSetGoalBasketsItem createVaultMarketSetGoalBasketCancel(id).execute();
 
 Cancel the goal working basket bid: every working leg comes off the book; what already filled stays in your vault.
 
@@ -13828,7 +14110,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketSetGoalBasketsItem result = apiInstance.createVaultMarketSetGoalBasketCancel(id);
+      ListVaultMarketSetGoalBasketsItem result = apiInstance.createVaultMarketSetGoalBasketCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSetGoalBasketCancel");
@@ -13873,7 +14156,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareAutoInvest"></a>
 # **createVaultMarketShareAutoInvest**
-> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvest()
+> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest).execute();
 
 Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
 
@@ -13897,8 +14180,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketShareAutoInvestRequest createVaultMarketShareAutoInvestRequest = new CreateVaultMarketShareAutoInvestRequest(); // CreateVaultMarketShareAutoInvestRequest | 
     try {
-      ListVaultMarketShareAutoInvestItem result = apiInstance.createVaultMarketShareAutoInvest();
+      ListVaultMarketShareAutoInvestItem result = apiInstance.createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareAutoInvest");
@@ -13912,7 +14197,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareAutoInvestRequest** | **CreateVaultMarketShareAutoInvestRequest**|  |
 
 ### Return type
 
@@ -13924,7 +14212,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -13940,7 +14228,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketShareAutoInvestRun"></a>
 # **createVaultMarketShareAutoInvestRun**
-> CreateVaultMarketShareAutoInvestRunResponse createVaultMarketShareAutoInvestRun(id)
+> CreateVaultMarketShareAutoInvestRunResponse createVaultMarketShareAutoInvestRun(id).execute();
 
 Run a plan now (once a minute at most); the schedule does not move.
 
@@ -13966,7 +14254,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketShareAutoInvestRunResponse result = apiInstance.createVaultMarketShareAutoInvestRun(id);
+      CreateVaultMarketShareAutoInvestRunResponse result = apiInstance.createVaultMarketShareAutoInvestRun(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareAutoInvestRun");
@@ -14011,7 +14300,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareAutoInvestUpdate"></a>
 # **createVaultMarketShareAutoInvestUpdate**
-> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvestUpdate(id)
+> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvestUpdate(id, createVaultMarketShareAutoInvestUpdateRequest).execute();
 
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
 
@@ -14036,8 +14325,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareAutoInvestUpdateRequest createVaultMarketShareAutoInvestUpdateRequest = new CreateVaultMarketShareAutoInvestUpdateRequest(); // CreateVaultMarketShareAutoInvestUpdateRequest | 
     try {
-      ListVaultMarketShareAutoInvestItem result = apiInstance.createVaultMarketShareAutoInvestUpdate(id);
+      ListVaultMarketShareAutoInvestItem result = apiInstance.createVaultMarketShareAutoInvestUpdate(id, createVaultMarketShareAutoInvestUpdateRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareAutoInvestUpdate");
@@ -14055,6 +14346,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareAutoInvestUpdateRequest** | **CreateVaultMarketShareAutoInvestUpdateRequest**|  |
 
 ### Return type
 
@@ -14066,7 +14358,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -14082,7 +14374,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareBasketBuy"></a>
 # **createVaultMarketShareBasketBuy**
-> CreateVaultMarketShareBasketBuyResponse createVaultMarketShareBasketBuy(id)
+> CreateVaultMarketShareBasketBuyResponse createVaultMarketShareBasketBuy(id, createVaultMarketShareBasketBuyRequest).execute();
 
 Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
 
@@ -14107,8 +14399,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareBasketBuyRequest createVaultMarketShareBasketBuyRequest = new CreateVaultMarketShareBasketBuyRequest(); // CreateVaultMarketShareBasketBuyRequest | 
     try {
-      CreateVaultMarketShareBasketBuyResponse result = apiInstance.createVaultMarketShareBasketBuy(id);
+      CreateVaultMarketShareBasketBuyResponse result = apiInstance.createVaultMarketShareBasketBuy(id, createVaultMarketShareBasketBuyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareBasketBuy");
@@ -14126,6 +14420,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareBasketBuyRequest** | **CreateVaultMarketShareBasketBuyRequest**|  |
 
 ### Return type
 
@@ -14137,7 +14432,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -14153,7 +14448,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareBuyoutFund"></a>
 # **createVaultMarketShareBuyoutFund**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutFund(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutFund(id).execute();
 
 Your whole-unit bid reached the reserve: fund the price through your investor account within 72 hours to buy the item from its holders (no vote).
 
@@ -14179,7 +14474,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareBuyoutFund(id);
+      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareBuyoutFund(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareBuyoutFund");
@@ -14224,7 +14520,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareBuyoutVote"></a>
 # **createVaultMarketShareBuyoutVote**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutVote(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutVote(id, createVaultMarketShareBuyoutVoteRequest).execute();
 
 Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
 
@@ -14249,8 +14545,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareBuyoutVoteRequest createVaultMarketShareBuyoutVoteRequest = new CreateVaultMarketShareBuyoutVoteRequest(); // CreateVaultMarketShareBuyoutVoteRequest | 
     try {
-      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareBuyoutVote(id);
+      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareBuyoutVote(id, createVaultMarketShareBuyoutVoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareBuyoutVote");
@@ -14268,6 +14566,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareBuyoutVoteRequest** | **CreateVaultMarketShareBuyoutVoteRequest**|  |
 
 ### Return type
 
@@ -14279,7 +14578,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -14295,7 +14594,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareBuyoutWithdraw"></a>
 # **createVaultMarketShareBuyoutWithdraw**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutWithdraw(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutWithdraw(id).execute();
 
 Withdraw your buyout bid before its vote opens; the escrow is refunded.
 
@@ -14321,7 +14620,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareBuyoutWithdraw(id);
+      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareBuyoutWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareBuyoutWithdraw");
@@ -14366,7 +14666,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareCard"></a>
 # **createVaultMarketShareCard**
-> ListVaultMarketShareCardsItem createVaultMarketShareCard()
+> ListVaultMarketShareCardsItem createVaultMarketShareCard().execute();
 
 Make a verified share card of a position, a vault unit, a public index or your portfolio (&#x60;kind&#x60;, &#x60;refId&#x60;). The % on it is the price move since your real fill; amounts stay hidden unless &#x60;showAmounts&#x60;.
 
@@ -14391,7 +14691,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareCardsItem result = apiInstance.createVaultMarketShareCard();
+      ListVaultMarketShareCardsItem result = apiInstance.createVaultMarketShareCard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareCard");
@@ -14433,7 +14734,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketShareGiftAccept"></a>
 # **createVaultMarketShareGiftAccept**
-> ListVaultMarketShareGiftsItem createVaultMarketShareGiftAccept(id)
+> ListVaultMarketShareGiftsItem createVaultMarketShareGiftAccept(id).execute();
 
 Accept a share gift. Needs your own verified Vault Shares investor account; the venue then moves the shares to you on the register.
 
@@ -14459,7 +14760,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareGiftAccept(id);
+      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareGiftAccept(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareGiftAccept");
@@ -14504,7 +14806,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareGiftCancel"></a>
 # **createVaultMarketShareGiftCancel**
-> ListVaultMarketShareGiftsItem createVaultMarketShareGiftCancel(id)
+> ListVaultMarketShareGiftsItem createVaultMarketShareGiftCancel(id).execute();
 
 Cancel a gift you offered, before it is accepted: the shares are free again.
 
@@ -14530,7 +14832,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareGiftCancel(id);
+      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareGiftCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareGiftCancel");
@@ -14575,7 +14878,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareGiftDecline"></a>
 # **createVaultMarketShareGiftDecline**
-> ListVaultMarketShareGiftsItem createVaultMarketShareGiftDecline(id)
+> ListVaultMarketShareGiftsItem createVaultMarketShareGiftDecline(id).execute();
 
 Decline a share gift offered to you.
 
@@ -14601,7 +14904,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareGiftDecline(id);
+      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareGiftDecline(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareGiftDecline");
@@ -14646,7 +14950,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareInvestor"></a>
 # **createVaultMarketShareInvestor**
-> GetVaultMarketShareInvestorResponse createVaultMarketShareInvestor()
+> GetVaultMarketShareInvestorResponse createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest).execute();
 
 Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
 
@@ -14670,8 +14974,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketShareInvestorRequest createVaultMarketShareInvestorRequest = new CreateVaultMarketShareInvestorRequest(); // CreateVaultMarketShareInvestorRequest | 
     try {
-      GetVaultMarketShareInvestorResponse result = apiInstance.createVaultMarketShareInvestor();
+      GetVaultMarketShareInvestorResponse result = apiInstance.createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareInvestor");
@@ -14685,7 +14991,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareInvestorRequest** | **CreateVaultMarketShareInvestorRequest**|  |
 
 ### Return type
 
@@ -14697,7 +15006,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -14713,7 +15022,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketShareOrderCancel"></a>
 # **createVaultMarketShareOrderCancel**
-> ListVaultMarketShareOrdersItem createVaultMarketShareOrderCancel(id)
+> ListVaultMarketShareOrdersItem createVaultMarketShareOrderCancel(id).execute();
 
 Cancel one of your open share-book orders.
 
@@ -14739,7 +15048,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareOrdersItem result = apiInstance.createVaultMarketShareOrderCancel(id);
+      ListVaultMarketShareOrdersItem result = apiInstance.createVaultMarketShareOrderCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareOrderCancel");
@@ -14784,7 +15094,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketSharePaperOrderCancel"></a>
 # **createVaultMarketSharePaperOrderCancel**
-> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperOrderCancel(id)
+> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperOrderCancel(id).execute();
 
 Cancel an open practice order.
 
@@ -14810,7 +15120,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketSharePaperSeryOrderResponse result = apiInstance.createVaultMarketSharePaperOrderCancel(id);
+      CreateVaultMarketSharePaperSeryOrderResponse result = apiInstance.createVaultMarketSharePaperOrderCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSharePaperOrderCancel");
@@ -14855,7 +15166,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketSharePaperReset"></a>
 # **createVaultMarketSharePaperReset**
-> GetVaultMarketSharePaperResponse createVaultMarketSharePaperReset()
+> GetVaultMarketSharePaperResponse createVaultMarketSharePaperReset().execute();
 
 Start the practice account over with fresh play money (once a day).
 
@@ -14880,7 +15191,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSharePaperResponse result = apiInstance.createVaultMarketSharePaperReset();
+      GetVaultMarketSharePaperResponse result = apiInstance.createVaultMarketSharePaperReset()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSharePaperReset");
@@ -14922,7 +15234,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketSharePaperSeryOrder"></a>
 # **createVaultMarketSharePaperSeryOrder**
-> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperSeryOrder(id)
+> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperSeryOrder(id, createVaultMarketShareSeryOrderRequest).execute();
 
 Place a practice order (play money) with the same rules as the real share book.
 
@@ -14947,8 +15259,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryOrderRequest createVaultMarketShareSeryOrderRequest = new CreateVaultMarketShareSeryOrderRequest(); // CreateVaultMarketShareSeryOrderRequest | 
     try {
-      CreateVaultMarketSharePaperSeryOrderResponse result = apiInstance.createVaultMarketSharePaperSeryOrder(id);
+      CreateVaultMarketSharePaperSeryOrderResponse result = apiInstance.createVaultMarketSharePaperSeryOrder(id, createVaultMarketShareSeryOrderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSharePaperSeryOrder");
@@ -14966,6 +15280,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -14977,7 +15292,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -14993,7 +15308,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketSharePaperSerySubscribe"></a>
 # **createVaultMarketSharePaperSerySubscribe**
-> GetVaultMarketSharePaperResponse createVaultMarketSharePaperSerySubscribe(id)
+> GetVaultMarketSharePaperResponse createVaultMarketSharePaperSerySubscribe(id, createVaultMarketSharePaperSerySubscribeRequest).execute();
 
 Subscribe with play money to a practice series’ offering.
 
@@ -15018,8 +15333,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketSharePaperSerySubscribeRequest createVaultMarketSharePaperSerySubscribeRequest = new CreateVaultMarketSharePaperSerySubscribeRequest(); // CreateVaultMarketSharePaperSerySubscribeRequest | 
     try {
-      GetVaultMarketSharePaperResponse result = apiInstance.createVaultMarketSharePaperSerySubscribe(id);
+      GetVaultMarketSharePaperResponse result = apiInstance.createVaultMarketSharePaperSerySubscribe(id, createVaultMarketSharePaperSerySubscribeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSharePaperSerySubscribe");
@@ -15037,6 +15354,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketSharePaperSerySubscribeRequest** | **CreateVaultMarketSharePaperSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -15048,7 +15366,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15064,7 +15382,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareRoomHide"></a>
 # **createVaultMarketShareRoomHide**
-> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id)
+> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id, reasonRequest).execute();
 
 Take down one of your own holder-room posts (&#x60;reason&#x60;).
 
@@ -15089,8 +15407,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    ReasonRequest reasonRequest = new ReasonRequest(); // ReasonRequest | 
     try {
-      CreateVaultMarketShareRoomHideResponse result = apiInstance.createVaultMarketShareRoomHide(id);
+      CreateVaultMarketShareRoomHideResponse result = apiInstance.createVaultMarketShareRoomHide(id, reasonRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareRoomHide");
@@ -15108,6 +15428,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **reasonRequest** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -15119,7 +15440,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15135,7 +15456,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSery"></a>
 # **createVaultMarketShareSery**
-> ListVaultMarketShareSeriesItem createVaultMarketShareSery()
+> ListVaultMarketShareSeriesItem createVaultMarketShareSery(createVaultMarketShareSeryRequest).execute();
 
 Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -15159,8 +15480,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketShareSeryRequest createVaultMarketShareSeryRequest = new CreateVaultMarketShareSeryRequest(); // CreateVaultMarketShareSeryRequest | 
     try {
-      ListVaultMarketShareSeriesItem result = apiInstance.createVaultMarketShareSery();
+      ListVaultMarketShareSeriesItem result = apiInstance.createVaultMarketShareSery(createVaultMarketShareSeryRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSery");
@@ -15174,7 +15497,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareSeryRequest** | **CreateVaultMarketShareSeryRequest**|  |
 
 ### Return type
 
@@ -15186,7 +15512,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15202,7 +15528,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketShareSeryBuyout"></a>
 # **createVaultMarketShareSeryBuyout**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareSeryBuyout(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareSeryBuyout(id, createVaultMarketShareSeryBuyoutRequest).execute();
 
 Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
 
@@ -15227,8 +15553,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryBuyoutRequest createVaultMarketShareSeryBuyoutRequest = new CreateVaultMarketShareSeryBuyoutRequest(); // CreateVaultMarketShareSeryBuyoutRequest | 
     try {
-      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareSeryBuyout(id);
+      CreateVaultMarketShareBuyoutFundResponse result = apiInstance.createVaultMarketShareSeryBuyout(id, createVaultMarketShareSeryBuyoutRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryBuyout");
@@ -15246,6 +15574,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryBuyoutRequest** | **CreateVaultMarketShareSeryBuyoutRequest**|  |
 
 ### Return type
 
@@ -15257,7 +15586,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15273,7 +15602,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryGift"></a>
 # **createVaultMarketShareSeryGift**
-> ListVaultMarketShareGiftsItem createVaultMarketShareSeryGift(id)
+> ListVaultMarketShareGiftsItem createVaultMarketShareSeryGift(id, createVaultMarketShareSeryGiftRequest).execute();
 
 Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
 
@@ -15298,8 +15627,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryGiftRequest createVaultMarketShareSeryGiftRequest = new CreateVaultMarketShareSeryGiftRequest(); // CreateVaultMarketShareSeryGiftRequest | 
     try {
-      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareSeryGift(id);
+      ListVaultMarketShareGiftsItem result = apiInstance.createVaultMarketShareSeryGift(id, createVaultMarketShareSeryGiftRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryGift");
@@ -15317,6 +15648,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryGiftRequest** | **CreateVaultMarketShareSeryGiftRequest**|  |
 
 ### Return type
 
@@ -15328,7 +15660,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15344,7 +15676,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryOrder"></a>
 # **createVaultMarketShareSeryOrder**
-> ListVaultMarketShareOrdersItem createVaultMarketShareSeryOrder(id)
+> ListVaultMarketShareOrdersItem createVaultMarketShareSeryOrder(id, createVaultMarketShareSeryOrderRequest).execute();
 
 Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -15369,8 +15701,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryOrderRequest createVaultMarketShareSeryOrderRequest = new CreateVaultMarketShareSeryOrderRequest(); // CreateVaultMarketShareSeryOrderRequest | 
     try {
-      ListVaultMarketShareOrdersItem result = apiInstance.createVaultMarketShareSeryOrder(id);
+      ListVaultMarketShareOrdersItem result = apiInstance.createVaultMarketShareSeryOrder(id, createVaultMarketShareSeryOrderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryOrder");
@@ -15388,6 +15722,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -15399,7 +15734,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15415,7 +15750,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryRecombine"></a>
 # **createVaultMarketShareSeryRecombine**
-> CreateVaultMarketShareSeryRecombineResponse createVaultMarketShareSeryRecombine(id)
+> CreateVaultMarketShareSeryRecombineResponse createVaultMarketShareSeryRecombine(id).createVaultMarketShareSeryRecombineRequest(createVaultMarketShareSeryRecombineRequest).execute();
 
 You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
 
@@ -15440,8 +15775,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryRecombineRequest createVaultMarketShareSeryRecombineRequest = new CreateVaultMarketShareSeryRecombineRequest(); // CreateVaultMarketShareSeryRecombineRequest | 
     try {
-      CreateVaultMarketShareSeryRecombineResponse result = apiInstance.createVaultMarketShareSeryRecombine(id);
+      CreateVaultMarketShareSeryRecombineResponse result = apiInstance.createVaultMarketShareSeryRecombine(id)
+            .createVaultMarketShareSeryRecombineRequest(createVaultMarketShareSeryRecombineRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryRecombine");
@@ -15459,6 +15797,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryRecombineRequest** | **CreateVaultMarketShareSeryRecombineRequest**|  | [optional]
 
 ### Return type
 
@@ -15470,7 +15809,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15486,7 +15825,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryRoom"></a>
 # **createVaultMarketShareSeryRoom**
-> CreateVaultMarketShareSeryRoomResponse createVaultMarketShareSeryRoom(id)
+> CreateVaultMarketShareSeryRoomResponse createVaultMarketShareSeryRoom(id, bodyRequest).execute();
 
 Post in the holder room (shareholders only), up to 1,000 characters.
 
@@ -15511,8 +15850,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    BodyRequest bodyRequest = new BodyRequest(); // BodyRequest | 
     try {
-      CreateVaultMarketShareSeryRoomResponse result = apiInstance.createVaultMarketShareSeryRoom(id);
+      CreateVaultMarketShareSeryRoomResponse result = apiInstance.createVaultMarketShareSeryRoom(id, bodyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryRoom");
@@ -15530,6 +15871,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **bodyRequest** | **BodyRequest**|  |
 
 ### Return type
 
@@ -15541,7 +15883,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15557,7 +15899,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSerySubscribe"></a>
 # **createVaultMarketShareSerySubscribe**
-> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSerySubscribe(id)
+> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSerySubscribe(id, createVaultMarketShareSerySubscribeRequest).execute();
 
 Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -15582,8 +15924,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSerySubscribeRequest createVaultMarketShareSerySubscribeRequest = new CreateVaultMarketShareSerySubscribeRequest(); // CreateVaultMarketShareSerySubscribeRequest | 
     try {
-      ListVaultMarketShareSubscriptionsItem result = apiInstance.createVaultMarketShareSerySubscribe(id);
+      ListVaultMarketShareSubscriptionsItem result = apiInstance.createVaultMarketShareSerySubscribe(id, createVaultMarketShareSerySubscribeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSerySubscribe");
@@ -15601,6 +15945,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSerySubscribeRequest** | **CreateVaultMarketShareSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -15612,7 +15957,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15628,7 +15973,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryUnwatch"></a>
 # **createVaultMarketShareSeryUnwatch**
-> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryUnwatch(id)
+> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryUnwatch(id).createVaultMarketShareSeryUnwatchRequest(createVaultMarketShareSeryUnwatchRequest).execute();
 
 Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
 
@@ -15653,8 +15998,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryUnwatchRequest createVaultMarketShareSeryUnwatchRequest = new CreateVaultMarketShareSeryUnwatchRequest(); // CreateVaultMarketShareSeryUnwatchRequest | 
     try {
-      CreateVaultMarketShareSeryWatchResponse result = apiInstance.createVaultMarketShareSeryUnwatch(id);
+      CreateVaultMarketShareSeryWatchResponse result = apiInstance.createVaultMarketShareSeryUnwatch(id)
+            .createVaultMarketShareSeryUnwatchRequest(createVaultMarketShareSeryUnwatchRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryUnwatch");
@@ -15672,6 +16020,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryUnwatchRequest** | **CreateVaultMarketShareSeryUnwatchRequest**|  | [optional]
 
 ### Return type
 
@@ -15683,7 +16032,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15699,7 +16048,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryUpdate"></a>
 # **createVaultMarketShareSeryUpdate**
-> IdResponse createVaultMarketShareSeryUpdate(id)
+> IdResponse createVaultMarketShareSeryUpdate(id, createVaultMarketShareSeryUpdateRequest).execute();
 
 Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
 
@@ -15724,8 +16073,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryUpdateRequest createVaultMarketShareSeryUpdateRequest = new CreateVaultMarketShareSeryUpdateRequest(); // CreateVaultMarketShareSeryUpdateRequest | 
     try {
-      IdResponse result = apiInstance.createVaultMarketShareSeryUpdate(id);
+      IdResponse result = apiInstance.createVaultMarketShareSeryUpdate(id, createVaultMarketShareSeryUpdateRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryUpdate");
@@ -15743,6 +16094,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryUpdateRequest** | **CreateVaultMarketShareSeryUpdateRequest**|  |
 
 ### Return type
 
@@ -15754,7 +16106,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15770,7 +16122,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryWatch"></a>
 # **createVaultMarketShareSeryWatch**
-> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryWatch(id)
+> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryWatch(id, createVaultMarketShareSeryWatchRequest).execute();
 
 Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
 
@@ -15795,8 +16147,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareSeryWatchRequest createVaultMarketShareSeryWatchRequest = new CreateVaultMarketShareSeryWatchRequest(); // CreateVaultMarketShareSeryWatchRequest | 
     try {
-      CreateVaultMarketShareSeryWatchResponse result = apiInstance.createVaultMarketShareSeryWatch(id);
+      CreateVaultMarketShareSeryWatchResponse result = apiInstance.createVaultMarketShareSeryWatch(id, createVaultMarketShareSeryWatchRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryWatch");
@@ -15814,6 +16168,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareSeryWatchRequest** | **CreateVaultMarketShareSeryWatchRequest**|  |
 
 ### Return type
 
@@ -15825,7 +16180,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -15841,7 +16196,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSeryWithdrawProposal"></a>
 # **createVaultMarketShareSeryWithdrawProposal**
-> ListVaultMarketShareSeriesItem createVaultMarketShareSeryWithdrawProposal(id)
+> ListVaultMarketShareSeriesItem createVaultMarketShareSeryWithdrawProposal(id).execute();
 
 Withdraw your own proposal before its offering opens.
 
@@ -15867,7 +16222,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareSeriesItem result = apiInstance.createVaultMarketShareSeryWithdrawProposal(id);
+      ListVaultMarketShareSeriesItem result = apiInstance.createVaultMarketShareSeryWithdrawProposal(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSeryWithdrawProposal");
@@ -15912,7 +16268,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareSubscriptionCancel"></a>
 # **createVaultMarketShareSubscriptionCancel**
-> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSubscriptionCancel(id)
+> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSubscriptionCancel(id).execute();
 
 Cancel an escrowed subscription while its offering is still open: the escrow is refunded.
 
@@ -15938,7 +16294,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareSubscriptionsItem result = apiInstance.createVaultMarketShareSubscriptionCancel(id);
+      ListVaultMarketShareSubscriptionsItem result = apiInstance.createVaultMarketShareSubscriptionCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareSubscriptionCancel");
@@ -15983,7 +16340,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareViewingBook"></a>
 # **createVaultMarketShareViewingBook**
-> CreateVaultMarketShareViewingBookResponse createVaultMarketShareViewingBook(id)
+> CreateVaultMarketShareViewingBookResponse createVaultMarketShareViewingBook(id).createVaultMarketShareViewingBookRequest(createVaultMarketShareViewingBookRequest).execute();
 
 Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
 
@@ -16008,8 +16365,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketShareViewingBookRequest createVaultMarketShareViewingBookRequest = new CreateVaultMarketShareViewingBookRequest(); // CreateVaultMarketShareViewingBookRequest | 
     try {
-      CreateVaultMarketShareViewingBookResponse result = apiInstance.createVaultMarketShareViewingBook(id);
+      CreateVaultMarketShareViewingBookResponse result = apiInstance.createVaultMarketShareViewingBook(id)
+            .createVaultMarketShareViewingBookRequest(createVaultMarketShareViewingBookRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareViewingBook");
@@ -16027,6 +16387,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketShareViewingBookRequest** | **CreateVaultMarketShareViewingBookRequest**|  | [optional]
 
 ### Return type
 
@@ -16038,7 +16399,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -16054,7 +16415,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShareViewingBookingCancel"></a>
 # **createVaultMarketShareViewingBookingCancel**
-> CreateVaultMarketShareViewingBookingCancelResponse createVaultMarketShareViewingBookingCancel(id)
+> CreateVaultMarketShareViewingBookingCancelResponse createVaultMarketShareViewingBookingCancel(id).execute();
 
 Cancel your viewing-day booking.
 
@@ -16080,7 +16441,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketShareViewingBookingCancelResponse result = apiInstance.createVaultMarketShareViewingBookingCancel(id);
+      CreateVaultMarketShareViewingBookingCancelResponse result = apiInstance.createVaultMarketShareViewingBookingCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShareViewingBookingCancel");
@@ -16125,7 +16487,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketShort"></a>
 # **createVaultMarketShort**
-> CreateVaultMarketLongResponse createVaultMarketShort()
+> CreateVaultMarketLongResponse createVaultMarketShort().execute();
 
 Short a book key: borrow &#x60;units&#x60; lent units (default 1; at most 25/10/3/1 by liquidity tier A/B/C/D) and sell each at &#x60;limitCents&#x60; or better, posting collateral for all of them (50% of the mark each; CBX counts at half, up to 30%). All units are borrowed or none unless &#x60;allowPartial&#x60;. A partial sale opens with the units sold. Returns &#x60;{ positionId, matched, units }&#x60;.
 
@@ -16150,7 +16512,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketLongResponse result = apiInstance.createVaultMarketShort();
+      CreateVaultMarketLongResponse result = apiInstance.createVaultMarketShort()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketShort");
@@ -16192,7 +16555,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketSupplyBatchLabel"></a>
 # **createVaultMarketSupplyBatchLabel**
-> GetVaultMarketSupplyBatchResponse createVaultMarketSupplyBatchLabel(id)
+> GetVaultMarketSupplyBatchResponse createVaultMarketSupplyBatchLabel(id).createVaultMarketSupplyBatchLabelRequest(createVaultMarketSupplyBatchLabelRequest).execute();
 
 Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
 
@@ -16217,8 +16580,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultMarketSupplyBatchLabelRequest createVaultMarketSupplyBatchLabelRequest = new CreateVaultMarketSupplyBatchLabelRequest(); // CreateVaultMarketSupplyBatchLabelRequest | 
     try {
-      GetVaultMarketSupplyBatchResponse result = apiInstance.createVaultMarketSupplyBatchLabel(id);
+      GetVaultMarketSupplyBatchResponse result = apiInstance.createVaultMarketSupplyBatchLabel(id)
+            .createVaultMarketSupplyBatchLabelRequest(createVaultMarketSupplyBatchLabelRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSupplyBatchLabel");
@@ -16236,6 +16602,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultMarketSupplyBatchLabelRequest** | **CreateVaultMarketSupplyBatchLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -16247,7 +16614,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -16263,7 +16630,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketSupplyInvite"></a>
 # **createVaultMarketSupplyInvite**
-> IdStatusResponse createVaultMarketSupplyInvite(id)
+> IdStatusResponse createVaultMarketSupplyInvite(id).execute();
 
 Accept or decline a Market Open invite (&#x60;accept&#x60;).
 
@@ -16289,7 +16656,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      IdStatusResponse result = apiInstance.createVaultMarketSupplyInvite(id);
+      IdStatusResponse result = apiInstance.createVaultMarketSupplyInvite(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSupplyInvite");
@@ -16334,7 +16702,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketSupplySend"></a>
 # **createVaultMarketSupplySend**
-> CreateVaultMarketSupplySendResponse createVaultMarketSupplySend()
+> CreateVaultMarketSupplySendResponse createVaultMarketSupplySend(createVaultMarketSupplySendRequest).execute();
 
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
 
@@ -16358,8 +16726,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketSupplySendRequest createVaultMarketSupplySendRequest = new CreateVaultMarketSupplySendRequest(); // CreateVaultMarketSupplySendRequest | 
     try {
-      CreateVaultMarketSupplySendResponse result = apiInstance.createVaultMarketSupplySend();
+      CreateVaultMarketSupplySendResponse result = apiInstance.createVaultMarketSupplySend(createVaultMarketSupplySendRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSupplySend");
@@ -16373,7 +16743,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendRequest** | **CreateVaultMarketSupplySendRequest**|  |
 
 ### Return type
 
@@ -16385,7 +16758,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -16401,7 +16774,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketSupplySendIn"></a>
 # **createVaultMarketSupplySendIn**
-> CreateVaultMarketSupplySendInResponse createVaultMarketSupplySendIn()
+> CreateVaultMarketSupplySendInResponse createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest).execute();
 
 Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
 
@@ -16425,8 +16798,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketSupplySendInRequest createVaultMarketSupplySendInRequest = new CreateVaultMarketSupplySendInRequest(); // CreateVaultMarketSupplySendInRequest | 
     try {
-      CreateVaultMarketSupplySendInResponse result = apiInstance.createVaultMarketSupplySendIn();
+      CreateVaultMarketSupplySendInResponse result = apiInstance.createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketSupplySendIn");
@@ -16440,7 +16815,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendInRequest** | **CreateVaultMarketSupplySendInRequest**|  |
 
 ### Return type
 
@@ -16452,7 +16830,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -16468,7 +16846,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketTerm"></a>
 # **createVaultMarketTerm**
-> TermsVersionResponse createVaultMarketTerm()
+> TermsVersionResponse createVaultMarketTerm().execute();
 
 Accept the current lending terms (needed to lend or short). Returns &#x60;{ termsVersion }&#x60;.
 
@@ -16493,7 +16871,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      TermsVersionResponse result = apiInstance.createVaultMarketTerm();
+      TermsVersionResponse result = apiInstance.createVaultMarketTerm()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketTerm");
@@ -16535,7 +16914,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketTodClaimObject"></a>
 # **createVaultMarketTodClaimObject**
-> CreateVaultMarketTodClaimObjectResponse createVaultMarketTodClaimObject(id)
+> CreateVaultMarketTodClaimObjectResponse createVaultMarketTodClaimObject(id).execute();
 
 Stop a transfer-on-death claim made on your own account. Returns &#x60;{ id, status, estateUnlocked }&#x60;.
 
@@ -16561,7 +16940,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketTodClaimObjectResponse result = apiInstance.createVaultMarketTodClaimObject(id);
+      CreateVaultMarketTodClaimObjectResponse result = apiInstance.createVaultMarketTodClaimObject(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketTodClaimObject");
@@ -16606,7 +16986,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketTodMyClaim"></a>
 # **createVaultMarketTodMyClaim**
-> CreateVaultMarketTodMyClaimResponse createVaultMarketTodMyClaim()
+> CreateVaultMarketTodMyClaimResponse createVaultMarketTodMyClaim().execute();
 
 Start a claim as a named beneficiary (ID first), naming the account holder by @username or email. It stays a draft until you add documents and submit. Returns &#x60;{ id, status, existing }&#x60;.
 
@@ -16631,7 +17011,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketTodMyClaimResponse result = apiInstance.createVaultMarketTodMyClaim();
+      CreateVaultMarketTodMyClaimResponse result = apiInstance.createVaultMarketTodMyClaim()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketTodMyClaim");
@@ -16673,7 +17054,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketTodMyClaimDocument"></a>
 # **createVaultMarketTodMyClaimDocument**
-> CreateVaultMarketTodMyClaimDocumentResponse createVaultMarketTodMyClaimDocument(id)
+> CreateVaultMarketTodMyClaimDocumentResponse createVaultMarketTodMyClaimDocument(id).execute();
 
 Add one document to a draft claim (or one ops asked more of): kind, filename and the file as base64 (PDF, JPEG or PNG, up to 8 MB). Kept privately for ops review. Returns &#x60;{ id, kind, label, filename, bytes }&#x60;.
 
@@ -16699,7 +17080,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketTodMyClaimDocumentResponse result = apiInstance.createVaultMarketTodMyClaimDocument(id);
+      CreateVaultMarketTodMyClaimDocumentResponse result = apiInstance.createVaultMarketTodMyClaimDocument(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketTodMyClaimDocument");
@@ -16744,7 +17126,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketTodMyClaimSubmit"></a>
 # **createVaultMarketTodMyClaimSubmit**
-> IdStatusResponse createVaultMarketTodMyClaimSubmit(id)
+> IdStatusResponse createVaultMarketTodMyClaimSubmit(id).execute();
 
 Send a claim for ops review (it needs a death certificate). The account holder is told and can stop it. Returns &#x60;{ id, status }&#x60;.
 
@@ -16770,7 +17152,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      IdStatusResponse result = apiInstance.createVaultMarketTodMyClaimSubmit(id);
+      IdStatusResponse result = apiInstance.createVaultMarketTodMyClaimSubmit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketTodMyClaimSubmit");
@@ -16815,7 +17198,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketTodMyClaimWithdraw"></a>
 # **createVaultMarketTodMyClaimWithdraw**
-> IdStatusResponse createVaultMarketTodMyClaimWithdraw(id)
+> IdStatusResponse createVaultMarketTodMyClaimWithdraw(id).execute();
 
 Withdraw a claim before it is released. Returns &#x60;{ id, status }&#x60;.
 
@@ -16841,7 +17224,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      IdStatusResponse result = apiInstance.createVaultMarketTodMyClaimWithdraw(id);
+      IdStatusResponse result = apiInstance.createVaultMarketTodMyClaimWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketTodMyClaimWithdraw");
@@ -16886,7 +17270,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketTodTerm"></a>
 # **createVaultMarketTodTerm**
-> TermsVersionResponse createVaultMarketTodTerm()
+> TermsVersionResponse createVaultMarketTodTerm().execute();
 
 Accept the current transfer-on-death terms. Returns &#x60;{ termsVersion }&#x60;.
 
@@ -16911,7 +17295,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      TermsVersionResponse result = apiInstance.createVaultMarketTodTerm();
+      TermsVersionResponse result = apiInstance.createVaultMarketTodTerm()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketTodTerm");
@@ -16953,7 +17338,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketUnitEvidenceScan"></a>
 # **createVaultMarketUnitEvidenceScan**
-> GetVaultMarketUnitEvidenceResponse createVaultMarketUnitEvidenceScan(id)
+> GetVaultMarketUnitEvidenceResponse createVaultMarketUnitEvidenceScan(id).execute();
 
 Add a finished scan of your own (&#x60;captureId&#x60;, of the same catalogue item) to your vault unit. Shown as added by the owner, not as intake evidence.
 
@@ -16979,7 +17364,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketUnitEvidenceResponse result = apiInstance.createVaultMarketUnitEvidenceScan(id);
+      GetVaultMarketUnitEvidenceResponse result = apiInstance.createVaultMarketUnitEvidenceScan(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketUnitEvidenceScan");
@@ -17024,7 +17410,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketUnitSellNow"></a>
 # **createVaultMarketUnitSellNow**
-> CreateVaultMarketInstantExitResponse createVaultMarketUnitSellNow(id)
+> CreateVaultMarketInstantExitResponse createVaultMarketUnitSellNow(id).execute();
 
 Sell one unit of this item now into the best bid (Instant Exit: an immediate-or-cancel pro order), never below &#x60;minCents&#x60;. Returns &#x60;{ status: filled | missed, filledCents, quote, order }&#x60;.
 
@@ -17050,7 +17436,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketInstantExitResponse result = apiInstance.createVaultMarketUnitSellNow(id);
+      CreateVaultMarketInstantExitResponse result = apiInstance.createVaultMarketUnitSellNow(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketUnitSellNow");
@@ -17095,7 +17482,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultMarketValuationStatement"></a>
 # **createVaultMarketValuationStatement**
-> CreateVaultMarketValuationStatementResponse createVaultMarketValuationStatement()
+> CreateVaultMarketValuationStatementResponse createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest).execute();
 
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
 
@@ -17119,8 +17506,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketValuationStatementRequest createVaultMarketValuationStatementRequest = new CreateVaultMarketValuationStatementRequest(); // CreateVaultMarketValuationStatementRequest | 
     try {
-      CreateVaultMarketValuationStatementResponse result = apiInstance.createVaultMarketValuationStatement();
+      CreateVaultMarketValuationStatementResponse result = apiInstance.createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketValuationStatement");
@@ -17134,7 +17523,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketValuationStatementRequest** | **CreateVaultMarketValuationStatementRequest**|  |
 
 ### Return type
 
@@ -17146,7 +17538,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -17162,7 +17554,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketWatchlist"></a>
 # **createVaultMarketWatchlist**
-> CreateVaultMarketWatchlistResponse createVaultMarketWatchlist()
+> CreateVaultMarketWatchlistResponse createVaultMarketWatchlist().execute();
 
 Watch a book key. Returns &#x60;{ bookKey, watching }&#x60;.
 
@@ -17187,7 +17579,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketWatchlistResponse result = apiInstance.createVaultMarketWatchlist();
+      CreateVaultMarketWatchlistResponse result = apiInstance.createVaultMarketWatchlist()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketWatchlist");
@@ -17229,7 +17622,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultMarketWidgetToken"></a>
 # **createVaultMarketWidgetToken**
-> CreateVaultMarketWidgetTokenResponse createVaultMarketWidgetToken()
+> CreateVaultMarketWidgetTokenResponse createVaultMarketWidgetToken().createVaultMarketWidgetTokenRequest(createVaultMarketWidgetTokenRequest).execute();
 
 Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
 
@@ -17253,8 +17646,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultMarketWidgetTokenRequest createVaultMarketWidgetTokenRequest = new CreateVaultMarketWidgetTokenRequest(); // CreateVaultMarketWidgetTokenRequest | 
     try {
-      CreateVaultMarketWidgetTokenResponse result = apiInstance.createVaultMarketWidgetToken();
+      CreateVaultMarketWidgetTokenResponse result = apiInstance.createVaultMarketWidgetToken()
+            .createVaultMarketWidgetTokenRequest(createVaultMarketWidgetTokenRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultMarketWidgetToken");
@@ -17268,7 +17664,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketWidgetTokenRequest** | **CreateVaultMarketWidgetTokenRequest**|  | [optional]
 
 ### Return type
 
@@ -17280,7 +17679,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -17296,7 +17695,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultReceiptTokenConfirm"></a>
 # **createVaultReceiptTokenConfirm**
-> CreateVaultReceiptTokenConfirmResponse createVaultReceiptTokenConfirm(id)
+> CreateVaultReceiptTokenConfirmResponse createVaultReceiptTokenConfirm(id).createVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest).execute();
 
 After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
 
@@ -17321,8 +17720,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultReceiptTokenConfirmRequest createVaultReceiptTokenConfirmRequest = new CreateVaultReceiptTokenConfirmRequest(); // CreateVaultReceiptTokenConfirmRequest | 
     try {
-      CreateVaultReceiptTokenConfirmResponse result = apiInstance.createVaultReceiptTokenConfirm(id);
+      CreateVaultReceiptTokenConfirmResponse result = apiInstance.createVaultReceiptTokenConfirm(id)
+            .createVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultReceiptTokenConfirm");
@@ -17340,6 +17742,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -17351,7 +17754,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -17367,7 +17770,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultReceiptTokenExport"></a>
 # **createVaultReceiptTokenExport**
-> CreateVaultReceiptTokenExportResponse createVaultReceiptTokenExport()
+> CreateVaultReceiptTokenExportResponse createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest).execute();
 
 Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
 
@@ -17391,8 +17794,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultReceiptTokenExportRequest createVaultReceiptTokenExportRequest = new CreateVaultReceiptTokenExportRequest(); // CreateVaultReceiptTokenExportRequest | 
     try {
-      CreateVaultReceiptTokenExportResponse result = apiInstance.createVaultReceiptTokenExport();
+      CreateVaultReceiptTokenExportResponse result = apiInstance.createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultReceiptTokenExport");
@@ -17406,7 +17811,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenExportRequest** | **CreateVaultReceiptTokenExportRequest**|  |
 
 ### Return type
 
@@ -17418,7 +17826,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -17434,7 +17842,7 @@ This endpoint does not need any parameter.
 
 <a name="createVaultReceiptTokenRedeem"></a>
 # **createVaultReceiptTokenRedeem**
-> CreateVaultReceiptTokenRedeemResponse createVaultReceiptTokenRedeem(id)
+> CreateVaultReceiptTokenRedeemResponse createVaultReceiptTokenRedeem(id, createVaultReceiptTokenRedeemRequest).execute();
 
 Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
 
@@ -17459,8 +17867,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultReceiptTokenRedeemRequest createVaultReceiptTokenRedeemRequest = new CreateVaultReceiptTokenRedeemRequest(); // CreateVaultReceiptTokenRedeemRequest | 
     try {
-      CreateVaultReceiptTokenRedeemResponse result = apiInstance.createVaultReceiptTokenRedeem(id);
+      CreateVaultReceiptTokenRedeemResponse result = apiInstance.createVaultReceiptTokenRedeem(id, createVaultReceiptTokenRedeemRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultReceiptTokenRedeem");
@@ -17478,6 +17888,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -17489,7 +17900,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -17505,7 +17916,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultReceiptTokenRedeemConfirm"></a>
 # **createVaultReceiptTokenRedeemConfirm**
-> CreateVaultReceiptTokenRedeemConfirmResponse createVaultReceiptTokenRedeemConfirm(id)
+> CreateVaultReceiptTokenRedeemConfirmResponse createVaultReceiptTokenRedeemConfirm(id).createVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest).execute();
 
 After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
 
@@ -17530,8 +17941,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVaultReceiptTokenConfirmRequest createVaultReceiptTokenConfirmRequest = new CreateVaultReceiptTokenConfirmRequest(); // CreateVaultReceiptTokenConfirmRequest | 
     try {
-      CreateVaultReceiptTokenRedeemConfirmResponse result = apiInstance.createVaultReceiptTokenRedeemConfirm(id);
+      CreateVaultReceiptTokenRedeemConfirmResponse result = apiInstance.createVaultReceiptTokenRedeemConfirm(id)
+            .createVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultReceiptTokenRedeemConfirm");
@@ -17549,6 +17963,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -17560,7 +17975,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -17576,7 +17991,7 @@ Name | Type | Description  | Notes
 
 <a name="createVaultReceiptTokenWalletAllow"></a>
 # **createVaultReceiptTokenWalletAllow**
-> CreateVaultReceiptTokenWalletAllowResponse createVaultReceiptTokenWalletAllow()
+> CreateVaultReceiptTokenWalletAllowResponse createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest).execute();
 
 Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
 
@@ -17600,8 +18015,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    CreateVaultReceiptTokenRedeemRequest createVaultReceiptTokenRedeemRequest = new CreateVaultReceiptTokenRedeemRequest(); // CreateVaultReceiptTokenRedeemRequest | 
     try {
-      CreateVaultReceiptTokenWalletAllowResponse result = apiInstance.createVaultReceiptTokenWalletAllow();
+      CreateVaultReceiptTokenWalletAllowResponse result = apiInstance.createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#createVaultReceiptTokenWalletAllow");
@@ -17615,7 +18032,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -17627,7 +18047,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -17643,7 +18063,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteVaultMarketAgentWatch"></a>
 # **deleteVaultMarketAgentWatch**
-> ListVaultMarketAgentWatchesItem deleteVaultMarketAgentWatch(id)
+> ListVaultMarketAgentWatchesItem deleteVaultMarketAgentWatch(id).execute();
 
 Cancel a live price watch. Returns the watch.
 
@@ -17669,7 +18089,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketAgentWatchesItem result = apiInstance.deleteVaultMarketAgentWatch(id);
+      ListVaultMarketAgentWatchesItem result = apiInstance.deleteVaultMarketAgentWatch(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketAgentWatch");
@@ -17714,7 +18135,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketAlert"></a>
 # **deleteVaultMarketAlert**
-> OkResponse deleteVaultMarketAlert(id)
+> OkResponse deleteVaultMarketAlert(id).execute();
 
 Delete a price alert. Returns &#x60;{ ok }&#x60;.
 
@@ -17740,7 +18161,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.deleteVaultMarketAlert(id);
+      OkResponse result = apiInstance.deleteVaultMarketAlert(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketAlert");
@@ -17785,7 +18207,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketAutoBuy"></a>
 # **deleteVaultMarketAutoBuy**
-> DeleteVaultMarketAutoBuyResponse deleteVaultMarketAutoBuy()
+> DeleteVaultMarketAutoBuyResponse deleteVaultMarketAutoBuy().execute();
 
 Stop Auto-buy with payouts. The history stays.
 
@@ -17810,7 +18232,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      DeleteVaultMarketAutoBuyResponse result = apiInstance.deleteVaultMarketAutoBuy();
+      DeleteVaultMarketAutoBuyResponse result = apiInstance.deleteVaultMarketAutoBuy()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketAutoBuy");
@@ -17852,7 +18275,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteVaultMarketBullionFamilyPeg"></a>
 # **deleteVaultMarketBullionFamilyPeg**
-> ListVaultMarketBullionFamilyPegsItem deleteVaultMarketBullionFamilyPeg(id)
+> ListVaultMarketBullionFamilyPegsItem deleteVaultMarketBullionFamilyPeg(id).execute();
 
 Stop a family-wide quote: every leg order comes off the book; what filled stays filled.
 
@@ -17878,7 +18301,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketBullionFamilyPegsItem result = apiInstance.deleteVaultMarketBullionFamilyPeg(id);
+      ListVaultMarketBullionFamilyPegsItem result = apiInstance.deleteVaultMarketBullionFamilyPeg(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketBullionFamilyPeg");
@@ -17923,7 +18347,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketBullionPeg"></a>
 # **deleteVaultMarketBullionPeg**
-> ListVaultMarketBullionPegsItem deleteVaultMarketBullionPeg(id)
+> ListVaultMarketBullionPegsItem deleteVaultMarketBullionPeg(id).execute();
 
 Stop a spot-pegged quote: its resting order comes off the book; what filled stays filled.
 
@@ -17949,7 +18373,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketBullionPegsItem result = apiInstance.deleteVaultMarketBullionPeg(id);
+      ListVaultMarketBullionPegsItem result = apiInstance.deleteVaultMarketBullionPeg(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketBullionPeg");
@@ -17994,7 +18419,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketDealerBand"></a>
 # **deleteVaultMarketDealerBand**
-> ListVaultMarketDealerBandsItem deleteVaultMarketDealerBand()
+> ListVaultMarketDealerBandsItem deleteVaultMarketDealerBand().execute();
 
 Stop a band on a key; its standing bid comes off.
 
@@ -18019,7 +18444,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketDealerBandsItem result = apiInstance.deleteVaultMarketDealerBand();
+      ListVaultMarketDealerBandsItem result = apiInstance.deleteVaultMarketDealerBand()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketDealerBand");
@@ -18061,7 +18487,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteVaultMarketEntityMember"></a>
 # **deleteVaultMarketEntityMember**
-> OkResponse deleteVaultMarketEntityMember(id, memberId)
+> OkResponse deleteVaultMarketEntityMember(id, memberId).execute();
 
 Admin: remove a member (or leave, yourself). An entity always keeps one admin.
 
@@ -18088,7 +18514,8 @@ public class Example {
     String id = "id_example"; // String | 
     String memberId = "memberId_example"; // String | 
     try {
-      OkResponse result = apiInstance.deleteVaultMarketEntityMember(id, memberId);
+      OkResponse result = apiInstance.deleteVaultMarketEntityMember(id, memberId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketEntityMember");
@@ -18134,7 +18561,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketFollowCopyWatch"></a>
 # **deleteVaultMarketFollowCopyWatch**
-> DeleteVaultMarketFollowCopyWatchResponse deleteVaultMarketFollowCopyWatch(handle)
+> DeleteVaultMarketFollowCopyWatchResponse deleteVaultMarketFollowCopyWatch(handle).execute();
 
 Stop copy-watching a collector.
 
@@ -18160,7 +18587,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String handle = "handle_example"; // String | 
     try {
-      DeleteVaultMarketFollowCopyWatchResponse result = apiInstance.deleteVaultMarketFollowCopyWatch(handle);
+      DeleteVaultMarketFollowCopyWatchResponse result = apiInstance.deleteVaultMarketFollowCopyWatch(handle)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketFollowCopyWatch");
@@ -18205,7 +18633,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketIndex"></a>
 # **deleteVaultMarketIndex**
-> OkResponse deleteVaultMarketIndex(slug)
+> OkResponse deleteVaultMarketIndex(slug).execute();
 
 Delete an index of your own. Returns &#x60;{ ok }&#x60;.
 
@@ -18231,7 +18659,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      OkResponse result = apiInstance.deleteVaultMarketIndex(slug);
+      OkResponse result = apiInstance.deleteVaultMarketIndex(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketIndex");
@@ -18276,7 +18705,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketLocate"></a>
 # **deleteVaultMarketLocate**
-> ListVaultMarketLocateMineItem deleteVaultMarketLocate(id)
+> ListVaultMarketLocateMineItem deleteVaultMarketLocate(id).execute();
 
 Release a live locate before it lapses.
 
@@ -18302,7 +18731,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketLocateMineItem result = apiInstance.deleteVaultMarketLocate(id);
+      ListVaultMarketLocateMineItem result = apiInstance.deleteVaultMarketLocate(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketLocate");
@@ -18347,7 +18777,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketOpeningWaitlist"></a>
 # **deleteVaultMarketOpeningWaitlist**
-> DeleteVaultMarketOpeningWaitlistResponse deleteVaultMarketOpeningWaitlist(slug)
+> DeleteVaultMarketOpeningWaitlistResponse deleteVaultMarketOpeningWaitlist(slug).execute();
 
 Leave a key&#39;s waitlist.
 
@@ -18373,7 +18803,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      DeleteVaultMarketOpeningWaitlistResponse result = apiInstance.deleteVaultMarketOpeningWaitlist(slug);
+      DeleteVaultMarketOpeningWaitlistResponse result = apiInstance.deleteVaultMarketOpeningWaitlist(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketOpeningWaitlist");
@@ -18418,7 +18849,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketPredictionAlert"></a>
 # **deleteVaultMarketPredictionAlert**
-> OkResponse deleteVaultMarketPredictionAlert(id)
+> OkResponse deleteVaultMarketPredictionAlert(id).execute();
 
 Remove a probability alert. Returns &#x60;{ ok }&#x60;.
 
@@ -18444,7 +18875,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.deleteVaultMarketPredictionAlert(id);
+      OkResponse result = apiInstance.deleteVaultMarketPredictionAlert(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketPredictionAlert");
@@ -18489,7 +18921,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketPredictionCard"></a>
 # **deleteVaultMarketPredictionCard**
-> OkResponse deleteVaultMarketPredictionCard(id)
+> OkResponse deleteVaultMarketPredictionCard(id).execute();
 
 Take an \&quot;I called it\&quot; card down; its link stops working. Returns &#x60;{ ok }&#x60;.
 
@@ -18515,7 +18947,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.deleteVaultMarketPredictionCard(id);
+      OkResponse result = apiInstance.deleteVaultMarketPredictionCard(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketPredictionCard");
@@ -18560,7 +18993,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketPredictionComment"></a>
 # **deleteVaultMarketPredictionComment**
-> OkResponse deleteVaultMarketPredictionComment(id)
+> OkResponse deleteVaultMarketPredictionComment(id).execute();
 
 Delete your comment.
 
@@ -18586,7 +19019,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.deleteVaultMarketPredictionComment(id);
+      OkResponse result = apiInstance.deleteVaultMarketPredictionComment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketPredictionComment");
@@ -18631,7 +19065,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketPredictionForecasterFollow"></a>
 # **deleteVaultMarketPredictionForecasterFollow**
-> CreateVaultMarketPredictionForecasterFollowResponse deleteVaultMarketPredictionForecasterFollow(id)
+> CreateVaultMarketPredictionForecasterFollowResponse deleteVaultMarketPredictionForecasterFollow(id).execute();
 
 Stop following a forecaster.
 
@@ -18657,7 +19091,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionForecasterFollowResponse result = apiInstance.deleteVaultMarketPredictionForecasterFollow(id);
+      CreateVaultMarketPredictionForecasterFollowResponse result = apiInstance.deleteVaultMarketPredictionForecasterFollow(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketPredictionForecasterFollow");
@@ -18702,7 +19137,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketPriceWidget"></a>
 # **deleteVaultMarketPriceWidget**
-> DeleteVaultMarketPriceWidgetResponse deleteVaultMarketPriceWidget(id)
+> DeleteVaultMarketPriceWidgetResponse deleteVaultMarketPriceWidget(id).execute();
 
 Delete a widget. Pages that still paste it show that it is no longer available. Returns &#x60;{ id, archived }&#x60;.
 
@@ -18728,7 +19163,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteVaultMarketPriceWidgetResponse result = apiInstance.deleteVaultMarketPriceWidget(id);
+      DeleteVaultMarketPriceWidgetResponse result = apiInstance.deleteVaultMarketPriceWidget(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketPriceWidget");
@@ -18773,7 +19209,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketProQuote"></a>
 # **deleteVaultMarketProQuote**
-> DeleteVaultMarketProQuoteResponse deleteVaultMarketProQuote()
+> DeleteVaultMarketProQuoteResponse deleteVaultMarketProQuote().execute();
 
 Pull your quote on a book key, or every quote. Returns &#x60;{ pulled }&#x60;.
 
@@ -18798,7 +19234,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      DeleteVaultMarketProQuoteResponse result = apiInstance.deleteVaultMarketProQuote();
+      DeleteVaultMarketProQuoteResponse result = apiInstance.deleteVaultMarketProQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketProQuote");
@@ -18840,7 +19277,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteVaultMarketProfileFollow"></a>
 # **deleteVaultMarketProfileFollow**
-> CreateVaultMarketProfileFollowResponse deleteVaultMarketProfileFollow(handle)
+> CreateVaultMarketProfileFollowResponse deleteVaultMarketProfileFollow(handle).execute();
 
 Stop following someone.
 
@@ -18866,7 +19303,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String handle = "handle_example"; // String | 
     try {
-      CreateVaultMarketProfileFollowResponse result = apiInstance.deleteVaultMarketProfileFollow(handle);
+      CreateVaultMarketProfileFollowResponse result = apiInstance.deleteVaultMarketProfileFollow(handle)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketProfileFollow");
@@ -18911,7 +19349,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketRecurring"></a>
 # **deleteVaultMarketRecurring**
-> ListVaultMarketRecurringItem deleteVaultMarketRecurring(id)
+> ListVaultMarketRecurringItem deleteVaultMarketRecurring(id).execute();
 
 Stop a recurring buy for good; its history stays.
 
@@ -18937,7 +19375,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketRecurringItem result = apiInstance.deleteVaultMarketRecurring(id);
+      ListVaultMarketRecurringItem result = apiInstance.deleteVaultMarketRecurring(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketRecurring");
@@ -18982,7 +19421,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketSetGoal"></a>
 # **deleteVaultMarketSetGoal**
-> DeleteVaultMarketSetGoalResponse deleteVaultMarketSetGoal(id)
+> DeleteVaultMarketSetGoalResponse deleteVaultMarketSetGoal(id).execute();
 
 Remove a set goal. A working basket bid is cancelled first; what filled stays in your vault.
 
@@ -19008,7 +19447,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteVaultMarketSetGoalResponse result = apiInstance.deleteVaultMarketSetGoal(id);
+      DeleteVaultMarketSetGoalResponse result = apiInstance.deleteVaultMarketSetGoal(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketSetGoal");
@@ -19053,7 +19493,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketShareCard"></a>
 # **deleteVaultMarketShareCard**
-> OkResponse deleteVaultMarketShareCard(id)
+> OkResponse deleteVaultMarketShareCard(id).execute();
 
 Take a share card down: its link and image stop working. Returns &#x60;{ ok }&#x60;.
 
@@ -19079,7 +19519,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deleteVaultMarketShareCard(id);
+      OkResponse result = apiInstance.deleteVaultMarketShareCard(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketShareCard");
@@ -19124,7 +19565,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketSupplyRoundUp"></a>
 # **deleteVaultMarketSupplyRoundUp**
-> GetVaultMarketSupplyRoundUpResponse deleteVaultMarketSupplyRoundUp()
+> GetVaultMarketSupplyRoundUpResponse deleteVaultMarketSupplyRoundUp().execute();
 
 Stop the round-up (its history stays; an armed buy is cancelled).
 
@@ -19149,7 +19590,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSupplyRoundUpResponse result = apiInstance.deleteVaultMarketSupplyRoundUp();
+      GetVaultMarketSupplyRoundUpResponse result = apiInstance.deleteVaultMarketSupplyRoundUp()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketSupplyRoundUp");
@@ -19191,7 +19633,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteVaultMarketUnitEvidence"></a>
 # **deleteVaultMarketUnitEvidence**
-> GetVaultMarketUnitEvidenceResponse deleteVaultMarketUnitEvidence(id, evidenceId)
+> GetVaultMarketUnitEvidenceResponse deleteVaultMarketUnitEvidence(id, evidenceId).execute();
 
 Take back a scan you added to your vault unit (intake evidence stays).
 
@@ -19218,7 +19660,8 @@ public class Example {
     String id = "id_example"; // String | 
     String evidenceId = "evidenceId_example"; // String | 
     try {
-      GetVaultMarketUnitEvidenceResponse result = apiInstance.deleteVaultMarketUnitEvidence(id, evidenceId);
+      GetVaultMarketUnitEvidenceResponse result = apiInstance.deleteVaultMarketUnitEvidence(id, evidenceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketUnitEvidence");
@@ -19264,7 +19707,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteVaultMarketWatchlist"></a>
 # **deleteVaultMarketWatchlist**
-> CreateVaultMarketWatchlistResponse deleteVaultMarketWatchlist()
+> CreateVaultMarketWatchlistResponse deleteVaultMarketWatchlist().execute();
 
 Stop watching a book key (&#x60;?bookKey&#x3D;&#x60;). Returns &#x60;{ bookKey, watching }&#x60;.
 
@@ -19289,7 +19732,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      CreateVaultMarketWatchlistResponse result = apiInstance.deleteVaultMarketWatchlist();
+      CreateVaultMarketWatchlistResponse result = apiInstance.deleteVaultMarketWatchlist()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketWatchlist");
@@ -19331,7 +19775,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteVaultMarketWidgetToken"></a>
 # **deleteVaultMarketWidgetToken**
-> DeleteVaultMarketWidgetTokenResponse deleteVaultMarketWidgetToken()
+> DeleteVaultMarketWidgetTokenResponse deleteVaultMarketWidgetToken().execute();
 
 Turn the widget off on every phone: revokes all your widget tokens. Returns &#x60;{ revoked }&#x60;, how many.
 
@@ -19356,7 +19800,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      DeleteVaultMarketWidgetTokenResponse result = apiInstance.deleteVaultMarketWidgetToken();
+      DeleteVaultMarketWidgetTokenResponse result = apiInstance.deleteVaultMarketWidgetToken()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketWidgetToken");
@@ -19398,7 +19843,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteVaultMarketWidgetTokenById"></a>
 # **deleteVaultMarketWidgetTokenById**
-> DeleteVaultMarketWidgetTokenByIdResponse deleteVaultMarketWidgetTokenById(id)
+> DeleteVaultMarketWidgetTokenByIdResponse deleteVaultMarketWidgetTokenById(id).execute();
 
 Turn the widget off on one phone: revokes that widget token at once. Only a widget token can be revoked here.
 
@@ -19424,7 +19869,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteVaultMarketWidgetTokenByIdResponse result = apiInstance.deleteVaultMarketWidgetTokenById(id);
+      DeleteVaultMarketWidgetTokenByIdResponse result = apiInstance.deleteVaultMarketWidgetTokenById(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#deleteVaultMarketWidgetTokenById");
@@ -19469,7 +19915,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultAttestation"></a>
 # **getVaultAttestation**
-> GetVaultAttestationResponse getVaultAttestation()
+> GetVaultAttestationResponse getVaultAttestation().execute();
 
 Vault attestations: independent physical counts, the insurance certificate (with a warning when insured value in the vault exceeds its aggregate or per-occurrence limit), SOC 1 Type II and SOC 2 reports. Each carries its signed document.
 
@@ -19494,7 +19940,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultAttestationResponse result = apiInstance.getVaultAttestation();
+      GetVaultAttestationResponse result = apiInstance.getVaultAttestation()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultAttestation");
@@ -19536,7 +19983,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketAccount"></a>
 # **getVaultMarketAccount**
-> GetVaultMarketAccountResponse getVaultMarketAccount()
+> GetVaultMarketAccountResponse getVaultMarketAccount().execute();
 
 Which Vault Markets registrations are live (and the env each waits on), your custodian account, limits and balances.
 
@@ -19561,7 +20008,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketAccountResponse result = apiInstance.getVaultMarketAccount();
+      GetVaultMarketAccountResponse result = apiInstance.getVaultMarketAccount()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAccount");
@@ -19603,7 +20051,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketAdl"></a>
 # **getVaultMarketAdl**
-> GetVaultMarketAdlResponse getVaultMarketAdl()
+> GetVaultMarketAdlResponse getVaultMarketAdl().execute();
 
 The insurance fund (booked and free to draw), the most one event may draw before auto-deleveraging (ADL) starts, the loss waterfall in order, and the latest ADL events (no user or position ids). Money in cents.
 
@@ -19628,7 +20076,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketAdlResponse result = apiInstance.getVaultMarketAdl();
+      GetVaultMarketAdlResponse result = apiInstance.getVaultMarketAdl()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAdl");
@@ -19670,7 +20119,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketAdlPosition"></a>
 # **getVaultMarketAdlPosition**
-> ListVaultMarketAdlPositionsItem getVaultMarketAdlPosition(id)
+> ListVaultMarketAdlPositionsItem getVaultMarketAdlPosition(id).execute();
 
 One of your positions with its ADL lights (0 once it has ended).
 
@@ -19696,7 +20145,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketAdlPositionsItem result = apiInstance.getVaultMarketAdlPosition(id);
+      ListVaultMarketAdlPositionsItem result = apiInstance.getVaultMarketAdlPosition(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAdlPosition");
@@ -19741,7 +20191,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketAdvanceQuote"></a>
 # **getVaultMarketAdvanceQuote**
-> GetVaultMarketAdvanceQuoteResponse getVaultMarketAdvanceQuote()
+> GetVaultMarketAdvanceQuoteResponse getVaultMarketAdvanceQuote().execute();
 
 What an advance on a vault unit for sale could be: up to half of the lower of its mark and asking price, free for 60 days.
 
@@ -19766,7 +20216,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketAdvanceQuoteResponse result = apiInstance.getVaultMarketAdvanceQuote();
+      GetVaultMarketAdvanceQuoteResponse result = apiInstance.getVaultMarketAdvanceQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAdvanceQuote");
@@ -19808,7 +20259,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketAgentDraft"></a>
 # **getVaultMarketAgentDraft**
-> ListVaultMarketAgentDraftsItem getVaultMarketAgentDraft(id)
+> ListVaultMarketAgentDraftsItem getVaultMarketAgentDraft(id).execute();
 
 One drafted order: item, side, units, limit (cents), the book when drafted, status, and the orderBody that places it.
 
@@ -19834,7 +20285,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketAgentDraftsItem result = apiInstance.getVaultMarketAgentDraft(id);
+      ListVaultMarketAgentDraftsItem result = apiInstance.getVaultMarketAgentDraft(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAgentDraft");
@@ -19879,7 +20331,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketAlertPref"></a>
 # **getVaultMarketAlertPref**
-> GetVaultMarketAlertPrefResponse getVaultMarketAlertPref()
+> GetVaultMarketAlertPrefResponse getVaultMarketAlertPref().execute();
 
 Your vault alert settings: every kind (price, fill, margin_call, adl, p2p_loan, auction, market_open, receipt_token, set_goal, follow, account), every channel (push, telegram, terminal, email, webhook) with whether it is set up, the full on/off grid, the locked switches (a critical kind always pushes) and quiet hours.
 
@@ -19904,7 +20356,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketAlertPrefResponse result = apiInstance.getVaultMarketAlertPref();
+      GetVaultMarketAlertPrefResponse result = apiInstance.getVaultMarketAlertPref()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAlertPref");
@@ -19946,7 +20399,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketAuctionLot"></a>
 # **getVaultMarketAuctionLot**
-> GetVaultMarketAuctionLotResponse getVaultMarketAuctionLot(id)
+> GetVaultMarketAuctionLotResponse getVaultMarketAuctionLot(id).execute();
 
 One lot: the price showing, the next minimum bid, whether a reserve exists and is met, the end (extended by late bids), the bid history and your standing.
 
@@ -19972,7 +20425,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketAuctionLotResponse result = apiInstance.getVaultMarketAuctionLot(id);
+      GetVaultMarketAuctionLotResponse result = apiInstance.getVaultMarketAuctionLot(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAuctionLot");
@@ -20017,7 +20471,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketAuctionMine"></a>
 # **getVaultMarketAuctionMine**
-> GetVaultMarketAuctionMineResponse getVaultMarketAuctionMine()
+> GetVaultMarketAuctionMineResponse getVaultMarketAuctionMine().execute();
 
 Lots you consigned (with your reserve) and lots you bid on (with your maximum and whether you lead).
 
@@ -20042,7 +20496,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketAuctionMineResponse result = apiInstance.getVaultMarketAuctionMine();
+      GetVaultMarketAuctionMineResponse result = apiInstance.getVaultMarketAuctionMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAuctionMine");
@@ -20084,7 +20539,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketAutoBuy"></a>
 # **getVaultMarketAutoBuy**
-> GetVaultMarketAutoBuyResponse getVaultMarketAutoBuy()
+> GetVaultMarketAutoBuyResponse getVaultMarketAutoBuy().execute();
 
 Auto-buy with payouts: the share of each payout set aside as a vault buying budget, the budget, your want list with max prices, the purchase history and whether it is paused. &#x60;autoBuy&#x60; is null when it is not set up.
 
@@ -20109,7 +20564,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketAutoBuyResponse result = apiInstance.getVaultMarketAutoBuy();
+      GetVaultMarketAutoBuyResponse result = apiInstance.getVaultMarketAutoBuy()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketAutoBuy");
@@ -20151,7 +20607,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketBlock"></a>
 # **getVaultMarketBlock**
-> ListVaultMarketBlocksItem getVaultMarketBlock(orderId)
+> ListVaultMarketBlocksItem getVaultMarketBlock(orderId).execute();
 
 One block order: its order, plan lines (planned and allocated units, average price, cash share, status).
 
@@ -20177,7 +20633,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String orderId = "orderId_example"; // String | 
     try {
-      ListVaultMarketBlocksItem result = apiInstance.getVaultMarketBlock(orderId);
+      ListVaultMarketBlocksItem result = apiInstance.getVaultMarketBlock(orderId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketBlock");
@@ -20222,7 +20679,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketBullionFor"></a>
 # **getVaultMarketBullionFor**
-> GetVaultMarketBullionForResponse getVaultMarketBullionFor()
+> GetVaultMarketBullionForResponse getVaultMarketBullionFor().execute();
 
 The bullion key families one book key belongs to, with spot for its metal as a labelled reference and its melt value at that spot. Empty families when the item is not keyed bullion.
 
@@ -20247,7 +20704,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketBullionForResponse result = apiInstance.getVaultMarketBullionFor();
+      GetVaultMarketBullionForResponse result = apiInstance.getVaultMarketBullionFor()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketBullionFor");
@@ -20289,7 +20747,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketBullionKey"></a>
 # **getVaultMarketBullionKey**
-> GetVaultMarketBullionKeyResponse getVaultMarketBullionKey(slug)
+> GetVaultMarketBullionKeyResponse getVaultMarketBullionKey(slug).execute();
 
 One bullion key family: its catalogue products, every live book key with best bid, best ask, vault units and its mark (from the book only), live pegged quote counts, and spot as a labelled reference.
 
@@ -20315,7 +20773,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketBullionKeyResponse result = apiInstance.getVaultMarketBullionKey(slug);
+      GetVaultMarketBullionKeyResponse result = apiInstance.getVaultMarketBullionKey(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketBullionKey");
@@ -20360,7 +20819,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketBullionPegPreview"></a>
 # **getVaultMarketBullionPegPreview**
-> GetVaultMarketBullionPegPreviewResponse getVaultMarketBullionPegPreview()
+> GetVaultMarketBullionPegPreviewResponse getVaultMarketBullionPegPreview().execute();
 
 The price a spot-pegged quote would rest at now (spot plus a premium in cents or basis points, clamped to floor and cap). No price when spot is stale or missing: such a quote waits off the book.
 
@@ -20385,7 +20844,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketBullionPegPreviewResponse result = apiInstance.getVaultMarketBullionPegPreview();
+      GetVaultMarketBullionPegPreviewResponse result = apiInstance.getVaultMarketBullionPegPreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketBullionPegPreview");
@@ -20427,7 +20887,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketCall"></a>
 # **getVaultMarketCall**
-> GetVaultMarketCallResponse getVaultMarketCall(bookKey)
+> GetVaultMarketCallResponse getVaultMarketCall(bookKey).execute();
 
 Recent call-auction uncrosses on a book key: kind (open, reopen, periodic, daily, buy-in, sell-off), clearing price in cents and units.
 
@@ -20453,7 +20913,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketCallResponse result = apiInstance.getVaultMarketCall(bookKey);
+      GetVaultMarketCallResponse result = apiInstance.getVaultMarketCall(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCall");
@@ -20498,7 +20959,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketCapacity"></a>
 # **getVaultMarketCapacity**
-> GetVaultMarketCapacityResponse getVaultMarketCapacity()
+> GetVaultMarketCapacityResponse getVaultMarketCapacity().execute();
 
 Capacity from the book: &#x60;bookKey&#x60; (+ &#x60;units&#x60;) gives ADV, depth within ±5% of the mark, vault stock, lendable units and days to liquidate at 20% of ADV; &#x60;index&#x60; + &#x60;notional&#x60; (cents) gives how much of the basket the asks fill now and the days the rest needs.
 
@@ -20523,7 +20984,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCapacityResponse result = apiInstance.getVaultMarketCapacity();
+      GetVaultMarketCapacityResponse result = apiInstance.getVaultMarketCapacity()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCapacity");
@@ -20565,7 +21027,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketChannel"></a>
 # **getVaultMarketChannel**
-> GetVaultMarketChannelResponse getVaultMarketChannel()
+> GetVaultMarketChannelResponse getVaultMarketChannel().execute();
 
 Your Vault Markets channel switches: Telegram alerts and digest, the daily cap on vault nudges by push (default 5), whether a Telegram chat is linked, and how many nudges went out today.
 
@@ -20590,7 +21052,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketChannelResponse result = apiInstance.getVaultMarketChannel();
+      GetVaultMarketChannelResponse result = apiInstance.getVaultMarketChannel()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketChannel");
@@ -20632,7 +21095,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketCompare"></a>
 # **getVaultMarketCompare**
-> GetVaultMarketCompareResponse getVaultMarketCompare()
+> GetVaultMarketCompareResponse getVaultMarketCompare().execute();
 
 Up to 5 book keys and/or index slugs (&#x60;items&#x60;, comma-separated) as daily series on the same days, each rebased to 100.
 
@@ -20657,7 +21120,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCompareResponse result = apiInstance.getVaultMarketCompare();
+      GetVaultMarketCompareResponse result = apiInstance.getVaultMarketCompare()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCompare");
@@ -20699,7 +21163,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketConfirmation"></a>
 # **getVaultMarketConfirmation**
-> GetVaultMarketConfirmationResponse getVaultMarketConfirmation(tradeId)
+> GetVaultMarketConfirmationResponse getVaultMarketConfirmation(tradeId).execute();
 
 One trade confirmation.
 
@@ -20725,7 +21189,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String tradeId = "tradeId_example"; // String | 
     try {
-      GetVaultMarketConfirmationResponse result = apiInstance.getVaultMarketConfirmation(tradeId);
+      GetVaultMarketConfirmationResponse result = apiInstance.getVaultMarketConfirmation(tradeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketConfirmation");
@@ -20770,7 +21235,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketConfirmationPdf"></a>
 # **getVaultMarketConfirmationPdf**
-> File getVaultMarketConfirmationPdf(tradeId)
+> File getVaultMarketConfirmationPdf(tradeId).execute();
 
 One trade confirmation as a PDF.
 
@@ -20796,7 +21261,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String tradeId = "tradeId_example"; // String | 
     try {
-      File result = apiInstance.getVaultMarketConfirmationPdf(tradeId);
+      File result = apiInstance.getVaultMarketConfirmationPdf(tradeId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketConfirmationPdf");
@@ -20841,7 +21307,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketCorrelation"></a>
 # **getVaultMarketCorrelation**
-> GetVaultMarketCorrelationResponse getVaultMarketCorrelation()
+> GetVaultMarketCorrelationResponse getVaultMarketCorrelation().execute();
 
 The correlation matrix of the sector indexes&#39; weekly returns over &#x60;weeks&#x60; (default 52), pairwise-complete, with n per pair; a pair under 26 shared weeks has no number.
 
@@ -20866,7 +21332,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCorrelationResponse result = apiInstance.getVaultMarketCorrelation();
+      GetVaultMarketCorrelationResponse result = apiInstance.getVaultMarketCorrelation()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCorrelation");
@@ -20908,7 +21375,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketCreatorAttribution"></a>
 # **getVaultMarketCreatorAttribution**
-> GetVaultMarketCreatorAttributionResponse getVaultMarketCreatorAttribution()
+> GetVaultMarketCreatorAttributionResponse getVaultMarketCreatorAttribution().execute();
 
 The creator who brought you to Vault Markets, when one did: when it started and ends, whether it still earns, and the disclosure. Your prices and fees are the same either way.
 
@@ -20933,7 +21400,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCreatorAttributionResponse result = apiInstance.getVaultMarketCreatorAttribution();
+      GetVaultMarketCreatorAttributionResponse result = apiInstance.getVaultMarketCreatorAttribution()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCreatorAttribution");
@@ -20975,7 +21443,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketCreatorDashboard"></a>
 # **getVaultMarketCreatorDashboard**
-> GetVaultMarketCreatorDashboardResponse getVaultMarketCreatorDashboard()
+> GetVaultMarketCreatorDashboardResponse getVaultMarketCreatorDashboard().execute();
 
 For creators: whether you joined the programme, each of your codes with traders attributed and still earning (counts only), shares accrued, paid and voided (cents) and the latest shares.
 
@@ -21000,7 +21468,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCreatorDashboardResponse result = apiInstance.getVaultMarketCreatorDashboard();
+      GetVaultMarketCreatorDashboardResponse result = apiInstance.getVaultMarketCreatorDashboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCreatorDashboard");
@@ -21042,7 +21511,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketCreatorProgramme"></a>
 # **getVaultMarketCreatorProgramme**
-> GetVaultMarketCreatorProgrammeResponse getVaultMarketCreatorProgramme()
+> GetVaultMarketCreatorProgrammeResponse getVaultMarketCreatorProgramme().execute();
 
 The Vault Markets creator programme: the share of the fee Crossly keeps that a creator earns, the per-fill and lifetime caps (cents), the attribution window in days, the 2% net floor it sits under, and the disclosure words.
 
@@ -21067,7 +21536,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCreatorProgrammeResponse result = apiInstance.getVaultMarketCreatorProgramme();
+      GetVaultMarketCreatorProgrammeResponse result = apiInstance.getVaultMarketCreatorProgramme()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCreatorProgramme");
@@ -21109,7 +21579,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketCreatorRoom"></a>
 # **getVaultMarketCreatorRoom**
-> GetVaultMarketCreatorRoomResponse getVaultMarketCreatorRoom()
+> GetVaultMarketCreatorRoomResponse getVaultMarketCreatorRoom().execute();
 
 For creators: your vault shelf room (applied, verified, rejected or paused) and whether your public vault profile is on, which the room needs.
 
@@ -21134,7 +21604,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketCreatorRoomResponse result = apiInstance.getVaultMarketCreatorRoom();
+      GetVaultMarketCreatorRoomResponse result = apiInstance.getVaultMarketCreatorRoom()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCreatorRoom");
@@ -21176,7 +21647,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketCredit"></a>
 # **getVaultMarketCredit**
-> GetVaultMarketCreditResponse getVaultMarketCredit(id)
+> GetVaultMarketCreditResponse getVaultMarketCredit(id).execute();
 
 One loan or advance with its pledged units and its money log (draws, interest, repayments, sale proceeds).
 
@@ -21202,7 +21673,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketCreditResponse result = apiInstance.getVaultMarketCredit(id);
+      GetVaultMarketCreditResponse result = apiInstance.getVaultMarketCredit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketCredit");
@@ -21247,7 +21719,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketDcm"></a>
 # **getVaultMarketDcm**
-> GetVaultMarketDcmResponse getVaultMarketDcm()
+> GetVaultMarketDcmResponse getVaultMarketDcm().execute();
 
 The partner exchange (DCM) that lists and clears futures and options on Crossly indexes (needs VAULT_INDEX_DCM + VAULT_INDEX_DCM_API_URL + VAULT_INDEX_DCM_API_KEY), and its contracts as last read: perps, futures and options with the index each settles on, multiplier, tick, expiry and strike. Read-only: Crossly is the licensor and data provider, never the venue.
 
@@ -21272,7 +21744,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketDcmResponse result = apiInstance.getVaultMarketDcm();
+      GetVaultMarketDcmResponse result = apiInstance.getVaultMarketDcm()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDcm");
@@ -21314,7 +21787,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketDcmContract"></a>
 # **getVaultMarketDcmContract**
-> GetVaultMarketDcmContractResponse getVaultMarketDcmContract(symbol)
+> GetVaultMarketDcmContractResponse getVaultMarketDcmContract(symbol).execute();
 
 One partner contract: its spec, its funding prints (newest first; the partner computes and settles funding), annualised funding over the last 21 prints, and the Crossly index level it settles on.
 
@@ -21340,7 +21813,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String symbol = "symbol_example"; // String | 
     try {
-      GetVaultMarketDcmContractResponse result = apiInstance.getVaultMarketDcmContract(symbol);
+      GetVaultMarketDcmContractResponse result = apiInstance.getVaultMarketDcmContract(symbol)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDcmContract");
@@ -21385,7 +21859,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketDcmContractBook"></a>
 # **getVaultMarketDcmContractBook**
-> GetVaultMarketDcmContractBookResponse getVaultMarketDcmContractBook(symbol)
+> GetVaultMarketDcmContractBookResponse getVaultMarketDcmContractBook(symbol).execute();
 
 The partner exchange live order book for a contract (cached 5 seconds), with mark, index, last, open interest, 24 h volume, spread in bps and the basis of its mark over the Crossly index in bps. Prices are index points.
 
@@ -21411,7 +21885,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String symbol = "symbol_example"; // String | 
     try {
-      GetVaultMarketDcmContractBookResponse result = apiInstance.getVaultMarketDcmContractBook(symbol);
+      GetVaultMarketDcmContractBookResponse result = apiInstance.getVaultMarketDcmContractBook(symbol)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDcmContractBook");
@@ -21456,7 +21931,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketDcmOptionsInput"></a>
 # **getVaultMarketDcmOptionsInput**
-> GetVaultMarketDcmOptionsInputResponse getVaultMarketDcmOptionsInput(slug)
+> GetVaultMarketDcmOptionsInputResponse getVaultMarketDcmOptionsInput(slug).execute();
 
 Options inputs for an index (indexes only, never a single item): Crossly realised volatility (raw and Geltner-desmoothed, from weekly returns), the forward (the partner future mark, else the Crossly close), Black-76 greeks on a strike x expiry grid and on every option the partner lists on the index. Model inputs, not quotes.
 
@@ -21482,7 +21957,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketDcmOptionsInputResponse result = apiInstance.getVaultMarketDcmOptionsInput(slug);
+      GetVaultMarketDcmOptionsInputResponse result = apiInstance.getVaultMarketDcmOptionsInput(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDcmOptionsInput");
@@ -21527,7 +22003,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketDcmPosition"></a>
 # **getVaultMarketDcmPosition**
-> GetVaultMarketDcmPositionResponse getVaultMarketDcmPosition()
+> GetVaultMarketDcmPositionResponse getVaultMarketDcmPosition().execute();
 
 The partner exchange account linked to your account (or to the firm sub-account &#x60;subaccountId&#x60;) and its positions, read-only (cached 15 seconds); index futures on category indexes count as portfolio-margin hedges for that account: contracts, side, entry and mark price, unrealised P&amp;L and margin in cents, liquidation price and notional in cents. Not linked: &#x60;linked: false&#x60;.
 
@@ -21552,7 +22028,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketDcmPositionResponse result = apiInstance.getVaultMarketDcmPosition();
+      GetVaultMarketDcmPositionResponse result = apiInstance.getVaultMarketDcmPosition()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDcmPosition");
@@ -21594,7 +22071,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketDealer"></a>
 # **getVaultMarketDealer**
-> GetVaultMarketDealerResponse getVaultMarketDealer()
+> GetVaultMarketDealerResponse getVaultMarketDealer().execute();
 
 Your dealer status (applied, approved, revoked) and your Instant Exit bands.
 
@@ -21619,7 +22096,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketDealerResponse result = apiInstance.getVaultMarketDealer();
+      GetVaultMarketDealerResponse result = apiInstance.getVaultMarketDealer()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDealer");
@@ -21661,7 +22139,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketDealerPool"></a>
 # **getVaultMarketDealerPool**
-> ListVaultMarketDealerPoolsItem getVaultMarketDealerPool(id)
+> ListVaultMarketDealerPoolsItem getVaultMarketDealerPool(id).execute();
 
 One of your curve pools, with its ladder and live legs.
 
@@ -21687,7 +22165,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketDealerPoolsItem result = apiInstance.getVaultMarketDealerPool(id);
+      ListVaultMarketDealerPoolsItem result = apiInstance.getVaultMarketDealerPool(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDealerPool");
@@ -21732,7 +22211,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketDigestPreview"></a>
 # **getVaultMarketDigestPreview**
-> GetVaultMarketDigestPreviewResponse getVaultMarketDigestPreview()
+> GetVaultMarketDigestPreviewResponse getVaultMarketDigestPreview().execute();
 
 This week&#39;s vault digest as it would go out: units at the display marks (unmarked units counted, not valued), the like-for-like change from a week ago, offers on your units, watched keys that got a first mark, and one Learn card.
 
@@ -21757,7 +22236,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketDigestPreviewResponse result = apiInstance.getVaultMarketDigestPreview();
+      GetVaultMarketDigestPreviewResponse result = apiInstance.getVaultMarketDigestPreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketDigestPreview");
@@ -21799,7 +22279,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketEntity"></a>
 # **getVaultMarketEntity**
-> GetVaultMarketEntityResponse getVaultMarketEntity()
+> GetVaultMarketEntityResponse getVaultMarketEntity().execute();
 
 The entities (funds, LLCs, trusts, SPVs) you belong to, and invitations waiting for you.
 
@@ -21824,7 +22304,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketEntityResponse result = apiInstance.getVaultMarketEntity();
+      GetVaultMarketEntityResponse result = apiInstance.getVaultMarketEntity()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketEntity");
@@ -21866,7 +22347,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketEntityById"></a>
 # **getVaultMarketEntityById**
-> GetVaultMarketEntityByIdResponse getVaultMarketEntityById(id)
+> GetVaultMarketEntityByIdResponse getVaultMarketEntityById(id).execute();
 
 One entity: members and roles, sub-accounts with their limits, firm halts, caps.
 
@@ -21892,7 +22373,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.getVaultMarketEntityById(id);
+      GetVaultMarketEntityByIdResponse result = apiInstance.getVaultMarketEntityById(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketEntityById");
@@ -21937,7 +22419,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketEstimate"></a>
 # **getVaultMarketEstimate**
-> GetVaultMarketEstimateResponse getVaultMarketEstimate(bookKey)
+> GetVaultMarketEstimateResponse getVaultMarketEstimate(bookKey).execute();
 
 The Crossly Estimate for a book key — a model, not a price. Method (own trades, index-adjusted last trade, grade ratio), cents with 68% and 95% bands, High/Medium/Low from the walk-forward backtest&#39;s FSD, and n. Hidden (&#x60;available: false&#x60;) under 50 backtested trades or when FSD &gt; 0.30. Never used for margin, loans or settlement.
 
@@ -21963,7 +22445,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketEstimateResponse result = apiInstance.getVaultMarketEstimate(bookKey);
+      GetVaultMarketEstimateResponse result = apiInstance.getVaultMarketEstimate(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketEstimate");
@@ -22008,7 +22491,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketExecutionQuality"></a>
 # **getVaultMarketExecutionQuality**
-> GetVaultMarketExecutionQualityResponse getVaultMarketExecutionQuality()
+> GetVaultMarketExecutionQualityResponse getVaultMarketExecutionQuality().execute();
 
 The quarterly execution-quality report (Rule 605 style): fill rates, speed, effective vs quoted spread and shortfall by order type and size, and the busiest keys. &#x60;quarter&#x60; like 2026-Q4; the current quarter is provisional.
 
@@ -22033,7 +22516,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketExecutionQualityResponse result = apiInstance.getVaultMarketExecutionQuality();
+      GetVaultMarketExecutionQualityResponse result = apiInstance.getVaultMarketExecutionQuality()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketExecutionQuality");
@@ -22075,7 +22559,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketFeeQuote"></a>
 # **getVaultMarketFeeQuote**
-> GetVaultMarketFeeQuoteResponse getVaultMarketFeeQuote()
+> GetVaultMarketFeeQuoteResponse getVaultMarketFeeQuote().execute();
 
 Your fee for an order at a price: as maker (the order rests) and as taker (it fills at once), with the programme that sets your rate and any Crossly One trim. A buyer&#39;s fee is added to the price; a seller&#39;s comes out of the proceeds.
 
@@ -22100,7 +22584,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketFeeQuoteResponse result = apiInstance.getVaultMarketFeeQuote();
+      GetVaultMarketFeeQuoteResponse result = apiInstance.getVaultMarketFeeQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketFeeQuote");
@@ -22142,7 +22627,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketFeeSchedule"></a>
 # **getVaultMarketFeeSchedule**
-> GetVaultMarketFeeScheduleResponse getVaultMarketFeeSchedule()
+> GetVaultMarketFeeScheduleResponse getVaultMarketFeeSchedule().execute();
 
 The fee schedule by role: maker and taker rates for retail, 30-day volume, Registered LPs and DMMs, the CBX discount, the referral share and the 2% net floor Crossly always keeps.
 
@@ -22167,7 +22652,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketFeeScheduleResponse result = apiInstance.getVaultMarketFeeSchedule();
+      GetVaultMarketFeeScheduleResponse result = apiInstance.getVaultMarketFeeSchedule()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketFeeSchedule");
@@ -22209,7 +22695,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketFollowSharing"></a>
 # **getVaultMarketFollowSharing**
-> GetVaultMarketFollowSharingResponse getVaultMarketFollowSharing()
+> GetVaultMarketFollowSharingResponse getVaultMarketFollowSharing().execute();
 
 Your sharing switches: the public vault profile, new buys, units sent in, sales, Hall loans, bids and asks for copy-watchers, and the leaderboards. All off until you turn them on.
 
@@ -22234,7 +22720,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketFollowSharingResponse result = apiInstance.getVaultMarketFollowSharing();
+      GetVaultMarketFollowSharingResponse result = apiInstance.getVaultMarketFollowSharing()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketFollowSharing");
@@ -22276,7 +22763,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketGemRate"></a>
 # **getVaultMarketGemRate**
-> GetVaultMarketGemRateResponse getVaultMarketGemRate(bookKey)
+> GetVaultMarketGemRateResponse getVaultMarketGemRate(bookKey).execute();
 
 The Crossly gem rate: of cards graded through Crossly, the share that came back at each grader&#39;s gem grade, for this item and its category, with a Wilson 95% band. 10 returns per grader or no number. Not a grader population report.
 
@@ -22302,7 +22789,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketGemRateResponse result = apiInstance.getVaultMarketGemRate(bookKey);
+      GetVaultMarketGemRateResponse result = apiInstance.getVaultMarketGemRate(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketGemRate");
@@ -22347,7 +22835,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketGradeToVault"></a>
 # **getVaultMarketGradeToVault**
-> ListVaultMarketGradeToVaultItem getVaultMarketGradeToVault(id)
+> ListVaultMarketGradeToVaultItem getVaultMarketGradeToVault(id).execute();
 
 One Grade to Vault flow, brought up to date with its submission and unit.
 
@@ -22373,7 +22861,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketGradeToVaultItem result = apiInstance.getVaultMarketGradeToVault(id);
+      ListVaultMarketGradeToVaultItem result = apiInstance.getVaultMarketGradeToVault(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketGradeToVault");
@@ -22418,7 +22907,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketGradeToVaultCandidate"></a>
 # **getVaultMarketGradeToVaultCandidate**
-> GetVaultMarketGradeToVaultCandidateResponse getVaultMarketGradeToVaultCandidate()
+> GetVaultMarketGradeToVaultCandidateResponse getVaultMarketGradeToVaultCandidate().execute();
 
 What you can start Grade to Vault on: raw inventory matched to a catalogue item, and raw vault units on the grading hub shelf; plus whether Grading Runs are open.
 
@@ -22443,7 +22932,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketGradeToVaultCandidateResponse result = apiInstance.getVaultMarketGradeToVaultCandidate();
+      GetVaultMarketGradeToVaultCandidateResponse result = apiInstance.getVaultMarketGradeToVaultCandidate()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketGradeToVaultCandidate");
@@ -22485,7 +22975,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketGradingSignal"></a>
 # **getVaultMarketGradingSignal**
-> GetVaultMarketGradingSignalResponse getVaultMarketGradingSignal()
+> GetVaultMarketGradingSignalResponse getVaultMarketGradingSignal().execute();
 
 For a raw book key: the marks of the same item&#39;s graded keys, the spread over raw, grading cost per grader, the margin tier grading lifts it to, your raw vault units it pays to grade, and where to act.
 
@@ -22510,7 +23000,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketGradingSignalResponse result = apiInstance.getVaultMarketGradingSignal();
+      GetVaultMarketGradingSignalResponse result = apiInstance.getVaultMarketGradingSignal()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketGradingSignal");
@@ -22552,7 +23043,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketHallLoan"></a>
 # **getVaultMarketHallLoan**
-> GetVaultMarketHallLoanResponse getVaultMarketHallLoan()
+> GetVaultMarketHallLoanResponse getVaultMarketHallLoan().execute();
 
 Your Hall of Grails desk: this week&#39;s exhibition, the rules (maxLive loans, shownPerHolder per exhibition, repPoints per exhibition shown), reputation (exhibitions finished), your loans (status active, ending or ended; onShowNow, showingUntil, exhibitions, the next exhibition it fits, the Lent to the Hall badge) and the vault units you could lend (canLend, or the blocker in words, and the next exhibition each fits). Display only.
 
@@ -22577,7 +23068,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketHallLoanResponse result = apiInstance.getVaultMarketHallLoan();
+      GetVaultMarketHallLoanResponse result = apiInstance.getVaultMarketHallLoan()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketHallLoan");
@@ -22619,7 +23111,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketHealth"></a>
 # **getVaultMarketHealth**
-> GetVaultMarketHealthResponse getVaultMarketHealth()
+> GetVaultMarketHealthResponse getVaultMarketHealth().execute();
 
 Portfolio health of your vault holdings at Crossly marks: concentration by single item, category, grade and grader (shares, HHI on 0 to 10000, its band and effective number of holdings), value by liquidity tier, the stress grid (each category and everything down 10, 20 and 30 percent), value by mark quality, plain observations, and the held items a what-if can run on. Information only, not advice.
 
@@ -22644,7 +23136,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketHealthResponse result = apiInstance.getVaultMarketHealth();
+      GetVaultMarketHealthResponse result = apiInstance.getVaultMarketHealth()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketHealth");
@@ -22686,7 +23179,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketHealthWhatIf"></a>
 # **getVaultMarketHealthWhatIf**
-> GetVaultMarketHealthWhatIfResponse getVaultMarketHealthWhatIf(bookKey, moveBps)
+> GetVaultMarketHealthWhatIfResponse getVaultMarketHealthWhatIf(bookKey, moveBps).execute();
 
 What if one held item moved by moveBps (-10000 to 10000 basis points of its mark): the item, your vault total, the item and its category share of the vault, and the single-item HHI, before and after. A scenario on the mark, not a price you could sell at.
 
@@ -22713,7 +23206,8 @@ public class Example {
     String bookKey = "bookKey_example"; // String | 
     Integer moveBps = 56; // Integer | 
     try {
-      GetVaultMarketHealthWhatIfResponse result = apiInstance.getVaultMarketHealthWhatIf(bookKey, moveBps);
+      GetVaultMarketHealthWhatIfResponse result = apiInstance.getVaultMarketHealthWhatIf(bookKey, moveBps)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketHealthWhatIf");
@@ -22759,7 +23253,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketHoldingInventoryItem"></a>
 # **getVaultMarketHoldingInventoryItem**
-> GetVaultMarketHoldingInventoryItemResponse getVaultMarketHoldingInventoryItem(id)
+> GetVaultMarketHoldingInventoryItemResponse getVaultMarketHoldingInventoryItem(id).execute();
 
 The inventory item a vault unit of yours came from (null for a unit bought on the book).
 
@@ -22785,7 +23279,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketHoldingInventoryItemResponse result = apiInstance.getVaultMarketHoldingInventoryItem(id);
+      GetVaultMarketHoldingInventoryItemResponse result = apiInstance.getVaultMarketHoldingInventoryItem(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketHoldingInventoryItem");
@@ -22830,7 +23325,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketHoldingWithdrawQuote"></a>
 # **getVaultMarketHoldingWithdrawQuote**
-> GetVaultMarketHoldingWithdrawQuoteResponse getVaultMarketHoldingWithdrawQuote(id)
+> GetVaultMarketHoldingWithdrawQuoteResponse getVaultMarketHoldingWithdrawQuote(id).execute();
 
 What shipping one unit you own home would charge now, for &#x60;standard&#x60; and &#x60;expedited&#x60;: shipping, the storage it owes and the early-withdrawal fee (within 90 days of arriving), and the total. Read-only; ship it home with POST /api/v1/buyer/vault/:id/withdraw.
 
@@ -22856,7 +23351,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketHoldingWithdrawQuoteResponse result = apiInstance.getVaultMarketHoldingWithdrawQuote(id);
+      GetVaultMarketHoldingWithdrawQuoteResponse result = apiInstance.getVaultMarketHoldingWithdrawQuote(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketHoldingWithdrawQuote");
@@ -22901,7 +23397,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketHomeUnit"></a>
 # **getVaultMarketHomeUnit**
-> GetVaultMarketHomeUnitResponse getVaultMarketHomeUnit()
+> GetVaultMarketHomeUnitResponse getVaultMarketHomeUnit().execute();
 
 \&quot;Show my vault\&quot;: the vault units you hold, the ones standing in your Crossly World home first. Each: vaultItemId, title, grade, imageUrl, bookKey (its market), inHome, visitors (visitors to your home see it). Also your home (slug, privacy, path), max units one home shows, shown, visitorsSee and a note on who sees what. Your home is made on first read. No prices.
 
@@ -22926,7 +23422,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketHomeUnitResponse result = apiInstance.getVaultMarketHomeUnit();
+      GetVaultMarketHomeUnitResponse result = apiInstance.getVaultMarketHomeUnit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketHomeUnit");
@@ -22968,7 +23465,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketIndex"></a>
 # **getVaultMarketIndex**
-> GetVaultMarketIndexResponse getVaultMarketIndex(slug)
+> GetVaultMarketIndexResponse getVaultMarketIndex(slug).execute();
 
 One index with its daily closes (oldest first) and its level now.
 
@@ -22994,7 +23491,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketIndexResponse result = apiInstance.getVaultMarketIndex(slug);
+      GetVaultMarketIndexResponse result = apiInstance.getVaultMarketIndex(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndex");
@@ -23039,7 +23537,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketIndexCalendar"></a>
 # **getVaultMarketIndexCalendar**
-> GetVaultMarketIndexCalendarResponse getVaultMarketIndexCalendar()
+> GetVaultMarketIndexCalendarResponse getVaultMarketIndexCalendar().execute();
 
 The next four quarterly reviews: reference day (2nd Friday of Mar/Jun/Sep/Dec), announcement day, last close under the old membership and the effective day; June and December also review the Blue-chip 50.
 
@@ -23064,7 +23562,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketIndexCalendarResponse result = apiInstance.getVaultMarketIndexCalendar();
+      GetVaultMarketIndexCalendarResponse result = apiInstance.getVaultMarketIndexCalendar()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexCalendar");
@@ -23106,7 +23605,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketIndexConsultation"></a>
 # **getVaultMarketIndexConsultation**
-> ListVaultMarketIndexConsultationsItem getVaultMarketIndexConsultation(id)
+> ListVaultMarketIndexConsultationsItem getVaultMarketIndexConsultation(id).execute();
 
 One consultation with its proposal, versions, dates, outcome and the public comments.
 
@@ -23132,7 +23631,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketIndexConsultationsItem result = apiInstance.getVaultMarketIndexConsultation(id);
+      ListVaultMarketIndexConsultationsItem result = apiInstance.getVaultMarketIndexConsultation(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexConsultation");
@@ -23177,7 +23677,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketIndexFeed"></a>
 # **getVaultMarketIndexFeed**
-> GetVaultMarketIndexFeedResponse getVaultMarketIndexFeed(slug)
+> GetVaultMarketIndexFeedResponse getVaultMarketIndexFeed(slug).execute();
 
 The licensed index feed for one built-in index (needs VAULT_INDEX_DCM + VAULT_INDEX_FEED_SECRET): the level now (intraday from A/B marks, or the last close below 50% constituent coverage), the last close, the frozen 7-day TWAP settlement value and every constituent with its mark source, quality and trade count. Signed: &#x60;x-crossly-signature: t&#x3D;&lt;ms&gt;,v1&#x3D;&lt;hex HMAC-SHA256(secret, t + \&quot;.\&quot; + body)&gt;&#x60;. Every read is logged for the licence. Crossly is the licensor and data feed only.
 
@@ -23203,7 +23703,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketIndexFeedResponse result = apiInstance.getVaultMarketIndexFeed(slug);
+      GetVaultMarketIndexFeedResponse result = apiInstance.getVaultMarketIndexFeed(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexFeed");
@@ -23248,7 +23749,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketIndexFeedFunding"></a>
 # **getVaultMarketIndexFeedFunding**
-> GetVaultMarketIndexFeedFundingResponse getVaultMarketIndexFeedFunding(slug)
+> GetVaultMarketIndexFeedFundingResponse getVaultMarketIndexFeedFunding(slug, premiumBps).interestBps(interestBps).execute();
 
 Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
 
@@ -23273,8 +23774,12 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
+    BigDecimal premiumBps = new BigDecimal(78); // BigDecimal | 
+    BigDecimal interestBps = new BigDecimal(78); // BigDecimal | 
     try {
-      GetVaultMarketIndexFeedFundingResponse result = apiInstance.getVaultMarketIndexFeedFunding(slug);
+      GetVaultMarketIndexFeedFundingResponse result = apiInstance.getVaultMarketIndexFeedFunding(slug, premiumBps)
+            .interestBps(interestBps)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexFeedFunding");
@@ -23292,6 +23797,8 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **premiumBps** | **BigDecimal**|  |
+ **interestBps** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -23319,7 +23826,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketIndexFeedSettlement"></a>
 # **getVaultMarketIndexFeedSettlement**
-> GetVaultMarketIndexFeedSettlementResponse getVaultMarketIndexFeedSettlement(slug)
+> GetVaultMarketIndexFeedSettlementResponse getVaultMarketIndexFeedSettlement(slug).days(days).execute();
 
 The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
 
@@ -23344,8 +23851,11 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
+    BigDecimal days = new BigDecimal(78); // BigDecimal | 
     try {
-      GetVaultMarketIndexFeedSettlementResponse result = apiInstance.getVaultMarketIndexFeedSettlement(slug);
+      GetVaultMarketIndexFeedSettlementResponse result = apiInstance.getVaultMarketIndexFeedSettlement(slug)
+            .days(days)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexFeedSettlement");
@@ -23363,6 +23873,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **days** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -23390,7 +23901,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketIndexLevel"></a>
 # **getVaultMarketIndexLevel**
-> GetVaultMarketIndexLevelResponse getVaultMarketIndexLevel(slug)
+> GetVaultMarketIndexLevelResponse getVaultMarketIndexLevel(slug).execute();
 
 An index&#39;s daily closes (up to 5 years), oldest first.
 
@@ -23416,7 +23927,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketIndexLevelResponse result = apiInstance.getVaultMarketIndexLevel(slug);
+      GetVaultMarketIndexLevelResponse result = apiInstance.getVaultMarketIndexLevel(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexLevel");
@@ -23461,7 +23973,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketIndexLicenceUsage"></a>
 # **getVaultMarketIndexLicenceUsage**
-> GetVaultMarketIndexLicenceUsageResponse getVaultMarketIndexLicenceUsage()
+> GetVaultMarketIndexLicenceUsageResponse getVaultMarketIndexLicenceUsage().execute();
 
 Your licensed index feed reads over &#x60;days&#x60;, per index and endpoint (licence-usage report).
 
@@ -23486,7 +23998,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketIndexLicenceUsageResponse result = apiInstance.getVaultMarketIndexLicenceUsage();
+      GetVaultMarketIndexLicenceUsageResponse result = apiInstance.getVaultMarketIndexLicenceUsage()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexLicenceUsage");
@@ -23528,7 +24041,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketIndexMethodology"></a>
 # **getVaultMarketIndexMethodology**
-> GetVaultMarketIndexMethodologyResponse getVaultMarketIndexMethodology()
+> GetVaultMarketIndexMethodologyResponse getVaultMarketIndexMethodology().execute();
 
 The index method in machine-readable form: version (semver), inputs, weightings and caps, the family and its screens, the engines and their publication gate, revisions and the settlement series, the calendar, governance and limitations.
 
@@ -23553,7 +24066,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketIndexMethodologyResponse result = apiInstance.getVaultMarketIndexMethodology();
+      GetVaultMarketIndexMethodologyResponse result = apiInstance.getVaultMarketIndexMethodology()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketIndexMethodology");
@@ -23595,7 +24109,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketInstantExit"></a>
 # **getVaultMarketInstantExit**
-> GetVaultMarketInstantExitResponse getVaultMarketInstantExit()
+> GetVaultMarketInstantExitResponse getVaultMarketInstantExit().execute();
 
 The Instant Exit quote for one vault unit you hold: the best resting bid on its book key (anyone&#39;s, dealers&#39; included), its share of the mark, the bid depth, and whether it can be taken now.
 
@@ -23620,7 +24134,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketInstantExitResponse result = apiInstance.getVaultMarketInstantExit();
+      GetVaultMarketInstantExitResponse result = apiInstance.getVaultMarketInstantExit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketInstantExit");
@@ -23662,7 +24177,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketItemLocation"></a>
 # **getVaultMarketItemLocation**
-> GetVaultMarketItemLocationResponse getVaultMarketItemLocation(inventoryItemId)
+> GetVaultMarketItemLocationResponse getVaultMarketItemLocation(inventoryItemId).execute();
 
 Where one inventory item&#39;s units are: in your own stock (warehouse) and in the vault per location, each vault unit&#39;s status (in transit, received, authenticated, graded, listed, shipped out), its Sell from first choice and whether it can be sent to the vault now (with the reason when not).
 
@@ -23688,7 +24203,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String inventoryItemId = "inventoryItemId_example"; // String | 
     try {
-      GetVaultMarketItemLocationResponse result = apiInstance.getVaultMarketItemLocation(inventoryItemId);
+      GetVaultMarketItemLocationResponse result = apiInstance.getVaultMarketItemLocation(inventoryItemId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketItemLocation");
@@ -23733,7 +24249,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketJoint"></a>
 # **getVaultMarketJoint**
-> GetVaultMarketJointResponse getVaultMarketJoint()
+> GetVaultMarketJointResponse getVaultMarketJoint().execute();
 
 Your joint vaults and the invitations waiting for you, with the gate (open, missing env), the joint terms in words and what each right allows. A JointVaultsHome object, not a collection.
 
@@ -23758,7 +24274,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketJointResponse result = apiInstance.getVaultMarketJoint();
+      GetVaultMarketJointResponse result = apiInstance.getVaultMarketJoint()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketJoint");
@@ -23800,7 +24317,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketJointById"></a>
 # **getVaultMarketJointById**
-> GetVaultMarketJointByIdResponse getVaultMarketJointById(id)
+> GetVaultMarketJointByIdResponse getVaultMarketJointById(id).execute();
 
 One joint vault (active members only): members and rights, the units in it at the mark with each owner of record, totals, recent joint trades, and the activity from the audit trail.
 
@@ -23826,7 +24343,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketJointByIdResponse result = apiInstance.getVaultMarketJointById(id);
+      GetVaultMarketJointByIdResponse result = apiInstance.getVaultMarketJointById(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketJointById");
@@ -23871,7 +24389,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketKeyStat"></a>
 # **getVaultMarketKeyStat**
-> GetVaultMarketKeyStatResponse getVaultMarketKeyStat(bookKey)
+> GetVaultMarketKeyStatResponse getVaultMarketKeyStat(bookKey).execute();
 
 Everything derived about one book key in one read: the Crossly Estimate, the liquidity score, risk statistics and the gem rate. A part that cannot be read is &#x60;{ error }&#x60;.
 
@@ -23897,7 +24415,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketKeyStatResponse result = apiInstance.getVaultMarketKeyStat(bookKey);
+      GetVaultMarketKeyStatResponse result = apiInstance.getVaultMarketKeyStat(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketKeyStat");
@@ -23942,7 +24461,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketLearn"></a>
 # **getVaultMarketLearn**
-> GetVaultMarketLearnResponse getVaultMarketLearn()
+> GetVaultMarketLearnResponse getVaultMarketLearn().execute();
 
 The Learn hub: each concept with whether you passed its quiz. Passing earns cosmetic pins only.
 
@@ -23967,7 +24486,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketLearnResponse result = apiInstance.getVaultMarketLearn();
+      GetVaultMarketLearnResponse result = apiInstance.getVaultMarketLearn()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLearn");
@@ -24009,7 +24529,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketLearnByConcept"></a>
 # **getVaultMarketLearnByConcept**
-> GetVaultMarketLearnByConceptResponse getVaultMarketLearnByConcept(concept)
+> GetVaultMarketLearnByConceptResponse getVaultMarketLearnByConcept(concept).execute();
 
 One Learn concept: its sections and quiz questions (no answers).
 
@@ -24035,7 +24555,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String concept = "concept_example"; // String | 
     try {
-      GetVaultMarketLearnByConceptResponse result = apiInstance.getVaultMarketLearnByConcept(concept);
+      GetVaultMarketLearnByConceptResponse result = apiInstance.getVaultMarketLearnByConcept(concept)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLearnByConcept");
@@ -24080,7 +24601,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketLendingElection"></a>
 # **getVaultMarketLendingElection**
-> GetVaultMarketLendingElectionResponse getVaultMarketLendingElection()
+> GetVaultMarketLendingElectionResponse getVaultMarketLendingElection().execute();
 
 Your lender election: &#x60;returnInKind&#x60; (shorts post 175% collateral, a 14-day buy-in, never cash-settled) and &#x60;allowTerm&#x60; (your units may go out on 30/90-day fixed-rate term loans, not recallable before term).
 
@@ -24105,7 +24626,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketLendingElectionResponse result = apiInstance.getVaultMarketLendingElection();
+      GetVaultMarketLendingElectionResponse result = apiInstance.getVaultMarketLendingElection()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLendingElection");
@@ -24147,7 +24669,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketLendingProgramme"></a>
 # **getVaultMarketLendingProgramme**
-> GetVaultMarketLendingProgrammeResponse getVaultMarketLendingProgramme()
+> GetVaultMarketLendingProgrammeResponse getVaultMarketLendingProgramme().execute();
 
 Your lender programme report: lendable units, units out, utilisation, fee revenue (accrued / paid), term loans and return-in-kind loans in force, and each loan&#39;s rate against the key&#39;s rate today.
 
@@ -24172,7 +24694,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketLendingProgrammeResponse result = apiInstance.getVaultMarketLendingProgramme();
+      GetVaultMarketLendingProgrammeResponse result = apiInstance.getVaultMarketLendingProgramme()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLendingProgramme");
@@ -24214,7 +24737,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketLendingStatement"></a>
 # **getVaultMarketLendingStatement**
-> GetVaultMarketLendingStatementResponse getVaultMarketLendingStatement()
+> GetVaultMarketLendingStatementResponse getVaultMarketLendingStatement().execute();
 
 Your daily collateral statement as a lender (today live, or &#x60;day&#x60;): per open loan the mark and its quality, fees owed to you, the short&#39;s collateral share at the custodian and its coverage against 105% of mark + fees. A unit without a mark usable for risk shows no coverage number.
 
@@ -24239,7 +24762,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketLendingStatementResponse result = apiInstance.getVaultMarketLendingStatement();
+      GetVaultMarketLendingStatementResponse result = apiInstance.getVaultMarketLendingStatement()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLendingStatement");
@@ -24281,7 +24805,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketLiquidity"></a>
 # **getVaultMarketLiquidity**
-> GetVaultMarketLiquidityResponse getVaultMarketLiquidity(bookKey)
+> GetVaultMarketLiquidityResponse getVaultMarketLiquidity(bookKey).execute();
 
 The liquidity score (0-100) of a book key and every component behind it: trades in 30/90 days, distinct counterparties, median days between trades, time-weighted quoted spread, two-sided share and depth within 5% (hourly book snapshots), Amihud and Roll. Each component is a percentile within the category. No score under the data threshold.
 
@@ -24307,7 +24831,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketLiquidityResponse result = apiInstance.getVaultMarketLiquidity(bookKey);
+      GetVaultMarketLiquidityResponse result = apiInstance.getVaultMarketLiquidity(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLiquidity");
@@ -24352,7 +24877,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketLoanQuote"></a>
 # **getVaultMarketLoanQuote**
-> GetVaultMarketLoanQuoteResponse getVaultMarketLoanQuote()
+> GetVaultMarketLoanQuoteResponse getVaultMarketLoanQuote().execute();
 
 How much you can borrow against vault units (&#x60;vaultItemIds&#x60;, comma-separated; none &#x3D; every stored unit you hold): each unit&#39;s tier, mark and limit, the pool&#39;s rate and yours.
 
@@ -24377,7 +24902,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketLoanQuoteResponse result = apiInstance.getVaultMarketLoanQuote();
+      GetVaultMarketLoanQuoteResponse result = apiInstance.getVaultMarketLoanQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLoanQuote");
@@ -24419,7 +24945,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketLoanUnitSaleFloor"></a>
 # **getVaultMarketLoanUnitSaleFloor**
-> GetVaultMarketLoanUnitSaleFloorResponse getVaultMarketLoanUnitSaleFloor(id, vaultItemId)
+> GetVaultMarketLoanUnitSaleFloorResponse getVaultMarketLoanUnitSaleFloor(id, vaultItemId).execute();
 
 The lowest price a pledged unit can be sold at to repay its loan: after the sale (less the vault fee and storage) what is still owed must fit inside the other units&#39; limit.
 
@@ -24446,7 +24972,8 @@ public class Example {
     String id = "id_example"; // String | 
     String vaultItemId = "vaultItemId_example"; // String | 
     try {
-      GetVaultMarketLoanUnitSaleFloorResponse result = apiInstance.getVaultMarketLoanUnitSaleFloor(id, vaultItemId);
+      GetVaultMarketLoanUnitSaleFloorResponse result = apiInstance.getVaultMarketLoanUnitSaleFloor(id, vaultItemId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLoanUnitSaleFloor");
@@ -24492,7 +25019,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketLocate"></a>
 # **getVaultMarketLocate**
-> GetVaultMarketLocateResponse getVaultMarketLocate()
+> GetVaultMarketLocateResponse getVaultMarketLocate().execute();
 
 A locate quote: how many units of &#x60;key&#x60; (a book key) you could borrow now (up to &#x60;qty&#x60;), the indicative rate (APR bps; &#x60;termDays&#x60; 30 or 90 for a fixed-rate term loan), and the collateral they need (150%, or 175% for units whose lenders elected return in kind only). Holds nothing; POST to hold.
 
@@ -24517,7 +25044,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketLocateResponse result = apiInstance.getVaultMarketLocate();
+      GetVaultMarketLocateResponse result = apiInstance.getVaultMarketLocate()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketLocate");
@@ -24559,7 +25087,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketMark"></a>
 # **getVaultMarketMark**
-> GetVaultMarketMarkResponse getVaultMarketMark(bookKey)
+> GetVaultMarketMarkResponse getVaultMarketMark(bookKey).execute();
 
 One book key mark with everything behind it: the price in cents, its quality (A trade-anchored, B firm two-sided, C indicative, none), its confidence in bps and the band in cents, when it was computed, whether risk may act on it (judged for margin), the related key it was implied from (impliedFrom: a grade, the model median of the other sizes, or an index; null when none), every stored input, and the learned relations it may be implied from.
 
@@ -24585,7 +25113,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketMarkResponse result = apiInstance.getVaultMarketMark(bookKey);
+      GetVaultMarketMarkResponse result = apiInstance.getVaultMarketMark(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketMark");
@@ -24630,7 +25159,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketMarket"></a>
 # **getVaultMarketMarket**
-> GetVaultMarketMarketResponse getVaultMarketMarket()
+> GetVaultMarketMarketResponse getVaultMarketMarket().execute();
 
 One book key (variantId:condition:gradeKey): its mark and history, lending depth and borrow rate, open interest and live auctions.
 
@@ -24655,7 +25184,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketMarketResponse result = apiInstance.getVaultMarketMarket();
+      GetVaultMarketMarketResponse result = apiInstance.getVaultMarketMarket()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketMarket");
@@ -24697,7 +25227,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketMarketModel"></a>
 # **getVaultMarketMarketModel**
-> GetVaultMarketMarketModelResponse getVaultMarketMarketModel(bookKey)
+> GetVaultMarketMarketModelResponse getVaultMarketMarketModel(bookKey).execute();
 
 How a book key trades: its liquidity tier (A continuous, B call auction every 15 minutes, C daily call, D listings only), the call collecting now with its indicative price and volume and nominal close, the next call, the LULD band and any limit state, pause or halt.
 
@@ -24723,7 +25253,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketMarketModelResponse result = apiInstance.getVaultMarketMarketModel(bookKey);
+      GetVaultMarketMarketModelResponse result = apiInstance.getVaultMarketMarketModel(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketMarketModel");
@@ -24768,7 +25299,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketMm"></a>
 # **getVaultMarketMm**
-> GetVaultMarketMmResponse getVaultMarketMm()
+> GetVaultMarketMmResponse getVaultMarketMm().execute();
 
 Your market-maker programmes, the last 30 days of obligations, rebates earned (paid only from fees already taken), and the rules.
 
@@ -24793,7 +25324,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketMmResponse result = apiInstance.getVaultMarketMm();
+      GetVaultMarketMmResponse result = apiInstance.getVaultMarketMm()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketMm");
@@ -24835,7 +25367,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketMmKey"></a>
 # **getVaultMarketMmKey**
-> GetVaultMarketMmKeyResponse getVaultMarketMmKey()
+> GetVaultMarketMmKeyResponse getVaultMarketMmKey().execute();
 
 A key&#39;s designated market maker (by the name it chose) and how many LPs quote it.
 
@@ -24860,7 +25392,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketMmKeyResponse result = apiInstance.getVaultMarketMmKey();
+      GetVaultMarketMmKeyResponse result = apiInstance.getVaultMarketMmKey()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketMmKey");
@@ -24902,7 +25435,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketMmMmp"></a>
 # **getVaultMarketMmMmp**
-> GetVaultMarketMmMmpResponse getVaultMarketMmMmp()
+> GetVaultMarketMmMmpResponse getVaultMarketMmMmp().execute();
 
 Your market-maker protection: the fill trigger, the freeze, and whether you are frozen now.
 
@@ -24927,7 +25460,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketMmMmpResponse result = apiInstance.getVaultMarketMmMmp();
+      GetVaultMarketMmMmpResponse result = apiInstance.getVaultMarketMmMmp()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketMmMmp");
@@ -24969,7 +25503,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketMode"></a>
 # **getVaultMarketMode**
-> GetVaultMarketModeResponse getVaultMarketMode()
+> GetVaultMarketModeResponse getVaultMarketMode().execute();
 
 Your Vault Markets mode: simple (buy, sell and what it is worth) or pro (the full terminal), whether you chose it or it was set for you (new people start in simple; people already trading start in pro), and when.
 
@@ -24994,7 +25528,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketModeResponse result = apiInstance.getVaultMarketMode();
+      GetVaultMarketModeResponse result = apiInstance.getVaultMarketMode()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketMode");
@@ -25036,7 +25571,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketNav"></a>
 # **getVaultMarketNav**
-> GetVaultMarketNavResponse getVaultMarketNav()
+> GetVaultMarketNavResponse getVaultMarketNav().execute();
 
 Mark NAV, bid NAV (the resting bids) and liquidation NAV (the bids at 20% of ADV for 10 days), holding by holding, each with its ASC 820 level, mark quality and source, and your administrator&#39;s price when uploaded.
 
@@ -25061,7 +25596,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketNavResponse result = apiInstance.getVaultMarketNav();
+      GetVaultMarketNavResponse result = apiInstance.getVaultMarketNav()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketNav");
@@ -25103,7 +25639,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketNavFile"></a>
 # **getVaultMarketNavFile**
-> String getVaultMarketNavFile(format)
+> String getVaultMarketNavFile(format).execute();
 
 The NAV as a csv, pdf or json file.
 
@@ -25129,7 +25665,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String format = "format_example"; // String | 
     try {
-      String result = apiInstance.getVaultMarketNavFile(format);
+      String result = apiInstance.getVaultMarketNavFile(format)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketNavFile");
@@ -25174,7 +25711,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOpening"></a>
 # **getVaultMarketOpening**
-> ListVaultMarketOpeningItem getVaultMarketOpening(slug)
+> ListVaultMarketOpeningItem getVaultMarketOpening(slug).execute();
 
 One opening key.
 
@@ -25200,7 +25737,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListVaultMarketOpeningItem result = apiInstance.getVaultMarketOpening(slug);
+      ListVaultMarketOpeningItem result = apiInstance.getVaultMarketOpening(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOpening");
@@ -25245,7 +25783,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOption"></a>
 # **getVaultMarketOption**
-> GetVaultMarketOptionResponse getVaultMarketOption()
+> GetVaultMarketOptionResponse getVaultMarketOption().execute();
 
 Fractional options: the venue mode (self &#x3D; Crossly is the venue and clearing house, partner &#x3D; routed to the index DCM, paper &#x3D; practice only) with the env each mode still needs, the active series and the rule book in force.
 
@@ -25270,7 +25808,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionResponse result = apiInstance.getVaultMarketOption();
+      GetVaultMarketOptionResponse result = apiInstance.getVaultMarketOption()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOption");
@@ -25312,7 +25851,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionAnalytic"></a>
 # **getVaultMarketOptionAnalytic**
-> GetVaultMarketOptionAnalyticResponse getVaultMarketOptionAnalytic(underlying)
+> GetVaultMarketOptionAnalyticResponse getVaultMarketOptionAnalytic(underlying).execute();
 
 Options analytics on an underlying: the vol surface (expiry x moneyness) and one expiry&#39;s smile (&#x60;expiry&#x60;), IV rank and percentile against the series&#39; own year, open interest and volume by strike and expiry, put/call ratios, the expected move to each expiry, and the historical vol of the underlying&#39;s own published series. Every implied vol is derived and display only.
 
@@ -25338,7 +25877,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String underlying = "underlying_example"; // String | 
     try {
-      GetVaultMarketOptionAnalyticResponse result = apiInstance.getVaultMarketOptionAnalytic(underlying);
+      GetVaultMarketOptionAnalyticResponse result = apiInstance.getVaultMarketOptionAnalytic(underlying)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionAnalytic");
@@ -25383,7 +25923,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionAutoClose"></a>
 # **getVaultMarketOptionAutoClose**
-> GetVaultMarketOptionAutoCloseResponse getVaultMarketOptionAutoClose()
+> GetVaultMarketOptionAutoCloseResponse getVaultMarketOptionAutoClose().execute();
 
 Your auto-close rule: close positions (or only in-the-money ones) a set time before expiry with a marketable limit.
 
@@ -25408,7 +25948,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionAutoCloseResponse result = apiInstance.getVaultMarketOptionAutoClose();
+      GetVaultMarketOptionAutoCloseResponse result = apiInstance.getVaultMarketOptionAutoClose()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionAutoClose");
@@ -25450,7 +25991,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionChain"></a>
 # **getVaultMarketOptionChain**
-> GetVaultMarketOptionChainResponse getVaultMarketOptionChain(underlying)
+> GetVaultMarketOptionChainResponse getVaultMarketOptionChain(underlying).execute();
 
 The option chain for an underlying (index slug or book key): its expiries, and for one expiry (&#x60;expiry&#x60;, default the nearest) each strike&#39;s call and put with best bid / ask, last, open interest, the theoretical price at the reference vol, the implied vol of the mid (display only, never a mark) and the Greeks. Prices are cents per contract.
 
@@ -25476,7 +26017,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String underlying = "underlying_example"; // String | 
     try {
-      GetVaultMarketOptionChainResponse result = apiInstance.getVaultMarketOptionChain(underlying);
+      GetVaultMarketOptionChainResponse result = apiInstance.getVaultMarketOptionChain(underlying)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionChain");
@@ -25521,7 +26063,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionComboBook"></a>
 # **getVaultMarketOptionComboBook**
-> GetVaultMarketOptionComboBookResponse getVaultMarketOptionComboBook()
+> GetVaultMarketOptionComboBookResponse getVaultMarketOptionComboBook().execute();
 
 One strategy&#39;s combo book by its canonical key (&#x60;key&#x60;, from the preview or an order): bids and asks by net price and recent strategy trades.
 
@@ -25546,7 +26088,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionComboBookResponse result = apiInstance.getVaultMarketOptionComboBook();
+      GetVaultMarketOptionComboBookResponse result = apiInstance.getVaultMarketOptionComboBook()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionComboBook");
@@ -25588,7 +26131,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionComboRfq"></a>
 # **getVaultMarketOptionComboRfq**
-> GetVaultMarketOptionComboRfqResponse getVaultMarketOptionComboRfq(id)
+> GetVaultMarketOptionComboRfqResponse getVaultMarketOptionComboRfq(id).execute();
 
 One strategy quote request and its answers (all of them to the requester, your own to a responder).
 
@@ -25614,7 +26157,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketOptionComboRfqResponse result = apiInstance.getVaultMarketOptionComboRfq(id);
+      GetVaultMarketOptionComboRfqResponse result = apiInstance.getVaultMarketOptionComboRfq(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionComboRfq");
@@ -25659,7 +26203,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionContract"></a>
 # **getVaultMarketOptionContract**
-> GetVaultMarketOptionContractResponse getVaultMarketOptionContract(id)
+> GetVaultMarketOptionContractResponse getVaultMarketOptionContract(id).execute();
 
 One option contract: its terms, the self-venue book and tape, its published daily settlement prices and, once settled, its settlement (value, source, flagged, and the hash chained to the previous settlement).
 
@@ -25685,7 +26229,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketOptionContractResponse result = apiInstance.getVaultMarketOptionContract(id);
+      GetVaultMarketOptionContractResponse result = apiInstance.getVaultMarketOptionContract(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionContract");
@@ -25730,7 +26275,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionContractBook"></a>
 # **getVaultMarketOptionContractBook**
-> GetVaultMarketOptionContractBookResponse getVaultMarketOptionContractBook(id)
+> GetVaultMarketOptionContractBookResponse getVaultMarketOptionContractBook(id).execute();
 
 A contract&#39;s order book on the Crossly venue (&#x60;levels&#x60;, default 20): bids and asks by price with milli-contract sizes, and the last 50 prints.
 
@@ -25756,7 +26301,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketOptionContractBookResponse result = apiInstance.getVaultMarketOptionContractBook(id);
+      GetVaultMarketOptionContractBookResponse result = apiInstance.getVaultMarketOptionContractBook(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionContractBook");
@@ -25801,7 +26347,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionContractSettlement"></a>
 # **getVaultMarketOptionContractSettlement**
-> GetVaultMarketOptionContractSettlementResponse getVaultMarketOptionContractSettlement(id)
+> GetVaultMarketOptionContractSettlementResponse getVaultMarketOptionContractSettlement(id).execute();
 
 A settled contract&#39;s settlement: the value (cents per unit of the underlying), its source (the index&#39;s frozen 7-day TWAP, the item&#39;s expiry-day A/B mark, or the last reliable value, flagged), and the hash chained to the previous settlement. Null until it settles.
 
@@ -25827,7 +26373,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketOptionContractSettlementResponse result = apiInstance.getVaultMarketOptionContractSettlement(id);
+      GetVaultMarketOptionContractSettlementResponse result = apiInstance.getVaultMarketOptionContractSettlement(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionContractSettlement");
@@ -25872,7 +26419,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionHedge"></a>
 # **getVaultMarketOptionHedge**
-> GetVaultMarketOptionHedgeResponse getVaultMarketOptionHedge()
+> GetVaultMarketOptionHedgeResponse getVaultMarketOptionHedge().execute();
 
 Your hedges: long puts protecting vault units you hold (protective puts) and the vault units locked as collateral for calls you wrote (covered calls).
 
@@ -25897,7 +26444,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionHedgeResponse result = apiInstance.getVaultMarketOptionHedge();
+      GetVaultMarketOptionHedgeResponse result = apiInstance.getVaultMarketOptionHedge()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionHedge");
@@ -25939,7 +26487,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionIv"></a>
 # **getVaultMarketOptionIv**
-> GetVaultMarketOptionIvResponse getVaultMarketOptionIv(underlying)
+> GetVaultMarketOptionIvResponse getVaultMarketOptionIv(underlying).execute();
 
 The at-the-money implied volatility of the nearest expiry on an underlying, for display on its page: derived from the options book, quality C, never written as a mark.
 
@@ -25965,7 +26513,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String underlying = "underlying_example"; // String | 
     try {
-      GetVaultMarketOptionIvResponse result = apiInstance.getVaultMarketOptionIv(underlying);
+      GetVaultMarketOptionIvResponse result = apiInstance.getVaultMarketOptionIv(underlying)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionIv");
@@ -26010,7 +26559,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionMargin"></a>
 # **getVaultMarketOptionMargin**
-> GetVaultMarketOptionMarginResponse getVaultMarketOptionMargin()
+> GetVaultMarketOptionMarginResponse getVaultMarketOptionMargin().execute();
 
 Your options margin: the scenario requirement (worst loss over a +/-40% price x +/-50% vol grid, with offsets from vault units and positions you hold), initial margin, equity and state (ok / call / liquidate) per underlying. Authoritative on the Crossly venue; on the partner venue the partner&#39;s figure decides and this is an estimate.
 
@@ -26035,7 +26584,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionMarginResponse result = apiInstance.getVaultMarketOptionMargin();
+      GetVaultMarketOptionMarginResponse result = apiInstance.getVaultMarketOptionMargin()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionMargin");
@@ -26077,7 +26627,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionPayoff"></a>
 # **getVaultMarketOptionPayoff**
-> GetVaultMarketOptionPayoffResponse getVaultMarketOptionPayoff()
+> GetVaultMarketOptionPayoffResponse getVaultMarketOptionPayoff().execute();
 
 Your whole options position on one &#x60;underlying&#x60; at expiry: the P&amp;L curve over 50%..150% of spot, breakevens, and the maximum gain and loss (null when unbounded).
 
@@ -26102,7 +26652,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionPayoffResponse result = apiInstance.getVaultMarketOptionPayoff();
+      GetVaultMarketOptionPayoffResponse result = apiInstance.getVaultMarketOptionPayoff()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionPayoff");
@@ -26144,7 +26695,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionPosition"></a>
 # **getVaultMarketOptionPosition**
-> GetVaultMarketOptionPositionResponse getVaultMarketOptionPosition()
+> GetVaultMarketOptionPositionResponse getVaultMarketOptionPosition().execute();
 
 Your options positions: signed milli-contracts, average open price, the price it is settled to (Crossly venue), the theoretical mark, unrealised and realised P&amp;L in cents, the Greeks for your size, the protective-put flag and your auto-deleveraging queue lights. &#x60;status&#x60; open (default) / all, &#x60;subaccountId&#x60;.
 
@@ -26169,7 +26720,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionPositionResponse result = apiInstance.getVaultMarketOptionPosition();
+      GetVaultMarketOptionPositionResponse result = apiInstance.getVaultMarketOptionPosition()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionPosition");
@@ -26211,7 +26763,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionPractice"></a>
 # **getVaultMarketOptionPractice**
-> GetVaultMarketOptionPracticeResponse getVaultMarketOptionPractice()
+> GetVaultMarketOptionPracticeResponse getVaultMarketOptionPractice().execute();
 
 Your options practice account (play money only, $10,000 to start): cash, positions at the practice maker&#39;s price, equity and P&amp;L.
 
@@ -26236,7 +26788,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionPracticeResponse result = apiInstance.getVaultMarketOptionPractice();
+      GetVaultMarketOptionPracticeResponse result = apiInstance.getVaultMarketOptionPractice()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionPractice");
@@ -26278,7 +26831,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOptionRfq"></a>
 # **getVaultMarketOptionRfq**
-> GetVaultMarketOptionRfqResponse getVaultMarketOptionRfq(id)
+> GetVaultMarketOptionRfqResponse getVaultMarketOptionRfq(id).execute();
 
 One option quote request: yours with every answer, or one you were sent with your own answer.
 
@@ -26304,7 +26857,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketOptionRfqResponse result = apiInstance.getVaultMarketOptionRfq(id);
+      GetVaultMarketOptionRfqResponse result = apiInstance.getVaultMarketOptionRfq(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionRfq");
@@ -26349,7 +26903,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOptionRisk"></a>
 # **getVaultMarketOptionRisk**
-> GetVaultMarketOptionRiskResponse getVaultMarketOptionRisk()
+> GetVaultMarketOptionRiskResponse getVaultMarketOptionRisk().execute();
 
 Your options portfolio&#39;s Greeks (per underlying and total, with dollar delta and 1% gamma), a scenario&#39;s P&amp;L (&#x60;priceShift&#x60;, &#x60;volShift&#x60;, &#x60;daysForward&#x60;), a price x vol P&amp;L grid, and the beta-weighted delta against an index (&#x60;betaIndex&#x60;, default the deepest). &#x60;book&#x60; live (default) or practice.
 
@@ -26374,7 +26928,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionRiskResponse result = apiInstance.getVaultMarketOptionRisk();
+      GetVaultMarketOptionRiskResponse result = apiInstance.getVaultMarketOptionRisk()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOptionRisk");
@@ -26416,7 +26971,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOracle"></a>
 # **getVaultMarketOracle**
-> GetVaultMarketOracleResponse getVaultMarketOracle()
+> GetVaultMarketOracleResponse getVaultMarketOracle().execute();
 
 Crossly as an oracle publisher (needs CROSSLY_ORACLE_PUBLISHER_KEY + CROSSLY_ORACLE_NETWORK): the network (pyth or switchboard), the ed25519 key every value is signed with, each published index feed with its latest attempt, and 24 h counts of published, skipped and failed. Only built-in indexes priced from A/B marks are published; Crossly never reads its own feed back.
 
@@ -26441,7 +26996,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOracleResponse result = apiInstance.getVaultMarketOracle();
+      GetVaultMarketOracleResponse result = apiInstance.getVaultMarketOracle()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOracle");
@@ -26483,7 +27039,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketOracleBySlug"></a>
 # **getVaultMarketOracleBySlug**
-> GetVaultMarketOracleBySlugResponse getVaultMarketOracleBySlug(slug)
+> GetVaultMarketOracleBySlugResponse getVaultMarketOracleBySlug(slug).execute();
 
 The latest published oracle value for an index: level, fixed-point price and confidence at the feed exponent, confidence in bps, staleness in seconds, coverage, the exact signed message and its ed25519 signature with the signer key, and whether it is fresh.
 
@@ -26509,7 +27065,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketOracleBySlugResponse result = apiInstance.getVaultMarketOracleBySlug(slug);
+      GetVaultMarketOracleBySlugResponse result = apiInstance.getVaultMarketOracleBySlug(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOracleBySlug");
@@ -26554,7 +27111,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketOrderHandling"></a>
 # **getVaultMarketOrderHandling**
-> GetVaultMarketOrderHandlingResponse getVaultMarketOrderHandling()
+> GetVaultMarketOrderHandlingResponse getVaultMarketOrderHandling().execute();
 
 How orders are handled (the 606/607-style disclosure): one book, self-trade prevention, protected market orders, liquidations by auction, halts, dealers and fees.
 
@@ -26579,7 +27136,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOrderHandlingResponse result = apiInstance.getVaultMarketOrderHandling();
+      GetVaultMarketOrderHandlingResponse result = apiInstance.getVaultMarketOrderHandling()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketOrderHandling");
@@ -26621,7 +27179,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketP2pDashboard"></a>
 # **getVaultMarketP2pDashboard**
-> GetVaultMarketP2pDashboardResponse getVaultMarketP2pDashboard()
+> GetVaultMarketP2pDashboardResponse getVaultMarketP2pDashboard().execute();
 
 Peer-to-peer vault loans at a glance: what you owe as a borrower and are owed as a lender (principal + interest to the second), daily interest, called loans, your open offers, the gates and the rules (auction hours, rate ceiling, size bounds, call grace).
 
@@ -26646,7 +27204,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketP2pDashboardResponse result = apiInstance.getVaultMarketP2pDashboard();
+      GetVaultMarketP2pDashboardResponse result = apiInstance.getVaultMarketP2pDashboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketP2pDashboard");
@@ -26688,7 +27247,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketP2pLoan"></a>
 # **getVaultMarketP2pLoan**
-> GetVaultMarketP2pLoanResponse getVaultMarketP2pLoan(id)
+> GetVaultMarketP2pLoanResponse getVaultMarketP2pLoan(id).execute();
 
 One P2P loan with its money log (fund, repay, refinance). A loan in a running refinancing auction can be read by any lender, without the log.
 
@@ -26714,7 +27273,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketP2pLoanResponse result = apiInstance.getVaultMarketP2pLoan(id);
+      GetVaultMarketP2pLoanResponse result = apiInstance.getVaultMarketP2pLoan(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketP2pLoan");
@@ -26759,7 +27319,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPaper"></a>
 # **getVaultMarketPaper**
-> GetVaultMarketPaperResponse getVaultMarketPaper()
+> GetVaultMarketPaperResponse getVaultMarketPaper().execute();
 
 Your paper trading account (play money only, never real or convertible; opened at $10,000 the first time): play cash, buying power, paper positions at the real marks, P&amp;L, working paper orders, recent paper fills and this week on the leaderboard.
 
@@ -26784,7 +27344,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPaperResponse result = apiInstance.getVaultMarketPaper();
+      GetVaultMarketPaperResponse result = apiInstance.getVaultMarketPaper()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPaper");
@@ -26826,7 +27387,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPaperQuote"></a>
 # **getVaultMarketPaperQuote**
-> GetVaultMarketPaperQuoteResponse getVaultMarketPaperQuote()
+> GetVaultMarketPaperQuoteResponse getVaultMarketPaperQuote().execute();
 
 What a paper order would fill against the real book now, without placing it: units fillable inside the limit (a market order uses the 5% protection band around the mark), average price, simulated fee, and the queue ahead of any rest.
 
@@ -26851,7 +27412,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPaperQuoteResponse result = apiInstance.getVaultMarketPaperQuote();
+      GetVaultMarketPaperQuoteResponse result = apiInstance.getVaultMarketPaperQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPaperQuote");
@@ -26893,7 +27455,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPartnerMe"></a>
 # **getVaultMarketPartnerMe**
-> GetVaultMarketPartnerMeResponse getVaultMarketPartnerMe()
+> GetVaultMarketPartnerMeResponse getVaultMarketPartnerMe().execute();
 
 Your Vault Drop-off Partnership (null when you never applied): status, partner code, fee share and cap, finder profile, totals and batches; and whether your one-time ID check is done.
 
@@ -26918,7 +27480,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPartnerMeResponse result = apiInstance.getVaultMarketPartnerMe();
+      GetVaultMarketPartnerMeResponse result = apiInstance.getVaultMarketPartnerMe()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPartnerMe");
@@ -26960,7 +27523,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPool"></a>
 # **getVaultMarketPool**
-> GetVaultMarketPoolResponse getVaultMarketPool()
+> GetVaultMarketPoolResponse getVaultMarketPool().execute();
 
 The CBX market staking pool: size, value, what it lends, utilisation, rate, insurance fund.
 
@@ -26985,7 +27548,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPoolResponse result = apiInstance.getVaultMarketPool();
+      GetVaultMarketPoolResponse result = apiInstance.getVaultMarketPool()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPool");
@@ -27027,7 +27591,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPopReport"></a>
 # **getVaultMarketPopReport**
-> GetVaultMarketPopReportResponse getVaultMarketPopReport(bookKey)
+> GetVaultMarketPopReportResponse getVaultMarketPopReport(bookKey).execute();
 
 Grading population report for one market (&#x60;bookKey&#x60;): focus (on a graded market: its grade, pop &#x3D; copies graded at exactly that grade, higher &#x3D; copies graded better by the same grader, total, asOf and source), graders (each grader ladder for the card, best grade first, from one report: the newest, the population feed over a hand entry on the same date), provider.connected, and status (ok, not_synced, no_report or no_source) with explain, which says in plain words what is missing. source is provider (the population feed) or ops (entered by Crossly from the grader published report). Counts only, never a price.
 
@@ -27053,7 +27617,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | variantId:condition:gradeKey, grade \"-\" when ungraded.
     try {
-      GetVaultMarketPopReportResponse result = apiInstance.getVaultMarketPopReport(bookKey);
+      GetVaultMarketPopReportResponse result = apiInstance.getVaultMarketPopReport(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPopReport");
@@ -27098,7 +27663,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPortfolio"></a>
 # **getVaultMarketPortfolio**
-> GetVaultMarketPortfolioResponse getVaultMarketPortfolio()
+> GetVaultMarketPortfolioResponse getVaultMarketPortfolio().execute();
 
 Your vault holdings at the market price, with cost and P&amp;L, and units you have out on loan.
 
@@ -27123,7 +27688,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPortfolioResponse result = apiInstance.getVaultMarketPortfolio();
+      GetVaultMarketPortfolioResponse result = apiInstance.getVaultMarketPortfolio()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPortfolio");
@@ -27165,7 +27731,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPortfolioHistory"></a>
 # **getVaultMarketPortfolioHistory**
-> GetVaultMarketPortfolioHistoryResponse getVaultMarketPortfolioHistory()
+> GetVaultMarketPortfolioHistoryResponse getVaultMarketPortfolioHistory().execute();
 
 Your Vault Markets value by day at the marks (vault units, units on loan, positions) and today&#39;s return against yesterday&#39;s close.
 
@@ -27190,7 +27756,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPortfolioHistoryResponse result = apiInstance.getVaultMarketPortfolioHistory();
+      GetVaultMarketPortfolioHistoryResponse result = apiInstance.getVaultMarketPortfolioHistory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPortfolioHistory");
@@ -27232,7 +27799,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPortfolioMargin"></a>
 # **getVaultMarketPortfolioMargin**
-> GetVaultMarketPortfolioMarginResponse getVaultMarketPortfolioMargin()
+> GetVaultMarketPortfolioMarginResponse getVaultMarketPortfolioMargin().execute();
 
 Portfolio margin for a firm sub-account (&#x60;subaccountId&#x60;): eligibility with every reason (ECP, KYB, minimum equity $500k or $100k with evidenced intraday monitoring), whether it is enrolled, the latest requirement, equity, excess and state (healthy, call or buy_in), the breakdown by category and item, the partner index futures counted, and the policy. Before enrolling, a live preview.
 
@@ -27257,7 +27824,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPortfolioMarginResponse result = apiInstance.getVaultMarketPortfolioMargin();
+      GetVaultMarketPortfolioMarginResponse result = apiInstance.getVaultMarketPortfolioMargin()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPortfolioMargin");
@@ -27299,7 +27867,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPosition"></a>
 # **getVaultMarketPosition**
-> GetVaultMarketPositionResponse getVaultMarketPosition(id)
+> GetVaultMarketPositionResponse getVaultMarketPosition(id).execute();
 
 One position with its loans, auctions and custodian instruction log.
 
@@ -27325,7 +27893,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPositionResponse result = apiInstance.getVaultMarketPosition(id);
+      GetVaultMarketPositionResponse result = apiInstance.getVaultMarketPosition(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPosition");
@@ -27370,7 +27939,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPositionExit"></a>
 # **getVaultMarketPositionExit**
-> GetVaultMarketPositionExitResponse getVaultMarketPositionExit(id)
+> GetVaultMarketPositionExitResponse getVaultMarketPositionExit(id).execute();
 
 A position&#39;s take-profit / stop-loss, if set.
 
@@ -27396,7 +27965,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPositionExitResponse result = apiInstance.getVaultMarketPositionExit(id);
+      GetVaultMarketPositionExitResponse result = apiInstance.getVaultMarketPositionExit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPositionExit");
@@ -27441,7 +28011,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPositionRisk"></a>
 # **getVaultMarketPositionRisk**
-> ListVaultMarketPositionsRiskItem getVaultMarketPositionRisk(id)
+> ListVaultMarketPositionsRiskItem getVaultMarketPositionRisk(id).execute();
 
 One position&#39;s call and liquidation marks.
 
@@ -27467,7 +28037,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPositionsRiskItem result = apiInstance.getVaultMarketPositionRisk(id);
+      ListVaultMarketPositionsRiskItem result = apiInstance.getVaultMarketPositionRisk(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPositionRisk");
@@ -27512,7 +28083,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPrediction"></a>
 # **getVaultMarketPrediction**
-> GetVaultMarketPredictionResponse getVaultMarketPrediction()
+> GetVaultMarketPredictionResponse getVaultMarketPrediction().execute();
 
 The prediction markets home: the busiest and soonest-expiring \&quot;Will it hit?\&quot; markets with their probability (each market&#39;s own price, display only), the underlyings with markets, which venue is live, and how many positions you hold.
 
@@ -27537,7 +28108,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionResponse result = apiInstance.getVaultMarketPrediction();
+      GetVaultMarketPredictionResponse result = apiInstance.getVaultMarketPrediction()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPrediction");
@@ -27579,7 +28151,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionAccount"></a>
 # **getVaultMarketPredictionAccount**
-> GetVaultMarketPredictionAccountResponse getVaultMarketPredictionAccount()
+> GetVaultMarketPredictionAccountResponse getVaultMarketPredictionAccount().execute();
 
 Your prediction-market account: the live venue, your account there and the terms you accepted, whether you may trade real money (region, age, self-exclusion) and why not, your self-set limits, and the practice account line.
 
@@ -27604,7 +28176,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionAccountResponse result = apiInstance.getVaultMarketPredictionAccount();
+      GetVaultMarketPredictionAccountResponse result = apiInstance.getVaultMarketPredictionAccount()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionAccount");
@@ -27646,7 +28219,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionBoard"></a>
 # **getVaultMarketPredictionBoard**
-> GetVaultMarketPredictionBoardResponse getVaultMarketPredictionBoard()
+> GetVaultMarketPredictionBoardResponse getVaultMarketPredictionBoard().execute();
 
 The prediction board the Trading Floor and the Market Open plank show: the busiest open markets and their odds. Anonymous: never who holds what.
 
@@ -27671,7 +28244,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionBoardResponse result = apiInstance.getVaultMarketPredictionBoard();
+      GetVaultMarketPredictionBoardResponse result = apiInstance.getVaultMarketPredictionBoard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionBoard");
@@ -27713,7 +28287,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionCombo"></a>
 # **getVaultMarketPredictionCombo**
-> ListVaultMarketPredictionCombosItem getVaultMarketPredictionCombo(id)
+> ListVaultMarketPredictionCombosItem getVaultMarketPredictionCombo(id).execute();
 
 One of your combos.
 
@@ -27739,7 +28313,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPredictionCombosItem result = apiInstance.getVaultMarketPredictionCombo(id);
+      ListVaultMarketPredictionCombosItem result = apiInstance.getVaultMarketPredictionCombo(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionCombo");
@@ -27784,7 +28359,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionComboRfq"></a>
 # **getVaultMarketPredictionComboRfq**
-> ListVaultMarketPredictionComboRfqsItem getVaultMarketPredictionComboRfq(id)
+> ListVaultMarketPredictionComboRfqsItem getVaultMarketPredictionComboRfq(id).execute();
 
 One combo request: its legs and size, and the answers you can see (all of them if you asked; yours if you quoted).
 
@@ -27810,7 +28385,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPredictionComboRfqsItem result = apiInstance.getVaultMarketPredictionComboRfq(id);
+      ListVaultMarketPredictionComboRfqsItem result = apiInstance.getVaultMarketPredictionComboRfq(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionComboRfq");
@@ -27855,7 +28431,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionDailyPrice"></a>
 # **getVaultMarketPredictionDailyPrice**
-> GetVaultMarketPredictionDailyPriceResponse getVaultMarketPredictionDailyPrice()
+> GetVaultMarketPredictionDailyPriceResponse getVaultMarketPredictionDailyPrice().execute();
 
 The published daily settlement price of every listed market for a day (default yesterday): the last hour&#39;s volume-weighted Yes price, else the book mid, else the prior day&#39;s, with volume and open interest.
 
@@ -27880,7 +28456,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionDailyPriceResponse result = apiInstance.getVaultMarketPredictionDailyPrice();
+      GetVaultMarketPredictionDailyPriceResponse result = apiInstance.getVaultMarketPredictionDailyPrice()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionDailyPrice");
@@ -27922,7 +28499,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionEvent"></a>
 # **getVaultMarketPredictionEvent**
-> GetVaultMarketPredictionEventResponse getVaultMarketPredictionEvent(id)
+> GetVaultMarketPredictionEventResponse getVaultMarketPredictionEvent(id).execute();
 
 One expiry of a series (an event): its markets, what you hold in each, the real worst and best case of your holdings across them (what your limit counts), and, for a full bucket set, how many sets you could merge. &#x60;venue&#x60; paper or live.
 
@@ -27948,7 +28525,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPredictionEventResponse result = apiInstance.getVaultMarketPredictionEvent(id);
+      GetVaultMarketPredictionEventResponse result = apiInstance.getVaultMarketPredictionEvent(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionEvent");
@@ -27993,7 +28571,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionForecaster"></a>
 # **getVaultMarketPredictionForecaster**
-> GetVaultMarketPredictionForecasterResponse getVaultMarketPredictionForecaster()
+> GetVaultMarketPredictionForecasterResponse getVaultMarketPredictionForecaster().execute();
 
 Your forecaster profile: display name, whether it is public (opt-in) and since when, and your followers.
 
@@ -28018,7 +28596,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionForecasterResponse result = apiInstance.getVaultMarketPredictionForecaster();
+      GetVaultMarketPredictionForecasterResponse result = apiInstance.getVaultMarketPredictionForecaster()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionForecaster");
@@ -28060,7 +28639,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionForecasterById"></a>
 # **getVaultMarketPredictionForecasterById**
-> GetVaultMarketPredictionForecasterByIdResponse getVaultMarketPredictionForecasterById(id)
+> GetVaultMarketPredictionForecasterByIdResponse getVaultMarketPredictionForecasterById(id).execute();
 
 A public forecaster: scores (all time and this month), open sides (never sizes), recent settled calls, followers. 404 when private.
 
@@ -28086,7 +28665,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPredictionForecasterByIdResponse result = apiInstance.getVaultMarketPredictionForecasterById(id);
+      GetVaultMarketPredictionForecasterByIdResponse result = apiInstance.getVaultMarketPredictionForecasterById(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionForecasterById");
@@ -28131,7 +28711,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionLeaderboard"></a>
 # **getVaultMarketPredictionLeaderboard**
-> GetVaultMarketPredictionLeaderboardResponse getVaultMarketPredictionLeaderboard()
+> GetVaultMarketPredictionLeaderboardResponse getVaultMarketPredictionLeaderboard().execute();
 
 Opt-in forecaster leaderboards: &#x60;period&#x60; week, month or all; &#x60;metric&#x60; pnl, accuracy or brier; &#x60;venue&#x60; live or paper (practice has its own board).
 
@@ -28156,7 +28736,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionLeaderboardResponse result = apiInstance.getVaultMarketPredictionLeaderboard();
+      GetVaultMarketPredictionLeaderboardResponse result = apiInstance.getVaultMarketPredictionLeaderboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionLeaderboard");
@@ -28198,7 +28779,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionLimit"></a>
 # **getVaultMarketPredictionLimit**
-> GetVaultMarketPredictionLimitResponse getVaultMarketPredictionLimit()
+> GetVaultMarketPredictionLimitResponse getVaultMarketPredictionLimit().execute();
 
 Your self-set prediction limits: daily loss limit, self-exclusion, a raise waiting its 24 hours, and any hold the venue placed.
 
@@ -28223,7 +28804,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionLimitResponse result = apiInstance.getVaultMarketPredictionLimit();
+      GetVaultMarketPredictionLimitResponse result = apiInstance.getVaultMarketPredictionLimit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionLimit");
@@ -28265,7 +28847,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionMarket"></a>
 # **getVaultMarketPredictionMarket**
-> GetVaultMarketPredictionMarketResponse getVaultMarketPredictionMarket(id)
+> GetVaultMarketPredictionMarketResponse getVaultMarketPredictionMarket(id).execute();
 
 One prediction market: its terms, the Yes ladder of the live venue and of the practice book, recent trades, settlement history (outcome, value, hash, review), the series rules text and hash, and your positions in it.
 
@@ -28291,7 +28873,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPredictionMarketResponse result = apiInstance.getVaultMarketPredictionMarket(id);
+      GetVaultMarketPredictionMarketResponse result = apiInstance.getVaultMarketPredictionMarket(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionMarket");
@@ -28336,7 +28919,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionMarketForecast"></a>
 # **getVaultMarketPredictionMarketForecast**
-> GetVaultMarketPredictionMarketForecastResponse getVaultMarketPredictionMarketForecast(id)
+> GetVaultMarketPredictionMarketForecastResponse getVaultMarketPredictionMarketForecast(id).execute();
 
 How many people forecast a market and their median probability (no names).
 
@@ -28362,7 +28945,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPredictionMarketForecastResponse result = apiInstance.getVaultMarketPredictionMarketForecast(id);
+      GetVaultMarketPredictionMarketForecastResponse result = apiInstance.getVaultMarketPredictionMarketForecast(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionMarketForecast");
@@ -28407,7 +28991,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionMarketHistory"></a>
 # **getVaultMarketPredictionMarketHistory**
-> GetVaultMarketPredictionMarketHistoryResponse getVaultMarketPredictionMarketHistory(id)
+> GetVaultMarketPredictionMarketHistoryResponse getVaultMarketPredictionMarketHistory(id).execute();
 
 A market&#39;s history: probability points (display only, never a mark), candles on the Yes price, volume and open interest over &#x60;range&#x60; 1d, 1w, 1m or all; &#x60;venue&#x60; live or paper.
 
@@ -28433,7 +29017,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPredictionMarketHistoryResponse result = apiInstance.getVaultMarketPredictionMarketHistory(id);
+      GetVaultMarketPredictionMarketHistoryResponse result = apiInstance.getVaultMarketPredictionMarketHistory(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionMarketHistory");
@@ -28478,7 +29063,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionMarketStream"></a>
 # **getVaultMarketPredictionMarketStream**
-> String getVaultMarketPredictionMarketStream(id)
+> String getVaultMarketPredictionMarketStream(id).execute();
 
 A server-sent event stream for one prediction market: &#x60;snapshot&#x60; first, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60; as they change.
 
@@ -28504,7 +29089,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      String result = apiInstance.getVaultMarketPredictionMarketStream(id);
+      String result = apiInstance.getVaultMarketPredictionMarketStream(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionMarketStream");
@@ -28549,7 +29135,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionMarketTrade"></a>
 # **getVaultMarketPredictionMarketTrade**
-> GetVaultMarketPredictionMarketTradeResponse getVaultMarketPredictionMarketTrade(id)
+> GetVaultMarketPredictionMarketTradeResponse getVaultMarketPredictionMarketTrade(id).execute();
 
 The trade tape, newest first: Yes price, size, which side took, venue. Page with &#x60;before&#x60; (the last &#x60;seq&#x60;).
 
@@ -28575,7 +29161,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketPredictionMarketTradeResponse result = apiInstance.getVaultMarketPredictionMarketTrade(id);
+      GetVaultMarketPredictionMarketTradeResponse result = apiInstance.getVaultMarketPredictionMarketTrade(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionMarketTrade");
@@ -28620,7 +29207,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketPredictionMeStream"></a>
 # **getVaultMarketPredictionMeStream**
-> String getVaultMarketPredictionMeStream()
+> String getVaultMarketPredictionMeStream().execute();
 
 A server-sent event stream of your own prediction events: &#x60;pm_order&#x60; (placed, filled, amended, cancelled, expired), &#x60;pm_fill&#x60; (your side, price and fee), &#x60;pm_position&#x60;, &#x60;pm_combo&#x60; and &#x60;pm_conversion&#x60;.
 
@@ -28645,7 +29232,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      String result = apiInstance.getVaultMarketPredictionMeStream();
+      String result = apiInstance.getVaultMarketPredictionMeStream()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionMeStream");
@@ -28687,7 +29275,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionMission"></a>
 # **getVaultMarketPredictionMission**
-> GetVaultMarketPredictionMissionResponse getVaultMarketPredictionMission()
+> GetVaultMarketPredictionMissionResponse getVaultMarketPredictionMission().execute();
 
 The two \&quot;Will it hit?\&quot; practice missions (your first call; see one settle), whether the server saw each done, and the pin they lead to. Pins only.
 
@@ -28712,7 +29300,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionMissionResponse result = apiInstance.getVaultMarketPredictionMission();
+      GetVaultMarketPredictionMissionResponse result = apiInstance.getVaultMarketPredictionMission()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionMission");
@@ -28754,7 +29343,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionPaper"></a>
 # **getVaultMarketPredictionPaper**
-> GetVaultMarketPredictionPaperResponse getVaultMarketPredictionPaper()
+> GetVaultMarketPredictionPaperResponse getVaultMarketPredictionPaper().execute();
 
 Your practice prediction account (play money only, $1,000 to start, never real or convertible): cash, money locked by working orders, positions and working orders.
 
@@ -28779,7 +29368,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionPaperResponse result = apiInstance.getVaultMarketPredictionPaper();
+      GetVaultMarketPredictionPaperResponse result = apiInstance.getVaultMarketPredictionPaper()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionPaper");
@@ -28821,7 +29411,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionQuote"></a>
 # **getVaultMarketPredictionQuote**
-> GetVaultMarketPredictionQuoteResponse getVaultMarketPredictionQuote()
+> GetVaultMarketPredictionQuoteResponse getVaultMarketPredictionQuote().execute();
 
 What an order would do now without placing it: contracts fillable inside the limit (a market order uses the 10-cent band), average price, estimated fee (Kalshi&#39;s formula), the money it would lock, and the most it could pay out.
 
@@ -28846,7 +29436,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionQuoteResponse result = apiInstance.getVaultMarketPredictionQuote();
+      GetVaultMarketPredictionQuoteResponse result = apiInstance.getVaultMarketPredictionQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionQuote");
@@ -28888,7 +29479,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionRulebook"></a>
 # **getVaultMarketPredictionRulebook**
-> GetVaultMarketPredictionRulebookResponse getVaultMarketPredictionRulebook()
+> GetVaultMarketPredictionRulebookResponse getVaultMarketPredictionRulebook().execute();
 
 The prediction venue&#39;s rule book now and every version, each hashed and chained to the one before (&#x60;chainOk&#x60;).
 
@@ -28913,7 +29504,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionRulebookResponse result = apiInstance.getVaultMarketPredictionRulebook();
+      GetVaultMarketPredictionRulebookResponse result = apiInstance.getVaultMarketPredictionRulebook()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionRulebook");
@@ -28955,7 +29547,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionStream"></a>
 # **getVaultMarketPredictionStream**
-> String getVaultMarketPredictionStream()
+> String getVaultMarketPredictionStream(markets).execute();
 
 A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
 
@@ -28979,8 +29571,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    String markets = "markets_example"; // String | 
     try {
-      String result = apiInstance.getVaultMarketPredictionStream();
+      String result = apiInstance.getVaultMarketPredictionStream(markets)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionStream");
@@ -28994,7 +29588,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markets** | **String**|  |
 
 ### Return type
 
@@ -29022,7 +29619,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionVenue"></a>
 # **getVaultMarketPredictionVenue**
-> GetVaultMarketPredictionVenueResponse getVaultMarketPredictionVenue()
+> GetVaultMarketPredictionVenueResponse getVaultMarketPredictionVenue().execute();
 
 Which prediction venue is live: self (Crossly as the DCM, money at the segregated settlement bank), partner (a partner DCM) or paper (practice only), who runs the book, where money sits, and the env each real mode still needs.
 
@@ -29047,7 +29644,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionVenueResponse result = apiInstance.getVaultMarketPredictionVenue();
+      GetVaultMarketPredictionVenueResponse result = apiInstance.getVaultMarketPredictionVenue()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionVenue");
@@ -29089,7 +29687,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPredictionWillItHit"></a>
 # **getVaultMarketPredictionWillItHit**
-> GetVaultMarketPredictionWillItHitResponse getVaultMarketPredictionWillItHit()
+> GetVaultMarketPredictionWillItHitResponse getVaultMarketPredictionWillItHit().execute();
 
 The \&quot;Will it hit?\&quot; panel for a key (&#x60;bookKey&#x60;) or an index (&#x60;index&#x60; slug): its open markets grouped by expiry, each with its probability. &#x60;eligible&#x60; is false when nothing is listed on it.
 
@@ -29114,7 +29712,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionWillItHitResponse result = apiInstance.getVaultMarketPredictionWillItHit();
+      GetVaultMarketPredictionWillItHitResponse result = apiInstance.getVaultMarketPredictionWillItHit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPredictionWillItHit");
@@ -29156,7 +29755,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPress"></a>
 # **getVaultMarketPress**
-> GetVaultMarketPressResponse getVaultMarketPress()
+> GetVaultMarketPressResponse getVaultMarketPress().execute();
 
 The press kit: each built-in index with level, quality, n, CSV link and a \&quot;cite as\&quot; line, plus the methodology links.
 
@@ -29181,7 +29780,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPressResponse result = apiInstance.getVaultMarketPress();
+      GetVaultMarketPressResponse result = apiInstance.getVaultMarketPress()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPress");
@@ -29223,7 +29823,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketPriceWidget"></a>
 # **getVaultMarketPriceWidget**
-> ListVaultMarketPriceWidgetsItem getVaultMarketPriceWidget(id)
+> ListVaultMarketPriceWidgetsItem getVaultMarketPriceWidget(id).execute();
 
 One of your price widgets, with its iframe and script-tag snippets and URLs.
 
@@ -29249,7 +29849,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPriceWidgetsItem result = apiInstance.getVaultMarketPriceWidget(id);
+      ListVaultMarketPriceWidgetsItem result = apiInstance.getVaultMarketPriceWidget(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketPriceWidget");
@@ -29294,7 +29895,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketProDepth"></a>
 # **getVaultMarketProDepth**
-> GetVaultMarketProDepthResponse getVaultMarketProDepth()
+> GetVaultMarketProDepthResponse getVaultMarketProDepth().execute();
 
 The L2 depth ladder: price levels and units per side, best first; asks show how many units are authenticated vault stock.
 
@@ -29319,7 +29920,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketProDepthResponse result = apiInstance.getVaultMarketProDepth();
+      GetVaultMarketProDepthResponse result = apiInstance.getVaultMarketProDepth()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProDepth");
@@ -29361,7 +29963,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketProOrder"></a>
 # **getVaultMarketProOrder**
-> GetVaultMarketProOrderResponse getVaultMarketProOrder(id)
+> GetVaultMarketProOrderResponse getVaultMarketProOrder(id).execute();
 
 One order with its full event log.
 
@@ -29387,7 +29989,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketProOrderResponse result = apiInstance.getVaultMarketProOrder(id);
+      GetVaultMarketProOrderResponse result = apiInstance.getVaultMarketProOrder(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProOrder");
@@ -29432,7 +30035,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketProSnapshot"></a>
 # **getVaultMarketProSnapshot**
-> GetVaultMarketProSnapshotResponse getVaultMarketProSnapshot()
+> GetVaultMarketProSnapshotResponse getVaultMarketProSnapshot().execute();
 
 A book key&#39;s depth (20 levels a side), last 50 trades, 24 h stats, mark and any halt, in one call.
 
@@ -29457,7 +30060,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketProSnapshotResponse result = apiInstance.getVaultMarketProSnapshot();
+      GetVaultMarketProSnapshotResponse result = apiInstance.getVaultMarketProSnapshot()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProSnapshot");
@@ -29499,7 +30103,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketProStat"></a>
 # **getVaultMarketProStat**
-> GetVaultMarketProStatResponse getVaultMarketProStat()
+> GetVaultMarketProStatResponse getVaultMarketProStat().execute();
 
 24 h open, high, low, last, volume and change on a book key.
 
@@ -29524,7 +30128,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketProStatResponse result = apiInstance.getVaultMarketProStat();
+      GetVaultMarketProStatResponse result = apiInstance.getVaultMarketProStat()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProStat");
@@ -29566,7 +30171,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketProStream"></a>
 # **getVaultMarketProStream**
-> String getVaultMarketProStream()
+> String getVaultMarketProStream(bookKey).execute();
 
 A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
 
@@ -29590,8 +30195,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    String bookKey = "bookKey_example"; // String | 
     try {
-      String result = apiInstance.getVaultMarketProStream();
+      String result = apiInstance.getVaultMarketProStream(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProStream");
@@ -29605,7 +30212,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bookKey** | **String**|  |
 
 ### Return type
 
@@ -29633,7 +30243,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketProfile"></a>
 # **getVaultMarketProfile**
-> GetVaultMarketProfileResponse getVaultMarketProfile()
+> GetVaultMarketProfileResponse getVaultMarketProfile().execute();
 
 Your public vault profile switch: on or off, whether followers see new buys, your profile URL and follower count.
 
@@ -29658,7 +30268,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketProfileResponse result = apiInstance.getVaultMarketProfile();
+      GetVaultMarketProfileResponse result = apiInstance.getVaultMarketProfile()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProfile");
@@ -29700,7 +30311,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketProfileByHandle"></a>
 # **getVaultMarketProfileByHandle**
-> GetVaultMarketProfileByHandleResponse getVaultMarketProfileByHandle(handle)
+> GetVaultMarketProfileByHandleResponse getVaultMarketProfileByHandle(handle).execute();
 
 Someone&#39;s public vault: each market&#39;s weight (bps of the marked value), followers, whether you follow, their recent buys (no prices).
 
@@ -29726,7 +30337,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String handle = "handle_example"; // String | 
     try {
-      GetVaultMarketProfileByHandleResponse result = apiInstance.getVaultMarketProfileByHandle(handle);
+      GetVaultMarketProfileByHandleResponse result = apiInstance.getVaultMarketProfileByHandle(handle)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProfileByHandle");
@@ -29771,7 +30383,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketProofOfReserve"></a>
 # **getVaultMarketProofOfReserve**
-> GetVaultMarketProofOfReserveResponse getVaultMarketProofOfReserve()
+> GetVaultMarketProofOfReserveResponse getVaultMarketProofOfReserve().execute();
 
 Proof of reserves: the latest daily Merkle root over every unit in custody (leaf count, stored / listed / grading / withdrawing, pledged, on loan, open loans, receipts, insured value), its Solana memo anchor when VAULT_POR_ANCHOR_KEY is set, the last &#x60;days&#x60; roots, and the exact hashing method.
 
@@ -29796,7 +30408,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketProofOfReserveResponse result = apiInstance.getVaultMarketProofOfReserve();
+      GetVaultMarketProofOfReserveResponse result = apiInstance.getVaultMarketProofOfReserve()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProofOfReserve");
@@ -29838,7 +30451,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketProofOfReserveByDay"></a>
 # **getVaultMarketProofOfReserveByDay**
-> GetVaultMarketProofOfReserveByDayResponse getVaultMarketProofOfReserveByDay(day)
+> GetVaultMarketProofOfReserveByDayResponse getVaultMarketProofOfReserveByDay(day).execute();
 
 One day&#39;s proof-of-reserves snapshot (root, counts, anchor).
 
@@ -29864,7 +30477,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String day = "day_example"; // String | 
     try {
-      GetVaultMarketProofOfReserveByDayResponse result = apiInstance.getVaultMarketProofOfReserveByDay(day);
+      GetVaultMarketProofOfReserveByDayResponse result = apiInstance.getVaultMarketProofOfReserveByDay(day)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProofOfReserveByDay");
@@ -29909,7 +30523,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketProofOfReserveMe"></a>
 # **getVaultMarketProofOfReserveMe**
-> GetVaultMarketProofOfReserveMeResponse getVaultMarketProofOfReserveMe()
+> GetVaultMarketProofOfReserveMeResponse getVaultMarketProofOfReserveMe().execute();
 
 Your inclusion proofs for a day (latest by default): each of your units&#39; leaf fields, salt, owner commitment, leaf hash and sibling path. Verify with your OWN user id: commitment &#x3D; SHA-256(JSON[\&quot;crossly-por-owner-v1\&quot;, userId, salt]); then the leaf; then climb the path to the published root.
 
@@ -29934,7 +30548,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketProofOfReserveMeResponse result = apiInstance.getVaultMarketProofOfReserveMe();
+      GetVaultMarketProofOfReserveMeResponse result = apiInstance.getVaultMarketProofOfReserveMe()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketProofOfReserveMe");
@@ -29976,7 +30591,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketRate"></a>
 # **getVaultMarketRate**
-> GetVaultMarketRateResponse getVaultMarketRate()
+> GetVaultMarketRateResponse getVaultMarketRate().execute();
 
 Daily borrow APR (lent units) and pool APR on a book key, with the pool as a whole, oldest first.
 
@@ -30001,7 +30616,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketRateResponse result = apiInstance.getVaultMarketRate();
+      GetVaultMarketRateResponse result = apiInstance.getVaultMarketRate()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketRate");
@@ -30043,7 +30659,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketReport"></a>
 # **getVaultMarketReport**
-> GetVaultMarketReportResponse getVaultMarketReport()
+> GetVaultMarketReportResponse getVaultMarketReport().execute();
 
 The quarterly Crossly Vault Report (&#x60;quarter&#x60; like 2026-q3; default the latest): index levels, top movers, most-lent markets, grade premiums. Book data only.
 
@@ -30068,7 +30684,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketReportResponse result = apiInstance.getVaultMarketReport();
+      GetVaultMarketReportResponse result = apiInstance.getVaultMarketReport()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketReport");
@@ -30110,7 +30727,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketRfq"></a>
 # **getVaultMarketRfq**
-> GetVaultMarketRfqResponse getVaultMarketRfq(id)
+> GetVaultMarketRfqResponse getVaultMarketRfq(id).execute();
 
 One quote request: the requester sees every answer (anonymous); a responder sees the request and their own answer.
 
@@ -30136,7 +30753,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketRfqResponse result = apiInstance.getVaultMarketRfq(id);
+      GetVaultMarketRfqResponse result = apiInstance.getVaultMarketRfq(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketRfq");
@@ -30181,7 +30799,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketRiskReport"></a>
 # **getVaultMarketRiskReport**
-> GetVaultMarketRiskReportResponse getVaultMarketRiskReport()
+> GetVaultMarketRiskReportResponse getVaultMarketRiskReport().execute();
 
 Historical VaR 95/99 1d/10d and Bangia LVaR (model figures: labelled, with n and a band, null below the data threshold), stress scenarios (category −30%, CBX −50%, books thin to 25%, index drawdowns), concentration and counterparty exposure.
 
@@ -30206,7 +30824,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketRiskReportResponse result = apiInstance.getVaultMarketRiskReport();
+      GetVaultMarketRiskReportResponse result = apiInstance.getVaultMarketRiskReport()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketRiskReport");
@@ -30248,7 +30867,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketRiskStat"></a>
 # **getVaultMarketRiskStat**
-> GetVaultMarketRiskStatResponse getVaultMarketRiskStat(bookKey)
+> GetVaultMarketRiskStatResponse getVaultMarketRiskStat(bookKey).execute();
 
 Risk statistics for a book key (weekly returns from A-quality marks only) or an index slug (its closes): annualised volatility raw and Geltner-desmoothed (labelled), max drawdown and beta to the Composite. Needs 26 weekly returns, else no numbers.
 
@@ -30274,7 +30893,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String bookKey = "bookKey_example"; // String | 
     try {
-      GetVaultMarketRiskStatResponse result = apiInstance.getVaultMarketRiskStat(bookKey);
+      GetVaultMarketRiskStatResponse result = apiInstance.getVaultMarketRiskStat(bookKey)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketRiskStat");
@@ -30319,7 +30939,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketSetGoal"></a>
 # **getVaultMarketSetGoal**
-> GetVaultMarketSetGoalResponse getVaultMarketSetGoal(id)
+> GetVaultMarketSetGoalResponse getVaultMarketSetGoal(id).execute();
 
 One set goal: every piece in the set order, held (with the vault unit) or missing (with the cheapest marked book key that meets the target and its mark), the conditions and grades seen, and the working basket bid with its legs.
 
@@ -30345,7 +30965,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketSetGoalResponse result = apiInstance.getVaultMarketSetGoal(id);
+      GetVaultMarketSetGoalResponse result = apiInstance.getVaultMarketSetGoal(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSetGoal");
@@ -30390,7 +31011,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketSetGoalBasketPlan"></a>
 # **getVaultMarketSetGoalBasketPlan**
-> GetVaultMarketSetGoalBasketPlanResponse getVaultMarketSetGoalBasketPlan(id)
+> GetVaultMarketSetGoalBasketPlanResponse getVaultMarketSetGoalBasketPlan(id).execute();
 
 What a basket bid would place now, without placing it: one leg per missing piece (cheapest first, the mark plus maxBpsOverMark as the limit), the pieces skipped and why, and the most it can cost (limits plus the worst-case buyer fee), never more than budgetCents.
 
@@ -30416,7 +31037,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketSetGoalBasketPlanResponse result = apiInstance.getVaultMarketSetGoalBasketPlan(id);
+      GetVaultMarketSetGoalBasketPlanResponse result = apiInstance.getVaultMarketSetGoalBasketPlan(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSetGoalBasketPlan");
@@ -30461,7 +31083,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketSetting"></a>
 # **getVaultMarketSetting**
-> GetVaultMarketSettingResponse getVaultMarketSetting()
+> GetVaultMarketSettingResponse getVaultMarketSetting().execute();
 
 Your vault defaults: Sell from first, new-inventory suggestions, the insurance rule and the default grading service.
 
@@ -30486,7 +31108,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSettingResponse result = apiInstance.getVaultMarketSetting();
+      GetVaultMarketSettingResponse result = apiInstance.getVaultMarketSetting()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSetting");
@@ -30528,7 +31151,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketShare"></a>
 # **getVaultMarketShare**
-> GetVaultMarketShareResponse getVaultMarketShare()
+> GetVaultMarketShareResponse getVaultMarketShare().execute();
 
 Vault Shares at a glance: the venue mode in force (self, partner or paper) and the env it still needs, the rules (about $5 a share, 100 to 100,000 shares, originator keeps 0-50%, 3% origination, maker 0 / taker 100 bps, 90-day lockup, buyouts at the mark x 1.10 with a two-thirds vote) and the disclosure.
 
@@ -30553,7 +31176,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketShareResponse result = apiInstance.getVaultMarketShare();
+      GetVaultMarketShareResponse result = apiInstance.getVaultMarketShare()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShare");
@@ -30595,7 +31219,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketShareBasket"></a>
 # **getVaultMarketShareBasket**
-> GetVaultMarketShareBasketResponse getVaultMarketShareBasket(id)
+> GetVaultMarketShareBasketResponse getVaultMarketShareBasket(id).execute();
 
 One theme basket (id or slug): its series, target and live weights, prices, and your own holdings against the weights.
 
@@ -30621,7 +31245,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketShareBasketResponse result = apiInstance.getVaultMarketShareBasket(id);
+      GetVaultMarketShareBasketResponse result = apiInstance.getVaultMarketShareBasket(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareBasket");
@@ -30666,7 +31291,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketShareCard"></a>
 # **getVaultMarketShareCard**
-> ListVaultMarketShareCardsItem getVaultMarketShareCard(id)
+> ListVaultMarketShareCardsItem getVaultMarketShareCard(id).execute();
 
 One share card as the public sees it, with its image and link paths.
 
@@ -30692,7 +31317,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListVaultMarketShareCardsItem result = apiInstance.getVaultMarketShareCard(id);
+      ListVaultMarketShareCardsItem result = apiInstance.getVaultMarketShareCard(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareCard");
@@ -30737,7 +31363,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketShareInvestor"></a>
 # **getVaultMarketShareInvestor**
-> GetVaultMarketShareInvestorResponse getVaultMarketShareInvestor()
+> GetVaultMarketShareInvestorResponse getVaultMarketShareInvestor().execute();
 
 Your investor account at the venue in force: its status, the investor terms you accepted, and your Reg A+ limit for one offering (10% of the greater of income and net worth unless accredited).
 
@@ -30762,7 +31388,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketShareInvestorResponse result = apiInstance.getVaultMarketShareInvestor();
+      GetVaultMarketShareInvestorResponse result = apiInstance.getVaultMarketShareInvestor()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareInvestor");
@@ -30804,7 +31431,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketShareMe"></a>
 # **getVaultMarketShareMe**
-> GetVaultMarketShareMeResponse getVaultMarketShareMe()
+> GetVaultMarketShareMeResponse getVaultMarketShareMe().execute();
 
 Your Vault Shares: shares and percent of each item, cost, implied value at the last price, your subscriptions and the payouts you were sent.
 
@@ -30829,7 +31456,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketShareMeResponse result = apiInstance.getVaultMarketShareMe();
+      GetVaultMarketShareMeResponse result = apiInstance.getVaultMarketShareMe()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareMe");
@@ -30871,7 +31499,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketSharePaper"></a>
 # **getVaultMarketSharePaper**
-> GetVaultMarketSharePaperResponse getVaultMarketSharePaper()
+> GetVaultMarketSharePaperResponse getVaultMarketSharePaper().execute();
 
 Your practice account for Vault Shares (play money only, never real, never convertible): cash, practice holdings, open practice orders, recent practice fills.
 
@@ -30896,7 +31524,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSharePaperResponse result = apiInstance.getVaultMarketSharePaper();
+      GetVaultMarketSharePaperResponse result = apiInstance.getVaultMarketSharePaper()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSharePaper");
@@ -30938,7 +31567,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketSharePaperSeryBook"></a>
 # **getVaultMarketSharePaperSeryBook**
-> GetVaultMarketSharePaperSeryBookResponse getVaultMarketSharePaperSeryBook(id)
+> GetVaultMarketSharePaperSeryBookResponse getVaultMarketSharePaperSeryBook(id).execute();
 
 A series’ practice book: practice orders and the house quote 1% either side of the reference price.
 
@@ -30964,7 +31593,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketSharePaperSeryBookResponse result = apiInstance.getVaultMarketSharePaperSeryBook(id);
+      GetVaultMarketSharePaperSeryBookResponse result = apiInstance.getVaultMarketSharePaperSeryBook(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSharePaperSeryBook");
@@ -31009,7 +31639,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketSharePreview"></a>
 # **getVaultMarketSharePreview**
-> GetVaultMarketSharePreviewResponse getVaultMarketSharePreview()
+> GetVaultMarketSharePreviewResponse getVaultMarketSharePreview().execute();
 
 Fractionalize instead: whether one of your vault units can become a Vault Shares series now (stored, tier A or B, reliable mark of $1,000 or more, declared and insured, free) and the offering terms it would get.
 
@@ -31034,7 +31664,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSharePreviewResponse result = apiInstance.getVaultMarketSharePreview();
+      GetVaultMarketSharePreviewResponse result = apiInstance.getVaultMarketSharePreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSharePreview");
@@ -31076,7 +31707,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketShareSery"></a>
 # **getVaultMarketShareSery**
-> GetVaultMarketShareSeryResponse getVaultMarketShareSery(id)
+> GetVaultMarketShareSeryResponse getVaultMarketShareSery(id).execute();
 
 One series: the offering, the share book depth, the latest fills, holders as share percentages (nobody named), buyouts and your vote, your orders and subscriptions.
 
@@ -31102,7 +31733,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketShareSeryResponse result = apiInstance.getVaultMarketShareSery(id);
+      GetVaultMarketShareSeryResponse result = apiInstance.getVaultMarketShareSery(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareSery");
@@ -31147,7 +31779,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketShareSeryBook"></a>
 # **getVaultMarketShareSeryBook**
-> GetVaultMarketShareSeryBookResponse getVaultMarketShareSeryBook(id)
+> GetVaultMarketShareSeryBookResponse getVaultMarketShareSeryBook(id).execute();
 
 A share book’s depth: whole shares per price level (integer cents a share), best first.
 
@@ -31173,7 +31805,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketShareSeryBookResponse result = apiInstance.getVaultMarketShareSeryBook(id);
+      GetVaultMarketShareSeryBookResponse result = apiInstance.getVaultMarketShareSeryBook(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareSeryBook");
@@ -31218,7 +31851,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketShareSeryHistory"></a>
 # **getVaultMarketShareSeryHistory**
-> GetVaultMarketShareSeryHistoryResponse getVaultMarketShareSeryHistory(id)
+> GetVaultMarketShareSeryHistoryResponse getVaultMarketShareSeryHistory(id).execute();
 
 A series’ full price history: OHLC candles of every share-book fill (&#x60;interval&#x60; 1h, 1d or 1w), the offering price, the change since the offering, and the appraisal history beside it. Share prices are display only, never a mark.
 
@@ -31244,7 +31877,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketShareSeryHistoryResponse result = apiInstance.getVaultMarketShareSeryHistory(id);
+      GetVaultMarketShareSeryHistoryResponse result = apiInstance.getVaultMarketShareSeryHistory(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareSeryHistory");
@@ -31289,7 +31923,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketShareSeryPerk"></a>
 # **getVaultMarketShareSeryPerk**
-> GetVaultMarketShareSeryPerkResponse getVaultMarketShareSeryPerk(id)
+> GetVaultMarketShareSeryPerkResponse getVaultMarketShareSeryPerk(id).execute();
 
 Holder perks on a series: whether you hold it, your holder badge, the links to visit the item in the world vault room and in AR, the viewing days with places left and your bookings.
 
@@ -31315,7 +31949,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketShareSeryPerkResponse result = apiInstance.getVaultMarketShareSeryPerk(id);
+      GetVaultMarketShareSeryPerkResponse result = apiInstance.getVaultMarketShareSeryPerk(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareSeryPerk");
@@ -31360,7 +31995,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketShareSeryRoom"></a>
 # **getVaultMarketShareSeryRoom**
-> GetVaultMarketShareSeryRoomResponse getVaultMarketShareSeryRoom(id)
+> GetVaultMarketShareSeryRoomResponse getVaultMarketShareSeryRoom(id).execute();
 
 The holder room for a series (shareholders only): posts newest first under per-series aliases, never account names. &#x60;before&#x60; pages back.
 
@@ -31386,7 +32021,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketShareSeryRoomResponse result = apiInstance.getVaultMarketShareSeryRoom(id);
+      GetVaultMarketShareSeryRoomResponse result = apiInstance.getVaultMarketShareSeryRoom(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketShareSeryRoom");
@@ -31431,7 +32067,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketStatement"></a>
 # **getVaultMarketStatement**
-> GetVaultMarketStatementResponse getVaultMarketStatement()
+> GetVaultMarketStatementResponse getVaultMarketStatement().execute();
 
 The last 24 months with whether each statement is issued (frozen, with its sha256).
 
@@ -31456,7 +32092,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketStatementResponse result = apiInstance.getVaultMarketStatement();
+      GetVaultMarketStatementResponse result = apiInstance.getVaultMarketStatement()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketStatement");
@@ -31498,7 +32135,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketStatementByMonth"></a>
 # **getVaultMarketStatementByMonth**
-> GetVaultMarketStatementByMonthResponse getVaultMarketStatementByMonth(month)
+> GetVaultMarketStatementByMonthResponse getVaultMarketStatementByMonth(month).execute();
 
 A monthly statement (&#x60;month&#x60; like 2026-10): units held at month end, loans, pledges, positions, fills, fees, storage, and cash quoted from the custodian and labelled as its record. Issued (frozen) once the month ends.
 
@@ -31524,7 +32161,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String month = "month_example"; // String | 
     try {
-      GetVaultMarketStatementByMonthResponse result = apiInstance.getVaultMarketStatementByMonth(month);
+      GetVaultMarketStatementByMonthResponse result = apiInstance.getVaultMarketStatementByMonth(month)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketStatementByMonth");
@@ -31569,7 +32207,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketStatementFile"></a>
 # **getVaultMarketStatementFile**
-> String getVaultMarketStatementFile(month, format)
+> String getVaultMarketStatementFile(month, format).execute();
 
 A monthly statement as a csv, pdf or json file.
 
@@ -31596,7 +32234,8 @@ public class Example {
     String month = "month_example"; // String | 
     String format = "format_example"; // String | 
     try {
-      String result = apiInstance.getVaultMarketStatementFile(month, format);
+      String result = apiInstance.getVaultMarketStatementFile(month, format)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketStatementFile");
@@ -31642,7 +32281,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketSupply"></a>
 # **getVaultMarketSupply**
-> GetVaultMarketSupplyResponse getVaultMarketSupply()
+> GetVaultMarketSupplyResponse getVaultMarketSupply().execute();
 
 A book key&#39;s units in the vault and authentications passed, by day (oldest first, today live).
 
@@ -31667,7 +32306,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSupplyResponse result = apiInstance.getVaultMarketSupply();
+      GetVaultMarketSupplyResponse result = apiInstance.getVaultMarketSupply()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSupply");
@@ -31709,7 +32349,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketSupplyBatch"></a>
 # **getVaultMarketSupplyBatch**
-> GetVaultMarketSupplyBatchResponse getVaultMarketSupplyBatch(id)
+> GetVaultMarketSupplyBatchResponse getVaultMarketSupplyBatch(id).execute();
 
 A box sent to the vault: its prepaid label and tracking, or why it has no label.
 
@@ -31735,7 +32375,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketSupplyBatchResponse result = apiInstance.getVaultMarketSupplyBatch(id);
+      GetVaultMarketSupplyBatchResponse result = apiInstance.getVaultMarketSupplyBatch(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSupplyBatch");
@@ -31780,7 +32421,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketSupplyRoundUp"></a>
 # **getVaultMarketSupplyRoundUp**
-> GetVaultMarketSupplyRoundUpResponse getVaultMarketSupplyRoundUp()
+> GetVaultMarketSupplyRoundUpResponse getVaultMarketSupplyRoundUp().execute();
 
 Your seller round-up: the share of each payout that sets a vault buy&#39;s budget, the budget so far and what it is doing. &#x60;roundUp&#x60; is null when none is set.
 
@@ -31805,7 +32446,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSupplyRoundUpResponse result = apiInstance.getVaultMarketSupplyRoundUp();
+      GetVaultMarketSupplyRoundUpResponse result = apiInstance.getVaultMarketSupplyRoundUp()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSupplyRoundUp");
@@ -31847,7 +32489,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketSupplyShipment"></a>
 # **getVaultMarketSupplyShipment**
-> GetVaultMarketSupplyShipmentResponse getVaultMarketSupplyShipment(id)
+> GetVaultMarketSupplyShipmentResponse getVaultMarketSupplyShipment(id).execute();
 
 One shipment into the vault, with each unit and whether it was received.
 
@@ -31873,7 +32515,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketSupplyShipmentResponse result = apiInstance.getVaultMarketSupplyShipment(id);
+      GetVaultMarketSupplyShipmentResponse result = apiInstance.getVaultMarketSupplyShipment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketSupplyShipment");
@@ -31918,7 +32561,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketTax"></a>
 # **getVaultMarketTax**
-> GetVaultMarketTaxResponse getVaultMarketTax()
+> GetVaultMarketTaxResponse getVaultMarketTax().execute();
 
 Your tax year on the vault markets: units bought and sold with cost, proceeds, gain and term; lending fees, staking interest (estimate), market-maker rewards; closed positions. Links to the CSV and PDF.
 
@@ -31943,7 +32586,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTaxResponse result = apiInstance.getVaultMarketTax();
+      GetVaultMarketTaxResponse result = apiInstance.getVaultMarketTax()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTax");
@@ -31985,7 +32629,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTaxCsv"></a>
 # **getVaultMarketTaxCsv**
-> String getVaultMarketTaxCsv()
+> String getVaultMarketTaxCsv().execute();
 
 The tax year as a CSV: one row per sale, purchase, gift, income line and closed position.
 
@@ -32010,7 +32654,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      String result = apiInstance.getVaultMarketTaxCsv();
+      String result = apiInstance.getVaultMarketTaxCsv()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTaxCsv");
@@ -32052,7 +32697,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTaxLossSuggestion"></a>
 # **getVaultMarketTaxLossSuggestion**
-> GetVaultMarketTaxLossSuggestionResponse getVaultMarketTaxLossSuggestion()
+> GetVaultMarketTaxLossSuggestionResponse getVaultMarketTaxLossSuggestion().execute();
 
 Tax-loss suggestions: the units you hold whose mark is below your cost, each with its lot (acquired when and how, cost in cents), short or long term if sold today and the day a short lot turns long, the estimated loss at the mark before selling fees, mark quality, what stops a sale, and a link to the ordinary sell ticket. With totals by term, the gains realised so far this year, and a not-tax-advice disclosure. Never sells.
 
@@ -32077,7 +32722,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTaxLossSuggestionResponse result = apiInstance.getVaultMarketTaxLossSuggestion();
+      GetVaultMarketTaxLossSuggestionResponse result = apiInstance.getVaultMarketTaxLossSuggestion()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTaxLossSuggestion");
@@ -32119,7 +32765,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTaxOption"></a>
 # **getVaultMarketTaxOption**
-> GetVaultMarketTaxOptionResponse getVaultMarketTaxOption()
+> GetVaultMarketTaxOptionResponse getVaultMarketTaxOption().execute();
 
 Your fractional options tax lots for a calendar year (&#x60;year&#x60;, default this year): FIFO disposals (closed or settled) with proceeds, cost, gain in cents and holding term, each flagged as a possible Section 1256 contract, the totals with the 60/40 split, and the positions open at year end. Real fills only; practice never appears. Not tax advice.
 
@@ -32144,7 +32790,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTaxOptionResponse result = apiInstance.getVaultMarketTaxOption();
+      GetVaultMarketTaxOptionResponse result = apiInstance.getVaultMarketTaxOption()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTaxOption");
@@ -32186,7 +32833,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTaxPdf"></a>
 # **getVaultMarketTaxPdf**
-> File getVaultMarketTaxPdf()
+> File getVaultMarketTaxPdf().execute();
 
 The tax year as a PDF summary.
 
@@ -32211,7 +32858,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      File result = apiInstance.getVaultMarketTaxPdf();
+      File result = apiInstance.getVaultMarketTaxPdf()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTaxPdf");
@@ -32253,7 +32901,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTaxPrediction"></a>
 # **getVaultMarketTaxPrediction**
-> GetVaultMarketTaxPredictionResponse getVaultMarketTaxPrediction()
+> GetVaultMarketTaxPredictionResponse getVaultMarketTaxPrediction().execute();
 
 Your prediction-market results for a calendar year (&#x60;year&#x60;), as the venue reports them: each settled or voided real-money position with its venue, cost, fees, payout, refund, closing-trade gains and net in cents, and the totals. Practice never appears. Not tax advice.
 
@@ -32278,7 +32926,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTaxPredictionResponse result = apiInstance.getVaultMarketTaxPrediction();
+      GetVaultMarketTaxPredictionResponse result = apiInstance.getVaultMarketTaxPrediction()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTaxPrediction");
@@ -32320,7 +32969,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTaxShare"></a>
 # **getVaultMarketTaxShare**
-> GetVaultMarketTaxShareResponse getVaultMarketTaxShare()
+> GetVaultMarketTaxShareResponse getVaultMarketTaxShare().execute();
 
 Your Vault Shares tax lots for a calendar year (&#x60;year&#x60;): disposals (share-book sales, exit payouts) with holding periods, proceeds, cost and gain in cents, the open lots and the totals. The broker-dealer issues the 1099-B; not tax advice.
 
@@ -32345,7 +32994,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTaxShareResponse result = apiInstance.getVaultMarketTaxShare();
+      GetVaultMarketTaxShareResponse result = apiInstance.getVaultMarketTaxShare()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTaxShare");
@@ -32387,7 +33037,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTca"></a>
 # **getVaultMarketTca**
-> GetVaultMarketTcaResponse getVaultMarketTca()
+> GetVaultMarketTcaResponse getVaultMarketTca().execute();
 
 Your pro orders in a window (&#x60;from&#x60;, &#x60;to&#x60;; default 90 days) with arrival mark and mid, average fill, implementation shortfall, slippage, fill rate and time to fill.
 
@@ -32412,7 +33062,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTcaResponse result = apiInstance.getVaultMarketTca();
+      GetVaultMarketTcaResponse result = apiInstance.getVaultMarketTca()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTca");
@@ -32454,7 +33105,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTcaByOrderId"></a>
 # **getVaultMarketTcaByOrderId**
-> GetVaultMarketTcaByOrderIdResponse getVaultMarketTcaByOrderId(orderId)
+> GetVaultMarketTcaByOrderIdResponse getVaultMarketTcaByOrderId(orderId).execute();
 
 One order&#39;s TCA, including slippage against the VWAP of eligible trades while it worked.
 
@@ -32480,7 +33131,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String orderId = "orderId_example"; // String | 
     try {
-      GetVaultMarketTcaByOrderIdResponse result = apiInstance.getVaultMarketTcaByOrderId(orderId);
+      GetVaultMarketTcaByOrderIdResponse result = apiInstance.getVaultMarketTcaByOrderId(orderId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTcaByOrderId");
@@ -32525,7 +33177,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketTod"></a>
 # **getVaultMarketTod**
-> GetVaultMarketTodResponse getVaultMarketTod()
+> GetVaultMarketTodResponse getVaultMarketTod().execute();
 
 Your transfer-on-death setup: the gate and terms, whether you accepted them, your beneficiaries and shares, units with their designations and who the plan gives them to today, and open claims on your account (which you can stop). A TodOverview object, not a collection.
 
@@ -32550,7 +33202,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTodResponse result = apiInstance.getVaultMarketTod();
+      GetVaultMarketTodResponse result = apiInstance.getVaultMarketTod()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTod");
@@ -32592,7 +33245,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketTodMyClaim"></a>
 # **getVaultMarketTodMyClaim**
-> GetVaultMarketTodMyClaimResponse getVaultMarketTodMyClaim()
+> GetVaultMarketTodMyClaimResponse getVaultMarketTodMyClaim().execute();
 
 Claims you filed as a beneficiary: status in words, documents sent (names only), the waiting period, and units moved or held. A TodMyClaims object, not a collection.
 
@@ -32617,7 +33270,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketTodMyClaimResponse result = apiInstance.getVaultMarketTodMyClaim();
+      GetVaultMarketTodMyClaimResponse result = apiInstance.getVaultMarketTodMyClaim()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketTodMyClaim");
@@ -32659,7 +33313,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketUnitAr"></a>
 # **getVaultMarketUnitAr**
-> GetVaultMarketUnitArResponse getVaultMarketUnitAr(id)
+> GetVaultMarketUnitArResponse getVaultMarketUnitAr(id).execute();
 
 A vault unit as an AR model, for \&quot;See it in your room\&quot; (the web&#39;s /ar/vault-&lt;id&gt; page hands it to Scene Viewer, WebXR or Quick Look): title, model (a path under /models, without .glb, at real size), scanUrl (the unit&#39;s own captured mesh, when it has one), imageUrl, art, tint, scale, bookKey, backPath and mine. Your own units always; somebody else&#39;s only while they show it to visitors in a home you may enter (else 404).
 
@@ -32685,7 +33339,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetVaultMarketUnitArResponse result = apiInstance.getVaultMarketUnitAr(id);
+      GetVaultMarketUnitArResponse result = apiInstance.getVaultMarketUnitAr(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketUnitAr");
@@ -32730,7 +33385,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketUnitEvidence"></a>
 # **getVaultMarketUnitEvidence**
-> GetVaultMarketUnitEvidenceResponse getVaultMarketUnitEvidence(id)
+> GetVaultMarketUnitEvidenceResponse getVaultMarketUnitEvidence(id).execute();
 
 Evidence on a vault unit:its 3D scans (model, texture, listing photos) and its grade report (grader, grade, cert, verified against the grader record, hub intake photos). No owner identity.
 
@@ -32756,7 +33411,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketUnitEvidenceResponse result = apiInstance.getVaultMarketUnitEvidence(id);
+      GetVaultMarketUnitEvidenceResponse result = apiInstance.getVaultMarketUnitEvidence(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketUnitEvidence");
@@ -32801,7 +33457,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketUnitQuote"></a>
 # **getVaultMarketUnitQuote**
-> GetVaultMarketUnitQuoteResponse getVaultMarketUnitQuote(id)
+> GetVaultMarketUnitQuoteResponse getVaultMarketUnitQuote(id).execute();
 
 The market around a vault unit: its mark and source, the best bid that could take it, the Instant Exit price (the best bid) and a pack pull&#39;s own sell-back credit.
 
@@ -32827,7 +33483,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketUnitQuoteResponse result = apiInstance.getVaultMarketUnitQuote(id);
+      GetVaultMarketUnitQuoteResponse result = apiInstance.getVaultMarketUnitQuote(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketUnitQuote");
@@ -32872,7 +33529,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketUnitStory"></a>
 # **getVaultMarketUnitStory**
-> GetVaultMarketUnitStoryResponse getVaultMarketUnitStory(id)
+> GetVaultMarketUnitStoryResponse getVaultMarketUnitStory(id).execute();
 
 One vault unit&#39;s story, oldest first: intake (with scan and grade evidence when it has some), grades, owners, sales at their prices, loans, pledges, Hall of Grails exhibitions, receipt-token exports and redemptions, and each warehouse-receipt hash-chain step (re-verified on read: chain.ok). People are named only while their public vault profile is on; others are &#39;A collector&#39;.
 
@@ -32898,7 +33555,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetVaultMarketUnitStoryResponse result = apiInstance.getVaultMarketUnitStory(id);
+      GetVaultMarketUnitStoryResponse result = apiInstance.getVaultMarketUnitStory(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketUnitStory");
@@ -32943,7 +33601,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketValuationStatement"></a>
 # **getVaultMarketValuationStatement**
-> GetVaultMarketValuationStatementResponse getVaultMarketValuationStatement(id)
+> GetVaultMarketValuationStatementResponse getVaultMarketValuationStatement(id).execute();
 
 One statement you issued: every unit, the totals by mark quality, the methodology, its sha256, its audit-chain seal and the verify link.
 
@@ -32969,7 +33627,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetVaultMarketValuationStatementResponse result = apiInstance.getVaultMarketValuationStatement(id);
+      GetVaultMarketValuationStatementResponse result = apiInstance.getVaultMarketValuationStatement(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketValuationStatement");
@@ -33014,7 +33673,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketValuationStatementPdf"></a>
 # **getVaultMarketValuationStatementPdf**
-> File getVaultMarketValuationStatementPdf(id)
+> File getVaultMarketValuationStatementPdf(id).execute();
 
 One statement you issued as a PDF.
 
@@ -33040,7 +33699,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      File result = apiInstance.getVaultMarketValuationStatementPdf(id);
+      File result = apiInstance.getVaultMarketValuationStatementPdf(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketValuationStatementPdf");
@@ -33085,7 +33745,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketValuationStatementPreview"></a>
 # **getVaultMarketValuationStatementPreview**
-> GetVaultMarketValuationStatementPreviewResponse getVaultMarketValuationStatementPreview()
+> GetVaultMarketValuationStatementPreviewResponse getVaultMarketValuationStatementPreview().execute();
 
 An insurance or appraisal statement for a day (purpose, asOf YYYY-MM-DD, default today), built but not issued: every unit you held that day at its mark, with quality, last trade, grade and cert, and the total. No id, no hash.
 
@@ -33110,7 +33770,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketValuationStatementPreviewResponse result = apiInstance.getVaultMarketValuationStatementPreview();
+      GetVaultMarketValuationStatementPreviewResponse result = apiInstance.getVaultMarketValuationStatementPreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketValuationStatementPreview");
@@ -33152,7 +33813,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketValuationStatementVerify"></a>
 # **getVaultMarketValuationStatementVerify**
-> GetVaultMarketValuationStatementVerifyResponse getVaultMarketValuationStatementVerify(id)
+> GetVaultMarketValuationStatementVerifyResponse getVaultMarketValuationStatementVerify(id).execute();
 
 Check any issued statement by its id, as an insurer would: purpose, date, totals by mark quality and the sha256; intact (the stored record still hashes to it), seal.ok (its audit-chain entry still carries it) and, with ?hash&#x3D;, whether yours matches. Never the holder or the units.
 
@@ -33178,7 +33839,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetVaultMarketValuationStatementVerifyResponse result = apiInstance.getVaultMarketValuationStatementVerify(id);
+      GetVaultMarketValuationStatementVerifyResponse result = apiInstance.getVaultMarketValuationStatementVerify(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketValuationStatementVerify");
@@ -33223,7 +33885,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketValue"></a>
 # **getVaultMarketValue**
-> GetVaultMarketValueResponse getVaultMarketValue()
+> GetVaultMarketValueResponse getVaultMarketValue().execute();
 
 A catalogue item&#39;s vault book keys (&#x60;?skuId&#x3D;&#x60;, optional &#x60;variantId&#x60;): each key&#39;s display mark with quality and n, units in the vault, the Instant Exit price a holder would get now, and whether it can be shipped in (ungraded keys).
 
@@ -33248,7 +33910,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketValueResponse result = apiInstance.getVaultMarketValue();
+      GetVaultMarketValueResponse result = apiInstance.getVaultMarketValue()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketValue");
@@ -33290,7 +33953,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketVaultSuggestionItem"></a>
 # **getVaultMarketVaultSuggestionItem**
-> GetVaultMarketVaultSuggestionItemResponse getVaultMarketVaultSuggestionItem(id)
+> GetVaultMarketVaultSuggestionItemResponse getVaultMarketVaultSuggestionItem(id).execute();
 
 One inventory item: its vault suggestion, or in plain words why there is none (&#x60;status&#x60;: suggested, not_found, no_stock, not_matched, in_vault or no_market).
 
@@ -33316,7 +33979,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketVaultSuggestionItemResponse result = apiInstance.getVaultMarketVaultSuggestionItem(id);
+      GetVaultMarketVaultSuggestionItemResponse result = apiInstance.getVaultMarketVaultSuggestionItem(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketVaultSuggestionItem");
@@ -33361,7 +34025,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketWidgetIndex"></a>
 # **getVaultMarketWidgetIndex**
-> GetVaultMarketWidgetIndexResponse getVaultMarketWidgetIndex(slug)
+> GetVaultMarketWidgetIndexResponse getVaultMarketWidgetIndex(slug).execute();
 
 What the &lt;crossly-index&gt; widget shows: level, closes, quality, n, as-of, or &#x60;insufficient&#x60;.
 
@@ -33387,7 +34051,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketWidgetIndexResponse result = apiInstance.getVaultMarketWidgetIndex(slug);
+      GetVaultMarketWidgetIndexResponse result = apiInstance.getVaultMarketWidgetIndex(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWidgetIndex");
@@ -33432,7 +34097,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketWidgetMark"></a>
 # **getVaultMarketWidgetMark**
-> GetVaultMarketWidgetMarkResponse getVaultMarketWidgetMark()
+> GetVaultMarketWidgetMarkResponse getVaultMarketWidgetMark().execute();
 
 What the &lt;crossly-mark&gt; widget shows for &#x60;bookKey&#x60;: mark, quality, trades over 30 days, as-of, sparkline, or &#x60;insufficient&#x60;.
 
@@ -33457,7 +34122,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketWidgetMarkResponse result = apiInstance.getVaultMarketWidgetMark();
+      GetVaultMarketWidgetMarkResponse result = apiInstance.getVaultMarketWidgetMark()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWidgetMark");
@@ -33499,7 +34165,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketWidgetSummary"></a>
 # **getVaultMarketWidgetSummary**
-> GetVaultMarketWidgetSummaryResponse getVaultMarketWidgetSummary()
+> GetVaultMarketWidgetSummaryResponse getVaultMarketWidgetSummary().execute();
 
 The home-screen widget summary: portfolio value at the mark with its move since the previous marks (cents and bps) and the share resting on reliable A/B marks, the three biggest movers among what you hold (the market movers when you hold nothing; &#x60;movers.source&#x60; says which), and one watchlist key (&#x60;?key&#x3D;&#x60; a book key on your watchlist; else your newest watch) with a 14-day sparkline. Every price is from the Crossly order book and carries its mark quality (A, B, C or none). Cached for five minutes.
 
@@ -33524,7 +34190,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketWidgetSummaryResponse result = apiInstance.getVaultMarketWidgetSummary();
+      GetVaultMarketWidgetSummaryResponse result = apiInstance.getVaultMarketWidgetSummary()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWidgetSummary");
@@ -33566,7 +34233,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketWorldFloor"></a>
 # **getVaultMarketWorldFloor**
-> GetVaultMarketWorldFloorResponse getVaultMarketWorldFloor()
+> GetVaultMarketWorldFloorResponse getVaultMarketWorldFloor().execute();
 
 The Trading Floor in Crossly World: trades (the newest trades on every vault book in the last day, at most 40, newest first: bookKey, name, priceCents, priceText, side -- buy when a buyer took an ask, sell when a seller hit a bid, cross for an auction -- and ageS), tickers (the big board: the most-traded markets, each with its last trade price, the change from the last trade before today in basis points, trades today and the display mark with its quality), bell (Market Open: ringing for ten minutes after a new key opens, with the key and its market link, and what opens next) and trades24h. Every price is a trade on the Crossly order book; it never shows who traded. Nothing can be traded in the room.
 
@@ -33591,7 +34258,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketWorldFloorResponse result = apiInstance.getVaultMarketWorldFloor();
+      GetVaultMarketWorldFloorResponse result = apiInstance.getVaultMarketWorldFloor()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWorldFloor");
@@ -33633,7 +34301,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketWorldFloorBoard"></a>
 # **getVaultMarketWorldFloorBoard**
-> GetVaultMarketWorldFloorBoardResponse getVaultMarketWorldFloorBoard()
+> GetVaultMarketWorldFloorBoardResponse getVaultMarketWorldFloorBoard().execute();
 
 The Trading Floor boards for the round-13 products: odds (the probability ladder: the busiest open \&quot;Will it hit?\&quot; markets with probabilityBps, the market’s own price as a probability, display only), heat (option-chain heat: per listed underlying, open interest and the last day’s volume in milli-contracts in strike buckets around the underlying, a 0..1 heat per bucket and the at-the-money implied vol, display only) and shares (Vault Shares tickers: last share price in cents, changeBps from the last fill before today, shares traded today and the implied item value, display only). quality is always C: none of these is ever a mark. It never shows who traded.
 
@@ -33658,7 +34326,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketWorldFloorBoardResponse result = apiInstance.getVaultMarketWorldFloorBoard();
+      GetVaultMarketWorldFloorBoardResponse result = apiInstance.getVaultMarketWorldFloorBoard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWorldFloorBoard");
@@ -33700,7 +34369,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketWorldLounge"></a>
 # **getVaultMarketWorldLounge**
-> GetVaultMarketWorldLoungeResponse getVaultMarketWorldLounge()
+> GetVaultMarketWorldLoungeResponse getVaultMarketWorldLounge().execute();
 
 The Vault Holders Lounge: the rule to join (held value at reliable marks, or a unit count), whether you may join now and what you hold toward it. Anyone may look in; only holders are seen there. No perks, nothing to trade.
 
@@ -33725,7 +34394,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketWorldLoungeResponse result = apiInstance.getVaultMarketWorldLounge();
+      GetVaultMarketWorldLoungeResponse result = apiInstance.getVaultMarketWorldLounge()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWorldLounge");
@@ -33767,7 +34437,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketWorldPlaceVaultGate"></a>
 # **getVaultMarketWorldPlaceVaultGate**
-> GetVaultMarketWorldPlaceVaultGateResponse getVaultMarketWorldPlaceVaultGate(place)
+> GetVaultMarketWorldPlaceVaultGateResponse getVaultMarketWorldPlaceVaultGate(place).execute();
 
 The vault-holder door on a Crossly World room or Space, by its presence slug (a room share slug, or space-&lt;slug&gt;): the rule (minValueCents held at reliable A/B marks and/or minUnits units, mode any or all, optionally one product, bullion family or category), the rule in words, and whether you may join now with what you hold toward it. gate is null when the place has no vault door. Anyone may look in; only holders join.
 
@@ -33793,7 +34463,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String place = "place_example"; // String | 
     try {
-      GetVaultMarketWorldPlaceVaultGateResponse result = apiInstance.getVaultMarketWorldPlaceVaultGate(place);
+      GetVaultMarketWorldPlaceVaultGateResponse result = apiInstance.getVaultMarketWorldPlaceVaultGate(place)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWorldPlaceVaultGate");
@@ -33838,7 +34509,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultMarketWorth"></a>
 # **getVaultMarketWorth**
-> GetVaultMarketWorthResponse getVaultMarketWorth()
+> GetVaultMarketWorthResponse getVaultMarketWorth().execute();
 
 What one book key (variantId:condition:gradeKey, &#x60;bookKey&#x60;) is worth: the mark in cents with its quality (A from trades, B from firm quotes, C indicative, none) and band, what Instant Exit would pay for one unit now from the best resting bid (yours left out), and your units: how many you hold, how many are free to sell, their value at the mark and what selling every free one now would fetch from today’s bids. Plain-words &#x60;headline&#x60; and &#x60;lines&#x60;. Read only.
 
@@ -33863,7 +34534,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketWorthResponse result = apiInstance.getVaultMarketWorth();
+      GetVaultMarketWorthResponse result = apiInstance.getVaultMarketWorth()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWorth");
@@ -33905,7 +34577,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultMarketWorthVault"></a>
 # **getVaultMarketWorthVault**
-> GetVaultMarketWorthVaultResponse getVaultMarketWorthVault()
+> GetVaultMarketWorthVaultResponse getVaultMarketWorthVault().execute();
 
 What your whole vault is worth now: value at the marks split into reliable and indicative marks, cost and P&amp;L, today’s change, and an estimate of what the units free to sell would fetch from the bids resting on the book now. Read only.
 
@@ -33930,7 +34602,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketWorthVaultResponse result = apiInstance.getVaultMarketWorthVault();
+      GetVaultMarketWorthVaultResponse result = apiInstance.getVaultMarketWorthVault()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultMarketWorthVault");
@@ -33972,7 +34645,7 @@ This endpoint does not need any parameter.
 
 <a name="getVaultReceipt"></a>
 # **getVaultReceipt**
-> GetVaultReceiptResponse getVaultReceipt(receiptNo)
+> GetVaultReceiptResponse getVaultReceipt(receiptNo).execute();
 
 One of your receipts with its full hash chain (issued, transferred, pledged, released, surrendered), re-verified on read: &#x60;chain.ok&#x60; is false if any event was altered.
 
@@ -33998,7 +34671,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String receiptNo = "receiptNo_example"; // String | 
     try {
-      GetVaultReceiptResponse result = apiInstance.getVaultReceipt(receiptNo);
+      GetVaultReceiptResponse result = apiInstance.getVaultReceipt(receiptNo)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultReceipt");
@@ -34043,7 +34717,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultReceiptToken"></a>
 # **getVaultReceiptToken**
-> GetVaultReceiptTokenResponse getVaultReceiptToken(id)
+> GetVaultReceiptTokenResponse getVaultReceiptToken(id).execute();
 
 One receipt token (yours, or on a unit you own now) with its chain log: built, minted, frozen, thawed, new holder seen, redeem built, burned, with explorer links.
 
@@ -34069,7 +34743,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultReceiptTokenResponse result = apiInstance.getVaultReceiptToken(id);
+      GetVaultReceiptTokenResponse result = apiInstance.getVaultReceiptToken(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultReceiptToken");
@@ -34114,7 +34789,7 @@ Name | Type | Description  | Notes
 
 <a name="getVaultReceiptTokenByMint"></a>
 # **getVaultReceiptTokenByMint**
-> GetVaultReceiptTokenByMintResponse getVaultReceiptTokenByMint(mint)
+> GetVaultReceiptTokenByMintResponse getVaultReceiptTokenByMint(mint).execute();
 
 What a Solana mint is: the warehouse receipt number and item it stands for, and whether the token is live, frozen (unit pledged or lent) or burned, and whether the unit is still on a vault shelf. Names no person and no wallet.
 
@@ -34140,7 +34815,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String mint = "mint_example"; // String | 
     try {
-      GetVaultReceiptTokenByMintResponse result = apiInstance.getVaultReceiptTokenByMint(mint);
+      GetVaultReceiptTokenByMintResponse result = apiInstance.getVaultReceiptTokenByMint(mint)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#getVaultReceiptTokenByMint");
@@ -34185,7 +34861,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketAccounts"></a>
 # **listVaultMarketAccounts**
-> ListVaultMarketAccountsResponse listVaultMarketAccounts()
+> ListVaultMarketAccountsResponse listVaultMarketAccounts().execute();
 
 Every account you can act on: your own, and each sub-account your entity memberships reach, with your role.
 
@@ -34210,7 +34886,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAccountsResponse result = apiInstance.listVaultMarketAccounts();
+      ListVaultMarketAccountsResponse result = apiInstance.listVaultMarketAccounts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAccounts");
@@ -34252,7 +34929,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketAdlEvents"></a>
 # **listVaultMarketAdlEvents**
-> ListVaultMarketAdlEventsResponse listVaultMarketAdlEvents()
+> ListVaultMarketAdlEventsResponse listVaultMarketAdlEvents().execute();
 
 The ADL events your positions were part of, newest first: role bankrupt (yours went under water) or counterparty (yours was first in line), the price both closed at and the transfer status.
 
@@ -34277,7 +34954,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAdlEventsResponse result = apiInstance.listVaultMarketAdlEvents();
+      ListVaultMarketAdlEventsResponse result = apiInstance.listVaultMarketAdlEvents()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAdlEvents");
@@ -34319,7 +34997,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketAdlPositions"></a>
 # **listVaultMarketAdlPositions**
-> ListVaultMarketAdlPositionsResponse listVaultMarketAdlPositions()
+> ListVaultMarketAdlPositionsResponse listVaultMarketAdlPositions().execute();
 
 Your live positions, each with its place in its item ADL queue: lights 5 (first in line) to 1 (last), 0 when not in the queue (only profitable positions are), ranked by P&amp;L% x effective leverage.
 
@@ -34344,7 +35022,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAdlPositionsResponse result = apiInstance.listVaultMarketAdlPositions();
+      ListVaultMarketAdlPositionsResponse result = apiInstance.listVaultMarketAdlPositions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAdlPositions");
@@ -34386,7 +35065,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketAgentDrafts"></a>
 # **listVaultMarketAgentDrafts**
-> ListVaultMarketAgentDraftsResponse listVaultMarketAgentDrafts()
+> ListVaultMarketAgentDraftsResponse listVaultMarketAgentDrafts().execute();
 
 Limit orders the shopping agent drafted for you, newest first. A draft places nothing: send its orderBody to POST /api/v1/vault-markets/pro/orders to place it.
 
@@ -34411,7 +35090,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAgentDraftsResponse result = apiInstance.listVaultMarketAgentDrafts();
+      ListVaultMarketAgentDraftsResponse result = apiInstance.listVaultMarketAgentDrafts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAgentDrafts");
@@ -34453,7 +35133,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketAgentWatches"></a>
 # **listVaultMarketAgentWatches**
-> ListVaultMarketAgentWatchesResponse listVaultMarketAgentWatches()
+> ListVaultMarketAgentWatchesResponse listVaultMarketAgentWatches().execute();
 
 Your price watches on book keys (best bid, lowest ask, last trade or market price, in cents), live ones first. &#x60;?live&#x3D;true&#x60; for live only.
 
@@ -34478,7 +35158,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAgentWatchesResponse result = apiInstance.listVaultMarketAgentWatches();
+      ListVaultMarketAgentWatchesResponse result = apiInstance.listVaultMarketAgentWatches()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAgentWatches");
@@ -34520,7 +35201,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketAlertLog"></a>
 # **listVaultMarketAlertLog**
-> ListVaultMarketAlertLogResponse listVaultMarketAlertLog()
+> ListVaultMarketAlertLogResponse listVaultMarketAlertLog().execute();
 
 What the alerts hub did with your recent vault alerts (&#x60;?limit&#x3D;&#x60; 1 to 200, default 50): kind, title, the channels it went to, what was held (channel:reason) and the email digest state.
 
@@ -34545,7 +35226,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAlertLogResponse result = apiInstance.listVaultMarketAlertLog();
+      ListVaultMarketAlertLogResponse result = apiInstance.listVaultMarketAlertLog()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAlertLog");
@@ -34587,7 +35269,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketAlerts"></a>
 # **listVaultMarketAlerts**
-> ListVaultMarketAlertsResponse listVaultMarketAlerts()
+> ListVaultMarketAlertsResponse listVaultMarketAlerts().execute();
 
 Your price alerts on book keys.
 
@@ -34612,7 +35294,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAlertsResponse result = apiInstance.listVaultMarketAlerts();
+      ListVaultMarketAlertsResponse result = apiInstance.listVaultMarketAlerts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAlerts");
@@ -34654,7 +35337,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketAuctions"></a>
 # **listVaultMarketAuctions**
-> ListVaultMarketAuctionsResponse listVaultMarketAuctions()
+> ListVaultMarketAuctionsResponse listVaultMarketAuctions().execute();
 
 Open vault auction events (weekly, ending Sunday; premier, units marked $10,000+) and their lots, soonest ending first.
 
@@ -34679,7 +35362,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketAuctionsResponse result = apiInstance.listVaultMarketAuctions();
+      ListVaultMarketAuctionsResponse result = apiInstance.listVaultMarketAuctions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketAuctions");
@@ -34721,7 +35405,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketBlocks"></a>
 # **listVaultMarketBlocks**
-> ListVaultMarketBlocksResponse listVaultMarketBlocks()
+> ListVaultMarketBlocksResponse listVaultMarketBlocks().execute();
 
 An entity&#39;s block orders, newest first, each with its plan and how it was allocated.
 
@@ -34746,7 +35430,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketBlocksResponse result = apiInstance.listVaultMarketBlocks();
+      ListVaultMarketBlocksResponse result = apiInstance.listVaultMarketBlocks()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketBlocks");
@@ -34788,7 +35473,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketBullionFamilyPegs"></a>
 # **listVaultMarketBullionFamilyPegs**
-> ListVaultMarketBullionFamilyPegsResponse listVaultMarketBullionFamilyPegs()
+> ListVaultMarketBullionFamilyPegsResponse listVaultMarketBullionFamilyPegs().execute();
 
 Your family-wide spot-pegged quotes (live, or all with status&#x3D;all): one quote resting across a bullion family books at one condition, with units left, the peg, its status and every leg (the pegged quote on each book).
 
@@ -34813,7 +35498,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketBullionFamilyPegsResponse result = apiInstance.listVaultMarketBullionFamilyPegs();
+      ListVaultMarketBullionFamilyPegsResponse result = apiInstance.listVaultMarketBullionFamilyPegs()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketBullionFamilyPegs");
@@ -34855,7 +35541,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketBullionKeys"></a>
 # **listVaultMarketBullionKeys**
-> ListVaultMarketBullionKeysResponse listVaultMarketBullionKeys()
+> ListVaultMarketBullionKeysResponse listVaultMarketBullionKeys().execute();
 
 Bullion key families (metal, form, size, mint or any mint): members, vault units, best resting bid and ask across their books, and spot as a labelled reference with what one unit of metal is worth at it. Spot is never a Crossly price.
 
@@ -34880,7 +35566,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketBullionKeysResponse result = apiInstance.listVaultMarketBullionKeys();
+      ListVaultMarketBullionKeysResponse result = apiInstance.listVaultMarketBullionKeys()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketBullionKeys");
@@ -34922,7 +35609,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketBullionPegs"></a>
 # **listVaultMarketBullionPegs**
-> ListVaultMarketBullionPegsResponse listVaultMarketBullionPegs()
+> ListVaultMarketBullionPegsResponse listVaultMarketBullionPegs().execute();
 
 Your spot-pegged quotes (live, or all with status&#x3D;all): side, units, the peg, the order it rests as, the last price and spot it was priced from, and why it is pulled when it is.
 
@@ -34947,7 +35634,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketBullionPegsResponse result = apiInstance.listVaultMarketBullionPegs();
+      ListVaultMarketBullionPegsResponse result = apiInstance.listVaultMarketBullionPegs()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketBullionPegs");
@@ -34989,7 +35677,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketCollectionWorth"></a>
 # **listVaultMarketCollectionWorth**
-> ListVaultMarketCollectionWorthResponse listVaultMarketCollectionWorth()
+> ListVaultMarketCollectionWorthResponse listVaultMarketCollectionWorth().execute();
 
 Your collection valued at the display marks: rows on a vault book key with a mark are summed; rows with no mark or no key are counted, never valued.
 
@@ -35014,7 +35702,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketCollectionWorthResponse result = apiInstance.listVaultMarketCollectionWorth();
+      ListVaultMarketCollectionWorthResponse result = apiInstance.listVaultMarketCollectionWorth()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketCollectionWorth");
@@ -35056,7 +35745,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketConfirmations"></a>
 # **listVaultMarketConfirmations**
-> ListVaultMarketConfirmationsResponse listVaultMarketConfirmations()
+> ListVaultMarketConfirmationsResponse listVaultMarketConfirmations().execute();
 
 Trade confirmations for your fills in a window (default 31 days): price, sale fee, maker or taker, order, vault unit and warehouse receipt.
 
@@ -35081,7 +35770,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketConfirmationsResponse result = apiInstance.listVaultMarketConfirmations();
+      ListVaultMarketConfirmationsResponse result = apiInstance.listVaultMarketConfirmations()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketConfirmations");
@@ -35123,7 +35813,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketCreatorCohostInvites"></a>
 # **listVaultMarketCreatorCohostInvites**
-> ListVaultMarketCreatorCohostInvitesResponse listVaultMarketCreatorCohostInvites()
+> ListVaultMarketCreatorCohostInvitesResponse listVaultMarketCreatorCohostInvites().execute();
 
 For creators: your invites from Crossly to co-host a Market Open launch show (invited, accepted, declined or withdrawn), each with the key, its show and the guidance for co-hosts.
 
@@ -35148,7 +35838,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketCreatorCohostInvitesResponse result = apiInstance.listVaultMarketCreatorCohostInvites();
+      ListVaultMarketCreatorCohostInvitesResponse result = apiInstance.listVaultMarketCreatorCohostInvites()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketCreatorCohostInvites");
@@ -35190,7 +35881,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketCredit"></a>
 # **listVaultMarketCredit**
-> ListVaultMarketCreditResponse listVaultMarketCredit()
+> ListVaultMarketCreditResponse listVaultMarketCredit().execute();
 
 Your vault loans and advances (live by default): what is owed, interest accrued, loan-to-value, the liquidation line and the collateral value it is called at.
 
@@ -35215,7 +35906,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketCreditResponse result = apiInstance.listVaultMarketCredit();
+      ListVaultMarketCreditResponse result = apiInstance.listVaultMarketCredit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketCredit");
@@ -35257,7 +35949,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketDealerBands"></a>
 # **listVaultMarketDealerBands**
-> ListVaultMarketDealerBandsResponse listVaultMarketDealerBands()
+> ListVaultMarketDealerBandsResponse listVaultMarketDealerBands().execute();
 
 Your Instant Exit bands and whether each is being kept now.
 
@@ -35282,7 +35974,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketDealerBandsResponse result = apiInstance.listVaultMarketDealerBands();
+      ListVaultMarketDealerBandsResponse result = apiInstance.listVaultMarketDealerBands()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketDealerBands");
@@ -35324,7 +36017,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketDealerBids"></a>
 # **listVaultMarketDealerBids**
-> ListVaultMarketDealerBidsResponse listVaultMarketDealerBids()
+> ListVaultMarketDealerBidsResponse listVaultMarketDealerBids().execute();
 
 Your standing dealer bids: open (default) or all.
 
@@ -35349,7 +36042,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketDealerBidsResponse result = apiInstance.listVaultMarketDealerBids();
+      ListVaultMarketDealerBidsResponse result = apiInstance.listVaultMarketDealerBids()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketDealerBids");
@@ -35391,7 +36085,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketDealerPoolFills"></a>
 # **listVaultMarketDealerPoolFills**
-> ListVaultMarketDealerPoolFillsResponse listVaultMarketDealerPoolFills(id)
+> ListVaultMarketDealerPoolFillsResponse listVaultMarketDealerPoolFills(id).execute();
 
 A curve pool&#39;s fills, newest first: side, price and spot after.
 
@@ -35417,7 +36111,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketDealerPoolFillsResponse result = apiInstance.listVaultMarketDealerPoolFills(id);
+      ListVaultMarketDealerPoolFillsResponse result = apiInstance.listVaultMarketDealerPoolFills(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketDealerPoolFills");
@@ -35462,7 +36157,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketDealerPools"></a>
 # **listVaultMarketDealerPools**
-> ListVaultMarketDealerPoolsResponse listVaultMarketDealerPools()
+> ListVaultMarketDealerPoolsResponse listVaultMarketDealerPools().execute();
 
 Your curve pools: open (default) or all, each with its curve, spot, units, buy budget, running totals, the ladder it shows and its live legs.
 
@@ -35487,7 +36182,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketDealerPoolsResponse result = apiInstance.listVaultMarketDealerPools();
+      ListVaultMarketDealerPoolsResponse result = apiInstance.listVaultMarketDealerPools()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketDealerPools");
@@ -35529,7 +36225,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketDigestHistory"></a>
 # **listVaultMarketDigestHistory**
-> ListVaultMarketDigestHistoryResponse listVaultMarketDigestHistory()
+> ListVaultMarketDigestHistoryResponse listVaultMarketDigestHistory().execute();
 
 Past weekly digests: week, status (sent / skipped / failed), the channels used and a summary.
 
@@ -35554,7 +36250,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketDigestHistoryResponse result = apiInstance.listVaultMarketDigestHistory();
+      ListVaultMarketDigestHistoryResponse result = apiInstance.listVaultMarketDigestHistory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketDigestHistory");
@@ -35596,7 +36293,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketEntityAudit"></a>
 # **listVaultMarketEntityAudit**
-> ListVaultMarketEntityAuditResponse listVaultMarketEntityAudit(id)
+> ListVaultMarketEntityAuditResponse listVaultMarketEntityAudit(id).execute();
 
 The entity&#39;s audit trail, newest first: hash-chained rows with actor, account, API key, IP, session and source.
 
@@ -35622,7 +36319,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketEntityAuditResponse result = apiInstance.listVaultMarketEntityAudit(id);
+      ListVaultMarketEntityAuditResponse result = apiInstance.listVaultMarketEntityAudit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketEntityAudit");
@@ -35667,7 +36365,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketEntityConversions"></a>
 # **listVaultMarketEntityConversions**
-> ListVaultMarketEntityConversionsResponse listVaultMarketEntityConversions(id)
+> ListVaultMarketEntityConversionsResponse listVaultMarketEntityConversions(id).execute();
 
 The custodian&#39;s CBX-to-USD reward conversions for an entity that elected USD, newest first, with their status.
 
@@ -35693,7 +36391,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketEntityConversionsResponse result = apiInstance.listVaultMarketEntityConversions(id);
+      ListVaultMarketEntityConversionsResponse result = apiInstance.listVaultMarketEntityConversions(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketEntityConversions");
@@ -35738,7 +36437,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketEstimatesAccuracy"></a>
 # **listVaultMarketEstimatesAccuracy**
-> ListVaultMarketEstimatesAccuracyResponse listVaultMarketEstimatesAccuracy()
+> ListVaultMarketEstimatesAccuracyResponse listVaultMarketEstimatesAccuracy().execute();
 
 The Crossly Estimate&#39;s track record: walk-forward backtest n, FSD and bias per method, category and liquidity bucket, and whether estimates in that cell are shown.
 
@@ -35763,7 +36462,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketEstimatesAccuracyResponse result = apiInstance.listVaultMarketEstimatesAccuracy();
+      ListVaultMarketEstimatesAccuracyResponse result = apiInstance.listVaultMarketEstimatesAccuracy()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketEstimatesAccuracy");
@@ -35805,7 +36505,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketFeed"></a>
 # **listVaultMarketFeed**
-> ListVaultMarketFeedResponse listVaultMarketFeed()
+> ListVaultMarketFeedResponse listVaultMarketFeed().execute();
 
 New vault buys by the people you follow who share them, newest first (no prices). Page with &#x60;before&#x60; (the last item&#39;s &#x60;at&#x60;).
 
@@ -35830,7 +36530,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketFeedResponse result = apiInstance.listVaultMarketFeed();
+      ListVaultMarketFeedResponse result = apiInstance.listVaultMarketFeed()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketFeed");
@@ -35872,7 +36573,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketFollowCopyWatch"></a>
 # **listVaultMarketFollowCopyWatch**
-> ListVaultMarketFollowCopyWatchResponse listVaultMarketFollowCopyWatch()
+> ListVaultMarketFollowCopyWatchResponse listVaultMarketFollowCopyWatch().execute();
 
 The collectors you copy-watch and whether each still shares bids and asks.
 
@@ -35897,7 +36598,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketFollowCopyWatchResponse result = apiInstance.listVaultMarketFollowCopyWatch();
+      ListVaultMarketFollowCopyWatchResponse result = apiInstance.listVaultMarketFollowCopyWatch()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketFollowCopyWatch");
@@ -35939,7 +36641,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketFollowCopyWatchAlerts"></a>
 # **listVaultMarketFollowCopyWatchAlerts**
-> ListVaultMarketFollowCopyWatchAlertsResponse listVaultMarketFollowCopyWatchAlerts()
+> ListVaultMarketFollowCopyWatchAlertsResponse listVaultMarketFollowCopyWatchAlerts().execute();
 
 Your copy-watch alerts, newest first: who, bid or ask, quantity, limit price, market, and whether it still rests. Page with &#x60;before&#x60;.
 
@@ -35964,7 +36666,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketFollowCopyWatchAlertsResponse result = apiInstance.listVaultMarketFollowCopyWatchAlerts();
+      ListVaultMarketFollowCopyWatchAlertsResponse result = apiInstance.listVaultMarketFollowCopyWatchAlerts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketFollowCopyWatchAlerts");
@@ -36006,7 +36709,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketFollowFeed"></a>
 # **listVaultMarketFollowFeed**
-> ListVaultMarketFollowFeedResponse listVaultMarketFollowFeed()
+> ListVaultMarketFollowFeedResponse listVaultMarketFollowFeed().execute();
 
 Public vault activity of the collectors you follow (buys, units sent in, sales, Hall loans), newest first, never a price. Filter with &#x60;kinds&#x60;; page with &#x60;before&#x60;.
 
@@ -36031,7 +36734,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketFollowFeedResponse result = apiInstance.listVaultMarketFollowFeed();
+      ListVaultMarketFollowFeedResponse result = apiInstance.listVaultMarketFollowFeed()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketFollowFeed");
@@ -36073,7 +36777,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketFollowFollowing"></a>
 # **listVaultMarketFollowFollowing**
-> ListVaultMarketFollowFollowingResponse listVaultMarketFollowFollowing()
+> ListVaultMarketFollowFollowingResponse listVaultMarketFollowFollowing().execute();
 
 The collectors you follow who have a public vault: what each shares and whether you copy-watch them.
 
@@ -36098,7 +36802,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketFollowFollowingResponse result = apiInstance.listVaultMarketFollowFollowing();
+      ListVaultMarketFollowFollowingResponse result = apiInstance.listVaultMarketFollowFollowing()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketFollowFollowing");
@@ -36140,7 +36845,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketFollowLeaderboards"></a>
 # **listVaultMarketFollowLeaderboards**
-> ListVaultMarketFollowLeaderboardsResponse listVaultMarketFollowLeaderboards()
+> ListVaultMarketFollowLeaderboardsResponse listVaultMarketFollowLeaderboards().execute();
 
 An opt-in return leaderboard (&#x60;period&#x60; 30d, 90d or 365d; &#x60;category&#x60; all or a category slug), ranked by risk-adjusted return from the book A/B marks. Percent and risk only: no dollars, no volume.
 
@@ -36165,7 +36870,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketFollowLeaderboardsResponse result = apiInstance.listVaultMarketFollowLeaderboards();
+      ListVaultMarketFollowLeaderboardsResponse result = apiInstance.listVaultMarketFollowLeaderboards()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketFollowLeaderboards");
@@ -36207,7 +36913,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketFollowProfileActivity"></a>
 # **listVaultMarketFollowProfileActivity**
-> ListVaultMarketFollowFeedResponse listVaultMarketFollowProfileActivity(handle)
+> ListVaultMarketFollowFeedResponse listVaultMarketFollowProfileActivity(handle).execute();
 
 One collector public vault activity, newest first, never a price. 404 when their vault is not public.
 
@@ -36233,7 +36939,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String handle = "handle_example"; // String | 
     try {
-      ListVaultMarketFollowFeedResponse result = apiInstance.listVaultMarketFollowProfileActivity(handle);
+      ListVaultMarketFollowFeedResponse result = apiInstance.listVaultMarketFollowProfileActivity(handle)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketFollowProfileActivity");
@@ -36278,7 +36985,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketGifts"></a>
 # **listVaultMarketGifts**
-> ListVaultMarketGiftsResponse listVaultMarketGifts()
+> ListVaultMarketGiftsResponse listVaultMarketGifts().execute();
 
 Gifts you sent and received, newest first, with their status.
 
@@ -36303,7 +37010,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketGiftsResponse result = apiInstance.listVaultMarketGifts();
+      ListVaultMarketGiftsResponse result = apiInstance.listVaultMarketGifts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketGifts");
@@ -36345,7 +37053,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketGradeToVault"></a>
 # **listVaultMarketGradeToVault**
-> ListVaultMarketGradeToVaultResponse listVaultMarketGradeToVault()
+> ListVaultMarketGradeToVaultResponse listVaultMarketGradeToVault().live(live).execute();
 
 Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
 
@@ -36369,8 +37077,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    String live = "0"; // String | 
     try {
-      ListVaultMarketGradeToVaultResponse result = apiInstance.listVaultMarketGradeToVault();
+      ListVaultMarketGradeToVaultResponse result = apiInstance.listVaultMarketGradeToVault()
+            .live(live)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketGradeToVault");
@@ -36384,7 +37095,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **live** | **String**|  | [optional] [enum: 0, 1]
 
 ### Return type
 
@@ -36412,7 +37126,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketGrading"></a>
 # **listVaultMarketGrading**
-> ListVaultMarketGradingResponse listVaultMarketGrading()
+> ListVaultMarketGradingResponse listVaultMarketGrading().execute();
 
 Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 
@@ -36437,7 +37151,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketGradingResponse result = apiInstance.listVaultMarketGrading();
+      ListVaultMarketGradingResponse result = apiInstance.listVaultMarketGrading()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketGrading");
@@ -36479,7 +37194,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketHallLenders"></a>
 # **listVaultMarketHallLenders**
-> ListVaultMarketHallLendersResponse listVaultMarketHallLenders()
+> ListVaultMarketHallLendersResponse listVaultMarketHallLenders().execute();
 
 The vault units lent to this week&#39;s Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \&quot;a collector\&quot;), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
 
@@ -36504,7 +37219,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketHallLendersResponse result = apiInstance.listVaultMarketHallLenders();
+      ListVaultMarketHallLendersResponse result = apiInstance.listVaultMarketHallLenders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketHallLenders");
@@ -36544,9 +37260,77 @@ This endpoint does not need any parameter.
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="listVaultMarketHoldingSellSources"></a>
+# **listVaultMarketHoldingSellSources**
+> ListVaultMarketHoldingSellSourcesResponse listVaultMarketHoldingSellSources().execute();
+
+Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.VaultMarketsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    try {
+      ListVaultMarketHoldingSellSourcesResponse result = apiInstance.listVaultMarketHoldingSellSources()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling VaultMarketsApi#listVaultMarketHoldingSellSources");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListVaultMarketHoldingSellSourcesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="listVaultMarketHoldings"></a>
 # **listVaultMarketHoldings**
-> ListVaultMarketHoldingsResponse listVaultMarketHoldings()
+> ListVaultMarketHoldingsResponse listVaultMarketHoldings().execute();
 
 Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (&#x60;valueCents&#x60; with &#x60;valueSource&#x60; mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (&#x60;actions&#x60;). Units sold or shipped home in the last 90 days have &#x60;past: true&#x60;. &#x60;meta&#x60; carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 
@@ -36571,7 +37355,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketHoldingsResponse result = apiInstance.listVaultMarketHoldings();
+      ListVaultMarketHoldingsResponse result = apiInstance.listVaultMarketHoldings()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketHoldings");
@@ -36613,7 +37398,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexCommitteeMinutes"></a>
 # **listVaultMarketIndexCommitteeMinutes**
-> ListVaultMarketIndexCommitteeMinutesResponse listVaultMarketIndexCommitteeMinutes()
+> ListVaultMarketIndexCommitteeMinutesResponse listVaultMarketIndexCommitteeMinutes().execute();
 
 Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 
@@ -36638,7 +37423,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexCommitteeMinutesResponse result = apiInstance.listVaultMarketIndexCommitteeMinutes();
+      ListVaultMarketIndexCommitteeMinutesResponse result = apiInstance.listVaultMarketIndexCommitteeMinutes()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexCommitteeMinutes");
@@ -36680,7 +37466,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexComplaints"></a>
 # **listVaultMarketIndexComplaints**
-> ListVaultMarketIndexComplaintsResponse listVaultMarketIndexComplaints()
+> ListVaultMarketIndexComplaintsResponse listVaultMarketIndexComplaints().execute();
 
 Your complaints and their answers, newest first.
 
@@ -36705,7 +37491,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexComplaintsResponse result = apiInstance.listVaultMarketIndexComplaints();
+      ListVaultMarketIndexComplaintsResponse result = apiInstance.listVaultMarketIndexComplaints()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexComplaints");
@@ -36747,7 +37534,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexConstituents"></a>
 # **listVaultMarketIndexConstituents**
-> ListVaultMarketIndexMembersResponse listVaultMarketIndexConstituents(slug)
+> ListVaultMarketIndexMembersResponse listVaultMarketIndexConstituents(slug).execute();
 
 The book keys in an index with their weight, move since the last close and contribution to the index&#39;s move (basis points).
 
@@ -36773,7 +37560,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListVaultMarketIndexMembersResponse result = apiInstance.listVaultMarketIndexConstituents(slug);
+      ListVaultMarketIndexMembersResponse result = apiInstance.listVaultMarketIndexConstituents(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexConstituents");
@@ -36818,7 +37606,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketIndexConsultations"></a>
 # **listVaultMarketIndexConsultations**
-> ListVaultMarketIndexConsultationsResponse listVaultMarketIndexConsultations()
+> ListVaultMarketIndexConsultationsResponse listVaultMarketIndexConsultations().execute();
 
 Consultations on index method changes (open for at least 30 days), newest first. Filter by &#x60;status&#x60;.
 
@@ -36843,7 +37631,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexConsultationsResponse result = apiInstance.listVaultMarketIndexConsultations();
+      ListVaultMarketIndexConsultationsResponse result = apiInstance.listVaultMarketIndexConsultations()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexConsultations");
@@ -36885,7 +37674,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexEvents"></a>
 # **listVaultMarketIndexEvents**
-> ListVaultMarketIndexEventsResponse listVaultMarketIndexEvents()
+> ListVaultMarketIndexEventsResponse listVaultMarketIndexEvents().execute();
 
 Every index event, newest first: add, delete, rebalance, method, correction, halt; each with when it was announced, when it takes effect, the detail and the reason. Filter by &#x60;kind&#x60;.
 
@@ -36910,7 +37699,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexEventsResponse result = apiInstance.listVaultMarketIndexEvents();
+      ListVaultMarketIndexEventsResponse result = apiInstance.listVaultMarketIndexEvents()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexEvents");
@@ -36952,7 +37742,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexEventsBySlug"></a>
 # **listVaultMarketIndexEventsBySlug**
-> ListVaultMarketIndexEventsResponse listVaultMarketIndexEventsBySlug(slug)
+> ListVaultMarketIndexEventsResponse listVaultMarketIndexEventsBySlug(slug).execute();
 
 One index&#39;s events, newest first.
 
@@ -36978,7 +37768,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListVaultMarketIndexEventsResponse result = apiInstance.listVaultMarketIndexEventsBySlug(slug);
+      ListVaultMarketIndexEventsResponse result = apiInstance.listVaultMarketIndexEventsBySlug(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexEventsBySlug");
@@ -37023,7 +37814,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketIndexJudgments"></a>
 # **listVaultMarketIndexJudgments**
-> ListVaultMarketIndexJudgmentsResponse listVaultMarketIndexJudgments()
+> ListVaultMarketIndexJudgmentsResponse listVaultMarketIndexJudgments().execute();
 
 The expert-judgment log: every Index Committee action (halt, resume, exclude a key, void a trade, restate, retire) with its written reason.
 
@@ -37048,7 +37839,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexJudgmentsResponse result = apiInstance.listVaultMarketIndexJudgments();
+      ListVaultMarketIndexJudgmentsResponse result = apiInstance.listVaultMarketIndexJudgments()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexJudgments");
@@ -37090,7 +37882,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexLevelSeries"></a>
 # **listVaultMarketIndexLevelSeries**
-> ListVaultMarketIndexLevelSeriesResponse listVaultMarketIndexLevelSeries(slug)
+> ListVaultMarketIndexLevelSeriesResponse listVaultMarketIndexLevelSeries(slug).execute();
 
 An index&#39;s published levels. &#x60;engine&#x3D;chain&#x60; (default): daily closes. &#x60;engine&#x3D;tpd|repeat_sales&#x60;: weekly (else monthly) model estimates with a 95% band and n; labelled, never a price. &#x60;series&#x3D;settlement&#x60; returns each value as first published (never restated). Below the data gate &#x60;data&#x60; is empty and &#x60;notice&#x60; explains.
 
@@ -37116,7 +37908,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListVaultMarketIndexLevelSeriesResponse result = apiInstance.listVaultMarketIndexLevelSeries(slug);
+      ListVaultMarketIndexLevelSeriesResponse result = apiInstance.listVaultMarketIndexLevelSeries(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexLevelSeries");
@@ -37161,7 +37954,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketIndexLicenceMine"></a>
 # **listVaultMarketIndexLicenceMine**
-> ListVaultMarketIndexLicenceMineResponse listVaultMarketIndexLicenceMine()
+> ListVaultMarketIndexLicenceMineResponse listVaultMarketIndexLicenceMine().execute();
 
 Your index feed licences (the indexes each covers, or all), as ops recorded them. No licence: the feed answers 403 not_a_licensee.
 
@@ -37186,7 +37979,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexLicenceMineResponse result = apiInstance.listVaultMarketIndexLicenceMine();
+      ListVaultMarketIndexLicenceMineResponse result = apiInstance.listVaultMarketIndexLicenceMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexLicenceMine");
@@ -37228,7 +38022,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexMembers"></a>
 # **listVaultMarketIndexMembers**
-> ListVaultMarketIndexMembersResponse listVaultMarketIndexMembers(slug)
+> ListVaultMarketIndexMembersResponse listVaultMarketIndexMembers(slug).execute();
 
 The members of an index on a day (&#x60;asOf&#x60;, default today) with their weights, shares, moves and contributions; for a past day, the inputs stored with that day&#39;s close and each member&#39;s effective dates.
 
@@ -37254,7 +38048,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListVaultMarketIndexMembersResponse result = apiInstance.listVaultMarketIndexMembers(slug);
+      ListVaultMarketIndexMembersResponse result = apiInstance.listVaultMarketIndexMembers(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexMembers");
@@ -37299,7 +38094,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketIndexMovers"></a>
 # **listVaultMarketIndexMovers**
-> ListVaultMarketIndexesResponse listVaultMarketIndexMovers()
+> ListVaultMarketIndexesResponse listVaultMarketIndexMovers().execute();
 
 The built-in indexes that moved most since their last daily close.
 
@@ -37324,7 +38119,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexesResponse result = apiInstance.listVaultMarketIndexMovers();
+      ListVaultMarketIndexesResponse result = apiInstance.listVaultMarketIndexMovers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexMovers");
@@ -37366,7 +38162,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketIndexes"></a>
 # **listVaultMarketIndexes**
-> ListVaultMarketIndexesResponse listVaultMarketIndexes()
+> ListVaultMarketIndexesResponse listVaultMarketIndexes().execute();
 
 Indexes over book keys: per category, per top brand, the Crossly 50 and your own. Each with its level now (base 1000 at inception) and change since the last daily close.
 
@@ -37391,7 +38187,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketIndexesResponse result = apiInstance.listVaultMarketIndexes();
+      ListVaultMarketIndexesResponse result = apiInstance.listVaultMarketIndexes()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketIndexes");
@@ -37433,7 +38230,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketInstantExitHistory"></a>
 # **listVaultMarketInstantExitHistory**
-> ListVaultMarketInstantExitHistoryResponse listVaultMarketInstantExitHistory()
+> ListVaultMarketInstantExitHistoryResponse listVaultMarketInstantExitHistory().execute();
 
 Your Instant Exits, newest first: quoted price, mark, and whether it filled.
 
@@ -37458,7 +38255,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketInstantExitHistoryResponse result = apiInstance.listVaultMarketInstantExitHistory();
+      ListVaultMarketInstantExitHistoryResponse result = apiInstance.listVaultMarketInstantExitHistory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketInstantExitHistory");
@@ -37500,7 +38298,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketInstantExitHoldings"></a>
 # **listVaultMarketInstantExitHoldings**
-> ListVaultMarketInstantExitHoldingsResponse listVaultMarketInstantExitHoldings()
+> ListVaultMarketInstantExitHoldingsResponse listVaultMarketInstantExitHoldings().execute();
 
 Instant Exit quotes for everything you hold in the vault, one per book key, with units held and which are free to sell.
 
@@ -37525,7 +38323,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketInstantExitHoldingsResponse result = apiInstance.listVaultMarketInstantExitHoldings();
+      ListVaultMarketInstantExitHoldingsResponse result = apiInstance.listVaultMarketInstantExitHoldings()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketInstantExitHoldings");
@@ -37567,7 +38366,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketJointTrades"></a>
 # **listVaultMarketJointTrades**
-> ListVaultMarketJointTradesResponse listVaultMarketJointTrades(id)
+> ListVaultMarketJointTradesResponse listVaultMarketJointTrades(id).execute();
 
 The joint vault trades, newest first: side, book key, limit, who started it, whose account the order sits on, and the order standing on the book.
 
@@ -37593,7 +38392,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketJointTradesResponse result = apiInstance.listVaultMarketJointTrades(id);
+      ListVaultMarketJointTradesResponse result = apiInstance.listVaultMarketJointTrades(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketJointTrades");
@@ -37638,7 +38438,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketLargeTraderReports"></a>
 # **listVaultMarketLargeTraderReports**
-> ListVaultMarketLargeTraderReportsResponse listVaultMarketLargeTraderReports()
+> ListVaultMarketLargeTraderReportsResponse listVaultMarketLargeTraderReports().execute();
 
 Your large-trader reports (with any linked accounts, as one party): due first, then filed, then cleared in the last 90 days. Each has &#x60;action&#x60;: file | amend | refile | none.
 
@@ -37663,7 +38463,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketLargeTraderReportsResponse result = apiInstance.listVaultMarketLargeTraderReports();
+      ListVaultMarketLargeTraderReportsResponse result = apiInstance.listVaultMarketLargeTraderReports()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketLargeTraderReports");
@@ -37705,7 +38506,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketLendingStatements"></a>
 # **listVaultMarketLendingStatements**
-> ListVaultMarketLendingStatementsResponse listVaultMarketLendingStatements()
+> ListVaultMarketLendingStatementsResponse listVaultMarketLendingStatements().execute();
 
 The days you have stored collateral statements for, newest first, with their summary.
 
@@ -37730,7 +38531,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketLendingStatementsResponse result = apiInstance.listVaultMarketLendingStatements();
+      ListVaultMarketLendingStatementsResponse result = apiInstance.listVaultMarketLendingStatements()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketLendingStatements");
@@ -37772,7 +38574,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketLoans"></a>
 # **listVaultMarketLoans**
-> ListVaultMarketLoansResponse listVaultMarketLoans()
+> ListVaultMarketLoansResponse listVaultMarketLoans().execute();
 
 Units you lent: rate, fees earned, recall due.
 
@@ -37797,7 +38599,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketLoansResponse result = apiInstance.listVaultMarketLoans();
+      ListVaultMarketLoansResponse result = apiInstance.listVaultMarketLoans()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketLoans");
@@ -37839,7 +38642,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketLocateMine"></a>
 # **listVaultMarketLocateMine**
-> ListVaultMarketLocateMineResponse listVaultMarketLocateMine()
+> ListVaultMarketLocateMineResponse listVaultMarketLocateMine().execute();
 
 Your locates, newest first (held / used / released / expired).
 
@@ -37864,7 +38667,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketLocateMineResponse result = apiInstance.listVaultMarketLocateMine();
+      ListVaultMarketLocateMineResponse result = apiInstance.listVaultMarketLocateMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketLocateMine");
@@ -37906,7 +38710,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketMidpoint"></a>
 # **listVaultMarketMidpoint**
-> ListVaultMarketMidpointResponse listVaultMarketMidpoint()
+> ListVaultMarketMidpointResponse listVaultMarketMidpoint().execute();
 
 Your midpoint block orders.
 
@@ -37931,7 +38735,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketMidpointResponse result = apiInstance.listVaultMarketMidpoint();
+      ListVaultMarketMidpointResponse result = apiInstance.listVaultMarketMidpoint()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketMidpoint");
@@ -37973,7 +38778,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketMovers"></a>
 # **listVaultMarketMovers**
-> ListVaultMarketMoversResponse listVaultMarketMovers()
+> ListVaultMarketMoversResponse listVaultMarketMovers().execute();
 
 Vault items with the biggest 24 h moves in their market price (from the order book), with units in the vault.
 
@@ -37998,7 +38803,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketMoversResponse result = apiInstance.listVaultMarketMovers();
+      ListVaultMarketMoversResponse result = apiInstance.listVaultMarketMovers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketMovers");
@@ -38040,7 +38846,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketNavHistory"></a>
 # **listVaultMarketNavHistory**
-> ListVaultMarketNavHistoryResponse listVaultMarketNavHistory()
+> ListVaultMarketNavHistoryResponse listVaultMarketNavHistory().execute();
 
 Daily NAV snapshots (mark, bid, liquidation, Level 2 / Level 3).
 
@@ -38065,7 +38871,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketNavHistoryResponse result = apiInstance.listVaultMarketNavHistory();
+      ListVaultMarketNavHistoryResponse result = apiInstance.listVaultMarketNavHistory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketNavHistory");
@@ -38107,7 +38914,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOffers"></a>
 # **listVaultMarketOffers**
-> ListVaultMarketOffersResponse listVaultMarketOffers()
+> ListVaultMarketOffersResponse listVaultMarketOffers().execute();
 
 The offers inbox: for each book key you hold, the best bid from someone else, units at it, the top bid levels, the mark, and your alert.
 
@@ -38132,7 +38939,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOffersResponse result = apiInstance.listVaultMarketOffers();
+      ListVaultMarketOffersResponse result = apiInstance.listVaultMarketOffers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOffers");
@@ -38174,7 +38982,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOpening"></a>
 # **listVaultMarketOpening**
-> ListVaultMarketOpeningResponse listVaultMarketOpening()
+> ListVaultMarketOpeningResponse listVaultMarketOpening().execute();
 
 Keys opening soon on the vault book (and just opened): units on the shelf, dealers quoting, the waitlist, the mark when the book has one, and your place.
 
@@ -38199,7 +39007,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOpeningResponse result = apiInstance.listVaultMarketOpening();
+      ListVaultMarketOpeningResponse result = apiInstance.listVaultMarketOpening()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOpening");
@@ -38241,7 +39050,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionComboRfq"></a>
 # **listVaultMarketOptionComboRfq**
-> ListVaultMarketOptionComboRfqResponse listVaultMarketOptionComboRfq()
+> ListVaultMarketOptionComboRfqResponse listVaultMarketOptionComboRfq().execute();
 
 Your strategy quote requests, newest first.
 
@@ -38266,7 +39075,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionComboRfqResponse result = apiInstance.listVaultMarketOptionComboRfq();
+      ListVaultMarketOptionComboRfqResponse result = apiInstance.listVaultMarketOptionComboRfq()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionComboRfq");
@@ -38308,7 +39118,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionComboRfqInbox"></a>
 # **listVaultMarketOptionComboRfqInbox**
-> ListVaultMarketOptionComboRfqResponse listVaultMarketOptionComboRfqInbox()
+> ListVaultMarketOptionComboRfqResponse listVaultMarketOptionComboRfqInbox().execute();
 
 Open strategy quote requests you may answer (never your own; the requester stays anonymous).
 
@@ -38333,7 +39143,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionComboRfqResponse result = apiInstance.listVaultMarketOptionComboRfqInbox();
+      ListVaultMarketOptionComboRfqResponse result = apiInstance.listVaultMarketOptionComboRfqInbox()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionComboRfqInbox");
@@ -38375,7 +39186,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionCombos"></a>
 # **listVaultMarketOptionCombos**
-> ListVaultMarketOptionCombosResponse listVaultMarketOptionCombos()
+> ListVaultMarketOptionCombosResponse listVaultMarketOptionCombos().execute();
 
 Your strategies: &#x60;status&#x60; working (default), done or all, with their legs as you hold them, net per unit, filled size and status.
 
@@ -38400,7 +39211,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionCombosResponse result = apiInstance.listVaultMarketOptionCombos();
+      ListVaultMarketOptionCombosResponse result = apiInstance.listVaultMarketOptionCombos()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionCombos");
@@ -38442,7 +39254,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionContractDaily"></a>
 # **listVaultMarketOptionContractDaily**
-> ListVaultMarketOptionContractDailyResponse listVaultMarketOptionContractDaily(id)
+> ListVaultMarketOptionContractDailyResponse listVaultMarketOptionContractDaily(id).execute();
 
 A contract&#39;s published daily settlement prices, newest first (&#x60;days&#x60;, default 30): the price, how it was set (volume-weighted fills, the mid, or Black-Scholes at the reference vol), its implied vol, the underlying, open interest and volume, and each row&#39;s chain hash.
 
@@ -38468,7 +39280,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketOptionContractDailyResponse result = apiInstance.listVaultMarketOptionContractDaily(id);
+      ListVaultMarketOptionContractDailyResponse result = apiInstance.listVaultMarketOptionContractDaily(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionContractDaily");
@@ -38513,7 +39326,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketOptionMmQuotes"></a>
 # **listVaultMarketOptionMmQuotes**
-> ListVaultMarketOptionMmQuotesResponse listVaultMarketOptionMmQuotes()
+> ListVaultMarketOptionMmQuotesResponse listVaultMarketOptionMmQuotes().execute();
 
 Your two-sided option quotes: the contract, the bid and ask orders behind them, cancel-on-disconnect and the last heartbeat.
 
@@ -38538,7 +39351,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionMmQuotesResponse result = apiInstance.listVaultMarketOptionMmQuotes();
+      ListVaultMarketOptionMmQuotesResponse result = apiInstance.listVaultMarketOptionMmQuotes()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionMmQuotes");
@@ -38580,7 +39394,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionNotices"></a>
 # **listVaultMarketOptionNotices**
-> ListVaultMarketOptionNoticesResponse listVaultMarketOptionNotices()
+> ListVaultMarketOptionNoticesResponse listVaultMarketOptionNotices().execute();
 
 Your options notices, newest first: expiry warnings, auto-closes, exercises (a long settled in the money), assignments (a short settled in the money), expiries worthless and rolls.
 
@@ -38605,7 +39419,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionNoticesResponse result = apiInstance.listVaultMarketOptionNotices();
+      ListVaultMarketOptionNoticesResponse result = apiInstance.listVaultMarketOptionNotices()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionNotices");
@@ -38647,7 +39462,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionOrders"></a>
 # **listVaultMarketOptionOrders**
-> ListVaultMarketOptionOrdersResponse listVaultMarketOptionOrders()
+> ListVaultMarketOptionOrdersResponse listVaultMarketOptionOrders().execute();
 
 Your options orders, newest first: &#x60;status&#x60; working (default) / done / all, &#x60;limit&#x60;, &#x60;subaccountId&#x60;.
 
@@ -38672,7 +39487,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionOrdersResponse result = apiInstance.listVaultMarketOptionOrders();
+      ListVaultMarketOptionOrdersResponse result = apiInstance.listVaultMarketOptionOrders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionOrders");
@@ -38714,7 +39530,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionPracticeCombos"></a>
 # **listVaultMarketOptionPracticeCombos**
-> ListVaultMarketOptionCombosResponse listVaultMarketOptionPracticeCombos()
+> ListVaultMarketOptionCombosResponse listVaultMarketOptionPracticeCombos().execute();
 
 Your practice strategies.
 
@@ -38739,7 +39555,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionCombosResponse result = apiInstance.listVaultMarketOptionPracticeCombos();
+      ListVaultMarketOptionCombosResponse result = apiInstance.listVaultMarketOptionPracticeCombos()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionPracticeCombos");
@@ -38781,7 +39598,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionPracticeFills"></a>
 # **listVaultMarketOptionPracticeFills**
-> ListVaultMarketOptionPracticeFillsResponse listVaultMarketOptionPracticeFills()
+> ListVaultMarketOptionPracticeFillsResponse listVaultMarketOptionPracticeFills().execute();
 
 Your practice options fills, newest first (&#x60;limit&#x60;).
 
@@ -38806,7 +39623,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionPracticeFillsResponse result = apiInstance.listVaultMarketOptionPracticeFills();
+      ListVaultMarketOptionPracticeFillsResponse result = apiInstance.listVaultMarketOptionPracticeFills()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionPracticeFills");
@@ -38848,7 +39666,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionPracticeOrders"></a>
 # **listVaultMarketOptionPracticeOrders**
-> ListVaultMarketOptionPracticeOrdersResponse listVaultMarketOptionPracticeOrders()
+> ListVaultMarketOptionPracticeOrdersResponse listVaultMarketOptionPracticeOrders().execute();
 
 Your practice options orders: &#x60;status&#x60; working (default) / done / all, &#x60;limit&#x60;.
 
@@ -38873,7 +39691,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionPracticeOrdersResponse result = apiInstance.listVaultMarketOptionPracticeOrders();
+      ListVaultMarketOptionPracticeOrdersResponse result = apiInstance.listVaultMarketOptionPracticeOrders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionPracticeOrders");
@@ -38915,7 +39734,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionRfq"></a>
 # **listVaultMarketOptionRfq**
-> ListVaultMarketOptionRfqResponse listVaultMarketOptionRfq()
+> ListVaultMarketOptionRfqResponse listVaultMarketOptionRfq().execute();
 
 Your option quote requests, newest first.
 
@@ -38940,7 +39759,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionRfqResponse result = apiInstance.listVaultMarketOptionRfq();
+      ListVaultMarketOptionRfqResponse result = apiInstance.listVaultMarketOptionRfq()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionRfq");
@@ -38982,7 +39802,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionRfqInbox"></a>
 # **listVaultMarketOptionRfqInbox**
-> ListVaultMarketOptionRfqResponse listVaultMarketOptionRfqInbox()
+> ListVaultMarketOptionRfqResponse listVaultMarketOptionRfqInbox().execute();
 
 Open option quote requests you can answer.
 
@@ -39007,7 +39827,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionRfqResponse result = apiInstance.listVaultMarketOptionRfqInbox();
+      ListVaultMarketOptionRfqResponse result = apiInstance.listVaultMarketOptionRfqInbox()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionRfqInbox");
@@ -39049,7 +39870,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionSeries"></a>
 # **listVaultMarketOptionSeries**
-> ListVaultMarketOptionSeriesResponse listVaultMarketOptionSeries()
+> ListVaultMarketOptionSeriesResponse listVaultMarketOptionSeries().execute();
 
 Every options series: its underlying (a Crossly index, or a tier A item key with 90 days of reliable marks), status and the eligibility snapshot it last passed. &#x60;status&#x60;: active (default) or all.
 
@@ -39074,7 +39895,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionSeriesResponse result = apiInstance.listVaultMarketOptionSeries();
+      ListVaultMarketOptionSeriesResponse result = apiInstance.listVaultMarketOptionSeries()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionSeries");
@@ -39116,7 +39938,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOptionStrategies"></a>
 # **listVaultMarketOptionStrategies**
-> ListVaultMarketOptionStrategiesResponse listVaultMarketOptionStrategies()
+> ListVaultMarketOptionStrategiesResponse listVaultMarketOptionStrategies().execute();
 
 The strategies the picker builds (vertical, calendar, diagonal, straddle, strangle, butterfly, iron condor, collar): how many strikes and expiries each takes, whether it needs calls or puts, and what it does in plain words.
 
@@ -39141,7 +39963,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketOptionStrategiesResponse result = apiInstance.listVaultMarketOptionStrategies();
+      ListVaultMarketOptionStrategiesResponse result = apiInstance.listVaultMarketOptionStrategies()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOptionStrategies");
@@ -39183,7 +40006,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketOracleHistory"></a>
 # **listVaultMarketOracleHistory**
-> ListVaultMarketOracleHistoryResponse listVaultMarketOracleHistory(slug)
+> ListVaultMarketOracleHistoryResponse listVaultMarketOracleHistory(slug).execute();
 
 Recent publish attempts for an index over 30 days, newest first: published, skipped (with the reason: too few items priced, stale marks, confidence too wide...) or failed (with the error). Filter with &#x60;status&#x60;, cap with &#x60;limit&#x60; (default 100).
 
@@ -39209,7 +40032,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListVaultMarketOracleHistoryResponse result = apiInstance.listVaultMarketOracleHistory(slug);
+      ListVaultMarketOracleHistoryResponse result = apiInstance.listVaultMarketOracleHistory(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketOracleHistory");
@@ -39254,7 +40078,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketP2pAuctions"></a>
 # **listVaultMarketP2pAuctions**
-> ListVaultMarketP2pLoansResponse listVaultMarketP2pAuctions()
+> ListVaultMarketP2pLoansResponse listVaultMarketP2pAuctions().execute();
 
 Running refinancing auctions, soonest to end first: lenders calls (&#x60;auction&#x60;) and borrowers looking for a cheaper lender (&#x60;refiAuction&#x60;). The payoff now, the rate a new lender gets now, when it ends, and the item.
 
@@ -39279,7 +40103,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketP2pLoansResponse result = apiInstance.listVaultMarketP2pAuctions();
+      ListVaultMarketP2pLoansResponse result = apiInstance.listVaultMarketP2pAuctions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketP2pAuctions");
@@ -39321,7 +40146,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketP2pLoans"></a>
 # **listVaultMarketP2pLoans**
-> ListVaultMarketP2pLoansResponse listVaultMarketP2pLoans()
+> ListVaultMarketP2pLoansResponse listVaultMarketP2pLoans().execute();
 
 Your P2P loans as borrower and/or lender (&#x60;role&#x60;), live by default (&#x60;status&#x60;): what is owed now, daily interest, the refinancing auction when called, and the item mark for information only (it never triggers anything).
 
@@ -39346,7 +40171,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketP2pLoansResponse result = apiInstance.listVaultMarketP2pLoans();
+      ListVaultMarketP2pLoansResponse result = apiInstance.listVaultMarketP2pLoans()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketP2pLoans");
@@ -39388,7 +40214,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketP2pOfferMine"></a>
 # **listVaultMarketP2pOfferMine**
-> ListVaultMarketP2pOffersResponse listVaultMarketP2pOfferMine()
+> ListVaultMarketP2pOffersResponse listVaultMarketP2pOfferMine().execute();
 
 Your P2P loan offers, newest first, with how many loans each has funded.
 
@@ -39413,7 +40239,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketP2pOffersResponse result = apiInstance.listVaultMarketP2pOfferMine();
+      ListVaultMarketP2pOffersResponse result = apiInstance.listVaultMarketP2pOfferMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketP2pOfferMine");
@@ -39455,7 +40282,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketP2pOffers"></a>
 # **listVaultMarketP2pOffers**
-> ListVaultMarketP2pOffersResponse listVaultMarketP2pOffers()
+> ListVaultMarketP2pOffersResponse listVaultMarketP2pOffers().execute();
 
 The open P2P loan offers book, lowest rate first: cents offered per loan, APR (bps), loans left, and the item (book key) or unit each lends against. &#x60;bookKey&#x60; narrows to one item. Lender identities are never shown.
 
@@ -39480,7 +40307,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketP2pOffersResponse result = apiInstance.listVaultMarketP2pOffers();
+      ListVaultMarketP2pOffersResponse result = apiInstance.listVaultMarketP2pOffers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketP2pOffers");
@@ -39522,7 +40350,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketP2pUnits"></a>
 # **listVaultMarketP2pUnits**
-> ListVaultMarketP2pUnitsResponse listVaultMarketP2pUnits()
+> ListVaultMarketP2pUnitsResponse listVaultMarketP2pUnits().execute();
 
 Your vault units for P2P borrowing: whether each can be pledged now (and why not), the best offers covering it, and its loan when it has one.
 
@@ -39547,7 +40375,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketP2pUnitsResponse result = apiInstance.listVaultMarketP2pUnits();
+      ListVaultMarketP2pUnitsResponse result = apiInstance.listVaultMarketP2pUnits()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketP2pUnits");
@@ -39589,7 +40418,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPaperFills"></a>
 # **listVaultMarketPaperFills**
-> ListVaultMarketPaperFillsResponse listVaultMarketPaperFills()
+> ListVaultMarketPaperFillsResponse listVaultMarketPaperFills().execute();
 
 Your paper fills since your last reset, newest first: price, simulated fee, taker or maker, and whether a visible real order (book) or a real trade (tape) filled it. Play money only.
 
@@ -39614,7 +40443,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPaperFillsResponse result = apiInstance.listVaultMarketPaperFills();
+      ListVaultMarketPaperFillsResponse result = apiInstance.listVaultMarketPaperFills()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPaperFills");
@@ -39656,7 +40486,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPaperLeaderboard"></a>
 # **listVaultMarketPaperLeaderboard**
-> ListVaultMarketPaperLeaderboardResponse listVaultMarketPaperLeaderboard()
+> ListVaultMarketPaperLeaderboardResponse listVaultMarketPaperLeaderboard().execute();
 
 The weekly paper trading leaderboard (opt-in, display names only): best return on play equity this week (or a past &#x60;week&#x60;, its Monday as YYYY-MM-DD), with your own line. Nothing is won or paid.
 
@@ -39681,7 +40511,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPaperLeaderboardResponse result = apiInstance.listVaultMarketPaperLeaderboard();
+      ListVaultMarketPaperLeaderboardResponse result = apiInstance.listVaultMarketPaperLeaderboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPaperLeaderboard");
@@ -39723,7 +40554,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPaperMissions"></a>
 # **listVaultMarketPaperMissions**
-> ListVaultMarketPaperMissionsResponse listVaultMarketPaperMissions()
+> ListVaultMarketPaperMissionsResponse listVaultMarketPaperMissions().execute();
 
 Your paper-trading missions (play money only): each mission with what to do, your count toward its target, whether it is done and when, plus a suggested market for the \&quot;Read the mark\&quot; mission. Progress is observed by the server from your paper orders and fills, price watches, set goals and graded mark checks. Missions earn world quest progress and cosmetic pins, never money.
 
@@ -39748,7 +40579,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPaperMissionsResponse result = apiInstance.listVaultMarketPaperMissions();
+      ListVaultMarketPaperMissionsResponse result = apiInstance.listVaultMarketPaperMissions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPaperMissions");
@@ -39790,7 +40622,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPaperOrders"></a>
 # **listVaultMarketPaperOrders**
-> ListVaultMarketPaperOrdersResponse listVaultMarketPaperOrders()
+> ListVaultMarketPaperOrdersResponse listVaultMarketPaperOrders().execute();
 
 Your paper orders since your last reset, newest first: working, done (filled, cancelled, expired) or all. Play money only.
 
@@ -39815,7 +40647,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPaperOrdersResponse result = apiInstance.listVaultMarketPaperOrders();
+      ListVaultMarketPaperOrdersResponse result = apiInstance.listVaultMarketPaperOrders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPaperOrders");
@@ -39857,7 +40690,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPartnerAccruals"></a>
 # **listVaultMarketPartnerAccruals**
-> ListVaultMarketPartnerAccrualsResponse listVaultMarketPartnerAccruals()
+> ListVaultMarketPartnerAccrualsResponse listVaultMarketPartnerAccruals().execute();
 
 Your partner fee shares, newest first: accrued on a unit&#39;s first sale, paid in Bucks once the sale is final, void if it was refunded.
 
@@ -39882,7 +40715,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPartnerAccrualsResponse result = apiInstance.listVaultMarketPartnerAccruals();
+      ListVaultMarketPartnerAccrualsResponse result = apiInstance.listVaultMarketPartnerAccruals()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPartnerAccruals");
@@ -39924,7 +40758,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPartnerFinder"></a>
 # **listVaultMarketPartnerFinder**
-> ListVaultMarketPartnerFinderResponse listVaultMarketPartnerFinder()
+> ListVaultMarketPartnerFinderResponse listVaultMarketPartnerFinder().postalCode(postalCode).service(service).execute();
 
 Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
 
@@ -39948,8 +40782,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    String postalCode = "postalCode_example"; // String | 
+    String service = "consignment"; // String | 
     try {
-      ListVaultMarketPartnerFinderResponse result = apiInstance.listVaultMarketPartnerFinder();
+      ListVaultMarketPartnerFinderResponse result = apiInstance.listVaultMarketPartnerFinder()
+            .postalCode(postalCode)
+            .service(service)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPartnerFinder");
@@ -39963,7 +40802,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postalCode** | **String**|  | [optional]
+ **service** | **String**|  | [optional] [enum: consignment, photography, authentication, walk_in, grading_prep]
 
 ### Return type
 
@@ -39991,7 +40834,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPoolStakes"></a>
 # **listVaultMarketPoolStakes**
-> ListVaultMarketPoolStakesResponse listVaultMarketPoolStakes()
+> ListVaultMarketPoolStakesResponse listVaultMarketPoolStakes().execute();
 
 Your stakes in the market pool and what each redeems for now.
 
@@ -40016,7 +40859,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPoolStakesResponse result = apiInstance.listVaultMarketPoolStakes();
+      ListVaultMarketPoolStakesResponse result = apiInstance.listVaultMarketPoolStakes()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPoolStakes");
@@ -40058,7 +40902,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPortfolioMarginHistory"></a>
 # **listVaultMarketPortfolioMarginHistory**
-> ListVaultMarketPortfolioMarginHistoryResponse listVaultMarketPortfolioMarginHistory()
+> ListVaultMarketPortfolioMarginHistoryResponse listVaultMarketPortfolioMarginHistory().execute();
 
 The 5-minute portfolio margin recalculations for a firm sub-account over the last &#x60;hours&#x60; (default 24, at most 720), newest first: equity, requirement, excess, scenario and floor figures, gross and state.
 
@@ -40083,7 +40927,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPortfolioMarginHistoryResponse result = apiInstance.listVaultMarketPortfolioMarginHistory();
+      ListVaultMarketPortfolioMarginHistoryResponse result = apiInstance.listVaultMarketPortfolioMarginHistory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPortfolioMarginHistory");
@@ -40125,7 +40970,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPositionUnits"></a>
 # **listVaultMarketPositionUnits**
-> ListVaultMarketPositionUnitsResponse listVaultMarketPositionUnits(id)
+> ListVaultMarketPositionUnitsResponse listVaultMarketPositionUnits(id).execute();
 
 The vault units of one of your positions that you hold (a leveraged long&#39;s collateral), each with its story link.
 
@@ -40151,7 +40996,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListVaultMarketPositionUnitsResponse result = apiInstance.listVaultMarketPositionUnits(id);
+      ListVaultMarketPositionUnitsResponse result = apiInstance.listVaultMarketPositionUnits(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPositionUnits");
@@ -40196,7 +41042,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketPositions"></a>
 # **listVaultMarketPositions**
-> ListVaultMarketPositionsResponse listVaultMarketPositions()
+> ListVaultMarketPositionsResponse listVaultMarketPositions().execute();
 
 Your positions, live (default) or closed.
 
@@ -40221,7 +41067,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPositionsResponse result = apiInstance.listVaultMarketPositions();
+      ListVaultMarketPositionsResponse result = apiInstance.listVaultMarketPositions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPositions");
@@ -40263,7 +41110,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPositionsRisk"></a>
 # **listVaultMarketPositionsRisk**
-> ListVaultMarketPositionsRiskResponse listVaultMarketPositionsRisk()
+> ListVaultMarketPositionsRiskResponse listVaultMarketPositionsRisk().execute();
 
 For each live position: its tier, health, margin state, the mark at which it is called and the mark at which it is liquidated, and the distance to it.
 
@@ -40288,7 +41135,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPositionsRiskResponse result = apiInstance.listVaultMarketPositionsRisk();
+      ListVaultMarketPositionsRiskResponse result = apiInstance.listVaultMarketPositionsRisk()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPositionsRisk");
@@ -40330,7 +41178,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionAlerts"></a>
 # **listVaultMarketPredictionAlerts**
-> ListVaultMarketPredictionAlertsResponse listVaultMarketPredictionAlerts()
+> ListVaultMarketPredictionAlertsResponse listVaultMarketPredictionAlerts().execute();
 
 Your probability alerts: a market, a level (percent) and a direction; each fires once through the alerts hub (kind prediction_odds).
 
@@ -40355,7 +41203,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionAlertsResponse result = apiInstance.listVaultMarketPredictionAlerts();
+      ListVaultMarketPredictionAlertsResponse result = apiInstance.listVaultMarketPredictionAlerts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionAlerts");
@@ -40397,7 +41246,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionComboMyRfqs"></a>
 # **listVaultMarketPredictionComboMyRfqs**
-> ListVaultMarketPredictionComboRfqsResponse listVaultMarketPredictionComboMyRfqs()
+> ListVaultMarketPredictionComboRfqsResponse listVaultMarketPredictionComboMyRfqs().execute();
 
 Your combo requests with every answer they got.
 
@@ -40422,7 +41271,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionComboRfqsResponse result = apiInstance.listVaultMarketPredictionComboMyRfqs();
+      ListVaultMarketPredictionComboRfqsResponse result = apiInstance.listVaultMarketPredictionComboMyRfqs()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionComboMyRfqs");
@@ -40464,7 +41314,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionComboRfqs"></a>
 # **listVaultMarketPredictionComboRfqs**
-> ListVaultMarketPredictionComboRfqsResponse listVaultMarketPredictionComboRfqs()
+> ListVaultMarketPredictionComboRfqsResponse listVaultMarketPredictionComboRfqs().execute();
 
 Open combo requests makers can answer: legs, size and the legs&#39; own combined price; never who asked. Your own answers are shown on them.
 
@@ -40489,7 +41339,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionComboRfqsResponse result = apiInstance.listVaultMarketPredictionComboRfqs();
+      ListVaultMarketPredictionComboRfqsResponse result = apiInstance.listVaultMarketPredictionComboRfqs()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionComboRfqs");
@@ -40531,7 +41382,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionCombos"></a>
 # **listVaultMarketPredictionCombos**
-> ListVaultMarketPredictionCombosResponse listVaultMarketPredictionCombos()
+> ListVaultMarketPredictionCombosResponse listVaultMarketPredictionCombos().execute();
 
 Your combos, as buyer or maker: legs and their outcomes, stakes, the pot, any reprice after a voided leg, and how each settled.
 
@@ -40556,7 +41407,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionCombosResponse result = apiInstance.listVaultMarketPredictionCombos();
+      ListVaultMarketPredictionCombosResponse result = apiInstance.listVaultMarketPredictionCombos()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionCombos");
@@ -40598,7 +41450,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionComments"></a>
 # **listVaultMarketPredictionComments**
-> ListVaultMarketPredictionCommentsResponse listVaultMarketPredictionComments()
+> ListVaultMarketPredictionCommentsResponse listVaultMarketPredictionComments().execute();
 
 A discussion thread on a market (&#x60;marketId&#x60;) or a series (&#x60;seriesId&#x60;): comments newest first with their replies. A commenter&#39;s side shows only when their forecaster profile is public.
 
@@ -40623,7 +41475,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionCommentsResponse result = apiInstance.listVaultMarketPredictionComments();
+      ListVaultMarketPredictionCommentsResponse result = apiInstance.listVaultMarketPredictionComments()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionComments");
@@ -40665,7 +41518,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionConversions"></a>
 # **listVaultMarketPredictionConversions**
-> ListVaultMarketPredictionConversionsResponse listVaultMarketPredictionConversions()
+> ListVaultMarketPredictionConversionsResponse listVaultMarketPredictionConversions().execute();
 
 Your bucket-set conversions (split, merge, convert), newest first.
 
@@ -40690,7 +41543,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionConversionsResponse result = apiInstance.listVaultMarketPredictionConversions();
+      ListVaultMarketPredictionConversionsResponse result = apiInstance.listVaultMarketPredictionConversions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionConversions");
@@ -40732,7 +41586,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionFollowing"></a>
 # **listVaultMarketPredictionFollowing**
-> ListVaultMarketPredictionFollowingResponse listVaultMarketPredictionFollowing()
+> ListVaultMarketPredictionFollowingResponse listVaultMarketPredictionFollowing().execute();
 
 The forecasters you follow.
 
@@ -40757,7 +41611,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionFollowingResponse result = apiInstance.listVaultMarketPredictionFollowing();
+      ListVaultMarketPredictionFollowingResponse result = apiInstance.listVaultMarketPredictionFollowing()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionFollowing");
@@ -40799,7 +41654,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionForecasts"></a>
 # **listVaultMarketPredictionForecasts**
-> ListVaultMarketPredictionForecastsResponse listVaultMarketPredictionForecasts()
+> ListVaultMarketPredictionForecastsResponse listVaultMarketPredictionForecasts().execute();
 
 Your forecasts (a probability you attached to a market, money or not) and how the markets came out.
 
@@ -40824,7 +41679,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionForecastsResponse result = apiInstance.listVaultMarketPredictionForecasts();
+      ListVaultMarketPredictionForecastsResponse result = apiInstance.listVaultMarketPredictionForecasts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionForecasts");
@@ -40866,7 +41722,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionMakers"></a>
 # **listVaultMarketPredictionMakers**
-> ListVaultMarketPredictionMakersResponse listVaultMarketPredictionMakers()
+> ListVaultMarketPredictionMakersResponse listVaultMarketPredictionMakers().execute();
 
 Your prediction maker programme applications and their status (applied, active, suspended, revoked) and rebate.
 
@@ -40891,7 +41747,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionMakersResponse result = apiInstance.listVaultMarketPredictionMakers();
+      ListVaultMarketPredictionMakersResponse result = apiInstance.listVaultMarketPredictionMakers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionMakers");
@@ -40933,7 +41790,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionMarkets"></a>
 # **listVaultMarketPredictionMarkets**
-> ListVaultMarketPredictionMarketsResponse listVaultMarketPredictionMarkets()
+> ListVaultMarketPredictionMarketsResponse listVaultMarketPredictionMarkets().execute();
 
 Prediction markets, filtered by a book key, an index slug, an underlying kind (index | book_key | category_pair), a status (open | closed | settled | all), an expiry day or text. Each with its strike, expiry, best Yes bid and ask, last price, volume, open interest and probability.
 
@@ -40958,7 +41815,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionMarketsResponse result = apiInstance.listVaultMarketPredictionMarkets();
+      ListVaultMarketPredictionMarketsResponse result = apiInstance.listVaultMarketPredictionMarkets()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionMarkets");
@@ -41000,7 +41858,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionOrders"></a>
 # **listVaultMarketPredictionOrders**
-> ListVaultMarketPredictionOrdersResponse listVaultMarketPredictionOrders()
+> ListVaultMarketPredictionOrdersResponse listVaultMarketPredictionOrders().execute();
 
 Your prediction orders, newest first: working, done or all; practice, live or all.
 
@@ -41025,7 +41883,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionOrdersResponse result = apiInstance.listVaultMarketPredictionOrders();
+      ListVaultMarketPredictionOrdersResponse result = apiInstance.listVaultMarketPredictionOrders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionOrders");
@@ -41067,7 +41926,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionPositions"></a>
 # **listVaultMarketPredictionPositions**
-> ListVaultMarketPredictionPositionsResponse listVaultMarketPredictionPositions()
+> ListVaultMarketPredictionPositionsResponse listVaultMarketPredictionPositions().execute();
 
 Your prediction positions (practice, live or all; open, settled or all): side, contracts, cost, value at the last price, fees, realised P&amp;L, payout or refund once settled, and the share card if you made one.
 
@@ -41092,7 +41951,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionPositionsResponse result = apiInstance.listVaultMarketPredictionPositions();
+      ListVaultMarketPredictionPositionsResponse result = apiInstance.listVaultMarketPredictionPositions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionPositions");
@@ -41134,7 +41994,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionProposalListed"></a>
 # **listVaultMarketPredictionProposalListed**
-> ListVaultMarketPredictionProposalListedResponse listVaultMarketPredictionProposalListed()
+> ListVaultMarketPredictionProposalListedResponse listVaultMarketPredictionProposalListed().execute();
 
 The markets you proposed that are listed: volume, status and what the creator share has earned you.
 
@@ -41159,7 +42019,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionProposalListedResponse result = apiInstance.listVaultMarketPredictionProposalListed();
+      ListVaultMarketPredictionProposalListedResponse result = apiInstance.listVaultMarketPredictionProposalListed()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionProposalListed");
@@ -41201,7 +42062,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPredictionProposals"></a>
 # **listVaultMarketPredictionProposals**
-> ListVaultMarketPredictionProposalsResponse listVaultMarketPredictionProposals()
+> ListVaultMarketPredictionProposalsResponse listVaultMarketPredictionProposals().execute();
 
 Your market proposals and where each stands (pending, listed, rejected, withdrawn).
 
@@ -41226,7 +42087,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPredictionProposalsResponse result = apiInstance.listVaultMarketPredictionProposals();
+      ListVaultMarketPredictionProposalsResponse result = apiInstance.listVaultMarketPredictionProposals()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPredictionProposals");
@@ -41268,7 +42130,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketPriceWidgets"></a>
 # **listVaultMarketPriceWidgets**
-> ListVaultMarketPriceWidgetsResponse listVaultMarketPriceWidgets()
+> ListVaultMarketPriceWidgetsResponse listVaultMarketPriceWidgets().execute();
 
 Your price widgets, newest first, each with its iframe and script-tag snippets. &#x60;meta.codes&#x60; lists your affiliate codes a widget can link through; &#x60;meta.max&#x60; is the cap on live widgets.
 
@@ -41293,7 +42155,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketPriceWidgetsResponse result = apiInstance.listVaultMarketPriceWidgets();
+      ListVaultMarketPriceWidgetsResponse result = apiInstance.listVaultMarketPriceWidgets()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketPriceWidgets");
@@ -41335,7 +42198,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProCandles"></a>
 # **listVaultMarketProCandles**
-> ListVaultMarketProCandlesResponse listVaultMarketProCandles()
+> ListVaultMarketProCandlesResponse listVaultMarketProCandles().execute();
 
 OHLCV candles (1m, 5m, 15m, 1h, 4h, 1d) from the trades on a book key.
 
@@ -41360,7 +42223,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketProCandlesResponse result = apiInstance.listVaultMarketProCandles();
+      ListVaultMarketProCandlesResponse result = apiInstance.listVaultMarketProCandles()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProCandles");
@@ -41402,7 +42266,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProEvents"></a>
 # **listVaultMarketProEvents**
-> ListVaultMarketProEventsResponse listVaultMarketProEvents()
+> ListVaultMarketProEventsResponse listVaultMarketProEvents().execute();
 
 Your order event log after a sequence number (new, leg, fill, replaced, cancelled, expired, done): a replayable drop copy.
 
@@ -41427,7 +42291,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketProEventsResponse result = apiInstance.listVaultMarketProEvents();
+      ListVaultMarketProEventsResponse result = apiInstance.listVaultMarketProEvents()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProEvents");
@@ -41469,7 +42334,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProLinks"></a>
 # **listVaultMarketProLinks**
-> ListVaultMarketProLinksResponse listVaultMarketProLinks()
+> ListVaultMarketProLinksResponse listVaultMarketProLinks().execute();
 
 Your linked orders (brackets, OCO pairs, trailing stops, position exits): live (default) or done.
 
@@ -41494,7 +42359,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketProLinksResponse result = apiInstance.listVaultMarketProLinks();
+      ListVaultMarketProLinksResponse result = apiInstance.listVaultMarketProLinks()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProLinks");
@@ -41536,7 +42402,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProOrders"></a>
 # **listVaultMarketProOrders**
-> ListVaultMarketProOrdersResponse listVaultMarketProOrders()
+> ListVaultMarketProOrdersResponse listVaultMarketProOrders().execute();
 
 Your orders: open (default) or done, optionally on one book key, or only those booked to one sub-account (&#x60;subaccountId&#x60;).
 
@@ -41561,7 +42427,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketProOrdersResponse result = apiInstance.listVaultMarketProOrders();
+      ListVaultMarketProOrdersResponse result = apiInstance.listVaultMarketProOrders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProOrders");
@@ -41603,7 +42470,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProQuotes"></a>
 # **listVaultMarketProQuotes**
-> ListVaultMarketProQuotesResponse listVaultMarketProQuotes()
+> ListVaultMarketProQuotesResponse listVaultMarketProQuotes().execute();
 
 Your live quotes.
 
@@ -41628,7 +42495,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketProQuotesResponse result = apiInstance.listVaultMarketProQuotes();
+      ListVaultMarketProQuotesResponse result = apiInstance.listVaultMarketProQuotes()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProQuotes");
@@ -41670,7 +42538,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProRewards"></a>
 # **listVaultMarketProRewards**
-> ListVaultMarketProRewardsResponse listVaultMarketProRewards()
+> ListVaultMarketProRewardsResponse listVaultMarketProRewards().execute();
 
 Your daily market-maker liquidity rewards (paid in CBX).
 
@@ -41695,7 +42563,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketProRewardsResponse result = apiInstance.listVaultMarketProRewards();
+      ListVaultMarketProRewardsResponse result = apiInstance.listVaultMarketProRewards()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProRewards");
@@ -41737,7 +42606,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProTape"></a>
 # **listVaultMarketProTape**
-> ListVaultMarketProTapeResponse listVaultMarketProTape()
+> ListVaultMarketProTapeResponse listVaultMarketProTape().execute();
 
 The latest trades on a book key, newest first, with which side made and which took.
 
@@ -41762,7 +42631,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketProTapeResponse result = apiInstance.listVaultMarketProTape();
+      ListVaultMarketProTapeResponse result = apiInstance.listVaultMarketProTape()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProTape");
@@ -41804,7 +42674,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketProofOfReserveLeaves"></a>
 # **listVaultMarketProofOfReserveLeaves**
-> ListVaultMarketProofOfReserveLeavesResponse listVaultMarketProofOfReserveLeaves(day)
+> ListVaultMarketProofOfReserveLeavesResponse listVaultMarketProofOfReserveLeaves(day).execute();
 
 One day&#39;s leaf hashes in tree order, a page at a time: enough to recount the units and rebuild the root yourself. Leaves are salted, so they name no owner.
 
@@ -41830,7 +42700,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String day = "day_example"; // String | 
     try {
-      ListVaultMarketProofOfReserveLeavesResponse result = apiInstance.listVaultMarketProofOfReserveLeaves(day);
+      ListVaultMarketProofOfReserveLeavesResponse result = apiInstance.listVaultMarketProofOfReserveLeaves(day)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketProofOfReserveLeaves");
@@ -41875,7 +42746,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketRecurring"></a>
 # **listVaultMarketRecurring**
-> ListVaultMarketRecurringResponse listVaultMarketRecurring()
+> ListVaultMarketRecurringResponse listVaultMarketRecurring().execute();
 
 Your recurring buys: key, schedule, price cap, payment, auto-lend, next run.
 
@@ -41900,7 +42771,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketRecurringResponse result = apiInstance.listVaultMarketRecurring();
+      ListVaultMarketRecurringResponse result = apiInstance.listVaultMarketRecurring()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketRecurring");
@@ -41942,7 +42814,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketRecurringRuns"></a>
 # **listVaultMarketRecurringRuns**
-> ListVaultMarketRecurringRunsResponse listVaultMarketRecurringRuns(id)
+> ListVaultMarketRecurringRunsResponse listVaultMarketRecurringRuns(id).execute();
 
 One recurring buy&#39;s runs: filled, skipped (with the reason, e.g. the price was over the cap) or failed.
 
@@ -41968,7 +42840,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketRecurringRunsResponse result = apiInstance.listVaultMarketRecurringRuns(id);
+      ListVaultMarketRecurringRunsResponse result = apiInstance.listVaultMarketRecurringRuns(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketRecurringRuns");
@@ -42013,7 +42886,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketRecurringRuns2"></a>
 # **listVaultMarketRecurringRuns2**
-> ListVaultMarketRecurringRunsResponse listVaultMarketRecurringRuns2()
+> ListVaultMarketRecurringRunsResponse listVaultMarketRecurringRuns2().execute();
 
 Every run of all your recurring buys, newest first.
 
@@ -42038,7 +42911,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketRecurringRunsResponse result = apiInstance.listVaultMarketRecurringRuns2();
+      ListVaultMarketRecurringRunsResponse result = apiInstance.listVaultMarketRecurringRuns2()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketRecurringRuns2");
@@ -42080,7 +42954,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketRfq"></a>
 # **listVaultMarketRfq**
-> ListVaultMarketRfqResponse listVaultMarketRfq()
+> ListVaultMarketRfqResponse listVaultMarketRfq().execute();
 
 Your quote requests, newest first.
 
@@ -42105,7 +42979,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketRfqResponse result = apiInstance.listVaultMarketRfq();
+      ListVaultMarketRfqResponse result = apiInstance.listVaultMarketRfq()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketRfq");
@@ -42147,7 +43022,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketRfqInbox"></a>
 # **listVaultMarketRfqInbox**
-> ListVaultMarketRfqInboxResponse listVaultMarketRfqInbox()
+> ListVaultMarketRfqInboxResponse listVaultMarketRfqInbox().execute();
 
 Open quote requests you were sent (as a dealer, DMM, LP or holder), with your live answer.
 
@@ -42172,7 +43047,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketRfqInboxResponse result = apiInstance.listVaultMarketRfqInbox();
+      ListVaultMarketRfqInboxResponse result = apiInstance.listVaultMarketRfqInbox()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketRfqInbox");
@@ -42214,7 +43090,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketRfqOpen"></a>
 # **listVaultMarketRfqOpen**
-> ListVaultMarketRfqResponse listVaultMarketRfqOpen()
+> ListVaultMarketRfqResponse listVaultMarketRfqOpen().execute();
 
 Open quote requests on one key (all-to-all: anyone with ID may answer). Anonymous.
 
@@ -42239,7 +43115,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketRfqResponse result = apiInstance.listVaultMarketRfqOpen();
+      ListVaultMarketRfqResponse result = apiInstance.listVaultMarketRfqOpen()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketRfqOpen");
@@ -42281,7 +43158,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketSetGoalBaskets"></a>
 # **listVaultMarketSetGoalBaskets**
-> ListVaultMarketSetGoalBasketsResponse listVaultMarketSetGoalBaskets(id)
+> ListVaultMarketSetGoalBasketsResponse listVaultMarketSetGoalBaskets(id).execute();
 
 A set goal basket bids, newest first, each with its budget, what it committed and spent, and every leg (piece, book key, limit, pro order id, status).
 
@@ -42307,7 +43184,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketSetGoalBasketsResponse result = apiInstance.listVaultMarketSetGoalBaskets(id);
+      ListVaultMarketSetGoalBasketsResponse result = apiInstance.listVaultMarketSetGoalBaskets(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSetGoalBaskets");
@@ -42352,7 +43230,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketSetGoalSets"></a>
 # **listVaultMarketSetGoalSets**
-> ListVaultMarketSetGoalSetsResponse listVaultMarketSetGoalSets()
+> ListVaultMarketSetGoalSetsResponse listVaultMarketSetGoalSets().execute();
 
 Sets to start a goal on. With q (2+ characters): a word-start search of every catalogue set. Without: the sets you hold pieces of in the vault, then the collections you are building. Each with your live goal on it, if any.
 
@@ -42377,7 +43255,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketSetGoalSetsResponse result = apiInstance.listVaultMarketSetGoalSets();
+      ListVaultMarketSetGoalSetsResponse result = apiInstance.listVaultMarketSetGoalSets()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSetGoalSets");
@@ -42419,7 +43298,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketSetGoals"></a>
 # **listVaultMarketSetGoals**
-> ListVaultMarketSetGoalsResponse listVaultMarketSetGoals()
+> ListVaultMarketSetGoalsResponse listVaultMarketSetGoals().execute();
 
 Your set goals: the set, the target a piece must meet, pieces held of the total (from your vault), and the working basket bid.
 
@@ -42444,7 +43323,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketSetGoalsResponse result = apiInstance.listVaultMarketSetGoals();
+      ListVaultMarketSetGoalsResponse result = apiInstance.listVaultMarketSetGoals()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSetGoals");
@@ -42486,7 +43366,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareAutoInvest"></a>
 # **listVaultMarketShareAutoInvest**
-> ListVaultMarketShareAutoInvestResponse listVaultMarketShareAutoInvest()
+> ListVaultMarketShareAutoInvestResponse listVaultMarketShareAutoInvest().execute();
 
 Your recurring auto-invest plans: amount, weekly or monthly, the series and weights or the basket, what rolled over (budget too small for a whole share; your money stays at the venue), the next run.
 
@@ -42511,7 +43391,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareAutoInvestResponse result = apiInstance.listVaultMarketShareAutoInvest();
+      ListVaultMarketShareAutoInvestResponse result = apiInstance.listVaultMarketShareAutoInvest()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareAutoInvest");
@@ -42553,7 +43434,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareAutoInvestRuns"></a>
 # **listVaultMarketShareAutoInvestRuns**
-> ListVaultMarketShareAutoInvestRunsResponse listVaultMarketShareAutoInvestRuns(id)
+> ListVaultMarketShareAutoInvestRunsResponse listVaultMarketShareAutoInvestRuns(id).execute();
 
 A plan’s runs, newest first: the budget, what each series bought, what was spent and what rolled over; rebalances too.
 
@@ -42579,7 +43460,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareAutoInvestRunsResponse result = apiInstance.listVaultMarketShareAutoInvestRuns(id);
+      ListVaultMarketShareAutoInvestRunsResponse result = apiInstance.listVaultMarketShareAutoInvestRuns(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareAutoInvestRuns");
@@ -42624,7 +43506,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketShareBaskets"></a>
 # **listVaultMarketShareBaskets**
-> ListVaultMarketShareBasketsResponse listVaultMarketShareBaskets()
+> ListVaultMarketShareBasketsResponse listVaultMarketShareBaskets().execute();
 
 Theme baskets: curated model portfolios of Vault Shares series with target weights. You buy and own every share directly in your own name; a basket is never a fund.
 
@@ -42649,7 +43531,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareBasketsResponse result = apiInstance.listVaultMarketShareBaskets();
+      ListVaultMarketShareBasketsResponse result = apiInstance.listVaultMarketShareBaskets()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareBaskets");
@@ -42691,7 +43574,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareCards"></a>
 # **listVaultMarketShareCards**
-> ListVaultMarketShareCardsResponse listVaultMarketShareCards()
+> ListVaultMarketShareCardsResponse listVaultMarketShareCards().execute();
 
 Your share cards (not taken down), each as the public sees it.
 
@@ -42716,7 +43599,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareCardsResponse result = apiInstance.listVaultMarketShareCards();
+      ListVaultMarketShareCardsResponse result = apiInstance.listVaultMarketShareCards()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareCards");
@@ -42758,7 +43642,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareDrops"></a>
 # **listVaultMarketShareDrops**
-> ListVaultMarketShareDropsResponse listVaultMarketShareDrops()
+> ListVaultMarketShareDropsResponse listVaultMarketShareDrops().execute();
 
 The Vault Shares drops calendar: announced and open offerings, soonest first, each with its phase (announced, early_access, requests, open), the countdown, the allocation (fcfs, pro_rata or lottery with a per-person cap), your Crossly One early-access time (it moves when you may ask, never the price) and whether you asked to be told.
 
@@ -42783,7 +43667,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareDropsResponse result = apiInstance.listVaultMarketShareDrops();
+      ListVaultMarketShareDropsResponse result = apiInstance.listVaultMarketShareDrops()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareDrops");
@@ -42825,7 +43710,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareGifts"></a>
 # **listVaultMarketShareGifts**
-> ListVaultMarketShareGiftsResponse listVaultMarketShareGifts()
+> ListVaultMarketShareGiftsResponse listVaultMarketShareGifts().execute();
 
 Your share gifts, sent and received, newest first, with where each stands (offered, instructed, settled, declined, cancelled, expired, rejected).
 
@@ -42850,7 +43735,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareGiftsResponse result = apiInstance.listVaultMarketShareGifts();
+      ListVaultMarketShareGiftsResponse result = apiInstance.listVaultMarketShareGifts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareGifts");
@@ -42892,7 +43778,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareOrders"></a>
 # **listVaultMarketShareOrders**
-> ListVaultMarketShareOrdersResponse listVaultMarketShareOrders()
+> ListVaultMarketShareOrdersResponse listVaultMarketShareOrders().execute();
 
 Your share-book orders, newest first; &#x60;seriesId&#x60; and &#x60;open&#x60; narrow it.
 
@@ -42917,7 +43803,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareOrdersResponse result = apiInstance.listVaultMarketShareOrders();
+      ListVaultMarketShareOrdersResponse result = apiInstance.listVaultMarketShareOrders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareOrders");
@@ -42959,7 +43846,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareSeries"></a>
 # **listVaultMarketShareSeries**
-> ListVaultMarketShareSeriesResponse listVaultMarketShareSeries()
+> ListVaultMarketShareSeriesResponse listVaultMarketShareSeries().execute();
 
 Vault Shares series: open offerings first, then trading, then the rest. &#x60;status&#x60; and &#x60;bookKey&#x60; narrow it. Each with its terms, progress, last share price and implied item value (display only, never a mark), and your holding.
 
@@ -42984,7 +43871,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareSeriesResponse result = apiInstance.listVaultMarketShareSeries();
+      ListVaultMarketShareSeriesResponse result = apiInstance.listVaultMarketShareSeries()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareSeries");
@@ -43026,7 +43914,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareSeryAppraisals"></a>
 # **listVaultMarketShareSeryAppraisals**
-> ListVaultMarketShareSeryAppraisalsResponse listVaultMarketShareSeryAppraisals(id)
+> ListVaultMarketShareSeryAppraisalsResponse listVaultMarketShareSeryAppraisals(id).execute();
 
 The item’s appraisal history: the offering valuation (sealed valuation statement), independent and insurance appraisals, and any buyout or exit price.
 
@@ -43052,7 +43940,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareSeryAppraisalsResponse result = apiInstance.listVaultMarketShareSeryAppraisals(id);
+      ListVaultMarketShareSeryAppraisalsResponse result = apiInstance.listVaultMarketShareSeryAppraisals(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareSeryAppraisals");
@@ -43097,7 +43986,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketShareSeryTape"></a>
 # **listVaultMarketShareSeryTape**
-> ListVaultMarketShareSeryTapeResponse listVaultMarketShareSeryTape(id)
+> ListVaultMarketShareSeryTapeResponse listVaultMarketShareSeryTape(id).execute();
 
 The latest fills on a share book, newest first, with which side made the market.
 
@@ -43123,7 +44012,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareSeryTapeResponse result = apiInstance.listVaultMarketShareSeryTape(id);
+      ListVaultMarketShareSeryTapeResponse result = apiInstance.listVaultMarketShareSeryTape(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareSeryTape");
@@ -43168,7 +44058,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketShareSeryUpdates"></a>
 # **listVaultMarketShareSeryUpdates**
-> ListVaultMarketShareSeryUpdatesResponse listVaultMarketShareSeryUpdates(id)
+> ListVaultMarketShareSeryUpdatesResponse listVaultMarketShareSeryUpdates(id).execute();
 
 The item’s story, provenance, condition reports, appraisals and exhibitions, newest first. Holders also see holders-only updates.
 
@@ -43194,7 +44084,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketShareSeryUpdatesResponse result = apiInstance.listVaultMarketShareSeryUpdates(id);
+      ListVaultMarketShareSeryUpdatesResponse result = apiInstance.listVaultMarketShareSeryUpdates(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareSeryUpdates");
@@ -43239,7 +44130,7 @@ Name | Type | Description  | Notes
 
 <a name="listVaultMarketShareSubscriptions"></a>
 # **listVaultMarketShareSubscriptions**
-> ListVaultMarketShareSubscriptionsResponse listVaultMarketShareSubscriptions()
+> ListVaultMarketShareSubscriptionsResponse listVaultMarketShareSubscriptions().execute();
 
 Your offering subscriptions, newest first, with where each stands (pending, escrowed, allocated, refunded).
 
@@ -43264,7 +44155,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareSubscriptionsResponse result = apiInstance.listVaultMarketShareSubscriptions();
+      ListVaultMarketShareSubscriptionsResponse result = apiInstance.listVaultMarketShareSubscriptions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareSubscriptions");
@@ -43306,7 +44198,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketShareWorld"></a>
 # **listVaultMarketShareWorld**
-> ListVaultMarketShareWorldResponse listVaultMarketShareWorld()
+> ListVaultMarketShareWorldResponse listVaultMarketShareWorld().execute();
 
 The world vault home’s fractional tiles: each item you own a share of, with \&quot;you own 3.2%\&quot;.
 
@@ -43331,7 +44223,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketShareWorldResponse result = apiInstance.listVaultMarketShareWorld();
+      ListVaultMarketShareWorldResponse result = apiInstance.listVaultMarketShareWorld()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketShareWorld");
@@ -43373,7 +44266,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketSupplyDeclaredValues"></a>
 # **listVaultMarketSupplyDeclaredValues**
-> ListVaultMarketSupplyDeclaredValuesResponse listVaultMarketSupplyDeclaredValues()
+> ListVaultMarketSupplyDeclaredValuesResponse listVaultMarketSupplyDeclaredValues().inventoryItemIds(inventoryItemIds).execute();
 
 What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
 
@@ -43397,8 +44290,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    String inventoryItemIds = "inventoryItemIds_example"; // String | 
     try {
-      ListVaultMarketSupplyDeclaredValuesResponse result = apiInstance.listVaultMarketSupplyDeclaredValues();
+      ListVaultMarketSupplyDeclaredValuesResponse result = apiInstance.listVaultMarketSupplyDeclaredValues()
+            .inventoryItemIds(inventoryItemIds)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSupplyDeclaredValues");
@@ -43412,7 +44308,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String**|  | [optional]
 
 ### Return type
 
@@ -43440,7 +44339,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketSupplyDeposits"></a>
 # **listVaultMarketSupplyDeposits**
-> ListVaultMarketSupplyDepositsResponse listVaultMarketSupplyDeposits()
+> ListVaultMarketSupplyDepositsResponse listVaultMarketSupplyDeposits().inventoryItemIds(inventoryItemIds).execute();
 
 Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
 
@@ -43464,8 +44363,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    String inventoryItemIds = "inventoryItemIds_example"; // String | 
     try {
-      ListVaultMarketSupplyDepositsResponse result = apiInstance.listVaultMarketSupplyDeposits();
+      ListVaultMarketSupplyDepositsResponse result = apiInstance.listVaultMarketSupplyDeposits()
+            .inventoryItemIds(inventoryItemIds)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSupplyDeposits");
@@ -43479,7 +44381,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String**|  | [optional]
 
 ### Return type
 
@@ -43507,7 +44412,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketSupplyEligibility"></a>
 # **listVaultMarketSupplyEligibility**
-> ListVaultMarketSupplyEligibilityResponse listVaultMarketSupplyEligibility()
+> ListVaultMarketSupplyEligibilityResponse listVaultMarketSupplyEligibility().inventoryItemIds(inventoryItemIds).listingId(listingId).execute();
 
 Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
 
@@ -43531,8 +44436,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    String inventoryItemIds = "inventoryItemIds_example"; // String | 
+    String listingId = "listingId_example"; // String | 
     try {
-      ListVaultMarketSupplyEligibilityResponse result = apiInstance.listVaultMarketSupplyEligibility();
+      ListVaultMarketSupplyEligibilityResponse result = apiInstance.listVaultMarketSupplyEligibility()
+            .inventoryItemIds(inventoryItemIds)
+            .listingId(listingId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSupplyEligibility");
@@ -43546,7 +44456,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **String**|  | [optional]
+ **listingId** | **String**|  | [optional]
 
 ### Return type
 
@@ -43574,7 +44488,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketSupplyInvites"></a>
 # **listVaultMarketSupplyInvites**
-> ListVaultMarketSupplyInvitesResponse listVaultMarketSupplyInvites()
+> ListVaultMarketSupplyInvitesResponse listVaultMarketSupplyInvites().execute();
 
 Market Open invites to you as a dealer: keys Crossly is opening and asks you to quote.
 
@@ -43599,7 +44513,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketSupplyInvitesResponse result = apiInstance.listVaultMarketSupplyInvites();
+      ListVaultMarketSupplyInvitesResponse result = apiInstance.listVaultMarketSupplyInvites()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSupplyInvites");
@@ -43641,7 +44556,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketSupplyShipments"></a>
 # **listVaultMarketSupplyShipments**
-> ListVaultMarketSupplyShipmentsResponse listVaultMarketSupplyShipments()
+> ListVaultMarketSupplyShipmentsResponse listVaultMarketSupplyShipments().execute();
 
 Your shipments into the vault, newest first: method, label or drop-off code, tracking and how many units were received.
 
@@ -43666,7 +44581,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketSupplyShipmentsResponse result = apiInstance.listVaultMarketSupplyShipments();
+      ListVaultMarketSupplyShipmentsResponse result = apiInstance.listVaultMarketSupplyShipments()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketSupplyShipments");
@@ -43708,7 +44624,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketValuationStatements"></a>
 # **listVaultMarketValuationStatements**
-> ListVaultMarketValuationStatementsResponse listVaultMarketValuationStatements()
+> ListVaultMarketValuationStatementsResponse listVaultMarketValuationStatements().execute();
 
 The insurance and appraisal statements you issued, newest first: purpose, date, units, total at the marks, hash and verify link.
 
@@ -43733,7 +44649,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketValuationStatementsResponse result = apiInstance.listVaultMarketValuationStatements();
+      ListVaultMarketValuationStatementsResponse result = apiInstance.listVaultMarketValuationStatements()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketValuationStatements");
@@ -43775,7 +44692,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketVaultSuggestions"></a>
 # **listVaultMarketVaultSuggestions**
-> ListVaultMarketVaultSuggestionsResponse listVaultMarketVaultSuggestions()
+> ListVaultMarketVaultSuggestionsResponse listVaultMarketVaultSuggestions().execute();
 
 What to send to the vault: your inventory items whose book key has a liquid vault market (tier A, B or C), best first. Each has a score (0 to 100) and its reasons, the market (tier, mark and its quality, best bid, best vault ask, spread), Instant Exit now, your list price, days listed without selling, and the vault fee. &#x60;meta.summary&#x60; counts what was left out and why. Inform only; send with POST /api/v1/vault-markets/supply/send.
 
@@ -43800,7 +44717,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketVaultSuggestionsResponse result = apiInstance.listVaultMarketVaultSuggestions();
+      ListVaultMarketVaultSuggestionsResponse result = apiInstance.listVaultMarketVaultSuggestions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketVaultSuggestions");
@@ -43842,7 +44760,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketWatchlist"></a>
 # **listVaultMarketWatchlist**
-> ListVaultMarketWatchlistResponse listVaultMarketWatchlist()
+> ListVaultMarketWatchlistResponse listVaultMarketWatchlist().execute();
 
 Your watched book keys with mark, 24 h and 7 d change, and the last 30 daily marks (sparkline).
 
@@ -43867,7 +44785,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketWatchlistResponse result = apiInstance.listVaultMarketWatchlist();
+      ListVaultMarketWatchlistResponse result = apiInstance.listVaultMarketWatchlist()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketWatchlist");
@@ -43909,7 +44828,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketWidgetTokens"></a>
 # **listVaultMarketWidgetTokens**
-> ListVaultMarketWidgetTokensResponse listVaultMarketWidgetTokens()
+> ListVaultMarketWidgetTokensResponse listVaultMarketWidgetTokens().execute();
 
 Your live home-screen widget tokens, one per phone: id, name (the phone), public prefix, created and last used. The secret is never returned again.
 
@@ -43934,7 +44853,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketWidgetTokensResponse result = apiInstance.listVaultMarketWidgetTokens();
+      ListVaultMarketWidgetTokensResponse result = apiInstance.listVaultMarketWidgetTokens()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketWidgetTokens");
@@ -43976,7 +44896,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketWorldCohosts"></a>
 # **listVaultMarketWorldCohosts**
-> ListVaultMarketWorldCohostsResponse listVaultMarketWorldCohosts()
+> ListVaultMarketWorldCohostsResponse listVaultMarketWorldCohosts().execute();
 
 Market Open launch shows a verified creator co-hosts that are on now or opening soon: the key, its phase, the show, the creator (named only while their vault profile is public), their room link and, when the creator is in the creator programme, the disclosure that they may earn a share of the fee Crossly keeps. Never a prompt to trade.
 
@@ -44001,7 +44921,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketWorldCohostsResponse result = apiInstance.listVaultMarketWorldCohosts();
+      ListVaultMarketWorldCohostsResponse result = apiInstance.listVaultMarketWorldCohosts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketWorldCohosts");
@@ -44043,7 +44964,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketWorldCreatorRooms"></a>
 # **listVaultMarketWorldCreatorRooms**
-> ListVaultMarketWorldCreatorRoomsResponse listVaultMarketWorldCreatorRooms()
+> ListVaultMarketWorldCreatorRoomsResponse listVaultMarketWorldCreatorRooms().execute();
 
 Verified creators whose public vault shelf is a world room: title, the creator, the room link and the disclosure. Rooms show each market share of the shelf, never amounts.
 
@@ -44068,7 +44989,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketWorldCreatorRoomsResponse result = apiInstance.listVaultMarketWorldCreatorRooms();
+      ListVaultMarketWorldCreatorRoomsResponse result = apiInstance.listVaultMarketWorldCreatorRooms()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketWorldCreatorRooms");
@@ -44110,7 +45032,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultMarketWorldMarketOpen"></a>
 # **listVaultMarketWorldMarketOpen**
-> ListVaultMarketWorldMarketOpenResponse listVaultMarketWorldMarketOpen()
+> ListVaultMarketWorldMarketOpenResponse listVaultMarketWorldMarketOpen().execute();
 
 Market Open events in the Crossly World Commons: keys opening soon and those that opened in the last few hours, live first then soonest, each with its board line, units on the shelf, dealers quoting and the launch show when there is one. Never a prompt to trade.
 
@@ -44135,7 +45057,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketWorldMarketOpenResponse result = apiInstance.listVaultMarketWorldMarketOpen();
+      ListVaultMarketWorldMarketOpenResponse result = apiInstance.listVaultMarketWorldMarketOpen()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultMarketWorldMarketOpen");
@@ -44177,7 +45100,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultReceiptTokenWallets"></a>
 # **listVaultReceiptTokenWallets**
-> ListVaultReceiptTokenWalletsResponse listVaultReceiptTokenWallets()
+> ListVaultReceiptTokenWalletsResponse listVaultReceiptTokenWallets().execute();
 
 Your verified Solana wallets and whether each is on the receipt-token allow-list (receipt tokens move only between allow-listed wallets). meta.state is the gate.
 
@@ -44202,7 +45125,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultReceiptTokenWalletsResponse result = apiInstance.listVaultReceiptTokenWallets();
+      ListVaultReceiptTokenWalletsResponse result = apiInstance.listVaultReceiptTokenWallets()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultReceiptTokenWallets");
@@ -44244,7 +45168,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultReceiptTokens"></a>
 # **listVaultReceiptTokens**
-> ListVaultReceiptTokensResponse listVaultReceiptTokens()
+> ListVaultReceiptTokensResponse listVaultReceiptTokens().execute();
 
 Your vault units with their warehouse receipt and receipt-token state (not exported, waiting for a signature, in a wallet, frozen, redeemed), whether each can be exported now and why not. meta.state is the gate (open, missing envs, program id, authority, terms version, cluster); meta.history is your last 50 exports.
 
@@ -44269,7 +45193,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultReceiptTokensResponse result = apiInstance.listVaultReceiptTokens();
+      ListVaultReceiptTokensResponse result = apiInstance.listVaultReceiptTokens()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultReceiptTokens");
@@ -44311,7 +45236,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultReceipts"></a>
 # **listVaultReceipts**
-> ListVaultReceiptsResponse listVaultReceipts()
+> ListVaultReceiptsResponse listVaultReceipts().execute();
 
 Your warehouse receipts (documents of title for your vault units), live first. meta.receipts says whether receipts are registered (VAULT_WAREHOUSE_ISSUER) and their terms version.
 
@@ -44336,7 +45261,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultReceiptsResponse result = apiInstance.listVaultReceipts();
+      ListVaultReceiptsResponse result = apiInstance.listVaultReceipts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultReceipts");
@@ -44378,7 +45304,7 @@ This endpoint does not need any parameter.
 
 <a name="listVaultUnitList"></a>
 # **listVaultUnitList**
-> ListVaultUnitListResponse listVaultUnitList()
+> ListVaultUnitListResponse listVaultUnitList().execute();
 
 The published unit list (bar-list equivalent): every unit on a vault shelf with its warehouse receipt number (when receipts are registered), book key, shelf location code, insured value, status, pledged / on-loan flags and a per-receipt hashed holder (never a name or id). Filter with &#x60;bookKey&#x60;; pages with &#x60;page&#x60; / &#x60;limit&#x60;.
 
@@ -44403,7 +45329,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultUnitListResponse result = apiInstance.listVaultUnitList();
+      ListVaultUnitListResponse result = apiInstance.listVaultUnitList()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#listVaultUnitList");
@@ -44445,7 +45372,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketAlertPref"></a>
 # **updateVaultMarketAlertPref**
-> GetVaultMarketAlertPrefResponse updateVaultMarketAlertPref()
+> GetVaultMarketAlertPrefResponse updateVaultMarketAlertPref().execute();
 
 Change vault alert settings: &#x60;matrix&#x60; ({ kind: { channel: true|false } }, merged onto what is set), &#x60;quietHours&#x60; ({ start: \&quot;HH:MM\&quot;, end: \&quot;HH:MM\&quot;, tz } or null to clear) and &#x60;telegram&#x60; (the Telegram master switch). Locked switches are ignored. Returns the new settings.
 
@@ -44470,7 +45397,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketAlertPrefResponse result = apiInstance.updateVaultMarketAlertPref();
+      GetVaultMarketAlertPrefResponse result = apiInstance.updateVaultMarketAlertPref()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketAlertPref");
@@ -44512,7 +45440,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketAutoBuy"></a>
 # **updateVaultMarketAutoBuy**
-> UpdateVaultMarketAutoBuyResponse updateVaultMarketAutoBuy()
+> UpdateVaultMarketAutoBuyResponse updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest).execute();
 
 Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
 
@@ -44536,8 +45464,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    UpdateVaultMarketAutoBuyRequest updateVaultMarketAutoBuyRequest = new UpdateVaultMarketAutoBuyRequest(); // UpdateVaultMarketAutoBuyRequest | 
     try {
-      UpdateVaultMarketAutoBuyResponse result = apiInstance.updateVaultMarketAutoBuy();
+      UpdateVaultMarketAutoBuyResponse result = apiInstance.updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketAutoBuy");
@@ -44551,7 +45481,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketAutoBuyRequest** | **UpdateVaultMarketAutoBuyRequest**|  |
 
 ### Return type
 
@@ -44563,7 +45496,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -44579,7 +45512,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketBlockAllocation"></a>
 # **updateVaultMarketBlockAllocation**
-> ListVaultMarketBlocksItem updateVaultMarketBlockAllocation(orderId)
+> ListVaultMarketBlocksItem updateVaultMarketBlockAllocation(orderId, updateVaultMarketBlockAllocationRequest).execute();
 
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
 
@@ -44604,8 +45537,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String orderId = "orderId_example"; // String | 
+    UpdateVaultMarketBlockAllocationRequest updateVaultMarketBlockAllocationRequest = new UpdateVaultMarketBlockAllocationRequest(); // UpdateVaultMarketBlockAllocationRequest | 
     try {
-      ListVaultMarketBlocksItem result = apiInstance.updateVaultMarketBlockAllocation(orderId);
+      ListVaultMarketBlocksItem result = apiInstance.updateVaultMarketBlockAllocation(orderId, updateVaultMarketBlockAllocationRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketBlockAllocation");
@@ -44623,6 +45558,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **String**|  |
+ **updateVaultMarketBlockAllocationRequest** | **UpdateVaultMarketBlockAllocationRequest**|  |
 
 ### Return type
 
@@ -44634,7 +45570,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -44650,7 +45586,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketChannel"></a>
 # **updateVaultMarketChannel**
-> GetVaultMarketChannelResponse updateVaultMarketChannel()
+> GetVaultMarketChannelResponse updateVaultMarketChannel().execute();
 
 Change the switches: &#x60;telegramAlerts&#x60;, &#x60;telegramDigest&#x60;, &#x60;pushCapPerDay&#x60; (0 to 20). Margin calls and recalls are never capped. Returns the new view.
 
@@ -44675,7 +45611,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketChannelResponse result = apiInstance.updateVaultMarketChannel();
+      GetVaultMarketChannelResponse result = apiInstance.updateVaultMarketChannel()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketChannel");
@@ -44717,7 +45654,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketDealerBand"></a>
 # **updateVaultMarketDealerBand**
-> ListVaultMarketDealerBandsItem updateVaultMarketDealerBand()
+> ListVaultMarketDealerBandsItem updateVaultMarketDealerBand().execute();
 
 Commit to an Instant Exit band on a key: a standing bid for &#x60;units&#x60; kept at &#x60;bandBps&#x60; of the mark, never above &#x60;maxPriceCents&#x60;, re-quoted as the mark moves.
 
@@ -44742,7 +45679,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      ListVaultMarketDealerBandsItem result = apiInstance.updateVaultMarketDealerBand();
+      ListVaultMarketDealerBandsItem result = apiInstance.updateVaultMarketDealerBand()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketDealerBand");
@@ -44784,7 +45722,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketDealerPool"></a>
 # **updateVaultMarketDealerPool**
-> ListVaultMarketDealerPoolsItem updateVaultMarketDealerPool(id)
+> ListVaultMarketDealerPoolsItem updateVaultMarketDealerPool(id).execute();
 
 Change a curve pool: spot, step, fee, levels, units, buy budget, floor, ceiling, or pause / resume. Re-quoted at once.
 
@@ -44810,7 +45748,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketDealerPoolsItem result = apiInstance.updateVaultMarketDealerPool(id);
+      ListVaultMarketDealerPoolsItem result = apiInstance.updateVaultMarketDealerPool(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketDealerPool");
@@ -44855,7 +45794,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketEntityMember"></a>
 # **updateVaultMarketEntityMember**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntityMember(id, memberId)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntityMember(id, memberId).updateVaultMarketEntityMemberRequest(updateVaultMarketEntityMemberRequest).execute();
 
 Admin: change a member&#39;s role, limits or sub-accounts. The last admin cannot be demoted.
 
@@ -44881,8 +45820,11 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     String memberId = "memberId_example"; // String | 
+    UpdateVaultMarketEntityMemberRequest updateVaultMarketEntityMemberRequest = new UpdateVaultMarketEntityMemberRequest(); // UpdateVaultMarketEntityMemberRequest | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.updateVaultMarketEntityMember(id, memberId);
+      GetVaultMarketEntityByIdResponse result = apiInstance.updateVaultMarketEntityMember(id, memberId)
+            .updateVaultMarketEntityMemberRequest(updateVaultMarketEntityMemberRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketEntityMember");
@@ -44901,6 +45843,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **memberId** | **String**|  |
+ **updateVaultMarketEntityMemberRequest** | **UpdateVaultMarketEntityMemberRequest**|  | [optional]
 
 ### Return type
 
@@ -44912,7 +45855,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -44928,7 +45871,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketEntitySubaccountLimit"></a>
 # **updateVaultMarketEntitySubaccountLimit**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntitySubaccountLimit(id, subId)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntitySubaccountLimit(id, subId, updateVaultMarketEntitySubaccountLimitRequest).execute();
 
 Admin: set a sub-account&#39;s limits (per-order notional, units per key, gross, net, leverage), held to the entity&#39;s caps. &#x60;limits: null&#x60; clears them.
 
@@ -44954,8 +45897,10 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     String subId = "subId_example"; // String | 
+    UpdateVaultMarketEntitySubaccountLimitRequest updateVaultMarketEntitySubaccountLimitRequest = new UpdateVaultMarketEntitySubaccountLimitRequest(); // UpdateVaultMarketEntitySubaccountLimitRequest | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.updateVaultMarketEntitySubaccountLimit(id, subId);
+      GetVaultMarketEntityByIdResponse result = apiInstance.updateVaultMarketEntitySubaccountLimit(id, subId, updateVaultMarketEntitySubaccountLimitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketEntitySubaccountLimit");
@@ -44974,6 +45919,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **subId** | **String**|  |
+ **updateVaultMarketEntitySubaccountLimitRequest** | **UpdateVaultMarketEntitySubaccountLimitRequest**|  |
 
 ### Return type
 
@@ -44985,7 +45931,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -45001,7 +45947,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketEntityUsdElection"></a>
 # **updateVaultMarketEntityUsdElection**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntityUsdElection(id)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntityUsdElection(id, updateVaultMarketEntityUsdElectionRequest).execute();
 
 Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
 
@@ -45026,8 +45972,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateVaultMarketEntityUsdElectionRequest updateVaultMarketEntityUsdElectionRequest = new UpdateVaultMarketEntityUsdElectionRequest(); // UpdateVaultMarketEntityUsdElectionRequest | 
     try {
-      GetVaultMarketEntityByIdResponse result = apiInstance.updateVaultMarketEntityUsdElection(id);
+      GetVaultMarketEntityByIdResponse result = apiInstance.updateVaultMarketEntityUsdElection(id, updateVaultMarketEntityUsdElectionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketEntityUsdElection");
@@ -45045,6 +45993,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateVaultMarketEntityUsdElectionRequest** | **UpdateVaultMarketEntityUsdElectionRequest**|  |
 
 ### Return type
 
@@ -45056,7 +46005,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -45072,7 +46021,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketFollowCopyWatch"></a>
 # **updateVaultMarketFollowCopyWatch**
-> DeleteVaultMarketFollowCopyWatchResponse updateVaultMarketFollowCopyWatch(handle)
+> DeleteVaultMarketFollowCopyWatchResponse updateVaultMarketFollowCopyWatch(handle).execute();
 
 Copy-watch a collector who shares bids and asks: you get an alert when they rest a new one. It never places an order for you.
 
@@ -45098,7 +46047,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String handle = "handle_example"; // String | 
     try {
-      DeleteVaultMarketFollowCopyWatchResponse result = apiInstance.updateVaultMarketFollowCopyWatch(handle);
+      DeleteVaultMarketFollowCopyWatchResponse result = apiInstance.updateVaultMarketFollowCopyWatch(handle)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketFollowCopyWatch");
@@ -45143,7 +46093,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketFollowSharing"></a>
 # **updateVaultMarketFollowSharing**
-> GetVaultMarketFollowSharingResponse updateVaultMarketFollowSharing()
+> GetVaultMarketFollowSharingResponse updateVaultMarketFollowSharing().execute();
 
 Turn sharing switches on or off (&#x60;isPublic&#x60;, &#x60;showBuys&#x60;, &#x60;deposits&#x60;, &#x60;sales&#x60;, &#x60;hallLoans&#x60;, &#x60;orders&#x60;, &#x60;leaderboard&#x60;). A switch shows only what happens after it goes on; all but the profile itself need the profile public.
 
@@ -45168,7 +46118,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketFollowSharingResponse result = apiInstance.updateVaultMarketFollowSharing();
+      GetVaultMarketFollowSharingResponse result = apiInstance.updateVaultMarketFollowSharing()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketFollowSharing");
@@ -45210,7 +46161,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketHomeUnit"></a>
 # **updateVaultMarketHomeUnit**
-> UpdateVaultMarketHomeUnitResponse updateVaultMarketHomeUnit()
+> UpdateVaultMarketHomeUnitResponse updateVaultMarketHomeUnit().execute();
 
 Show exactly these vault units in your Crossly World home: { units: [{ vaultItemId, visitors }] }. Units left out come out of their cases; units already standing stay where they are; new ones go into a free display-case or shelf slot, else a glass case of their own along a wall. visitors: true lets people who may enter your home see that unit (default false: only you). Returns placed, unplaced (no free case: the home is full), refused (with why) and the desk. Display only: nothing moves.
 
@@ -45235,7 +46186,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      UpdateVaultMarketHomeUnitResponse result = apiInstance.updateVaultMarketHomeUnit();
+      UpdateVaultMarketHomeUnitResponse result = apiInstance.updateVaultMarketHomeUnit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketHomeUnit");
@@ -45277,7 +46229,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketIndex"></a>
 # **updateVaultMarketIndex**
-> GetVaultMarketIndexResponse updateVaultMarketIndex(slug)
+> GetVaultMarketIndexResponse updateVaultMarketIndex(slug).execute();
 
 Rename, re-weight, share or change the keys of an index of your own; its level carries on.
 
@@ -45303,7 +46255,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetVaultMarketIndexResponse result = apiInstance.updateVaultMarketIndex(slug);
+      GetVaultMarketIndexResponse result = apiInstance.updateVaultMarketIndex(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketIndex");
@@ -45348,7 +46301,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketItemSellFrom"></a>
 # **updateVaultMarketItemSellFrom**
-> GetVaultMarketItemLocationResponse updateVaultMarketItemSellFrom(inventoryItemId)
+> GetVaultMarketItemLocationResponse updateVaultMarketItemSellFrom(inventoryItemId, updateVaultMarketItemSellFromRequest).execute();
 
 Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
 
@@ -45373,8 +46326,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String inventoryItemId = "inventoryItemId_example"; // String | 
+    UpdateVaultMarketItemSellFromRequest updateVaultMarketItemSellFromRequest = new UpdateVaultMarketItemSellFromRequest(); // UpdateVaultMarketItemSellFromRequest | 
     try {
-      GetVaultMarketItemLocationResponse result = apiInstance.updateVaultMarketItemSellFrom(inventoryItemId);
+      GetVaultMarketItemLocationResponse result = apiInstance.updateVaultMarketItemSellFrom(inventoryItemId, updateVaultMarketItemSellFromRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketItemSellFrom");
@@ -45392,6 +46347,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventoryItemId** | **String**|  |
+ **updateVaultMarketItemSellFromRequest** | **UpdateVaultMarketItemSellFromRequest**|  |
 
 ### Return type
 
@@ -45403,7 +46359,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -45419,7 +46375,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketLendingElection"></a>
 # **updateVaultMarketLendingElection**
-> GetVaultMarketLendingElectionResponse updateVaultMarketLendingElection()
+> GetVaultMarketLendingElectionResponse updateVaultMarketLendingElection().execute();
 
 Change your lender election (applies to loans opened after the change). Needs lending.
 
@@ -45444,7 +46400,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketLendingElectionResponse result = apiInstance.updateVaultMarketLendingElection();
+      GetVaultMarketLendingElectionResponse result = apiInstance.updateVaultMarketLendingElection()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketLendingElection");
@@ -45486,7 +46443,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketMmMmp"></a>
 # **updateVaultMarketMmMmp**
-> GetVaultMarketMmMmpResponse updateVaultMarketMmMmp()
+> GetVaultMarketMmMmpResponse updateVaultMarketMmMmp().execute();
 
 Set market-maker protection: N units or $X filled on your quotes within T seconds pulls every quote and freezes quoting for a set time.
 
@@ -45511,7 +46468,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketMmMmpResponse result = apiInstance.updateVaultMarketMmMmp();
+      GetVaultMarketMmMmpResponse result = apiInstance.updateVaultMarketMmMmp()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketMmMmp");
@@ -45553,7 +46511,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketMode"></a>
 # **updateVaultMarketMode**
-> GetVaultMarketModeResponse updateVaultMarketMode()
+> GetVaultMarketModeResponse updateVaultMarketMode().execute();
 
 Choose your Vault Markets mode: &#x60;mode&#x60; simple or pro. Remembered for you on the web and in the app. A display preference only: it places nothing and moves no money.
 
@@ -45578,7 +46536,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketModeResponse result = apiInstance.updateVaultMarketMode();
+      GetVaultMarketModeResponse result = apiInstance.updateVaultMarketMode()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketMode");
@@ -45620,7 +46579,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketOfferAlert"></a>
 # **updateVaultMarketOfferAlert**
-> UpdateVaultMarketOfferAlertResponse updateVaultMarketOfferAlert()
+> UpdateVaultMarketOfferAlertResponse updateVaultMarketOfferAlert().execute();
 
 Set (or clear with null) the bid price that should always notify you on a key you hold, and mute or unmute offer notices on it.
 
@@ -45645,7 +46604,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      UpdateVaultMarketOfferAlertResponse result = apiInstance.updateVaultMarketOfferAlert();
+      UpdateVaultMarketOfferAlertResponse result = apiInstance.updateVaultMarketOfferAlert()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketOfferAlert");
@@ -45687,7 +46647,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketOptionAutoClose"></a>
 # **updateVaultMarketOptionAutoClose**
-> GetVaultMarketOptionAutoCloseResponse updateVaultMarketOptionAutoClose()
+> GetVaultMarketOptionAutoCloseResponse updateVaultMarketOptionAutoClose().execute();
 
 Set your auto-close rule: &#x60;enabled&#x60;, &#x60;minutesBefore&#x60; (30 to 10080), &#x60;onlyItm&#x60;, &#x60;maxSlippageBps&#x60; (0 to 2000).
 
@@ -45712,7 +46672,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketOptionAutoCloseResponse result = apiInstance.updateVaultMarketOptionAutoClose();
+      GetVaultMarketOptionAutoCloseResponse result = apiInstance.updateVaultMarketOptionAutoClose()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketOptionAutoClose");
@@ -45754,7 +46715,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketPaperLeaderboard"></a>
 # **updateVaultMarketPaperLeaderboard**
-> UpdateVaultMarketPaperLeaderboardResponse updateVaultMarketPaperLeaderboard()
+> UpdateVaultMarketPaperLeaderboardResponse updateVaultMarketPaperLeaderboard().execute();
 
 Join or leave the weekly paper leaderboard. Joining needs a display name (2 to 24 letters, numbers, spaces, dots, dashes or underscores), never your real name. Returns &#x60;{ optIn, displayName }&#x60;.
 
@@ -45779,7 +46740,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      UpdateVaultMarketPaperLeaderboardResponse result = apiInstance.updateVaultMarketPaperLeaderboard();
+      UpdateVaultMarketPaperLeaderboardResponse result = apiInstance.updateVaultMarketPaperLeaderboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketPaperLeaderboard");
@@ -45821,7 +46783,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketPartnerMe"></a>
 # **updateVaultMarketPartnerMe**
-> UpdateVaultMarketPartnerMeResponse updateVaultMarketPartnerMe()
+> UpdateVaultMarketPartnerMeResponse updateVaultMarketPartnerMe().updateVaultMarketPartnerMeRequest(updateVaultMarketPartnerMeRequest).execute();
 
 Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
 
@@ -45845,8 +46807,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    UpdateVaultMarketPartnerMeRequest updateVaultMarketPartnerMeRequest = new UpdateVaultMarketPartnerMeRequest(); // UpdateVaultMarketPartnerMeRequest | 
     try {
-      UpdateVaultMarketPartnerMeResponse result = apiInstance.updateVaultMarketPartnerMe();
+      UpdateVaultMarketPartnerMeResponse result = apiInstance.updateVaultMarketPartnerMe()
+            .updateVaultMarketPartnerMeRequest(updateVaultMarketPartnerMeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketPartnerMe");
@@ -45860,7 +46825,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketPartnerMeRequest** | **UpdateVaultMarketPartnerMeRequest**|  | [optional]
 
 ### Return type
 
@@ -45872,7 +46840,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -45888,7 +46856,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketPositionExit"></a>
 # **updateVaultMarketPositionExit**
-> UpdateVaultMarketPositionExitResponse updateVaultMarketPositionExit(id)
+> UpdateVaultMarketPositionExitResponse updateVaultMarketPositionExit(id).execute();
 
 Set a position&#39;s take-profit / stop-loss: a long is closed, a short covered, when the last trade reaches one. Both null clears them.
 
@@ -45914,7 +46882,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateVaultMarketPositionExitResponse result = apiInstance.updateVaultMarketPositionExit(id);
+      UpdateVaultMarketPositionExitResponse result = apiInstance.updateVaultMarketPositionExit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketPositionExit");
@@ -45959,7 +46928,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketPredictionComment"></a>
 # **updateVaultMarketPredictionComment**
-> CreateVaultMarketPredictionCommentResponse updateVaultMarketPredictionComment(id)
+> CreateVaultMarketPredictionCommentResponse updateVaultMarketPredictionComment(id).execute();
 
 Edit your comment.
 
@@ -45985,7 +46954,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateVaultMarketPredictionCommentResponse result = apiInstance.updateVaultMarketPredictionComment(id);
+      CreateVaultMarketPredictionCommentResponse result = apiInstance.updateVaultMarketPredictionComment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketPredictionComment");
@@ -46030,7 +47000,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketPredictionForecaster"></a>
 # **updateVaultMarketPredictionForecaster**
-> GetVaultMarketPredictionForecasterResponse updateVaultMarketPredictionForecaster()
+> GetVaultMarketPredictionForecasterResponse updateVaultMarketPredictionForecaster().execute();
 
 Go public under a display name (&#x60;public: true&#x60;), rename, or go private (&#x60;public: false&#x60;: nothing is shown again).
 
@@ -46055,7 +47025,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionForecasterResponse result = apiInstance.updateVaultMarketPredictionForecaster();
+      GetVaultMarketPredictionForecasterResponse result = apiInstance.updateVaultMarketPredictionForecaster()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketPredictionForecaster");
@@ -46097,7 +47068,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketPredictionLimit"></a>
 # **updateVaultMarketPredictionLimit**
-> GetVaultMarketPredictionLimitResponse updateVaultMarketPredictionLimit()
+> GetVaultMarketPredictionLimitResponse updateVaultMarketPredictionLimit().execute();
 
 Set your daily loss limit (&#x60;dailyLossLimitCents&#x60;, null &#x3D; none) or exclude yourself (&#x60;excludeDays&#x60;, &#x60;excludedUntil&#x60; or \&quot;forever\&quot;). Tighter takes effect at once; looser waits 24 hours.
 
@@ -46122,7 +47093,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketPredictionLimitResponse result = apiInstance.updateVaultMarketPredictionLimit();
+      GetVaultMarketPredictionLimitResponse result = apiInstance.updateVaultMarketPredictionLimit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketPredictionLimit");
@@ -46164,7 +47136,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketPriceWidget"></a>
 # **updateVaultMarketPriceWidget**
-> ListVaultMarketPriceWidgetsItem updateVaultMarketPriceWidget(id)
+> ListVaultMarketPriceWidgetsItem updateVaultMarketPriceWidget(id).execute();
 
 Change a widget: name, range, layout, theme, affiliate code (null for none) or allowed sites. The market or index it shows never changes: make a new widget for another.
 
@@ -46190,7 +47162,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketPriceWidgetsItem result = apiInstance.updateVaultMarketPriceWidget(id);
+      ListVaultMarketPriceWidgetsItem result = apiInstance.updateVaultMarketPriceWidget(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketPriceWidget");
@@ -46235,7 +47208,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketProfile"></a>
 # **updateVaultMarketProfile**
-> GetVaultMarketProfileResponse updateVaultMarketProfile()
+> GetVaultMarketProfileResponse updateVaultMarketProfile().execute();
 
 Turn your public vault profile on or off (&#x60;isPublic&#x60;) and whether followers see your new buys (&#x60;showBuys&#x60;). It shows weights by market, never dollars.
 
@@ -46260,7 +47233,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketProfileResponse result = apiInstance.updateVaultMarketProfile();
+      GetVaultMarketProfileResponse result = apiInstance.updateVaultMarketProfile()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketProfile");
@@ -46302,7 +47276,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketRecurring"></a>
 # **updateVaultMarketRecurring**
-> ListVaultMarketRecurringItem updateVaultMarketRecurring(id)
+> ListVaultMarketRecurringItem updateVaultMarketRecurring(id).execute();
 
 Change a recurring buy&#39;s schedule, caps, cards or auto-lend, or pause / resume it.
 
@@ -46328,7 +47302,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListVaultMarketRecurringItem result = apiInstance.updateVaultMarketRecurring(id);
+      ListVaultMarketRecurringItem result = apiInstance.updateVaultMarketRecurring(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketRecurring");
@@ -46373,7 +47348,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketSetGoal"></a>
 # **updateVaultMarketSetGoal**
-> GetVaultMarketSetGoalResponse updateVaultMarketSetGoal(id)
+> GetVaultMarketSetGoalResponse updateVaultMarketSetGoal(id).execute();
 
 Change what a piece must be to count (condition, grade mode, grade). Refused while a basket bid works: cancel it first.
 
@@ -46399,7 +47374,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetVaultMarketSetGoalResponse result = apiInstance.updateVaultMarketSetGoal(id);
+      GetVaultMarketSetGoalResponse result = apiInstance.updateVaultMarketSetGoal(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketSetGoal");
@@ -46444,7 +47420,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketSetting"></a>
 # **updateVaultMarketSetting**
-> GetVaultMarketSettingResponse updateVaultMarketSetting()
+> GetVaultMarketSettingResponse updateVaultMarketSetting().updateVaultMarketSettingRequest(updateVaultMarketSettingRequest).execute();
 
 Change your vault defaults; send only the fields you change.
 
@@ -46468,8 +47444,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
+    UpdateVaultMarketSettingRequest updateVaultMarketSettingRequest = new UpdateVaultMarketSettingRequest(); // UpdateVaultMarketSettingRequest | 
     try {
-      GetVaultMarketSettingResponse result = apiInstance.updateVaultMarketSetting();
+      GetVaultMarketSettingResponse result = apiInstance.updateVaultMarketSetting()
+            .updateVaultMarketSettingRequest(updateVaultMarketSettingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketSetting");
@@ -46483,7 +47462,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketSettingRequest** | **UpdateVaultMarketSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -46495,7 +47477,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -46511,7 +47493,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketShareCard"></a>
 # **updateVaultMarketShareCard**
-> ListVaultMarketShareCardsItem updateVaultMarketShareCard(id)
+> ListVaultMarketShareCardsItem updateVaultMarketShareCard(id).execute();
 
 Show or hide the dollar amounts on one of your share cards (&#x60;showAmounts&#x60;).
 
@@ -46537,7 +47519,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListVaultMarketShareCardsItem result = apiInstance.updateVaultMarketShareCard(id);
+      ListVaultMarketShareCardsItem result = apiInstance.updateVaultMarketShareCard(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketShareCard");
@@ -46582,7 +47565,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketSupplyDeposit"></a>
 # **updateVaultMarketSupplyDeposit**
-> UpdateVaultMarketSupplyDepositResponse updateVaultMarketSupplyDeposit(id)
+> UpdateVaultMarketSupplyDepositResponse updateVaultMarketSupplyDeposit(id, updateVaultMarketSupplyDepositRequest).execute();
 
 Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
 
@@ -46607,8 +47590,10 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateVaultMarketSupplyDepositRequest updateVaultMarketSupplyDepositRequest = new UpdateVaultMarketSupplyDepositRequest(); // UpdateVaultMarketSupplyDepositRequest | 
     try {
-      UpdateVaultMarketSupplyDepositResponse result = apiInstance.updateVaultMarketSupplyDeposit(id);
+      UpdateVaultMarketSupplyDepositResponse result = apiInstance.updateVaultMarketSupplyDeposit(id, updateVaultMarketSupplyDepositRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketSupplyDeposit");
@@ -46626,6 +47611,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateVaultMarketSupplyDepositRequest** | **UpdateVaultMarketSupplyDepositRequest**|  |
 
 ### Return type
 
@@ -46637,7 +47623,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -46653,7 +47639,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketSupplyRoundUp"></a>
 # **updateVaultMarketSupplyRoundUp**
-> GetVaultMarketSupplyRoundUpResponse updateVaultMarketSupplyRoundUp()
+> GetVaultMarketSupplyRoundUpResponse updateVaultMarketSupplyRoundUp().execute();
 
 Set the round-up: &#x60;shareBps&#x60; (1%-50%) of each payout released to you adds to a budget; when it covers the cheapest vault unit on &#x60;bookKey&#x60;, one unit is bought with your saved card, never above the budget.
 
@@ -46678,7 +47664,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      GetVaultMarketSupplyRoundUpResponse result = apiInstance.updateVaultMarketSupplyRoundUp();
+      GetVaultMarketSupplyRoundUpResponse result = apiInstance.updateVaultMarketSupplyRoundUp()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketSupplyRoundUp");
@@ -46720,7 +47707,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketTodBeneficiary"></a>
 # **updateVaultMarketTodBeneficiary**
-> UpdateVaultMarketTodBeneficiaryResponse updateVaultMarketTodBeneficiary()
+> UpdateVaultMarketTodBeneficiaryResponse updateVaultMarketTodBeneficiary().execute();
 
 Replace your beneficiary list (keep an id to edit one): full name, contact (email or @username), relationship, and share in basis points; shares add up to 10000. Returns &#x60;{ beneficiaries, removed }&#x60;.
 
@@ -46745,7 +47732,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      UpdateVaultMarketTodBeneficiaryResponse result = apiInstance.updateVaultMarketTodBeneficiary();
+      UpdateVaultMarketTodBeneficiaryResponse result = apiInstance.updateVaultMarketTodBeneficiary()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketTodBeneficiary");
@@ -46787,7 +47775,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketTodDesignation"></a>
 # **updateVaultMarketTodDesignation**
-> UpdateVaultMarketTodDesignationResponse updateVaultMarketTodDesignation()
+> UpdateVaultMarketTodDesignationResponse updateVaultMarketTodDesignation().execute();
 
 Leave one of your units to one beneficiary (beneficiaryId null clears it; the unit then follows the shares). Returns &#x60;{ vaultItemId, beneficiaryId }&#x60;.
 
@@ -46812,7 +47800,8 @@ public class Example {
 
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     try {
-      UpdateVaultMarketTodDesignationResponse result = apiInstance.updateVaultMarketTodDesignation();
+      UpdateVaultMarketTodDesignationResponse result = apiInstance.updateVaultMarketTodDesignation()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketTodDesignation");
@@ -46854,7 +47843,7 @@ This endpoint does not need any parameter.
 
 <a name="updateVaultMarketWorldRoomVaultGate"></a>
 # **updateVaultMarketWorldRoomVaultGate**
-> UpdateVaultMarketWorldRoomVaultGateResponse updateVaultMarketWorldRoomVaultGate(id)
+> UpdateVaultMarketWorldRoomVaultGateResponse updateVaultMarketWorldRoomVaultGate(id).execute();
 
 Set the vault-holder door on your own room (its collection rooms follow): visitors must hold minValueCents (cents, at reliable A/B marks) and/or minUnits units in the Crossly vault, mode any (either) or all (both), optionally only one product (scope kind product, ref the catalogue product id), bullion family (bullion, the family slug) or category (category, the slug). Send null to open it again. Returns &#x60;{ gate }&#x60;. Moves no money.
 
@@ -46880,7 +47869,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateVaultMarketWorldRoomVaultGateResponse result = apiInstance.updateVaultMarketWorldRoomVaultGate(id);
+      UpdateVaultMarketWorldRoomVaultGateResponse result = apiInstance.updateVaultMarketWorldRoomVaultGate(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketWorldRoomVaultGate");
@@ -46925,7 +47915,7 @@ Name | Type | Description  | Notes
 
 <a name="updateVaultMarketWorldSpaceVaultGate"></a>
 # **updateVaultMarketWorldSpaceVaultGate**
-> UpdateVaultMarketWorldRoomVaultGateResponse updateVaultMarketWorldSpaceVaultGate(slug)
+> UpdateVaultMarketWorldRoomVaultGateResponse updateVaultMarketWorldSpaceVaultGate(slug).execute();
 
 Set the vault-holder door on a Space you host: the same rule as a room (minValueCents at reliable marks and/or minUnits, mode, optional scope). Send null to open it again. Returns &#x60;{ gate }&#x60;. Moves no money.
 
@@ -46951,7 +47941,8 @@ public class Example {
     VaultMarketsApi apiInstance = new VaultMarketsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      UpdateVaultMarketWorldRoomVaultGateResponse result = apiInstance.updateVaultMarketWorldSpaceVaultGate(slug);
+      UpdateVaultMarketWorldRoomVaultGateResponse result = apiInstance.updateVaultMarketWorldSpaceVaultGate(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VaultMarketsApi#updateVaultMarketWorldSpaceVaultGate");

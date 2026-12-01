@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import java.math.BigDecimal;
 /**
  * PenaltyRepStrikesToBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class PenaltyRepStrikesToBlock {
   public static final String SERIALIZED_NAME_PENALTY_REP = "penaltyRep";
   @SerializedName(SERIALIZED_NAME_PENALTY_REP)
@@ -48,11 +48,11 @@ public class PenaltyRepStrikesToBlock {
   }
 
    /**
-   * Tenths of a star taken off the worker&#39;s reputation for a no-show.
+   * Get penaltyRep
    * @return penaltyRep
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "Tenths of a star taken off the worker's reputation for a no-show.")
+  @ApiModelProperty(required = true, value = "")
 
   public BigDecimal getPenaltyRep() {
     return penaltyRep;
@@ -71,11 +71,11 @@ public class PenaltyRepStrikesToBlock {
   }
 
    /**
-   * After this many no-shows for this employer, the worker is put on the posting&#39;s blacklist. 0 &#x3D; never.
+   * Get strikesToBlock
    * @return strikesToBlock
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "After this many no-shows for this employer, the worker is put on the posting's blacklist. 0 = never.")
+  @ApiModelProperty(required = true, value = "")
 
   public BigDecimal getStrikesToBlock() {
     return strikesToBlock;

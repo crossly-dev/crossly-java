@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createCompWatchlist"></a>
 # **createCompWatchlist**
-> ListCompWatchlistsItem createCompWatchlist()
+> ListCompWatchlistsItem createCompWatchlist(createCompWatchlistRequest).execute();
 
 Create a sold-comp watchlist.
 
@@ -37,8 +37,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CompWatchlistsApi apiInstance = new CompWatchlistsApi(defaultClient);
+    CreateCompWatchlistRequest createCompWatchlistRequest = new CreateCompWatchlistRequest(); // CreateCompWatchlistRequest | 
     try {
-      ListCompWatchlistsItem result = apiInstance.createCompWatchlist();
+      ListCompWatchlistsItem result = apiInstance.createCompWatchlist(createCompWatchlistRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CompWatchlistsApi#createCompWatchlist");
@@ -52,7 +54,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCompWatchlistRequest** | **CreateCompWatchlistRequest**|  |
 
 ### Return type
 
@@ -64,7 +69,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -80,7 +85,7 @@ This endpoint does not need any parameter.
 
 <a name="createCompWatchlistScrape"></a>
 # **createCompWatchlistScrape**
-> CreateCompWatchlistScrapeResponse createCompWatchlistScrape(id)
+> CreateCompWatchlistScrapeResponse createCompWatchlistScrape(id).execute();
 
 Manually trigger a watchlist scrape.
 
@@ -106,7 +111,8 @@ public class Example {
     CompWatchlistsApi apiInstance = new CompWatchlistsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateCompWatchlistScrapeResponse result = apiInstance.createCompWatchlistScrape(id);
+      CreateCompWatchlistScrapeResponse result = apiInstance.createCompWatchlistScrape(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CompWatchlistsApi#createCompWatchlistScrape");
@@ -151,7 +157,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteCompWatchlist"></a>
 # **deleteCompWatchlist**
-> OkResponse deleteCompWatchlist(id)
+> OkResponse deleteCompWatchlist(id).execute();
 
 Delete a sold-comp watchlist.
 
@@ -177,7 +183,8 @@ public class Example {
     CompWatchlistsApi apiInstance = new CompWatchlistsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deleteCompWatchlist(id);
+      OkResponse result = apiInstance.deleteCompWatchlist(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CompWatchlistsApi#deleteCompWatchlist");
@@ -222,7 +229,7 @@ Name | Type | Description  | Notes
 
 <a name="listCompWatchlistRecent"></a>
 # **listCompWatchlistRecent**
-> ListCompWatchlistRecentResponse listCompWatchlistRecent(id)
+> ListCompWatchlistRecentResponse listCompWatchlistRecent(id).execute();
 
 Recent external sold comps matching this watchlist.
 
@@ -248,7 +255,8 @@ public class Example {
     CompWatchlistsApi apiInstance = new CompWatchlistsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListCompWatchlistRecentResponse result = apiInstance.listCompWatchlistRecent(id);
+      ListCompWatchlistRecentResponse result = apiInstance.listCompWatchlistRecent(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CompWatchlistsApi#listCompWatchlistRecent");
@@ -293,7 +301,7 @@ Name | Type | Description  | Notes
 
 <a name="listCompWatchlists"></a>
 # **listCompWatchlists**
-> ListCompWatchlistsResponse listCompWatchlists()
+> ListCompWatchlistsResponse listCompWatchlists().execute();
 
 List the seller&#39;s sold-comp watchlists.
 
@@ -318,7 +326,8 @@ public class Example {
 
     CompWatchlistsApi apiInstance = new CompWatchlistsApi(defaultClient);
     try {
-      ListCompWatchlistsResponse result = apiInstance.listCompWatchlists();
+      ListCompWatchlistsResponse result = apiInstance.listCompWatchlists()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CompWatchlistsApi#listCompWatchlists");

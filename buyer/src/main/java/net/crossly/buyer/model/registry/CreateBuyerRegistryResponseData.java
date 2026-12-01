@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateBuyerRegistryResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerRegistryResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -51,6 +51,10 @@ public class CreateBuyerRegistryResponseData {
   @SerializedName(SERIALIZED_NAME_KIND)
   private String kind;
 
+  public static final String SERIALIZED_NAME_TOKEN = "token";
+  @SerializedName(SERIALIZED_NAME_TOKEN)
+  private String token;
+
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   private String message;
@@ -58,10 +62,6 @@ public class CreateBuyerRegistryResponseData {
   public static final String SERIALIZED_NAME_WISHLIST_ID = "wishlistId";
   @SerializedName(SERIALIZED_NAME_WISHLIST_ID)
   private String wishlistId;
-
-  public static final String SERIALIZED_NAME_TOKEN = "token";
-  @SerializedName(SERIALIZED_NAME_TOKEN)
-  private String token;
 
   public static final String SERIALIZED_NAME_EVENT_DATE = "eventDate";
   @SerializedName(SERIALIZED_NAME_EVENT_DATE)
@@ -189,6 +189,29 @@ public class CreateBuyerRegistryResponseData {
   }
 
 
+  public CreateBuyerRegistryResponseData token(String token) {
+    
+    this.token = token;
+    return this;
+  }
+
+   /**
+   * Get token
+   * @return token
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getToken() {
+    return token;
+  }
+
+
+  public void setToken(String token) {
+    this.token = token;
+  }
+
+
   public CreateBuyerRegistryResponseData message(String message) {
     
     this.message = message;
@@ -232,29 +255,6 @@ public class CreateBuyerRegistryResponseData {
 
   public void setWishlistId(String wishlistId) {
     this.wishlistId = wishlistId;
-  }
-
-
-  public CreateBuyerRegistryResponseData token(String token) {
-    
-    this.token = token;
-    return this;
-  }
-
-   /**
-   * Get token
-   * @return token
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getToken() {
-    return token;
-  }
-
-
-  public void setToken(String token) {
-    this.token = token;
   }
 
 
@@ -318,9 +318,9 @@ public class CreateBuyerRegistryResponseData {
         Objects.equals(this.updatedAt, createBuyerRegistryResponseData.updatedAt) &&
         Objects.equals(this.ownerUserId, createBuyerRegistryResponseData.ownerUserId) &&
         Objects.equals(this.kind, createBuyerRegistryResponseData.kind) &&
+        Objects.equals(this.token, createBuyerRegistryResponseData.token) &&
         Objects.equals(this.message, createBuyerRegistryResponseData.message) &&
         Objects.equals(this.wishlistId, createBuyerRegistryResponseData.wishlistId) &&
-        Objects.equals(this.token, createBuyerRegistryResponseData.token) &&
         Objects.equals(this.eventDate, createBuyerRegistryResponseData.eventDate) &&
         Objects.equals(this.shipAddressId, createBuyerRegistryResponseData.shipAddressId);
   }
@@ -331,7 +331,7 @@ public class CreateBuyerRegistryResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, ownerUserId, kind, message, wishlistId, token, eventDate, shipAddressId);
+    return Objects.hash(id, createdAt, updatedAt, ownerUserId, kind, token, message, wishlistId, eventDate, shipAddressId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -350,9 +350,9 @@ public class CreateBuyerRegistryResponseData {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    ownerUserId: ").append(toIndentedString(ownerUserId)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    wishlistId: ").append(toIndentedString(wishlistId)).append("\n");
-    sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    eventDate: ").append(toIndentedString(eventDate)).append("\n");
     sb.append("    shipAddressId: ").append(toIndentedString(shipAddressId)).append("\n");
     sb.append("}");

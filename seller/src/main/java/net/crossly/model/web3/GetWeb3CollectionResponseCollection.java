@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetWeb3CollectionResponseCollection
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWeb3CollectionResponseCollection {
   public static final String SERIALIZED_NAME_SYMBOL = "symbol";
   @SerializedName(SERIALIZED_NAME_SYMBOL)
@@ -44,13 +44,13 @@ public class GetWeb3CollectionResponseCollection {
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
 
-  public static final String SERIALIZED_NAME_CATEGORY = "category";
-  @SerializedName(SERIALIZED_NAME_CATEGORY)
-  private String category;
-
   public static final String SERIALIZED_NAME_SLUG = "slug";
   @SerializedName(SERIALIZED_NAME_SLUG)
   private String slug;
+
+  public static final String SERIALIZED_NAME_CATEGORY = "category";
+  @SerializedName(SERIALIZED_NAME_CATEGORY)
+  private String category;
 
   public static final String SERIALIZED_NAME_IMAGE_URL = "imageUrl";
   @SerializedName(SERIALIZED_NAME_IMAGE_URL)
@@ -63,6 +63,10 @@ public class GetWeb3CollectionResponseCollection {
   public static final String SERIALIZED_NAME_HIDDEN_AT = "hiddenAt";
   @SerializedName(SERIALIZED_NAME_HIDDEN_AT)
   private OffsetDateTime hiddenAt;
+
+  public static final String SERIALIZED_NAME_DISCORD = "discord";
+  @SerializedName(SERIALIZED_NAME_DISCORD)
+  private String discord;
 
   public static final String SERIALIZED_NAME_REFRESHED_AT = "refreshedAt";
   @SerializedName(SERIALIZED_NAME_REFRESHED_AT)
@@ -103,10 +107,6 @@ public class GetWeb3CollectionResponseCollection {
   public static final String SERIALIZED_NAME_TWITTER = "twitter";
   @SerializedName(SERIALIZED_NAME_TWITTER)
   private String twitter;
-
-  public static final String SERIALIZED_NAME_DISCORD = "discord";
-  @SerializedName(SERIALIZED_NAME_DISCORD)
-  private String discord;
 
   public static final String SERIALIZED_NAME_DEPLOYED_BLOCK = "deployedBlock";
   @SerializedName(SERIALIZED_NAME_DEPLOYED_BLOCK)
@@ -224,29 +224,6 @@ public class GetWeb3CollectionResponseCollection {
   }
 
 
-  public GetWeb3CollectionResponseCollection category(String category) {
-    
-    this.category = category;
-    return this;
-  }
-
-   /**
-   * Get category
-   * @return category
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getCategory() {
-    return category;
-  }
-
-
-  public void setCategory(String category) {
-    this.category = category;
-  }
-
-
   public GetWeb3CollectionResponseCollection slug(String slug) {
     
     this.slug = slug;
@@ -267,6 +244,29 @@ public class GetWeb3CollectionResponseCollection {
 
   public void setSlug(String slug) {
     this.slug = slug;
+  }
+
+
+  public GetWeb3CollectionResponseCollection category(String category) {
+    
+    this.category = category;
+    return this;
+  }
+
+   /**
+   * Get category
+   * @return category
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getCategory() {
+    return category;
+  }
+
+
+  public void setCategory(String category) {
+    this.category = category;
   }
 
 
@@ -336,6 +336,29 @@ public class GetWeb3CollectionResponseCollection {
 
   public void setHiddenAt(OffsetDateTime hiddenAt) {
     this.hiddenAt = hiddenAt;
+  }
+
+
+  public GetWeb3CollectionResponseCollection discord(String discord) {
+    
+    this.discord = discord;
+    return this;
+  }
+
+   /**
+   * Get discord
+   * @return discord
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getDiscord() {
+    return discord;
+  }
+
+
+  public void setDiscord(String discord) {
+    this.discord = discord;
   }
 
 
@@ -566,29 +589,6 @@ public class GetWeb3CollectionResponseCollection {
 
   public void setTwitter(String twitter) {
     this.twitter = twitter;
-  }
-
-
-  public GetWeb3CollectionResponseCollection discord(String discord) {
-    
-    this.discord = discord;
-    return this;
-  }
-
-   /**
-   * Get discord
-   * @return discord
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getDiscord() {
-    return discord;
-  }
-
-
-  public void setDiscord(String discord) {
-    this.discord = discord;
   }
 
 
@@ -857,11 +857,12 @@ public class GetWeb3CollectionResponseCollection {
     return Objects.equals(this.symbol, getWeb3CollectionResponseCollection.symbol) &&
         Objects.equals(this.name, getWeb3CollectionResponseCollection.name) &&
         Objects.equals(this.description, getWeb3CollectionResponseCollection.description) &&
-        Objects.equals(this.category, getWeb3CollectionResponseCollection.category) &&
         Objects.equals(this.slug, getWeb3CollectionResponseCollection.slug) &&
+        Objects.equals(this.category, getWeb3CollectionResponseCollection.category) &&
         Objects.equals(this.imageUrl, getWeb3CollectionResponseCollection.imageUrl) &&
         Objects.equals(this.verified, getWeb3CollectionResponseCollection.verified) &&
         Objects.equals(this.hiddenAt, getWeb3CollectionResponseCollection.hiddenAt) &&
+        Objects.equals(this.discord, getWeb3CollectionResponseCollection.discord) &&
         Objects.equals(this.refreshedAt, getWeb3CollectionResponseCollection.refreshedAt) &&
         Objects.equals(this.externalUrl, getWeb3CollectionResponseCollection.externalUrl) &&
         Objects.equals(this.chain, getWeb3CollectionResponseCollection.chain) &&
@@ -872,7 +873,6 @@ public class GetWeb3CollectionResponseCollection {
         Objects.equals(this.firstSeenAt, getWeb3CollectionResponseCollection.firstSeenAt) &&
         Objects.equals(this.bannerUrl, getWeb3CollectionResponseCollection.bannerUrl) &&
         Objects.equals(this.twitter, getWeb3CollectionResponseCollection.twitter) &&
-        Objects.equals(this.discord, getWeb3CollectionResponseCollection.discord) &&
         Objects.equals(this.deployedBlock, getWeb3CollectionResponseCollection.deployedBlock) &&
         Objects.equals(this.collectors, getWeb3CollectionResponseCollection.collectors) &&
         Objects.equals(this.indexedAt, getWeb3CollectionResponseCollection.indexedAt) &&
@@ -892,7 +892,7 @@ public class GetWeb3CollectionResponseCollection {
 
   @Override
   public int hashCode() {
-    return Objects.hash(symbol, name, description, category, slug, imageUrl, verified, hiddenAt, refreshedAt, externalUrl, chain, contract, tokenType, totalSupply, featuredRank, firstSeenAt, bannerUrl, twitter, discord, deployedBlock, collectors, indexedAt, indexedCount, imageSource, bannerSource, imageThumbUrl, bannerThumbUrl, rehostCheckedAt, hiddenReason, hiddenCategory);
+    return Objects.hash(symbol, name, description, slug, category, imageUrl, verified, hiddenAt, discord, refreshedAt, externalUrl, chain, contract, tokenType, totalSupply, featuredRank, firstSeenAt, bannerUrl, twitter, deployedBlock, collectors, indexedAt, indexedCount, imageSource, bannerSource, imageThumbUrl, bannerThumbUrl, rehostCheckedAt, hiddenReason, hiddenCategory);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -909,11 +909,12 @@ public class GetWeb3CollectionResponseCollection {
     sb.append("    symbol: ").append(toIndentedString(symbol)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
-    sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
+    sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    imageUrl: ").append(toIndentedString(imageUrl)).append("\n");
     sb.append("    verified: ").append(toIndentedString(verified)).append("\n");
     sb.append("    hiddenAt: ").append(toIndentedString(hiddenAt)).append("\n");
+    sb.append("    discord: ").append(toIndentedString(discord)).append("\n");
     sb.append("    refreshedAt: ").append(toIndentedString(refreshedAt)).append("\n");
     sb.append("    externalUrl: ").append(toIndentedString(externalUrl)).append("\n");
     sb.append("    chain: ").append(toIndentedString(chain)).append("\n");
@@ -924,7 +925,6 @@ public class GetWeb3CollectionResponseCollection {
     sb.append("    firstSeenAt: ").append(toIndentedString(firstSeenAt)).append("\n");
     sb.append("    bannerUrl: ").append(toIndentedString(bannerUrl)).append("\n");
     sb.append("    twitter: ").append(toIndentedString(twitter)).append("\n");
-    sb.append("    discord: ").append(toIndentedString(discord)).append("\n");
     sb.append("    deployedBlock: ").append(toIndentedString(deployedBlock)).append("\n");
     sb.append("    collectors: ").append(toIndentedString(collectors)).append("\n");
     sb.append("    indexedAt: ").append(toIndentedString(indexedAt)).append("\n");

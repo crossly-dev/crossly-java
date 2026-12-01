@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,16 +27,16 @@ import java.io.IOException;
 /**
  * CreateVaultMarketAlertPrefTestResponsePlan
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateVaultMarketAlertPrefTestResponsePlan {
   /**
    * Gets or Sets email
    */
   @JsonAdapter(EmailEnum.Adapter.class)
   public enum EmailEnum {
-    UNAVAILABLE("unavailable"),
-    
     OFF("off"),
+    
+    UNAVAILABLE("unavailable"),
     
     SEND("send"),
     
@@ -89,9 +89,9 @@ public class CreateVaultMarketAlertPrefTestResponsePlan {
    */
   @JsonAdapter(PushEnum.Adapter.class)
   public enum PushEnum {
-    UNAVAILABLE("unavailable"),
-    
     OFF("off"),
+    
+    UNAVAILABLE("unavailable"),
     
     SEND("send"),
     
@@ -140,68 +140,13 @@ public class CreateVaultMarketAlertPrefTestResponsePlan {
   private PushEnum push;
 
   /**
-   * Gets or Sets webhook
-   */
-  @JsonAdapter(WebhookEnum.Adapter.class)
-  public enum WebhookEnum {
-    UNAVAILABLE("unavailable"),
-    
-    OFF("off"),
-    
-    SEND("send"),
-    
-    QUIET("quiet");
-
-    private String value;
-
-    WebhookEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static WebhookEnum fromValue(String value) {
-      for (WebhookEnum b : WebhookEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<WebhookEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final WebhookEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public WebhookEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return WebhookEnum.fromValue(value);
-      }
-    }
-  }
-
-  public static final String SERIALIZED_NAME_WEBHOOK = "webhook";
-  @SerializedName(SERIALIZED_NAME_WEBHOOK)
-  private WebhookEnum webhook;
-
-  /**
    * Gets or Sets telegram
    */
   @JsonAdapter(TelegramEnum.Adapter.class)
   public enum TelegramEnum {
-    UNAVAILABLE("unavailable"),
-    
     OFF("off"),
+    
+    UNAVAILABLE("unavailable"),
     
     SEND("send"),
     
@@ -250,13 +195,68 @@ public class CreateVaultMarketAlertPrefTestResponsePlan {
   private TelegramEnum telegram;
 
   /**
+   * Gets or Sets webhook
+   */
+  @JsonAdapter(WebhookEnum.Adapter.class)
+  public enum WebhookEnum {
+    OFF("off"),
+    
+    UNAVAILABLE("unavailable"),
+    
+    SEND("send"),
+    
+    QUIET("quiet");
+
+    private String value;
+
+    WebhookEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static WebhookEnum fromValue(String value) {
+      for (WebhookEnum b : WebhookEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<WebhookEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final WebhookEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public WebhookEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return WebhookEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_WEBHOOK = "webhook";
+  @SerializedName(SERIALIZED_NAME_WEBHOOK)
+  private WebhookEnum webhook;
+
+  /**
    * Gets or Sets terminal
    */
   @JsonAdapter(TerminalEnum.Adapter.class)
   public enum TerminalEnum {
-    UNAVAILABLE("unavailable"),
-    
     OFF("off"),
+    
+    UNAVAILABLE("unavailable"),
     
     SEND("send"),
     
@@ -353,29 +353,6 @@ public class CreateVaultMarketAlertPrefTestResponsePlan {
   }
 
 
-  public CreateVaultMarketAlertPrefTestResponsePlan webhook(WebhookEnum webhook) {
-    
-    this.webhook = webhook;
-    return this;
-  }
-
-   /**
-   * Get webhook
-   * @return webhook
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public WebhookEnum getWebhook() {
-    return webhook;
-  }
-
-
-  public void setWebhook(WebhookEnum webhook) {
-    this.webhook = webhook;
-  }
-
-
   public CreateVaultMarketAlertPrefTestResponsePlan telegram(TelegramEnum telegram) {
     
     this.telegram = telegram;
@@ -396,6 +373,29 @@ public class CreateVaultMarketAlertPrefTestResponsePlan {
 
   public void setTelegram(TelegramEnum telegram) {
     this.telegram = telegram;
+  }
+
+
+  public CreateVaultMarketAlertPrefTestResponsePlan webhook(WebhookEnum webhook) {
+    
+    this.webhook = webhook;
+    return this;
+  }
+
+   /**
+   * Get webhook
+   * @return webhook
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public WebhookEnum getWebhook() {
+    return webhook;
+  }
+
+
+  public void setWebhook(WebhookEnum webhook) {
+    this.webhook = webhook;
   }
 
 
@@ -433,14 +433,14 @@ public class CreateVaultMarketAlertPrefTestResponsePlan {
     CreateVaultMarketAlertPrefTestResponsePlan createVaultMarketAlertPrefTestResponsePlan = (CreateVaultMarketAlertPrefTestResponsePlan) o;
     return Objects.equals(this.email, createVaultMarketAlertPrefTestResponsePlan.email) &&
         Objects.equals(this.push, createVaultMarketAlertPrefTestResponsePlan.push) &&
-        Objects.equals(this.webhook, createVaultMarketAlertPrefTestResponsePlan.webhook) &&
         Objects.equals(this.telegram, createVaultMarketAlertPrefTestResponsePlan.telegram) &&
+        Objects.equals(this.webhook, createVaultMarketAlertPrefTestResponsePlan.webhook) &&
         Objects.equals(this.terminal, createVaultMarketAlertPrefTestResponsePlan.terminal);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, push, webhook, telegram, terminal);
+    return Objects.hash(email, push, telegram, webhook, terminal);
   }
 
   @Override
@@ -449,8 +449,8 @@ public class CreateVaultMarketAlertPrefTestResponsePlan {
     sb.append("class CreateVaultMarketAlertPrefTestResponsePlan {\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    push: ").append(toIndentedString(push)).append("\n");
-    sb.append("    webhook: ").append(toIndentedString(webhook)).append("\n");
     sb.append("    telegram: ").append(toIndentedString(telegram)).append("\n");
+    sb.append("    webhook: ").append(toIndentedString(webhook)).append("\n");
     sb.append("    terminal: ").append(toIndentedString(terminal)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -81,25 +81,7 @@ public class TaxonomyApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for getCategoryById
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCategoryByIdCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getCategoryByIdCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -160,86 +142,117 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * One canonical category and the category it maps to on each marketplace.
-     * 
-     * @param id  (required)
-     * @return GetCategoryByIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCategoryByIdResponse getCategoryById(String id) throws ApiException {
-        ApiResponse<GetCategoryByIdResponse> localVarResp = getCategoryByIdWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One canonical category and the category it maps to on each marketplace.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetCategoryByIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCategoryByIdResponse> getCategoryByIdWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetCategoryByIdResponse> getCategoryByIdWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getCategoryByIdValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetCategoryByIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One canonical category and the category it maps to on each marketplace. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCategoryByIdAsync(String id, final ApiCallback<GetCategoryByIdResponse> _callback) throws ApiException {
+    private okhttp3.Call getCategoryByIdAsync(String id, final ApiCallback<GetCategoryByIdResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCategoryByIdValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetCategoryByIdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCategoryByIdRequest {
+        private final String id;
+
+        private APIgetCategoryByIdRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getCategoryById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCategoryByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute getCategoryById request
+         * @return GetCategoryByIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCategoryByIdResponse execute() throws ApiException {
+            ApiResponse<GetCategoryByIdResponse> localVarResp = getCategoryByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCategoryById request with HTTP info returned
+         * @return ApiResponse&lt;GetCategoryByIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCategoryByIdResponse> executeWithHttpInfo() throws ApiException {
+            return getCategoryByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getCategoryById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCategoryByIdResponse> _callback) throws ApiException {
+            return getCategoryByIdAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getTaxonomyCategory
-     * @param platform  (required)
-     * @param parent  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One canonical category and the category it maps to on each marketplace.
+     * 
+     * @param id  (required)
+     * @return APIgetCategoryByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -252,7 +265,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTaxonomyCategoryCall(String platform, String parent, final ApiCallback _callback) throws ApiException {
+    public APIgetCategoryByIdRequest getCategoryById(String id) {
+        return new APIgetCategoryByIdRequest(id);
+    }
+    private okhttp3.Call getTaxonomyCategoryCall(String platform, String parent, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -317,89 +333,128 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * Categories for a platform. Default is top-level; pass &#x60;?parent&#x3D;&lt;categoryId&gt;&#x60; to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows).
-     * 
-     * @param platform  (required)
-     * @param parent  (optional)
-     * @return GetTaxonomyCategoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTaxonomyCategoryResponse getTaxonomyCategory(String platform, String parent) throws ApiException {
-        ApiResponse<GetTaxonomyCategoryResponse> localVarResp = getTaxonomyCategoryWithHttpInfo(platform, parent);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Categories for a platform. Default is top-level; pass &#x60;?parent&#x3D;&lt;categoryId&gt;&#x60; to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows).
-     * 
-     * @param platform  (required)
-     * @param parent  (optional)
-     * @return ApiResponse&lt;GetTaxonomyCategoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTaxonomyCategoryResponse> getTaxonomyCategoryWithHttpInfo(String platform, String parent) throws ApiException {
+    private ApiResponse<GetTaxonomyCategoryResponse> getTaxonomyCategoryWithHttpInfo(String platform, String parent) throws ApiException {
         okhttp3.Call localVarCall = getTaxonomyCategoryValidateBeforeCall(platform, parent, null);
         Type localVarReturnType = new TypeToken<GetTaxonomyCategoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Categories for a platform. Default is top-level; pass &#x60;?parent&#x3D;&lt;categoryId&gt;&#x60; to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows). (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param parent  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTaxonomyCategoryAsync(String platform, String parent, final ApiCallback<GetTaxonomyCategoryResponse> _callback) throws ApiException {
+    private okhttp3.Call getTaxonomyCategoryAsync(String platform, String parent, final ApiCallback<GetTaxonomyCategoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTaxonomyCategoryValidateBeforeCall(platform, parent, _callback);
         Type localVarReturnType = new TypeToken<GetTaxonomyCategoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTaxonomyCategoryRequest {
+        private final String platform;
+        private String parent;
+
+        private APIgetTaxonomyCategoryRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set parent
+         * @param parent  (optional)
+         * @return APIgetTaxonomyCategoryRequest
+         */
+        public APIgetTaxonomyCategoryRequest parent(String parent) {
+            this.parent = parent;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxonomyCategory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxonomyCategoryCall(platform, parent, _callback);
+        }
+
+        /**
+         * Execute getTaxonomyCategory request
+         * @return GetTaxonomyCategoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTaxonomyCategoryResponse execute() throws ApiException {
+            ApiResponse<GetTaxonomyCategoryResponse> localVarResp = getTaxonomyCategoryWithHttpInfo(platform, parent);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxonomyCategory request with HTTP info returned
+         * @return ApiResponse&lt;GetTaxonomyCategoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTaxonomyCategoryResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxonomyCategoryWithHttpInfo(platform, parent);
+        }
+
+        /**
+         * Execute getTaxonomyCategory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTaxonomyCategoryResponse> _callback) throws ApiException {
+            return getTaxonomyCategoryAsync(platform, parent, _callback);
+        }
+    }
+
     /**
-     * Build call for getTaxonomyCategoryAspect
+     * Categories for a platform. Default is top-level; pass &#x60;?parent&#x3D;&lt;categoryId&gt;&#x60; to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows).
+     * 
      * @param platform  (required)
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetTaxonomyCategoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -412,7 +467,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTaxonomyCategoryAspectCall(String platform, String id, final ApiCallback _callback) throws ApiException {
+    public APIgetTaxonomyCategoryRequest getTaxonomyCategory(String platform) {
+        return new APIgetTaxonomyCategoryRequest(platform);
+    }
+    private okhttp3.Call getTaxonomyCategoryAspectCall(String platform, String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -479,89 +537,120 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * Item-specific aspects (eBay) / properties (Etsy) / hard-coded enums (cookie platforms) for a category.
-     * 
-     * @param platform  (required)
-     * @param id  (required)
-     * @return GetTaxonomyCategoryAspectResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTaxonomyCategoryAspectResponse getTaxonomyCategoryAspect(String platform, String id) throws ApiException {
-        ApiResponse<GetTaxonomyCategoryAspectResponse> localVarResp = getTaxonomyCategoryAspectWithHttpInfo(platform, id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Item-specific aspects (eBay) / properties (Etsy) / hard-coded enums (cookie platforms) for a category.
-     * 
-     * @param platform  (required)
-     * @param id  (required)
-     * @return ApiResponse&lt;GetTaxonomyCategoryAspectResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTaxonomyCategoryAspectResponse> getTaxonomyCategoryAspectWithHttpInfo(String platform, String id) throws ApiException {
+    private ApiResponse<GetTaxonomyCategoryAspectResponse> getTaxonomyCategoryAspectWithHttpInfo(String platform, String id) throws ApiException {
         okhttp3.Call localVarCall = getTaxonomyCategoryAspectValidateBeforeCall(platform, id, null);
         Type localVarReturnType = new TypeToken<GetTaxonomyCategoryAspectResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Item-specific aspects (eBay) / properties (Etsy) / hard-coded enums (cookie platforms) for a category. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTaxonomyCategoryAspectAsync(String platform, String id, final ApiCallback<GetTaxonomyCategoryAspectResponse> _callback) throws ApiException {
+    private okhttp3.Call getTaxonomyCategoryAspectAsync(String platform, String id, final ApiCallback<GetTaxonomyCategoryAspectResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTaxonomyCategoryAspectValidateBeforeCall(platform, id, _callback);
         Type localVarReturnType = new TypeToken<GetTaxonomyCategoryAspectResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTaxonomyCategoryAspectRequest {
+        private final String platform;
+        private final String id;
+
+        private APIgetTaxonomyCategoryAspectRequest(String platform, String id) {
+            this.platform = platform;
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTaxonomyCategoryAspect
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxonomyCategoryAspectCall(platform, id, _callback);
+        }
+
+        /**
+         * Execute getTaxonomyCategoryAspect request
+         * @return GetTaxonomyCategoryAspectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTaxonomyCategoryAspectResponse execute() throws ApiException {
+            ApiResponse<GetTaxonomyCategoryAspectResponse> localVarResp = getTaxonomyCategoryAspectWithHttpInfo(platform, id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxonomyCategoryAspect request with HTTP info returned
+         * @return ApiResponse&lt;GetTaxonomyCategoryAspectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTaxonomyCategoryAspectResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxonomyCategoryAspectWithHttpInfo(platform, id);
+        }
+
+        /**
+         * Execute getTaxonomyCategoryAspect request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTaxonomyCategoryAspectResponse> _callback) throws ApiException {
+            return getTaxonomyCategoryAspectAsync(platform, id, _callback);
+        }
+    }
+
     /**
-     * Build call for getTaxonomyCategoryChildren
+     * Item-specific aspects (eBay) / properties (Etsy) / hard-coded enums (cookie platforms) for a category.
+     * 
      * @param platform  (required)
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetTaxonomyCategoryAspectRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -574,7 +663,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTaxonomyCategoryChildrenCall(String platform, String id, final ApiCallback _callback) throws ApiException {
+    public APIgetTaxonomyCategoryAspectRequest getTaxonomyCategoryAspect(String platform, String id) {
+        return new APIgetTaxonomyCategoryAspectRequest(platform, id);
+    }
+    private okhttp3.Call getTaxonomyCategoryChildrenCall(String platform, String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -641,89 +733,120 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * Direct children of a category node.
-     * 
-     * @param platform  (required)
-     * @param id  (required)
-     * @return GetTaxonomyCategoryChildrenResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTaxonomyCategoryChildrenResponse getTaxonomyCategoryChildren(String platform, String id) throws ApiException {
-        ApiResponse<GetTaxonomyCategoryChildrenResponse> localVarResp = getTaxonomyCategoryChildrenWithHttpInfo(platform, id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Direct children of a category node.
-     * 
-     * @param platform  (required)
-     * @param id  (required)
-     * @return ApiResponse&lt;GetTaxonomyCategoryChildrenResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTaxonomyCategoryChildrenResponse> getTaxonomyCategoryChildrenWithHttpInfo(String platform, String id) throws ApiException {
+    private ApiResponse<GetTaxonomyCategoryChildrenResponse> getTaxonomyCategoryChildrenWithHttpInfo(String platform, String id) throws ApiException {
         okhttp3.Call localVarCall = getTaxonomyCategoryChildrenValidateBeforeCall(platform, id, null);
         Type localVarReturnType = new TypeToken<GetTaxonomyCategoryChildrenResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Direct children of a category node. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTaxonomyCategoryChildrenAsync(String platform, String id, final ApiCallback<GetTaxonomyCategoryChildrenResponse> _callback) throws ApiException {
+    private okhttp3.Call getTaxonomyCategoryChildrenAsync(String platform, String id, final ApiCallback<GetTaxonomyCategoryChildrenResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTaxonomyCategoryChildrenValidateBeforeCall(platform, id, _callback);
         Type localVarReturnType = new TypeToken<GetTaxonomyCategoryChildrenResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTaxonomyCategoryChildrenRequest {
+        private final String platform;
+        private final String id;
+
+        private APIgetTaxonomyCategoryChildrenRequest(String platform, String id) {
+            this.platform = platform;
+            this.id = id;
+        }
+
+        /**
+         * Build call for getTaxonomyCategoryChildren
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxonomyCategoryChildrenCall(platform, id, _callback);
+        }
+
+        /**
+         * Execute getTaxonomyCategoryChildren request
+         * @return GetTaxonomyCategoryChildrenResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTaxonomyCategoryChildrenResponse execute() throws ApiException {
+            ApiResponse<GetTaxonomyCategoryChildrenResponse> localVarResp = getTaxonomyCategoryChildrenWithHttpInfo(platform, id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxonomyCategoryChildren request with HTTP info returned
+         * @return ApiResponse&lt;GetTaxonomyCategoryChildrenResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTaxonomyCategoryChildrenResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxonomyCategoryChildrenWithHttpInfo(platform, id);
+        }
+
+        /**
+         * Execute getTaxonomyCategoryChildren request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTaxonomyCategoryChildrenResponse> _callback) throws ApiException {
+            return getTaxonomyCategoryChildrenAsync(platform, id, _callback);
+        }
+    }
+
     /**
-     * Build call for getTaxonomyRequiredField
+     * Direct children of a category node.
+     * 
      * @param platform  (required)
-     * @param categoryId Optional — used to inline aspects when present. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param id  (required)
+     * @return APIgetTaxonomyCategoryChildrenRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -736,7 +859,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTaxonomyRequiredFieldCall(String platform, String categoryId, final ApiCallback _callback) throws ApiException {
+    public APIgetTaxonomyCategoryChildrenRequest getTaxonomyCategoryChildren(String platform, String id) {
+        return new APIgetTaxonomyCategoryChildrenRequest(platform, id);
+    }
+    private okhttp3.Call getTaxonomyRequiredFieldCall(String platform, String categoryId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -801,89 +927,128 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * Normalized field schema the seller needs to fill before crossposting to this platform. Combines master fields (title/description/price/condition) with platform-specific overrides.
-     * 
-     * @param platform  (required)
-     * @param categoryId Optional — used to inline aspects when present. (optional)
-     * @return GetTaxonomyRequiredFieldResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetTaxonomyRequiredFieldResponse getTaxonomyRequiredField(String platform, String categoryId) throws ApiException {
-        ApiResponse<GetTaxonomyRequiredFieldResponse> localVarResp = getTaxonomyRequiredFieldWithHttpInfo(platform, categoryId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Normalized field schema the seller needs to fill before crossposting to this platform. Combines master fields (title/description/price/condition) with platform-specific overrides.
-     * 
-     * @param platform  (required)
-     * @param categoryId Optional — used to inline aspects when present. (optional)
-     * @return ApiResponse&lt;GetTaxonomyRequiredFieldResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetTaxonomyRequiredFieldResponse> getTaxonomyRequiredFieldWithHttpInfo(String platform, String categoryId) throws ApiException {
+    private ApiResponse<GetTaxonomyRequiredFieldResponse> getTaxonomyRequiredFieldWithHttpInfo(String platform, String categoryId) throws ApiException {
         okhttp3.Call localVarCall = getTaxonomyRequiredFieldValidateBeforeCall(platform, categoryId, null);
         Type localVarReturnType = new TypeToken<GetTaxonomyRequiredFieldResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Normalized field schema the seller needs to fill before crossposting to this platform. Combines master fields (title/description/price/condition) with platform-specific overrides. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param categoryId Optional — used to inline aspects when present. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getTaxonomyRequiredFieldAsync(String platform, String categoryId, final ApiCallback<GetTaxonomyRequiredFieldResponse> _callback) throws ApiException {
+    private okhttp3.Call getTaxonomyRequiredFieldAsync(String platform, String categoryId, final ApiCallback<GetTaxonomyRequiredFieldResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTaxonomyRequiredFieldValidateBeforeCall(platform, categoryId, _callback);
         Type localVarReturnType = new TypeToken<GetTaxonomyRequiredFieldResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetTaxonomyRequiredFieldRequest {
+        private final String platform;
+        private String categoryId;
+
+        private APIgetTaxonomyRequiredFieldRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set categoryId
+         * @param categoryId Optional — used to inline aspects when present. (optional)
+         * @return APIgetTaxonomyRequiredFieldRequest
+         */
+        public APIgetTaxonomyRequiredFieldRequest categoryId(String categoryId) {
+            this.categoryId = categoryId;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxonomyRequiredField
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxonomyRequiredFieldCall(platform, categoryId, _callback);
+        }
+
+        /**
+         * Execute getTaxonomyRequiredField request
+         * @return GetTaxonomyRequiredFieldResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetTaxonomyRequiredFieldResponse execute() throws ApiException {
+            ApiResponse<GetTaxonomyRequiredFieldResponse> localVarResp = getTaxonomyRequiredFieldWithHttpInfo(platform, categoryId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxonomyRequiredField request with HTTP info returned
+         * @return ApiResponse&lt;GetTaxonomyRequiredFieldResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetTaxonomyRequiredFieldResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxonomyRequiredFieldWithHttpInfo(platform, categoryId);
+        }
+
+        /**
+         * Execute getTaxonomyRequiredField request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetTaxonomyRequiredFieldResponse> _callback) throws ApiException {
+            return getTaxonomyRequiredFieldAsync(platform, categoryId, _callback);
+        }
+    }
+
     /**
-     * Build call for listCategoryAspects
-     * @param id  (required)
-     * @param valuesLimit  (optional, default to 50)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Normalized field schema the seller needs to fill before crossposting to this platform. Combines master fields (title/description/price/condition) with platform-specific overrides.
+     * 
+     * @param platform  (required)
+     * @return APIgetTaxonomyRequiredFieldRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -896,7 +1061,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCategoryAspectsCall(String id, Integer valuesLimit, final ApiCallback _callback) throws ApiException {
+    public APIgetTaxonomyRequiredFieldRequest getTaxonomyRequiredField(String platform) {
+        return new APIgetTaxonomyRequiredFieldRequest(platform);
+    }
+    private okhttp3.Call listCategoryAspectsCall(String id, Integer valuesLimit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -961,90 +1129,128 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * Item specifics for a canonical category: required/optional, known values, per-marketplace names.
-     * Required-ness and cardinality come from the eBay category the concept maps to. &#x60;freeText&#x60; &#x3D; any text is accepted; otherwise &#x60;values&#x60; are the known values (up to &#x60;valuesLimit&#x60;). &#x60;marketplaces&#x60; gives the attribute name each marketplace uses for the aspect. Send them as &#x60;itemSpecifics&#x60; on POST /v1/listings.
-     * @param id  (required)
-     * @param valuesLimit  (optional, default to 50)
-     * @return ListCategoryAspectsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCategoryAspectsResponse listCategoryAspects(String id, Integer valuesLimit) throws ApiException {
-        ApiResponse<ListCategoryAspectsResponse> localVarResp = listCategoryAspectsWithHttpInfo(id, valuesLimit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Item specifics for a canonical category: required/optional, known values, per-marketplace names.
-     * Required-ness and cardinality come from the eBay category the concept maps to. &#x60;freeText&#x60; &#x3D; any text is accepted; otherwise &#x60;values&#x60; are the known values (up to &#x60;valuesLimit&#x60;). &#x60;marketplaces&#x60; gives the attribute name each marketplace uses for the aspect. Send them as &#x60;itemSpecifics&#x60; on POST /v1/listings.
-     * @param id  (required)
-     * @param valuesLimit  (optional, default to 50)
-     * @return ApiResponse&lt;ListCategoryAspectsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCategoryAspectsResponse> listCategoryAspectsWithHttpInfo(String id, Integer valuesLimit) throws ApiException {
+    private ApiResponse<ListCategoryAspectsResponse> listCategoryAspectsWithHttpInfo(String id, Integer valuesLimit) throws ApiException {
         okhttp3.Call localVarCall = listCategoryAspectsValidateBeforeCall(id, valuesLimit, null);
         Type localVarReturnType = new TypeToken<ListCategoryAspectsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Item specifics for a canonical category: required/optional, known values, per-marketplace names. (asynchronously)
-     * Required-ness and cardinality come from the eBay category the concept maps to. &#x60;freeText&#x60; &#x3D; any text is accepted; otherwise &#x60;values&#x60; are the known values (up to &#x60;valuesLimit&#x60;). &#x60;marketplaces&#x60; gives the attribute name each marketplace uses for the aspect. Send them as &#x60;itemSpecifics&#x60; on POST /v1/listings.
-     * @param id  (required)
-     * @param valuesLimit  (optional, default to 50)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCategoryAspectsAsync(String id, Integer valuesLimit, final ApiCallback<ListCategoryAspectsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCategoryAspectsAsync(String id, Integer valuesLimit, final ApiCallback<ListCategoryAspectsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCategoryAspectsValidateBeforeCall(id, valuesLimit, _callback);
         Type localVarReturnType = new TypeToken<ListCategoryAspectsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCategoryAspectsRequest {
+        private final String id;
+        private Integer valuesLimit;
+
+        private APIlistCategoryAspectsRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set valuesLimit
+         * @param valuesLimit  (optional, default to 50)
+         * @return APIlistCategoryAspectsRequest
+         */
+        public APIlistCategoryAspectsRequest valuesLimit(Integer valuesLimit) {
+            this.valuesLimit = valuesLimit;
+            return this;
+        }
+
+        /**
+         * Build call for listCategoryAspects
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCategoryAspectsCall(id, valuesLimit, _callback);
+        }
+
+        /**
+         * Execute listCategoryAspects request
+         * @return ListCategoryAspectsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCategoryAspectsResponse execute() throws ApiException {
+            ApiResponse<ListCategoryAspectsResponse> localVarResp = listCategoryAspectsWithHttpInfo(id, valuesLimit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCategoryAspects request with HTTP info returned
+         * @return ApiResponse&lt;ListCategoryAspectsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCategoryAspectsResponse> executeWithHttpInfo() throws ApiException {
+            return listCategoryAspectsWithHttpInfo(id, valuesLimit);
+        }
+
+        /**
+         * Execute listCategoryAspects request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCategoryAspectsResponse> _callback) throws ApiException {
+            return listCategoryAspectsAsync(id, valuesLimit, _callback);
+        }
+    }
+
     /**
-     * Build call for listCategorySearch
-     * @param q  (optional)
-     * @param path  (optional)
-     * @param limit  (optional, default to 25)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Item specifics for a canonical category: required/optional, known values, per-marketplace names.
+     * Required-ness and cardinality come from the eBay category the concept maps to. &#x60;freeText&#x60; &#x3D; any text is accepted; otherwise &#x60;values&#x60; are the known values (up to &#x60;valuesLimit&#x60;). &#x60;marketplaces&#x60; gives the attribute name each marketplace uses for the aspect. Send them as &#x60;itemSpecifics&#x60; on POST /v1/listings.
+     * @param id  (required)
+     * @return APIlistCategoryAspectsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1057,7 +1263,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCategorySearchCall(String q, String path, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistCategoryAspectsRequest listCategoryAspects(String id) {
+        return new APIlistCategoryAspectsRequest(id);
+    }
+    private okhttp3.Call listCategorySearchCall(String q, String nodePath, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1087,8 +1296,8 @@ public class TaxonomyApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
         }
 
-        if (path != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("path", path));
+        if (nodePath != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("nodePath", nodePath));
         }
 
         if (limit != null) {
@@ -1116,101 +1325,155 @@ public class TaxonomyApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCategorySearchValidateBeforeCall(String q, String path, Integer limit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCategorySearchValidateBeforeCall(String q, String nodePath, Integer limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listCategorySearchCall(q, path, limit, _callback);
+        okhttp3.Call localVarCall = listCategorySearchCall(q, nodePath, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId).
-     * &#x60;q&#x60; matches the category name and path. &#x60;path&#x60; (e.g. \&quot;Clothing &amp; Shoes &gt; Men\&quot;) limits to one branch. Without &#x60;q&#x60;, &#x60;meta.branches&#x60; lists the next level under &#x60;path&#x60; (the root when omitted) so a client can walk the tree down to a leaf.
-     * @param q  (optional)
-     * @param path  (optional)
-     * @param limit  (optional, default to 25)
-     * @return ListCategorySearchResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCategorySearchResponse listCategorySearch(String q, String path, Integer limit) throws ApiException {
-        ApiResponse<ListCategorySearchResponse> localVarResp = listCategorySearchWithHttpInfo(q, path, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId).
-     * &#x60;q&#x60; matches the category name and path. &#x60;path&#x60; (e.g. \&quot;Clothing &amp; Shoes &gt; Men\&quot;) limits to one branch. Without &#x60;q&#x60;, &#x60;meta.branches&#x60; lists the next level under &#x60;path&#x60; (the root when omitted) so a client can walk the tree down to a leaf.
-     * @param q  (optional)
-     * @param path  (optional)
-     * @param limit  (optional, default to 25)
-     * @return ApiResponse&lt;ListCategorySearchResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCategorySearchResponse> listCategorySearchWithHttpInfo(String q, String path, Integer limit) throws ApiException {
-        okhttp3.Call localVarCall = listCategorySearchValidateBeforeCall(q, path, limit, null);
+    private ApiResponse<ListCategorySearchResponse> listCategorySearchWithHttpInfo(String q, String nodePath, Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = listCategorySearchValidateBeforeCall(q, nodePath, limit, null);
         Type localVarReturnType = new TypeToken<ListCategorySearchResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId). (asynchronously)
-     * &#x60;q&#x60; matches the category name and path. &#x60;path&#x60; (e.g. \&quot;Clothing &amp; Shoes &gt; Men\&quot;) limits to one branch. Without &#x60;q&#x60;, &#x60;meta.branches&#x60; lists the next level under &#x60;path&#x60; (the root when omitted) so a client can walk the tree down to a leaf.
-     * @param q  (optional)
-     * @param path  (optional)
-     * @param limit  (optional, default to 25)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCategorySearchAsync(String q, String path, Integer limit, final ApiCallback<ListCategorySearchResponse> _callback) throws ApiException {
+    private okhttp3.Call listCategorySearchAsync(String q, String nodePath, Integer limit, final ApiCallback<ListCategorySearchResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCategorySearchValidateBeforeCall(q, path, limit, _callback);
+        okhttp3.Call localVarCall = listCategorySearchValidateBeforeCall(q, nodePath, limit, _callback);
         Type localVarReturnType = new TypeToken<ListCategorySearchResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCategorySearchRequest {
+        private String q;
+        private String nodePath;
+        private Integer limit;
+
+        private APIlistCategorySearchRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistCategorySearchRequest
+         */
+        public APIlistCategorySearchRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set nodePath
+         * @param nodePath  (optional)
+         * @return APIlistCategorySearchRequest
+         */
+        public APIlistCategorySearchRequest nodePath(String nodePath) {
+            this.nodePath = nodePath;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistCategorySearchRequest
+         */
+        public APIlistCategorySearchRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listCategorySearch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCategorySearchCall(q, nodePath, limit, _callback);
+        }
+
+        /**
+         * Execute listCategorySearch request
+         * @return ListCategorySearchResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCategorySearchResponse execute() throws ApiException {
+            ApiResponse<ListCategorySearchResponse> localVarResp = listCategorySearchWithHttpInfo(q, nodePath, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCategorySearch request with HTTP info returned
+         * @return ApiResponse&lt;ListCategorySearchResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCategorySearchResponse> executeWithHttpInfo() throws ApiException {
+            return listCategorySearchWithHttpInfo(q, nodePath, limit);
+        }
+
+        /**
+         * Execute listCategorySearch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCategorySearchResponse> _callback) throws ApiException {
+            return listCategorySearchAsync(q, nodePath, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listTaxonomyEbayCharities
-     * @param q  (optional)
-     * @param limit  (optional, default to 20)
-     * @param marketplace  (optional, default to EBAY_US)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId).
+     * &#x60;q&#x60; matches the category name and path. &#x60;path&#x60; (e.g. \&quot;Clothing &amp; Shoes &gt; Men\&quot;) limits to one branch. Without &#x60;q&#x60;, &#x60;meta.branches&#x60; lists the next level under &#x60;path&#x60; (the root when omitted) so a client can walk the tree down to a leaf.
+     * @return APIlistCategorySearchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1223,7 +1486,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTaxonomyEbayCharitiesCall(String q, Integer limit, String marketplace, final ApiCallback _callback) throws ApiException {
+    public APIlistCategorySearchRequest listCategorySearch() {
+        return new APIlistCategorySearchRequest();
+    }
+    private okhttp3.Call listTaxonomyEbayCharitiesCall(String q, Integer limit, String marketplace, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1290,92 +1556,147 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * Search eBay for Charity organisations (the charityId an eBay listing donates to).
-     * Send the chosen &#x60;charityOrgId&#x60; as &#x60;overrides.ebay.charityId&#x60; with &#x60;overrides.ebay.donationPercentage&#x60; (10-100 in steps of 5) on a listing to donate that share of the eBay sale. &#x60;q&#x60; needs at least 2 characters.
-     * @param q  (optional)
-     * @param limit  (optional, default to 20)
-     * @param marketplace  (optional, default to EBAY_US)
-     * @return ListTaxonomyEbayCharitiesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListTaxonomyEbayCharitiesResponse listTaxonomyEbayCharities(String q, Integer limit, String marketplace) throws ApiException {
-        ApiResponse<ListTaxonomyEbayCharitiesResponse> localVarResp = listTaxonomyEbayCharitiesWithHttpInfo(q, limit, marketplace);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Search eBay for Charity organisations (the charityId an eBay listing donates to).
-     * Send the chosen &#x60;charityOrgId&#x60; as &#x60;overrides.ebay.charityId&#x60; with &#x60;overrides.ebay.donationPercentage&#x60; (10-100 in steps of 5) on a listing to donate that share of the eBay sale. &#x60;q&#x60; needs at least 2 characters.
-     * @param q  (optional)
-     * @param limit  (optional, default to 20)
-     * @param marketplace  (optional, default to EBAY_US)
-     * @return ApiResponse&lt;ListTaxonomyEbayCharitiesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListTaxonomyEbayCharitiesResponse> listTaxonomyEbayCharitiesWithHttpInfo(String q, Integer limit, String marketplace) throws ApiException {
+    private ApiResponse<ListTaxonomyEbayCharitiesResponse> listTaxonomyEbayCharitiesWithHttpInfo(String q, Integer limit, String marketplace) throws ApiException {
         okhttp3.Call localVarCall = listTaxonomyEbayCharitiesValidateBeforeCall(q, limit, marketplace, null);
         Type localVarReturnType = new TypeToken<ListTaxonomyEbayCharitiesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Search eBay for Charity organisations (the charityId an eBay listing donates to). (asynchronously)
-     * Send the chosen &#x60;charityOrgId&#x60; as &#x60;overrides.ebay.charityId&#x60; with &#x60;overrides.ebay.donationPercentage&#x60; (10-100 in steps of 5) on a listing to donate that share of the eBay sale. &#x60;q&#x60; needs at least 2 characters.
-     * @param q  (optional)
-     * @param limit  (optional, default to 20)
-     * @param marketplace  (optional, default to EBAY_US)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listTaxonomyEbayCharitiesAsync(String q, Integer limit, String marketplace, final ApiCallback<ListTaxonomyEbayCharitiesResponse> _callback) throws ApiException {
+    private okhttp3.Call listTaxonomyEbayCharitiesAsync(String q, Integer limit, String marketplace, final ApiCallback<ListTaxonomyEbayCharitiesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listTaxonomyEbayCharitiesValidateBeforeCall(q, limit, marketplace, _callback);
         Type localVarReturnType = new TypeToken<ListTaxonomyEbayCharitiesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistTaxonomyEbayCharitiesRequest {
+        private String q;
+        private Integer limit;
+        private String marketplace;
+
+        private APIlistTaxonomyEbayCharitiesRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistTaxonomyEbayCharitiesRequest
+         */
+        public APIlistTaxonomyEbayCharitiesRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 20)
+         * @return APIlistTaxonomyEbayCharitiesRequest
+         */
+        public APIlistTaxonomyEbayCharitiesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set marketplace
+         * @param marketplace  (optional, default to EBAY_US)
+         * @return APIlistTaxonomyEbayCharitiesRequest
+         */
+        public APIlistTaxonomyEbayCharitiesRequest marketplace(String marketplace) {
+            this.marketplace = marketplace;
+            return this;
+        }
+
+        /**
+         * Build call for listTaxonomyEbayCharities
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxonomyEbayCharitiesCall(q, limit, marketplace, _callback);
+        }
+
+        /**
+         * Execute listTaxonomyEbayCharities request
+         * @return ListTaxonomyEbayCharitiesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTaxonomyEbayCharitiesResponse execute() throws ApiException {
+            ApiResponse<ListTaxonomyEbayCharitiesResponse> localVarResp = listTaxonomyEbayCharitiesWithHttpInfo(q, limit, marketplace);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxonomyEbayCharities request with HTTP info returned
+         * @return ApiResponse&lt;ListTaxonomyEbayCharitiesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTaxonomyEbayCharitiesResponse> executeWithHttpInfo() throws ApiException {
+            return listTaxonomyEbayCharitiesWithHttpInfo(q, limit, marketplace);
+        }
+
+        /**
+         * Execute listTaxonomyEbayCharities request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTaxonomyEbayCharitiesResponse> _callback) throws ApiException {
+            return listTaxonomyEbayCharitiesAsync(q, limit, marketplace, _callback);
+        }
+    }
+
     /**
-     * Build call for listTaxonomySuggest
-     * @param platform  (required)
-     * @param q  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Search eBay for Charity organisations (the charityId an eBay listing donates to).
+     * Send the chosen &#x60;charityOrgId&#x60; as &#x60;overrides.ebay.charityId&#x60; with &#x60;overrides.ebay.donationPercentage&#x60; (10-100 in steps of 5) on a listing to donate that share of the eBay sale. &#x60;q&#x60; needs at least 2 characters.
+     * @return APIlistTaxonomyEbayCharitiesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1388,7 +1709,10 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTaxonomySuggestCall(String platform, String q, final ApiCallback _callback) throws ApiException {
+    public APIlistTaxonomyEbayCharitiesRequest listTaxonomyEbayCharities() {
+        return new APIlistTaxonomyEbayCharitiesRequest();
+    }
+    private okhttp3.Call listTaxonomySuggestCall(String platform, String q, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1453,63 +1777,128 @@ public class TaxonomyApi {
 
     }
 
-    /**
-     * Reverse lookup — suggest categories matching a search phrase: eBay live; Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Vestiaire, OfferUp, Facebook and Curtsy over their harvested trees. Etsy answers an empty list (browse its tree instead).
-     * 
-     * @param platform  (required)
-     * @param q  (optional)
-     * @return ListTaxonomySuggestResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListTaxonomySuggestResponse listTaxonomySuggest(String platform, String q) throws ApiException {
-        ApiResponse<ListTaxonomySuggestResponse> localVarResp = listTaxonomySuggestWithHttpInfo(platform, q);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reverse lookup — suggest categories matching a search phrase: eBay live; Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Vestiaire, OfferUp, Facebook and Curtsy over their harvested trees. Etsy answers an empty list (browse its tree instead).
-     * 
-     * @param platform  (required)
-     * @param q  (optional)
-     * @return ApiResponse&lt;ListTaxonomySuggestResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListTaxonomySuggestResponse> listTaxonomySuggestWithHttpInfo(String platform, String q) throws ApiException {
+    private ApiResponse<ListTaxonomySuggestResponse> listTaxonomySuggestWithHttpInfo(String platform, String q) throws ApiException {
         okhttp3.Call localVarCall = listTaxonomySuggestValidateBeforeCall(platform, q, null);
         Type localVarReturnType = new TypeToken<ListTaxonomySuggestResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listTaxonomySuggestAsync(String platform, String q, final ApiCallback<ListTaxonomySuggestResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxonomySuggestValidateBeforeCall(platform, q, _callback);
+        Type localVarReturnType = new TypeToken<ListTaxonomySuggestResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTaxonomySuggestRequest {
+        private final String platform;
+        private String q;
+
+        private APIlistTaxonomySuggestRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistTaxonomySuggestRequest
+         */
+        public APIlistTaxonomySuggestRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Build call for listTaxonomySuggest
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxonomySuggestCall(platform, q, _callback);
+        }
+
+        /**
+         * Execute listTaxonomySuggest request
+         * @return ListTaxonomySuggestResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListTaxonomySuggestResponse execute() throws ApiException {
+            ApiResponse<ListTaxonomySuggestResponse> localVarResp = listTaxonomySuggestWithHttpInfo(platform, q);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxonomySuggest request with HTTP info returned
+         * @return ApiResponse&lt;ListTaxonomySuggestResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListTaxonomySuggestResponse> executeWithHttpInfo() throws ApiException {
+            return listTaxonomySuggestWithHttpInfo(platform, q);
+        }
+
+        /**
+         * Execute listTaxonomySuggest request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListTaxonomySuggestResponse> _callback) throws ApiException {
+            return listTaxonomySuggestAsync(platform, q, _callback);
+        }
+    }
+
     /**
-     * Reverse lookup — suggest categories matching a search phrase: eBay live; Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Vestiaire, OfferUp, Facebook and Curtsy over their harvested trees. Etsy answers an empty list (browse its tree instead). (asynchronously)
+     * Reverse lookup — suggest categories matching a search phrase: eBay live; Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Vestiaire, OfferUp, Facebook and Curtsy over their harvested trees. Etsy answers an empty list (browse its tree instead).
      * 
      * @param platform  (required)
-     * @param q  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistTaxonomySuggestRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1522,11 +1911,7 @@ public class TaxonomyApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTaxonomySuggestAsync(String platform, String q, final ApiCallback<ListTaxonomySuggestResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listTaxonomySuggestValidateBeforeCall(platform, q, _callback);
-        Type localVarReturnType = new TypeToken<ListTaxonomySuggestResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistTaxonomySuggestRequest listTaxonomySuggest(String platform) {
+        return new APIlistTaxonomySuggestRequest(platform);
     }
 }

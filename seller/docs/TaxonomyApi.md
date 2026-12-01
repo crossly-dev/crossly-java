@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 <a name="getCategoryById"></a>
 # **getCategoryById**
-> GetCategoryByIdResponse getCategoryById(id)
+> GetCategoryByIdResponse getCategoryById(id).execute();
 
 One canonical category and the category it maps to on each marketplace.
 
@@ -43,7 +43,8 @@ public class Example {
     TaxonomyApi apiInstance = new TaxonomyApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetCategoryByIdResponse result = apiInstance.getCategoryById(id);
+      GetCategoryByIdResponse result = apiInstance.getCategoryById(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#getCategoryById");
@@ -88,7 +89,7 @@ Name | Type | Description  | Notes
 
 <a name="getTaxonomyCategory"></a>
 # **getTaxonomyCategory**
-> GetTaxonomyCategoryResponse getTaxonomyCategory(platform, parent)
+> GetTaxonomyCategoryResponse getTaxonomyCategory(platform).parent(parent).execute();
 
 Categories for a platform. Default is top-level; pass &#x60;?parent&#x3D;&lt;categoryId&gt;&#x60; to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows).
 
@@ -115,7 +116,9 @@ public class Example {
     String platform = "platform_example"; // String | 
     String parent = "parent_example"; // String | 
     try {
-      GetTaxonomyCategoryResponse result = apiInstance.getTaxonomyCategory(platform, parent);
+      GetTaxonomyCategoryResponse result = apiInstance.getTaxonomyCategory(platform)
+            .parent(parent)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#getTaxonomyCategory");
@@ -161,7 +164,7 @@ Name | Type | Description  | Notes
 
 <a name="getTaxonomyCategoryAspect"></a>
 # **getTaxonomyCategoryAspect**
-> GetTaxonomyCategoryAspectResponse getTaxonomyCategoryAspect(platform, id)
+> GetTaxonomyCategoryAspectResponse getTaxonomyCategoryAspect(platform, id).execute();
 
 Item-specific aspects (eBay) / properties (Etsy) / hard-coded enums (cookie platforms) for a category.
 
@@ -188,7 +191,8 @@ public class Example {
     String platform = "platform_example"; // String | 
     String id = "id_example"; // String | 
     try {
-      GetTaxonomyCategoryAspectResponse result = apiInstance.getTaxonomyCategoryAspect(platform, id);
+      GetTaxonomyCategoryAspectResponse result = apiInstance.getTaxonomyCategoryAspect(platform, id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#getTaxonomyCategoryAspect");
@@ -234,7 +238,7 @@ Name | Type | Description  | Notes
 
 <a name="getTaxonomyCategoryChildren"></a>
 # **getTaxonomyCategoryChildren**
-> GetTaxonomyCategoryChildrenResponse getTaxonomyCategoryChildren(platform, id)
+> GetTaxonomyCategoryChildrenResponse getTaxonomyCategoryChildren(platform, id).execute();
 
 Direct children of a category node.
 
@@ -261,7 +265,8 @@ public class Example {
     String platform = "platform_example"; // String | 
     String id = "id_example"; // String | 
     try {
-      GetTaxonomyCategoryChildrenResponse result = apiInstance.getTaxonomyCategoryChildren(platform, id);
+      GetTaxonomyCategoryChildrenResponse result = apiInstance.getTaxonomyCategoryChildren(platform, id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#getTaxonomyCategoryChildren");
@@ -307,7 +312,7 @@ Name | Type | Description  | Notes
 
 <a name="getTaxonomyRequiredField"></a>
 # **getTaxonomyRequiredField**
-> GetTaxonomyRequiredFieldResponse getTaxonomyRequiredField(platform, categoryId)
+> GetTaxonomyRequiredFieldResponse getTaxonomyRequiredField(platform).categoryId(categoryId).execute();
 
 Normalized field schema the seller needs to fill before crossposting to this platform. Combines master fields (title/description/price/condition) with platform-specific overrides.
 
@@ -334,7 +339,9 @@ public class Example {
     String platform = "platform_example"; // String | 
     String categoryId = "categoryId_example"; // String | Optional — used to inline aspects when present.
     try {
-      GetTaxonomyRequiredFieldResponse result = apiInstance.getTaxonomyRequiredField(platform, categoryId);
+      GetTaxonomyRequiredFieldResponse result = apiInstance.getTaxonomyRequiredField(platform)
+            .categoryId(categoryId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#getTaxonomyRequiredField");
@@ -380,7 +387,7 @@ Name | Type | Description  | Notes
 
 <a name="listCategoryAspects"></a>
 # **listCategoryAspects**
-> ListCategoryAspectsResponse listCategoryAspects(id, valuesLimit)
+> ListCategoryAspectsResponse listCategoryAspects(id).valuesLimit(valuesLimit).execute();
 
 Item specifics for a canonical category: required/optional, known values, per-marketplace names.
 
@@ -409,7 +416,9 @@ public class Example {
     String id = "id_example"; // String | 
     Integer valuesLimit = 50; // Integer | 
     try {
-      ListCategoryAspectsResponse result = apiInstance.listCategoryAspects(id, valuesLimit);
+      ListCategoryAspectsResponse result = apiInstance.listCategoryAspects(id)
+            .valuesLimit(valuesLimit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#listCategoryAspects");
@@ -455,7 +464,7 @@ Name | Type | Description  | Notes
 
 <a name="listCategorySearch"></a>
 # **listCategorySearch**
-> ListCategorySearchResponse listCategorySearch(q, path, limit)
+> ListCategorySearchResponse listCategorySearch().q(q).nodePath(nodePath).limit(limit).execute();
 
 Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId).
 
@@ -482,10 +491,14 @@ public class Example {
 
     TaxonomyApi apiInstance = new TaxonomyApi(defaultClient);
     String q = "q_example"; // String | 
-    String path = "path_example"; // String | 
+    String nodePath = "nodePath_example"; // String | 
     Integer limit = 25; // Integer | 
     try {
-      ListCategorySearchResponse result = apiInstance.listCategorySearch(q, path, limit);
+      ListCategorySearchResponse result = apiInstance.listCategorySearch()
+            .q(q)
+            .nodePath(nodePath)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#listCategorySearch");
@@ -503,7 +516,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **String**|  | [optional]
- **path** | **String**|  | [optional]
+ **nodePath** | **String**|  | [optional]
  **limit** | **Integer**|  | [optional] [default to 25]
 
 ### Return type
@@ -532,7 +545,7 @@ Name | Type | Description  | Notes
 
 <a name="listTaxonomyEbayCharities"></a>
 # **listTaxonomyEbayCharities**
-> ListTaxonomyEbayCharitiesResponse listTaxonomyEbayCharities(q, limit, marketplace)
+> ListTaxonomyEbayCharitiesResponse listTaxonomyEbayCharities().q(q).limit(limit).marketplace(marketplace).execute();
 
 Search eBay for Charity organisations (the charityId an eBay listing donates to).
 
@@ -562,7 +575,11 @@ public class Example {
     Integer limit = 20; // Integer | 
     String marketplace = "EBAY_US"; // String | 
     try {
-      ListTaxonomyEbayCharitiesResponse result = apiInstance.listTaxonomyEbayCharities(q, limit, marketplace);
+      ListTaxonomyEbayCharitiesResponse result = apiInstance.listTaxonomyEbayCharities()
+            .q(q)
+            .limit(limit)
+            .marketplace(marketplace)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#listTaxonomyEbayCharities");
@@ -609,7 +626,7 @@ Name | Type | Description  | Notes
 
 <a name="listTaxonomySuggest"></a>
 # **listTaxonomySuggest**
-> ListTaxonomySuggestResponse listTaxonomySuggest(platform, q)
+> ListTaxonomySuggestResponse listTaxonomySuggest(platform).q(q).execute();
 
 Reverse lookup — suggest categories matching a search phrase: eBay live; Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Vestiaire, OfferUp, Facebook and Curtsy over their harvested trees. Etsy answers an empty list (browse its tree instead).
 
@@ -636,7 +653,9 @@ public class Example {
     String platform = "platform_example"; // String | 
     String q = "q_example"; // String | 
     try {
-      ListTaxonomySuggestResponse result = apiInstance.listTaxonomySuggest(platform, q);
+      ListTaxonomySuggestResponse result = apiInstance.listTaxonomySuggest(platform)
+            .q(q)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxonomyApi#listTaxonomySuggest");

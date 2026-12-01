@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,47 +24,92 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import net.crossly.model.listing.CreateListingBulkUpdateResponseRows;
+import net.crossly.model.listing.CreateListingBulkUpdateResponseSkipped;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateListingBulkUpdateResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateListingBulkUpdateResponse {
-  public static final String SERIALIZED_NAME_SUCCESS = "success";
-  @SerializedName(SERIALIZED_NAME_SUCCESS)
-  private Boolean success;
+  public static final String SERIALIZED_NAME_SKIPPED = "skipped";
+  @SerializedName(SERIALIZED_NAME_SKIPPED)
+  private CreateListingBulkUpdateResponseSkipped skipped;
+
+  public static final String SERIALIZED_NAME_ROWS = "rows";
+  @SerializedName(SERIALIZED_NAME_ROWS)
+  private List<CreateListingBulkUpdateResponseRows> rows = new ArrayList<CreateListingBulkUpdateResponseRows>();
 
   public static final String SERIALIZED_NAME_UPDATED = "updated";
   @SerializedName(SERIALIZED_NAME_UPDATED)
   private BigDecimal updated;
 
-  public static final String SERIALIZED_NAME_BULK_JOB_ID = "bulkJobId";
-  @SerializedName(SERIALIZED_NAME_BULK_JOB_ID)
-  private String bulkJobId;
+  public static final String SERIALIZED_NAME_BULK_JOB_IDS = "bulkJobIds";
+  @SerializedName(SERIALIZED_NAME_BULK_JOB_IDS)
+  private List<String> bulkJobIds = new ArrayList<String>();
+
+  public static final String SERIALIZED_NAME_CHANGE_SET_ID = "changeSetId";
+  @SerializedName(SERIALIZED_NAME_CHANGE_SET_ID)
+  private String changeSetId;
+
+  public static final String SERIALIZED_NAME_SUCCESS = "success";
+  @SerializedName(SERIALIZED_NAME_SUCCESS)
+  private Boolean success;
 
   public CreateListingBulkUpdateResponse() { 
   }
 
-  public CreateListingBulkUpdateResponse success(Boolean success) {
+  public CreateListingBulkUpdateResponse skipped(CreateListingBulkUpdateResponseSkipped skipped) {
     
-    this.success = success;
+    this.skipped = skipped;
     return this;
   }
 
    /**
-   * Get success
-   * @return success
+   * Get skipped
+   * @return skipped
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public CreateListingBulkUpdateResponseSkipped getSkipped() {
+    return skipped;
+  }
+
+
+  public void setSkipped(CreateListingBulkUpdateResponseSkipped skipped) {
+    this.skipped = skipped;
+  }
+
+
+  public CreateListingBulkUpdateResponse rows(List<CreateListingBulkUpdateResponseRows> rows) {
+    
+    this.rows = rows;
+    return this;
+  }
+
+  public CreateListingBulkUpdateResponse addRowsItem(CreateListingBulkUpdateResponseRows rowsItem) {
+    this.rows.add(rowsItem);
+    return this;
+  }
+
+   /**
+   * Get rows
+   * @return rows
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public Boolean getSuccess() {
-    return success;
+  public List<CreateListingBulkUpdateResponseRows> getRows() {
+    return rows;
   }
 
 
-  public void setSuccess(Boolean success) {
-    this.success = success;
+  public void setRows(List<CreateListingBulkUpdateResponseRows> rows) {
+    this.rows = rows;
   }
 
 
@@ -91,26 +136,77 @@ public class CreateListingBulkUpdateResponse {
   }
 
 
-  public CreateListingBulkUpdateResponse bulkJobId(String bulkJobId) {
+  public CreateListingBulkUpdateResponse bulkJobIds(List<String> bulkJobIds) {
     
-    this.bulkJobId = bulkJobId;
+    this.bulkJobIds = bulkJobIds;
+    return this;
+  }
+
+  public CreateListingBulkUpdateResponse addBulkJobIdsItem(String bulkJobIdsItem) {
+    this.bulkJobIds.add(bulkJobIdsItem);
     return this;
   }
 
    /**
-   * Get bulkJobId
-   * @return bulkJobId
+   * One coordinator job per group of rows sharing the same ops (the job each row&#39;s marketplace push runs in).
+   * @return bulkJobIds
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "One coordinator job per group of rows sharing the same ops (the job each row's marketplace push runs in).")
+
+  public List<String> getBulkJobIds() {
+    return bulkJobIds;
+  }
+
+
+  public void setBulkJobIds(List<String> bulkJobIds) {
+    this.bulkJobIds = bulkJobIds;
+  }
+
+
+  public CreateListingBulkUpdateResponse changeSetId(String changeSetId) {
+    
+    this.changeSetId = changeSetId;
+    return this;
+  }
+
+   /**
+   * The whole save&#39;s change set (one Undo), or null when none was recorded.
+   * @return changeSetId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The whole save's change set (one Undo), or null when none was recorded.")
+
+  public String getChangeSetId() {
+    return changeSetId;
+  }
+
+
+  public void setChangeSetId(String changeSetId) {
+    this.changeSetId = changeSetId;
+  }
+
+
+  public CreateListingBulkUpdateResponse success(Boolean success) {
+    
+    this.success = success;
+    return this;
+  }
+
+   /**
+   * Get success
+   * @return success
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getBulkJobId() {
-    return bulkJobId;
+  public Boolean getSuccess() {
+    return success;
   }
 
 
-  public void setBulkJobId(String bulkJobId) {
-    this.bulkJobId = bulkJobId;
+  public void setSuccess(Boolean success) {
+    this.success = success;
   }
 
 
@@ -123,23 +219,40 @@ public class CreateListingBulkUpdateResponse {
       return false;
     }
     CreateListingBulkUpdateResponse createListingBulkUpdateResponse = (CreateListingBulkUpdateResponse) o;
-    return Objects.equals(this.success, createListingBulkUpdateResponse.success) &&
+    return Objects.equals(this.skipped, createListingBulkUpdateResponse.skipped) &&
+        Objects.equals(this.rows, createListingBulkUpdateResponse.rows) &&
         Objects.equals(this.updated, createListingBulkUpdateResponse.updated) &&
-        Objects.equals(this.bulkJobId, createListingBulkUpdateResponse.bulkJobId);
+        Objects.equals(this.bulkJobIds, createListingBulkUpdateResponse.bulkJobIds) &&
+        Objects.equals(this.changeSetId, createListingBulkUpdateResponse.changeSetId) &&
+        Objects.equals(this.success, createListingBulkUpdateResponse.success);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(success, updated, bulkJobId);
+    return Objects.hash(skipped, rows, updated, bulkJobIds, changeSetId, success);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateListingBulkUpdateResponse {\n");
-    sb.append("    success: ").append(toIndentedString(success)).append("\n");
+    sb.append("    skipped: ").append(toIndentedString(skipped)).append("\n");
+    sb.append("    rows: ").append(toIndentedString(rows)).append("\n");
     sb.append("    updated: ").append(toIndentedString(updated)).append("\n");
-    sb.append("    bulkJobId: ").append(toIndentedString(bulkJobId)).append("\n");
+    sb.append("    bulkJobIds: ").append(toIndentedString(bulkJobIds)).append("\n");
+    sb.append("    changeSetId: ").append(toIndentedString(changeSetId)).append("\n");
+    sb.append("    success: ").append(toIndentedString(success)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,41 +27,18 @@ import java.io.IOException;
 /**
  * CreateWorldGamePackageCheckResponseDataFits
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWorldGamePackageCheckResponseDataFits {
-  public static final String SERIALIZED_NAME_PHONE = "phone";
-  @SerializedName(SERIALIZED_NAME_PHONE)
-  private Boolean phone;
-
   public static final String SERIALIZED_NAME_DESKTOP = "desktop";
   @SerializedName(SERIALIZED_NAME_DESKTOP)
   private Boolean desktop;
 
+  public static final String SERIALIZED_NAME_PHONE = "phone";
+  @SerializedName(SERIALIZED_NAME_PHONE)
+  private Boolean phone;
+
   public CreateWorldGamePackageCheckResponseDataFits() { 
   }
-
-  public CreateWorldGamePackageCheckResponseDataFits phone(Boolean phone) {
-    
-    this.phone = phone;
-    return this;
-  }
-
-   /**
-   * Get phone
-   * @return phone
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getPhone() {
-    return phone;
-  }
-
-
-  public void setPhone(Boolean phone) {
-    this.phone = phone;
-  }
-
 
   public CreateWorldGamePackageCheckResponseDataFits desktop(Boolean desktop) {
     
@@ -86,6 +63,29 @@ public class CreateWorldGamePackageCheckResponseDataFits {
   }
 
 
+  public CreateWorldGamePackageCheckResponseDataFits phone(Boolean phone) {
+    
+    this.phone = phone;
+    return this;
+  }
+
+   /**
+   * Get phone
+   * @return phone
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getPhone() {
+    return phone;
+  }
+
+
+  public void setPhone(Boolean phone) {
+    this.phone = phone;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -95,21 +95,21 @@ public class CreateWorldGamePackageCheckResponseDataFits {
       return false;
     }
     CreateWorldGamePackageCheckResponseDataFits createWorldGamePackageCheckResponseDataFits = (CreateWorldGamePackageCheckResponseDataFits) o;
-    return Objects.equals(this.phone, createWorldGamePackageCheckResponseDataFits.phone) &&
-        Objects.equals(this.desktop, createWorldGamePackageCheckResponseDataFits.desktop);
+    return Objects.equals(this.desktop, createWorldGamePackageCheckResponseDataFits.desktop) &&
+        Objects.equals(this.phone, createWorldGamePackageCheckResponseDataFits.phone);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(phone, desktop);
+    return Objects.hash(desktop, phone);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateWorldGamePackageCheckResponseDataFits {\n");
-    sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
     sb.append("    desktop: ").append(toIndentedString(desktop)).append("\n");
+    sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
     sb.append("}");
     return sb.toString();
   }

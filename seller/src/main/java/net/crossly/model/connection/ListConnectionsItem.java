@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,8 +29,12 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListConnectionsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListConnectionsItem {
+  public static final String SERIALIZED_NAME_ATTACHED_TO_STORE = "attachedToStore";
+  @SerializedName(SERIALIZED_NAME_ATTACHED_TO_STORE)
+  private Boolean attachedToStore;
+
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
@@ -61,6 +65,29 @@ public class ListConnectionsItem {
 
   public ListConnectionsItem() { 
   }
+
+  public ListConnectionsItem attachedToStore(Boolean attachedToStore) {
+    
+    this.attachedToStore = attachedToStore;
+    return this;
+  }
+
+   /**
+   * Get attachedToStore
+   * @return attachedToStore
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public Boolean getAttachedToStore() {
+    return attachedToStore;
+  }
+
+
+  public void setAttachedToStore(Boolean attachedToStore) {
+    this.attachedToStore = attachedToStore;
+  }
+
 
   public ListConnectionsItem id(String id) {
     
@@ -232,7 +259,8 @@ public class ListConnectionsItem {
       return false;
     }
     ListConnectionsItem listConnectionsItem = (ListConnectionsItem) o;
-    return Objects.equals(this.id, listConnectionsItem.id) &&
+    return Objects.equals(this.attachedToStore, listConnectionsItem.attachedToStore) &&
+        Objects.equals(this.id, listConnectionsItem.id) &&
         Objects.equals(this.platform, listConnectionsItem.platform) &&
         Objects.equals(this.isActive, listConnectionsItem.isActive) &&
         Objects.equals(this.shopUrl, listConnectionsItem.shopUrl) &&
@@ -247,7 +275,7 @@ public class ListConnectionsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, platform, isActive, shopUrl, lastSeenActive, tokenExpiresAt, createdAt);
+    return Objects.hash(attachedToStore, id, platform, isActive, shopUrl, lastSeenActive, tokenExpiresAt, createdAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -261,6 +289,7 @@ public class ListConnectionsItem {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListConnectionsItem {\n");
+    sb.append("    attachedToStore: ").append(toIndentedString(attachedToStore)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    isActive: ").append(toIndentedString(isActive)).append("\n");

@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 <a name="getNeighbourhood"></a>
 # **getNeighbourhood**
-> GetNeighbourhoodResponse getNeighbourhood(slug)
+> GetNeighbourhoodResponse getNeighbourhood(slug).execute();
 
 One neighbourhood street by slug.
 
@@ -36,7 +36,8 @@ public class Example {
     NeighbourhoodsApi apiInstance = new NeighbourhoodsApi(defaultClient);
     String slug = "sneaker-row"; // String | 
     try {
-      GetNeighbourhoodResponse result = apiInstance.getNeighbourhood(slug);
+      GetNeighbourhoodResponse result = apiInstance.getNeighbourhood(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NeighbourhoodsApi#getNeighbourhood");
@@ -81,7 +82,7 @@ Name | Type | Description  | Notes
 
 <a name="listNeighbourhoods"></a>
 # **listNeighbourhoods**
-> ListNeighbourhoodsResponse listNeighbourhoods()
+> ListNeighbourhoodsResponse listNeighbourhoods().execute();
 
 Every neighbourhood street (Sneaker Row, Card District, Vintage Alley, Vinyl Lane): open or \&quot;opening soon\&quot; (6 shops + open stalls, or a live street event), shops, stalls today, the next street event and its /c/&lt;slug&gt; URL.
 
@@ -106,7 +107,8 @@ public class Example {
 
     NeighbourhoodsApi apiInstance = new NeighbourhoodsApi(defaultClient);
     try {
-      ListNeighbourhoodsResponse result = apiInstance.listNeighbourhoods();
+      ListNeighbourhoodsResponse result = apiInstance.listNeighbourhoods()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NeighbourhoodsApi#listNeighbourhoods");

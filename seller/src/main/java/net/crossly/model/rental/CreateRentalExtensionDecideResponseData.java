@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateRentalExtensionDecideResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateRentalExtensionDecideResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -47,6 +47,10 @@ public class CreateRentalExtensionDecideResponseData {
   public static final String SERIALIZED_NAME_CENTS = "cents";
   @SerializedName(SERIALIZED_NAME_CENTS)
   private BigDecimal cents;
+
+  public static final String SERIALIZED_NAME_FREE_DAYS = "freeDays";
+  @SerializedName(SERIALIZED_NAME_FREE_DAYS)
+  private BigDecimal freeDays;
 
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -159,6 +163,29 @@ public class CreateRentalExtensionDecideResponseData {
   }
 
 
+  public CreateRentalExtensionDecideResponseData freeDays(BigDecimal freeDays) {
+    
+    this.freeDays = freeDays;
+    return this;
+  }
+
+   /**
+   * Days of it a loyalty perk gave free (rental_free_extension; &#x60;cents&#x60; is for the rest). Migration 1521.
+   * @return freeDays
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521.")
+
+  public BigDecimal getFreeDays() {
+    return freeDays;
+  }
+
+
+  public void setFreeDays(BigDecimal freeDays) {
+    this.freeDays = freeDays;
+  }
+
+
   public CreateRentalExtensionDecideResponseData status(String status) {
     
     this.status = status;
@@ -264,6 +291,7 @@ public class CreateRentalExtensionDecideResponseData {
         Objects.equals(this.rentalId, createRentalExtensionDecideResponseData.rentalId) &&
         Objects.equals(this.days, createRentalExtensionDecideResponseData.days) &&
         Objects.equals(this.cents, createRentalExtensionDecideResponseData.cents) &&
+        Objects.equals(this.freeDays, createRentalExtensionDecideResponseData.freeDays) &&
         Objects.equals(this.status, createRentalExtensionDecideResponseData.status) &&
         Objects.equals(this.stripePaymentIntentId, createRentalExtensionDecideResponseData.stripePaymentIntentId) &&
         Objects.equals(this.createdAt, createRentalExtensionDecideResponseData.createdAt) &&
@@ -276,7 +304,7 @@ public class CreateRentalExtensionDecideResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, rentalId, days, cents, status, stripePaymentIntentId, createdAt, decidedAt);
+    return Objects.hash(id, rentalId, days, cents, freeDays, status, stripePaymentIntentId, createdAt, decidedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -294,6 +322,7 @@ public class CreateRentalExtensionDecideResponseData {
     sb.append("    rentalId: ").append(toIndentedString(rentalId)).append("\n");
     sb.append("    days: ").append(toIndentedString(days)).append("\n");
     sb.append("    cents: ").append(toIndentedString(cents)).append("\n");
+    sb.append("    freeDays: ").append(toIndentedString(freeDays)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    stripePaymentIntentId: ").append(toIndentedString(stripePaymentIntentId)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");

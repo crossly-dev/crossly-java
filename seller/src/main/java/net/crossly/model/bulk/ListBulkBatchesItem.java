@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListBulkBatchesItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListBulkBatchesItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -57,6 +57,10 @@ public class ListBulkBatchesItem {
   public static final String SERIALIZED_NAME_LAST_ERROR = "lastError";
   @SerializedName(SERIALIZED_NAME_LAST_ERROR)
   private String lastError;
+
+  public static final String SERIALIZED_NAME_STAGE = "stage";
+  @SerializedName(SERIALIZED_NAME_STAGE)
+  private String stage;
 
   public static final String SERIALIZED_NAME_STARTED_AT = "startedAt";
   @SerializedName(SERIALIZED_NAME_STARTED_AT)
@@ -93,10 +97,6 @@ public class ListBulkBatchesItem {
   public static final String SERIALIZED_NAME_IDENTIFY_ROUTE = "identifyRoute";
   @SerializedName(SERIALIZED_NAME_IDENTIFY_ROUTE)
   private String identifyRoute;
-
-  public static final String SERIALIZED_NAME_STAGE = "stage";
-  @SerializedName(SERIALIZED_NAME_STAGE)
-  private String stage;
 
   public static final String SERIALIZED_NAME_DESTINATIONS = "destinations";
   @SerializedName(SERIALIZED_NAME_DESTINATIONS)
@@ -244,6 +244,29 @@ public class ListBulkBatchesItem {
 
   public void setLastError(String lastError) {
     this.lastError = lastError;
+  }
+
+
+  public ListBulkBatchesItem stage(String stage) {
+    
+    this.stage = stage;
+    return this;
+  }
+
+   /**
+   * Get stage
+   * @return stage
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getStage() {
+    return stage;
+  }
+
+
+  public void setStage(String stage) {
+    this.stage = stage;
   }
 
 
@@ -454,29 +477,6 @@ public class ListBulkBatchesItem {
   }
 
 
-  public ListBulkBatchesItem stage(String stage) {
-    
-    this.stage = stage;
-    return this;
-  }
-
-   /**
-   * Get stage
-   * @return stage
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getStage() {
-    return stage;
-  }
-
-
-  public void setStage(String stage) {
-    this.stage = stage;
-  }
-
-
   public ListBulkBatchesItem destinations(List<String> destinations) {
     
     this.destinations = destinations;
@@ -543,6 +543,7 @@ public class ListBulkBatchesItem {
         Objects.equals(this.userId, listBulkBatchesItem.userId) &&
         Objects.equals(this.status, listBulkBatchesItem.status) &&
         Objects.equals(this.lastError, listBulkBatchesItem.lastError) &&
+        Objects.equals(this.stage, listBulkBatchesItem.stage) &&
         Objects.equals(this.startedAt, listBulkBatchesItem.startedAt) &&
         Objects.equals(this.finishedAt, listBulkBatchesItem.finishedAt) &&
         Objects.equals(this.totalItems, listBulkBatchesItem.totalItems) &&
@@ -552,7 +553,6 @@ public class ListBulkBatchesItem {
         Objects.equals(this.vertical, listBulkBatchesItem.vertical) &&
         Objects.equals(this.preset, listBulkBatchesItem.preset) &&
         Objects.equals(this.identifyRoute, listBulkBatchesItem.identifyRoute) &&
-        Objects.equals(this.stage, listBulkBatchesItem.stage) &&
         Objects.equals(this.destinations, listBulkBatchesItem.destinations) &&
         Objects.equals(this.resolvedItems, listBulkBatchesItem.resolvedItems);
   }
@@ -563,7 +563,7 @@ public class ListBulkBatchesItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, mode, createdAt, userId, status, lastError, startedAt, finishedAt, totalItems, failedItems, backSourceImageUrl, backFlipAxis, vertical, preset, identifyRoute, stage, destinations, resolvedItems);
+    return Objects.hash(id, mode, createdAt, userId, status, lastError, stage, startedAt, finishedAt, totalItems, failedItems, backSourceImageUrl, backFlipAxis, vertical, preset, identifyRoute, destinations, resolvedItems);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -583,6 +583,7 @@ public class ListBulkBatchesItem {
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    lastError: ").append(toIndentedString(lastError)).append("\n");
+    sb.append("    stage: ").append(toIndentedString(stage)).append("\n");
     sb.append("    startedAt: ").append(toIndentedString(startedAt)).append("\n");
     sb.append("    finishedAt: ").append(toIndentedString(finishedAt)).append("\n");
     sb.append("    totalItems: ").append(toIndentedString(totalItems)).append("\n");
@@ -592,7 +593,6 @@ public class ListBulkBatchesItem {
     sb.append("    vertical: ").append(toIndentedString(vertical)).append("\n");
     sb.append("    preset: ").append(toIndentedString(preset)).append("\n");
     sb.append("    identifyRoute: ").append(toIndentedString(identifyRoute)).append("\n");
-    sb.append("    stage: ").append(toIndentedString(stage)).append("\n");
     sb.append("    destinations: ").append(toIndentedString(destinations)).append("\n");
     sb.append("    resolvedItems: ").append(toIndentedString(resolvedItems)).append("\n");
     sb.append("}");

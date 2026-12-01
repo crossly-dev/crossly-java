@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import java.math.BigDecimal;
 /**
  * GetVaultMarketTaxOptionResponseDisposals
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetVaultMarketTaxOptionResponseDisposals {
   public static final String SERIALIZED_NAME_SYMBOL = "symbol";
   @SerializedName(SERIALIZED_NAME_SYMBOL)
@@ -152,10 +152,6 @@ public class GetVaultMarketTaxOptionResponseDisposals {
   @SerializedName(SERIALIZED_NAME_HOW)
   private HowEnum how;
 
-  public static final String SERIALIZED_NAME_GAIN_CENTS = "gainCents";
-  @SerializedName(SERIALIZED_NAME_GAIN_CENTS)
-  private BigDecimal gainCents;
-
   /**
    * Gets or Sets term
    */
@@ -206,6 +202,10 @@ public class GetVaultMarketTaxOptionResponseDisposals {
   public static final String SERIALIZED_NAME_TERM = "term";
   @SerializedName(SERIALIZED_NAME_TERM)
   private TermEnum term;
+
+  public static final String SERIALIZED_NAME_GAIN_CENTS = "gainCents";
+  @SerializedName(SERIALIZED_NAME_GAIN_CENTS)
+  private BigDecimal gainCents;
 
   public static final String SERIALIZED_NAME_SECTION1256 = "section1256";
   @SerializedName(SERIALIZED_NAME_SECTION1256)
@@ -383,29 +383,6 @@ public class GetVaultMarketTaxOptionResponseDisposals {
   }
 
 
-  public GetVaultMarketTaxOptionResponseDisposals gainCents(BigDecimal gainCents) {
-    
-    this.gainCents = gainCents;
-    return this;
-  }
-
-   /**
-   * Get gainCents
-   * @return gainCents
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal getGainCents() {
-    return gainCents;
-  }
-
-
-  public void setGainCents(BigDecimal gainCents) {
-    this.gainCents = gainCents;
-  }
-
-
   public GetVaultMarketTaxOptionResponseDisposals term(TermEnum term) {
     
     this.term = term;
@@ -426,6 +403,29 @@ public class GetVaultMarketTaxOptionResponseDisposals {
 
   public void setTerm(TermEnum term) {
     this.term = term;
+  }
+
+
+  public GetVaultMarketTaxOptionResponseDisposals gainCents(BigDecimal gainCents) {
+    
+    this.gainCents = gainCents;
+    return this;
+  }
+
+   /**
+   * Get gainCents
+   * @return gainCents
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getGainCents() {
+    return gainCents;
+  }
+
+
+  public void setGainCents(BigDecimal gainCents) {
+    this.gainCents = gainCents;
   }
 
 
@@ -514,8 +514,8 @@ public class GetVaultMarketTaxOptionResponseDisposals {
         Objects.equals(this.contractId, getVaultMarketTaxOptionResponseDisposals.contractId) &&
         Objects.equals(this.proceedsCents, getVaultMarketTaxOptionResponseDisposals.proceedsCents) &&
         Objects.equals(this.how, getVaultMarketTaxOptionResponseDisposals.how) &&
-        Objects.equals(this.gainCents, getVaultMarketTaxOptionResponseDisposals.gainCents) &&
         Objects.equals(this.term, getVaultMarketTaxOptionResponseDisposals.term) &&
+        Objects.equals(this.gainCents, getVaultMarketTaxOptionResponseDisposals.gainCents) &&
         Objects.equals(this.section1256, getVaultMarketTaxOptionResponseDisposals.section1256) &&
         Objects.equals(this.openedAt, getVaultMarketTaxOptionResponseDisposals.openedAt) &&
         Objects.equals(this.closedAt, getVaultMarketTaxOptionResponseDisposals.closedAt);
@@ -523,7 +523,7 @@ public class GetVaultMarketTaxOptionResponseDisposals {
 
   @Override
   public int hashCode() {
-    return Objects.hash(symbol, costCents, position, qtyMilli, contractId, proceedsCents, how, gainCents, term, section1256, openedAt, closedAt);
+    return Objects.hash(symbol, costCents, position, qtyMilli, contractId, proceedsCents, how, term, gainCents, section1256, openedAt, closedAt);
   }
 
   @Override
@@ -537,8 +537,8 @@ public class GetVaultMarketTaxOptionResponseDisposals {
     sb.append("    contractId: ").append(toIndentedString(contractId)).append("\n");
     sb.append("    proceedsCents: ").append(toIndentedString(proceedsCents)).append("\n");
     sb.append("    how: ").append(toIndentedString(how)).append("\n");
-    sb.append("    gainCents: ").append(toIndentedString(gainCents)).append("\n");
     sb.append("    term: ").append(toIndentedString(term)).append("\n");
+    sb.append("    gainCents: ").append(toIndentedString(gainCents)).append("\n");
     sb.append("    section1256: ").append(toIndentedString(section1256)).append("\n");
     sb.append("    openedAt: ").append(toIndentedString(openedAt)).append("\n");
     sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");

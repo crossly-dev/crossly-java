@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,13 +27,16 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.world.CreateWorldExperienceBadgeRequest;
 import net.crossly.model.world.CreateWorldExperienceBadgeResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.world.GetWorldBadgeMineResponse;
 import net.crossly.model.world.GetWorldExperienceBadgeResponse;
 import net.crossly.model.world.GetWorldGameBadgeResponse;
 import net.crossly.model.world.GetWorldPlayerBadgeResponse;
+import net.crossly.model.world.UpdateWorldBadgeProfileRequest;
 import net.crossly.model.world.UpdateWorldBadgeProfileResponse;
+import net.crossly.model.world.UpdateWorldExperienceBadgeRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -78,25 +81,7 @@ public class WorldsBadgesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createWorldExperienceBadge
-     * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceBadgeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceBadgeCall(String experienceId, CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -111,7 +96,7 @@ public class WorldsBadgesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperienceBadgeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/badges"
@@ -132,7 +117,7 @@ public class WorldsBadgesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -144,7 +129,7 @@ public class WorldsBadgesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperienceBadgeValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceBadgeValidateBeforeCall(String experienceId, CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -152,89 +137,133 @@ public class WorldsBadgesApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperienceBadgeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceBadgeCall(experienceId, createWorldExperienceBadgeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
-     * 
-     * @param experienceId  (required)
-     * @return CreateWorldExperienceBadgeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldExperienceBadgeResponse createWorldExperienceBadge(String experienceId) throws ApiException {
-        ApiResponse<CreateWorldExperienceBadgeResponse> localVarResp = createWorldExperienceBadgeWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;CreateWorldExperienceBadgeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldExperienceBadgeResponse> createWorldExperienceBadgeWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperienceBadgeValidateBeforeCall(experienceId, null);
+    private ApiResponse<CreateWorldExperienceBadgeResponse> createWorldExperienceBadgeWithHttpInfo(String experienceId, CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperienceBadgeValidateBeforeCall(experienceId, createWorldExperienceBadgeRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceBadgeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceBadgeAsync(String experienceId, final ApiCallback<CreateWorldExperienceBadgeResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceBadgeAsync(String experienceId, CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest, final ApiCallback<CreateWorldExperienceBadgeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperienceBadgeValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceBadgeValidateBeforeCall(experienceId, createWorldExperienceBadgeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceBadgeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceBadgeRequest {
+        private final String experienceId;
+        private CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest;
+
+        private APIcreateWorldExperienceBadgeRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set createWorldExperienceBadgeRequest
+         * @param createWorldExperienceBadgeRequest  (optional)
+         * @return APIcreateWorldExperienceBadgeRequest
+         */
+        public APIcreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest(CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest) {
+            this.createWorldExperienceBadgeRequest = createWorldExperienceBadgeRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperienceBadge
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceBadgeCall(experienceId, createWorldExperienceBadgeRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceBadge request
+         * @return CreateWorldExperienceBadgeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldExperienceBadgeResponse execute() throws ApiException {
+            ApiResponse<CreateWorldExperienceBadgeResponse> localVarResp = createWorldExperienceBadgeWithHttpInfo(experienceId, createWorldExperienceBadgeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceBadge request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldExperienceBadgeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldExperienceBadgeResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceBadgeWithHttpInfo(experienceId, createWorldExperienceBadgeRequest);
+        }
+
+        /**
+         * Execute createWorldExperienceBadge request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldExperienceBadgeResponse> _callback) throws ApiException {
+            return createWorldExperienceBadgeAsync(experienceId, createWorldExperienceBadgeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldBadgeMine
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
+     * 
+     * @param experienceId  (required)
+     * @return APIcreateWorldExperienceBadgeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -247,7 +276,10 @@ public class WorldsBadgesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldBadgeMineCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceBadgeRequest createWorldExperienceBadge(String experienceId) {
+        return new APIcreateWorldExperienceBadgeRequest(experienceId);
+    }
+    private okhttp3.Call getWorldBadgeMineCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -302,82 +334,114 @@ public class WorldsBadgesApi {
 
     }
 
-    /**
-     * Every game badge you hold, newest first, and whether your person page shows them.
-     * 
-     * @return GetWorldBadgeMineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldBadgeMineResponse getWorldBadgeMine() throws ApiException {
-        ApiResponse<GetWorldBadgeMineResponse> localVarResp = getWorldBadgeMineWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every game badge you hold, newest first, and whether your person page shows them.
-     * 
-     * @return ApiResponse&lt;GetWorldBadgeMineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldBadgeMineResponse> getWorldBadgeMineWithHttpInfo() throws ApiException {
+    private ApiResponse<GetWorldBadgeMineResponse> getWorldBadgeMineWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getWorldBadgeMineValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetWorldBadgeMineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every game badge you hold, newest first, and whether your person page shows them. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldBadgeMineAsync(final ApiCallback<GetWorldBadgeMineResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldBadgeMineAsync(final ApiCallback<GetWorldBadgeMineResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldBadgeMineValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetWorldBadgeMineResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldBadgeMineRequest {
+
+        private APIgetWorldBadgeMineRequest() {
+        }
+
+        /**
+         * Build call for getWorldBadgeMine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldBadgeMineCall(_callback);
+        }
+
+        /**
+         * Execute getWorldBadgeMine request
+         * @return GetWorldBadgeMineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldBadgeMineResponse execute() throws ApiException {
+            ApiResponse<GetWorldBadgeMineResponse> localVarResp = getWorldBadgeMineWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldBadgeMine request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldBadgeMineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldBadgeMineResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldBadgeMineWithHttpInfo();
+        }
+
+        /**
+         * Execute getWorldBadgeMine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldBadgeMineResponse> _callback) throws ApiException {
+            return getWorldBadgeMineAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getWorldExperienceBadge
-     * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every game badge you hold, newest first, and whether your person page shows them.
+     * 
+     * @return APIgetWorldBadgeMineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -390,7 +454,10 @@ public class WorldsBadgesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldExperienceBadgeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldBadgeMineRequest getWorldBadgeMine() {
+        return new APIgetWorldBadgeMineRequest();
+    }
+    private okhttp3.Call getWorldExperienceBadgeCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -451,85 +518,117 @@ public class WorldsBadgesApi {
 
     }
 
-    /**
-     * A game&#39;s badges, oldest first: name, description, icon and its review state, on/off, how many players hold each; plus the player count (the rarity denominator) and the limits. Scripts award them with BadgeService.AwardBadge(player, badgeId).
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceBadgeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceBadgeResponse getWorldExperienceBadge(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceBadgeResponse> localVarResp = getWorldExperienceBadgeWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A game&#39;s badges, oldest first: name, description, icon and its review state, on/off, how many players hold each; plus the player count (the rarity denominator) and the limits. Scripts award them with BadgeService.AwardBadge(player, badgeId).
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceBadgeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceBadgeResponse> getWorldExperienceBadgeWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<GetWorldExperienceBadgeResponse> getWorldExperienceBadgeWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = getWorldExperienceBadgeValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceBadgeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A game&#39;s badges, oldest first: name, description, icon and its review state, on/off, how many players hold each; plus the player count (the rarity denominator) and the limits. Scripts award them with BadgeService.AwardBadge(player, badgeId). (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceBadgeAsync(String experienceId, final ApiCallback<GetWorldExperienceBadgeResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceBadgeAsync(String experienceId, final ApiCallback<GetWorldExperienceBadgeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldExperienceBadgeValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceBadgeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceBadgeRequest {
+        private final String experienceId;
+
+        private APIgetWorldExperienceBadgeRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for getWorldExperienceBadge
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceBadgeCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceBadge request
+         * @return GetWorldExperienceBadgeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceBadgeResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceBadgeResponse> localVarResp = getWorldExperienceBadgeWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceBadge request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceBadgeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceBadgeResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceBadgeWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute getWorldExperienceBadge request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceBadgeResponse> _callback) throws ApiException {
+            return getWorldExperienceBadgeAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldGameBadge
-     * @param game  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A game&#39;s badges, oldest first: name, description, icon and its review state, on/off, how many players hold each; plus the player count (the rarity denominator) and the limits. Scripts award them with BadgeService.AwardBadge(player, badgeId).
+     * 
+     * @param experienceId  (required)
+     * @return APIgetWorldExperienceBadgeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -542,7 +641,10 @@ public class WorldsBadgesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldGameBadgeCall(String game, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceBadgeRequest getWorldExperienceBadge(String experienceId) {
+        return new APIgetWorldExperienceBadgeRequest(experienceId);
+    }
+    private okhttp3.Call getWorldGameBadgeCall(String game, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -603,85 +705,117 @@ public class WorldsBadgesApi {
 
     }
 
-    /**
-     * A Crossly Carnival game&#39;s badges as players see them: name, description, approved icon, how many hold it, rarity (% of the game&#39;s players) and, for you, when you earned it. :game is a Worlds experience id or key.
-     * 
-     * @param game  (required)
-     * @return GetWorldGameBadgeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldGameBadgeResponse getWorldGameBadge(String game) throws ApiException {
-        ApiResponse<GetWorldGameBadgeResponse> localVarResp = getWorldGameBadgeWithHttpInfo(game);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A Crossly Carnival game&#39;s badges as players see them: name, description, approved icon, how many hold it, rarity (% of the game&#39;s players) and, for you, when you earned it. :game is a Worlds experience id or key.
-     * 
-     * @param game  (required)
-     * @return ApiResponse&lt;GetWorldGameBadgeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldGameBadgeResponse> getWorldGameBadgeWithHttpInfo(String game) throws ApiException {
+    private ApiResponse<GetWorldGameBadgeResponse> getWorldGameBadgeWithHttpInfo(String game) throws ApiException {
         okhttp3.Call localVarCall = getWorldGameBadgeValidateBeforeCall(game, null);
         Type localVarReturnType = new TypeToken<GetWorldGameBadgeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A Crossly Carnival game&#39;s badges as players see them: name, description, approved icon, how many hold it, rarity (% of the game&#39;s players) and, for you, when you earned it. :game is a Worlds experience id or key. (asynchronously)
-     * 
-     * @param game  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldGameBadgeAsync(String game, final ApiCallback<GetWorldGameBadgeResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldGameBadgeAsync(String game, final ApiCallback<GetWorldGameBadgeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldGameBadgeValidateBeforeCall(game, _callback);
         Type localVarReturnType = new TypeToken<GetWorldGameBadgeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldGameBadgeRequest {
+        private final String game;
+
+        private APIgetWorldGameBadgeRequest(String game) {
+            this.game = game;
+        }
+
+        /**
+         * Build call for getWorldGameBadge
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldGameBadgeCall(game, _callback);
+        }
+
+        /**
+         * Execute getWorldGameBadge request
+         * @return GetWorldGameBadgeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldGameBadgeResponse execute() throws ApiException {
+            ApiResponse<GetWorldGameBadgeResponse> localVarResp = getWorldGameBadgeWithHttpInfo(game);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldGameBadge request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldGameBadgeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldGameBadgeResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldGameBadgeWithHttpInfo(game);
+        }
+
+        /**
+         * Execute getWorldGameBadge request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldGameBadgeResponse> _callback) throws ApiException {
+            return getWorldGameBadgeAsync(game, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldPlayerBadge
-     * @param username  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A Crossly Carnival game&#39;s badges as players see them: name, description, approved icon, how many hold it, rarity (% of the game&#39;s players) and, for you, when you earned it. :game is a Worlds experience id or key.
+     * 
+     * @param game  (required)
+     * @return APIgetWorldGameBadgeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -694,7 +828,10 @@ public class WorldsBadgesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldPlayerBadgeCall(String username, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldGameBadgeRequest getWorldGameBadge(String game) {
+        return new APIgetWorldGameBadgeRequest(game);
+    }
+    private okhttp3.Call getWorldPlayerBadgeCall(String username, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -755,84 +892,117 @@ public class WorldsBadgesApi {
 
     }
 
-    /**
-     * The game badges a person shows on their person page (only when they switched it on; Mature and non-public games never appear).
-     * 
-     * @param username  (required)
-     * @return GetWorldPlayerBadgeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldPlayerBadgeResponse getWorldPlayerBadge(String username) throws ApiException {
-        ApiResponse<GetWorldPlayerBadgeResponse> localVarResp = getWorldPlayerBadgeWithHttpInfo(username);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The game badges a person shows on their person page (only when they switched it on; Mature and non-public games never appear).
-     * 
-     * @param username  (required)
-     * @return ApiResponse&lt;GetWorldPlayerBadgeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldPlayerBadgeResponse> getWorldPlayerBadgeWithHttpInfo(String username) throws ApiException {
+    private ApiResponse<GetWorldPlayerBadgeResponse> getWorldPlayerBadgeWithHttpInfo(String username) throws ApiException {
         okhttp3.Call localVarCall = getWorldPlayerBadgeValidateBeforeCall(username, null);
         Type localVarReturnType = new TypeToken<GetWorldPlayerBadgeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The game badges a person shows on their person page (only when they switched it on; Mature and non-public games never appear). (asynchronously)
-     * 
-     * @param username  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldPlayerBadgeAsync(String username, final ApiCallback<GetWorldPlayerBadgeResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldPlayerBadgeAsync(String username, final ApiCallback<GetWorldPlayerBadgeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldPlayerBadgeValidateBeforeCall(username, _callback);
         Type localVarReturnType = new TypeToken<GetWorldPlayerBadgeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldPlayerBadgeRequest {
+        private final String username;
+
+        private APIgetWorldPlayerBadgeRequest(String username) {
+            this.username = username;
+        }
+
+        /**
+         * Build call for getWorldPlayerBadge
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldPlayerBadgeCall(username, _callback);
+        }
+
+        /**
+         * Execute getWorldPlayerBadge request
+         * @return GetWorldPlayerBadgeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldPlayerBadgeResponse execute() throws ApiException {
+            ApiResponse<GetWorldPlayerBadgeResponse> localVarResp = getWorldPlayerBadgeWithHttpInfo(username);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldPlayerBadge request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldPlayerBadgeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldPlayerBadgeResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldPlayerBadgeWithHttpInfo(username);
+        }
+
+        /**
+         * Execute getWorldPlayerBadge request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldPlayerBadgeResponse> _callback) throws ApiException {
+            return getWorldPlayerBadgeAsync(username, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldBadgeProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The game badges a person shows on their person page (only when they switched it on; Mature and non-public games never appear).
+     * 
+     * @param username  (required)
+     * @return APIgetWorldPlayerBadgeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -845,7 +1015,10 @@ public class WorldsBadgesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldBadgeProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIgetWorldPlayerBadgeRequest getWorldPlayerBadge(String username) {
+        return new APIgetWorldPlayerBadgeRequest(username);
+    }
+    private okhttp3.Call updateWorldBadgeProfileCall(UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -860,7 +1033,7 @@ public class WorldsBadgesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldBadgeProfileRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/badges/profile";
@@ -880,7 +1053,7 @@ public class WorldsBadgesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -892,91 +1065,133 @@ public class WorldsBadgesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldBadgeProfileValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldBadgeProfileValidateBeforeCall(UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateWorldBadgeProfileCall(_callback);
+        okhttp3.Call localVarCall = updateWorldBadgeProfileCall(updateWorldBadgeProfileRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Show (or hide) the game badges you hold on your person page. Off by default.
-     * 
-     * @return UpdateWorldBadgeProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWorldBadgeProfileResponse updateWorldBadgeProfile() throws ApiException {
-        ApiResponse<UpdateWorldBadgeProfileResponse> localVarResp = updateWorldBadgeProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Show (or hide) the game badges you hold on your person page. Off by default.
-     * 
-     * @return ApiResponse&lt;UpdateWorldBadgeProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWorldBadgeProfileResponse> updateWorldBadgeProfileWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateWorldBadgeProfileValidateBeforeCall(null);
+    private ApiResponse<UpdateWorldBadgeProfileResponse> updateWorldBadgeProfileWithHttpInfo(UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldBadgeProfileValidateBeforeCall(updateWorldBadgeProfileRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWorldBadgeProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Show (or hide) the game badges you hold on your person page. Off by default. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWorldBadgeProfileAsync(final ApiCallback<UpdateWorldBadgeProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWorldBadgeProfileAsync(UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest, final ApiCallback<UpdateWorldBadgeProfileResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWorldBadgeProfileValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateWorldBadgeProfileValidateBeforeCall(updateWorldBadgeProfileRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWorldBadgeProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWorldBadgeProfileRequest {
+        private UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest;
+
+        private APIupdateWorldBadgeProfileRequest() {
+        }
+
+        /**
+         * Set updateWorldBadgeProfileRequest
+         * @param updateWorldBadgeProfileRequest  (optional)
+         * @return APIupdateWorldBadgeProfileRequest
+         */
+        public APIupdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest(UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest) {
+            this.updateWorldBadgeProfileRequest = updateWorldBadgeProfileRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldBadgeProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldBadgeProfileCall(updateWorldBadgeProfileRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldBadgeProfile request
+         * @return UpdateWorldBadgeProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWorldBadgeProfileResponse execute() throws ApiException {
+            ApiResponse<UpdateWorldBadgeProfileResponse> localVarResp = updateWorldBadgeProfileWithHttpInfo(updateWorldBadgeProfileRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldBadgeProfile request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWorldBadgeProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWorldBadgeProfileResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldBadgeProfileWithHttpInfo(updateWorldBadgeProfileRequest);
+        }
+
+        /**
+         * Execute updateWorldBadgeProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWorldBadgeProfileResponse> _callback) throws ApiException {
+            return updateWorldBadgeProfileAsync(updateWorldBadgeProfileRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceBadge
-     * @param experienceId  (required)
-     * @param badgeId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Show (or hide) the game badges you hold on your person page. Off by default.
+     * 
+     * @return APIupdateWorldBadgeProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -989,7 +1204,10 @@ public class WorldsBadgesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceBadgeCall(String experienceId, String badgeId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWorldBadgeProfileRequest updateWorldBadgeProfile() {
+        return new APIupdateWorldBadgeProfileRequest();
+    }
+    private okhttp3.Call updateWorldExperienceBadgeCall(String experienceId, String badgeId, UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1004,7 +1222,7 @@ public class WorldsBadgesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperienceBadgeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/badges/{badgeId}"
@@ -1026,7 +1244,7 @@ public class WorldsBadgesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1038,7 +1256,7 @@ public class WorldsBadgesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceBadgeValidateBeforeCall(String experienceId, String badgeId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceBadgeValidateBeforeCall(String experienceId, String badgeId, UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -1051,68 +1269,136 @@ public class WorldsBadgesApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceBadgeCall(experienceId, badgeId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceBadgeCall(experienceId, badgeId, updateWorldExperienceBadgeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
-     * 
-     * @param experienceId  (required)
-     * @param badgeId  (required)
-     * @return CreateWorldExperienceBadgeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldExperienceBadgeResponse updateWorldExperienceBadge(String experienceId, String badgeId) throws ApiException {
-        ApiResponse<CreateWorldExperienceBadgeResponse> localVarResp = updateWorldExperienceBadgeWithHttpInfo(experienceId, badgeId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
-     * 
-     * @param experienceId  (required)
-     * @param badgeId  (required)
-     * @return ApiResponse&lt;CreateWorldExperienceBadgeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldExperienceBadgeResponse> updateWorldExperienceBadgeWithHttpInfo(String experienceId, String badgeId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceBadgeValidateBeforeCall(experienceId, badgeId, null);
+    private ApiResponse<CreateWorldExperienceBadgeResponse> updateWorldExperienceBadgeWithHttpInfo(String experienceId, String badgeId, UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceBadgeValidateBeforeCall(experienceId, badgeId, updateWorldExperienceBadgeRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceBadgeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateWorldExperienceBadgeAsync(String experienceId, String badgeId, UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest, final ApiCallback<CreateWorldExperienceBadgeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateWorldExperienceBadgeValidateBeforeCall(experienceId, badgeId, updateWorldExperienceBadgeRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateWorldExperienceBadgeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateWorldExperienceBadgeRequest {
+        private final String experienceId;
+        private final String badgeId;
+        private UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest;
+
+        private APIupdateWorldExperienceBadgeRequest(String experienceId, String badgeId) {
+            this.experienceId = experienceId;
+            this.badgeId = badgeId;
+        }
+
+        /**
+         * Set updateWorldExperienceBadgeRequest
+         * @param updateWorldExperienceBadgeRequest  (optional)
+         * @return APIupdateWorldExperienceBadgeRequest
+         */
+        public APIupdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest(UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest) {
+            this.updateWorldExperienceBadgeRequest = updateWorldExperienceBadgeRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceBadge
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceBadgeCall(experienceId, badgeId, updateWorldExperienceBadgeRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceBadge request
+         * @return CreateWorldExperienceBadgeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldExperienceBadgeResponse execute() throws ApiException {
+            ApiResponse<CreateWorldExperienceBadgeResponse> localVarResp = updateWorldExperienceBadgeWithHttpInfo(experienceId, badgeId, updateWorldExperienceBadgeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceBadge request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldExperienceBadgeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldExperienceBadgeResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceBadgeWithHttpInfo(experienceId, badgeId, updateWorldExperienceBadgeRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceBadge request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldExperienceBadgeResponse> _callback) throws ApiException {
+            return updateWorldExperienceBadgeAsync(experienceId, badgeId, updateWorldExperienceBadgeRequest, _callback);
+        }
+    }
+
     /**
-     * Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge. (asynchronously)
+     * Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
      * 
      * @param experienceId  (required)
      * @param badgeId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateWorldExperienceBadgeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1125,11 +1411,7 @@ public class WorldsBadgesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceBadgeAsync(String experienceId, String badgeId, final ApiCallback<CreateWorldExperienceBadgeResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateWorldExperienceBadgeValidateBeforeCall(experienceId, badgeId, _callback);
-        Type localVarReturnType = new TypeToken<CreateWorldExperienceBadgeResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateWorldExperienceBadgeRequest updateWorldExperienceBadge(String experienceId, String badgeId) {
+        return new APIupdateWorldExperienceBadgeRequest(experienceId, badgeId);
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,14 +26,14 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.trade.CreateTradeBlockSetRecipeResponseRecipeMembers;
+import net.crossly.model.trade.CreateTradeBlockEvolutionRecipeRequestInputA;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.threeten.bp.OffsetDateTime;
 
 /**
  * CreateTradeBlockSetRecipeResponseRecipe
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateTradeBlockSetRecipeResponseRecipe {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -55,6 +55,14 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   private OffsetDateTime updatedAt;
 
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
+
+  public static final String SERIALIZED_NAME_MERCHANT_ID = "merchantId";
+  @SerializedName(SERIALIZED_NAME_MERCHANT_ID)
+  private String merchantId;
+
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
   private BigDecimal version;
@@ -63,17 +71,9 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
   @SerializedName(SERIALIZED_NAME_REVIEWED_AT)
   private OffsetDateTime reviewedAt;
 
-  public static final String SERIALIZED_NAME_NOTE = "note";
-  @SerializedName(SERIALIZED_NAME_NOTE)
-  private String note;
-
   public static final String SERIALIZED_NAME_MEMBERS = "members";
   @SerializedName(SERIALIZED_NAME_MEMBERS)
-  private List<CreateTradeBlockSetRecipeResponseRecipeMembers> members = new ArrayList<CreateTradeBlockSetRecipeResponseRecipeMembers>();
-
-  public static final String SERIALIZED_NAME_MERCHANT_ID = "merchantId";
-  @SerializedName(SERIALIZED_NAME_MERCHANT_ID)
-  private String merchantId;
+  private List<CreateTradeBlockEvolutionRecipeRequestInputA> members = new ArrayList<CreateTradeBlockEvolutionRecipeRequestInputA>();
 
   public static final String SERIALIZED_NAME_CREATOR_SUBJECT_ID = "creatorSubjectId";
   @SerializedName(SERIALIZED_NAME_CREATOR_SUBJECT_ID)
@@ -205,6 +205,52 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
   }
 
 
+  public CreateTradeBlockSetRecipeResponseRecipe note(String note) {
+    
+    this.note = note;
+    return this;
+  }
+
+   /**
+   * Get note
+   * @return note
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getNote() {
+    return note;
+  }
+
+
+  public void setNote(String note) {
+    this.note = note;
+  }
+
+
+  public CreateTradeBlockSetRecipeResponseRecipe merchantId(String merchantId) {
+    
+    this.merchantId = merchantId;
+    return this;
+  }
+
+   /**
+   * Get merchantId
+   * @return merchantId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getMerchantId() {
+    return merchantId;
+  }
+
+
+  public void setMerchantId(String merchantId) {
+    this.merchantId = merchantId;
+  }
+
+
   public CreateTradeBlockSetRecipeResponseRecipe version(BigDecimal version) {
     
     this.version = version;
@@ -251,36 +297,13 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
   }
 
 
-  public CreateTradeBlockSetRecipeResponseRecipe note(String note) {
-    
-    this.note = note;
-    return this;
-  }
-
-   /**
-   * Get note
-   * @return note
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getNote() {
-    return note;
-  }
-
-
-  public void setNote(String note) {
-    this.note = note;
-  }
-
-
-  public CreateTradeBlockSetRecipeResponseRecipe members(List<CreateTradeBlockSetRecipeResponseRecipeMembers> members) {
+  public CreateTradeBlockSetRecipeResponseRecipe members(List<CreateTradeBlockEvolutionRecipeRequestInputA> members) {
     
     this.members = members;
     return this;
   }
 
-  public CreateTradeBlockSetRecipeResponseRecipe addMembersItem(CreateTradeBlockSetRecipeResponseRecipeMembers membersItem) {
+  public CreateTradeBlockSetRecipeResponseRecipe addMembersItem(CreateTradeBlockEvolutionRecipeRequestInputA membersItem) {
     this.members.add(membersItem);
     return this;
   }
@@ -292,36 +315,13 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<CreateTradeBlockSetRecipeResponseRecipeMembers> getMembers() {
+  public List<CreateTradeBlockEvolutionRecipeRequestInputA> getMembers() {
     return members;
   }
 
 
-  public void setMembers(List<CreateTradeBlockSetRecipeResponseRecipeMembers> members) {
+  public void setMembers(List<CreateTradeBlockEvolutionRecipeRequestInputA> members) {
     this.members = members;
-  }
-
-
-  public CreateTradeBlockSetRecipeResponseRecipe merchantId(String merchantId) {
-    
-    this.merchantId = merchantId;
-    return this;
-  }
-
-   /**
-   * Get merchantId
-   * @return merchantId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getMerchantId() {
-    return merchantId;
-  }
-
-
-  public void setMerchantId(String merchantId) {
-    this.merchantId = merchantId;
   }
 
 
@@ -408,11 +408,11 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
         Objects.equals(this.active, createTradeBlockSetRecipeResponseRecipe.active) &&
         Objects.equals(this.createdAt, createTradeBlockSetRecipeResponseRecipe.createdAt) &&
         Objects.equals(this.updatedAt, createTradeBlockSetRecipeResponseRecipe.updatedAt) &&
+        Objects.equals(this.note, createTradeBlockSetRecipeResponseRecipe.note) &&
+        Objects.equals(this.merchantId, createTradeBlockSetRecipeResponseRecipe.merchantId) &&
         Objects.equals(this.version, createTradeBlockSetRecipeResponseRecipe.version) &&
         Objects.equals(this.reviewedAt, createTradeBlockSetRecipeResponseRecipe.reviewedAt) &&
-        Objects.equals(this.note, createTradeBlockSetRecipeResponseRecipe.note) &&
         Objects.equals(this.members, createTradeBlockSetRecipeResponseRecipe.members) &&
-        Objects.equals(this.merchantId, createTradeBlockSetRecipeResponseRecipe.merchantId) &&
         Objects.equals(this.creatorSubjectId, createTradeBlockSetRecipeResponseRecipe.creatorSubjectId) &&
         Objects.equals(this.outputCosmeticId, createTradeBlockSetRecipeResponseRecipe.outputCosmeticId) &&
         Objects.equals(this.frozenAt, createTradeBlockSetRecipeResponseRecipe.frozenAt);
@@ -424,7 +424,7 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, active, createdAt, updatedAt, version, reviewedAt, note, members, merchantId, creatorSubjectId, outputCosmeticId, frozenAt);
+    return Objects.hash(id, name, active, createdAt, updatedAt, note, merchantId, version, reviewedAt, members, creatorSubjectId, outputCosmeticId, frozenAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -443,11 +443,11 @@ public class CreateTradeBlockSetRecipeResponseRecipe {
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    reviewedAt: ").append(toIndentedString(reviewedAt)).append("\n");
-    sb.append("    note: ").append(toIndentedString(note)).append("\n");
     sb.append("    members: ").append(toIndentedString(members)).append("\n");
-    sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     sb.append("    creatorSubjectId: ").append(toIndentedString(creatorSubjectId)).append("\n");
     sb.append("    outputCosmeticId: ").append(toIndentedString(outputCosmeticId)).append("\n");
     sb.append("    frozenAt: ").append(toIndentedString(frozenAt)).append("\n");

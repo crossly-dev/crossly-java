@@ -24,11 +24,12 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetBuyerSellerLoyaltyResponseDataMemberStanding
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerSellerLoyaltyResponseDataMemberStanding {
   public static final String SERIALIZED_NAME_SPEND_CENTS = "spendCents";
   @SerializedName(SERIALIZED_NAME_SPEND_CENTS)
@@ -41,6 +42,10 @@ public class GetBuyerSellerLoyaltyResponseDataMemberStanding {
   public static final String SERIALIZED_NAME_POINTS = "points";
   @SerializedName(SERIALIZED_NAME_POINTS)
   private BigDecimal points;
+
+  public static final String SERIALIZED_NAME_BALANCE = "balance";
+  @SerializedName(SERIALIZED_NAME_BALANCE)
+  private BigDecimal balance;
 
   public GetBuyerSellerLoyaltyResponseDataMemberStanding() { 
   }
@@ -114,6 +119,29 @@ public class GetBuyerSellerLoyaltyResponseDataMemberStanding {
   }
 
 
+  public GetBuyerSellerLoyaltyResponseDataMemberStanding balance(BigDecimal balance) {
+    
+    this.balance = balance;
+    return this;
+  }
+
+   /**
+   * Get balance
+   * @return balance
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getBalance() {
+    return balance;
+  }
+
+
+  public void setBalance(BigDecimal balance) {
+    this.balance = balance;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -125,12 +153,24 @@ public class GetBuyerSellerLoyaltyResponseDataMemberStanding {
     GetBuyerSellerLoyaltyResponseDataMemberStanding getBuyerSellerLoyaltyResponseDataMemberStanding = (GetBuyerSellerLoyaltyResponseDataMemberStanding) o;
     return Objects.equals(this.spendCents, getBuyerSellerLoyaltyResponseDataMemberStanding.spendCents) &&
         Objects.equals(this.orders, getBuyerSellerLoyaltyResponseDataMemberStanding.orders) &&
-        Objects.equals(this.points, getBuyerSellerLoyaltyResponseDataMemberStanding.points);
+        Objects.equals(this.points, getBuyerSellerLoyaltyResponseDataMemberStanding.points) &&
+        Objects.equals(this.balance, getBuyerSellerLoyaltyResponseDataMemberStanding.balance);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(spendCents, orders, points);
+    return Objects.hash(spendCents, orders, points, balance);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -140,6 +180,7 @@ public class GetBuyerSellerLoyaltyResponseDataMemberStanding {
     sb.append("    spendCents: ").append(toIndentedString(spendCents)).append("\n");
     sb.append("    orders: ").append(toIndentedString(orders)).append("\n");
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
+    sb.append("    balance: ").append(toIndentedString(balance)).append("\n");
     sb.append("}");
     return sb.toString();
   }

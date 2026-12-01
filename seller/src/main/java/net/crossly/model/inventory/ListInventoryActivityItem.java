@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListInventoryActivityItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListInventoryActivityItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -48,6 +48,10 @@ public class ListInventoryActivityItem {
   @SerializedName(SERIALIZED_NAME_PLATFORM)
   private String platform;
 
+  public static final String SERIALIZED_NAME_ACTOR_USER_ID = "actorUserId";
+  @SerializedName(SERIALIZED_NAME_ACTOR_USER_ID)
+  private String actorUserId;
+
   public static final String SERIALIZED_NAME_INVENTORY_ITEM_ID = "inventoryItemId";
   @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
   private String inventoryItemId;
@@ -55,6 +59,18 @@ public class ListInventoryActivityItem {
   public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
   private String orderId;
+
+  public static final String SERIALIZED_NAME_COST_CENTS = "costCents";
+  @SerializedName(SERIALIZED_NAME_COST_CENTS)
+  private BigDecimal costCents;
+
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
+
+  public static final String SERIALIZED_NAME_REASON = "reason";
+  @SerializedName(SERIALIZED_NAME_REASON)
+  private String reason;
 
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
@@ -171,6 +187,29 @@ public class ListInventoryActivityItem {
   }
 
 
+  public ListInventoryActivityItem actorUserId(String actorUserId) {
+    
+    this.actorUserId = actorUserId;
+    return this;
+  }
+
+   /**
+   * Get actorUserId
+   * @return actorUserId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getActorUserId() {
+    return actorUserId;
+  }
+
+
+  public void setActorUserId(String actorUserId) {
+    this.actorUserId = actorUserId;
+  }
+
+
   public ListInventoryActivityItem inventoryItemId(String inventoryItemId) {
     
     this.inventoryItemId = inventoryItemId;
@@ -214,6 +253,75 @@ public class ListInventoryActivityItem {
 
   public void setOrderId(String orderId) {
     this.orderId = orderId;
+  }
+
+
+  public ListInventoryActivityItem costCents(BigDecimal costCents) {
+    
+    this.costCents = costCents;
+    return this;
+  }
+
+   /**
+   * Get costCents
+   * @return costCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getCostCents() {
+    return costCents;
+  }
+
+
+  public void setCostCents(BigDecimal costCents) {
+    this.costCents = costCents;
+  }
+
+
+  public ListInventoryActivityItem note(String note) {
+    
+    this.note = note;
+    return this;
+  }
+
+   /**
+   * Get note
+   * @return note
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getNote() {
+    return note;
+  }
+
+
+  public void setNote(String note) {
+    this.note = note;
+  }
+
+
+  public ListInventoryActivityItem reason(String reason) {
+    
+    this.reason = reason;
+    return this;
+  }
+
+   /**
+   * Get reason
+   * @return reason
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReason() {
+    return reason;
+  }
+
+
+  public void setReason(String reason) {
+    this.reason = reason;
   }
 
 
@@ -345,8 +453,12 @@ public class ListInventoryActivityItem {
         Objects.equals(this.createdAt, listInventoryActivityItem.createdAt) &&
         Objects.equals(this.userId, listInventoryActivityItem.userId) &&
         Objects.equals(this.platform, listInventoryActivityItem.platform) &&
+        Objects.equals(this.actorUserId, listInventoryActivityItem.actorUserId) &&
         Objects.equals(this.inventoryItemId, listInventoryActivityItem.inventoryItemId) &&
         Objects.equals(this.orderId, listInventoryActivityItem.orderId) &&
+        Objects.equals(this.costCents, listInventoryActivityItem.costCents) &&
+        Objects.equals(this.note, listInventoryActivityItem.note) &&
+        Objects.equals(this.reason, listInventoryActivityItem.reason) &&
         Objects.equals(this.type, listInventoryActivityItem.type) &&
         Objects.equals(this.delta, listInventoryActivityItem.delta) &&
         Objects.equals(this.quantityBefore, listInventoryActivityItem.quantityBefore) &&
@@ -360,7 +472,7 @@ public class ListInventoryActivityItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, platform, inventoryItemId, orderId, type, delta, quantityBefore, quantityAfter, saleId);
+    return Objects.hash(id, createdAt, userId, platform, actorUserId, inventoryItemId, orderId, costCents, note, reason, type, delta, quantityBefore, quantityAfter, saleId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -378,8 +490,12 @@ public class ListInventoryActivityItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
+    sb.append("    actorUserId: ").append(toIndentedString(actorUserId)).append("\n");
     sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
+    sb.append("    costCents: ").append(toIndentedString(costCents)).append("\n");
+    sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    delta: ").append(toIndentedString(delta)).append("\n");
     sb.append("    quantityBefore: ").append(toIndentedString(quantityBefore)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.spatial.CreateSpatialAuctionRoomBidRequest;
 import net.crossly.model.spatial.CreateSpatialAuctionRoomBidResponse;
 import net.crossly.model.common.Error;
 import java.util.UUID;
@@ -74,25 +75,7 @@ public class BuyerApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createSpatialAuctionRoomBid
-     * @param sceneId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSpatialAuctionRoomBidCall(UUID sceneId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSpatialAuctionRoomBidCall(UUID sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -107,7 +90,7 @@ public class BuyerApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSpatialAuctionRoomBidRequest;
 
         // create path and map variables
         String localVarPath = "/v1/spatial/auction/rooms/{sceneId}/bid"
@@ -128,7 +111,7 @@ public class BuyerApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -140,73 +123,138 @@ public class BuyerApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSpatialAuctionRoomBidValidateBeforeCall(UUID sceneId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSpatialAuctionRoomBidValidateBeforeCall(UUID sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'sceneId' is set
         if (sceneId == null) {
             throw new ApiException("Missing the required parameter 'sceneId' when calling createSpatialAuctionRoomBid(Async)");
         }
         
+        // verify the required parameter 'createSpatialAuctionRoomBidRequest' is set
+        if (createSpatialAuctionRoomBidRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSpatialAuctionRoomBidRequest' when calling createSpatialAuctionRoomBid(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createSpatialAuctionRoomBidCall(sceneId, _callback);
+        okhttp3.Call localVarCall = createSpatialAuctionRoomBidCall(sceneId, createSpatialAuctionRoomBidRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Bid on the lot currently up in a room.
-     * Bids on whatever the auctioneer has up RIGHT NOW. Pass &#x60;lotId&#x60; to say which lot you believe that is: it is checked against the rostrum rather than used in its place, and a mismatch answers 409 with the lot that is actually up, so a stale catalogue cannot buy you something you never looked at. &#x60;amountCents&#x60; is CENTS and must be at least the room state&#39;s &#x60;minimumNextBidCents&#x60; — do not compute that yourself, because the opening bid on a lot is floored at the START price rather than start + step. Below it you get 400 &#x60;bid_too_low&#x60; carrying &#x60;details.minimumNextBidCents&#x60;, which is the figure the transaction itself used; raise to that and retry. THIS AUCTION HOUSE SELLS DIGITAL GOODS ONLY. A physical lot is refused 403 &#x60;forbidden&#x60; with &#x60;details.reason: \&quot;physical_lot\&quot;&#x60;, checked against the listing on every single bid rather than once when the room was set up. Bids by one person on one lot are throttled to a few per second — 429 &#x60;bidding_too_fast&#x60; carries &#x60;retryInSeconds&#x60;. A hammered or skipped lot answers 409 &#x60;lot_closed&#x60;. A room you may not enter answers 404, the same as one that does not exist. Success is the bid RECORDED, not the lot won: the reply names the topic the price moves on, and somebody may outbid you on the next frame.
-     * @param sceneId  (required)
-     * @return CreateSpatialAuctionRoomBidResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSpatialAuctionRoomBidResponse createSpatialAuctionRoomBid(UUID sceneId) throws ApiException {
-        ApiResponse<CreateSpatialAuctionRoomBidResponse> localVarResp = createSpatialAuctionRoomBidWithHttpInfo(sceneId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Bid on the lot currently up in a room.
-     * Bids on whatever the auctioneer has up RIGHT NOW. Pass &#x60;lotId&#x60; to say which lot you believe that is: it is checked against the rostrum rather than used in its place, and a mismatch answers 409 with the lot that is actually up, so a stale catalogue cannot buy you something you never looked at. &#x60;amountCents&#x60; is CENTS and must be at least the room state&#39;s &#x60;minimumNextBidCents&#x60; — do not compute that yourself, because the opening bid on a lot is floored at the START price rather than start + step. Below it you get 400 &#x60;bid_too_low&#x60; carrying &#x60;details.minimumNextBidCents&#x60;, which is the figure the transaction itself used; raise to that and retry. THIS AUCTION HOUSE SELLS DIGITAL GOODS ONLY. A physical lot is refused 403 &#x60;forbidden&#x60; with &#x60;details.reason: \&quot;physical_lot\&quot;&#x60;, checked against the listing on every single bid rather than once when the room was set up. Bids by one person on one lot are throttled to a few per second — 429 &#x60;bidding_too_fast&#x60; carries &#x60;retryInSeconds&#x60;. A hammered or skipped lot answers 409 &#x60;lot_closed&#x60;. A room you may not enter answers 404, the same as one that does not exist. Success is the bid RECORDED, not the lot won: the reply names the topic the price moves on, and somebody may outbid you on the next frame.
-     * @param sceneId  (required)
-     * @return ApiResponse&lt;CreateSpatialAuctionRoomBidResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSpatialAuctionRoomBidResponse> createSpatialAuctionRoomBidWithHttpInfo(UUID sceneId) throws ApiException {
-        okhttp3.Call localVarCall = createSpatialAuctionRoomBidValidateBeforeCall(sceneId, null);
+    private ApiResponse<CreateSpatialAuctionRoomBidResponse> createSpatialAuctionRoomBidWithHttpInfo(UUID sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSpatialAuctionRoomBidValidateBeforeCall(sceneId, createSpatialAuctionRoomBidRequest, null);
         Type localVarReturnType = new TypeToken<CreateSpatialAuctionRoomBidResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call createSpatialAuctionRoomBidAsync(UUID sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest, final ApiCallback<CreateSpatialAuctionRoomBidResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSpatialAuctionRoomBidValidateBeforeCall(sceneId, createSpatialAuctionRoomBidRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateSpatialAuctionRoomBidResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateSpatialAuctionRoomBidRequest {
+        private final UUID sceneId;
+        private final CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest;
+
+        private APIcreateSpatialAuctionRoomBidRequest(UUID sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest) {
+            this.sceneId = sceneId;
+            this.createSpatialAuctionRoomBidRequest = createSpatialAuctionRoomBidRequest;
+        }
+
+        /**
+         * Build call for createSpatialAuctionRoomBid
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSpatialAuctionRoomBidCall(sceneId, createSpatialAuctionRoomBidRequest, _callback);
+        }
+
+        /**
+         * Execute createSpatialAuctionRoomBid request
+         * @return CreateSpatialAuctionRoomBidResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSpatialAuctionRoomBidResponse execute() throws ApiException {
+            ApiResponse<CreateSpatialAuctionRoomBidResponse> localVarResp = createSpatialAuctionRoomBidWithHttpInfo(sceneId, createSpatialAuctionRoomBidRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSpatialAuctionRoomBid request with HTTP info returned
+         * @return ApiResponse&lt;CreateSpatialAuctionRoomBidResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSpatialAuctionRoomBidResponse> executeWithHttpInfo() throws ApiException {
+            return createSpatialAuctionRoomBidWithHttpInfo(sceneId, createSpatialAuctionRoomBidRequest);
+        }
+
+        /**
+         * Execute createSpatialAuctionRoomBid request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSpatialAuctionRoomBidResponse> _callback) throws ApiException {
+            return createSpatialAuctionRoomBidAsync(sceneId, createSpatialAuctionRoomBidRequest, _callback);
+        }
+    }
+
     /**
-     * Bid on the lot currently up in a room. (asynchronously)
+     * Bid on the lot currently up in a room.
      * Bids on whatever the auctioneer has up RIGHT NOW. Pass &#x60;lotId&#x60; to say which lot you believe that is: it is checked against the rostrum rather than used in its place, and a mismatch answers 409 with the lot that is actually up, so a stale catalogue cannot buy you something you never looked at. &#x60;amountCents&#x60; is CENTS and must be at least the room state&#39;s &#x60;minimumNextBidCents&#x60; — do not compute that yourself, because the opening bid on a lot is floored at the START price rather than start + step. Below it you get 400 &#x60;bid_too_low&#x60; carrying &#x60;details.minimumNextBidCents&#x60;, which is the figure the transaction itself used; raise to that and retry. THIS AUCTION HOUSE SELLS DIGITAL GOODS ONLY. A physical lot is refused 403 &#x60;forbidden&#x60; with &#x60;details.reason: \&quot;physical_lot\&quot;&#x60;, checked against the listing on every single bid rather than once when the room was set up. Bids by one person on one lot are throttled to a few per second — 429 &#x60;bidding_too_fast&#x60; carries &#x60;retryInSeconds&#x60;. A hammered or skipped lot answers 409 &#x60;lot_closed&#x60;. A room you may not enter answers 404, the same as one that does not exist. Success is the bid RECORDED, not the lot won: the reply names the topic the price moves on, and somebody may outbid you on the next frame.
      * @param sceneId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param createSpatialAuctionRoomBidRequest  (required)
+     * @return APIcreateSpatialAuctionRoomBidRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -219,11 +267,7 @@ public class BuyerApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSpatialAuctionRoomBidAsync(UUID sceneId, final ApiCallback<CreateSpatialAuctionRoomBidResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createSpatialAuctionRoomBidValidateBeforeCall(sceneId, _callback);
-        Type localVarReturnType = new TypeToken<CreateSpatialAuctionRoomBidResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIcreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBid(UUID sceneId, CreateSpatialAuctionRoomBidRequest createSpatialAuctionRoomBidRequest) {
+        return new APIcreateSpatialAuctionRoomBidRequest(sceneId, createSpatialAuctionRoomBidRequest);
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
 import net.crossly.model.stall.CreateStallBookResponse;
 import net.crossly.model.stall.CreateStallBookingCancelResponse;
 import net.crossly.model.common.Error;
@@ -37,6 +38,7 @@ import net.crossly.model.stall.ListStallListingSearchResponse;
 import net.crossly.model.stall.ListStallMineResponse;
 import net.crossly.model.street.ListStreetEventsResponse;
 import net.crossly.model.street.ListStreetStallsResponse;
+import net.crossly.model.stall.UpdateStallBookingRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -81,24 +83,7 @@ public class StallsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createStallBook
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStallBookCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createStallBookCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -153,82 +138,114 @@ public class StallsApi {
 
     }
 
-    /**
-     * Book and pay for a pop-up stall: { street, spotIndex, rail, unit: \&quot;day\&quot;, startDate, days } or { ..., unit: \&quot;event\&quot;, eventIds }, optional booth { canopy, pattern, lights, counter, piece } (premium values need holding; checked before paying). Paid up front; full-access token and Idempotency-Key required.
-     * 
-     * @return CreateStallBookResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStallBookResponse createStallBook() throws ApiException {
-        ApiResponse<CreateStallBookResponse> localVarResp = createStallBookWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Book and pay for a pop-up stall: { street, spotIndex, rail, unit: \&quot;day\&quot;, startDate, days } or { ..., unit: \&quot;event\&quot;, eventIds }, optional booth { canopy, pattern, lights, counter, piece } (premium values need holding; checked before paying). Paid up front; full-access token and Idempotency-Key required.
-     * 
-     * @return ApiResponse&lt;CreateStallBookResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStallBookResponse> createStallBookWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateStallBookResponse> createStallBookWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createStallBookValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateStallBookResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Book and pay for a pop-up stall: { street, spotIndex, rail, unit: \&quot;day\&quot;, startDate, days } or { ..., unit: \&quot;event\&quot;, eventIds }, optional booth { canopy, pattern, lights, counter, piece } (premium values need holding; checked before paying). Paid up front; full-access token and Idempotency-Key required. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStallBookAsync(final ApiCallback<CreateStallBookResponse> _callback) throws ApiException {
+    private okhttp3.Call createStallBookAsync(final ApiCallback<CreateStallBookResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStallBookValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateStallBookResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStallBookRequest {
+
+        private APIcreateStallBookRequest() {
+        }
+
+        /**
+         * Build call for createStallBook
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStallBookCall(_callback);
+        }
+
+        /**
+         * Execute createStallBook request
+         * @return CreateStallBookResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStallBookResponse execute() throws ApiException {
+            ApiResponse<CreateStallBookResponse> localVarResp = createStallBookWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStallBook request with HTTP info returned
+         * @return ApiResponse&lt;CreateStallBookResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStallBookResponse> executeWithHttpInfo() throws ApiException {
+            return createStallBookWithHttpInfo();
+        }
+
+        /**
+         * Execute createStallBook request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStallBookResponse> _callback) throws ApiException {
+            return createStallBookAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createStallBookingCancel
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Book and pay for a pop-up stall: { street, spotIndex, rail, unit: \&quot;day\&quot;, startDate, days } or { ..., unit: \&quot;event\&quot;, eventIds }, optional booth { canopy, pattern, lights, counter, piece } (premium values need holding; checked before paying). Paid up front; full-access token and Idempotency-Key required.
+     * 
+     * @return APIcreateStallBookRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -241,7 +258,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createStallBookingCancelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateStallBookRequest createStallBook() {
+        return new APIcreateStallBookRequest();
+    }
+    private okhttp3.Call createStallBookingCancelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -302,85 +322,117 @@ public class StallsApi {
 
     }
 
-    /**
-     * Cancel a stall before it opens: a full refund on the rail it was paid on. Final once it has opened.
-     * 
-     * @param id  (required)
-     * @return CreateStallBookingCancelResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStallBookingCancelResponse createStallBookingCancel(String id) throws ApiException {
-        ApiResponse<CreateStallBookingCancelResponse> localVarResp = createStallBookingCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel a stall before it opens: a full refund on the rail it was paid on. Final once it has opened.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateStallBookingCancelResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStallBookingCancelResponse> createStallBookingCancelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateStallBookingCancelResponse> createStallBookingCancelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createStallBookingCancelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateStallBookingCancelResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel a stall before it opens: a full refund on the rail it was paid on. Final once it has opened. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createStallBookingCancelAsync(String id, final ApiCallback<CreateStallBookingCancelResponse> _callback) throws ApiException {
+    private okhttp3.Call createStallBookingCancelAsync(String id, final ApiCallback<CreateStallBookingCancelResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createStallBookingCancelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateStallBookingCancelResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateStallBookingCancelRequest {
+        private final String id;
+
+        private APIcreateStallBookingCancelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createStallBookingCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createStallBookingCancelCall(id, _callback);
+        }
+
+        /**
+         * Execute createStallBookingCancel request
+         * @return CreateStallBookingCancelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStallBookingCancelResponse execute() throws ApiException {
+            ApiResponse<CreateStallBookingCancelResponse> localVarResp = createStallBookingCancelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createStallBookingCancel request with HTTP info returned
+         * @return ApiResponse&lt;CreateStallBookingCancelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStallBookingCancelResponse> executeWithHttpInfo() throws ApiException {
+            return createStallBookingCancelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createStallBookingCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStallBookingCancelResponse> _callback) throws ApiException {
+            return createStallBookingCancelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getStallBookingCounter
+     * Cancel a stall before it opens: a full refund on the rail it was paid on. Final once it has opened.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateStallBookingCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -393,7 +445,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStallBookingCounterCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateStallBookingCancelRequest createStallBookingCancel(String id) {
+        return new APIcreateStallBookingCancelRequest(id);
+    }
+    private okhttp3.Call getStallBookingCounterCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -454,90 +509,117 @@ public class StallsApi {
 
     }
 
-    /**
-     * A stall counter: the listings you picked (in order), its booth kind and capacity.
-     * 
-     * @param id  (required)
-     * @return GetStallBookingCounterResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStallBookingCounterResponse getStallBookingCounter(String id) throws ApiException {
-        ApiResponse<GetStallBookingCounterResponse> localVarResp = getStallBookingCounterWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A stall counter: the listings you picked (in order), its booth kind and capacity.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetStallBookingCounterResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStallBookingCounterResponse> getStallBookingCounterWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetStallBookingCounterResponse> getStallBookingCounterWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getStallBookingCounterValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetStallBookingCounterResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A stall counter: the listings you picked (in order), its booth kind and capacity. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStallBookingCounterAsync(String id, final ApiCallback<GetStallBookingCounterResponse> _callback) throws ApiException {
+    private okhttp3.Call getStallBookingCounterAsync(String id, final ApiCallback<GetStallBookingCounterResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStallBookingCounterValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetStallBookingCounterResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStallBookingCounterRequest {
+        private final String id;
+
+        private APIgetStallBookingCounterRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getStallBookingCounter
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStallBookingCounterCall(id, _callback);
+        }
+
+        /**
+         * Execute getStallBookingCounter request
+         * @return GetStallBookingCounterResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStallBookingCounterResponse execute() throws ApiException {
+            ApiResponse<GetStallBookingCounterResponse> localVarResp = getStallBookingCounterWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStallBookingCounter request with HTTP info returned
+         * @return ApiResponse&lt;GetStallBookingCounterResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStallBookingCounterResponse> executeWithHttpInfo() throws ApiException {
+            return getStallBookingCounterWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getStallBookingCounter request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStallBookingCounterResponse> _callback) throws ApiException {
+            return getStallBookingCounterAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getStallQuote
-     * @param street  (required)
-     * @param spot  (required)
-     * @param unit  (optional)
-     * @param start YYYY-MM-DD (unit&#x3D;day). (optional)
-     * @param days How many days (unit&#x3D;day). (optional)
-     * @param events Comma-separated street event ids (unit&#x3D;event). (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A stall counter: the listings you picked (in order), its booth kind and capacity.
+     * 
+     * @param id  (required)
+     * @return APIgetStallBookingCounterRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -550,7 +632,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStallQuoteCall(String street, Integer spot, String unit, String start, Integer days, String events, final ApiCallback _callback) throws ApiException {
+    public APIgetStallBookingCounterRequest getStallBookingCounter(String id) {
+        return new APIgetStallBookingCounterRequest(id);
+    }
+    private okhttp3.Call getStallQuoteCall(String street, Integer spot, String unit, String start, Integer days, String events, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -639,100 +724,164 @@ public class StallsApi {
 
     }
 
-    /**
-     * Quote a stall: street, spot, and either unit&#x3D;day with start (YYYY-MM-DD) and days, or unit&#x3D;event with events (comma-separated event ids). Returns the line items in cents, the rails the spot accepts and whether it is bookable.
-     * 
-     * @param street  (required)
-     * @param spot  (required)
-     * @param unit  (optional)
-     * @param start YYYY-MM-DD (unit&#x3D;day). (optional)
-     * @param days How many days (unit&#x3D;day). (optional)
-     * @param events Comma-separated street event ids (unit&#x3D;event). (optional)
-     * @return GetStallQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStallQuoteResponse getStallQuote(String street, Integer spot, String unit, String start, Integer days, String events) throws ApiException {
-        ApiResponse<GetStallQuoteResponse> localVarResp = getStallQuoteWithHttpInfo(street, spot, unit, start, days, events);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Quote a stall: street, spot, and either unit&#x3D;day with start (YYYY-MM-DD) and days, or unit&#x3D;event with events (comma-separated event ids). Returns the line items in cents, the rails the spot accepts and whether it is bookable.
-     * 
-     * @param street  (required)
-     * @param spot  (required)
-     * @param unit  (optional)
-     * @param start YYYY-MM-DD (unit&#x3D;day). (optional)
-     * @param days How many days (unit&#x3D;day). (optional)
-     * @param events Comma-separated street event ids (unit&#x3D;event). (optional)
-     * @return ApiResponse&lt;GetStallQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStallQuoteResponse> getStallQuoteWithHttpInfo(String street, Integer spot, String unit, String start, Integer days, String events) throws ApiException {
+    private ApiResponse<GetStallQuoteResponse> getStallQuoteWithHttpInfo(String street, Integer spot, String unit, String start, Integer days, String events) throws ApiException {
         okhttp3.Call localVarCall = getStallQuoteValidateBeforeCall(street, spot, unit, start, days, events, null);
         Type localVarReturnType = new TypeToken<GetStallQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Quote a stall: street, spot, and either unit&#x3D;day with start (YYYY-MM-DD) and days, or unit&#x3D;event with events (comma-separated event ids). Returns the line items in cents, the rails the spot accepts and whether it is bookable. (asynchronously)
-     * 
-     * @param street  (required)
-     * @param spot  (required)
-     * @param unit  (optional)
-     * @param start YYYY-MM-DD (unit&#x3D;day). (optional)
-     * @param days How many days (unit&#x3D;day). (optional)
-     * @param events Comma-separated street event ids (unit&#x3D;event). (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStallQuoteAsync(String street, Integer spot, String unit, String start, Integer days, String events, final ApiCallback<GetStallQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call getStallQuoteAsync(String street, Integer spot, String unit, String start, Integer days, String events, final ApiCallback<GetStallQuoteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getStallQuoteValidateBeforeCall(street, spot, unit, start, days, events, _callback);
         Type localVarReturnType = new TypeToken<GetStallQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStallQuoteRequest {
+        private final String street;
+        private final Integer spot;
+        private String unit;
+        private String start;
+        private Integer days;
+        private String events;
+
+        private APIgetStallQuoteRequest(String street, Integer spot) {
+            this.street = street;
+            this.spot = spot;
+        }
+
+        /**
+         * Set unit
+         * @param unit  (optional)
+         * @return APIgetStallQuoteRequest
+         */
+        public APIgetStallQuoteRequest unit(String unit) {
+            this.unit = unit;
+            return this;
+        }
+
+        /**
+         * Set start
+         * @param start YYYY-MM-DD (unit&#x3D;day). (optional)
+         * @return APIgetStallQuoteRequest
+         */
+        public APIgetStallQuoteRequest start(String start) {
+            this.start = start;
+            return this;
+        }
+
+        /**
+         * Set days
+         * @param days How many days (unit&#x3D;day). (optional)
+         * @return APIgetStallQuoteRequest
+         */
+        public APIgetStallQuoteRequest days(Integer days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Set events
+         * @param events Comma-separated street event ids (unit&#x3D;event). (optional)
+         * @return APIgetStallQuoteRequest
+         */
+        public APIgetStallQuoteRequest events(String events) {
+            this.events = events;
+            return this;
+        }
+
+        /**
+         * Build call for getStallQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStallQuoteCall(street, spot, unit, start, days, events, _callback);
+        }
+
+        /**
+         * Execute getStallQuote request
+         * @return GetStallQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStallQuoteResponse execute() throws ApiException {
+            ApiResponse<GetStallQuoteResponse> localVarResp = getStallQuoteWithHttpInfo(street, spot, unit, start, days, events);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStallQuote request with HTTP info returned
+         * @return ApiResponse&lt;GetStallQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStallQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return getStallQuoteWithHttpInfo(street, spot, unit, start, days, events);
+        }
+
+        /**
+         * Execute getStallQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStallQuoteResponse> _callback) throws ApiException {
+            return getStallQuoteAsync(street, spot, unit, start, days, events, _callback);
+        }
+    }
+
     /**
-     * Build call for getStallStreetAerial
-     * @param slug  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Quote a stall: street, spot, and either unit&#x3D;day with start (YYYY-MM-DD) and days, or unit&#x3D;event with events (comma-separated event ids). Returns the line items in cents, the rails the spot accepts and whether it is bookable.
+     * 
+     * @param street  (required)
+     * @param spot  (required)
+     * @return APIgetStallQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -745,7 +894,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getStallStreetAerialCall(String slug, final ApiCallback _callback) throws ApiException {
+    public APIgetStallQuoteRequest getStallQuote(String street, Integer spot) {
+        return new APIgetStallQuoteRequest(street, spot);
+    }
+    private okhttp3.Call getStallStreetAerialCall(String slug, String from, BigDecimal days, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -772,6 +924,14 @@ public class StallsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (days != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("days", days));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -793,7 +953,7 @@ public class StallsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getStallStreetAerialValidateBeforeCall(String slug, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getStallStreetAerialValidateBeforeCall(String slug, String from, BigDecimal days, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'slug' is set
         if (slug == null) {
@@ -801,89 +961,144 @@ public class StallsApi {
         }
         
 
-        okhttp3.Call localVarCall = getStallStreetAerialCall(slug, _callback);
+        okhttp3.Call localVarCall = getStallStreetAerialCall(slug, from, days, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
-     * 
-     * @param slug  (required)
-     * @return GetStallStreetAerialResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetStallStreetAerialResponse getStallStreetAerial(String slug) throws ApiException {
-        ApiResponse<GetStallStreetAerialResponse> localVarResp = getStallStreetAerialWithHttpInfo(slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
-     * 
-     * @param slug  (required)
-     * @return ApiResponse&lt;GetStallStreetAerialResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetStallStreetAerialResponse> getStallStreetAerialWithHttpInfo(String slug) throws ApiException {
-        okhttp3.Call localVarCall = getStallStreetAerialValidateBeforeCall(slug, null);
+    private ApiResponse<GetStallStreetAerialResponse> getStallStreetAerialWithHttpInfo(String slug, String from, BigDecimal days) throws ApiException {
+        okhttp3.Call localVarCall = getStallStreetAerialValidateBeforeCall(slug, from, days, null);
         Type localVarReturnType = new TypeToken<GetStallStreetAerialResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date. (asynchronously)
-     * 
-     * @param slug  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getStallStreetAerialAsync(String slug, final ApiCallback<GetStallStreetAerialResponse> _callback) throws ApiException {
+    private okhttp3.Call getStallStreetAerialAsync(String slug, String from, BigDecimal days, final ApiCallback<GetStallStreetAerialResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getStallStreetAerialValidateBeforeCall(slug, _callback);
+        okhttp3.Call localVarCall = getStallStreetAerialValidateBeforeCall(slug, from, days, _callback);
         Type localVarReturnType = new TypeToken<GetStallStreetAerialResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetStallStreetAerialRequest {
+        private final String slug;
+        private String from;
+        private BigDecimal days;
+
+        private APIgetStallStreetAerialRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIgetStallStreetAerialRequest
+         */
+        public APIgetStallStreetAerialRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set days
+         * @param days  (optional)
+         * @return APIgetStallStreetAerialRequest
+         */
+        public APIgetStallStreetAerialRequest days(BigDecimal days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Build call for getStallStreetAerial
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStallStreetAerialCall(slug, from, days, _callback);
+        }
+
+        /**
+         * Execute getStallStreetAerial request
+         * @return GetStallStreetAerialResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetStallStreetAerialResponse execute() throws ApiException {
+            ApiResponse<GetStallStreetAerialResponse> localVarResp = getStallStreetAerialWithHttpInfo(slug, from, days);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getStallStreetAerial request with HTTP info returned
+         * @return ApiResponse&lt;GetStallStreetAerialResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetStallStreetAerialResponse> executeWithHttpInfo() throws ApiException {
+            return getStallStreetAerialWithHttpInfo(slug, from, days);
+        }
+
+        /**
+         * Execute getStallStreetAerial request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetStallStreetAerialResponse> _callback) throws ApiException {
+            return getStallStreetAerialAsync(slug, from, days, _callback);
+        }
+    }
+
     /**
-     * Build call for listStallListingSearch
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
+     * 
+     * @param slug  (required)
+     * @return APIgetStallStreetAerialRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -896,7 +1111,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStallListingSearchCall(final ApiCallback _callback) throws ApiException {
+    public APIgetStallStreetAerialRequest getStallStreetAerial(String slug) {
+        return new APIgetStallStreetAerialRequest(slug);
+    }
+    private okhttp3.Call listStallListingSearchCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -951,81 +1169,114 @@ public class StallsApi {
 
     }
 
-    /**
-     * Search ANY of your live Crossly listings for a stall counter or convention booth: q, category, min, max (cents), street (marks what its terms allow), limit, offset.
-     * 
-     * @return ListStallListingSearchResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStallListingSearchResponse listStallListingSearch() throws ApiException {
-        ApiResponse<ListStallListingSearchResponse> localVarResp = listStallListingSearchWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Search ANY of your live Crossly listings for a stall counter or convention booth: q, category, min, max (cents), street (marks what its terms allow), limit, offset.
-     * 
-     * @return ApiResponse&lt;ListStallListingSearchResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStallListingSearchResponse> listStallListingSearchWithHttpInfo() throws ApiException {
+    private ApiResponse<ListStallListingSearchResponse> listStallListingSearchWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listStallListingSearchValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListStallListingSearchResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Search ANY of your live Crossly listings for a stall counter or convention booth: q, category, min, max (cents), street (marks what its terms allow), limit, offset. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStallListingSearchAsync(final ApiCallback<ListStallListingSearchResponse> _callback) throws ApiException {
+    private okhttp3.Call listStallListingSearchAsync(final ApiCallback<ListStallListingSearchResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listStallListingSearchValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListStallListingSearchResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStallListingSearchRequest {
+
+        private APIlistStallListingSearchRequest() {
+        }
+
+        /**
+         * Build call for listStallListingSearch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStallListingSearchCall(_callback);
+        }
+
+        /**
+         * Execute listStallListingSearch request
+         * @return ListStallListingSearchResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStallListingSearchResponse execute() throws ApiException {
+            ApiResponse<ListStallListingSearchResponse> localVarResp = listStallListingSearchWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStallListingSearch request with HTTP info returned
+         * @return ApiResponse&lt;ListStallListingSearchResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStallListingSearchResponse> executeWithHttpInfo() throws ApiException {
+            return listStallListingSearchWithHttpInfo();
+        }
+
+        /**
+         * Execute listStallListingSearch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStallListingSearchResponse> _callback) throws ApiException {
+            return listStallListingSearchAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listStallMine
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Search ANY of your live Crossly listings for a stall counter or convention booth: q, category, min, max (cents), street (marks what its terms allow), limit, offset.
+     * 
+     * @return APIlistStallListingSearchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1038,7 +1289,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStallMineCall(final ApiCallback _callback) throws ApiException {
+    public APIlistStallListingSearchRequest listStallListingSearch() {
+        return new APIlistStallListingSearchRequest();
+    }
+    private okhttp3.Call listStallMineCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1093,82 +1347,114 @@ public class StallsApi {
 
     }
 
-    /**
-     * Your stall bookings, newest first, with visits, offers and sales while the stall was up.
-     * 
-     * @return ListStallMineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStallMineResponse listStallMine() throws ApiException {
-        ApiResponse<ListStallMineResponse> localVarResp = listStallMineWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your stall bookings, newest first, with visits, offers and sales while the stall was up.
-     * 
-     * @return ApiResponse&lt;ListStallMineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStallMineResponse> listStallMineWithHttpInfo() throws ApiException {
+    private ApiResponse<ListStallMineResponse> listStallMineWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listStallMineValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListStallMineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your stall bookings, newest first, with visits, offers and sales while the stall was up. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStallMineAsync(final ApiCallback<ListStallMineResponse> _callback) throws ApiException {
+    private okhttp3.Call listStallMineAsync(final ApiCallback<ListStallMineResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listStallMineValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListStallMineResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStallMineRequest {
+
+        private APIlistStallMineRequest() {
+        }
+
+        /**
+         * Build call for listStallMine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStallMineCall(_callback);
+        }
+
+        /**
+         * Execute listStallMine request
+         * @return ListStallMineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStallMineResponse execute() throws ApiException {
+            ApiResponse<ListStallMineResponse> localVarResp = listStallMineWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStallMine request with HTTP info returned
+         * @return ApiResponse&lt;ListStallMineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStallMineResponse> executeWithHttpInfo() throws ApiException {
+            return listStallMineWithHttpInfo();
+        }
+
+        /**
+         * Execute listStallMine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStallMineResponse> _callback) throws ApiException {
+            return listStallMineAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listStreetEvents
-     * @param slug  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your stall bookings, newest first, with visits, offers and sales while the stall was up.
+     * 
+     * @return APIlistStallMineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1181,7 +1467,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStreetEventsCall(String slug, final ApiCallback _callback) throws ApiException {
+    public APIlistStallMineRequest listStallMine() {
+        return new APIlistStallMineRequest();
+    }
+    private okhttp3.Call listStreetEventsCall(String slug, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1242,85 +1531,117 @@ public class StallsApi {
 
     }
 
-    /**
-     * Current and upcoming street events (Night Market, Swap Meet) on a street, soonest first.
-     * 
-     * @param slug  (required)
-     * @return ListStreetEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStreetEventsResponse listStreetEvents(String slug) throws ApiException {
-        ApiResponse<ListStreetEventsResponse> localVarResp = listStreetEventsWithHttpInfo(slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Current and upcoming street events (Night Market, Swap Meet) on a street, soonest first.
-     * 
-     * @param slug  (required)
-     * @return ApiResponse&lt;ListStreetEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStreetEventsResponse> listStreetEventsWithHttpInfo(String slug) throws ApiException {
+    private ApiResponse<ListStreetEventsResponse> listStreetEventsWithHttpInfo(String slug) throws ApiException {
         okhttp3.Call localVarCall = listStreetEventsValidateBeforeCall(slug, null);
         Type localVarReturnType = new TypeToken<ListStreetEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Current and upcoming street events (Night Market, Swap Meet) on a street, soonest first. (asynchronously)
-     * 
-     * @param slug  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStreetEventsAsync(String slug, final ApiCallback<ListStreetEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listStreetEventsAsync(String slug, final ApiCallback<ListStreetEventsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listStreetEventsValidateBeforeCall(slug, _callback);
         Type localVarReturnType = new TypeToken<ListStreetEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStreetEventsRequest {
+        private final String slug;
+
+        private APIlistStreetEventsRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Build call for listStreetEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStreetEventsCall(slug, _callback);
+        }
+
+        /**
+         * Execute listStreetEvents request
+         * @return ListStreetEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStreetEventsResponse execute() throws ApiException {
+            ApiResponse<ListStreetEventsResponse> localVarResp = listStreetEventsWithHttpInfo(slug);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStreetEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListStreetEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStreetEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listStreetEventsWithHttpInfo(slug);
+        }
+
+        /**
+         * Execute listStreetEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStreetEventsResponse> _callback) throws ApiException {
+            return listStreetEventsAsync(slug, _callback);
+        }
+    }
+
     /**
-     * Build call for listStreetStalls
+     * Current and upcoming street events (Night Market, Swap Meet) on a street, soonest first.
+     * 
      * @param slug  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIlistStreetEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1333,7 +1654,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listStreetStallsCall(String slug, final ApiCallback _callback) throws ApiException {
+    public APIlistStreetEventsRequest listStreetEvents(String slug) {
+        return new APIlistStreetEventsRequest(slug);
+    }
+    private okhttp3.Call listStreetStallsCall(String slug, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1394,85 +1718,117 @@ public class StallsApi {
 
     }
 
-    /**
-     * Today&#39;s pop-up stalls on a street (each with its live listings, awning, sign and seller), plus the spots still free today. meta carries the street, the phase (day / night_market / swap_meet) and the free spots.
-     * 
-     * @param slug  (required)
-     * @return ListStreetStallsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListStreetStallsResponse listStreetStalls(String slug) throws ApiException {
-        ApiResponse<ListStreetStallsResponse> localVarResp = listStreetStallsWithHttpInfo(slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Today&#39;s pop-up stalls on a street (each with its live listings, awning, sign and seller), plus the spots still free today. meta carries the street, the phase (day / night_market / swap_meet) and the free spots.
-     * 
-     * @param slug  (required)
-     * @return ApiResponse&lt;ListStreetStallsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListStreetStallsResponse> listStreetStallsWithHttpInfo(String slug) throws ApiException {
+    private ApiResponse<ListStreetStallsResponse> listStreetStallsWithHttpInfo(String slug) throws ApiException {
         okhttp3.Call localVarCall = listStreetStallsValidateBeforeCall(slug, null);
         Type localVarReturnType = new TypeToken<ListStreetStallsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Today&#39;s pop-up stalls on a street (each with its live listings, awning, sign and seller), plus the spots still free today. meta carries the street, the phase (day / night_market / swap_meet) and the free spots. (asynchronously)
-     * 
-     * @param slug  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listStreetStallsAsync(String slug, final ApiCallback<ListStreetStallsResponse> _callback) throws ApiException {
+    private okhttp3.Call listStreetStallsAsync(String slug, final ApiCallback<ListStreetStallsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listStreetStallsValidateBeforeCall(slug, _callback);
         Type localVarReturnType = new TypeToken<ListStreetStallsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistStreetStallsRequest {
+        private final String slug;
+
+        private APIlistStreetStallsRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Build call for listStreetStalls
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listStreetStallsCall(slug, _callback);
+        }
+
+        /**
+         * Execute listStreetStalls request
+         * @return ListStreetStallsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListStreetStallsResponse execute() throws ApiException {
+            ApiResponse<ListStreetStallsResponse> localVarResp = listStreetStallsWithHttpInfo(slug);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listStreetStalls request with HTTP info returned
+         * @return ApiResponse&lt;ListStreetStallsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListStreetStallsResponse> executeWithHttpInfo() throws ApiException {
+            return listStreetStallsWithHttpInfo(slug);
+        }
+
+        /**
+         * Execute listStreetStalls request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListStreetStallsResponse> _callback) throws ApiException {
+            return listStreetStallsAsync(slug, _callback);
+        }
+    }
+
     /**
-     * Build call for updateStallBooking
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Today&#39;s pop-up stalls on a street (each with its live listings, awning, sign and seller), plus the spots still free today. meta carries the street, the phase (day / night_market / swap_meet) and the free spots.
+     * 
+     * @param slug  (required)
+     * @return APIlistStreetStallsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1485,7 +1841,10 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStallBookingCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistStreetStallsRequest listStreetStalls(String slug) {
+        return new APIlistStreetStallsRequest(slug);
+    }
+    private okhttp3.Call updateStallBookingCall(String id, UpdateStallBookingRequest updateStallBookingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1500,7 +1859,7 @@ public class StallsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateStallBookingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/stalls/bookings/{id}"
@@ -1521,7 +1880,7 @@ public class StallsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1533,7 +1892,7 @@ public class StallsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateStallBookingValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateStallBookingValidateBeforeCall(String id, UpdateStallBookingRequest updateStallBookingRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1541,65 +1900,133 @@ public class StallsApi {
         }
         
 
-        okhttp3.Call localVarCall = updateStallBookingCall(id, _callback);
+        okhttp3.Call localVarCall = updateStallBookingCall(id, updateStallBookingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
-     * 
-     * @param id  (required)
-     * @return CreateStallBookResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateStallBookResponse updateStallBooking(String id) throws ApiException {
-        ApiResponse<CreateStallBookResponse> localVarResp = updateStallBookingWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateStallBookResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateStallBookResponse> updateStallBookingWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateStallBookingValidateBeforeCall(id, null);
+    private ApiResponse<CreateStallBookResponse> updateStallBookingWithHttpInfo(String id, UpdateStallBookingRequest updateStallBookingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStallBookingValidateBeforeCall(id, updateStallBookingRequest, null);
         Type localVarReturnType = new TypeToken<CreateStallBookResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateStallBookingAsync(String id, UpdateStallBookingRequest updateStallBookingRequest, final ApiCallback<CreateStallBookResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateStallBookingValidateBeforeCall(id, updateStallBookingRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateStallBookResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateStallBookingRequest {
+        private final String id;
+        private UpdateStallBookingRequest updateStallBookingRequest;
+
+        private APIupdateStallBookingRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateStallBookingRequest
+         * @param updateStallBookingRequest  (optional)
+         * @return APIupdateStallBookingRequest
+         */
+        public APIupdateStallBookingRequest updateStallBookingRequest(UpdateStallBookingRequest updateStallBookingRequest) {
+            this.updateStallBookingRequest = updateStallBookingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateStallBooking
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateStallBookingCall(id, updateStallBookingRequest, _callback);
+        }
+
+        /**
+         * Execute updateStallBooking request
+         * @return CreateStallBookResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateStallBookResponse execute() throws ApiException {
+            ApiResponse<CreateStallBookResponse> localVarResp = updateStallBookingWithHttpInfo(id, updateStallBookingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateStallBooking request with HTTP info returned
+         * @return ApiResponse&lt;CreateStallBookResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateStallBookResponse> executeWithHttpInfo() throws ApiException {
+            return updateStallBookingWithHttpInfo(id, updateStallBookingRequest);
+        }
+
+        /**
+         * Execute updateStallBooking request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateStallBookResponse> _callback) throws ApiException {
+            return updateStallBookingAsync(id, updateStallBookingRequest, _callback);
+        }
+    }
+
     /**
-     * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant. (asynchronously)
+     * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateStallBookingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1612,11 +2039,7 @@ public class StallsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateStallBookingAsync(String id, final ApiCallback<CreateStallBookResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateStallBookingValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateStallBookResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateStallBookingRequest updateStallBooking(String id) {
+        return new APIupdateStallBookingRequest(id);
     }
 }

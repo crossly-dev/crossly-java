@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListBillingAppAllowancesItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListBillingAppAllowancesItem {
   public static final String SERIALIZED_NAME_LABEL = "label";
   @SerializedName(SERIALIZED_NAME_LABEL)
@@ -166,6 +166,10 @@ public class ListBillingAppAllowancesItem {
   public static final String SERIALIZED_NAME_RESETS_AT = "resetsAt";
   @SerializedName(SERIALIZED_NAME_RESETS_AT)
   private String resetsAt;
+
+  public static final String SERIALIZED_NAME_STORE_USED = "storeUsed";
+  @SerializedName(SERIALIZED_NAME_STORE_USED)
+  private BigDecimal storeUsed;
 
   public ListBillingAppAllowancesItem() { 
   }
@@ -405,6 +409,29 @@ public class ListBillingAppAllowancesItem {
   }
 
 
+  public ListBillingAppAllowancesItem storeUsed(BigDecimal storeUsed) {
+    
+    this.storeUsed = storeUsed;
+    return this;
+  }
+
+   /**
+   * Of &#x60;used&#x60;, the units in the asked store&#39;s plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked.
+   * @return storeUsed
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Of `used`, the units in the asked store's plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked.")
+
+  public BigDecimal getStoreUsed() {
+    return storeUsed;
+  }
+
+
+  public void setStoreUsed(BigDecimal storeUsed) {
+    this.storeUsed = storeUsed;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -423,7 +450,8 @@ public class ListBillingAppAllowancesItem {
         Objects.equals(this.platforms, listBillingAppAllowancesItem.platforms) &&
         Objects.equals(this.limitMode, listBillingAppAllowancesItem.limitMode) &&
         Objects.equals(this.limitPeriod, listBillingAppAllowancesItem.limitPeriod) &&
-        Objects.equals(this.resetsAt, listBillingAppAllowancesItem.resetsAt);
+        Objects.equals(this.resetsAt, listBillingAppAllowancesItem.resetsAt) &&
+        Objects.equals(this.storeUsed, listBillingAppAllowancesItem.storeUsed);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -432,7 +460,7 @@ public class ListBillingAppAllowancesItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(label, appId, appName, limit, used, remaining, platforms, limitMode, limitPeriod, resetsAt);
+    return Objects.hash(label, appId, appName, limit, used, remaining, platforms, limitMode, limitPeriod, resetsAt, storeUsed);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -456,6 +484,7 @@ public class ListBillingAppAllowancesItem {
     sb.append("    limitMode: ").append(toIndentedString(limitMode)).append("\n");
     sb.append("    limitPeriod: ").append(toIndentedString(limitPeriod)).append("\n");
     sb.append("    resetsAt: ").append(toIndentedString(resetsAt)).append("\n");
+    sb.append("    storeUsed: ").append(toIndentedString(storeUsed)).append("\n");
     sb.append("}");
     return sb.toString();
   }

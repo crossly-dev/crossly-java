@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListVaultMarketHoldingsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListVaultMarketHoldingsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -191,6 +191,10 @@ public class ListVaultMarketHoldingsItem {
   public static final String SERIALIZED_NAME_DEPOSIT = "deposit";
   @SerializedName(SERIALIZED_NAME_DEPOSIT)
   private ListVaultMarketHoldingsItemDeposit deposit;
+
+  public static final String SERIALIZED_NAME_INVENTORY_ITEM_ID = "inventoryItemId";
+  @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
+  private String inventoryItemId;
 
   public static final String SERIALIZED_NAME_ACTIONS = "actions";
   @SerializedName(SERIALIZED_NAME_ACTIONS)
@@ -820,6 +824,29 @@ public class ListVaultMarketHoldingsItem {
   }
 
 
+  public ListVaultMarketHoldingsItem inventoryItemId(String inventoryItemId) {
+    
+    this.inventoryItemId = inventoryItemId;
+    return this;
+  }
+
+   /**
+   * The seller&#39;s inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units.
+   * @return inventoryItemId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units.")
+
+  public String getInventoryItemId() {
+    return inventoryItemId;
+  }
+
+
+  public void setInventoryItemId(String inventoryItemId) {
+    this.inventoryItemId = inventoryItemId;
+  }
+
+
   public ListVaultMarketHoldingsItem actions(ListVaultMarketHoldingsItemActions actions) {
     
     this.actions = actions;
@@ -879,6 +906,7 @@ public class ListVaultMarketHoldingsItem {
         Objects.equals(this.createdAt, listVaultMarketHoldingsItem.createdAt) &&
         Objects.equals(this.updatedAt, listVaultMarketHoldingsItem.updatedAt) &&
         Objects.equals(this.deposit, listVaultMarketHoldingsItem.deposit) &&
+        Objects.equals(this.inventoryItemId, listVaultMarketHoldingsItem.inventoryItemId) &&
         Objects.equals(this.actions, listVaultMarketHoldingsItem.actions);
   }
 
@@ -888,7 +916,7 @@ public class ListVaultMarketHoldingsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, situation, past, source, name, imageUrl, variantLabel, condition, gradeKey, bookKey, location, valueCents, valueSource, markCents, lastSaleCents, declaredValueCents, insuredValueCents, storageAccruedCents, askPriceCents, earlyWithdrawFeeCents, withdrawSpeed, withdrawTracking, receivedAt, createdAt, updatedAt, deposit, actions);
+    return Objects.hash(id, status, situation, past, source, name, imageUrl, variantLabel, condition, gradeKey, bookKey, location, valueCents, valueSource, markCents, lastSaleCents, declaredValueCents, insuredValueCents, storageAccruedCents, askPriceCents, earlyWithdrawFeeCents, withdrawSpeed, withdrawTracking, receivedAt, createdAt, updatedAt, deposit, inventoryItemId, actions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -929,6 +957,7 @@ public class ListVaultMarketHoldingsItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    deposit: ").append(toIndentedString(deposit)).append("\n");
+    sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
     sb.append("    actions: ").append(toIndentedString(actions)).append("\n");
     sb.append("}");
     return sb.toString();

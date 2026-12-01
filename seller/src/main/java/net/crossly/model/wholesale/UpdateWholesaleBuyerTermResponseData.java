@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * UpdateWholesaleBuyerTermResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateWholesaleBuyerTermResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -44,13 +44,13 @@ public class UpdateWholesaleBuyerTermResponseData {
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
   private OffsetDateTime createdAt;
 
-  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
-  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
-  private String buyerUserId;
-
   public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
+
+  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
+  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
+  private String buyerUserId;
 
   public static final String SERIALIZED_NAME_NET_DAYS = "netDays";
   @SerializedName(SERIALIZED_NAME_NET_DAYS)
@@ -136,29 +136,6 @@ public class UpdateWholesaleBuyerTermResponseData {
   }
 
 
-  public UpdateWholesaleBuyerTermResponseData buyerUserId(String buyerUserId) {
-    
-    this.buyerUserId = buyerUserId;
-    return this;
-  }
-
-   /**
-   * Get buyerUserId
-   * @return buyerUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getBuyerUserId() {
-    return buyerUserId;
-  }
-
-
-  public void setBuyerUserId(String buyerUserId) {
-    this.buyerUserId = buyerUserId;
-  }
-
-
   public UpdateWholesaleBuyerTermResponseData sellerUserId(String sellerUserId) {
     
     this.sellerUserId = sellerUserId;
@@ -179,6 +156,29 @@ public class UpdateWholesaleBuyerTermResponseData {
 
   public void setSellerUserId(String sellerUserId) {
     this.sellerUserId = sellerUserId;
+  }
+
+
+  public UpdateWholesaleBuyerTermResponseData buyerUserId(String buyerUserId) {
+    
+    this.buyerUserId = buyerUserId;
+    return this;
+  }
+
+   /**
+   * Get buyerUserId
+   * @return buyerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getBuyerUserId() {
+    return buyerUserId;
+  }
+
+
+  public void setBuyerUserId(String buyerUserId) {
+    this.buyerUserId = buyerUserId;
   }
 
 
@@ -263,8 +263,8 @@ public class UpdateWholesaleBuyerTermResponseData {
     return Objects.equals(this.id, updateWholesaleBuyerTermResponseData.id) &&
         Objects.equals(this.active, updateWholesaleBuyerTermResponseData.active) &&
         Objects.equals(this.createdAt, updateWholesaleBuyerTermResponseData.createdAt) &&
-        Objects.equals(this.buyerUserId, updateWholesaleBuyerTermResponseData.buyerUserId) &&
         Objects.equals(this.sellerUserId, updateWholesaleBuyerTermResponseData.sellerUserId) &&
+        Objects.equals(this.buyerUserId, updateWholesaleBuyerTermResponseData.buyerUserId) &&
         Objects.equals(this.netDays, updateWholesaleBuyerTermResponseData.netDays) &&
         Objects.equals(this.creditLimitCents, updateWholesaleBuyerTermResponseData.creditLimitCents) &&
         Objects.equals(this.discountPercentBps, updateWholesaleBuyerTermResponseData.discountPercentBps);
@@ -276,7 +276,7 @@ public class UpdateWholesaleBuyerTermResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, active, createdAt, buyerUserId, sellerUserId, netDays, creditLimitCents, discountPercentBps);
+    return Objects.hash(id, active, createdAt, sellerUserId, buyerUserId, netDays, creditLimitCents, discountPercentBps);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -293,8 +293,8 @@ public class UpdateWholesaleBuyerTermResponseData {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
-    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
     sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
     sb.append("    netDays: ").append(toIndentedString(netDays)).append("\n");
     sb.append("    creditLimitCents: ").append(toIndentedString(creditLimitCents)).append("\n");
     sb.append("    discountPercentBps: ").append(toIndentedString(discountPercentBps)).append("\n");

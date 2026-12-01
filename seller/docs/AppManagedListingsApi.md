@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 <a name="createListingCommandAck"></a>
 # **createListingCommandAck**
-> ListListingCommandsItem createListingCommandAck(id)
+> ListListingCommandsItem createListingCommandAck(id).execute();
 
 Acknowledge a command (you will act on it). Extends its deadline: 24 h for listing commands; tracking 2 h, cancel 4 h, refund 24 h, message 1 h.
 
@@ -51,7 +51,8 @@ public class Example {
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListListingCommandsItem result = apiInstance.createListingCommandAck(id);
+      ListListingCommandsItem result = apiInstance.createListingCommandAck(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingCommandAck");
@@ -96,7 +97,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingCommandComplete"></a>
 # **createListingCommandComplete**
-> ListListingCommandsItem createListingCommandComplete(id)
+> ListListingCommandsItem createListingCommandComplete(id).createListingCommandCompleteRequest(createListingCommandCompleteRequest).execute();
 
 Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
 
@@ -121,8 +122,11 @@ public class Example {
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateListingCommandCompleteRequest createListingCommandCompleteRequest = new CreateListingCommandCompleteRequest(); // CreateListingCommandCompleteRequest | 
     try {
-      ListListingCommandsItem result = apiInstance.createListingCommandComplete(id);
+      ListListingCommandsItem result = apiInstance.createListingCommandComplete(id)
+            .createListingCommandCompleteRequest(createListingCommandCompleteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingCommandComplete");
@@ -140,6 +144,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createListingCommandCompleteRequest** | **CreateListingCommandCompleteRequest**|  | [optional]
 
 ### Return type
 
@@ -151,7 +156,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -167,7 +172,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingCommandFail"></a>
 # **createListingCommandFail**
-> ListListingCommandsItem createListingCommandFail(id)
+> ListListingCommandsItem createListingCommandFail(id, createListingCommandFailRequest).execute();
 
 Report a command failed, with a reason the seller will see.
 
@@ -192,8 +197,10 @@ public class Example {
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateListingCommandFailRequest createListingCommandFailRequest = new CreateListingCommandFailRequest(); // CreateListingCommandFailRequest | 
     try {
-      ListListingCommandsItem result = apiInstance.createListingCommandFail(id);
+      ListListingCommandsItem result = apiInstance.createListingCommandFail(id, createListingCommandFailRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingCommandFail");
@@ -211,6 +218,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createListingCommandFailRequest** | **CreateListingCommandFailRequest**|  |
 
 ### Return type
 
@@ -222,7 +230,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -238,7 +246,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingEvent"></a>
 # **createListingEvent**
-> CreateListingEventResponse createListingEvent(id)
+> CreateListingEventResponse createListingEvent(id, createListingEventRequest).execute();
 
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
 
@@ -265,8 +273,10 @@ public class Example {
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateListingEventRequest createListingEventRequest = new CreateListingEventRequest(); // CreateListingEventRequest | 
     try {
-      CreateListingEventResponse result = apiInstance.createListingEvent(id);
+      CreateListingEventResponse result = apiInstance.createListingEvent(id, createListingEventRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingEvent");
@@ -284,6 +294,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createListingEventRequest** | **CreateListingEventRequest**|  |
 
 ### Return type
 
@@ -295,7 +306,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -311,7 +322,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingEvent2"></a>
 # **createListingEvent2**
-> CreateListingEvent2Response createListingEvent2()
+> CreateListingEvent2Response createListingEvent2(createListingEvent2Request).execute();
 
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
 
@@ -335,8 +346,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
+    CreateListingEvent2Request createListingEvent2Request = new CreateListingEvent2Request(); // CreateListingEvent2Request | 
     try {
-      CreateListingEvent2Response result = apiInstance.createListingEvent2();
+      CreateListingEvent2Response result = apiInstance.createListingEvent2(createListingEvent2Request)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingEvent2");
@@ -350,7 +363,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingEvent2Request** | **CreateListingEvent2Request**|  |
 
 ### Return type
 
@@ -362,7 +378,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -378,7 +394,7 @@ This endpoint does not need any parameter.
 
 <a name="createListingLink"></a>
 # **createListingLink**
-> CreateListingLinkResponse createListingLink()
+> CreateListingLinkResponse createListingLink(createListingLinkRequest).execute();
 
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
 
@@ -404,8 +420,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
+    CreateListingLinkRequest createListingLinkRequest = new CreateListingLinkRequest(); // CreateListingLinkRequest | 
     try {
-      CreateListingLinkResponse result = apiInstance.createListingLink();
+      CreateListingLinkResponse result = apiInstance.createListingLink(createListingLinkRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingLink");
@@ -419,7 +437,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkRequest** | **CreateListingLinkRequest**|  |
 
 ### Return type
 
@@ -431,7 +452,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -447,7 +468,7 @@ This endpoint does not need any parameter.
 
 <a name="createListingLinkBulk"></a>
 # **createListingLinkBulk**
-> CreateListingLinkBulkResponse createListingLinkBulk()
+> CreateListingLinkBulkResponse createListingLinkBulk(createListingLinkBulkRequest).execute();
 
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
 
@@ -471,8 +492,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
+    CreateListingLinkBulkRequest createListingLinkBulkRequest = new CreateListingLinkBulkRequest(); // CreateListingLinkBulkRequest | 
     try {
-      CreateListingLinkBulkResponse result = apiInstance.createListingLinkBulk();
+      CreateListingLinkBulkResponse result = apiInstance.createListingLinkBulk(createListingLinkBulkRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingLinkBulk");
@@ -486,7 +509,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkBulkRequest** | **CreateListingLinkBulkRequest**|  |
 
 ### Return type
 
@@ -498,7 +524,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -514,7 +540,7 @@ This endpoint does not need any parameter.
 
 <a name="createListingPlatformReclone"></a>
 # **createListingPlatformReclone**
-> CreateListingPlatformRecloneResponse createListingPlatformReclone(id, platform)
+> CreateListingPlatformRecloneResponse createListingPlatformReclone(id, platform).createListingPlatformRecloneRequest(createListingPlatformRecloneRequest).execute();
 
 End this marketplace item and relist it under Crossly. Requires consent: true.
 
@@ -542,8 +568,11 @@ public class Example {
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     String platform = "platform_example"; // String | 
+    CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest = new CreateListingPlatformRecloneRequest(); // CreateListingPlatformRecloneRequest | 
     try {
-      CreateListingPlatformRecloneResponse result = apiInstance.createListingPlatformReclone(id, platform);
+      CreateListingPlatformRecloneResponse result = apiInstance.createListingPlatformReclone(id, platform)
+            .createListingPlatformRecloneRequest(createListingPlatformRecloneRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingPlatformReclone");
@@ -562,6 +591,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
  **platform** | **String**|  |
+ **createListingPlatformRecloneRequest** | **CreateListingPlatformRecloneRequest**|  | [optional]
 
 ### Return type
 
@@ -573,7 +603,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -589,7 +619,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingPlatformRecloneCancel"></a>
 # **createListingPlatformRecloneCancel**
-> CreateListingPlatformRecloneResponse createListingPlatformRecloneCancel(id, platform)
+> CreateListingPlatformRecloneResponse createListingPlatformRecloneCancel(id, platform).execute();
 
 Cancel a relist still waiting for you to end the old item.
 
@@ -616,7 +646,8 @@ public class Example {
     UUID id = UUID.randomUUID(); // UUID | 
     String platform = "platform_example"; // String | 
     try {
-      CreateListingPlatformRecloneResponse result = apiInstance.createListingPlatformRecloneCancel(id, platform);
+      CreateListingPlatformRecloneResponse result = apiInstance.createListingPlatformRecloneCancel(id, platform)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingPlatformRecloneCancel");
@@ -662,7 +693,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingPlatformRecloneSellerEnded"></a>
 # **createListingPlatformRecloneSellerEnded**
-> CreateListingPlatformRecloneResponse createListingPlatformRecloneSellerEnded(id, platform)
+> CreateListingPlatformRecloneResponse createListingPlatformRecloneSellerEnded(id, platform).execute();
 
 You ended the old item on the marketplace yourself (Done).
 
@@ -689,7 +720,8 @@ public class Example {
     UUID id = UUID.randomUUID(); // UUID | 
     String platform = "platform_example"; // String | 
     try {
-      CreateListingPlatformRecloneResponse result = apiInstance.createListingPlatformRecloneSellerEnded(id, platform);
+      CreateListingPlatformRecloneResponse result = apiInstance.createListingPlatformRecloneSellerEnded(id, platform)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingPlatformRecloneSellerEnded");
@@ -735,7 +767,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingPlatformTakeOver"></a>
 # **createListingPlatformTakeOver**
-> CreateListingPlatformTakeOverResponse createListingPlatformTakeOver(id, platform)
+> CreateListingPlatformTakeOverResponse createListingPlatformTakeOver(id, platform).createOrderTakeOverRequest(createOrderTakeOverRequest).execute();
 
 Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
 
@@ -763,8 +795,11 @@ public class Example {
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     String platform = "platform_example"; // String | 
+    CreateOrderTakeOverRequest createOrderTakeOverRequest = new CreateOrderTakeOverRequest(); // CreateOrderTakeOverRequest | 
     try {
-      CreateListingPlatformTakeOverResponse result = apiInstance.createListingPlatformTakeOver(id, platform);
+      CreateListingPlatformTakeOverResponse result = apiInstance.createListingPlatformTakeOver(id, platform)
+            .createOrderTakeOverRequest(createOrderTakeOverRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingPlatformTakeOver");
@@ -783,6 +818,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
  **platform** | **String**|  |
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -794,7 +830,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -810,7 +846,7 @@ Name | Type | Description  | Notes
 
 <a name="createListingUnlink"></a>
 # **createListingUnlink**
-> CreateListingUnlinkResponse createListingUnlink(id)
+> CreateListingUnlinkResponse createListingUnlink(id).execute();
 
 Stop the app managing this listing. It stays live everywhere; the app&#39;s Crossly Shop fee ends for future sales.
 
@@ -836,7 +872,8 @@ public class Example {
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateListingUnlinkResponse result = apiInstance.createListingUnlink(id);
+      CreateListingUnlinkResponse result = apiInstance.createListingUnlink(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createListingUnlink");
@@ -881,7 +918,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderEvent"></a>
 # **createOrderEvent**
-> CreateOrderEventResponse createOrderEvent()
+> CreateOrderEventResponse createOrderEvent(createOrderEventRequest).execute();
 
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
 
@@ -905,8 +942,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
+    CreateOrderEventRequest createOrderEventRequest = new CreateOrderEventRequest(); // CreateOrderEventRequest | 
     try {
-      CreateOrderEventResponse result = apiInstance.createOrderEvent();
+      CreateOrderEventResponse result = apiInstance.createOrderEvent(createOrderEventRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createOrderEvent");
@@ -920,7 +959,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderEventRequest** | **CreateOrderEventRequest**|  |
 
 ### Return type
 
@@ -932,7 +974,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -948,7 +990,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderTakeOver"></a>
 # **createOrderTakeOver**
-> CreateOrderTakeOverResponse createOrderTakeOver(id)
+> CreateOrderTakeOverResponse createOrderTakeOver(id).createOrderTakeOverRequest(createOrderTakeOverRequest).execute();
 
 Take over the app-managed item behind an order; its actions then go through your own connection.
 
@@ -973,8 +1015,11 @@ public class Example {
 
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderTakeOverRequest createOrderTakeOverRequest = new CreateOrderTakeOverRequest(); // CreateOrderTakeOverRequest | 
     try {
-      CreateOrderTakeOverResponse result = apiInstance.createOrderTakeOver(id);
+      CreateOrderTakeOverResponse result = apiInstance.createOrderTakeOver(id)
+            .createOrderTakeOverRequest(createOrderTakeOverRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#createOrderTakeOver");
@@ -992,6 +1037,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -1003,7 +1049,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1019,7 +1065,7 @@ Name | Type | Description  | Notes
 
 <a name="getListingManagement"></a>
 # **getListingManagement**
-> GetListingManagementResponse getListingManagement(id)
+> GetListingManagementResponse getListingManagement(id).execute();
 
 Which app manages this listing (null when none). Its fee is charged only on Crossly Shop sales, never on eBay or other marketplaces.
 
@@ -1045,7 +1091,8 @@ public class Example {
     AppManagedListingsApi apiInstance = new AppManagedListingsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetListingManagementResponse result = apiInstance.getListingManagement(id);
+      GetListingManagementResponse result = apiInstance.getListingManagement(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#getListingManagement");
@@ -1090,7 +1137,7 @@ Name | Type | Description  | Notes
 
 <a name="getListingPlatformReclone"></a>
 # **getListingPlatformReclone**
-> GetListingPlatformRecloneResponse getListingPlatformReclone(id, platform)
+> GetListingPlatformRecloneResponse getListingPlatformReclone(id, platform).execute();
 
 The latest relist-under-Crossly run for this listing on a platform (null when none).
 
@@ -1117,7 +1164,8 @@ public class Example {
     UUID id = UUID.randomUUID(); // UUID | 
     String platform = "platform_example"; // String | 
     try {
-      GetListingPlatformRecloneResponse result = apiInstance.getListingPlatformReclone(id, platform);
+      GetListingPlatformRecloneResponse result = apiInstance.getListingPlatformReclone(id, platform)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#getListingPlatformReclone");
@@ -1163,7 +1211,7 @@ Name | Type | Description  | Notes
 
 <a name="listListingCommands"></a>
 # **listListingCommands**
-> ListListingCommandsResponse listListingCommands(state, type, limit, page)
+> ListListingCommandsResponse listListingCommands().state(state).type(type).limit(limit).page(page).execute();
 
 Your app&#39;s listing (delist/update/relist) and order (submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer) commands for this seller (default: open ones), oldest first.
 
@@ -1192,7 +1240,12 @@ public class Example {
     Integer limit = 56; // Integer | 
     Integer page = 56; // Integer | 
     try {
-      ListListingCommandsResponse result = apiInstance.listListingCommands(state, type, limit, page);
+      ListListingCommandsResponse result = apiInstance.listListingCommands()
+            .state(state)
+            .type(type)
+            .limit(limit)
+            .page(page)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppManagedListingsApi#listListingCommands");

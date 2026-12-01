@@ -29,16 +29,16 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * An action waiting on the buyer&#39;s \&quot;yes\&quot; (a return, a dispute, a cancel request) — orders.ts.
  */
 @ApiModel(description = "An action waiting on the buyer's \"yes\" (a return, a dispute, a cancel request) — orders.ts.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerAgentSessionResponseBriefPending {
   /**
    * Gets or Sets kind
    */
   @JsonAdapter(KindEnum.Adapter.class)
   public enum KindEnum {
-    RETURN("return"),
-    
     CANCEL("cancel"),
+    
+    RETURN("return"),
     
     DISPUTE("dispute");
 

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,13 +29,14 @@ import net.crossly.model.analytic.GetAnalyticInventoryResponseDataHealth;
 import net.crossly.model.analytic.GetAnalyticInventoryResponseDataPeriod;
 import net.crossly.model.analytic.GetAnalyticMarketplaceResponseDataHeadToHead;
 import net.crossly.model.analytic.GetAnalyticMarketplaceResponseDataInsights;
+import net.crossly.model.analytic.GetAnalyticMarketplaceResponseDataReturnReasons;
 import net.crossly.model.analytic.GetAnalyticMarketplaceResponseDataRows;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetAnalyticMarketplaceResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAnalyticMarketplaceResponseData {
   public static final String SERIALIZED_NAME_PERIOD = "period";
   @SerializedName(SERIALIZED_NAME_PERIOD)
@@ -56,6 +57,10 @@ public class GetAnalyticMarketplaceResponseData {
   public static final String SERIALIZED_NAME_INSIGHTS = "insights";
   @SerializedName(SERIALIZED_NAME_INSIGHTS)
   private List<GetAnalyticMarketplaceResponseDataInsights> insights = new ArrayList<GetAnalyticMarketplaceResponseDataInsights>();
+
+  public static final String SERIALIZED_NAME_RETURN_REASONS = "returnReasons";
+  @SerializedName(SERIALIZED_NAME_RETURN_REASONS)
+  private List<GetAnalyticMarketplaceResponseDataReturnReasons> returnReasons = new ArrayList<GetAnalyticMarketplaceResponseDataReturnReasons>();
 
   public GetAnalyticMarketplaceResponseData() { 
   }
@@ -185,6 +190,34 @@ public class GetAnalyticMarketplaceResponseData {
   }
 
 
+  public GetAnalyticMarketplaceResponseData returnReasons(List<GetAnalyticMarketplaceResponseDataReturnReasons> returnReasons) {
+    
+    this.returnReasons = returnReasons;
+    return this;
+  }
+
+  public GetAnalyticMarketplaceResponseData addReturnReasonsItem(GetAnalyticMarketplaceResponseDataReturnReasons returnReasonsItem) {
+    this.returnReasons.add(returnReasonsItem);
+    return this;
+  }
+
+   /**
+   * Why things came back: the period&#39;s returns (returns_records by requested_at, the same rows the returnRate reads) grouped by their order&#39;s platform, the sold listing&#39;s main category and the return&#39;s reason, most returns first (top 50). A marketplace-reported return carries the platform&#39;s reason in words (api-orders returns/platform-return.ts); a return with none is &#x60;reason: null&#x60;.
+   * @return returnReasons
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Why things came back: the period's returns (returns_records by requested_at, the same rows the returnRate reads) grouped by their order's platform, the sold listing's main category and the return's reason, most returns first (top 50). A marketplace-reported return carries the platform's reason in words (api-orders returns/platform-return.ts); a return with none is `reason: null`.")
+
+  public List<GetAnalyticMarketplaceResponseDataReturnReasons> getReturnReasons() {
+    return returnReasons;
+  }
+
+
+  public void setReturnReasons(List<GetAnalyticMarketplaceResponseDataReturnReasons> returnReasons) {
+    this.returnReasons = returnReasons;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -198,7 +231,8 @@ public class GetAnalyticMarketplaceResponseData {
         Objects.equals(this.rows, getAnalyticMarketplaceResponseData.rows) &&
         Objects.equals(this.headToHead, getAnalyticMarketplaceResponseData.headToHead) &&
         Objects.equals(this.health, getAnalyticMarketplaceResponseData.health) &&
-        Objects.equals(this.insights, getAnalyticMarketplaceResponseData.insights);
+        Objects.equals(this.insights, getAnalyticMarketplaceResponseData.insights) &&
+        Objects.equals(this.returnReasons, getAnalyticMarketplaceResponseData.returnReasons);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -207,7 +241,7 @@ public class GetAnalyticMarketplaceResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(period, rows, headToHead, health, insights);
+    return Objects.hash(period, rows, headToHead, health, insights, returnReasons);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -226,6 +260,7 @@ public class GetAnalyticMarketplaceResponseData {
     sb.append("    headToHead: ").append(toIndentedString(headToHead)).append("\n");
     sb.append("    health: ").append(toIndentedString(health)).append("\n");
     sb.append("    insights: ").append(toIndentedString(insights)).append("\n");
+    sb.append("    returnReasons: ").append(toIndentedString(returnReasons)).append("\n");
     sb.append("}");
     return sb.toString();
   }

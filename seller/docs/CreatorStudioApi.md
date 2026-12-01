@@ -4,6 +4,9 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createCreatorCardGame**](CreatorStudioApi.md#createCreatorCardGame) | **POST** /v1/creator/cards/games | Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+[**createCreatorCardGameCheck**](CreatorStudioApi.md#createCreatorCardGameCheck) | **POST** /v1/creator/cards/games/{id}/check | The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+[**createCreatorCardGamePublish**](CreatorStudioApi.md#createCreatorCardGamePublish) | **POST** /v1/creator/cards/games/{id}/publish | Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
 [**createCreatorCardSet**](CreatorStudioApi.md#createCreatorCardSet) | **POST** /v1/creator/cards/sets | Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
 [**createCreatorCardSetArt**](CreatorStudioApi.md#createCreatorCardSetArt) | **POST** /v1/creator/cards/sets/{id}/art/{slug} | One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 [**createCreatorCardSetCheck**](CreatorStudioApi.md#createCreatorCardSetCheck) | **POST** /v1/creator/cards/sets/{id}/check | The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
@@ -21,9 +24,11 @@ Method | HTTP request | Description
 [**createCreatorReviewReply**](CreatorStudioApi.md#createCreatorReviewReply) | **POST** /v1/creator/reviews/{reviewId}/reply | Reply to a buyer review of your creation (or change your reply).
 [**createCreatorReviewReport**](CreatorStudioApi.md#createCreatorReviewReport) | **POST** /v1/creator/reviews/{reviewId}/report | Report a buyer review to Crossly (abuse, spam, not a real buyer).
 [**createCreatorReviewUnhide**](CreatorStudioApi.md#createCreatorReviewUnhide) | **POST** /v1/creator/reviews/{reviewId}/unhide | Show a hidden buyer review on your page again.
+[**deleteCreatorCardGame**](CreatorStudioApi.md#deleteCreatorCardGame) | **DELETE** /v1/creator/cards/games/{id} | Delete a composed card game that was never published.
 [**deleteCreatorCardSet**](CreatorStudioApi.md#deleteCreatorCardSet) | **DELETE** /v1/creator/cards/sets/{id} | Delete a set draft that was never published.
 [**deleteCreatorItemModel**](CreatorStudioApi.md#deleteCreatorItemModel) | **DELETE** /v1/creator/items/models/{id} | Delete a draft or rejected model.
 [**deleteCreatorItemWearable**](CreatorStudioApi.md#deleteCreatorItemWearable) | **DELETE** /v1/creator/items/wearables/{id} | Delete a draft wearable.
+[**getCreatorCardGame**](CreatorStudioApi.md#getCreatorCardGame) | **GET** /v1/creator/cards/games/{id} | One composed card game with its check: issues by field and conformance problems.
 [**getCreatorCardSet**](CreatorStudioApi.md#getCreatorCardSet) | **GET** /v1/creator/cards/sets/{id} | One set draft with its check: draft issues by field and tcgStaticConformance problems.
 [**getCreatorCardSetProgress**](CreatorStudioApi.md#getCreatorCardSetProgress) | **GET** /v1/creator/cards/sets/{id}/progress | A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
 [**getCreatorCollection**](CreatorStudioApi.md#getCreatorCollection) | **GET** /v1/creator/collections/{collectionId} | One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
@@ -40,6 +45,7 @@ Method | HTTP request | Description
 [**getCreatorOverview**](CreatorStudioApi.md#getCreatorOverview) | **GET** /v1/creator/overview | Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
 [**getCreatorTemplate**](CreatorStudioApi.md#getCreatorTemplate) | **GET** /v1/creator/templates/{format} | The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
 [**getCreatorTemplateZip**](CreatorStudioApi.md#getCreatorTemplateZip) | **GET** /v1/creator/templates/{format}/zip | A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
+[**listCreatorCardGames**](CreatorStudioApi.md#listCreatorCardGames) | **GET** /v1/creator/cards/games | Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
 [**listCreatorCardSets**](CreatorStudioApi.md#listCreatorCardSets) | **GET** /v1/creator/cards/sets | Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
 [**listCreatorCreationReviews**](CreatorStudioApi.md#listCreatorCreationReviews) | **GET** /v1/creator/creations/{format}/{id}/reviews | Buyer reviews of one creation, newest first (hidden ones included).
 [**listCreatorCreations**](CreatorStudioApi.md#listCreatorCreations) | **GET** /v1/creator/creations | Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
@@ -49,14 +55,227 @@ Method | HTTP request | Description
 [**listCreatorItemWearables**](CreatorStudioApi.md#listCreatorItemWearables) | **GET** /v1/creator/items/wearables | Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
 [**listCreatorItems**](CreatorStudioApi.md#listCreatorItems) | **GET** /v1/creator/items | Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
 [**listCreatorReviews**](CreatorStudioApi.md#listCreatorReviews) | **GET** /v1/creator/reviews | Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
+[**updateCreatorCardGame**](CreatorStudioApi.md#updateCreatorCardGame) | **PUT** /v1/creator/cards/games/{id} | Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
 [**updateCreatorCardSet**](CreatorStudioApi.md#updateCreatorCardSet) | **PUT** /v1/creator/cards/sets/{id} | Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
 [**updateCreatorCollectionPerk**](CreatorStudioApi.md#updateCreatorCollectionPerk) | **PUT** /v1/creator/collections/{collectionId}/perks | Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
 [**updateCreatorItemWearable**](CreatorStudioApi.md#updateCreatorItemWearable) | **PATCH** /v1/creator/items/wearables/{id} | Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
 
+<a name="createCreatorCardGame"></a>
+# **createCreatorCardGame**
+> CreatorCardGameResponse createCreatorCardGame().execute();
+
+Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.CreatorStudioApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    try {
+      CreatorCardGameResponse result = apiInstance.createCreatorCardGame()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CreatorStudioApi#createCreatorCardGame");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createCreatorCardGameCheck"></a>
+# **createCreatorCardGameCheck**
+> CreatorCardGameResponse createCreatorCardGameCheck(id).execute();
+
+The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.CreatorStudioApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      CreatorCardGameResponse result = apiInstance.createCreatorCardGameCheck(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CreatorStudioApi#createCreatorCardGameCheck");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createCreatorCardGamePublish"></a>
+# **createCreatorCardGamePublish**
+> CreateCreatorCardGamePublishResponse createCreatorCardGamePublish(id).execute();
+
+Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.CreatorStudioApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      CreateCreatorCardGamePublishResponse result = apiInstance.createCreatorCardGamePublish(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CreatorStudioApi#createCreatorCardGamePublish");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**CreateCreatorCardGamePublishResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="createCreatorCardSet"></a>
 # **createCreatorCardSet**
-> CreatorCardSetResponse createCreatorCardSet()
+> CreatorCardSetResponse createCreatorCardSet().createCreatorCardSetRequest(createCreatorCardSetRequest).execute();
 
 Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
 
@@ -80,8 +299,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    CreateCreatorCardSetRequest createCreatorCardSetRequest = new CreateCreatorCardSetRequest(); // CreateCreatorCardSetRequest | 
     try {
-      CreatorCardSetResponse result = apiInstance.createCreatorCardSet();
+      CreatorCardSetResponse result = apiInstance.createCreatorCardSet()
+            .createCreatorCardSetRequest(createCreatorCardSetRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorCardSet");
@@ -95,7 +317,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetRequest** | **CreateCreatorCardSetRequest**|  | [optional]
 
 ### Return type
 
@@ -107,7 +332,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -123,7 +348,7 @@ This endpoint does not need any parameter.
 
 <a name="createCreatorCardSetArt"></a>
 # **createCreatorCardSetArt**
-> CreatorCardSetResponse createCreatorCardSetArt(id, slug)
+> CreatorCardSetResponse createCreatorCardSetArt(id, slug).createCreatorCardSetArtRequest(createCreatorCardSetArtRequest).execute();
 
 One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 
@@ -149,8 +374,11 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     String slug = "slug_example"; // String | 
+    CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest = new CreateCreatorCardSetArtRequest(); // CreateCreatorCardSetArtRequest | 
     try {
-      CreatorCardSetResponse result = apiInstance.createCreatorCardSetArt(id, slug);
+      CreatorCardSetResponse result = apiInstance.createCreatorCardSetArt(id, slug)
+            .createCreatorCardSetArtRequest(createCreatorCardSetArtRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorCardSetArt");
@@ -169,6 +397,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **slug** | **String**|  |
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest**|  | [optional]
 
 ### Return type
 
@@ -180,7 +409,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -196,7 +425,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorCardSetCheck"></a>
 # **createCreatorCardSetCheck**
-> CreatorCardSetResponse createCreatorCardSetCheck(id)
+> CreatorCardSetResponse createCreatorCardSetCheck(id).execute();
 
 The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
 
@@ -222,7 +451,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreatorCardSetResponse result = apiInstance.createCreatorCardSetCheck(id);
+      CreatorCardSetResponse result = apiInstance.createCreatorCardSetCheck(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorCardSetCheck");
@@ -267,7 +497,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorCardSetPublish"></a>
 # **createCreatorCardSetPublish**
-> CreateCreatorCardSetPublishResponse createCreatorCardSetPublish(id)
+> CreateCreatorCardSetPublishResponse createCreatorCardSetPublish(id).execute();
 
 Publish: the set must pass its check; it is packaged (game.json, cards.json, the designer rules, art) and submitted as a new immutable version for review, through the same intake as a hand-made card game.
 
@@ -293,7 +523,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateCreatorCardSetPublishResponse result = apiInstance.createCreatorCardSetPublish(id);
+      CreateCreatorCardSetPublishResponse result = apiInstance.createCreatorCardSetPublish(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorCardSetPublish");
@@ -338,7 +569,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorCreationSubmit"></a>
 # **createCreatorCreationSubmit**
-> CreateCreatorCreationSubmitResponse createCreatorCreationSubmit(format, id)
+> CreateCreatorCreationSubmitResponse createCreatorCreationSubmit(format, id).createCreatorCreationSubmitRequest(createCreatorCreationSubmitRequest).execute();
 
 Send one creation to review through its format&#39;s own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
 
@@ -364,8 +595,11 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String format = "format_example"; // String | 
     String id = "id_example"; // String | 
+    CreateCreatorCreationSubmitRequest createCreatorCreationSubmitRequest = new CreateCreatorCreationSubmitRequest(); // CreateCreatorCreationSubmitRequest | 
     try {
-      CreateCreatorCreationSubmitResponse result = apiInstance.createCreatorCreationSubmit(format, id);
+      CreateCreatorCreationSubmitResponse result = apiInstance.createCreatorCreationSubmit(format, id)
+            .createCreatorCreationSubmitRequest(createCreatorCreationSubmitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorCreationSubmit");
@@ -384,6 +618,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **String**|  |
  **id** | **String**|  |
+ **createCreatorCreationSubmitRequest** | **CreateCreatorCreationSubmitRequest**|  | [optional]
 
 ### Return type
 
@@ -395,7 +630,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -411,7 +646,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorImport"></a>
 # **createCreatorImport**
-> GetCreatorImportResponse createCreatorImport()
+> GetCreatorImportResponse createCreatorImport().createCreatorImportRequest(createCreatorImportRequest).execute();
 
 Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
 
@@ -435,8 +670,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    CreateCreatorImportRequest createCreatorImportRequest = new CreateCreatorImportRequest(); // CreateCreatorImportRequest | 
     try {
-      GetCreatorImportResponse result = apiInstance.createCreatorImport();
+      GetCreatorImportResponse result = apiInstance.createCreatorImport()
+            .createCreatorImportRequest(createCreatorImportRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorImport");
@@ -450,7 +688,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorImportRequest** | **CreateCreatorImportRequest**|  | [optional]
 
 ### Return type
 
@@ -462,7 +703,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -478,7 +719,7 @@ This endpoint does not need any parameter.
 
 <a name="createCreatorImportCommit"></a>
 # **createCreatorImportCommit**
-> CreateCreatorImportCommitResponse createCreatorImportCommit(id)
+> CreateCreatorImportCommitResponse createCreatorImportCommit(id).execute();
 
 Create the drafts of a validated template upload (drafts only; nothing is submitted to review).
 
@@ -504,7 +745,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateCreatorImportCommitResponse result = apiInstance.createCreatorImportCommit(id);
+      CreateCreatorImportCommitResponse result = apiInstance.createCreatorImportCommit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorImportCommit");
@@ -549,7 +791,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorItemModel"></a>
 # **createCreatorItemModel**
-> CreatorItemModelResponse createCreatorItemModel()
+> CreatorItemModelResponse createCreatorItemModel().createCreatorItemModelRequest(createCreatorItemModelRequest).execute();
 
 Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
 
@@ -573,8 +815,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    CreateCreatorItemModelRequest createCreatorItemModelRequest = new CreateCreatorItemModelRequest(); // CreateCreatorItemModelRequest | 
     try {
-      CreatorItemModelResponse result = apiInstance.createCreatorItemModel();
+      CreatorItemModelResponse result = apiInstance.createCreatorItemModel()
+            .createCreatorItemModelRequest(createCreatorItemModelRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorItemModel");
@@ -588,7 +833,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelRequest** | **CreateCreatorItemModelRequest**|  | [optional]
 
 ### Return type
 
@@ -600,7 +848,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -616,7 +864,7 @@ This endpoint does not need any parameter.
 
 <a name="createCreatorItemModelCheck"></a>
 # **createCreatorItemModelCheck**
-> CreateCreatorItemModelCheckResponse createCreatorItemModelCheck()
+> CreateCreatorItemModelCheckResponse createCreatorItemModelCheck().createCreatorItemModelCheckRequest(createCreatorItemModelCheckRequest).execute();
 
 The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
 
@@ -640,8 +888,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    CreateCreatorItemModelCheckRequest createCreatorItemModelCheckRequest = new CreateCreatorItemModelCheckRequest(); // CreateCreatorItemModelCheckRequest | 
     try {
-      CreateCreatorItemModelCheckResponse result = apiInstance.createCreatorItemModelCheck();
+      CreateCreatorItemModelCheckResponse result = apiInstance.createCreatorItemModelCheck()
+            .createCreatorItemModelCheckRequest(createCreatorItemModelCheckRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorItemModelCheck");
@@ -655,7 +906,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelCheckRequest** | **CreateCreatorItemModelCheckRequest**|  | [optional]
 
 ### Return type
 
@@ -667,7 +921,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -683,7 +937,7 @@ This endpoint does not need any parameter.
 
 <a name="createCreatorItemModelSubmit"></a>
 # **createCreatorItemModelSubmit**
-> CreatorItemModelResponse createCreatorItemModelSubmit(id)
+> CreatorItemModelResponse createCreatorItemModelSubmit(id).execute();
 
 Send an uploaded model to art review.
 
@@ -709,7 +963,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreatorItemModelResponse result = apiInstance.createCreatorItemModelSubmit(id);
+      CreatorItemModelResponse result = apiInstance.createCreatorItemModelSubmit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorItemModelSubmit");
@@ -754,7 +1009,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorItemPreview"></a>
 # **createCreatorItemPreview**
-> CreateCreatorItemPreviewResponse createCreatorItemPreview()
+> CreateCreatorItemPreviewResponse createCreatorItemPreview().createCreatorCardSetArtRequest(createCreatorCardSetArtRequest).execute();
 
 Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
 
@@ -778,8 +1033,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    CreateCreatorCardSetArtRequest createCreatorCardSetArtRequest = new CreateCreatorCardSetArtRequest(); // CreateCreatorCardSetArtRequest | 
     try {
-      CreateCreatorItemPreviewResponse result = apiInstance.createCreatorItemPreview();
+      CreateCreatorItemPreviewResponse result = apiInstance.createCreatorItemPreview()
+            .createCreatorCardSetArtRequest(createCreatorCardSetArtRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorItemPreview");
@@ -793,7 +1051,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest**|  | [optional]
 
 ### Return type
 
@@ -805,7 +1066,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -821,7 +1082,7 @@ This endpoint does not need any parameter.
 
 <a name="createCreatorItemWearable"></a>
 # **createCreatorItemWearable**
-> CreatorItemWearableResponse createCreatorItemWearable()
+> CreatorItemWearableResponse createCreatorItemWearable().createCreatorItemWearableRequest(createCreatorItemWearableRequest).execute();
 
 Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
 
@@ -845,8 +1106,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    CreateCreatorItemWearableRequest createCreatorItemWearableRequest = new CreateCreatorItemWearableRequest(); // CreateCreatorItemWearableRequest | 
     try {
-      CreatorItemWearableResponse result = apiInstance.createCreatorItemWearable();
+      CreatorItemWearableResponse result = apiInstance.createCreatorItemWearable()
+            .createCreatorItemWearableRequest(createCreatorItemWearableRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorItemWearable");
@@ -860,7 +1124,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemWearableRequest** | **CreateCreatorItemWearableRequest**|  | [optional]
 
 ### Return type
 
@@ -872,7 +1139,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -888,7 +1155,7 @@ This endpoint does not need any parameter.
 
 <a name="createCreatorItemWearableSubmit"></a>
 # **createCreatorItemWearableSubmit**
-> CreatorItemWearableResponse createCreatorItemWearableSubmit(id)
+> CreatorItemWearableResponse createCreatorItemWearableSubmit(id).createCreatorItemWearableSubmitRequest(createCreatorItemWearableSubmitRequest).execute();
 
 Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
 
@@ -913,8 +1180,11 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateCreatorItemWearableSubmitRequest createCreatorItemWearableSubmitRequest = new CreateCreatorItemWearableSubmitRequest(); // CreateCreatorItemWearableSubmitRequest | 
     try {
-      CreatorItemWearableResponse result = apiInstance.createCreatorItemWearableSubmit(id);
+      CreatorItemWearableResponse result = apiInstance.createCreatorItemWearableSubmit(id)
+            .createCreatorItemWearableSubmitRequest(createCreatorItemWearableSubmitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorItemWearableSubmit");
@@ -932,6 +1202,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createCreatorItemWearableSubmitRequest** | **CreateCreatorItemWearableSubmitRequest**|  | [optional]
 
 ### Return type
 
@@ -943,7 +1214,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -959,7 +1230,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorReviewHide"></a>
 # **createCreatorReviewHide**
-> CreatorReviewResponse createCreatorReviewHide(reviewId)
+> CreatorReviewResponse createCreatorReviewHide(reviewId).reasonRequest2(reasonRequest2).execute();
 
 Hide a buyer review from your public page (it is kept, and its rating still counts).
 
@@ -984,8 +1255,11 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String reviewId = "reviewId_example"; // String | 
+    ReasonRequest2 reasonRequest2 = new ReasonRequest2(); // ReasonRequest2 | 
     try {
-      CreatorReviewResponse result = apiInstance.createCreatorReviewHide(reviewId);
+      CreatorReviewResponse result = apiInstance.createCreatorReviewHide(reviewId)
+            .reasonRequest2(reasonRequest2)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorReviewHide");
@@ -1003,6 +1277,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  |
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -1014,7 +1289,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1030,7 +1305,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorReviewReply"></a>
 # **createCreatorReviewReply**
-> CreatorReviewResponse createCreatorReviewReply(reviewId)
+> CreatorReviewResponse createCreatorReviewReply(reviewId).createCreatorReviewReplyRequest(createCreatorReviewReplyRequest).execute();
 
 Reply to a buyer review of your creation (or change your reply).
 
@@ -1055,8 +1330,11 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String reviewId = "reviewId_example"; // String | 
+    CreateCreatorReviewReplyRequest createCreatorReviewReplyRequest = new CreateCreatorReviewReplyRequest(); // CreateCreatorReviewReplyRequest | 
     try {
-      CreatorReviewResponse result = apiInstance.createCreatorReviewReply(reviewId);
+      CreatorReviewResponse result = apiInstance.createCreatorReviewReply(reviewId)
+            .createCreatorReviewReplyRequest(createCreatorReviewReplyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorReviewReply");
@@ -1074,6 +1352,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  |
+ **createCreatorReviewReplyRequest** | **CreateCreatorReviewReplyRequest**|  | [optional]
 
 ### Return type
 
@@ -1085,7 +1364,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1101,7 +1380,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorReviewReport"></a>
 # **createCreatorReviewReport**
-> CreatorReviewResponse createCreatorReviewReport(reviewId)
+> CreatorReviewResponse createCreatorReviewReport(reviewId).reasonRequest(reasonRequest).execute();
 
 Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
@@ -1126,8 +1405,11 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String reviewId = "reviewId_example"; // String | 
+    ReasonRequest reasonRequest = new ReasonRequest(); // ReasonRequest | 
     try {
-      CreatorReviewResponse result = apiInstance.createCreatorReviewReport(reviewId);
+      CreatorReviewResponse result = apiInstance.createCreatorReviewReport(reviewId)
+            .reasonRequest(reasonRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorReviewReport");
@@ -1145,6 +1427,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  |
+ **reasonRequest** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -1156,7 +1439,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1172,7 +1455,7 @@ Name | Type | Description  | Notes
 
 <a name="createCreatorReviewUnhide"></a>
 # **createCreatorReviewUnhide**
-> CreatorReviewResponse createCreatorReviewUnhide(reviewId)
+> CreatorReviewResponse createCreatorReviewUnhide(reviewId).execute();
 
 Show a hidden buyer review on your page again.
 
@@ -1198,7 +1481,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String reviewId = "reviewId_example"; // String | 
     try {
-      CreatorReviewResponse result = apiInstance.createCreatorReviewUnhide(reviewId);
+      CreatorReviewResponse result = apiInstance.createCreatorReviewUnhide(reviewId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#createCreatorReviewUnhide");
@@ -1241,9 +1525,80 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="deleteCreatorCardGame"></a>
+# **deleteCreatorCardGame**
+> deleteCreatorCardGame(id).execute();
+
+Delete a composed card game that was never published.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.CreatorStudioApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      apiInstance.deleteCreatorCardGame(id)
+            .execute();
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CreatorStudioApi#deleteCreatorCardGame");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+null (empty response body)
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | No Content — the request succeeded and there is no body. |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="deleteCreatorCardSet"></a>
 # **deleteCreatorCardSet**
-> deleteCreatorCardSet(id)
+> deleteCreatorCardSet(id).execute();
 
 Delete a set draft that was never published.
 
@@ -1269,7 +1624,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      apiInstance.deleteCreatorCardSet(id);
+      apiInstance.deleteCreatorCardSet(id)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#deleteCreatorCardSet");
       System.err.println("Status code: " + e.getCode());
@@ -1313,7 +1669,7 @@ null (empty response body)
 
 <a name="deleteCreatorItemModel"></a>
 # **deleteCreatorItemModel**
-> deleteCreatorItemModel(id)
+> deleteCreatorItemModel(id).execute();
 
 Delete a draft or rejected model.
 
@@ -1339,7 +1695,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      apiInstance.deleteCreatorItemModel(id);
+      apiInstance.deleteCreatorItemModel(id)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#deleteCreatorItemModel");
       System.err.println("Status code: " + e.getCode());
@@ -1383,7 +1740,7 @@ null (empty response body)
 
 <a name="deleteCreatorItemWearable"></a>
 # **deleteCreatorItemWearable**
-> deleteCreatorItemWearable(id)
+> deleteCreatorItemWearable(id).execute();
 
 Delete a draft wearable.
 
@@ -1409,7 +1766,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      apiInstance.deleteCreatorItemWearable(id);
+      apiInstance.deleteCreatorItemWearable(id)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#deleteCreatorItemWearable");
       System.err.println("Status code: " + e.getCode());
@@ -1451,9 +1809,81 @@ null (empty response body)
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getCreatorCardGame"></a>
+# **getCreatorCardGame**
+> CreatorCardGameResponse getCreatorCardGame(id).execute();
+
+One composed card game with its check: issues by field and conformance problems.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.CreatorStudioApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      CreatorCardGameResponse result = apiInstance.getCreatorCardGame(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CreatorStudioApi#getCreatorCardGame");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="getCreatorCardSet"></a>
 # **getCreatorCardSet**
-> CreatorCardSetResponse getCreatorCardSet(id)
+> CreatorCardSetResponse getCreatorCardSet(id).execute();
 
 One set draft with its check: draft issues by field and tcgStaticConformance problems.
 
@@ -1479,7 +1909,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreatorCardSetResponse result = apiInstance.getCreatorCardSet(id);
+      CreatorCardSetResponse result = apiInstance.getCreatorCardSet(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorCardSet");
@@ -1524,7 +1955,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorCardSetProgress"></a>
 # **getCreatorCardSetProgress**
-> GetCreatorCardSetProgressResponse getCreatorCardSetProgress(id)
+> GetCreatorCardSetProgressResponse getCreatorCardSetProgress(id).execute();
 
 A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
 
@@ -1550,7 +1981,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetCreatorCardSetProgressResponse result = apiInstance.getCreatorCardSetProgress(id);
+      GetCreatorCardSetProgressResponse result = apiInstance.getCreatorCardSetProgress(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorCardSetProgress");
@@ -1595,7 +2027,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorCollection"></a>
 # **getCreatorCollection**
-> GetCreatorCollectionResponse getCreatorCollection(collectionId)
+> GetCreatorCollectionResponse getCreatorCollection(collectionId).execute();
 
 One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
 
@@ -1621,7 +2053,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String collectionId = "collectionId_example"; // String | 
     try {
-      GetCreatorCollectionResponse result = apiInstance.getCreatorCollection(collectionId);
+      GetCreatorCollectionResponse result = apiInstance.getCreatorCollection(collectionId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorCollection");
@@ -1666,7 +2099,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorCollectionPerk"></a>
 # **getCreatorCollectionPerk**
-> GetCreatorCollectionPerkResponse getCreatorCollectionPerk(collectionId)
+> GetCreatorCollectionPerkResponse getCreatorCollectionPerk(collectionId).execute();
 
 A collection&#39;s holder perks (percent off at your shop, early access, a World item, a loyalty tier), whether they can be edited, and why not (a card set not started yet, a contract claimed from elsewhere).
 
@@ -1692,7 +2125,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String collectionId = "collectionId_example"; // String | 
     try {
-      GetCreatorCollectionPerkResponse result = apiInstance.getCreatorCollectionPerk(collectionId);
+      GetCreatorCollectionPerkResponse result = apiInstance.getCreatorCollectionPerk(collectionId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorCollectionPerk");
@@ -1737,7 +2171,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorCreation"></a>
 # **getCreatorCreation**
-> GetCreatorCreationResponse getCreatorCreation(format, id)
+> GetCreatorCreationResponse getCreatorCreation(format, id).execute();
 
 One creation: its status timeline and review history, the files it uses, where it sells, its sales, its buyer reviews and its mint status.
 
@@ -1764,7 +2198,8 @@ public class Example {
     String format = "format_example"; // String | 
     String id = "id_example"; // String | 
     try {
-      GetCreatorCreationResponse result = apiInstance.getCreatorCreation(format, id);
+      GetCreatorCreationResponse result = apiInstance.getCreatorCreation(format, id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorCreation");
@@ -1810,7 +2245,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorCreationStatus"></a>
 # **getCreatorCreationStatus**
-> GetCreatorCreationStatusResponse getCreatorCreationStatus(format, id)
+> GetCreatorCreationStatusResponse getCreatorCreationStatus(format, id).execute();
 
 Where one creation stands: its status, the reviewer&#39;s last note and its status timeline.
 
@@ -1837,7 +2272,8 @@ public class Example {
     String format = "format_example"; // String | 
     String id = "id_example"; // String | 
     try {
-      GetCreatorCreationStatusResponse result = apiInstance.getCreatorCreationStatus(format, id);
+      GetCreatorCreationStatusResponse result = apiInstance.getCreatorCreationStatus(format, id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorCreationStatus");
@@ -1883,7 +2319,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorEarningExport"></a>
 # **getCreatorEarningExport**
-> String getCreatorEarningExport(format, rail, source, state, group, gameId, from, to)
+> String getCreatorEarningExport().format(format).rail(rail).source(source).state(state).group(group).gameId(gameId).from(from).to(to).execute();
 
 Download your creator earnings: format&#x3D;csv (every ledger row for the filter) or format&#x3D;pdf (a statement with per-rail totals for the same filter: rail, source, group, gameId, state; period defaults to this month).
 
@@ -1916,7 +2352,16 @@ public class Example {
     OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | 
     OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | 
     try {
-      String result = apiInstance.getCreatorEarningExport(format, rail, source, state, group, gameId, from, to);
+      String result = apiInstance.getCreatorEarningExport()
+            .format(format)
+            .rail(rail)
+            .source(source)
+            .state(state)
+            .group(group)
+            .gameId(gameId)
+            .from(from)
+            .to(to)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorEarningExport");
@@ -1968,7 +2413,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorEarningReconcile"></a>
 # **getCreatorEarningReconcile**
-> GetCreatorEarningReconcileResponse getCreatorEarningReconcile()
+> GetCreatorEarningReconcileResponse getCreatorEarningReconcile().execute();
 
 Reconcile your creator earnings: every source recomputed directly from its own ledger, side by side with the earnings view. ok is true when every source matches.
 
@@ -1993,7 +2438,8 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     try {
-      GetCreatorEarningReconcileResponse result = apiInstance.getCreatorEarningReconcile();
+      GetCreatorEarningReconcileResponse result = apiInstance.getCreatorEarningReconcile()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorEarningReconcile");
@@ -2035,7 +2481,7 @@ This endpoint does not need any parameter.
 
 <a name="getCreatorImport"></a>
 # **getCreatorImport**
-> GetCreatorImportResponse getCreatorImport(id)
+> GetCreatorImportResponse getCreatorImport(id).execute();
 
 A stored template validation.
 
@@ -2061,7 +2507,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetCreatorImportResponse result = apiInstance.getCreatorImport(id);
+      GetCreatorImportResponse result = apiInstance.getCreatorImport(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorImport");
@@ -2106,7 +2553,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorItemModel"></a>
 # **getCreatorItemModel**
-> CreatorItemModelResponse getCreatorItemModel(id)
+> CreatorItemModelResponse getCreatorItemModel(id).execute();
 
 One of your models with its budget report.
 
@@ -2132,7 +2579,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreatorItemModelResponse result = apiInstance.getCreatorItemModel(id);
+      CreatorItemModelResponse result = apiInstance.getCreatorItemModel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorItemModel");
@@ -2177,7 +2625,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorItemTemplate"></a>
 # **getCreatorItemTemplate**
-> GetCreatorItemTemplateResponse getCreatorItemTemplate()
+> GetCreatorItemTemplateResponse getCreatorItemTemplate().execute();
 
 Wearable templates: each garment the Crossly avatar wears, its recolourable panels, default colours and measured cost (triangles, draw calls, bones, bytes, phone LOD), plus the per-wearable budget.
 
@@ -2202,7 +2650,8 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     try {
-      GetCreatorItemTemplateResponse result = apiInstance.getCreatorItemTemplate();
+      GetCreatorItemTemplateResponse result = apiInstance.getCreatorItemTemplate()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorItemTemplate");
@@ -2244,7 +2693,7 @@ This endpoint does not need any parameter.
 
 <a name="getCreatorItemWearable"></a>
 # **getCreatorItemWearable**
-> CreatorItemWearableResponse getCreatorItemWearable(id)
+> CreatorItemWearableResponse getCreatorItemWearable(id).execute();
 
 One of your wearables with its checks, review state and note.
 
@@ -2270,7 +2719,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreatorItemWearableResponse result = apiInstance.getCreatorItemWearable(id);
+      CreatorItemWearableResponse result = apiInstance.getCreatorItemWearable(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorItemWearable");
@@ -2315,7 +2765,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorMinting"></a>
 # **getCreatorMinting**
-> GetCreatorMintingResponse getCreatorMinting()
+> GetCreatorMintingResponse getCreatorMinting().execute();
 
 Everything you take on chain as collection rows with a six-stage status (designed, eligible, drafted, deploying, live, ended): gettingReady and launched. Game items (source game_item: tradeable game products, NFT declarations for your games) carry href and gameId.
 
@@ -2340,7 +2790,8 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     try {
-      GetCreatorMintingResponse result = apiInstance.getCreatorMinting();
+      GetCreatorMintingResponse result = apiInstance.getCreatorMinting()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorMinting");
@@ -2382,7 +2833,7 @@ This endpoint does not need any parameter.
 
 <a name="getCreatorOverview"></a>
 # **getCreatorOverview**
-> GetCreatorOverviewResponse getCreatorOverview()
+> GetCreatorOverviewResponse getCreatorOverview().execute();
 
 Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
 
@@ -2407,7 +2858,8 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     try {
-      GetCreatorOverviewResponse result = apiInstance.getCreatorOverview();
+      GetCreatorOverviewResponse result = apiInstance.getCreatorOverview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorOverview");
@@ -2449,7 +2901,7 @@ This endpoint does not need any parameter.
 
 <a name="getCreatorTemplate"></a>
 # **getCreatorTemplate**
-> GetCreatorTemplateResponse getCreatorTemplate(format)
+> GetCreatorTemplateResponse getCreatorTemplate(format).execute();
 
 The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
 
@@ -2475,7 +2927,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String format = "format_example"; // String | 
     try {
-      GetCreatorTemplateResponse result = apiInstance.getCreatorTemplate(format);
+      GetCreatorTemplateResponse result = apiInstance.getCreatorTemplate(format)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorTemplate");
@@ -2520,7 +2973,7 @@ Name | Type | Description  | Notes
 
 <a name="getCreatorTemplateZip"></a>
 # **getCreatorTemplateZip**
-> File getCreatorTemplateZip(format)
+> File getCreatorTemplateZip(format).execute();
 
 A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
 
@@ -2546,7 +2999,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String format = "format_example"; // String | 
     try {
-      File result = apiInstance.getCreatorTemplateZip(format);
+      File result = apiInstance.getCreatorTemplateZip(format)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#getCreatorTemplateZip");
@@ -2589,9 +3043,77 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="listCreatorCardGames"></a>
+# **listCreatorCardGames**
+> ListCreatorCardGamesResponse listCreatorCardGames().execute();
+
+Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.CreatorStudioApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    try {
+      ListCreatorCardGamesResponse result = apiInstance.listCreatorCardGames()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CreatorStudioApi#listCreatorCardGames");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListCreatorCardGamesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="listCreatorCardSets"></a>
 # **listCreatorCardSets**
-> ListCreatorCardSetsResponse listCreatorCardSets()
+> ListCreatorCardSetsResponse listCreatorCardSets().execute();
 
 Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
 
@@ -2616,7 +3138,8 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     try {
-      ListCreatorCardSetsResponse result = apiInstance.listCreatorCardSets();
+      ListCreatorCardSetsResponse result = apiInstance.listCreatorCardSets()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorCardSets");
@@ -2658,7 +3181,7 @@ This endpoint does not need any parameter.
 
 <a name="listCreatorCreationReviews"></a>
 # **listCreatorCreationReviews**
-> ListCreatorCreationReviewsResponse listCreatorCreationReviews(format, id)
+> ListCreatorCreationReviewsResponse listCreatorCreationReviews(format, id).cursor(cursor).limit(limit).execute();
 
 Buyer reviews of one creation, newest first (hidden ones included).
 
@@ -2684,8 +3207,13 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String format = "format_example"; // String | 
     String id = "id_example"; // String | 
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListCreatorCreationReviewsResponse result = apiInstance.listCreatorCreationReviews(format, id);
+      ListCreatorCreationReviewsResponse result = apiInstance.listCreatorCreationReviews(format, id)
+            .cursor(cursor)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorCreationReviews");
@@ -2704,6 +3232,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **String**|  |
  **id** | **String**|  |
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -2731,7 +3261,7 @@ Name | Type | Description  | Notes
 
 <a name="listCreatorCreations"></a>
 # **listCreatorCreations**
-> ListCreatorCreationsResponse listCreatorCreations()
+> ListCreatorCreationsResponse listCreatorCreations().kind(kind).format(format).status(status).collection(collection).q(q).execute();
 
 Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
 
@@ -2755,8 +3285,19 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    String kind = "item"; // String | 
+    String format = "wearable"; // String | 
+    String status = "draft"; // String | 
+    String collection = "collection_example"; // String | 
+    String q = "q_example"; // String | 
     try {
-      ListCreatorCreationsResponse result = apiInstance.listCreatorCreations();
+      ListCreatorCreationsResponse result = apiInstance.listCreatorCreations()
+            .kind(kind)
+            .format(format)
+            .status(status)
+            .collection(collection)
+            .q(q)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorCreations");
@@ -2770,7 +3311,14 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] [enum: item, decor, interactive, card, game]
+ **format** | **String**|  | [optional] [enum: wearable, model, decor, interactive, card, classic_game, card_game]
+ **status** | **String**|  | [optional] [enum: draft, live, paused, in_review, changes_requested, rejected, retired]
+ **collection** | **String**|  | [optional]
+ **q** | **String**|  | [optional]
 
 ### Return type
 
@@ -2798,7 +3346,7 @@ This endpoint does not need any parameter.
 
 <a name="listCreatorEarningTrend"></a>
 # **listCreatorEarningTrend**
-> ListCreatorEarningTrendResponse listCreatorEarningTrend(bucket, rail, group, gameId, from, to)
+> ListCreatorEarningTrendResponse listCreatorEarningTrend().bucket(bucket).rail(rail).group(group).gameId(gameId).from(from).to(to).execute();
 
 Your creator earnings over time: net (available + paid) per day, week or month (UTC) and rail, for the same filter as the ledger. meta.totals holds the per-rail and per-source totals of that filter.
 
@@ -2829,7 +3377,14 @@ public class Example {
     OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | 
     OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | 
     try {
-      ListCreatorEarningTrendResponse result = apiInstance.listCreatorEarningTrend(bucket, rail, group, gameId, from, to);
+      ListCreatorEarningTrendResponse result = apiInstance.listCreatorEarningTrend()
+            .bucket(bucket)
+            .rail(rail)
+            .group(group)
+            .gameId(gameId)
+            .from(from)
+            .to(to)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorEarningTrend");
@@ -2879,7 +3434,7 @@ Name | Type | Description  | Notes
 
 <a name="listCreatorEarnings"></a>
 # **listCreatorEarnings**
-> ListCreatorEarningsResponse listCreatorEarnings(rail, source, group, gameId, state, from, to, cursor, limit)
+> ListCreatorEarningsResponse listCreatorEarnings().rail(rail).source(source).group(group).gameId(gameId).state(state).from(from).to(to).cursor(cursor).limit(limit).execute();
 
 Your creator earnings ledger across every rail (cash, COSM, CBX), newest first. Each row names the source ledger row it is. meta.totals holds per-rail and per-source totals for the same filter; meta.nextCursor pages.
 
@@ -2913,7 +3468,17 @@ public class Example {
     String cursor = "cursor_example"; // String | 
     Integer limit = 56; // Integer | 
     try {
-      ListCreatorEarningsResponse result = apiInstance.listCreatorEarnings(rail, source, group, gameId, state, from, to, cursor, limit);
+      ListCreatorEarningsResponse result = apiInstance.listCreatorEarnings()
+            .rail(rail)
+            .source(source)
+            .group(group)
+            .gameId(gameId)
+            .state(state)
+            .from(from)
+            .to(to)
+            .cursor(cursor)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorEarnings");
@@ -2966,7 +3531,7 @@ Name | Type | Description  | Notes
 
 <a name="listCreatorItemModels"></a>
 # **listCreatorItemModels**
-> ListCreatorItemModelsResponse listCreatorItemModels()
+> ListCreatorItemModelsResponse listCreatorItemModels().execute();
 
 Your uploaded 3D models with their budget reports and review state.
 
@@ -2991,7 +3556,8 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     try {
-      ListCreatorItemModelsResponse result = apiInstance.listCreatorItemModels();
+      ListCreatorItemModelsResponse result = apiInstance.listCreatorItemModels()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorItemModels");
@@ -3033,7 +3599,7 @@ This endpoint does not need any parameter.
 
 <a name="listCreatorItemWearables"></a>
 # **listCreatorItemWearables**
-> ListCreatorItemWearablesResponse listCreatorItemWearables()
+> ListCreatorItemWearablesResponse listCreatorItemWearables().execute();
 
 Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
 
@@ -3058,7 +3624,8 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     try {
-      ListCreatorItemWearablesResponse result = apiInstance.listCreatorItemWearables();
+      ListCreatorItemWearablesResponse result = apiInstance.listCreatorItemWearables()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorItemWearables");
@@ -3100,7 +3667,7 @@ This endpoint does not need any parameter.
 
 <a name="listCreatorItems"></a>
 # **listCreatorItems**
-> ListCreatorItemsResponse listCreatorItems(kind, status, rail)
+> ListCreatorItemsResponse listCreatorItems().kind(kind).status(status).rail(rail).execute();
 
 Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
 
@@ -3128,7 +3695,11 @@ public class Example {
     String status = "draft"; // String | 
     String rail = "cash"; // String | 
     try {
-      ListCreatorItemsResponse result = apiInstance.listCreatorItems(kind, status, rail);
+      ListCreatorItemsResponse result = apiInstance.listCreatorItems()
+            .kind(kind)
+            .status(status)
+            .rail(rail)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorItems");
@@ -3175,7 +3746,7 @@ Name | Type | Description  | Notes
 
 <a name="listCreatorReviews"></a>
 # **listCreatorReviews**
-> ListCreatorReviewsResponse listCreatorReviews(kind, state, limit)
+> ListCreatorReviewsResponse listCreatorReviews().kind(kind).state(state).limit(limit).execute();
 
 Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
 
@@ -3203,7 +3774,11 @@ public class Example {
     String state = "in_review"; // String | 
     Integer limit = 56; // Integer | 
     try {
-      ListCreatorReviewsResponse result = apiInstance.listCreatorReviews(kind, state, limit);
+      ListCreatorReviewsResponse result = apiInstance.listCreatorReviews()
+            .kind(kind)
+            .state(state)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#listCreatorReviews");
@@ -3220,7 +3795,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **kind** | **String**|  | [optional] [enum: item, interactive, classic_game, card_game, model, toolbox]
+ **kind** | **String**|  | [optional] [enum: item, interactive, classic_game, card_game, model, toolbox, notification, game_media]
  **state** | **String**|  | [optional] [enum: in_review, approved, rejected, withdrawn, superseded]
  **limit** | **Integer**|  | [optional]
 
@@ -3248,9 +3823,81 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="updateCreatorCardGame"></a>
+# **updateCreatorCardGame**
+> CreatorCardGameResponse updateCreatorCardGame(id).execute();
+
+Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.CreatorStudioApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      CreatorCardGameResponse result = apiInstance.updateCreatorCardGame(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling CreatorStudioApi#updateCreatorCardGame");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="updateCreatorCardSet"></a>
 # **updateCreatorCardSet**
-> CreatorCardSetResponse updateCreatorCardSet(id)
+> CreatorCardSetResponse updateCreatorCardSet(id).execute();
 
 Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
 
@@ -3276,7 +3923,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreatorCardSetResponse result = apiInstance.updateCreatorCardSet(id);
+      CreatorCardSetResponse result = apiInstance.updateCreatorCardSet(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#updateCreatorCardSet");
@@ -3321,7 +3969,7 @@ Name | Type | Description  | Notes
 
 <a name="updateCreatorCollectionPerk"></a>
 # **updateCreatorCollectionPerk**
-> GetCreatorCollectionPerkResponse updateCreatorCollectionPerk(collectionId)
+> GetCreatorCollectionPerkResponse updateCreatorCollectionPerk(collectionId).execute();
 
 Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
 
@@ -3347,7 +3995,8 @@ public class Example {
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String collectionId = "collectionId_example"; // String | 
     try {
-      GetCreatorCollectionPerkResponse result = apiInstance.updateCreatorCollectionPerk(collectionId);
+      GetCreatorCollectionPerkResponse result = apiInstance.updateCreatorCollectionPerk(collectionId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#updateCreatorCollectionPerk");
@@ -3392,7 +4041,7 @@ Name | Type | Description  | Notes
 
 <a name="updateCreatorItemWearable"></a>
 # **updateCreatorItemWearable**
-> CreatorItemWearableResponse updateCreatorItemWearable(id)
+> CreatorItemWearableResponse updateCreatorItemWearable(id).updateCreatorItemWearableRequest(updateCreatorItemWearableRequest).execute();
 
 Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
@@ -3417,8 +4066,11 @@ public class Example {
 
     CreatorStudioApi apiInstance = new CreatorStudioApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateCreatorItemWearableRequest updateCreatorItemWearableRequest = new UpdateCreatorItemWearableRequest(); // UpdateCreatorItemWearableRequest | 
     try {
-      CreatorItemWearableResponse result = apiInstance.updateCreatorItemWearable(id);
+      CreatorItemWearableResponse result = apiInstance.updateCreatorItemWearable(id)
+            .updateCreatorItemWearableRequest(updateCreatorItemWearableRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CreatorStudioApi#updateCreatorItemWearable");
@@ -3436,6 +4088,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateCreatorItemWearableRequest** | **UpdateCreatorItemWearableRequest**|  | [optional]
 
 ### Return type
 
@@ -3447,7 +4100,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

@@ -11,12 +11,13 @@ Method | HTTP request | Description
 [**createDaoProposalVote**](DaoApi.md#createDaoProposalVote) | **POST** /v1/dao/proposals/{id}/vote | Cast or change a vote while the window is open.
 [**deleteDaoProposal**](DaoApi.md#deleteDaoProposal) | **DELETE** /v1/dao/proposals/{id} | Withdraw your own DRAFT.
 [**getDaoProposalTally**](DaoApi.md#getDaoProposalTally) | **GET** /v1/dao/proposals/{id}/tally | The live count.
+[**getDaoSubjectParticipation**](DaoApi.md#getDaoSubjectParticipation) | **GET** /v1/dao/subjects/{subjectId}/participation | One holder&#39;s participation: votes, voting power over time, share.
 [**listDaoProposals**](DaoApi.md#listDaoProposals) | **GET** /v1/dao/proposals | The proposal queue.
 
 
 <a name="createDaoProposal"></a>
 # **createDaoProposal**
-> CreateDaoProposalResponse createDaoProposal()
+> CreateDaoProposalResponse createDaoProposal(createDaoProposalRequest).execute();
 
 Raise a proposal. Starts as a draft.
 
@@ -42,8 +43,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DaoApi apiInstance = new DaoApi(defaultClient);
+    CreateDaoProposalRequest createDaoProposalRequest = new CreateDaoProposalRequest(); // CreateDaoProposalRequest | 
     try {
-      CreateDaoProposalResponse result = apiInstance.createDaoProposal();
+      CreateDaoProposalResponse result = apiInstance.createDaoProposal(createDaoProposalRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#createDaoProposal");
@@ -57,7 +60,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDaoProposalRequest** | **CreateDaoProposalRequest**|  |
 
 ### Return type
 
@@ -69,7 +75,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -85,7 +91,7 @@ This endpoint does not need any parameter.
 
 <a name="createDaoProposalFinalise"></a>
 # **createDaoProposalFinalise**
-> CreateDaoProposalFinaliseResponse createDaoProposalFinalise(id)
+> CreateDaoProposalFinaliseResponse createDaoProposalFinalise(id).execute();
 
 Close a proposal whose window has passed and record the outcome.
 
@@ -113,7 +119,8 @@ public class Example {
     DaoApi apiInstance = new DaoApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateDaoProposalFinaliseResponse result = apiInstance.createDaoProposalFinalise(id);
+      CreateDaoProposalFinaliseResponse result = apiInstance.createDaoProposalFinalise(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#createDaoProposalFinalise");
@@ -158,7 +165,7 @@ Name | Type | Description  | Notes
 
 <a name="createDaoProposalOpen"></a>
 # **createDaoProposalOpen**
-> CreateDaoProposalOpenResponse createDaoProposalOpen(id)
+> CreateDaoProposalOpenResponse createDaoProposalOpen(id, createDaoProposalOpenRequest).execute();
 
 Put your draft to a vote. Snapshots voting power.
 
@@ -185,8 +192,10 @@ public class Example {
 
     DaoApi apiInstance = new DaoApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateDaoProposalOpenRequest createDaoProposalOpenRequest = new CreateDaoProposalOpenRequest(); // CreateDaoProposalOpenRequest | 
     try {
-      CreateDaoProposalOpenResponse result = apiInstance.createDaoProposalOpen(id);
+      CreateDaoProposalOpenResponse result = apiInstance.createDaoProposalOpen(id, createDaoProposalOpenRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#createDaoProposalOpen");
@@ -204,6 +213,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createDaoProposalOpenRequest** | **CreateDaoProposalOpenRequest**|  |
 
 ### Return type
 
@@ -215,7 +225,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -231,7 +241,7 @@ Name | Type | Description  | Notes
 
 <a name="createDaoProposalVeto"></a>
 # **createDaoProposalVeto**
-> CreateDaoProposalVetoResponse createDaoProposalVeto(id)
+> CreateDaoProposalVetoResponse createDaoProposalVeto(id, createDaoProposalVetoRequest).execute();
 
 Operator block. There is no matching power to PASS.
 
@@ -258,8 +268,10 @@ public class Example {
 
     DaoApi apiInstance = new DaoApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateDaoProposalVetoRequest createDaoProposalVetoRequest = new CreateDaoProposalVetoRequest(); // CreateDaoProposalVetoRequest | 
     try {
-      CreateDaoProposalVetoResponse result = apiInstance.createDaoProposalVeto(id);
+      CreateDaoProposalVetoResponse result = apiInstance.createDaoProposalVeto(id, createDaoProposalVetoRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#createDaoProposalVeto");
@@ -277,6 +289,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createDaoProposalVetoRequest** | **CreateDaoProposalVetoRequest**|  |
 
 ### Return type
 
@@ -288,7 +301,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -304,7 +317,7 @@ Name | Type | Description  | Notes
 
 <a name="createDaoProposalVote"></a>
 # **createDaoProposalVote**
-> CreateDaoProposalVoteResponse createDaoProposalVote(id)
+> CreateDaoProposalVoteResponse createDaoProposalVote(id, createDaoProposalVoteRequest).execute();
 
 Cast or change a vote while the window is open.
 
@@ -331,8 +344,10 @@ public class Example {
 
     DaoApi apiInstance = new DaoApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateDaoProposalVoteRequest createDaoProposalVoteRequest = new CreateDaoProposalVoteRequest(); // CreateDaoProposalVoteRequest | 
     try {
-      CreateDaoProposalVoteResponse result = apiInstance.createDaoProposalVote(id);
+      CreateDaoProposalVoteResponse result = apiInstance.createDaoProposalVote(id, createDaoProposalVoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#createDaoProposalVote");
@@ -350,6 +365,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createDaoProposalVoteRequest** | **CreateDaoProposalVoteRequest**|  |
 
 ### Return type
 
@@ -361,7 +377,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -377,7 +393,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteDaoProposal"></a>
 # **deleteDaoProposal**
-> DeleteDaoProposalResponse deleteDaoProposal(id)
+> DeleteDaoProposalResponse deleteDaoProposal(id).subjectIdRequest(subjectIdRequest).execute();
 
 Withdraw your own DRAFT.
 
@@ -404,8 +420,11 @@ public class Example {
 
     DaoApi apiInstance = new DaoApi(defaultClient);
     String id = "id_example"; // String | 
+    SubjectIdRequest subjectIdRequest = new SubjectIdRequest(); // SubjectIdRequest | 
     try {
-      DeleteDaoProposalResponse result = apiInstance.deleteDaoProposal(id);
+      DeleteDaoProposalResponse result = apiInstance.deleteDaoProposal(id)
+            .subjectIdRequest(subjectIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#deleteDaoProposal");
@@ -423,6 +442,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  | [optional]
 
 ### Return type
 
@@ -434,7 +454,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -450,7 +470,7 @@ Name | Type | Description  | Notes
 
 <a name="getDaoProposalTally"></a>
 # **getDaoProposalTally**
-> GetDaoProposalTallyResponse getDaoProposalTally(id)
+> GetDaoProposalTallyResponse getDaoProposalTally(id).execute();
 
 The live count.
 
@@ -478,7 +498,8 @@ public class Example {
     DaoApi apiInstance = new DaoApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetDaoProposalTallyResponse result = apiInstance.getDaoProposalTally(id);
+      GetDaoProposalTallyResponse result = apiInstance.getDaoProposalTally(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#getDaoProposalTally");
@@ -521,9 +542,83 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getDaoSubjectParticipation"></a>
+# **getDaoSubjectParticipation**
+> GetDaoSubjectParticipationResponse getDaoSubjectParticipation(subjectId).execute();
+
+One holder&#39;s participation: votes, voting power over time, share.
+
+Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.DaoApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    DaoApi apiInstance = new DaoApi(defaultClient);
+    String subjectId = "subjectId_example"; // String | 
+    try {
+      GetDaoSubjectParticipationResponse result = apiInstance.getDaoSubjectParticipation(subjectId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DaoApi#getDaoSubjectParticipation");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  |
+
+### Return type
+
+**GetDaoSubjectParticipationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="listDaoProposals"></a>
 # **listDaoProposals**
-> ListDaoProposalsResponse listDaoProposals()
+> ListDaoProposalsResponse listDaoProposals().status(status).limit(limit).execute();
 
 The proposal queue.
 
@@ -549,8 +644,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     DaoApi apiInstance = new DaoApi(defaultClient);
+    String status = "expired"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListDaoProposalsResponse result = apiInstance.listDaoProposals();
+      ListDaoProposalsResponse result = apiInstance.listDaoProposals()
+            .status(status)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DaoApi#listDaoProposals");
@@ -564,7 +664,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] [enum: expired, draft, open, rejected, passed, vetoed, executed]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 

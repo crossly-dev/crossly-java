@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,15 +27,22 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
 import net.crossly.model.dao.CreateDaoProposalFinaliseResponse;
+import net.crossly.model.dao.CreateDaoProposalOpenRequest;
 import net.crossly.model.dao.CreateDaoProposalOpenResponse;
+import net.crossly.model.dao.CreateDaoProposalRequest;
 import net.crossly.model.dao.CreateDaoProposalResponse;
+import net.crossly.model.dao.CreateDaoProposalVetoRequest;
 import net.crossly.model.dao.CreateDaoProposalVetoResponse;
+import net.crossly.model.dao.CreateDaoProposalVoteRequest;
 import net.crossly.model.dao.CreateDaoProposalVoteResponse;
 import net.crossly.model.dao.DeleteDaoProposalResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.dao.GetDaoProposalTallyResponse;
+import net.crossly.model.dao.GetDaoSubjectParticipationResponse;
 import net.crossly.model.dao.ListDaoProposalsResponse;
+import net.crossly.model.common.SubjectIdRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -80,24 +87,7 @@ public class DaoApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createDaoProposal
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDaoProposalCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalCall(CreateDaoProposalRequest createDaoProposalRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -112,7 +102,7 @@ public class DaoApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createDaoProposalRequest;
 
         // create path and map variables
         String localVarPath = "/v1/dao/proposals";
@@ -132,7 +122,7 @@ public class DaoApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -144,90 +134,130 @@ public class DaoApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDaoProposalValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalValidateBeforeCall(CreateDaoProposalRequest createDaoProposalRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createDaoProposalRequest' is set
+        if (createDaoProposalRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDaoProposalRequest' when calling createDaoProposal(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createDaoProposalCall(_callback);
+        okhttp3.Call localVarCall = createDaoProposalCall(createDaoProposalRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Raise a proposal. Starts as a draft.
-     * Requires staked CBX above &#x60;minProposeWeight&#x60;, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. &#x60;beneficiaryKind&#x60; is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A &#x60;policy&#x60; proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
-     * @return CreateDaoProposalResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDaoProposalResponse createDaoProposal() throws ApiException {
-        ApiResponse<CreateDaoProposalResponse> localVarResp = createDaoProposalWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Raise a proposal. Starts as a draft.
-     * Requires staked CBX above &#x60;minProposeWeight&#x60;, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. &#x60;beneficiaryKind&#x60; is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A &#x60;policy&#x60; proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
-     * @return ApiResponse&lt;CreateDaoProposalResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDaoProposalResponse> createDaoProposalWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createDaoProposalValidateBeforeCall(null);
+    private ApiResponse<CreateDaoProposalResponse> createDaoProposalWithHttpInfo(CreateDaoProposalRequest createDaoProposalRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDaoProposalValidateBeforeCall(createDaoProposalRequest, null);
         Type localVarReturnType = new TypeToken<CreateDaoProposalResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Raise a proposal. Starts as a draft. (asynchronously)
-     * Requires staked CBX above &#x60;minProposeWeight&#x60;, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. &#x60;beneficiaryKind&#x60; is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A &#x60;policy&#x60; proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDaoProposalAsync(final ApiCallback<CreateDaoProposalResponse> _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalAsync(CreateDaoProposalRequest createDaoProposalRequest, final ApiCallback<CreateDaoProposalResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDaoProposalValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createDaoProposalValidateBeforeCall(createDaoProposalRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDaoProposalResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDaoProposalRequest {
+        private final CreateDaoProposalRequest createDaoProposalRequest;
+
+        private APIcreateDaoProposalRequest(CreateDaoProposalRequest createDaoProposalRequest) {
+            this.createDaoProposalRequest = createDaoProposalRequest;
+        }
+
+        /**
+         * Build call for createDaoProposal
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDaoProposalCall(createDaoProposalRequest, _callback);
+        }
+
+        /**
+         * Execute createDaoProposal request
+         * @return CreateDaoProposalResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDaoProposalResponse execute() throws ApiException {
+            ApiResponse<CreateDaoProposalResponse> localVarResp = createDaoProposalWithHttpInfo(createDaoProposalRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDaoProposal request with HTTP info returned
+         * @return ApiResponse&lt;CreateDaoProposalResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDaoProposalResponse> executeWithHttpInfo() throws ApiException {
+            return createDaoProposalWithHttpInfo(createDaoProposalRequest);
+        }
+
+        /**
+         * Execute createDaoProposal request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDaoProposalResponse> _callback) throws ApiException {
+            return createDaoProposalAsync(createDaoProposalRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDaoProposalFinalise
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Raise a proposal. Starts as a draft.
+     * Requires staked CBX above &#x60;minProposeWeight&#x60;, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. &#x60;beneficiaryKind&#x60; is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A &#x60;policy&#x60; proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
+     * @param createDaoProposalRequest  (required)
+     * @return APIcreateDaoProposalRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -240,7 +270,10 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDaoProposalFinaliseCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDaoProposalRequest createDaoProposal(CreateDaoProposalRequest createDaoProposalRequest) {
+        return new APIcreateDaoProposalRequest(createDaoProposalRequest);
+    }
+    private okhttp3.Call createDaoProposalFinaliseCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -301,85 +334,117 @@ public class DaoApi {
 
     }
 
-    /**
-     * Close a proposal whose window has passed and record the outcome.
-     * Normally unnecessary — the hourly sweep does it. Exposed so a result can be published immediately after a window closes rather than waiting for a tick. FINALISING RECORDS AN OUTCOME AND NOTHING ELSE. A passed proposal sets a status; disbursing still requires a campaign with a preview and a human approval, and there is no endpoint here that can move value.
-     * @param id  (required)
-     * @return CreateDaoProposalFinaliseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDaoProposalFinaliseResponse createDaoProposalFinalise(String id) throws ApiException {
-        ApiResponse<CreateDaoProposalFinaliseResponse> localVarResp = createDaoProposalFinaliseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Close a proposal whose window has passed and record the outcome.
-     * Normally unnecessary — the hourly sweep does it. Exposed so a result can be published immediately after a window closes rather than waiting for a tick. FINALISING RECORDS AN OUTCOME AND NOTHING ELSE. A passed proposal sets a status; disbursing still requires a campaign with a preview and a human approval, and there is no endpoint here that can move value.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateDaoProposalFinaliseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDaoProposalFinaliseResponse> createDaoProposalFinaliseWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateDaoProposalFinaliseResponse> createDaoProposalFinaliseWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createDaoProposalFinaliseValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateDaoProposalFinaliseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Close a proposal whose window has passed and record the outcome. (asynchronously)
-     * Normally unnecessary — the hourly sweep does it. Exposed so a result can be published immediately after a window closes rather than waiting for a tick. FINALISING RECORDS AN OUTCOME AND NOTHING ELSE. A passed proposal sets a status; disbursing still requires a campaign with a preview and a human approval, and there is no endpoint here that can move value.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDaoProposalFinaliseAsync(String id, final ApiCallback<CreateDaoProposalFinaliseResponse> _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalFinaliseAsync(String id, final ApiCallback<CreateDaoProposalFinaliseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDaoProposalFinaliseValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateDaoProposalFinaliseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDaoProposalFinaliseRequest {
+        private final String id;
+
+        private APIcreateDaoProposalFinaliseRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createDaoProposalFinalise
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDaoProposalFinaliseCall(id, _callback);
+        }
+
+        /**
+         * Execute createDaoProposalFinalise request
+         * @return CreateDaoProposalFinaliseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDaoProposalFinaliseResponse execute() throws ApiException {
+            ApiResponse<CreateDaoProposalFinaliseResponse> localVarResp = createDaoProposalFinaliseWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDaoProposalFinalise request with HTTP info returned
+         * @return ApiResponse&lt;CreateDaoProposalFinaliseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDaoProposalFinaliseResponse> executeWithHttpInfo() throws ApiException {
+            return createDaoProposalFinaliseWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createDaoProposalFinalise request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDaoProposalFinaliseResponse> _callback) throws ApiException {
+            return createDaoProposalFinaliseAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createDaoProposalOpen
+     * Close a proposal whose window has passed and record the outcome.
+     * Normally unnecessary — the hourly sweep does it. Exposed so a result can be published immediately after a window closes rather than waiting for a tick. FINALISING RECORDS AN OUTCOME AND NOTHING ELSE. A passed proposal sets a status; disbursing still requires a campaign with a preview and a human approval, and there is no endpoint here that can move value.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateDaoProposalFinaliseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -392,7 +457,10 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDaoProposalOpenCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDaoProposalFinaliseRequest createDaoProposalFinalise(String id) {
+        return new APIcreateDaoProposalFinaliseRequest(id);
+    }
+    private okhttp3.Call createDaoProposalOpenCall(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -407,7 +475,7 @@ public class DaoApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createDaoProposalOpenRequest;
 
         // create path and map variables
         String localVarPath = "/v1/dao/proposals/{id}/open"
@@ -428,7 +496,7 @@ public class DaoApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -440,98 +508,138 @@ public class DaoApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDaoProposalOpenValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalOpenValidateBeforeCall(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createDaoProposalOpen(Async)");
         }
         
+        // verify the required parameter 'createDaoProposalOpenRequest' is set
+        if (createDaoProposalOpenRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDaoProposalOpenRequest' when calling createDaoProposalOpen(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createDaoProposalOpenCall(id, _callback);
+        okhttp3.Call localVarCall = createDaoProposalOpenCall(id, createDaoProposalOpenRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Put your draft to a vote. Snapshots voting power.
-     * ONLY THE PROPOSER may open their own draft. Opening puts something to a binding vote in somebody&#39;s name, and authorship and that decision both belong to them. Opening writes a per-subject voting-power snapshot and freezes the quorum denominator. Nothing recomputes either afterwards, which is what stops acquire-vote-sell. Refuses when nobody holds enough staked CBX to vote — opening then would guarantee a failed quorum, waste a week and read as the feature being broken.
-     * @param id  (required)
-     * @return CreateDaoProposalOpenResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDaoProposalOpenResponse createDaoProposalOpen(String id) throws ApiException {
-        ApiResponse<CreateDaoProposalOpenResponse> localVarResp = createDaoProposalOpenWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Put your draft to a vote. Snapshots voting power.
-     * ONLY THE PROPOSER may open their own draft. Opening puts something to a binding vote in somebody&#39;s name, and authorship and that decision both belong to them. Opening writes a per-subject voting-power snapshot and freezes the quorum denominator. Nothing recomputes either afterwards, which is what stops acquire-vote-sell. Refuses when nobody holds enough staked CBX to vote — opening then would guarantee a failed quorum, waste a week and read as the feature being broken.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateDaoProposalOpenResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDaoProposalOpenResponse> createDaoProposalOpenWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createDaoProposalOpenValidateBeforeCall(id, null);
+    private ApiResponse<CreateDaoProposalOpenResponse> createDaoProposalOpenWithHttpInfo(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDaoProposalOpenValidateBeforeCall(id, createDaoProposalOpenRequest, null);
         Type localVarReturnType = new TypeToken<CreateDaoProposalOpenResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Put your draft to a vote. Snapshots voting power. (asynchronously)
-     * ONLY THE PROPOSER may open their own draft. Opening puts something to a binding vote in somebody&#39;s name, and authorship and that decision both belong to them. Opening writes a per-subject voting-power snapshot and freezes the quorum denominator. Nothing recomputes either afterwards, which is what stops acquire-vote-sell. Refuses when nobody holds enough staked CBX to vote — opening then would guarantee a failed quorum, waste a week and read as the feature being broken.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDaoProposalOpenAsync(String id, final ApiCallback<CreateDaoProposalOpenResponse> _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalOpenAsync(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest, final ApiCallback<CreateDaoProposalOpenResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDaoProposalOpenValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createDaoProposalOpenValidateBeforeCall(id, createDaoProposalOpenRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDaoProposalOpenResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDaoProposalOpenRequest {
+        private final String id;
+        private final CreateDaoProposalOpenRequest createDaoProposalOpenRequest;
+
+        private APIcreateDaoProposalOpenRequest(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest) {
+            this.id = id;
+            this.createDaoProposalOpenRequest = createDaoProposalOpenRequest;
+        }
+
+        /**
+         * Build call for createDaoProposalOpen
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDaoProposalOpenCall(id, createDaoProposalOpenRequest, _callback);
+        }
+
+        /**
+         * Execute createDaoProposalOpen request
+         * @return CreateDaoProposalOpenResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDaoProposalOpenResponse execute() throws ApiException {
+            ApiResponse<CreateDaoProposalOpenResponse> localVarResp = createDaoProposalOpenWithHttpInfo(id, createDaoProposalOpenRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDaoProposalOpen request with HTTP info returned
+         * @return ApiResponse&lt;CreateDaoProposalOpenResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDaoProposalOpenResponse> executeWithHttpInfo() throws ApiException {
+            return createDaoProposalOpenWithHttpInfo(id, createDaoProposalOpenRequest);
+        }
+
+        /**
+         * Execute createDaoProposalOpen request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDaoProposalOpenResponse> _callback) throws ApiException {
+            return createDaoProposalOpenAsync(id, createDaoProposalOpenRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDaoProposalVeto
+     * Put your draft to a vote. Snapshots voting power.
+     * ONLY THE PROPOSER may open their own draft. Opening puts something to a binding vote in somebody&#39;s name, and authorship and that decision both belong to them. Opening writes a per-subject voting-power snapshot and freezes the quorum denominator. Nothing recomputes either afterwards, which is what stops acquire-vote-sell. Refuses when nobody holds enough staked CBX to vote — opening then would guarantee a failed quorum, waste a week and read as the feature being broken.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createDaoProposalOpenRequest  (required)
+     * @return APIcreateDaoProposalOpenRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -544,7 +652,10 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDaoProposalVetoCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDaoProposalOpenRequest createDaoProposalOpen(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest) {
+        return new APIcreateDaoProposalOpenRequest(id, createDaoProposalOpenRequest);
+    }
+    private okhttp3.Call createDaoProposalVetoCall(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -559,7 +670,7 @@ public class DaoApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createDaoProposalVetoRequest;
 
         // create path and map variables
         String localVarPath = "/v1/dao/proposals/{id}/veto"
@@ -580,7 +691,7 @@ public class DaoApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -592,98 +703,138 @@ public class DaoApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDaoProposalVetoValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalVetoValidateBeforeCall(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createDaoProposalVeto(Async)");
         }
         
+        // verify the required parameter 'createDaoProposalVetoRequest' is set
+        if (createDaoProposalVetoRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDaoProposalVetoRequest' when calling createDaoProposalVeto(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createDaoProposalVetoCall(id, _callback);
+        okhttp3.Call localVarCall = createDaoProposalVetoCall(id, createDaoProposalVetoRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Operator block. There is no matching power to PASS.
-     * DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — funding something unlawful, or emptying the pool in a week. A power to pass would make every vote advisory theatre, because the outcome would always be whatever the operator preferred. An operator who can only say no cannot manufacture an outcome. The reason is MANDATORY and stored: an unexplained veto is indistinguishable from disliking the result, which is exactly what would destroy confidence in the mechanism. Expect it to be read.
-     * @param id  (required)
-     * @return CreateDaoProposalVetoResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDaoProposalVetoResponse createDaoProposalVeto(String id) throws ApiException {
-        ApiResponse<CreateDaoProposalVetoResponse> localVarResp = createDaoProposalVetoWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Operator block. There is no matching power to PASS.
-     * DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — funding something unlawful, or emptying the pool in a week. A power to pass would make every vote advisory theatre, because the outcome would always be whatever the operator preferred. An operator who can only say no cannot manufacture an outcome. The reason is MANDATORY and stored: an unexplained veto is indistinguishable from disliking the result, which is exactly what would destroy confidence in the mechanism. Expect it to be read.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateDaoProposalVetoResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDaoProposalVetoResponse> createDaoProposalVetoWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createDaoProposalVetoValidateBeforeCall(id, null);
+    private ApiResponse<CreateDaoProposalVetoResponse> createDaoProposalVetoWithHttpInfo(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDaoProposalVetoValidateBeforeCall(id, createDaoProposalVetoRequest, null);
         Type localVarReturnType = new TypeToken<CreateDaoProposalVetoResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Operator block. There is no matching power to PASS. (asynchronously)
-     * DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — funding something unlawful, or emptying the pool in a week. A power to pass would make every vote advisory theatre, because the outcome would always be whatever the operator preferred. An operator who can only say no cannot manufacture an outcome. The reason is MANDATORY and stored: an unexplained veto is indistinguishable from disliking the result, which is exactly what would destroy confidence in the mechanism. Expect it to be read.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDaoProposalVetoAsync(String id, final ApiCallback<CreateDaoProposalVetoResponse> _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalVetoAsync(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest, final ApiCallback<CreateDaoProposalVetoResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDaoProposalVetoValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createDaoProposalVetoValidateBeforeCall(id, createDaoProposalVetoRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDaoProposalVetoResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDaoProposalVetoRequest {
+        private final String id;
+        private final CreateDaoProposalVetoRequest createDaoProposalVetoRequest;
+
+        private APIcreateDaoProposalVetoRequest(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest) {
+            this.id = id;
+            this.createDaoProposalVetoRequest = createDaoProposalVetoRequest;
+        }
+
+        /**
+         * Build call for createDaoProposalVeto
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDaoProposalVetoCall(id, createDaoProposalVetoRequest, _callback);
+        }
+
+        /**
+         * Execute createDaoProposalVeto request
+         * @return CreateDaoProposalVetoResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDaoProposalVetoResponse execute() throws ApiException {
+            ApiResponse<CreateDaoProposalVetoResponse> localVarResp = createDaoProposalVetoWithHttpInfo(id, createDaoProposalVetoRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDaoProposalVeto request with HTTP info returned
+         * @return ApiResponse&lt;CreateDaoProposalVetoResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDaoProposalVetoResponse> executeWithHttpInfo() throws ApiException {
+            return createDaoProposalVetoWithHttpInfo(id, createDaoProposalVetoRequest);
+        }
+
+        /**
+         * Execute createDaoProposalVeto request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDaoProposalVetoResponse> _callback) throws ApiException {
+            return createDaoProposalVetoAsync(id, createDaoProposalVetoRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDaoProposalVote
+     * Operator block. There is no matching power to PASS.
+     * DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — funding something unlawful, or emptying the pool in a week. A power to pass would make every vote advisory theatre, because the outcome would always be whatever the operator preferred. An operator who can only say no cannot manufacture an outcome. The reason is MANDATORY and stored: an unexplained veto is indistinguishable from disliking the result, which is exactly what would destroy confidence in the mechanism. Expect it to be read.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createDaoProposalVetoRequest  (required)
+     * @return APIcreateDaoProposalVetoRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -696,7 +847,10 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDaoProposalVoteCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDaoProposalVetoRequest createDaoProposalVeto(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest) {
+        return new APIcreateDaoProposalVetoRequest(id, createDaoProposalVetoRequest);
+    }
+    private okhttp3.Call createDaoProposalVoteCall(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -711,7 +865,7 @@ public class DaoApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createDaoProposalVoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/dao/proposals/{id}/vote"
@@ -732,7 +886,7 @@ public class DaoApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -744,98 +898,138 @@ public class DaoApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDaoProposalVoteValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalVoteValidateBeforeCall(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createDaoProposalVote(Async)");
         }
         
+        // verify the required parameter 'createDaoProposalVoteRequest' is set
+        if (createDaoProposalVoteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDaoProposalVoteRequest' when calling createDaoProposalVote(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createDaoProposalVoteCall(id, _callback);
+        okhttp3.Call localVarCall = createDaoProposalVoteCall(id, createDaoProposalVoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Cast or change a vote while the window is open.
-     * Weight comes from the snapshot taken when the proposal opened, so staking afterwards grants no vote on it. Changing your mind is an UPDATE, not a second vote — a unique index makes double-counting impossible even if this logic were wrong. ABSTAIN counts toward turnout and not toward approval, which is the whole reason to offer it: it lets you help a proposal clear quorum without taking a side.
-     * @param id  (required)
-     * @return CreateDaoProposalVoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDaoProposalVoteResponse createDaoProposalVote(String id) throws ApiException {
-        ApiResponse<CreateDaoProposalVoteResponse> localVarResp = createDaoProposalVoteWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cast or change a vote while the window is open.
-     * Weight comes from the snapshot taken when the proposal opened, so staking afterwards grants no vote on it. Changing your mind is an UPDATE, not a second vote — a unique index makes double-counting impossible even if this logic were wrong. ABSTAIN counts toward turnout and not toward approval, which is the whole reason to offer it: it lets you help a proposal clear quorum without taking a side.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateDaoProposalVoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDaoProposalVoteResponse> createDaoProposalVoteWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createDaoProposalVoteValidateBeforeCall(id, null);
+    private ApiResponse<CreateDaoProposalVoteResponse> createDaoProposalVoteWithHttpInfo(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDaoProposalVoteValidateBeforeCall(id, createDaoProposalVoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateDaoProposalVoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cast or change a vote while the window is open. (asynchronously)
-     * Weight comes from the snapshot taken when the proposal opened, so staking afterwards grants no vote on it. Changing your mind is an UPDATE, not a second vote — a unique index makes double-counting impossible even if this logic were wrong. ABSTAIN counts toward turnout and not toward approval, which is the whole reason to offer it: it lets you help a proposal clear quorum without taking a side.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDaoProposalVoteAsync(String id, final ApiCallback<CreateDaoProposalVoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createDaoProposalVoteAsync(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest, final ApiCallback<CreateDaoProposalVoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDaoProposalVoteValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createDaoProposalVoteValidateBeforeCall(id, createDaoProposalVoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDaoProposalVoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDaoProposalVoteRequest {
+        private final String id;
+        private final CreateDaoProposalVoteRequest createDaoProposalVoteRequest;
+
+        private APIcreateDaoProposalVoteRequest(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest) {
+            this.id = id;
+            this.createDaoProposalVoteRequest = createDaoProposalVoteRequest;
+        }
+
+        /**
+         * Build call for createDaoProposalVote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDaoProposalVoteCall(id, createDaoProposalVoteRequest, _callback);
+        }
+
+        /**
+         * Execute createDaoProposalVote request
+         * @return CreateDaoProposalVoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDaoProposalVoteResponse execute() throws ApiException {
+            ApiResponse<CreateDaoProposalVoteResponse> localVarResp = createDaoProposalVoteWithHttpInfo(id, createDaoProposalVoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDaoProposalVote request with HTTP info returned
+         * @return ApiResponse&lt;CreateDaoProposalVoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDaoProposalVoteResponse> executeWithHttpInfo() throws ApiException {
+            return createDaoProposalVoteWithHttpInfo(id, createDaoProposalVoteRequest);
+        }
+
+        /**
+         * Execute createDaoProposalVote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDaoProposalVoteResponse> _callback) throws ApiException {
+            return createDaoProposalVoteAsync(id, createDaoProposalVoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteDaoProposal
+     * Cast or change a vote while the window is open.
+     * Weight comes from the snapshot taken when the proposal opened, so staking afterwards grants no vote on it. Changing your mind is an UPDATE, not a second vote — a unique index makes double-counting impossible even if this logic were wrong. ABSTAIN counts toward turnout and not toward approval, which is the whole reason to offer it: it lets you help a proposal clear quorum without taking a side.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createDaoProposalVoteRequest  (required)
+     * @return APIcreateDaoProposalVoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -848,7 +1042,10 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteDaoProposalCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDaoProposalVoteRequest createDaoProposalVote(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest) {
+        return new APIcreateDaoProposalVoteRequest(id, createDaoProposalVoteRequest);
+    }
+    private okhttp3.Call deleteDaoProposalCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -863,7 +1060,7 @@ public class DaoApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = subjectIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/dao/proposals/{id}"
@@ -884,7 +1081,7 @@ public class DaoApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -896,7 +1093,7 @@ public class DaoApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteDaoProposalValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteDaoProposalValidateBeforeCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -904,90 +1101,133 @@ public class DaoApi {
         }
         
 
-        okhttp3.Call localVarCall = deleteDaoProposalCall(id, _callback);
+        okhttp3.Call localVarCall = deleteDaoProposalCall(id, subjectIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Withdraw your own DRAFT.
-     * Drafts only. Withdrawing an OPEN proposal would discard votes already cast, which is the proposer overruling the electorate — the thing the whole mechanism exists to prevent. An open proposal runs its window and gets a result. This exists so the one-in-flight limit is not a trap: without it a typo would lock somebody out of governance until the draft expired.
-     * @param id  (required)
-     * @return DeleteDaoProposalResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteDaoProposalResponse deleteDaoProposal(String id) throws ApiException {
-        ApiResponse<DeleteDaoProposalResponse> localVarResp = deleteDaoProposalWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Withdraw your own DRAFT.
-     * Drafts only. Withdrawing an OPEN proposal would discard votes already cast, which is the proposer overruling the electorate — the thing the whole mechanism exists to prevent. An open proposal runs its window and gets a result. This exists so the one-in-flight limit is not a trap: without it a typo would lock somebody out of governance until the draft expired.
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteDaoProposalResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteDaoProposalResponse> deleteDaoProposalWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = deleteDaoProposalValidateBeforeCall(id, null);
+    private ApiResponse<DeleteDaoProposalResponse> deleteDaoProposalWithHttpInfo(String id, SubjectIdRequest subjectIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = deleteDaoProposalValidateBeforeCall(id, subjectIdRequest, null);
         Type localVarReturnType = new TypeToken<DeleteDaoProposalResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Withdraw your own DRAFT. (asynchronously)
-     * Drafts only. Withdrawing an OPEN proposal would discard votes already cast, which is the proposer overruling the electorate — the thing the whole mechanism exists to prevent. An open proposal runs its window and gets a result. This exists so the one-in-flight limit is not a trap: without it a typo would lock somebody out of governance until the draft expired.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteDaoProposalAsync(String id, final ApiCallback<DeleteDaoProposalResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteDaoProposalAsync(String id, SubjectIdRequest subjectIdRequest, final ApiCallback<DeleteDaoProposalResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteDaoProposalValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = deleteDaoProposalValidateBeforeCall(id, subjectIdRequest, _callback);
         Type localVarReturnType = new TypeToken<DeleteDaoProposalResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteDaoProposalRequest {
+        private final String id;
+        private SubjectIdRequest subjectIdRequest;
+
+        private APIdeleteDaoProposalRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set subjectIdRequest
+         * @param subjectIdRequest  (optional)
+         * @return APIdeleteDaoProposalRequest
+         */
+        public APIdeleteDaoProposalRequest subjectIdRequest(SubjectIdRequest subjectIdRequest) {
+            this.subjectIdRequest = subjectIdRequest;
+            return this;
+        }
+
+        /**
+         * Build call for deleteDaoProposal
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteDaoProposalCall(id, subjectIdRequest, _callback);
+        }
+
+        /**
+         * Execute deleteDaoProposal request
+         * @return DeleteDaoProposalResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteDaoProposalResponse execute() throws ApiException {
+            ApiResponse<DeleteDaoProposalResponse> localVarResp = deleteDaoProposalWithHttpInfo(id, subjectIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteDaoProposal request with HTTP info returned
+         * @return ApiResponse&lt;DeleteDaoProposalResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteDaoProposalResponse> executeWithHttpInfo() throws ApiException {
+            return deleteDaoProposalWithHttpInfo(id, subjectIdRequest);
+        }
+
+        /**
+         * Execute deleteDaoProposal request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteDaoProposalResponse> _callback) throws ApiException {
+            return deleteDaoProposalAsync(id, subjectIdRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getDaoProposalTally
+     * Withdraw your own DRAFT.
+     * Drafts only. Withdrawing an OPEN proposal would discard votes already cast, which is the proposer overruling the electorate — the thing the whole mechanism exists to prevent. An open proposal runs its window and gets a result. This exists so the one-in-flight limit is not a trap: without it a typo would lock somebody out of governance until the draft expired.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteDaoProposalRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1000,7 +1240,10 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDaoProposalTallyCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteDaoProposalRequest deleteDaoProposal(String id) {
+        return new APIdeleteDaoProposalRequest(id);
+    }
+    private okhttp3.Call getDaoProposalTallyCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1061,84 +1304,117 @@ public class DaoApi {
 
     }
 
-    /**
-     * The live count.
-     * &#x60;turnoutBps&#x60; is cast power over the frozen total, and counts abstentions. &#x60;approvalBps&#x60; is FOR over decisive votes, and does not. A proposal that misses quorum reports &#x60;expired&#x60; rather than &#x60;rejected&#x60; when finalised — \&quot;nobody turned up\&quot; and \&quot;the room said no\&quot; are different outcomes and a proposer deserves to know which happened.
-     * @param id  (required)
-     * @return GetDaoProposalTallyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDaoProposalTallyResponse getDaoProposalTally(String id) throws ApiException {
-        ApiResponse<GetDaoProposalTallyResponse> localVarResp = getDaoProposalTallyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The live count.
-     * &#x60;turnoutBps&#x60; is cast power over the frozen total, and counts abstentions. &#x60;approvalBps&#x60; is FOR over decisive votes, and does not. A proposal that misses quorum reports &#x60;expired&#x60; rather than &#x60;rejected&#x60; when finalised — \&quot;nobody turned up\&quot; and \&quot;the room said no\&quot; are different outcomes and a proposer deserves to know which happened.
-     * @param id  (required)
-     * @return ApiResponse&lt;GetDaoProposalTallyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDaoProposalTallyResponse> getDaoProposalTallyWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetDaoProposalTallyResponse> getDaoProposalTallyWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getDaoProposalTallyValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetDaoProposalTallyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The live count. (asynchronously)
-     * &#x60;turnoutBps&#x60; is cast power over the frozen total, and counts abstentions. &#x60;approvalBps&#x60; is FOR over decisive votes, and does not. A proposal that misses quorum reports &#x60;expired&#x60; rather than &#x60;rejected&#x60; when finalised — \&quot;nobody turned up\&quot; and \&quot;the room said no\&quot; are different outcomes and a proposer deserves to know which happened.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDaoProposalTallyAsync(String id, final ApiCallback<GetDaoProposalTallyResponse> _callback) throws ApiException {
+    private okhttp3.Call getDaoProposalTallyAsync(String id, final ApiCallback<GetDaoProposalTallyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDaoProposalTallyValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetDaoProposalTallyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDaoProposalTallyRequest {
+        private final String id;
+
+        private APIgetDaoProposalTallyRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getDaoProposalTally
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDaoProposalTallyCall(id, _callback);
+        }
+
+        /**
+         * Execute getDaoProposalTally request
+         * @return GetDaoProposalTallyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDaoProposalTallyResponse execute() throws ApiException {
+            ApiResponse<GetDaoProposalTallyResponse> localVarResp = getDaoProposalTallyWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDaoProposalTally request with HTTP info returned
+         * @return ApiResponse&lt;GetDaoProposalTallyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDaoProposalTallyResponse> executeWithHttpInfo() throws ApiException {
+            return getDaoProposalTallyWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getDaoProposalTally request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDaoProposalTallyResponse> _callback) throws ApiException {
+            return getDaoProposalTallyAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listDaoProposals
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The live count.
+     * &#x60;turnoutBps&#x60; is cast power over the frozen total, and counts abstentions. &#x60;approvalBps&#x60; is FOR over decisive votes, and does not. A proposal that misses quorum reports &#x60;expired&#x60; rather than &#x60;rejected&#x60; when finalised — \&quot;nobody turned up\&quot; and \&quot;the room said no\&quot; are different outcomes and a proposer deserves to know which happened.
+     * @param id  (required)
+     * @return APIgetDaoProposalTallyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1151,7 +1427,10 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDaoProposalsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetDaoProposalTallyRequest getDaoProposalTally(String id) {
+        return new APIgetDaoProposalTallyRequest(id);
+    }
+    private okhttp3.Call getDaoSubjectParticipationCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1169,7 +1448,8 @@ public class DaoApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/dao/proposals";
+        String localVarPath = "/v1/dao/subjects/{subjectId}/participation"
+            .replaceAll("\\{" + "subjectId" + "\\}", localVarApiClient.escapeString(subjectId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1198,41 +1478,130 @@ public class DaoApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listDaoProposalsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getDaoSubjectParticipationValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'subjectId' is set
+        if (subjectId == null) {
+            throw new ApiException("Missing the required parameter 'subjectId' when calling getDaoSubjectParticipation(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = listDaoProposalsCall(_callback);
+        okhttp3.Call localVarCall = getDaoSubjectParticipationCall(subjectId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The proposal queue.
-     * Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. &#x60;totalVotingPower&#x60; is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
-     * @return ListDaoProposalsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDaoProposalsResponse listDaoProposals() throws ApiException {
-        ApiResponse<ListDaoProposalsResponse> localVarResp = listDaoProposalsWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<GetDaoSubjectParticipationResponse> getDaoSubjectParticipationWithHttpInfo(String subjectId) throws ApiException {
+        okhttp3.Call localVarCall = getDaoSubjectParticipationValidateBeforeCall(subjectId, null);
+        Type localVarReturnType = new TypeToken<GetDaoSubjectParticipationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getDaoSubjectParticipationAsync(String subjectId, final ApiCallback<GetDaoSubjectParticipationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDaoSubjectParticipationValidateBeforeCall(subjectId, _callback);
+        Type localVarReturnType = new TypeToken<GetDaoSubjectParticipationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetDaoSubjectParticipationRequest {
+        private final String subjectId;
+
+        private APIgetDaoSubjectParticipationRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getDaoSubjectParticipation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDaoSubjectParticipationCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getDaoSubjectParticipation request
+         * @return GetDaoSubjectParticipationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDaoSubjectParticipationResponse execute() throws ApiException {
+            ApiResponse<GetDaoSubjectParticipationResponse> localVarResp = getDaoSubjectParticipationWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDaoSubjectParticipation request with HTTP info returned
+         * @return ApiResponse&lt;GetDaoSubjectParticipationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDaoSubjectParticipationResponse> executeWithHttpInfo() throws ApiException {
+            return getDaoSubjectParticipationWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getDaoSubjectParticipation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDaoSubjectParticipationResponse> _callback) throws ApiException {
+            return getDaoSubjectParticipationAsync(subjectId, _callback);
+        }
     }
 
     /**
-     * The proposal queue.
-     * Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. &#x60;totalVotingPower&#x60; is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
-     * @return ApiResponse&lt;ListDaoProposalsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * One holder&#39;s participation: votes, voting power over time, share.
+     * Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+     * @param subjectId  (required)
+     * @return APIgetDaoSubjectParticipationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1245,18 +1614,202 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ListDaoProposalsResponse> listDaoProposalsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listDaoProposalsValidateBeforeCall(null);
+    public APIgetDaoSubjectParticipationRequest getDaoSubjectParticipation(String subjectId) {
+        return new APIgetDaoSubjectParticipationRequest(subjectId);
+    }
+    private okhttp3.Call listDaoProposalsCall(String status, BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/dao/proposals";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listDaoProposalsValidateBeforeCall(String status, BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listDaoProposalsCall(status, limit, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListDaoProposalsResponse> listDaoProposalsWithHttpInfo(String status, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listDaoProposalsValidateBeforeCall(status, limit, null);
         Type localVarReturnType = new TypeToken<ListDaoProposalsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listDaoProposalsAsync(String status, BigDecimal limit, final ApiCallback<ListDaoProposalsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listDaoProposalsValidateBeforeCall(status, limit, _callback);
+        Type localVarReturnType = new TypeToken<ListDaoProposalsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistDaoProposalsRequest {
+        private String status;
+        private BigDecimal limit;
+
+        private APIlistDaoProposalsRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistDaoProposalsRequest
+         */
+        public APIlistDaoProposalsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistDaoProposalsRequest
+         */
+        public APIlistDaoProposalsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listDaoProposals
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDaoProposalsCall(status, limit, _callback);
+        }
+
+        /**
+         * Execute listDaoProposals request
+         * @return ListDaoProposalsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDaoProposalsResponse execute() throws ApiException {
+            ApiResponse<ListDaoProposalsResponse> localVarResp = listDaoProposalsWithHttpInfo(status, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDaoProposals request with HTTP info returned
+         * @return ApiResponse&lt;ListDaoProposalsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDaoProposalsResponse> executeWithHttpInfo() throws ApiException {
+            return listDaoProposalsWithHttpInfo(status, limit);
+        }
+
+        /**
+         * Execute listDaoProposals request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDaoProposalsResponse> _callback) throws ApiException {
+            return listDaoProposalsAsync(status, limit, _callback);
+        }
+    }
+
     /**
-     * The proposal queue. (asynchronously)
+     * The proposal queue.
      * Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. &#x60;totalVotingPower&#x60; is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistDaoProposalsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1269,11 +1822,7 @@ public class DaoApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDaoProposalsAsync(final ApiCallback<ListDaoProposalsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listDaoProposalsValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListDaoProposalsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistDaoProposalsRequest listDaoProposals() {
+        return new APIlistDaoProposalsRequest();
     }
 }

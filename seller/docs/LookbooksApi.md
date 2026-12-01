@@ -18,12 +18,13 @@ Method | HTTP request | Description
 [**listLookbookCampaigns**](LookbooksApi.md#listLookbookCampaigns) | **GET** /v1/lookbook-campaigns | Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 [**listLookbooks**](LookbooksApi.md#listLookbooks) | **GET** /v1/lookbooks | Your lookbooks: id, slug, title, published, current design version and item count.
 [**listPrintMailJobs**](LookbooksApi.md#listPrintMailJobs) | **GET** /v1/print-mail/jobs | Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
+[**updateEmailProviderUs**](LookbooksApi.md#updateEmailProviderUs) | **PUT** /v1/email-providers/{id}/uses | Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
 [**updateLookbookDesign**](LookbooksApi.md#updateLookbookDesign) | **PUT** /v1/lookbooks/{id}/design | Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
 
 <a name="createLookbook"></a>
 # **createLookbook**
-> CreateLookbookResponse createLookbook()
+> CreateLookbookResponse createLookbook().createLookbookRequest(createLookbookRequest).execute();
 
 Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
 
@@ -47,8 +48,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
+    CreateLookbookRequest createLookbookRequest = new CreateLookbookRequest(); // CreateLookbookRequest | 
     try {
-      CreateLookbookResponse result = apiInstance.createLookbook();
+      CreateLookbookResponse result = apiInstance.createLookbook()
+            .createLookbookRequest(createLookbookRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#createLookbook");
@@ -62,7 +66,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookRequest** | **CreateLookbookRequest**|  | [optional]
 
 ### Return type
 
@@ -74,7 +81,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -90,7 +97,7 @@ This endpoint does not need any parameter.
 
 <a name="createLookbookCampaign"></a>
 # **createLookbookCampaign**
-> LookbookCampaignResponse createLookbookCampaign()
+> LookbookCampaignResponse createLookbookCampaign().createLookbookCampaignRequest(createLookbookCampaignRequest).execute();
 
 Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
 
@@ -114,8 +121,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
+    CreateLookbookCampaignRequest createLookbookCampaignRequest = new CreateLookbookCampaignRequest(); // CreateLookbookCampaignRequest | 
     try {
-      LookbookCampaignResponse result = apiInstance.createLookbookCampaign();
+      LookbookCampaignResponse result = apiInstance.createLookbookCampaign()
+            .createLookbookCampaignRequest(createLookbookCampaignRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#createLookbookCampaign");
@@ -129,7 +139,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -141,7 +154,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -157,7 +170,7 @@ This endpoint does not need any parameter.
 
 <a name="createLookbookCampaignCancel"></a>
 # **createLookbookCampaignCancel**
-> LookbookCampaignResponse createLookbookCampaignCancel(id)
+> LookbookCampaignResponse createLookbookCampaignCancel(id).execute();
 
 Cancel a scheduled campaign or stop one that is sending (emails already sent stay sent).
 
@@ -183,7 +196,8 @@ public class Example {
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      LookbookCampaignResponse result = apiInstance.createLookbookCampaignCancel(id);
+      LookbookCampaignResponse result = apiInstance.createLookbookCampaignCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#createLookbookCampaignCancel");
@@ -228,7 +242,7 @@ Name | Type | Description  | Notes
 
 <a name="createLookbookCampaignPreview"></a>
 # **createLookbookCampaignPreview**
-> CreateLookbookCampaignPreviewResponse createLookbookCampaignPreview()
+> CreateLookbookCampaignPreviewResponse createLookbookCampaignPreview().createLookbookCampaignRequest(createLookbookCampaignRequest).execute();
 
 Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
 
@@ -252,8 +266,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
+    CreateLookbookCampaignRequest createLookbookCampaignRequest = new CreateLookbookCampaignRequest(); // CreateLookbookCampaignRequest | 
     try {
-      CreateLookbookCampaignPreviewResponse result = apiInstance.createLookbookCampaignPreview();
+      CreateLookbookCampaignPreviewResponse result = apiInstance.createLookbookCampaignPreview()
+            .createLookbookCampaignRequest(createLookbookCampaignRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#createLookbookCampaignPreview");
@@ -267,7 +284,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -279,7 +299,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -295,7 +315,7 @@ This endpoint does not need any parameter.
 
 <a name="createLookbookShareLink"></a>
 # **createLookbookShareLink**
-> CreateLookbookShareLinkResponse createLookbookShareLink(id)
+> CreateLookbookShareLinkResponse createLookbookShareLink(id).createLookbookShareLinkRequest(createLookbookShareLinkRequest).execute();
 
 Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
 
@@ -320,8 +340,11 @@ public class Example {
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateLookbookShareLinkRequest createLookbookShareLinkRequest = new CreateLookbookShareLinkRequest(); // CreateLookbookShareLinkRequest | 
     try {
-      CreateLookbookShareLinkResponse result = apiInstance.createLookbookShareLink(id);
+      CreateLookbookShareLinkResponse result = apiInstance.createLookbookShareLink(id)
+            .createLookbookShareLinkRequest(createLookbookShareLinkRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#createLookbookShareLink");
@@ -339,6 +362,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createLookbookShareLinkRequest** | **CreateLookbookShareLinkRequest**|  | [optional]
 
 ### Return type
 
@@ -350,7 +374,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -366,7 +390,7 @@ Name | Type | Description  | Notes
 
 <a name="createPrintMailJob"></a>
 # **createPrintMailJob**
-> CreatePrintMailJobResponse createPrintMailJob()
+> CreatePrintMailJobResponse createPrintMailJob().createPrintMailJobRequest(createPrintMailJobRequest).execute();
 
 Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
 
@@ -390,8 +414,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
+    CreatePrintMailJobRequest createPrintMailJobRequest = new CreatePrintMailJobRequest(); // CreatePrintMailJobRequest | 
     try {
-      CreatePrintMailJobResponse result = apiInstance.createPrintMailJob();
+      CreatePrintMailJobResponse result = apiInstance.createPrintMailJob()
+            .createPrintMailJobRequest(createPrintMailJobRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#createPrintMailJob");
@@ -405,7 +432,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createPrintMailJobRequest** | **CreatePrintMailJobRequest**|  | [optional]
 
 ### Return type
 
@@ -417,7 +447,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -433,7 +463,7 @@ This endpoint does not need any parameter.
 
 <a name="createPrintMailJobConfirm"></a>
 # **createPrintMailJobConfirm**
-> CreatePrintMailJobConfirmResponse createPrintMailJobConfirm(id)
+> CreatePrintMailJobConfirmResponse createPrintMailJobConfirm(id).createPrintMailJobConfirmRequest(createPrintMailJobConfirmRequest).execute();
 
 Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
 
@@ -458,8 +488,11 @@ public class Example {
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     String id = "id_example"; // String | 
+    CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest = new CreatePrintMailJobConfirmRequest(); // CreatePrintMailJobConfirmRequest | 
     try {
-      CreatePrintMailJobConfirmResponse result = apiInstance.createPrintMailJobConfirm(id);
+      CreatePrintMailJobConfirmResponse result = apiInstance.createPrintMailJobConfirm(id)
+            .createPrintMailJobConfirmRequest(createPrintMailJobConfirmRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#createPrintMailJobConfirm");
@@ -477,6 +510,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createPrintMailJobConfirmRequest** | **CreatePrintMailJobConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -488,7 +522,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -504,7 +538,7 @@ Name | Type | Description  | Notes
 
 <a name="getLookbookCampaign"></a>
 # **getLookbookCampaign**
-> LookbookCampaignResponse getLookbookCampaign(id)
+> LookbookCampaignResponse getLookbookCampaign(id).execute();
 
 One lookbook campaign and its counts.
 
@@ -530,7 +564,8 @@ public class Example {
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      LookbookCampaignResponse result = apiInstance.getLookbookCampaign(id);
+      LookbookCampaignResponse result = apiInstance.getLookbookCampaign(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#getLookbookCampaign");
@@ -575,7 +610,7 @@ Name | Type | Description  | Notes
 
 <a name="getLookbookDesign"></a>
 # **getLookbookDesign**
-> GetLookbookDesignResponse getLookbookDesign(id)
+> GetLookbookDesignResponse getLookbookDesign(id).execute();
 
 A lookbook design document (pages of text, photo, listing, shape and sticker elements) with live listing title/price/photo, your brand kit and rendered page images.
 
@@ -601,7 +636,8 @@ public class Example {
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetLookbookDesignResponse result = apiInstance.getLookbookDesign(id);
+      GetLookbookDesignResponse result = apiInstance.getLookbookDesign(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#getLookbookDesign");
@@ -646,7 +682,7 @@ Name | Type | Description  | Notes
 
 <a name="listEmailProviders"></a>
 # **listEmailProviders**
-> ListEmailProvidersResponse listEmailProviders()
+> ListEmailProvidersResponse listEmailProviders().execute();
 
 Your BYOK email providers (SMTP, Mailgun, SendGrid, SES, Resend, Postmark, Brevo, Mailjet, SparkPost, MailerSend, Mandrill, Plunk and more): label, from address, default, last test. Secrets are never returned.
 
@@ -671,7 +707,8 @@ public class Example {
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     try {
-      ListEmailProvidersResponse result = apiInstance.listEmailProviders();
+      ListEmailProvidersResponse result = apiInstance.listEmailProviders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#listEmailProviders");
@@ -713,7 +750,7 @@ This endpoint does not need any parameter.
 
 <a name="listLookbookCampaignRecipients"></a>
 # **listLookbookCampaignRecipients**
-> ListLookbookCampaignRecipientsResponse listLookbookCampaignRecipients(id)
+> ListLookbookCampaignRecipientsResponse listLookbookCampaignRecipients(id).page(page).limit(limit).status(status).execute();
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
 
@@ -738,8 +775,15 @@ public class Example {
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     String id = "id_example"; // String | 
+    BigDecimal page = new BigDecimal(78); // BigDecimal | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
+    String status = "skipped"; // String | 
     try {
-      ListLookbookCampaignRecipientsResponse result = apiInstance.listLookbookCampaignRecipients(id);
+      ListLookbookCampaignRecipientsResponse result = apiInstance.listLookbookCampaignRecipients(id)
+            .page(page)
+            .limit(limit)
+            .status(status)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#listLookbookCampaignRecipients");
@@ -757,6 +801,9 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **page** | **BigDecimal**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
+ **status** | **String**|  | [optional] [enum: skipped, sent, failed, queued]
 
 ### Return type
 
@@ -784,7 +831,7 @@ Name | Type | Description  | Notes
 
 <a name="listLookbookCampaigns"></a>
 # **listLookbookCampaigns**
-> ListLookbookCampaignsResponse listLookbookCampaigns()
+> ListLookbookCampaignsResponse listLookbookCampaigns().collectionId(collectionId).execute();
 
 Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 
@@ -808,8 +855,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
+    String collectionId = "collectionId_example"; // String | 
     try {
-      ListLookbookCampaignsResponse result = apiInstance.listLookbookCampaigns();
+      ListLookbookCampaignsResponse result = apiInstance.listLookbookCampaigns()
+            .collectionId(collectionId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#listLookbookCampaigns");
@@ -823,7 +873,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collectionId** | **String**|  | [optional]
 
 ### Return type
 
@@ -851,7 +904,7 @@ This endpoint does not need any parameter.
 
 <a name="listLookbooks"></a>
 # **listLookbooks**
-> ListLookbooksResponse listLookbooks()
+> ListLookbooksResponse listLookbooks().execute();
 
 Your lookbooks: id, slug, title, published, current design version and item count.
 
@@ -876,7 +929,8 @@ public class Example {
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     try {
-      ListLookbooksResponse result = apiInstance.listLookbooks();
+      ListLookbooksResponse result = apiInstance.listLookbooks()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#listLookbooks");
@@ -918,7 +972,7 @@ This endpoint does not need any parameter.
 
 <a name="listPrintMailJobs"></a>
 # **listPrintMailJobs**
-> ListPrintMailJobsResponse listPrintMailJobs()
+> ListPrintMailJobsResponse listPrintMailJobs().execute();
 
 Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
 
@@ -943,7 +997,8 @@ public class Example {
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     try {
-      ListPrintMailJobsResponse result = apiInstance.listPrintMailJobs();
+      ListPrintMailJobsResponse result = apiInstance.listPrintMailJobs()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#listPrintMailJobs");
@@ -983,9 +1038,84 @@ This endpoint does not need any parameter.
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="updateEmailProviderUs"></a>
+# **updateEmailProviderUs**
+> UpdateEmailProviderUsResponse updateEmailProviderUs(id).updateEmailProviderUsRequest(updateEmailProviderUsRequest).execute();
+
+Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.LookbooksApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    LookbooksApi apiInstance = new LookbooksApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    UpdateEmailProviderUsRequest updateEmailProviderUsRequest = new UpdateEmailProviderUsRequest(); // UpdateEmailProviderUsRequest | 
+    try {
+      UpdateEmailProviderUsResponse result = apiInstance.updateEmailProviderUs(id)
+            .updateEmailProviderUsRequest(updateEmailProviderUsRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling LookbooksApi#updateEmailProviderUs");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+ **updateEmailProviderUsRequest** | **UpdateEmailProviderUsRequest**|  | [optional]
+
+### Return type
+
+**UpdateEmailProviderUsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="updateLookbookDesign"></a>
 # **updateLookbookDesign**
-> UpdateLookbookDesignResponse updateLookbookDesign(id)
+> UpdateLookbookDesignResponse updateLookbookDesign(id).updateLookbookDesignRequest(updateLookbookDesignRequest).execute();
 
 Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
@@ -1010,8 +1140,11 @@ public class Example {
 
     LookbooksApi apiInstance = new LookbooksApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateLookbookDesignRequest updateLookbookDesignRequest = new UpdateLookbookDesignRequest(); // UpdateLookbookDesignRequest | 
     try {
-      UpdateLookbookDesignResponse result = apiInstance.updateLookbookDesign(id);
+      UpdateLookbookDesignResponse result = apiInstance.updateLookbookDesign(id)
+            .updateLookbookDesignRequest(updateLookbookDesignRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling LookbooksApi#updateLookbookDesign");
@@ -1029,6 +1162,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateLookbookDesignRequest** | **UpdateLookbookDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -1040,7 +1174,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

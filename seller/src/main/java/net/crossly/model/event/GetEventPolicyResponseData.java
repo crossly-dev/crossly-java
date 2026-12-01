@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,12 +28,12 @@ import java.util.List;
 import net.crossly.model.event.GetEventPolicyResponseDataMatrix;
 import net.crossly.model.event.GetEventPolicyResponseDataPlatforms;
 import net.crossly.model.event.GetEventPolicyResponseDataRules;
-import net.crossly.model.common.IdName;
+import net.crossly.model.integration.ListIntegrationQuickbookTaxCodesItem;
 
 /**
  * GetEventPolicyResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetEventPolicyResponseData {
   public static final String SERIALIZED_NAME_MATRIX = "matrix";
   @SerializedName(SERIALIZED_NAME_MATRIX)
@@ -49,7 +49,7 @@ public class GetEventPolicyResponseData {
 
   public static final String SERIALIZED_NAME_APPS = "apps";
   @SerializedName(SERIALIZED_NAME_APPS)
-  private List<IdName> apps = new ArrayList<IdName>();
+  private List<ListIntegrationQuickbookTaxCodesItem> apps = new ArrayList<ListIntegrationQuickbookTaxCodesItem>();
 
   public GetEventPolicyResponseData() { 
   }
@@ -138,13 +138,13 @@ public class GetEventPolicyResponseData {
   }
 
 
-  public GetEventPolicyResponseData apps(List<IdName> apps) {
+  public GetEventPolicyResponseData apps(List<ListIntegrationQuickbookTaxCodesItem> apps) {
     
     this.apps = apps;
     return this;
   }
 
-  public GetEventPolicyResponseData addAppsItem(IdName appsItem) {
+  public GetEventPolicyResponseData addAppsItem(ListIntegrationQuickbookTaxCodesItem appsItem) {
     this.apps.add(appsItem);
     return this;
   }
@@ -156,12 +156,12 @@ public class GetEventPolicyResponseData {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<IdName> getApps() {
+  public List<ListIntegrationQuickbookTaxCodesItem> getApps() {
     return apps;
   }
 
 
-  public void setApps(List<IdName> apps) {
+  public void setApps(List<ListIntegrationQuickbookTaxCodesItem> apps) {
     this.apps = apps;
   }
 

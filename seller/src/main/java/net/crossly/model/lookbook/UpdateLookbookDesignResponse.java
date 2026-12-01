@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,21 +23,21 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import net.crossly.model.lookbook.UpdateLookbookDesignResponseData;
+import net.crossly.model.world.CreateWorldExperienceConfigRollbackRequest;
 
 /**
  * UpdateLookbookDesignResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateLookbookDesignResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
-  private UpdateLookbookDesignResponseData data;
+  private CreateWorldExperienceConfigRollbackRequest data;
 
   public UpdateLookbookDesignResponse() { 
   }
 
-  public UpdateLookbookDesignResponse data(UpdateLookbookDesignResponseData data) {
+  public UpdateLookbookDesignResponse data(CreateWorldExperienceConfigRollbackRequest data) {
     
     this.data = data;
     return this;
@@ -50,12 +50,12 @@ public class UpdateLookbookDesignResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public UpdateLookbookDesignResponseData getData() {
+  public CreateWorldExperienceConfigRollbackRequest getData() {
     return data;
   }
 
 
-  public void setData(UpdateLookbookDesignResponseData data) {
+  public void setData(CreateWorldExperienceConfigRollbackRequest data) {
     this.data = data;
   }
 

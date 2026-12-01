@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetAppEarningResponseLedger
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAppEarningResponseLedger {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -59,6 +59,10 @@ public class GetAppEarningResponseLedger {
   public static final String SERIALIZED_NAME_SALE_ID = "saleId";
   @SerializedName(SERIALIZED_NAME_SALE_ID)
   private String saleId;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -228,6 +232,29 @@ public class GetAppEarningResponseLedger {
   }
 
 
+  public GetAppEarningResponseLedger storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * The store the row belongs to (drizzle/1320); null while the app waits for a store.
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The store the row belongs to (drizzle/1320); null while the app waits for a store.")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
   public GetAppEarningResponseLedger createdAt(OffsetDateTime createdAt) {
     
     this.createdAt = createdAt;
@@ -267,6 +294,7 @@ public class GetAppEarningResponseLedger {
         Objects.equals(this.bps, getAppEarningResponseLedger.bps) &&
         Objects.equals(this.status, getAppEarningResponseLedger.status) &&
         Objects.equals(this.saleId, getAppEarningResponseLedger.saleId) &&
+        Objects.equals(this.storefrontId, getAppEarningResponseLedger.storefrontId) &&
         Objects.equals(this.createdAt, getAppEarningResponseLedger.createdAt);
   }
 
@@ -276,7 +304,7 @@ public class GetAppEarningResponseLedger {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, kind, amountCents, basisCents, bps, status, saleId, createdAt);
+    return Objects.hash(id, kind, amountCents, basisCents, bps, status, saleId, storefrontId, createdAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -297,6 +325,7 @@ public class GetAppEarningResponseLedger {
     sb.append("    bps: ").append(toIndentedString(bps)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    saleId: ").append(toIndentedString(saleId)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("}");
     return sb.toString();

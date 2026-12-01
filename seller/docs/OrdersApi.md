@@ -6,20 +6,28 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createLiveShipmentLabel**](OrdersApi.md#createLiveShipmentLabel) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**createLiveShipmentShip**](OrdersApi.md#createLiveShipmentShip) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
+[**createOrderBulkCancel**](OrdersApi.md#createOrderBulkCancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
 [**createOrderBulkDelete**](OrdersApi.md#createOrderBulkDelete) | **POST** /v1/orders/bulk-delete | Bulk soft- or hard-delete orders by id.
 [**createOrderBulkExport**](OrdersApi.md#createOrderBulkExport) | **POST** /v1/orders/bulk-export | Bulk export selected orders as CSV.
+[**createOrderBulkMarkCompleted**](OrdersApi.md#createOrderBulkMarkCompleted) | **POST** /v1/orders/bulk-mark-completed | Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+[**createOrderBulkMarkDelivered**](OrdersApi.md#createOrderBulkMarkDelivered) | **POST** /v1/orders/bulk-mark-delivered | Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
 [**createOrderBulkMarkDisputed**](OrdersApi.md#createOrderBulkMarkDisputed) | **POST** /v1/orders/bulk-mark-disputed | Bulk mark orders as disputed with a shared reason.
 [**createOrderBulkMarkShipped**](OrdersApi.md#createOrderBulkMarkShipped) | **POST** /v1/orders/bulk-mark-shipped | Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
+[**createOrderBulkMessage**](OrdersApi.md#createOrderBulkMessage) | **POST** /v1/orders/bulk-message | Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
 [**createOrderBulkPackingSlip**](OrdersApi.md#createOrderBulkPackingSlip) | **POST** /v1/orders/bulk-packing-slips | Bulk packing slips PDF.
+[**createOrderBulkReprintLabel**](OrdersApi.md#createOrderBulkReprintLabel) | **POST** /v1/orders/bulk-reprint-labels | One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
 [**createOrderCancel**](OrdersApi.md#createOrderCancel) | **POST** /v1/orders/{id}/cancel | Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
+[**createOrderCancelRequestRespond**](OrdersApi.md#createOrderCancelRequestRespond) | **POST** /v1/orders/{id}/cancel-request/respond | Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
 [**createOrderCorrectTracking**](OrdersApi.md#createOrderCorrectTracking) | **POST** /v1/orders/{id}/correct-tracking | Correct a wrong tracking number the marketplace already holds.
 [**createOrderDispute**](OrdersApi.md#createOrderDispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**createOrderImport**](OrdersApi.md#createOrderImport) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
 [**createOrderLabel**](OrdersApi.md#createOrderLabel) | **POST** /v1/orders/{id}/label | Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
+[**createOrderLabelPrint**](OrdersApi.md#createOrderLabelPrint) | **POST** /v1/orders/{id}/label/print | Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
 [**createOrderLabelVoid**](OrdersApi.md#createOrderLabelVoid) | **POST** /v1/orders/{id}/label/void | Void a Crossly Shipping label and refund it to the shipping wallet.
 [**createOrderLinkListing**](OrdersApi.md#createOrderLinkListing) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**createOrderMessage**](OrdersApi.md#createOrderMessage) | **POST** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace.
 [**createOrderOrderChat**](OrdersApi.md#createOrderOrderChat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
+[**createOrderPackScan**](OrdersApi.md#createOrderPackScan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 [**createOrderPickup**](OrdersApi.md#createOrderPickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**createOrderPickupLabel**](OrdersApi.md#createOrderPickupLabel) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**createOrderPlatformLabelPackage**](OrdersApi.md#createOrderPlatformLabelPackage) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -33,6 +41,7 @@ Method | HTTP request | Description
 [**createOrderRefundById**](OrdersApi.md#createOrderRefundById) | **POST** /v1/orders/{id}/refunds | Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 [**createOrderRefundResolve**](OrdersApi.md#createOrderRefundResolve) | **POST** /v1/orders/{id}/refunds/{refundId}/resolve | Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 [**createOrderScanForm**](OrdersApi.md#createOrderScanForm) | **POST** /v1/orders/scan-forms | Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
+[**createOrderShipGroupLabel**](OrdersApi.md#createOrderShipGroupLabel) | **POST** /v1/orders/ship-groups/{key}/label | Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
 [**createOrderTracking**](OrdersApi.md#createOrderTracking) | **POST** /v1/orders/{id}/tracking | Submit tracking number + carrier and notify the platform.
 [**createOrderWhatnotLabel**](OrdersApi.md#createOrderWhatnotLabel) | **POST** /v1/orders/{id}/whatnot/label | Generate the Whatnot shipping label and record it on the order.
 [**createOrderWhatnotPackage**](OrdersApi.md#createOrderWhatnotPackage) | **POST** /v1/orders/{id}/whatnot/package | Save a Whatnot shipment package (weight oz, box inches).
@@ -49,14 +58,17 @@ Method | HTTP request | Description
 [**createRentalReleaseDeposit**](OrdersApi.md#createRentalReleaseDeposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**createRentalReturned**](OrdersApi.md#createRentalReturned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**createRentalShipped**](OrdersApi.md#createRentalShipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**getDeviceScale**](OrdersApi.md#getDeviceScale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**getOrder**](OrdersApi.md#getOrder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**getOrderCancelEligibility**](OrdersApi.md#getOrderCancelEligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
+[**getOrderCancelRequest**](OrdersApi.md#getOrderCancelRequest) | **GET** /v1/orders/{id}/cancel-request | The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
 [**getOrderCount**](OrdersApi.md#getOrderCount) | **GET** /v1/orders/counts | Tab badge counts by status.
 [**getOrderDeliveryPhoto**](OrdersApi.md#getOrderDeliveryPhoto) | **GET** /v1/orders/{id}/delivery-photo | The courier&#39;s delivery photo for this order, pulled automatically, with where it came from.
 [**getOrderEvidence**](OrdersApi.md#getOrderEvidence) | **GET** /v1/orders/{id}/evidence | Everything recorded about how this order was packed and how it arrived.
 [**getOrderLabelPrint**](OrdersApi.md#getOrderLabelPrint) | **GET** /v1/orders/{id}/label/print | The order&#39;s shipping label as a PDF sized for printing (cropped, upright, fitted).
 [**getOrderOrderChat**](OrdersApi.md#getOrderOrderChat) | **GET** /v1/orders/{id}/order-chat | The order&#39;s buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 [**getOrderPackingSlip**](OrdersApi.md#getOrderPackingSlip) | **GET** /v1/orders/{id}/packing-slip | Single-order packing slip PDF.
+[**getOrderPickList**](OrdersApi.md#getOrderPickList) | **GET** /v1/orders/pick-list | The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
 [**getOrderPlatformLabelOption**](OrdersApi.md#getOrderPlatformLabelOption) | **GET** /v1/orders/{id}/platform-label/options | What buying a marketplace label offers for this order (weight tiers, mailbox state).
 [**getOrderPlatformLabelPackingSlip**](OrdersApi.md#getOrderPlatformLabelPackingSlip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace&#39;s own packing slip PDF.
 [**getOrderPlatformLabelState**](OrdersApi.md#getOrderPlatformLabelState) | **GET** /v1/orders/{id}/platform-label/state | The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
@@ -65,27 +77,36 @@ Method | HTTP request | Description
 [**getOrderRefundOption**](OrdersApi.md#getOrderRefundOption) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow.
 [**getOrderSalesTax**](OrdersApi.md#getOrderSalesTax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getOrderScanForm**](OrdersApi.md#getOrderScanForm) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
+[**getOrderShipGroup**](OrdersApi.md#getOrderShipGroup) | **GET** /v1/orders/ship-groups/{key} | One ship-together group. 404 once a member shipped or was cancelled.
 [**getOrderShipment**](OrdersApi.md#getOrderShipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**getOrderShippingProtection**](OrdersApi.md#getOrderShippingProtection) | **GET** /v1/orders/{id}/shipping-protection | Insurance, signature and customs starting values for a Crossly Shipping label.
+[**getOrderSuggestedParcel**](OrdersApi.md#getOrderSuggestedParcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**getOrderWhatnotPackingSlip**](OrdersApi.md#getOrderWhatnotPackingSlip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF.
 [**getOrderWhatnotShipment**](OrdersApi.md#getOrderWhatnotShipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 [**getRental**](OrdersApi.md#getRental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**getRentalCalendar**](OrdersApi.md#getRentalCalendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+[**getRentalInventory**](OrdersApi.md#getRentalInventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**listLayaways**](OrdersApi.md#listLayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**listLiveShipments**](OrdersApi.md#listLiveShipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
+[**listLiveStreamVaultFulfilment**](OrdersApi.md#listLiveStreamVaultFulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+[**listOrderCancelRequests**](OrdersApi.md#listOrderCancelRequests) | **GET** /v1/orders/cancel-requests | Buyer cancel requests still waiting on you, newest first.
 [**listOrderPickupReady**](OrdersApi.md#listOrderPickupReady) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
 [**listOrderPickups**](OrdersApi.md#listOrderPickups) | **GET** /v1/orders/pickups | Booked carrier pickups, newest first.
 [**listOrderRefunds**](OrdersApi.md#listOrderRefunds) | **GET** /v1/orders/{id}/refunds | Every refund requested on this order through the API or a cancel, newest first (amounts in dollars).
 [**listOrderScanForms**](OrdersApi.md#listOrderScanForms) | **GET** /v1/orders/scan-forms | SCAN forms, newest first.
+[**listOrderShipGroups**](OrdersApi.md#listOrderShipGroups) | **GET** /v1/orders/ship-groups | Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
 [**listOrderUnits**](OrdersApi.md#listOrderUnits) | **GET** /v1/orders/{id}/units | List the identified units that shipped on an order.
 [**listOrders**](OrdersApi.md#listOrders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**listRentalHistory**](OrdersApi.md#listRentalHistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**listRentals**](OrdersApi.md#listRentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
 [**updateOrder**](OrdersApi.md#updateOrder) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
+[**updateOrderAssignee**](OrdersApi.md#updateOrderAssignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
+[**updateOrderAssigneeById**](OrdersApi.md#updateOrderAssigneeById) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
 
 <a name="createLiveShipmentLabel"></a>
 # **createLiveShipmentLabel**
-> CreateLiveShipmentShipResponse createLiveShipmentLabel(id)
+> CreateLiveShipmentShipResponse createLiveShipmentLabel(id).execute();
 
 Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 
@@ -111,7 +132,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateLiveShipmentShipResponse result = apiInstance.createLiveShipmentLabel(id);
+      CreateLiveShipmentShipResponse result = apiInstance.createLiveShipmentLabel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createLiveShipmentLabel");
@@ -156,7 +178,7 @@ Name | Type | Description  | Notes
 
 <a name="createLiveShipmentShip"></a>
 # **createLiveShipmentShip**
-> CreateLiveShipmentShipResponse createLiveShipmentShip(id)
+> CreateLiveShipmentShipResponse createLiveShipmentShip(id, createLiveShipmentShipRequest).execute();
 
 Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 
@@ -181,8 +203,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateLiveShipmentShipRequest createLiveShipmentShipRequest = new CreateLiveShipmentShipRequest(); // CreateLiveShipmentShipRequest | 
     try {
-      CreateLiveShipmentShipResponse result = apiInstance.createLiveShipmentShip(id);
+      CreateLiveShipmentShipResponse result = apiInstance.createLiveShipmentShip(id, createLiveShipmentShipRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createLiveShipmentShip");
@@ -200,6 +224,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createLiveShipmentShipRequest** | **CreateLiveShipmentShipRequest**|  |
 
 ### Return type
 
@@ -211,7 +236,79 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderBulkCancel"></a>
+# **createOrderBulkCancel**
+> CreateOrderBulkCancelResponse createOrderBulkCancel(createOrderBulkCancelRequest).execute();
+
+Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkCancelRequest createOrderBulkCancelRequest = new CreateOrderBulkCancelRequest(); // CreateOrderBulkCancelRequest | 
+    try {
+      CreateOrderBulkCancelResponse result = apiInstance.createOrderBulkCancel(createOrderBulkCancelRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderBulkCancel");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkCancelRequest** | **CreateOrderBulkCancelRequest**|  |
+
+### Return type
+
+**CreateOrderBulkCancelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -227,7 +324,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderBulkDelete"></a>
 # **createOrderBulkDelete**
-> CreateOrderBulkDeleteResponse createOrderBulkDelete()
+> CreateOrderBulkDeleteResponse createOrderBulkDelete(createOrderBulkDeleteRequest).execute();
 
 Bulk soft- or hard-delete orders by id.
 
@@ -251,8 +348,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkDeleteRequest createOrderBulkDeleteRequest = new CreateOrderBulkDeleteRequest(); // CreateOrderBulkDeleteRequest | 
     try {
-      CreateOrderBulkDeleteResponse result = apiInstance.createOrderBulkDelete();
+      CreateOrderBulkDeleteResponse result = apiInstance.createOrderBulkDelete(createOrderBulkDeleteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderBulkDelete");
@@ -266,7 +365,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkDeleteRequest** | **CreateOrderBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -278,7 +380,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -294,7 +396,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderBulkExport"></a>
 # **createOrderBulkExport**
-> String createOrderBulkExport()
+> String createOrderBulkExport(createOrderBulkExportRequest).execute();
 
 Bulk export selected orders as CSV.
 
@@ -318,8 +420,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkExportRequest createOrderBulkExportRequest = new CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
     try {
-      String result = apiInstance.createOrderBulkExport();
+      String result = apiInstance.createOrderBulkExport(createOrderBulkExportRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderBulkExport");
@@ -333,7 +437,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
 
 ### Return type
 
@@ -345,7 +452,151 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: text/csv, application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A CSV file. |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderBulkMarkCompleted"></a>
+# **createOrderBulkMarkCompleted**
+> CreateOrderBulkMarkCompletedResponse createOrderBulkMarkCompleted(createOrderBulkExportRequest).execute();
+
+Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkExportRequest createOrderBulkExportRequest = new CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
+    try {
+      CreateOrderBulkMarkCompletedResponse result = apiInstance.createOrderBulkMarkCompleted(createOrderBulkExportRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderBulkMarkCompleted");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderBulkMarkDelivered"></a>
+# **createOrderBulkMarkDelivered**
+> CreateOrderBulkMarkCompletedResponse createOrderBulkMarkDelivered(createOrderBulkExportRequest).execute();
+
+Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkExportRequest createOrderBulkExportRequest = new CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
+    try {
+      CreateOrderBulkMarkCompletedResponse result = apiInstance.createOrderBulkMarkDelivered(createOrderBulkExportRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderBulkMarkDelivered");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -361,7 +612,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderBulkMarkDisputed"></a>
 # **createOrderBulkMarkDisputed**
-> UpdatedResponse createOrderBulkMarkDisputed()
+> UpdatedResponse createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest).execute();
 
 Bulk mark orders as disputed with a shared reason.
 
@@ -385,8 +636,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkMarkDisputedRequest createOrderBulkMarkDisputedRequest = new CreateOrderBulkMarkDisputedRequest(); // CreateOrderBulkMarkDisputedRequest | 
     try {
-      UpdatedResponse result = apiInstance.createOrderBulkMarkDisputed();
+      UpdatedResponse result = apiInstance.createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderBulkMarkDisputed");
@@ -400,7 +653,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkDisputedRequest** | **CreateOrderBulkMarkDisputedRequest**|  |
 
 ### Return type
 
@@ -412,7 +668,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -428,7 +684,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderBulkMarkShipped"></a>
 # **createOrderBulkMarkShipped**
-> CreateOrderBulkMarkShippedResponse createOrderBulkMarkShipped()
+> CreateOrderBulkMarkShippedResponse createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest).execute();
 
 Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
 
@@ -452,8 +708,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkMarkShippedRequest createOrderBulkMarkShippedRequest = new CreateOrderBulkMarkShippedRequest(); // CreateOrderBulkMarkShippedRequest | 
     try {
-      CreateOrderBulkMarkShippedResponse result = apiInstance.createOrderBulkMarkShipped();
+      CreateOrderBulkMarkShippedResponse result = apiInstance.createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderBulkMarkShipped");
@@ -467,7 +725,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkShippedRequest** | **CreateOrderBulkMarkShippedRequest**|  |
 
 ### Return type
 
@@ -479,7 +740,79 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderBulkMessage"></a>
+# **createOrderBulkMessage**
+> CreateOrderBulkMessageResponse createOrderBulkMessage(createOrderBulkMessageRequest).execute();
+
+Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkMessageRequest createOrderBulkMessageRequest = new CreateOrderBulkMessageRequest(); // CreateOrderBulkMessageRequest | 
+    try {
+      CreateOrderBulkMessageResponse result = apiInstance.createOrderBulkMessage(createOrderBulkMessageRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderBulkMessage");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMessageRequest** | **CreateOrderBulkMessageRequest**|  |
+
+### Return type
+
+**CreateOrderBulkMessageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -495,7 +828,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderBulkPackingSlip"></a>
 # **createOrderBulkPackingSlip**
-> File createOrderBulkPackingSlip()
+> File createOrderBulkPackingSlip(createOrderBulkExportRequest).execute();
 
 Bulk packing slips PDF.
 
@@ -519,8 +852,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkExportRequest createOrderBulkExportRequest = new CreateOrderBulkExportRequest(); // CreateOrderBulkExportRequest | 
     try {
-      File result = apiInstance.createOrderBulkPackingSlip();
+      File result = apiInstance.createOrderBulkPackingSlip(createOrderBulkExportRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderBulkPackingSlip");
@@ -534,7 +869,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
 
 ### Return type
 
@@ -546,7 +884,79 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/pdf, application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A PDF document. |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderBulkReprintLabel"></a>
+# **createOrderBulkReprintLabel**
+> File createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest).execute();
+
+One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderBulkReprintLabelRequest createOrderBulkReprintLabelRequest = new CreateOrderBulkReprintLabelRequest(); // CreateOrderBulkReprintLabelRequest | 
+    try {
+      File result = apiInstance.createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderBulkReprintLabel");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkReprintLabelRequest** | **CreateOrderBulkReprintLabelRequest**|  |
+
+### Return type
+
+**File**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/pdf, application/json
 
 ### HTTP response details
@@ -562,7 +972,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderCancel"></a>
 # **createOrderCancel**
-> CreateOrderCancelResponse createOrderCancel(id)
+> CreateOrderCancelResponse createOrderCancel(id).createOrderCancelRequest(createOrderCancelRequest).execute();
 
 Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
 
@@ -587,8 +997,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderCancelRequest createOrderCancelRequest = new CreateOrderCancelRequest(); // CreateOrderCancelRequest | 
     try {
-      CreateOrderCancelResponse result = apiInstance.createOrderCancel(id);
+      CreateOrderCancelResponse result = apiInstance.createOrderCancel(id)
+            .createOrderCancelRequest(createOrderCancelRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderCancel");
@@ -606,6 +1019,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderCancelRequest** | **CreateOrderCancelRequest**|  | [optional]
 
 ### Return type
 
@@ -617,7 +1031,82 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderCancelRequestRespond"></a>
+# **createOrderCancelRequestRespond**
+> CreateOrderCancelRequestRespondResponse createOrderCancelRequestRespond(id).createOrderCancelRequestRespondRequest(createOrderCancelRequestRespondRequest).execute();
+
+Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderCancelRequestRespondRequest createOrderCancelRequestRespondRequest = new CreateOrderCancelRequestRespondRequest(); // CreateOrderCancelRequestRespondRequest | 
+    try {
+      CreateOrderCancelRequestRespondResponse result = apiInstance.createOrderCancelRequestRespond(id)
+            .createOrderCancelRequestRespondRequest(createOrderCancelRequestRespondRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderCancelRequestRespond");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+ **createOrderCancelRequestRespondRequest** | **CreateOrderCancelRequestRespondRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderCancelRequestRespondResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -633,7 +1122,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderCorrectTracking"></a>
 # **createOrderCorrectTracking**
-> CreateOrderCorrectTrackingResponse createOrderCorrectTracking(id)
+> CreateOrderCorrectTrackingResponse createOrderCorrectTracking(id).createOrderCorrectTrackingRequest(createOrderCorrectTrackingRequest).execute();
 
 Correct a wrong tracking number the marketplace already holds.
 
@@ -660,8 +1149,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderCorrectTrackingRequest createOrderCorrectTrackingRequest = new CreateOrderCorrectTrackingRequest(); // CreateOrderCorrectTrackingRequest | 
     try {
-      CreateOrderCorrectTrackingResponse result = apiInstance.createOrderCorrectTracking(id);
+      CreateOrderCorrectTrackingResponse result = apiInstance.createOrderCorrectTracking(id)
+            .createOrderCorrectTrackingRequest(createOrderCorrectTrackingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderCorrectTracking");
@@ -679,6 +1171,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderCorrectTrackingRequest** | **CreateOrderCorrectTrackingRequest**|  | [optional]
 
 ### Return type
 
@@ -690,7 +1183,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -706,7 +1199,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderDispute"></a>
 # **createOrderDispute**
-> CreateOrderDisputeResponse createOrderDispute(id)
+> CreateOrderDisputeResponse createOrderDispute(id, createOrderDisputeRequest).execute();
 
 Flag an order as disputed.
 
@@ -731,8 +1224,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderDisputeRequest createOrderDisputeRequest = new CreateOrderDisputeRequest(); // CreateOrderDisputeRequest | 
     try {
-      CreateOrderDisputeResponse result = apiInstance.createOrderDispute(id);
+      CreateOrderDisputeResponse result = apiInstance.createOrderDispute(id, createOrderDisputeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderDispute");
@@ -750,6 +1245,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderDisputeRequest** | **CreateOrderDisputeRequest**|  |
 
 ### Return type
 
@@ -761,7 +1257,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -777,7 +1273,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderImport"></a>
 # **createOrderImport**
-> CreateOrderImportResponse createOrderImport()
+> CreateOrderImportResponse createOrderImport(createOrderImportRequest).execute();
 
 Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
 
@@ -801,8 +1297,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderImportRequest createOrderImportRequest = new CreateOrderImportRequest(); // CreateOrderImportRequest | 
     try {
-      CreateOrderImportResponse result = apiInstance.createOrderImport();
+      CreateOrderImportResponse result = apiInstance.createOrderImport(createOrderImportRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderImport");
@@ -816,7 +1314,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderImportRequest** | **CreateOrderImportRequest**|  |
 
 ### Return type
 
@@ -828,7 +1329,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -844,7 +1345,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderLabel"></a>
 # **createOrderLabel**
-> CreateOrderLabelResponse createOrderLabel(id)
+> CreateOrderLabelResponse createOrderLabel(id, createOrderLabelRequest).execute();
 
 Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -869,8 +1370,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderLabelRequest createOrderLabelRequest = new CreateOrderLabelRequest(); // CreateOrderLabelRequest | 
     try {
-      CreateOrderLabelResponse result = apiInstance.createOrderLabel(id);
+      CreateOrderLabelResponse result = apiInstance.createOrderLabel(id, createOrderLabelRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderLabel");
@@ -888,6 +1391,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderLabelRequest** | **CreateOrderLabelRequest**|  |
 
 ### Return type
 
@@ -899,7 +1403,82 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderLabelPrint"></a>
+# **createOrderLabelPrint**
+> CreateOrderLabelPrintResponse createOrderLabelPrint(id).createOrderLabelPrintRequest(createOrderLabelPrintRequest).execute();
+
+Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderLabelPrintRequest createOrderLabelPrintRequest = new CreateOrderLabelPrintRequest(); // CreateOrderLabelPrintRequest | 
+    try {
+      CreateOrderLabelPrintResponse result = apiInstance.createOrderLabelPrint(id)
+            .createOrderLabelPrintRequest(createOrderLabelPrintRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderLabelPrint");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+ **createOrderLabelPrintRequest** | **CreateOrderLabelPrintRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -915,7 +1494,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderLabelVoid"></a>
 # **createOrderLabelVoid**
-> CreateOrderLabelVoidResponse createOrderLabelVoid(id)
+> CreateOrderLabelVoidResponse createOrderLabelVoid(id).execute();
 
 Void a Crossly Shipping label and refund it to the shipping wallet.
 
@@ -943,7 +1522,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateOrderLabelVoidResponse result = apiInstance.createOrderLabelVoid(id);
+      CreateOrderLabelVoidResponse result = apiInstance.createOrderLabelVoid(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderLabelVoid");
@@ -988,7 +1568,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderLinkListing"></a>
 # **createOrderLinkListing**
-> CreateOrderLinkListingResponse createOrderLinkListing(id)
+> CreateOrderLinkListingResponse createOrderLinkListing(id, createOrderLinkListingRequest).execute();
 
 Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 
@@ -1015,8 +1595,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderLinkListingRequest createOrderLinkListingRequest = new CreateOrderLinkListingRequest(); // CreateOrderLinkListingRequest | 
     try {
-      CreateOrderLinkListingResponse result = apiInstance.createOrderLinkListing(id);
+      CreateOrderLinkListingResponse result = apiInstance.createOrderLinkListing(id, createOrderLinkListingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderLinkListing");
@@ -1034,6 +1616,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderLinkListingRequest** | **CreateOrderLinkListingRequest**|  |
 
 ### Return type
 
@@ -1045,7 +1628,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1061,7 +1644,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderMessage"></a>
 # **createOrderMessage**
-> CreateOrderMessageResponse createOrderMessage(id)
+> CreateOrderMessageResponse createOrderMessage(id, createOrderMessageRequest).execute();
 
 Message the order&#39;s buyer on the marketplace.
 
@@ -1086,8 +1669,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderMessageRequest createOrderMessageRequest = new CreateOrderMessageRequest(); // CreateOrderMessageRequest | 
     try {
-      CreateOrderMessageResponse result = apiInstance.createOrderMessage(id);
+      CreateOrderMessageResponse result = apiInstance.createOrderMessage(id, createOrderMessageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderMessage");
@@ -1105,6 +1690,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderMessageRequest** | **CreateOrderMessageRequest**|  |
 
 ### Return type
 
@@ -1116,7 +1702,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1132,7 +1718,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderOrderChat"></a>
 # **createOrderOrderChat**
-> OkResponse createOrderOrderChat(id, createOrderOrderChatRequest)
+> OkResponse createOrderOrderChat(id, createOrderOrderChatRequest).execute();
 
 Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
 
@@ -1159,7 +1745,8 @@ public class Example {
     UUID id = UUID.randomUUID(); // UUID | 
     CreateOrderOrderChatRequest createOrderOrderChatRequest = new CreateOrderOrderChatRequest(); // CreateOrderOrderChatRequest | 
     try {
-      OkResponse result = apiInstance.createOrderOrderChat(id, createOrderOrderChatRequest);
+      OkResponse result = apiInstance.createOrderOrderChat(id, createOrderOrderChatRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderOrderChat");
@@ -1203,9 +1790,84 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="createOrderPackScan"></a>
+# **createOrderPackScan**
+> CreateOrderPackScanResponse createOrderPackScan(id).createOrderPackScanRequest(createOrderPackScanRequest).execute();
+
+Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderPackScanRequest createOrderPackScanRequest = new CreateOrderPackScanRequest(); // CreateOrderPackScanRequest | 
+    try {
+      CreateOrderPackScanResponse result = apiInstance.createOrderPackScan(id)
+            .createOrderPackScanRequest(createOrderPackScanRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderPackScan");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderPackScanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="createOrderPickup"></a>
 # **createOrderPickup**
-> CreateOrderPickupResponse createOrderPickup()
+> CreateOrderPickupResponse createOrderPickup(createOrderPickupRequest).execute();
 
 Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 
@@ -1229,8 +1891,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderPickupRequest createOrderPickupRequest = new CreateOrderPickupRequest(); // CreateOrderPickupRequest | 
     try {
-      CreateOrderPickupResponse result = apiInstance.createOrderPickup();
+      CreateOrderPickupResponse result = apiInstance.createOrderPickup(createOrderPickupRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPickup");
@@ -1244,7 +1908,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPickupRequest** | **CreateOrderPickupRequest**|  |
 
 ### Return type
 
@@ -1256,7 +1923,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1272,7 +1939,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderPickupLabel"></a>
 # **createOrderPickupLabel**
-> CreateOrderPickupLabelResponse createOrderPickupLabel(id)
+> CreateOrderPickupLabelResponse createOrderPickupLabel(id).createOrderPickupLabelRequest(createOrderPickupLabelRequest).execute();
 
 Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -1297,8 +1964,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateOrderPickupLabelRequest createOrderPickupLabelRequest = new CreateOrderPickupLabelRequest(); // CreateOrderPickupLabelRequest | 
     try {
-      CreateOrderPickupLabelResponse result = apiInstance.createOrderPickupLabel(id);
+      CreateOrderPickupLabelResponse result = apiInstance.createOrderPickupLabel(id)
+            .createOrderPickupLabelRequest(createOrderPickupLabelRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPickupLabel");
@@ -1316,6 +1986,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createOrderPickupLabelRequest** | **CreateOrderPickupLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -1327,7 +1998,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1343,7 +2014,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderPlatformLabelPackage"></a>
 # **createOrderPlatformLabelPackage**
-> GetOrderWhatnotShipmentResponse createOrderPlatformLabelPackage(id)
+> GetOrderWhatnotShipmentResponse createOrderPlatformLabelPackage(id).execute();
 
 Save the package (weight oz, box inches) the marketplace prices the label from.
 
@@ -1369,7 +2040,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderWhatnotShipmentResponse result = apiInstance.createOrderPlatformLabelPackage(id);
+      GetOrderWhatnotShipmentResponse result = apiInstance.createOrderPlatformLabelPackage(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPlatformLabelPackage");
@@ -1414,7 +2086,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderPlatformLabelPackageQuote"></a>
 # **createOrderPlatformLabelPackageQuote**
-> CreateOrderWhatnotPackageQuoteResponse createOrderPlatformLabelPackageQuote(id)
+> CreateOrderWhatnotPackageQuoteResponse createOrderPlatformLabelPackageQuote(id).execute();
 
 Quote what a change to the marketplace shipment&#39;s package costs (cents).
 
@@ -1440,7 +2112,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateOrderWhatnotPackageQuoteResponse result = apiInstance.createOrderPlatformLabelPackageQuote(id);
+      CreateOrderWhatnotPackageQuoteResponse result = apiInstance.createOrderPlatformLabelPackageQuote(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPlatformLabelPackageQuote");
@@ -1485,7 +2158,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderPlatformLabelPull"></a>
 # **createOrderPlatformLabelPull**
-> CreateOrderPlatformLabelPullResponse createOrderPlatformLabelPull(id)
+> CreateOrderPlatformLabelPullResponse createOrderPlatformLabelPull(id).execute();
 
 Pull the marketplace&#39;s prepaid label into Crossly (every platform with a label descriptor).
 
@@ -1511,7 +2184,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateOrderPlatformLabelPullResponse result = apiInstance.createOrderPlatformLabelPull(id);
+      CreateOrderPlatformLabelPullResponse result = apiInstance.createOrderPlatformLabelPull(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPlatformLabelPull");
@@ -1556,7 +2230,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderPlatformLabelPurchase"></a>
 # **createOrderPlatformLabelPurchase**
-> CreateOrderPlatformLabelPurchaseResponse createOrderPlatformLabelPurchase(id)
+> CreateOrderPlatformLabelPurchaseResponse createOrderPlatformLabelPurchase(id).execute();
 
 Buy a replacement / extra marketplace label, or have the marketplace generate it, and record it.
 
@@ -1582,7 +2256,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateOrderPlatformLabelPurchaseResponse result = apiInstance.createOrderPlatformLabelPurchase(id);
+      CreateOrderPlatformLabelPurchaseResponse result = apiInstance.createOrderPlatformLabelPurchase(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPlatformLabelPurchase");
@@ -1627,7 +2302,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderPlatformLabelQuote"></a>
 # **createOrderPlatformLabelQuote**
-> CreateOrderPlatformLabelQuoteResponse createOrderPlatformLabelQuote(id)
+> CreateOrderPlatformLabelQuoteResponse createOrderPlatformLabelQuote(id).execute();
 
 Quote what buying a marketplace label costs, before you are charged.
 
@@ -1653,7 +2328,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateOrderPlatformLabelQuoteResponse result = apiInstance.createOrderPlatformLabelQuote(id);
+      CreateOrderPlatformLabelQuoteResponse result = apiInstance.createOrderPlatformLabelQuote(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPlatformLabelQuote");
@@ -1698,7 +2374,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderPullPlatformLabel"></a>
 # **createOrderPullPlatformLabel**
-> CreateOrderPullPlatformLabelResponse createOrderPullPlatformLabel(id)
+> CreateOrderPullPlatformLabelResponse createOrderPullPlatformLabel(id).execute();
 
 Pull a pre-paid label from cookie platforms (Poshmark/Mercari).
 
@@ -1724,7 +2400,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateOrderPullPlatformLabelResponse result = apiInstance.createOrderPullPlatformLabel(id);
+      CreateOrderPullPlatformLabelResponse result = apiInstance.createOrderPullPlatformLabel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderPullPlatformLabel");
@@ -1769,9 +2446,11 @@ Name | Type | Description  | Notes
 
 <a name="createOrderRate"></a>
 # **createOrderRate**
-> CreateOrderRateResponse createOrderRate(id)
+> CreateOrderRateResponse createOrderRate(id, createOrderRateRequest).execute();
 
 Crossly Shipping rate quote for an order.
+
+Optional add-ons, priced into every quoted rate and carried by the label bought from one: &#x60;insurance&#x60; ({ amountCents }, null &#x3D; none), &#x60;signature&#x60; (none | standard | adult) and, for a label that crosses a border, &#x60;customs&#x60; ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
 
 ### Example
 ```java
@@ -1794,8 +2473,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderRateRequest createOrderRateRequest = new CreateOrderRateRequest(); // CreateOrderRateRequest | 
     try {
-      CreateOrderRateResponse result = apiInstance.createOrderRate(id);
+      CreateOrderRateResponse result = apiInstance.createOrderRate(id, createOrderRateRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderRate");
@@ -1813,6 +2494,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderRateRequest** | **CreateOrderRateRequest**|  |
 
 ### Return type
 
@@ -1824,7 +2506,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1840,7 +2522,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderRefund"></a>
 # **createOrderRefund**
-> CreateOrderRefundResponse createOrderRefund(id)
+> CreateOrderRefundResponse createOrderRefund(id).createOrderRefundRequest(createOrderRefundRequest).execute();
 
 DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
 
@@ -1865,8 +2547,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderRefundRequest createOrderRefundRequest = new CreateOrderRefundRequest(); // CreateOrderRefundRequest | 
     try {
-      CreateOrderRefundResponse result = apiInstance.createOrderRefund(id);
+      CreateOrderRefundResponse result = apiInstance.createOrderRefund(id)
+            .createOrderRefundRequest(createOrderRefundRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderRefund");
@@ -1884,6 +2569,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderRefundRequest** | **CreateOrderRefundRequest**|  | [optional]
 
 ### Return type
 
@@ -1895,7 +2581,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1911,7 +2597,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderRefundById"></a>
 # **createOrderRefundById**
-> CreateOrderRefundByIdResponse createOrderRefundById(id)
+> CreateOrderRefundByIdResponse createOrderRefundById(id).createOrderRefundByIdRequest(createOrderRefundByIdRequest).execute();
 
 Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 
@@ -1936,8 +2622,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderRefundByIdRequest createOrderRefundByIdRequest = new CreateOrderRefundByIdRequest(); // CreateOrderRefundByIdRequest | 
     try {
-      CreateOrderRefundByIdResponse result = apiInstance.createOrderRefundById(id);
+      CreateOrderRefundByIdResponse result = apiInstance.createOrderRefundById(id)
+            .createOrderRefundByIdRequest(createOrderRefundByIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderRefundById");
@@ -1955,6 +2644,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderRefundByIdRequest** | **CreateOrderRefundByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -1966,7 +2656,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1982,7 +2672,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderRefundResolve"></a>
 # **createOrderRefundResolve**
-> ListOrderRefundsItem createOrderRefundResolve(id, refundId)
+> ListOrderRefundsItem createOrderRefundResolve(id, refundId).createOrderRefundResolveRequest(createOrderRefundResolveRequest).execute();
 
 Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 
@@ -2008,8 +2698,11 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     UUID refundId = UUID.randomUUID(); // UUID | 
+    CreateOrderRefundResolveRequest createOrderRefundResolveRequest = new CreateOrderRefundResolveRequest(); // CreateOrderRefundResolveRequest | 
     try {
-      ListOrderRefundsItem result = apiInstance.createOrderRefundResolve(id, refundId);
+      ListOrderRefundsItem result = apiInstance.createOrderRefundResolve(id, refundId)
+            .createOrderRefundResolveRequest(createOrderRefundResolveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderRefundResolve");
@@ -2028,6 +2721,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
  **refundId** | **UUID**|  |
+ **createOrderRefundResolveRequest** | **CreateOrderRefundResolveRequest**|  | [optional]
 
 ### Return type
 
@@ -2039,7 +2733,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2055,7 +2749,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderScanForm"></a>
 # **createOrderScanForm**
-> CreateOrderScanFormResponse createOrderScanForm()
+> CreateOrderScanFormResponse createOrderScanForm().createOrderScanFormRequest(createOrderScanFormRequest).execute();
 
 Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
 
@@ -2079,8 +2773,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    CreateOrderScanFormRequest createOrderScanFormRequest = new CreateOrderScanFormRequest(); // CreateOrderScanFormRequest | 
     try {
-      CreateOrderScanFormResponse result = apiInstance.createOrderScanForm();
+      CreateOrderScanFormResponse result = apiInstance.createOrderScanForm()
+            .createOrderScanFormRequest(createOrderScanFormRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderScanForm");
@@ -2094,7 +2791,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderScanFormRequest** | **CreateOrderScanFormRequest**|  | [optional]
 
 ### Return type
 
@@ -2106,7 +2806,82 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createOrderShipGroupLabel"></a>
+# **createOrderShipGroupLabel**
+> CreateOrderShipGroupLabelResponse createOrderShipGroupLabel(key).createOrderShipGroupLabelRequest(createOrderShipGroupLabelRequest).execute();
+
+Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String key = "key_example"; // String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    CreateOrderShipGroupLabelRequest createOrderShipGroupLabelRequest = new CreateOrderShipGroupLabelRequest(); // CreateOrderShipGroupLabelRequest | 
+    try {
+      CreateOrderShipGroupLabelResponse result = apiInstance.createOrderShipGroupLabel(key)
+            .createOrderShipGroupLabelRequest(createOrderShipGroupLabelRequest)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#createOrderShipGroupLabel");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **String**| The group key from GET /v1/orders/ship-groups (a-… or b-…). |
+ **createOrderShipGroupLabelRequest** | **CreateOrderShipGroupLabelRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderShipGroupLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2122,7 +2897,7 @@ This endpoint does not need any parameter.
 
 <a name="createOrderTracking"></a>
 # **createOrderTracking**
-> CreateOrderTrackingResponse createOrderTracking(id)
+> CreateOrderTrackingResponse createOrderTracking(id, createOrderTrackingRequest).execute();
 
 Submit tracking number + carrier and notify the platform.
 
@@ -2147,8 +2922,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderTrackingRequest createOrderTrackingRequest = new CreateOrderTrackingRequest(); // CreateOrderTrackingRequest | 
     try {
-      CreateOrderTrackingResponse result = apiInstance.createOrderTracking(id);
+      CreateOrderTrackingResponse result = apiInstance.createOrderTracking(id, createOrderTrackingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderTracking");
@@ -2166,6 +2943,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderTrackingRequest** | **CreateOrderTrackingRequest**|  |
 
 ### Return type
 
@@ -2177,7 +2955,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2193,7 +2971,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderWhatnotLabel"></a>
 # **createOrderWhatnotLabel**
-> CreateOrderWhatnotLabelResponse createOrderWhatnotLabel(id)
+> CreateOrderWhatnotLabelResponse createOrderWhatnotLabel(id).createOrderWhatnotLabelRequest(createOrderWhatnotLabelRequest).execute();
 
 Generate the Whatnot shipping label and record it on the order.
 
@@ -2218,8 +2996,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderWhatnotLabelRequest createOrderWhatnotLabelRequest = new CreateOrderWhatnotLabelRequest(); // CreateOrderWhatnotLabelRequest | 
     try {
-      CreateOrderWhatnotLabelResponse result = apiInstance.createOrderWhatnotLabel(id);
+      CreateOrderWhatnotLabelResponse result = apiInstance.createOrderWhatnotLabel(id)
+            .createOrderWhatnotLabelRequest(createOrderWhatnotLabelRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderWhatnotLabel");
@@ -2237,6 +3018,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderWhatnotLabelRequest** | **CreateOrderWhatnotLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -2248,7 +3030,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2264,7 +3046,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderWhatnotPackage"></a>
 # **createOrderWhatnotPackage**
-> GetOrderWhatnotShipmentResponse createOrderWhatnotPackage(id)
+> GetOrderWhatnotShipmentResponse createOrderWhatnotPackage(id, createOrderWhatnotPackageRequest).execute();
 
 Save a Whatnot shipment package (weight oz, box inches).
 
@@ -2289,8 +3071,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderWhatnotPackageRequest createOrderWhatnotPackageRequest = new CreateOrderWhatnotPackageRequest(); // CreateOrderWhatnotPackageRequest | 
     try {
-      GetOrderWhatnotShipmentResponse result = apiInstance.createOrderWhatnotPackage(id);
+      GetOrderWhatnotShipmentResponse result = apiInstance.createOrderWhatnotPackage(id, createOrderWhatnotPackageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderWhatnotPackage");
@@ -2308,6 +3092,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest**|  |
 
 ### Return type
 
@@ -2319,7 +3104,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2335,7 +3120,7 @@ Name | Type | Description  | Notes
 
 <a name="createOrderWhatnotPackageQuote"></a>
 # **createOrderWhatnotPackageQuote**
-> CreateOrderWhatnotPackageQuoteResponse createOrderWhatnotPackageQuote(id)
+> CreateOrderWhatnotPackageQuoteResponse createOrderWhatnotPackageQuote(id, createOrderWhatnotPackageRequest).execute();
 
 Quote what a Whatnot package change costs (cents).
 
@@ -2360,8 +3145,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateOrderWhatnotPackageRequest createOrderWhatnotPackageRequest = new CreateOrderWhatnotPackageRequest(); // CreateOrderWhatnotPackageRequest | 
     try {
-      CreateOrderWhatnotPackageQuoteResponse result = apiInstance.createOrderWhatnotPackageQuote(id);
+      CreateOrderWhatnotPackageQuoteResponse result = apiInstance.createOrderWhatnotPackageQuote(id, createOrderWhatnotPackageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createOrderWhatnotPackageQuote");
@@ -2379,6 +3166,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest**|  |
 
 ### Return type
 
@@ -2390,7 +3178,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2406,7 +3194,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalApprove"></a>
 # **createRentalApprove**
-> RentalResponse createRentalApprove(id)
+> RentalResponse createRentalApprove(id).execute();
 
 Approve a requested rental (offers with requireApproval): the renter’s held card is charged.
 
@@ -2432,7 +3220,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalApprove(id);
+      RentalResponse result = apiInstance.createRentalApprove(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalApprove");
@@ -2477,7 +3266,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalCancel"></a>
 # **createRentalCancel**
-> RentalResponse createRentalCancel(id)
+> RentalResponse createRentalCancel(id).execute();
 
 Cancel a booked rental that has not shipped: the renter is refunded in full.
 
@@ -2503,7 +3292,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalCancel(id);
+      RentalResponse result = apiInstance.createRentalCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalCancel");
@@ -2548,7 +3338,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalClaim"></a>
 # **createRentalClaim**
-> RentalResponse createRentalClaim(id)
+> RentalResponse createRentalClaim(id, createRentalClaimRequest).execute();
 
 Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
 
@@ -2573,8 +3363,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateRentalClaimRequest createRentalClaimRequest = new CreateRentalClaimRequest(); // CreateRentalClaimRequest | 
     try {
-      RentalResponse result = apiInstance.createRentalClaim(id);
+      RentalResponse result = apiInstance.createRentalClaim(id, createRentalClaimRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalClaim");
@@ -2592,6 +3384,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createRentalClaimRequest** | **CreateRentalClaimRequest**|  |
 
 ### Return type
 
@@ -2603,7 +3396,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2619,7 +3412,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalDecline"></a>
 # **createRentalDecline**
-> RentalResponse createRentalDecline(id)
+> RentalResponse createRentalDecline(id).execute();
 
 Decline a requested rental: the hold on the renter’s card is released.
 
@@ -2645,7 +3438,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalDecline(id);
+      RentalResponse result = apiInstance.createRentalDecline(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalDecline");
@@ -2690,7 +3484,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalDelivered"></a>
 # **createRentalDelivered**
-> RentalResponse createRentalDelivered(id)
+> RentalResponse createRentalDelivered(id).execute();
 
 Mark a rental delivered to the renter.
 
@@ -2716,7 +3510,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalDelivered(id);
+      RentalResponse result = apiInstance.createRentalDelivered(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalDelivered");
@@ -2761,7 +3556,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalExtensionDecide"></a>
 # **createRentalExtensionDecide**
-> CreateRentalExtensionDecideResponse createRentalExtensionDecide(id, extensionId)
+> CreateRentalExtensionDecideResponse createRentalExtensionDecide(id, extensionId, createRentalExtensionDecideRequest).execute();
 
 Approve or decline a renter’s request for more days.
 
@@ -2787,8 +3582,10 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     String extensionId = "extensionId_example"; // String | 
+    CreateRentalExtensionDecideRequest createRentalExtensionDecideRequest = new CreateRentalExtensionDecideRequest(); // CreateRentalExtensionDecideRequest | 
     try {
-      CreateRentalExtensionDecideResponse result = apiInstance.createRentalExtensionDecide(id, extensionId);
+      CreateRentalExtensionDecideResponse result = apiInstance.createRentalExtensionDecide(id, extensionId, createRentalExtensionDecideRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalExtensionDecide");
@@ -2807,6 +3604,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **extensionId** | **String**|  |
+ **createRentalExtensionDecideRequest** | **CreateRentalExtensionDecideRequest**|  |
 
 ### Return type
 
@@ -2818,7 +3616,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2834,7 +3632,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalInspect"></a>
 # **createRentalInspect**
-> RentalResponse createRentalInspect(id)
+> RentalResponse createRentalInspect(id).createRentalInspectRequest(createRentalInspectRequest).execute();
 
 Record the return inspection: the checklist, photos, and optionally release the deposit.
 
@@ -2859,8 +3657,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateRentalInspectRequest createRentalInspectRequest = new CreateRentalInspectRequest(); // CreateRentalInspectRequest | 
     try {
-      RentalResponse result = apiInstance.createRentalInspect(id);
+      RentalResponse result = apiInstance.createRentalInspect(id)
+            .createRentalInspectRequest(createRentalInspectRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalInspect");
@@ -2878,6 +3679,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createRentalInspectRequest** | **CreateRentalInspectRequest**|  | [optional]
 
 ### Return type
 
@@ -2889,7 +3691,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2905,7 +3707,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalLabel"></a>
 # **createRentalLabel**
-> RentalResponse createRentalLabel(id)
+> RentalResponse createRentalLabel(id).execute();
 
 Buy both labels for a booked rental: outbound to the renter, and the return label they use.
 
@@ -2931,7 +3733,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalLabel(id);
+      RentalResponse result = apiInstance.createRentalLabel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalLabel");
@@ -2976,7 +3779,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalNotReturned"></a>
 # **createRentalNotReturned**
-> RentalResponse createRentalNotReturned(id)
+> RentalResponse createRentalNotReturned(id).execute();
 
 Report a rental not returned (14 days past due): the deposit goes to you.
 
@@ -3002,7 +3805,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalNotReturned(id);
+      RentalResponse result = apiInstance.createRentalNotReturned(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalNotReturned");
@@ -3047,7 +3851,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalReleaseDeposit"></a>
 # **createRentalReleaseDeposit**
-> RentalResponse createRentalReleaseDeposit(id)
+> RentalResponse createRentalReleaseDeposit(id).execute();
 
 Release the deposit now, without a claim.
 
@@ -3073,7 +3877,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalReleaseDeposit(id);
+      RentalResponse result = apiInstance.createRentalReleaseDeposit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalReleaseDeposit");
@@ -3118,7 +3923,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalReturned"></a>
 # **createRentalReturned**
-> RentalResponse createRentalReturned(id)
+> RentalResponse createRentalReturned(id).execute();
 
 Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 
@@ -3144,7 +3949,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      RentalResponse result = apiInstance.createRentalReturned(id);
+      RentalResponse result = apiInstance.createRentalReturned(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalReturned");
@@ -3189,7 +3995,7 @@ Name | Type | Description  | Notes
 
 <a name="createRentalShipped"></a>
 # **createRentalShipped**
-> RentalResponse createRentalShipped(id)
+> RentalResponse createRentalShipped(id).createRentalShippedRequest(createRentalShippedRequest).execute();
 
 Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
 
@@ -3214,8 +4020,11 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateRentalShippedRequest createRentalShippedRequest = new CreateRentalShippedRequest(); // CreateRentalShippedRequest | 
     try {
-      RentalResponse result = apiInstance.createRentalShipped(id);
+      RentalResponse result = apiInstance.createRentalShipped(id)
+            .createRentalShippedRequest(createRentalShippedRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#createRentalShipped");
@@ -3233,10 +4042,87 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createRentalShippedRequest** | **CreateRentalShippedRequest**|  | [optional]
 
 ### Return type
 
 **RentalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="getDeviceScale"></a>
+# **getDeviceScale**
+> GetDeviceScaleResponse getDeviceScale().agentId(agentId).timeoutMs(timeoutMs).execute();
+
+Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    UUID agentId = UUID.randomUUID(); // UUID | 
+    Integer timeoutMs = 56; // Integer | 
+    try {
+      GetDeviceScaleResponse result = apiInstance.getDeviceScale()
+            .agentId(agentId)
+            .timeoutMs(timeoutMs)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#getDeviceScale");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **UUID**|  | [optional]
+ **timeoutMs** | **Integer**|  | [optional]
+
+### Return type
+
+**GetDeviceScaleResponse**
 
 ### Authorization
 
@@ -3260,11 +4146,11 @@ Name | Type | Description  | Notes
 
 <a name="getOrder"></a>
 # **getOrder**
-> GetOrderResponse getOrder(id)
+> GetOrderResponse getOrder(id).execute();
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```java
@@ -3288,7 +4174,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderResponse result = apiInstance.getOrder(id);
+      GetOrderResponse result = apiInstance.getOrder(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrder");
@@ -3333,7 +4220,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderCancelEligibility"></a>
 # **getOrderCancelEligibility**
-> GetOrderCancelEligibilityResponse getOrderCancelEligibility(id)
+> GetOrderCancelEligibilityResponse getOrderCancelEligibility(id).execute();
 
 Whether this order can be cancelled, and which reason codes the marketplace accepts.
 
@@ -3359,7 +4246,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderCancelEligibilityResponse result = apiInstance.getOrderCancelEligibility(id);
+      GetOrderCancelEligibilityResponse result = apiInstance.getOrderCancelEligibility(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderCancelEligibility");
@@ -3402,9 +4290,81 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getOrderCancelRequest"></a>
+# **getOrderCancelRequest**
+> GetOrderCancelRequestResponse getOrderCancelRequest(id).execute();
+
+The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    try {
+      GetOrderCancelRequestResponse result = apiInstance.getOrderCancelRequest(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#getOrderCancelRequest");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+
+### Return type
+
+**GetOrderCancelRequestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="getOrderCount"></a>
 # **getOrderCount**
-> Map&lt;String, BigDecimal&gt; getOrderCount()
+> Map&lt;String, BigDecimal&gt; getOrderCount().execute();
 
 Tab badge counts by status.
 
@@ -3429,7 +4389,8 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     try {
-      Map<String, BigDecimal> result = apiInstance.getOrderCount();
+      Map<String, BigDecimal> result = apiInstance.getOrderCount()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderCount");
@@ -3471,7 +4432,7 @@ This endpoint does not need any parameter.
 
 <a name="getOrderDeliveryPhoto"></a>
 # **getOrderDeliveryPhoto**
-> GetOrderDeliveryPhotoResponse getOrderDeliveryPhoto(id)
+> GetOrderDeliveryPhotoResponse getOrderDeliveryPhoto(id).execute();
 
 The courier&#39;s delivery photo for this order, pulled automatically, with where it came from.
 
@@ -3499,7 +4460,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetOrderDeliveryPhotoResponse result = apiInstance.getOrderDeliveryPhoto(id);
+      GetOrderDeliveryPhotoResponse result = apiInstance.getOrderDeliveryPhoto(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderDeliveryPhoto");
@@ -3544,7 +4506,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderEvidence"></a>
 # **getOrderEvidence**
-> GetOrderEvidenceResponse getOrderEvidence(id)
+> GetOrderEvidenceResponse getOrderEvidence(id).execute();
 
 Everything recorded about how this order was packed and how it arrived.
 
@@ -3572,7 +4534,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetOrderEvidenceResponse result = apiInstance.getOrderEvidence(id);
+      GetOrderEvidenceResponse result = apiInstance.getOrderEvidence(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderEvidence");
@@ -3617,7 +4580,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderLabelPrint"></a>
 # **getOrderLabelPrint**
-> File getOrderLabelPrint(id, size, flip, parcelId)
+> File getOrderLabelPrint(id).size(size).flip(flip).parcelId(parcelId).execute();
 
 The order&#39;s shipping label as a PDF sized for printing (cropped, upright, fitted).
 
@@ -3646,7 +4609,11 @@ public class Example {
     String flip = "0"; // String | Turn the label a half turn.
     UUID parcelId = UUID.randomUUID(); // UUID | A specific parcel's label; default the order's primary.
     try {
-      File result = apiInstance.getOrderLabelPrint(id, size, flip, parcelId);
+      File result = apiInstance.getOrderLabelPrint(id)
+            .size(size)
+            .flip(flip)
+            .parcelId(parcelId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderLabelPrint");
@@ -3694,7 +4661,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderOrderChat"></a>
 # **getOrderOrderChat**
-> GetOrderOrderChatResponse getOrderOrderChat(id)
+> GetOrderOrderChatResponse getOrderOrderChat(id).execute();
 
 The order&#39;s buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 
@@ -3720,7 +4687,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderOrderChatResponse result = apiInstance.getOrderOrderChat(id);
+      GetOrderOrderChatResponse result = apiInstance.getOrderOrderChat(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderOrderChat");
@@ -3765,7 +4733,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderPackingSlip"></a>
 # **getOrderPackingSlip**
-> File getOrderPackingSlip(id)
+> File getOrderPackingSlip(id).execute();
 
 Single-order packing slip PDF.
 
@@ -3791,7 +4759,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      File result = apiInstance.getOrderPackingSlip(id);
+      File result = apiInstance.getOrderPackingSlip(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderPackingSlip");
@@ -3834,9 +4803,88 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getOrderPickList"></a>
+# **getOrderPickList**
+> GetOrderPickListResponse getOrderPickList().orderIds(orderIds).format(format).storefrontId(storefrontId).execute();
+
+The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String orderIds = "orderIds_example"; // String | 
+    String format = "json"; // String | 
+    UUID storefrontId = UUID.randomUUID(); // UUID | 
+    try {
+      GetOrderPickListResponse result = apiInstance.getOrderPickList()
+            .orderIds(orderIds)
+            .format(format)
+            .storefrontId(storefrontId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#getOrderPickList");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIds** | **String**|  | [optional]
+ **format** | **String**|  | [optional] [enum: json, pdf]
+ **storefrontId** | **UUID**|  | [optional]
+
+### Return type
+
+**GetOrderPickListResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="getOrderPlatformLabelOption"></a>
 # **getOrderPlatformLabelOption**
-> GetOrderPlatformLabelOptionResponse getOrderPlatformLabelOption(id)
+> GetOrderPlatformLabelOptionResponse getOrderPlatformLabelOption(id).execute();
 
 What buying a marketplace label offers for this order (weight tiers, mailbox state).
 
@@ -3862,7 +4910,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderPlatformLabelOptionResponse result = apiInstance.getOrderPlatformLabelOption(id);
+      GetOrderPlatformLabelOptionResponse result = apiInstance.getOrderPlatformLabelOption(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderPlatformLabelOption");
@@ -3907,7 +4956,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderPlatformLabelPackingSlip"></a>
 # **getOrderPlatformLabelPackingSlip**
-> UrlExpiresInSecondsResponse getOrderPlatformLabelPackingSlip(id)
+> UrlExpiresInSecondsResponse getOrderPlatformLabelPackingSlip(id).execute();
 
 A fresh link to the marketplace&#39;s own packing slip PDF.
 
@@ -3933,7 +4982,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      UrlExpiresInSecondsResponse result = apiInstance.getOrderPlatformLabelPackingSlip(id);
+      UrlExpiresInSecondsResponse result = apiInstance.getOrderPlatformLabelPackingSlip(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderPlatformLabelPackingSlip");
@@ -3978,7 +5028,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderPlatformLabelState"></a>
 # **getOrderPlatformLabelState**
-> GetOrderWhatnotShipmentResponse getOrderPlatformLabelState(id)
+> GetOrderWhatnotShipmentResponse getOrderPlatformLabelState(id).execute();
 
 The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
 
@@ -4004,7 +5054,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderWhatnotShipmentResponse result = apiInstance.getOrderPlatformLabelState(id);
+      GetOrderWhatnotShipmentResponse result = apiInstance.getOrderPlatformLabelState(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderPlatformLabelState");
@@ -4049,7 +5100,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderPlatformLabelUrl"></a>
 # **getOrderPlatformLabelUrl**
-> UrlExpiresInSecondsResponse getOrderPlatformLabelUrl(id)
+> UrlExpiresInSecondsResponse getOrderPlatformLabelUrl(id).execute();
 
 A fresh, short-lived link to the marketplace&#39;s label sheet. Never stored.
 
@@ -4075,7 +5126,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      UrlExpiresInSecondsResponse result = apiInstance.getOrderPlatformLabelUrl(id);
+      UrlExpiresInSecondsResponse result = apiInstance.getOrderPlatformLabelUrl(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderPlatformLabelUrl");
@@ -4120,7 +5172,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderProofOfDelivery"></a>
 # **getOrderProofOfDelivery**
-> GetOrderProofOfDeliveryResponse getOrderProofOfDelivery(id)
+> GetOrderProofOfDeliveryResponse getOrderProofOfDelivery(id).execute();
 
 Proof-of-delivery evidence from the carrier&#39;s scan record (PDF, or JSON).
 
@@ -4146,7 +5198,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderProofOfDeliveryResponse result = apiInstance.getOrderProofOfDelivery(id);
+      GetOrderProofOfDeliveryResponse result = apiInstance.getOrderProofOfDelivery(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderProofOfDelivery");
@@ -4191,7 +5244,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderRefundOption"></a>
 # **getOrderRefundOption**
-> GetOrderRefundOptionResponse getOrderRefundOption(id)
+> GetOrderRefundOptionResponse getOrderRefundOption(id).execute();
 
 What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow.
 
@@ -4217,7 +5270,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderRefundOptionResponse result = apiInstance.getOrderRefundOption(id);
+      GetOrderRefundOptionResponse result = apiInstance.getOrderRefundOption(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderRefundOption");
@@ -4262,7 +5316,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderSalesTax"></a>
 # **getOrderSalesTax**
-> GetOrderSalesTaxResponse getOrderSalesTax(id)
+> GetOrderSalesTaxResponse getOrderSalesTax(id).execute();
 
 Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 
@@ -4288,7 +5342,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderSalesTaxResponse result = apiInstance.getOrderSalesTax(id);
+      GetOrderSalesTaxResponse result = apiInstance.getOrderSalesTax(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderSalesTax");
@@ -4333,7 +5388,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderScanForm"></a>
 # **getOrderScanForm**
-> GetOrderScanFormResponse getOrderScanForm(id)
+> GetOrderScanFormResponse getOrderScanForm(id).execute();
 
 One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
 
@@ -4359,7 +5414,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetOrderScanFormResponse result = apiInstance.getOrderScanForm(id);
+      GetOrderScanFormResponse result = apiInstance.getOrderScanForm(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderScanForm");
@@ -4402,9 +5458,81 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getOrderShipGroup"></a>
+# **getOrderShipGroup**
+> GetOrderShipGroupResponse getOrderShipGroup(key).execute();
+
+One ship-together group. 404 once a member shipped or was cancelled.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String key = "key_example"; // String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+    try {
+      GetOrderShipGroupResponse result = apiInstance.getOrderShipGroup(key)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#getOrderShipGroup");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **String**| The group key from GET /v1/orders/ship-groups (a-… or b-…). |
+
+### Return type
+
+**GetOrderShipGroupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="getOrderShipment"></a>
 # **getOrderShipment**
-> GetOrderShipmentResponse getOrderShipment(id)
+> GetOrderShipmentResponse getOrderShipment(id).execute();
 
 List the parcels an order shipped in.
 
@@ -4432,7 +5560,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderShipmentResponse result = apiInstance.getOrderShipment(id);
+      GetOrderShipmentResponse result = apiInstance.getOrderShipment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderShipment");
@@ -4475,9 +5604,155 @@ Name | Type | Description  | Notes
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getOrderShippingProtection"></a>
+# **getOrderShippingProtection**
+> GetOrderShippingProtectionResponse getOrderShippingProtection(id).execute();
+
+Insurance, signature and customs starting values for a Crossly Shipping label.
+
+The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    try {
+      GetOrderShippingProtectionResponse result = apiInstance.getOrderShippingProtection(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#getOrderShippingProtection");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+
+### Return type
+
+**GetOrderShippingProtectionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="getOrderSuggestedParcel"></a>
+# **getOrderSuggestedParcel**
+> GetOrderSuggestedParcelResponse getOrderSuggestedParcel(id).execute();
+
+The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    UUID id = UUID.randomUUID(); // UUID | 
+    try {
+      GetOrderSuggestedParcelResponse result = apiInstance.getOrderSuggestedParcel(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#getOrderSuggestedParcel");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **UUID**|  |
+
+### Return type
+
+**GetOrderSuggestedParcelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="getOrderWhatnotPackingSlip"></a>
 # **getOrderWhatnotPackingSlip**
-> UrlExpiresInSecondsResponse getOrderWhatnotPackingSlip(id)
+> UrlExpiresInSecondsResponse getOrderWhatnotPackingSlip(id).execute();
 
 A fresh link to Whatnot&#39;s packing slip PDF.
 
@@ -4503,7 +5778,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      UrlExpiresInSecondsResponse result = apiInstance.getOrderWhatnotPackingSlip(id);
+      UrlExpiresInSecondsResponse result = apiInstance.getOrderWhatnotPackingSlip(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderWhatnotPackingSlip");
@@ -4548,7 +5824,7 @@ Name | Type | Description  | Notes
 
 <a name="getOrderWhatnotShipment"></a>
 # **getOrderWhatnotShipment**
-> GetOrderWhatnotShipmentResponse getOrderWhatnotShipment(id)
+> GetOrderWhatnotShipmentResponse getOrderWhatnotShipment(id).execute();
 
 Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 
@@ -4574,7 +5850,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetOrderWhatnotShipmentResponse result = apiInstance.getOrderWhatnotShipment(id);
+      GetOrderWhatnotShipmentResponse result = apiInstance.getOrderWhatnotShipment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getOrderWhatnotShipment");
@@ -4619,7 +5896,7 @@ Name | Type | Description  | Notes
 
 <a name="getRental"></a>
 # **getRental**
-> GetRentalResponse getRental(id)
+> GetRentalResponse getRental(id).execute();
 
 One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 
@@ -4645,7 +5922,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetRentalResponse result = apiInstance.getRental(id);
+      GetRentalResponse result = apiInstance.getRental(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getRental");
@@ -4690,7 +5968,7 @@ Name | Type | Description  | Notes
 
 <a name="getRentalCalendar"></a>
 # **getRentalCalendar**
-> GetRentalCalendarResponse getRentalCalendar()
+> GetRentalCalendarResponse getRentalCalendar(from, to).platformListingId(platformListingId).execute();
 
 Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 
@@ -4714,8 +5992,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String from = "from_example"; // String | 
+    String to = "to_example"; // String | 
+    String platformListingId = "platformListingId_example"; // String | 
     try {
-      GetRentalCalendarResponse result = apiInstance.getRentalCalendar();
+      GetRentalCalendarResponse result = apiInstance.getRentalCalendar(from, to)
+            .platformListingId(platformListingId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#getRentalCalendar");
@@ -4729,7 +6012,12 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String**|  |
+ **to** | **String**|  |
+ **platformListingId** | **String**|  | [optional]
 
 ### Return type
 
@@ -4755,9 +6043,81 @@ This endpoint does not need any parameter.
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getRentalInventory"></a>
+# **getRentalInventory**
+> GetRentalInventoryResponse getRentalInventory(inventoryItemId).execute();
+
+An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String inventoryItemId = "inventoryItemId_example"; // String | 
+    try {
+      GetRentalInventoryResponse result = apiInstance.getRentalInventory(inventoryItemId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#getRentalInventory");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemId** | **String**|  |
+
+### Return type
+
+**GetRentalInventoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="listLayaways"></a>
 # **listLayaways**
-> ListLayawaysResponse listLayaways()
+> ListLayawaysResponse listLayaways().execute();
 
 Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 
@@ -4782,7 +6142,8 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     try {
-      ListLayawaysResponse result = apiInstance.listLayaways();
+      ListLayawaysResponse result = apiInstance.listLayaways()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listLayaways");
@@ -4824,7 +6185,7 @@ This endpoint does not need any parameter.
 
 <a name="listLiveShipments"></a>
 # **listLiveShipments**
-> ListLiveShipmentsResponse listLiveShipments()
+> ListLiveShipmentsResponse listLiveShipments().streamId(streamId).status(status).execute();
 
 Your show boxes: every buyer’s orders from one live show, to ship together.
 
@@ -4848,8 +6209,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String streamId = "streamId_example"; // String | 
+    String status = "open"; // String | 
     try {
-      ListLiveShipmentsResponse result = apiInstance.listLiveShipments();
+      ListLiveShipmentsResponse result = apiInstance.listLiveShipments()
+            .streamId(streamId)
+            .status(status)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listLiveShipments");
@@ -4863,7 +6229,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **streamId** | **String**|  | [optional]
+ **status** | **String**|  | [optional] [enum: open, shipped]
 
 ### Return type
 
@@ -4889,9 +6259,149 @@ This endpoint does not need any parameter.
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="listLiveStreamVaultFulfilment"></a>
+# **listLiveStreamVaultFulfilment**
+> ListLiveStreamVaultFulfilmentResponse listLiveStreamVaultFulfilment(id).execute();
+
+A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      ListLiveStreamVaultFulfilmentResponse result = apiInstance.listLiveStreamVaultFulfilment(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#listLiveStreamVaultFulfilment");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**ListLiveStreamVaultFulfilmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="listOrderCancelRequests"></a>
+# **listOrderCancelRequests**
+> ListOrderCancelRequestsResponse listOrderCancelRequests().execute();
+
+Buyer cancel requests still waiting on you, newest first.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    try {
+      ListOrderCancelRequestsResponse result = apiInstance.listOrderCancelRequests()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#listOrderCancelRequests");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListOrderCancelRequestsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="listOrderPickupReady"></a>
 # **listOrderPickupReady**
-> ListOrderPickupReadyResponse listOrderPickupReady()
+> ListOrderPickupReadyResponse listOrderPickupReady().execute();
 
 Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
 
@@ -4916,7 +6426,8 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     try {
-      ListOrderPickupReadyResponse result = apiInstance.listOrderPickupReady();
+      ListOrderPickupReadyResponse result = apiInstance.listOrderPickupReady()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listOrderPickupReady");
@@ -4958,7 +6469,7 @@ This endpoint does not need any parameter.
 
 <a name="listOrderPickups"></a>
 # **listOrderPickups**
-> ListOrderPickupsResponse listOrderPickups()
+> ListOrderPickupsResponse listOrderPickups().execute();
 
 Booked carrier pickups, newest first.
 
@@ -4983,7 +6494,8 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     try {
-      ListOrderPickupsResponse result = apiInstance.listOrderPickups();
+      ListOrderPickupsResponse result = apiInstance.listOrderPickups()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listOrderPickups");
@@ -5025,7 +6537,7 @@ This endpoint does not need any parameter.
 
 <a name="listOrderRefunds"></a>
 # **listOrderRefunds**
-> ListOrderRefundsResponse listOrderRefunds(id)
+> ListOrderRefundsResponse listOrderRefunds(id).execute();
 
 Every refund requested on this order through the API or a cancel, newest first (amounts in dollars).
 
@@ -5051,7 +6563,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListOrderRefundsResponse result = apiInstance.listOrderRefunds(id);
+      ListOrderRefundsResponse result = apiInstance.listOrderRefunds(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listOrderRefunds");
@@ -5096,7 +6609,7 @@ Name | Type | Description  | Notes
 
 <a name="listOrderScanForms"></a>
 # **listOrderScanForms**
-> ListOrderScanFormsResponse listOrderScanForms()
+> ListOrderScanFormsResponse listOrderScanForms().execute();
 
 SCAN forms, newest first.
 
@@ -5121,7 +6634,8 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     try {
-      ListOrderScanFormsResponse result = apiInstance.listOrderScanForms();
+      ListOrderScanFormsResponse result = apiInstance.listOrderScanForms()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listOrderScanForms");
@@ -5161,9 +6675,77 @@ This endpoint does not need any parameter.
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="listOrderShipGroups"></a>
+# **listOrderShipGroups**
+> ListOrderShipGroupsResponse listOrderShipGroups().execute();
+
+Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    try {
+      ListOrderShipGroupsResponse result = apiInstance.listOrderShipGroups()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#listOrderShipGroups");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListOrderShipGroupsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="listOrderUnits"></a>
 # **listOrderUnits**
-> ListOrderUnitsResponse listOrderUnits(id)
+> ListOrderUnitsResponse listOrderUnits(id).execute();
 
 List the identified units that shipped on an order.
 
@@ -5191,7 +6773,8 @@ public class Example {
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListOrderUnitsResponse result = apiInstance.listOrderUnits(id);
+      ListOrderUnitsResponse result = apiInstance.listOrderUnits(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listOrderUnits");
@@ -5236,11 +6819,11 @@ Name | Type | Description  | Notes
 
 <a name="listOrders"></a>
 # **listOrders**
-> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, updatedSince)
+> ListOrdersResponse listOrders().page(page).limit(limit).status(status).platform(platform).channel(channel).details(details).unlinked(unlinked).orderNumber(orderNumber).updatedSince(updatedSince).assignee(assignee).execute();
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```java
@@ -5269,9 +6852,22 @@ public class Example {
     String channel = "retail"; // String | Only orders sold through this business channel (e.g. wholesale).
     String details = "pending"; // String | pending = only orders whose sale details (price, buyer) have not loaded yet.
     String unlinked = "1"; // String | 1 or true = only orders whose sale is not linked to any listing (an orphan sale).
+    String orderNumber = "orderNumber_example"; // String | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
     OffsetDateTime updatedSince = OffsetDateTime.now(); // OffsetDateTime | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
+    String assignee = "assignee_example"; // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
     try {
-      ListOrdersResponse result = apiInstance.listOrders(page, limit, status, platform, channel, details, unlinked, updatedSince);
+      ListOrdersResponse result = apiInstance.listOrders()
+            .page(page)
+            .limit(limit)
+            .status(status)
+            .platform(platform)
+            .channel(channel)
+            .details(details)
+            .unlinked(unlinked)
+            .orderNumber(orderNumber)
+            .updatedSince(updatedSince)
+            .assignee(assignee)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listOrders");
@@ -5295,7 +6891,9 @@ Name | Type | Description  | Notes
  **channel** | **String**| Only orders sold through this business channel (e.g. wholesale). | [optional] [enum: retail, wholesale, auction, live, world, pos, rental]
  **details** | **String**| pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. | [optional] [enum: pending]
  **unlinked** | **String**| 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). | [optional] [enum: 1, true, 0, false]
+ **orderNumber** | **String**| Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional]
  **updatedSince** | **OffsetDateTime**| Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional]
+ **assignee** | **String**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type
 
@@ -5323,7 +6921,7 @@ Name | Type | Description  | Notes
 
 <a name="listRentalHistory"></a>
 # **listRentalHistory**
-> ListRentalHistoryResponse listRentalHistory()
+> ListRentalHistoryResponse listRentalHistory().view(view).status(status).q(q).from(from).to(to).platformListingId(platformListingId).limit(limit).offset(offset).execute();
 
 Active rentals and history, filtered by view, status, dates, item or a search.
 
@@ -5347,8 +6945,25 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String view = "active"; // String | 
+    List<String> status = Arrays.asList(); // List<String> | 
+    String q = "q_example"; // String | 
+    String from = "from_example"; // String | 
+    String to = "to_example"; // String | 
+    String platformListingId = "platformListingId_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
+    BigDecimal offset = new BigDecimal(78); // BigDecimal | 
     try {
-      ListRentalHistoryResponse result = apiInstance.listRentalHistory();
+      ListRentalHistoryResponse result = apiInstance.listRentalHistory()
+            .view(view)
+            .status(status)
+            .q(q)
+            .from(from)
+            .to(to)
+            .platformListingId(platformListingId)
+            .limit(limit)
+            .offset(offset)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listRentalHistory");
@@ -5362,7 +6977,17 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **String**|  | [optional] [enum: active, all, history]
+ **status** | **List&lt;String&gt;**|  | [optional]
+ **q** | **String**|  | [optional]
+ **from** | **String**|  | [optional]
+ **to** | **String**|  | [optional]
+ **platformListingId** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
+ **offset** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -5390,7 +7015,7 @@ This endpoint does not need any parameter.
 
 <a name="listRentals"></a>
 # **listRentals**
-> ListRentalsResponse listRentals()
+> ListRentalsResponse listRentals().execute();
 
 Rentals of your items, with the ship-to and the outbound label.
 
@@ -5415,7 +7040,8 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     try {
-      ListRentalsResponse result = apiInstance.listRentals();
+      ListRentalsResponse result = apiInstance.listRentals()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#listRentals");
@@ -5457,7 +7083,7 @@ This endpoint does not need any parameter.
 
 <a name="updateOrder"></a>
 # **updateOrder**
-> UpdateOrderResponse updateOrder(id)
+> UpdateOrderResponse updateOrder(id, updateOrderRequest).execute();
 
 Update order (status, notes, tracking).
 
@@ -5482,8 +7108,10 @@ public class Example {
 
     OrdersApi apiInstance = new OrdersApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateOrderRequest updateOrderRequest = new UpdateOrderRequest(); // UpdateOrderRequest | 
     try {
-      UpdateOrderResponse result = apiInstance.updateOrder(id);
+      UpdateOrderResponse result = apiInstance.updateOrder(id, updateOrderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrdersApi#updateOrder");
@@ -5501,10 +7129,151 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateOrderRequest** | **UpdateOrderRequest**|  |
 
 ### Return type
 
 **UpdateOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="updateOrderAssignee"></a>
+# **updateOrderAssignee**
+> UpdateOrderAssigneeResponse updateOrderAssignee().execute();
+
+Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    try {
+      UpdateOrderAssigneeResponse result = apiInstance.updateOrderAssignee()
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#updateOrderAssignee");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="updateOrderAssigneeById"></a>
+# **updateOrderAssigneeById**
+> UpdateOrderAssigneeByIdResponse updateOrderAssigneeById(id).execute();
+
+Assign one order to a teammate, or unassign it (null).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.OrdersApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    OrdersApi apiInstance = new OrdersApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      UpdateOrderAssigneeByIdResponse result = apiInstance.updateOrderAssigneeById(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling OrdersApi#updateOrderAssigneeById");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 <a name="createSourceSyncSync"></a>
 # **createSourceSyncSync**
-> CreateSourceSyncSyncResponse createSourceSyncSync(platform)
+> CreateSourceSyncSyncResponse createSourceSyncSync(platform).execute();
 
 Reconcile a store now: re-read its whole catalogue and apply every change (runs in the background; 202).
 
@@ -40,7 +40,8 @@ public class Example {
     SourceSyncApi apiInstance = new SourceSyncApi(defaultClient);
     String platform = "shopify"; // String | 
     try {
-      CreateSourceSyncSyncResponse result = apiInstance.createSourceSyncSync(platform);
+      CreateSourceSyncSyncResponse result = apiInstance.createSourceSyncSync(platform)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourceSyncApi#createSourceSyncSync");
@@ -85,7 +86,7 @@ Name | Type | Description  | Notes
 
 <a name="getSourceSyncLocation"></a>
 # **getSourceSyncLocation**
-> GetSourceSyncLocationResponse getSourceSyncLocation(platform)
+> GetSourceSyncLocationResponse getSourceSyncLocation(platform).execute();
 
 POS only (lightspeed_r, lightspeed_x, square): the shops/outlets/locations on the account and which one Crossly syncs stock and sales with.
 
@@ -111,7 +112,8 @@ public class Example {
     SourceSyncApi apiInstance = new SourceSyncApi(defaultClient);
     String platform = "lightspeed_r"; // String | 
     try {
-      GetSourceSyncLocationResponse result = apiInstance.getSourceSyncLocation(platform);
+      GetSourceSyncLocationResponse result = apiInstance.getSourceSyncLocation(platform)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourceSyncApi#getSourceSyncLocation");
@@ -156,7 +158,7 @@ Name | Type | Description  | Notes
 
 <a name="listSourceSync"></a>
 # **listSourceSync**
-> ListSourceSyncResponse listSourceSync()
+> ListSourceSyncResponse listSourceSync().execute();
 
 List source-capable stores with their continuous-sync settings and status.
 
@@ -181,7 +183,8 @@ public class Example {
 
     SourceSyncApi apiInstance = new SourceSyncApi(defaultClient);
     try {
-      ListSourceSyncResponse result = apiInstance.listSourceSync();
+      ListSourceSyncResponse result = apiInstance.listSourceSync()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourceSyncApi#listSourceSync");
@@ -223,7 +226,7 @@ This endpoint does not need any parameter.
 
 <a name="listSourceSyncEvents"></a>
 # **listSourceSyncEvents**
-> ListSourceSyncEventsResponse listSourceSyncEvents(platform, limit)
+> ListSourceSyncEventsResponse listSourceSyncEvents().platform(platform).limit(limit).execute();
 
 Recent source-sync activity: each webhook delivery and reconcile change, with its outcome.
 
@@ -250,7 +253,10 @@ public class Example {
     String platform = "shopify"; // String | 
     Integer limit = 56; // Integer | 
     try {
-      ListSourceSyncEventsResponse result = apiInstance.listSourceSyncEvents(platform, limit);
+      ListSourceSyncEventsResponse result = apiInstance.listSourceSyncEvents()
+            .platform(platform)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourceSyncApi#listSourceSyncEvents");
@@ -296,7 +302,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSourceSync"></a>
 # **updateSourceSync**
-> ListSourceSyncItem updateSourceSync(platform)
+> ListSourceSyncItem updateSourceSync(platform).updateSourceSyncRequest(updateSourceSyncRequest).execute();
 
 Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
 
@@ -321,8 +327,11 @@ public class Example {
 
     SourceSyncApi apiInstance = new SourceSyncApi(defaultClient);
     String platform = "shopify"; // String | 
+    UpdateSourceSyncRequest updateSourceSyncRequest = new UpdateSourceSyncRequest(); // UpdateSourceSyncRequest | 
     try {
-      ListSourceSyncItem result = apiInstance.updateSourceSync(platform);
+      ListSourceSyncItem result = apiInstance.updateSourceSync(platform)
+            .updateSourceSyncRequest(updateSourceSyncRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourceSyncApi#updateSourceSync");
@@ -340,6 +349,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **String**|  | [enum: shopify, woocommerce, bigcommerce, wix, squarespace, lightspeed_r, lightspeed_x, square]
+ **updateSourceSyncRequest** | **UpdateSourceSyncRequest**|  | [optional]
 
 ### Return type
 
@@ -351,7 +361,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -367,7 +377,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSourceSyncLocation"></a>
 # **updateSourceSyncLocation**
-> GetSourceSyncLocationResponse updateSourceSyncLocation(platform, updateSourceSyncLocationRequest)
+> GetSourceSyncLocationResponse updateSourceSyncLocation(platform, updateSourceSyncLocationRequest).execute();
 
 POS only: choose the shop (R-Series) / outlet (X-Series) / Square location whose stock and sales Crossly syncs. Must be one GET .../locations lists.
 
@@ -394,7 +404,8 @@ public class Example {
     String platform = "lightspeed_r"; // String | 
     UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest = new UpdateSourceSyncLocationRequest(); // UpdateSourceSyncLocationRequest | 
     try {
-      GetSourceSyncLocationResponse result = apiInstance.updateSourceSyncLocation(platform, updateSourceSyncLocationRequest);
+      GetSourceSyncLocationResponse result = apiInstance.updateSourceSyncLocation(platform, updateSourceSyncLocationRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SourceSyncApi#updateSourceSyncLocation");

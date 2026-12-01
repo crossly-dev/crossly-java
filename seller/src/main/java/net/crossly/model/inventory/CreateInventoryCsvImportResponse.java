@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,13 +26,15 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.inventory.CreateInventoryCsvImportResponseCapacity;
+import net.crossly.model.imports.CreateImportCompetitorResponseCapacity;
 import net.crossly.model.inventory.CreateInventoryCsvImportResponseProblems;
+import net.crossly.model.inventory.CreateInventoryCsvImportResponseRows;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateInventoryCsvImportResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateInventoryCsvImportResponse {
   public static final String SERIALIZED_NAME_PROBLEMS = "problems";
   @SerializedName(SERIALIZED_NAME_PROBLEMS)
@@ -72,11 +74,15 @@ public class CreateInventoryCsvImportResponse {
 
   public static final String SERIALIZED_NAME_CAPACITY = "capacity";
   @SerializedName(SERIALIZED_NAME_CAPACITY)
-  private CreateInventoryCsvImportResponseCapacity capacity;
+  private CreateImportCompetitorResponseCapacity capacity;
 
   public static final String SERIALIZED_NAME_DRY_RUN = "dryRun";
   @SerializedName(SERIALIZED_NAME_DRY_RUN)
   private Boolean dryRun;
+
+  public static final String SERIALIZED_NAME_ROWS = "rows";
+  @SerializedName(SERIALIZED_NAME_ROWS)
+  private List<CreateInventoryCsvImportResponseRows> rows = null;
 
   public CreateInventoryCsvImportResponse() { 
   }
@@ -293,7 +299,7 @@ public class CreateInventoryCsvImportResponse {
   }
 
 
-  public CreateInventoryCsvImportResponse capacity(CreateInventoryCsvImportResponseCapacity capacity) {
+  public CreateInventoryCsvImportResponse capacity(CreateImportCompetitorResponseCapacity capacity) {
     
     this.capacity = capacity;
     return this;
@@ -306,12 +312,12 @@ public class CreateInventoryCsvImportResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public CreateInventoryCsvImportResponseCapacity getCapacity() {
+  public CreateImportCompetitorResponseCapacity getCapacity() {
     return capacity;
   }
 
 
-  public void setCapacity(CreateInventoryCsvImportResponseCapacity capacity) {
+  public void setCapacity(CreateImportCompetitorResponseCapacity capacity) {
     this.capacity = capacity;
   }
 
@@ -339,6 +345,37 @@ public class CreateInventoryCsvImportResponse {
   }
 
 
+  public CreateInventoryCsvImportResponse rows(List<CreateInventoryCsvImportResponseRows> rows) {
+    
+    this.rows = rows;
+    return this;
+  }
+
+  public CreateInventoryCsvImportResponse addRowsItem(CreateInventoryCsvImportResponseRows rowsItem) {
+    if (this.rows == null) {
+      this.rows = new ArrayList<CreateInventoryCsvImportResponseRows>();
+    }
+    this.rows.add(rowsItem);
+    return this;
+  }
+
+   /**
+   * Per-row outcome, in file order — only when the caller asked (&#x60;withRows&#x60;).
+   * @return rows
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Per-row outcome, in file order — only when the caller asked (`withRows`).")
+
+  public List<CreateInventoryCsvImportResponseRows> getRows() {
+    return rows;
+  }
+
+
+  public void setRows(List<CreateInventoryCsvImportResponseRows> rows) {
+    this.rows = rows;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -358,12 +395,24 @@ public class CreateInventoryCsvImportResponse {
         Objects.equals(this.listingsCreated, createInventoryCsvImportResponse.listingsCreated) &&
         Objects.equals(this.skippedOverLimit, createInventoryCsvImportResponse.skippedOverLimit) &&
         Objects.equals(this.capacity, createInventoryCsvImportResponse.capacity) &&
-        Objects.equals(this.dryRun, createInventoryCsvImportResponse.dryRun);
+        Objects.equals(this.dryRun, createInventoryCsvImportResponse.dryRun) &&
+        Objects.equals(this.rows, createInventoryCsvImportResponse.rows);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(problems, problemCount, maxRows, created, updated, usable, totalRows, listingsCreated, skippedOverLimit, capacity, dryRun);
+    return Objects.hash(problems, problemCount, maxRows, created, updated, usable, totalRows, listingsCreated, skippedOverLimit, capacity, dryRun, rows);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -381,6 +430,7 @@ public class CreateInventoryCsvImportResponse {
     sb.append("    skippedOverLimit: ").append(toIndentedString(skippedOverLimit)).append("\n");
     sb.append("    capacity: ").append(toIndentedString(capacity)).append("\n");
     sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
+    sb.append("    rows: ").append(toIndentedString(rows)).append("\n");
     sb.append("}");
     return sb.toString();
   }

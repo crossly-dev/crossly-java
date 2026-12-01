@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 <a name="createNetworkPool"></a>
 # **createNetworkPool**
-> CreateNetworkPoolResponse createNetworkPool()
+> CreateNetworkPoolResponse createNetworkPool().execute();
 
 Join the Crossly Network reciprocal engagement pool.
 
@@ -39,7 +39,8 @@ public class Example {
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     try {
-      CreateNetworkPoolResponse result = apiInstance.createNetworkPool();
+      CreateNetworkPoolResponse result = apiInstance.createNetworkPool()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NetworkApi#createNetworkPool");
@@ -81,7 +82,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteNetworkPool"></a>
 # **deleteNetworkPool**
-> OkResponse deleteNetworkPool()
+> OkResponse deleteNetworkPool().execute();
 
 Leave the Crossly Network pool.
 
@@ -106,7 +107,8 @@ public class Example {
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     try {
-      OkResponse result = apiInstance.deleteNetworkPool();
+      OkResponse result = apiInstance.deleteNetworkPool()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NetworkApi#deleteNetworkPool");
@@ -148,7 +150,7 @@ This endpoint does not need any parameter.
 
 <a name="getNetworkPool"></a>
 # **getNetworkPool**
-> GetNetworkPoolResponse getNetworkPool()
+> GetNetworkPoolResponse getNetworkPool().execute();
 
 The seller&#39;s Crossly Network pool membership row.
 
@@ -173,7 +175,8 @@ public class Example {
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     try {
-      GetNetworkPoolResponse result = apiInstance.getNetworkPool();
+      GetNetworkPoolResponse result = apiInstance.getNetworkPool()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NetworkApi#getNetworkPool");
@@ -215,7 +218,7 @@ This endpoint does not need any parameter.
 
 <a name="getNetworkPoolSize"></a>
 # **getNetworkPoolSize**
-> GetNetworkPoolSizeResponse getNetworkPoolSize()
+> GetNetworkPoolSizeResponse getNetworkPoolSize().execute();
 
 Total members in the Crossly Network pool.
 
@@ -240,7 +243,8 @@ public class Example {
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     try {
-      GetNetworkPoolSizeResponse result = apiInstance.getNetworkPoolSize();
+      GetNetworkPoolSizeResponse result = apiInstance.getNetworkPoolSize()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NetworkApi#getNetworkPoolSize");
@@ -282,7 +286,7 @@ This endpoint does not need any parameter.
 
 <a name="listNetworkPoolLog"></a>
 # **listNetworkPoolLog**
-> ListNetworkPoolLogResponse listNetworkPoolLog(limit)
+> ListNetworkPoolLogResponse listNetworkPoolLog().limit(limit).execute();
 
 Recent engagement history — both sent and received.
 
@@ -308,7 +312,9 @@ public class Example {
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     Integer limit = 100; // Integer | 
     try {
-      ListNetworkPoolLogResponse result = apiInstance.listNetworkPoolLog(limit);
+      ListNetworkPoolLogResponse result = apiInstance.listNetworkPoolLog()
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NetworkApi#listNetworkPoolLog");
@@ -353,7 +359,7 @@ Name | Type | Description  | Notes
 
 <a name="updateNetworkPool"></a>
 # **updateNetworkPool**
-> OkResponse updateNetworkPool()
+> OkResponse updateNetworkPool(updateNetworkPoolRequest).execute();
 
 Update per-action toggles + platforms on pool membership.
 
@@ -377,8 +383,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
+    UpdateNetworkPoolRequest updateNetworkPoolRequest = new UpdateNetworkPoolRequest(); // UpdateNetworkPoolRequest | 
     try {
-      OkResponse result = apiInstance.updateNetworkPool();
+      OkResponse result = apiInstance.updateNetworkPool(updateNetworkPoolRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NetworkApi#updateNetworkPool");
@@ -392,7 +400,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateNetworkPoolRequest** | **UpdateNetworkPoolRequest**|  |
 
 ### Return type
 
@@ -404,7 +415,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

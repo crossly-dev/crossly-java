@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -74,26 +74,7 @@ public class ScanApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for listScanCaptures
-     * @param status Filter to one status. (optional)
-     * @param limit  (optional, default to 25)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listScanCapturesCall(String status, Integer limit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listScanCapturesCall(String status, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -156,89 +137,136 @@ public class ScanApi {
 
     }
 
-    /**
-     * Your capture sessions and what they produced.
-     * One row per scan, newest first. &#x60;status&#x60; is capturing | uploaded | processing | ready | failed | rejected; &#x60;rejectReason&#x60; says why in the same words the seller was shown. A capture that reports &#x60;ready&#x60; with no mesh is normal — most items are textured onto a known shape rather than having geometry generated, which is cheaper and looks the same. When an item that WOULD have been generated was not, &#x60;generationSkipped&#x60; says why: out of monthly allowance, too few distinct angles, or you had already had a model built from this object.
-     * @param status Filter to one status. (optional)
-     * @param limit  (optional, default to 25)
-     * @return ListScanCapturesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListScanCapturesResponse listScanCaptures(String status, Integer limit) throws ApiException {
-        ApiResponse<ListScanCapturesResponse> localVarResp = listScanCapturesWithHttpInfo(status, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your capture sessions and what they produced.
-     * One row per scan, newest first. &#x60;status&#x60; is capturing | uploaded | processing | ready | failed | rejected; &#x60;rejectReason&#x60; says why in the same words the seller was shown. A capture that reports &#x60;ready&#x60; with no mesh is normal — most items are textured onto a known shape rather than having geometry generated, which is cheaper and looks the same. When an item that WOULD have been generated was not, &#x60;generationSkipped&#x60; says why: out of monthly allowance, too few distinct angles, or you had already had a model built from this object.
-     * @param status Filter to one status. (optional)
-     * @param limit  (optional, default to 25)
-     * @return ApiResponse&lt;ListScanCapturesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListScanCapturesResponse> listScanCapturesWithHttpInfo(String status, Integer limit) throws ApiException {
+    private ApiResponse<ListScanCapturesResponse> listScanCapturesWithHttpInfo(String status, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listScanCapturesValidateBeforeCall(status, limit, null);
         Type localVarReturnType = new TypeToken<ListScanCapturesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your capture sessions and what they produced. (asynchronously)
-     * One row per scan, newest first. &#x60;status&#x60; is capturing | uploaded | processing | ready | failed | rejected; &#x60;rejectReason&#x60; says why in the same words the seller was shown. A capture that reports &#x60;ready&#x60; with no mesh is normal — most items are textured onto a known shape rather than having geometry generated, which is cheaper and looks the same. When an item that WOULD have been generated was not, &#x60;generationSkipped&#x60; says why: out of monthly allowance, too few distinct angles, or you had already had a model built from this object.
-     * @param status Filter to one status. (optional)
-     * @param limit  (optional, default to 25)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listScanCapturesAsync(String status, Integer limit, final ApiCallback<ListScanCapturesResponse> _callback) throws ApiException {
+    private okhttp3.Call listScanCapturesAsync(String status, Integer limit, final ApiCallback<ListScanCapturesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listScanCapturesValidateBeforeCall(status, limit, _callback);
         Type localVarReturnType = new TypeToken<ListScanCapturesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistScanCapturesRequest {
+        private String status;
+        private Integer limit;
+
+        private APIlistScanCapturesRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status Filter to one status. (optional)
+         * @return APIlistScanCapturesRequest
+         */
+        public APIlistScanCapturesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistScanCapturesRequest
+         */
+        public APIlistScanCapturesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listScanCaptures
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listScanCapturesCall(status, limit, _callback);
+        }
+
+        /**
+         * Execute listScanCaptures request
+         * @return ListScanCapturesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListScanCapturesResponse execute() throws ApiException {
+            ApiResponse<ListScanCapturesResponse> localVarResp = listScanCapturesWithHttpInfo(status, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listScanCaptures request with HTTP info returned
+         * @return ApiResponse&lt;ListScanCapturesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListScanCapturesResponse> executeWithHttpInfo() throws ApiException {
+            return listScanCapturesWithHttpInfo(status, limit);
+        }
+
+        /**
+         * Execute listScanCaptures request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListScanCapturesResponse> _callback) throws ApiException {
+            return listScanCapturesAsync(status, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listScanModels
-     * @param variantIds Comma-separated catalogue variant ids, max 200. (optional)
-     * @param inventoryItemIds Comma-separated inventory item ids, max 200. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your capture sessions and what they produced.
+     * One row per scan, newest first. &#x60;status&#x60; is capturing | uploaded | processing | ready | failed | rejected; &#x60;rejectReason&#x60; says why in the same words the seller was shown. A capture that reports &#x60;ready&#x60; with no mesh is normal — most items are textured onto a known shape rather than having geometry generated, which is cheaper and looks the same. When an item that WOULD have been generated was not, &#x60;generationSkipped&#x60; says why: out of monthly allowance, too few distinct angles, or you had already had a model built from this object.
+     * @return APIlistScanCapturesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -251,7 +279,10 @@ public class ScanApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listScanModelsCall(String variantIds, String inventoryItemIds, final ApiCallback _callback) throws ApiException {
+    public APIlistScanCapturesRequest listScanCaptures() {
+        return new APIlistScanCapturesRequest();
+    }
+    private okhttp3.Call listScanModelsCall(String variantIds, String inventoryItemIds, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -314,63 +345,136 @@ public class ScanApi {
 
     }
 
-    /**
-     * Which items already have a 3D model.
-     * Ask by CATALOGUE variant (&#x60;variantIds&#x60;) or by your own inventory rows (&#x60;inventoryItemIds&#x60;), comma separated, up to 200 of each. At least one is required. Returns only the ones that have a model. The two are different KINDS of answer. A catalogue model belongs to the product and is shared: a hit means your listing gets it with nothing to capture, because somebody else already paid to generate it. An inventory model belongs to one of your rows, because an object with no catalogue identity — a lamp, a one-off — is not a product anyone else can claim. &#x60;longestEdgeMm&#x60; is present only when a capture MEASURED the item against something of known size; null means the mesh has correct proportions and no real-world scale.
-     * @param variantIds Comma-separated catalogue variant ids, max 200. (optional)
-     * @param inventoryItemIds Comma-separated inventory item ids, max 200. (optional)
-     * @return ListScanModelsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListScanModelsResponse listScanModels(String variantIds, String inventoryItemIds) throws ApiException {
-        ApiResponse<ListScanModelsResponse> localVarResp = listScanModelsWithHttpInfo(variantIds, inventoryItemIds);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Which items already have a 3D model.
-     * Ask by CATALOGUE variant (&#x60;variantIds&#x60;) or by your own inventory rows (&#x60;inventoryItemIds&#x60;), comma separated, up to 200 of each. At least one is required. Returns only the ones that have a model. The two are different KINDS of answer. A catalogue model belongs to the product and is shared: a hit means your listing gets it with nothing to capture, because somebody else already paid to generate it. An inventory model belongs to one of your rows, because an object with no catalogue identity — a lamp, a one-off — is not a product anyone else can claim. &#x60;longestEdgeMm&#x60; is present only when a capture MEASURED the item against something of known size; null means the mesh has correct proportions and no real-world scale.
-     * @param variantIds Comma-separated catalogue variant ids, max 200. (optional)
-     * @param inventoryItemIds Comma-separated inventory item ids, max 200. (optional)
-     * @return ApiResponse&lt;ListScanModelsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListScanModelsResponse> listScanModelsWithHttpInfo(String variantIds, String inventoryItemIds) throws ApiException {
+    private ApiResponse<ListScanModelsResponse> listScanModelsWithHttpInfo(String variantIds, String inventoryItemIds) throws ApiException {
         okhttp3.Call localVarCall = listScanModelsValidateBeforeCall(variantIds, inventoryItemIds, null);
         Type localVarReturnType = new TypeToken<ListScanModelsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listScanModelsAsync(String variantIds, String inventoryItemIds, final ApiCallback<ListScanModelsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listScanModelsValidateBeforeCall(variantIds, inventoryItemIds, _callback);
+        Type localVarReturnType = new TypeToken<ListScanModelsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistScanModelsRequest {
+        private String variantIds;
+        private String inventoryItemIds;
+
+        private APIlistScanModelsRequest() {
+        }
+
+        /**
+         * Set variantIds
+         * @param variantIds Comma-separated catalogue variant ids, max 200. (optional)
+         * @return APIlistScanModelsRequest
+         */
+        public APIlistScanModelsRequest variantIds(String variantIds) {
+            this.variantIds = variantIds;
+            return this;
+        }
+
+        /**
+         * Set inventoryItemIds
+         * @param inventoryItemIds Comma-separated inventory item ids, max 200. (optional)
+         * @return APIlistScanModelsRequest
+         */
+        public APIlistScanModelsRequest inventoryItemIds(String inventoryItemIds) {
+            this.inventoryItemIds = inventoryItemIds;
+            return this;
+        }
+
+        /**
+         * Build call for listScanModels
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listScanModelsCall(variantIds, inventoryItemIds, _callback);
+        }
+
+        /**
+         * Execute listScanModels request
+         * @return ListScanModelsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListScanModelsResponse execute() throws ApiException {
+            ApiResponse<ListScanModelsResponse> localVarResp = listScanModelsWithHttpInfo(variantIds, inventoryItemIds);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listScanModels request with HTTP info returned
+         * @return ApiResponse&lt;ListScanModelsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListScanModelsResponse> executeWithHttpInfo() throws ApiException {
+            return listScanModelsWithHttpInfo(variantIds, inventoryItemIds);
+        }
+
+        /**
+         * Execute listScanModels request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListScanModelsResponse> _callback) throws ApiException {
+            return listScanModelsAsync(variantIds, inventoryItemIds, _callback);
+        }
+    }
+
     /**
-     * Which items already have a 3D model. (asynchronously)
+     * Which items already have a 3D model.
      * Ask by CATALOGUE variant (&#x60;variantIds&#x60;) or by your own inventory rows (&#x60;inventoryItemIds&#x60;), comma separated, up to 200 of each. At least one is required. Returns only the ones that have a model. The two are different KINDS of answer. A catalogue model belongs to the product and is shared: a hit means your listing gets it with nothing to capture, because somebody else already paid to generate it. An inventory model belongs to one of your rows, because an object with no catalogue identity — a lamp, a one-off — is not a product anyone else can claim. &#x60;longestEdgeMm&#x60; is present only when a capture MEASURED the item against something of known size; null means the mesh has correct proportions and no real-world scale.
-     * @param variantIds Comma-separated catalogue variant ids, max 200. (optional)
-     * @param inventoryItemIds Comma-separated inventory item ids, max 200. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistScanModelsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -383,11 +487,7 @@ public class ScanApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listScanModelsAsync(String variantIds, String inventoryItemIds, final ApiCallback<ListScanModelsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listScanModelsValidateBeforeCall(variantIds, inventoryItemIds, _callback);
-        Type localVarReturnType = new TypeToken<ListScanModelsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistScanModelsRequest listScanModels() {
+        return new APIlistScanModelsRequest();
     }
 }

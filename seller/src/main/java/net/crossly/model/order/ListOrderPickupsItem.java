@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListOrderPickupsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListOrderPickupsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -57,6 +57,10 @@ public class ListOrderPickupsItem {
   @SerializedName(SERIALIZED_NAME_CONFIRMATION)
   private String confirmation;
 
+  public static final String SERIALIZED_NAME_INSTRUCTIONS = "instructions";
+  @SerializedName(SERIALIZED_NAME_INSTRUCTIONS)
+  private String instructions;
+
   public static final String SERIALIZED_NAME_ORDER_IDS = "orderIds";
   @SerializedName(SERIALIZED_NAME_ORDER_IDS)
   private List<String> orderIds = new ArrayList<String>();
@@ -68,10 +72,6 @@ public class ListOrderPickupsItem {
   public static final String SERIALIZED_NAME_MAX_TIME = "maxTime";
   @SerializedName(SERIALIZED_NAME_MAX_TIME)
   private String maxTime;
-
-  public static final String SERIALIZED_NAME_INSTRUCTIONS = "instructions";
-  @SerializedName(SERIALIZED_NAME_INSTRUCTIONS)
-  private String instructions;
 
   public static final String SERIALIZED_NAME_SHIPPO_PICKUP_ID = "shippoPickupId";
   @SerializedName(SERIALIZED_NAME_SHIPPO_PICKUP_ID)
@@ -230,6 +230,29 @@ public class ListOrderPickupsItem {
   }
 
 
+  public ListOrderPickupsItem instructions(String instructions) {
+    
+    this.instructions = instructions;
+    return this;
+  }
+
+   /**
+   * Get instructions
+   * @return instructions
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getInstructions() {
+    return instructions;
+  }
+
+
+  public void setInstructions(String instructions) {
+    this.instructions = instructions;
+  }
+
+
   public ListOrderPickupsItem orderIds(List<String> orderIds) {
     
     this.orderIds = orderIds;
@@ -301,29 +324,6 @@ public class ListOrderPickupsItem {
 
   public void setMaxTime(String maxTime) {
     this.maxTime = maxTime;
-  }
-
-
-  public ListOrderPickupsItem instructions(String instructions) {
-    
-    this.instructions = instructions;
-    return this;
-  }
-
-   /**
-   * Get instructions
-   * @return instructions
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getInstructions() {
-    return instructions;
-  }
-
-
-  public void setInstructions(String instructions) {
-    this.instructions = instructions;
   }
 
 
@@ -434,10 +434,10 @@ public class ListOrderPickupsItem {
         Objects.equals(this.status, listOrderPickupsItem.status) &&
         Objects.equals(this.carrier, listOrderPickupsItem.carrier) &&
         Objects.equals(this.confirmation, listOrderPickupsItem.confirmation) &&
+        Objects.equals(this.instructions, listOrderPickupsItem.instructions) &&
         Objects.equals(this.orderIds, listOrderPickupsItem.orderIds) &&
         Objects.equals(this.minTime, listOrderPickupsItem.minTime) &&
         Objects.equals(this.maxTime, listOrderPickupsItem.maxTime) &&
-        Objects.equals(this.instructions, listOrderPickupsItem.instructions) &&
         Objects.equals(this.shippoPickupId, listOrderPickupsItem.shippoPickupId) &&
         Objects.equals(this.pickupDate, listOrderPickupsItem.pickupDate) &&
         Objects.equals(this.confirmedStart, listOrderPickupsItem.confirmedStart) &&
@@ -450,7 +450,7 @@ public class ListOrderPickupsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, status, carrier, confirmation, orderIds, minTime, maxTime, instructions, shippoPickupId, pickupDate, confirmedStart, confirmedEnd);
+    return Objects.hash(id, createdAt, userId, status, carrier, confirmation, instructions, orderIds, minTime, maxTime, shippoPickupId, pickupDate, confirmedStart, confirmedEnd);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -470,10 +470,10 @@ public class ListOrderPickupsItem {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    carrier: ").append(toIndentedString(carrier)).append("\n");
     sb.append("    confirmation: ").append(toIndentedString(confirmation)).append("\n");
+    sb.append("    instructions: ").append(toIndentedString(instructions)).append("\n");
     sb.append("    orderIds: ").append(toIndentedString(orderIds)).append("\n");
     sb.append("    minTime: ").append(toIndentedString(minTime)).append("\n");
     sb.append("    maxTime: ").append(toIndentedString(maxTime)).append("\n");
-    sb.append("    instructions: ").append(toIndentedString(instructions)).append("\n");
     sb.append("    shippoPickupId: ").append(toIndentedString(shippoPickupId)).append("\n");
     sb.append("    pickupDate: ").append(toIndentedString(pickupDate)).append("\n");
     sb.append("    confirmedStart: ").append(toIndentedString(confirmedStart)).append("\n");

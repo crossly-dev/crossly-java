@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="getWorldExperienceAd"></a>
 # **getWorldExperienceAd**
-> GetWorldExperienceAdResponse getWorldExperienceAd(experienceId)
+> GetWorldExperienceAdResponse getWorldExperienceAd(experienceId).slots(slots).execute();
 
 The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
 
@@ -37,8 +37,11 @@ public class Example {
 
     WorldsAdsApi apiInstance = new WorldsAdsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    BigDecimal slots = new BigDecimal(78); // BigDecimal | 
     try {
-      GetWorldExperienceAdResponse result = apiInstance.getWorldExperienceAd(experienceId);
+      GetWorldExperienceAdResponse result = apiInstance.getWorldExperienceAd(experienceId)
+            .slots(slots)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsAdsApi#getWorldExperienceAd");
@@ -56,6 +59,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **slots** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -83,7 +87,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceAdReport"></a>
 # **getWorldExperienceAdReport**
-> GetWorldExperienceAdReportResponse getWorldExperienceAdReport(experienceId)
+> GetWorldExperienceAdReportResponse getWorldExperienceAdReport(experienceId).days(days).execute();
 
 In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
 
@@ -108,8 +112,11 @@ public class Example {
 
     WorldsAdsApi apiInstance = new WorldsAdsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    BigDecimal days = new BigDecimal(78); // BigDecimal | 
     try {
-      GetWorldExperienceAdReportResponse result = apiInstance.getWorldExperienceAdReport(experienceId);
+      GetWorldExperienceAdReportResponse result = apiInstance.getWorldExperienceAdReport(experienceId)
+            .days(days)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsAdsApi#getWorldExperienceAdReport");
@@ -127,6 +134,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **days** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -154,7 +162,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceAdSetting"></a>
 # **getWorldExperienceAdSetting**
-> GetWorldExperienceAdSettingResponse getWorldExperienceAdSetting(experienceId)
+> GetWorldExperienceAdSettingResponse getWorldExperienceAdSetting(experienceId).execute();
 
 Whether this game shows in-game ads (opt-in, default off) and the creator&#39;s share of Crossly&#39;s ad revenue in force.
 
@@ -180,7 +188,8 @@ public class Example {
     WorldsAdsApi apiInstance = new WorldsAdsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceAdSettingResponse result = apiInstance.getWorldExperienceAdSetting(experienceId);
+      GetWorldExperienceAdSettingResponse result = apiInstance.getWorldExperienceAdSetting(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsAdsApi#getWorldExperienceAdSetting");
@@ -225,7 +234,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceAdSetting"></a>
 # **updateWorldExperienceAdSetting**
-> GetWorldExperienceAdSettingResponse updateWorldExperienceAdSetting(experienceId)
+> GetWorldExperienceAdSettingResponse updateWorldExperienceAdSetting(experienceId).enabledRequest(enabledRequest).execute();
 
 Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
 
@@ -250,8 +259,11 @@ public class Example {
 
     WorldsAdsApi apiInstance = new WorldsAdsApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    EnabledRequest enabledRequest = new EnabledRequest(); // EnabledRequest | 
     try {
-      GetWorldExperienceAdSettingResponse result = apiInstance.updateWorldExperienceAdSetting(experienceId);
+      GetWorldExperienceAdSettingResponse result = apiInstance.updateWorldExperienceAdSetting(experienceId)
+            .enabledRequest(enabledRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsAdsApi#updateWorldExperienceAdSetting");
@@ -269,6 +281,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **enabledRequest** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -280,7 +293,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

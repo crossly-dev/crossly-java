@@ -73,7 +73,7 @@ Method | HTTP request | Description
 
 <a name="createCbxAccrual"></a>
 # **createCbxAccrual**
-> CreateCbxAccrualResponse createCbxAccrual()
+> CreateCbxAccrualResponse createCbxAccrual(createCbxAccrualRequest).execute();
 
 Record cashback a user earned, in cents.
 
@@ -99,8 +99,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxAccrualRequest createCbxAccrualRequest = new CreateCbxAccrualRequest(); // CreateCbxAccrualRequest | 
     try {
-      CreateCbxAccrualResponse result = apiInstance.createCbxAccrual();
+      CreateCbxAccrualResponse result = apiInstance.createCbxAccrual(createCbxAccrualRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxAccrual");
@@ -114,7 +116,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualRequest** | **CreateCbxAccrualRequest**|  |
 
 ### Return type
 
@@ -126,7 +131,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -142,7 +147,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxAccrualPurchase"></a>
 # **createCbxAccrualPurchase**
-> CreateCbxAccrualPurchaseResponse createCbxAccrualPurchase()
+> CreateCbxAccrualPurchaseResponse createCbxAccrualPurchase(createCbxAccrualPurchaseRequest).execute();
 
 Accrue cashback for an order at the resolved rate.
 
@@ -168,8 +173,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest = new CreateCbxAccrualPurchaseRequest(); // CreateCbxAccrualPurchaseRequest | 
     try {
-      CreateCbxAccrualPurchaseResponse result = apiInstance.createCbxAccrualPurchase();
+      CreateCbxAccrualPurchaseResponse result = apiInstance.createCbxAccrualPurchase(createCbxAccrualPurchaseRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxAccrualPurchase");
@@ -183,7 +190,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualPurchaseRequest** | **CreateCbxAccrualPurchaseRequest**|  |
 
 ### Return type
 
@@ -195,7 +205,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -211,7 +221,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxAccrualReverse"></a>
 # **createCbxAccrualReverse**
-> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId)
+> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId, reasonRequest).execute();
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -238,8 +248,10 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     String accrualId = "accrualId_example"; // String | 
+    ReasonRequest reasonRequest = new ReasonRequest(); // ReasonRequest | 
     try {
-      CreateCbxSpendReverseResponse result = apiInstance.createCbxAccrualReverse(accrualId);
+      CreateCbxSpendReverseResponse result = apiInstance.createCbxAccrualReverse(accrualId, reasonRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxAccrualReverse");
@@ -257,6 +269,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrualId** | **String**|  |
+ **reasonRequest** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -268,7 +281,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -284,7 +297,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxAdCreditPurchase"></a>
 # **createCbxAdCreditPurchase**
-> CreateCbxAdCreditPurchaseResponse createCbxAdCreditPurchase()
+> CreateCbxAdCreditPurchaseResponse createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest).execute();
 
 Claim ad credit against a CBX transfer you sent.
 
@@ -310,8 +323,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest = new CreateCbxAdCreditPurchaseRequest(); // CreateCbxAdCreditPurchaseRequest | 
     try {
-      CreateCbxAdCreditPurchaseResponse result = apiInstance.createCbxAdCreditPurchase();
+      CreateCbxAdCreditPurchaseResponse result = apiInstance.createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxAdCreditPurchase");
@@ -325,7 +340,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditPurchaseRequest** | **CreateCbxAdCreditPurchaseRequest**|  |
 
 ### Return type
 
@@ -337,7 +355,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -353,7 +371,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxAdCreditQuote"></a>
 # **createCbxAdCreditQuote**
-> CreateCbxAdCreditQuoteResponse createCbxAdCreditQuote()
+> CreateCbxAdCreditQuoteResponse createCbxAdCreditQuote(createCbxSubjectStakeRequest).execute();
 
 What a given number of tokens buys in ad credit.
 
@@ -379,8 +397,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest = new CreateCbxSubjectStakeRequest(); // CreateCbxSubjectStakeRequest | 
     try {
-      CreateCbxAdCreditQuoteResponse result = apiInstance.createCbxAdCreditQuote();
+      CreateCbxAdCreditQuoteResponse result = apiInstance.createCbxAdCreditQuote(createCbxSubjectStakeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxAdCreditQuote");
@@ -394,7 +414,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -406,7 +429,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -422,7 +445,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxAdCreditSpend"></a>
 # **createCbxAdCreditSpend**
-> CreateCbxAdCreditSpendResponse createCbxAdCreditSpend()
+> CreateCbxAdCreditSpendResponse createCbxAdCreditSpend(createCbxAdCreditSpendRequest).execute();
 
 Consume credit for a billing period.
 
@@ -448,8 +471,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest = new CreateCbxAdCreditSpendRequest(); // CreateCbxAdCreditSpendRequest | 
     try {
-      CreateCbxAdCreditSpendResponse result = apiInstance.createCbxAdCreditSpend();
+      CreateCbxAdCreditSpendResponse result = apiInstance.createCbxAdCreditSpend(createCbxAdCreditSpendRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxAdCreditSpend");
@@ -463,7 +488,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditSpendRequest** | **CreateCbxAdCreditSpendRequest**|  |
 
 ### Return type
 
@@ -475,7 +503,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -491,7 +519,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxBoost"></a>
 # **createCbxBoost**
-> CreateCbxBoostResponse createCbxBoost()
+> CreateCbxBoostResponse createCbxBoost(createCbxBoostRequest).execute();
 
 Fund elevated cashback on matching items.
 
@@ -517,8 +545,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxBoostRequest createCbxBoostRequest = new CreateCbxBoostRequest(); // CreateCbxBoostRequest | 
     try {
-      CreateCbxBoostResponse result = apiInstance.createCbxBoost();
+      CreateCbxBoostResponse result = apiInstance.createCbxBoost(createCbxBoostRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxBoost");
@@ -532,7 +562,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxBoostRequest** | **CreateCbxBoostRequest**|  |
 
 ### Return type
 
@@ -544,7 +577,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -560,7 +593,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxBoostPause"></a>
 # **createCbxBoostPause**
-> CreateCbxBoostPauseResponse createCbxBoostPause(boostId)
+> CreateCbxBoostPauseResponse createCbxBoostPause(boostId).execute();
 
 Stop a boost from matching further orders.
 
@@ -588,7 +621,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String boostId = "boostId_example"; // String | 
     try {
-      CreateCbxBoostPauseResponse result = apiInstance.createCbxBoostPause(boostId);
+      CreateCbxBoostPauseResponse result = apiInstance.createCbxBoostPause(boostId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxBoostPause");
@@ -633,7 +667,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxCampaign"></a>
 # **createCbxCampaign**
-> CreateCbxCampaignResponse createCbxCampaign()
+> CreateCbxCampaignResponse createCbxCampaign(createCbxCampaignRequest).execute();
 
 Create a campaign in draft.
 
@@ -659,8 +693,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxCampaignRequest createCbxCampaignRequest = new CreateCbxCampaignRequest(); // CreateCbxCampaignRequest | 
     try {
-      CreateCbxCampaignResponse result = apiInstance.createCbxCampaign();
+      CreateCbxCampaignResponse result = apiInstance.createCbxCampaign(createCbxCampaignRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCampaign");
@@ -674,7 +710,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCampaignRequest** | **CreateCbxCampaignRequest**|  |
 
 ### Return type
 
@@ -686,7 +725,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -702,7 +741,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxCampaignApprove"></a>
 # **createCbxCampaignApprove**
-> CreateWorldSpaceJoinResponse createCbxCampaignApprove(campaignId)
+> CreateWorldSpaceJoinResponse createCbxCampaignApprove(campaignId).execute();
 
 Approve the previewed recipient list.
 
@@ -728,7 +767,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String campaignId = "campaignId_example"; // String | 
     try {
-      CreateWorldSpaceJoinResponse result = apiInstance.createCbxCampaignApprove(campaignId);
+      CreateWorldSpaceJoinResponse result = apiInstance.createCbxCampaignApprove(campaignId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCampaignApprove");
@@ -773,7 +813,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxCampaignExecuteByCampaignId"></a>
 # **createCbxCampaignExecuteByCampaignId**
-> CreateCbxCampaignExecuteByCampaignIdResponse createCbxCampaignExecuteByCampaignId(campaignId)
+> CreateCbxCampaignExecuteByCampaignIdResponse createCbxCampaignExecuteByCampaignId(campaignId, createCbxCampaignExecuteByCampaignIdRequest).execute();
 
 Pay an approved campaign.
 
@@ -800,8 +840,10 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     String campaignId = "campaignId_example"; // String | 
+    CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest = new CreateCbxCampaignExecuteByCampaignIdRequest(); // CreateCbxCampaignExecuteByCampaignIdRequest | 
     try {
-      CreateCbxCampaignExecuteByCampaignIdResponse result = apiInstance.createCbxCampaignExecuteByCampaignId(campaignId);
+      CreateCbxCampaignExecuteByCampaignIdResponse result = apiInstance.createCbxCampaignExecuteByCampaignId(campaignId, createCbxCampaignExecuteByCampaignIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCampaignExecuteByCampaignId");
@@ -819,6 +861,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **campaignId** | **String**|  |
+ **createCbxCampaignExecuteByCampaignIdRequest** | **CreateCbxCampaignExecuteByCampaignIdRequest**|  |
 
 ### Return type
 
@@ -830,7 +873,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -846,7 +889,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxCampaignPreview"></a>
 # **createCbxCampaignPreview**
-> CreateCbxCampaignPreviewResponse createCbxCampaignPreview(campaignId)
+> CreateCbxCampaignPreviewResponse createCbxCampaignPreview(campaignId).execute();
 
 Compute the recipient list without paying it.
 
@@ -874,7 +917,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String campaignId = "campaignId_example"; // String | 
     try {
-      CreateCbxCampaignPreviewResponse result = apiInstance.createCbxCampaignPreview(campaignId);
+      CreateCbxCampaignPreviewResponse result = apiInstance.createCbxCampaignPreview(campaignId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCampaignPreview");
@@ -919,7 +963,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxClaim"></a>
 # **createCbxClaim**
-> CreateCbxClaimResponse createCbxClaim()
+> CreateCbxClaimResponse createCbxClaim(createCbxClaimRequest).execute();
 
 Reserve a claim. Debits the balance and queues the transfer.
 
@@ -945,8 +989,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxClaimRequest createCbxClaimRequest = new CreateCbxClaimRequest(); // CreateCbxClaimRequest | 
     try {
-      CreateCbxClaimResponse result = apiInstance.createCbxClaim();
+      CreateCbxClaimResponse result = apiInstance.createCbxClaim(createCbxClaimRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxClaim");
@@ -960,7 +1006,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimRequest** | **CreateCbxClaimRequest**|  |
 
 ### Return type
 
@@ -972,7 +1021,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -988,7 +1037,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxClaimQuote"></a>
 # **createCbxClaimQuote**
-> CreateCbxClaimQuoteResponse createCbxClaimQuote()
+> CreateCbxClaimQuoteResponse createCbxClaimQuote(createCbxClaimQuoteRequest).execute();
 
 What a claim would cost, without committing to it.
 
@@ -1014,8 +1063,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest = new CreateCbxClaimQuoteRequest(); // CreateCbxClaimQuoteRequest | 
     try {
-      CreateCbxClaimQuoteResponse result = apiInstance.createCbxClaimQuote();
+      CreateCbxClaimQuoteResponse result = apiInstance.createCbxClaimQuote(createCbxClaimQuoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxClaimQuote");
@@ -1029,7 +1080,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimQuoteRequest** | **CreateCbxClaimQuoteRequest**|  |
 
 ### Return type
 
@@ -1041,7 +1095,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1057,7 +1111,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxClaimSend"></a>
 # **createCbxClaimSend**
-> CreateCbxClaimSendResponse createCbxClaimSend(claimId)
+> CreateCbxClaimSendResponse createCbxClaimSend(claimId).execute();
 
 Send a reserved claim on chain.
 
@@ -1085,7 +1139,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String claimId = "claimId_example"; // String | 
     try {
-      CreateCbxClaimSendResponse result = apiInstance.createCbxClaimSend(claimId);
+      CreateCbxClaimSendResponse result = apiInstance.createCbxClaimSend(claimId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxClaimSend");
@@ -1130,7 +1185,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxCreditDraw"></a>
 # **createCbxCreditDraw**
-> CreateCbxCreditDrawResponse createCbxCreditDraw()
+> CreateCbxCreditDrawResponse createCbxCreditDraw(createCbxCreditDrawRequest).execute();
 
 Draw against a line, receiving grant credit.
 
@@ -1156,8 +1211,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxCreditDrawRequest createCbxCreditDrawRequest = new CreateCbxCreditDrawRequest(); // CreateCbxCreditDrawRequest | 
     try {
-      CreateCbxCreditDrawResponse result = apiInstance.createCbxCreditDraw();
+      CreateCbxCreditDrawResponse result = apiInstance.createCbxCreditDraw(createCbxCreditDrawRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCreditDraw");
@@ -1171,7 +1228,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditDrawRequest** | **CreateCbxCreditDrawRequest**|  |
 
 ### Return type
 
@@ -1183,7 +1243,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1199,7 +1259,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxCreditFreeze"></a>
 # **createCbxCreditFreeze**
-> CreateCbxCreditFreezeResponse createCbxCreditFreeze()
+> CreateCbxCreditFreezeResponse createCbxCreditFreeze(createCbxCreditFreezeRequest).execute();
 
 Stop new draws. Leaves the drawn balance on its terms.
 
@@ -1225,8 +1285,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest = new CreateCbxCreditFreezeRequest(); // CreateCbxCreditFreezeRequest | 
     try {
-      CreateCbxCreditFreezeResponse result = apiInstance.createCbxCreditFreeze();
+      CreateCbxCreditFreezeResponse result = apiInstance.createCbxCreditFreeze(createCbxCreditFreezeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCreditFreeze");
@@ -1240,7 +1302,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditFreezeRequest** | **CreateCbxCreditFreezeRequest**|  |
 
 ### Return type
 
@@ -1252,7 +1317,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1268,7 +1333,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxCreditRefresh"></a>
 # **createCbxCreditRefresh**
-> CreateCbxCreditRefreshResponse createCbxCreditRefresh()
+> CreateCbxCreditRefreshResponse createCbxCreditRefresh().execute();
 
 Recompute a limit from trading history and stake.
 
@@ -1295,7 +1360,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      CreateCbxCreditRefreshResponse result = apiInstance.createCbxCreditRefresh();
+      CreateCbxCreditRefreshResponse result = apiInstance.createCbxCreditRefresh()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCreditRefresh");
@@ -1337,7 +1403,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxCreditRepay"></a>
 # **createCbxCreditRepay**
-> CreateCbxCreditRepayResponse createCbxCreditRepay()
+> CreateCbxCreditRepayResponse createCbxCreditRepay(createCbxCreditRepayRequest).execute();
 
 Apply a repayment to a line.
 
@@ -1363,8 +1429,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxCreditRepayRequest createCbxCreditRepayRequest = new CreateCbxCreditRepayRequest(); // CreateCbxCreditRepayRequest | 
     try {
-      CreateCbxCreditRepayResponse result = apiInstance.createCbxCreditRepay();
+      CreateCbxCreditRepayResponse result = apiInstance.createCbxCreditRepay(createCbxCreditRepayRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxCreditRepay");
@@ -1378,7 +1446,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditRepayRequest** | **CreateCbxCreditRepayRequest**|  |
 
 ### Return type
 
@@ -1390,7 +1461,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1406,7 +1477,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxDisbursementRule"></a>
 # **createCbxDisbursementRule**
-> CreateCbxDisbursementRuleResponse createCbxDisbursementRule()
+> CreateCbxDisbursementRuleResponse createCbxDisbursementRule(createCbxDisbursementRuleRequest).execute();
 
 Fire a distribution when the events pool crosses a threshold.
 
@@ -1432,8 +1503,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest = new CreateCbxDisbursementRuleRequest(); // CreateCbxDisbursementRuleRequest | 
     try {
-      CreateCbxDisbursementRuleResponse result = apiInstance.createCbxDisbursementRule();
+      CreateCbxDisbursementRuleResponse result = apiInstance.createCbxDisbursementRule(createCbxDisbursementRuleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxDisbursementRule");
@@ -1447,7 +1520,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxDisbursementRuleRequest** | **CreateCbxDisbursementRuleRequest**|  |
 
 ### Return type
 
@@ -1459,7 +1535,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1475,7 +1551,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxDisbursementRuleActive"></a>
 # **createCbxDisbursementRuleActive**
-> CreateCbxDisbursementRuleResponse createCbxDisbursementRuleActive(ruleId)
+> CreateCbxDisbursementRuleResponse createCbxDisbursementRuleActive(ruleId).execute();
 
 Enable or disable a rule.
 
@@ -1501,7 +1577,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String ruleId = "ruleId_example"; // String | 
     try {
-      CreateCbxDisbursementRuleResponse result = apiInstance.createCbxDisbursementRuleActive(ruleId);
+      CreateCbxDisbursementRuleResponse result = apiInstance.createCbxDisbursementRuleActive(ruleId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxDisbursementRuleActive");
@@ -1546,7 +1623,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxDisbursementRuleCheck"></a>
 # **createCbxDisbursementRuleCheck**
-> CreateCbxDisbursementRuleCheckResponse createCbxDisbursementRuleCheck(ruleId)
+> CreateCbxDisbursementRuleCheckResponse createCbxDisbursementRuleCheck(ruleId).execute();
 
 Evaluate a rule now. Fires it if every gate passes.
 
@@ -1574,7 +1651,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String ruleId = "ruleId_example"; // String | 
     try {
-      CreateCbxDisbursementRuleCheckResponse result = apiInstance.createCbxDisbursementRuleCheck(ruleId);
+      CreateCbxDisbursementRuleCheckResponse result = apiInstance.createCbxDisbursementRuleCheck(ruleId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxDisbursementRuleCheck");
@@ -1619,7 +1697,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxEarnTier"></a>
 # **createCbxEarnTier**
-> CreateCbxEarnTierResponse createCbxEarnTier()
+> CreateCbxEarnTierResponse createCbxEarnTier(createCbxEarnTierRequest).execute();
 
 Define an earn term.
 
@@ -1645,8 +1723,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxEarnTierRequest createCbxEarnTierRequest = new CreateCbxEarnTierRequest(); // CreateCbxEarnTierRequest | 
     try {
-      CreateCbxEarnTierResponse result = apiInstance.createCbxEarnTier();
+      CreateCbxEarnTierResponse result = apiInstance.createCbxEarnTier(createCbxEarnTierRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxEarnTier");
@@ -1660,7 +1740,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxEarnTierRequest** | **CreateCbxEarnTierRequest**|  |
 
 ### Return type
 
@@ -1672,7 +1755,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1688,7 +1771,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxRateQuote"></a>
 # **createCbxRateQuote**
-> CreateCbxRateQuoteResponse createCbxRateQuote()
+> CreateCbxRateQuoteResponse createCbxRateQuote(createCbxRateQuoteRequest).execute();
 
 What would this order earn, and why.
 
@@ -1714,8 +1797,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxRateQuoteRequest createCbxRateQuoteRequest = new CreateCbxRateQuoteRequest(); // CreateCbxRateQuoteRequest | 
     try {
-      CreateCbxRateQuoteResponse result = apiInstance.createCbxRateQuote();
+      CreateCbxRateQuoteResponse result = apiInstance.createCbxRateQuote(createCbxRateQuoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxRateQuote");
@@ -1729,7 +1814,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRateQuoteRequest** | **CreateCbxRateQuoteRequest**|  |
 
 ### Return type
 
@@ -1741,7 +1829,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1757,7 +1845,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxRedemption"></a>
 # **createCbxRedemption**
-> CreateCbxRedemptionResponse createCbxRedemption()
+> CreateCbxRedemptionResponse createCbxRedemption(createCbxRedemptionRequest).execute();
 
 Pay for a service in CBX.
 
@@ -1783,8 +1871,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxRedemptionRequest createCbxRedemptionRequest = new CreateCbxRedemptionRequest(); // CreateCbxRedemptionRequest | 
     try {
-      CreateCbxRedemptionResponse result = apiInstance.createCbxRedemption();
+      CreateCbxRedemptionResponse result = apiInstance.createCbxRedemption(createCbxRedemptionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxRedemption");
@@ -1798,7 +1888,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionRequest** | **CreateCbxRedemptionRequest**|  |
 
 ### Return type
 
@@ -1810,7 +1903,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1826,7 +1919,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxRedemptionQuote"></a>
 # **createCbxRedemptionQuote**
-> CreateCbxRedemptionQuoteResponse createCbxRedemptionQuote()
+> CreateCbxRedemptionQuoteResponse createCbxRedemptionQuote(createCbxRedemptionQuoteRequest).execute();
 
 What a service costs in tokens right now.
 
@@ -1852,8 +1945,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest = new CreateCbxRedemptionQuoteRequest(); // CreateCbxRedemptionQuoteRequest | 
     try {
-      CreateCbxRedemptionQuoteResponse result = apiInstance.createCbxRedemptionQuote();
+      CreateCbxRedemptionQuoteResponse result = apiInstance.createCbxRedemptionQuote(createCbxRedemptionQuoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxRedemptionQuote");
@@ -1867,7 +1962,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionQuoteRequest** | **CreateCbxRedemptionQuoteRequest**|  |
 
 ### Return type
 
@@ -1879,7 +1977,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1895,7 +1993,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxReserve"></a>
 # **createCbxReserve**
-> CreateCbxReserveResponse createCbxReserve()
+> CreateCbxReserveResponse createCbxReserve(createCbxReserveRequest).execute();
 
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
 
@@ -1919,8 +2017,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxReserveRequest createCbxReserveRequest = new CreateCbxReserveRequest(); // CreateCbxReserveRequest | 
     try {
-      CreateCbxReserveResponse result = apiInstance.createCbxReserve();
+      CreateCbxReserveResponse result = apiInstance.createCbxReserve(createCbxReserveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxReserve");
@@ -1934,7 +2034,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxReserveRequest** | **CreateCbxReserveRequest**|  |
 
 ### Return type
 
@@ -1946,7 +2049,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1962,7 +2065,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxRevenueSweep"></a>
 # **createCbxRevenueSweep**
-> CreateCbxRevenueSweepResponse createCbxRevenueSweep()
+> CreateCbxRevenueSweepResponse createCbxRevenueSweep().createCbxRevenueSweepRequest(createCbxRevenueSweepRequest).execute();
 
 Move accrued revenue from the reserve to your revenue wallet.
 
@@ -1988,8 +2091,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest = new CreateCbxRevenueSweepRequest(); // CreateCbxRevenueSweepRequest | 
     try {
-      CreateCbxRevenueSweepResponse result = apiInstance.createCbxRevenueSweep();
+      CreateCbxRevenueSweepResponse result = apiInstance.createCbxRevenueSweep()
+            .createCbxRevenueSweepRequest(createCbxRevenueSweepRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxRevenueSweep");
@@ -2003,7 +2109,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRevenueSweepRequest** | **CreateCbxRevenueSweepRequest**|  | [optional]
 
 ### Return type
 
@@ -2015,7 +2124,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2031,7 +2140,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxSpend"></a>
 # **createCbxSpend**
-> CreateCbxSpendResponse createCbxSpend()
+> CreateCbxSpendResponse createCbxSpend(createCbxSpendRequest).execute();
 
 Redeem a user&#39;s CBX against an order.
 
@@ -2057,8 +2166,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxSpendRequest createCbxSpendRequest = new CreateCbxSpendRequest(); // CreateCbxSpendRequest | 
     try {
-      CreateCbxSpendResponse result = apiInstance.createCbxSpend();
+      CreateCbxSpendResponse result = apiInstance.createCbxSpend(createCbxSpendRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxSpend");
@@ -2072,7 +2183,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSpendRequest** | **CreateCbxSpendRequest**|  |
 
 ### Return type
 
@@ -2084,7 +2198,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2100,7 +2214,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxSpendReverse"></a>
 # **createCbxSpendReverse**
-> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId)
+> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId, reasonRequest).execute();
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -2127,8 +2241,10 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     String externalId = "externalId_example"; // String | 
+    ReasonRequest reasonRequest = new ReasonRequest(); // ReasonRequest | 
     try {
-      CreateCbxSpendReverseResponse result = apiInstance.createCbxSpendReverse(externalId);
+      CreateCbxSpendReverseResponse result = apiInstance.createCbxSpendReverse(externalId, reasonRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxSpendReverse");
@@ -2146,6 +2262,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **externalId** | **String**|  |
+ **reasonRequest** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -2157,7 +2274,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2173,7 +2290,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxStakeTier"></a>
 # **createCbxStakeTier**
-> CreateCbxStakeTierResponse createCbxStakeTier()
+> CreateCbxStakeTierResponse createCbxStakeTier(createCbxStakeTierRequest).execute();
 
 Define a staking tier.
 
@@ -2199,8 +2316,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxStakeTierRequest createCbxStakeTierRequest = new CreateCbxStakeTierRequest(); // CreateCbxStakeTierRequest | 
     try {
-      CreateCbxStakeTierResponse result = apiInstance.createCbxStakeTier();
+      CreateCbxStakeTierResponse result = apiInstance.createCbxStakeTier(createCbxStakeTierRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxStakeTier");
@@ -2214,7 +2333,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxStakeTierRequest** | **CreateCbxStakeTierRequest**|  |
 
 ### Return type
 
@@ -2226,7 +2348,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2242,7 +2364,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxSubject"></a>
 # **createCbxSubject**
-> CreateCbxSubjectResponse createCbxSubject()
+> CreateCbxSubjectResponse createCbxSubject(createCbxSubjectRequest).execute();
 
 Map one of your user ids to a CBX subject.
 
@@ -2268,8 +2390,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxSubjectRequest createCbxSubjectRequest = new CreateCbxSubjectRequest(); // CreateCbxSubjectRequest | 
     try {
-      CreateCbxSubjectResponse result = apiInstance.createCbxSubject();
+      CreateCbxSubjectResponse result = apiInstance.createCbxSubject(createCbxSubjectRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxSubject");
@@ -2283,7 +2407,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectRequest** | **CreateCbxSubjectRequest**|  |
 
 ### Return type
 
@@ -2295,7 +2422,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2311,7 +2438,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxSubjectGrant"></a>
 # **createCbxSubjectGrant**
-> CreateCbxSubjectGrantResponse createCbxSubjectGrant(subjectId)
+> CreateCbxSubjectGrantResponse createCbxSubjectGrant(subjectId, createCbxSubjectGrantRequest).execute();
 
 Issue grant credit — in-platform, non-withdrawable.
 
@@ -2338,8 +2465,10 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
+    CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest = new CreateCbxSubjectGrantRequest(); // CreateCbxSubjectGrantRequest | 
     try {
-      CreateCbxSubjectGrantResponse result = apiInstance.createCbxSubjectGrant(subjectId);
+      CreateCbxSubjectGrantResponse result = apiInstance.createCbxSubjectGrant(subjectId, createCbxSubjectGrantRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxSubjectGrant");
@@ -2357,6 +2486,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String**|  |
+ **createCbxSubjectGrantRequest** | **CreateCbxSubjectGrantRequest**|  |
 
 ### Return type
 
@@ -2368,7 +2498,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2384,7 +2514,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxSubjectSpendPlan"></a>
 # **createCbxSubjectSpendPlan**
-> CreateCbxSubjectSpendPlanResponse createCbxSubjectSpendPlan(subjectId)
+> CreateCbxSubjectSpendPlanResponse createCbxSubjectSpendPlan(subjectId, createCbxSubjectSpendPlanRequest).execute();
 
 Which balances would pay for a spend, and in what order.
 
@@ -2411,8 +2541,10 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
+    CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest = new CreateCbxSubjectSpendPlanRequest(); // CreateCbxSubjectSpendPlanRequest | 
     try {
-      CreateCbxSubjectSpendPlanResponse result = apiInstance.createCbxSubjectSpendPlan(subjectId);
+      CreateCbxSubjectSpendPlanResponse result = apiInstance.createCbxSubjectSpendPlan(subjectId, createCbxSubjectSpendPlanRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxSubjectSpendPlan");
@@ -2430,6 +2562,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String**|  |
+ **createCbxSubjectSpendPlanRequest** | **CreateCbxSubjectSpendPlanRequest**|  |
 
 ### Return type
 
@@ -2441,7 +2574,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2457,7 +2590,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxSubjectStake"></a>
 # **createCbxSubjectStake**
-> CreateCbxSubjectStakeResponse createCbxSubjectStake(subjectId)
+> CreateCbxSubjectStakeResponse createCbxSubjectStake(subjectId, createCbxSubjectStakeRequest).execute();
 
 Lock a subject&#39;s tokens for a tier.
 
@@ -2484,8 +2617,10 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
+    CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest = new CreateCbxSubjectStakeRequest(); // CreateCbxSubjectStakeRequest | 
     try {
-      CreateCbxSubjectStakeResponse result = apiInstance.createCbxSubjectStake(subjectId);
+      CreateCbxSubjectStakeResponse result = apiInstance.createCbxSubjectStake(subjectId, createCbxSubjectStakeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxSubjectStake");
@@ -2503,6 +2638,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **String**|  |
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -2514,7 +2650,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2530,7 +2666,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxSubjectStakeUnstake"></a>
 # **createCbxSubjectStakeUnstake**
-> CreateCbxSubjectStakeUnstakeResponse createCbxSubjectStakeUnstake(subjectId)
+> CreateCbxSubjectStakeUnstakeResponse createCbxSubjectStakeUnstake(subjectId).execute();
 
 Start the cooldown. Tokens unlock when it elapses.
 
@@ -2558,7 +2694,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
     try {
-      CreateCbxSubjectStakeUnstakeResponse result = apiInstance.createCbxSubjectStakeUnstake(subjectId);
+      CreateCbxSubjectStakeUnstakeResponse result = apiInstance.createCbxSubjectStakeUnstake(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxSubjectStakeUnstake");
@@ -2603,7 +2740,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxWalletChallenge"></a>
 # **createCbxWalletChallenge**
-> CreateCbxWalletChallengeResponse createCbxWalletChallenge()
+> CreateCbxWalletChallengeResponse createCbxWalletChallenge(createCbxWalletChallengeRequest).execute();
 
 Start wallet verification. Returns a message for the user to sign.
 
@@ -2629,8 +2766,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest = new CreateCbxWalletChallengeRequest(); // CreateCbxWalletChallengeRequest | 
     try {
-      CreateCbxWalletChallengeResponse result = apiInstance.createCbxWalletChallenge();
+      CreateCbxWalletChallengeResponse result = apiInstance.createCbxWalletChallenge(createCbxWalletChallengeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxWalletChallenge");
@@ -2644,7 +2783,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletChallengeRequest** | **CreateCbxWalletChallengeRequest**|  |
 
 ### Return type
 
@@ -2656,7 +2798,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2672,7 +2814,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxWalletPaymentConfirm"></a>
 # **createCbxWalletPaymentConfirm**
-> CreateCbxWalletPaymentConfirmResponse createCbxWalletPaymentConfirm()
+> CreateCbxWalletPaymentConfirmResponse createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest).execute();
 
 Present the signature. Returns a ship / do-not-ship decision.
 
@@ -2698,8 +2840,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest = new CreateCbxWalletPaymentConfirmRequest(); // CreateCbxWalletPaymentConfirmRequest | 
     try {
-      CreateCbxWalletPaymentConfirmResponse result = apiInstance.createCbxWalletPaymentConfirm();
+      CreateCbxWalletPaymentConfirmResponse result = apiInstance.createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxWalletPaymentConfirm");
@@ -2713,7 +2857,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentConfirmRequest** | **CreateCbxWalletPaymentConfirmRequest**|  |
 
 ### Return type
 
@@ -2725,7 +2872,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2741,7 +2888,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxWalletPaymentQuote"></a>
 # **createCbxWalletPaymentQuote**
-> CreateCbxWalletPaymentQuoteResponse createCbxWalletPaymentQuote()
+> CreateCbxWalletPaymentQuoteResponse createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest).execute();
 
 Build a transfer for the buyer to sign themselves.
 
@@ -2767,8 +2914,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest = new CreateCbxWalletPaymentQuoteRequest(); // CreateCbxWalletPaymentQuoteRequest | 
     try {
-      CreateCbxWalletPaymentQuoteResponse result = apiInstance.createCbxWalletPaymentQuote();
+      CreateCbxWalletPaymentQuoteResponse result = apiInstance.createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxWalletPaymentQuote");
@@ -2782,7 +2931,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentQuoteRequest** | **CreateCbxWalletPaymentQuoteRequest**|  |
 
 ### Return type
 
@@ -2794,7 +2946,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2810,7 +2962,7 @@ This endpoint does not need any parameter.
 
 <a name="createCbxWalletPaymentResolve"></a>
 # **createCbxWalletPaymentResolve**
-> CreateCbxWalletPaymentResolveResponse createCbxWalletPaymentResolve(paymentId)
+> CreateCbxWalletPaymentResolveResponse createCbxWalletPaymentResolve(paymentId, createCbxWalletPaymentResolveRequest).execute();
 
 A human decides on a held payment.
 
@@ -2837,8 +2989,10 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     String paymentId = "paymentId_example"; // String | 
+    CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest = new CreateCbxWalletPaymentResolveRequest(); // CreateCbxWalletPaymentResolveRequest | 
     try {
-      CreateCbxWalletPaymentResolveResponse result = apiInstance.createCbxWalletPaymentResolve(paymentId);
+      CreateCbxWalletPaymentResolveResponse result = apiInstance.createCbxWalletPaymentResolve(paymentId, createCbxWalletPaymentResolveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxWalletPaymentResolve");
@@ -2856,6 +3010,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **paymentId** | **String**|  |
+ **createCbxWalletPaymentResolveRequest** | **CreateCbxWalletPaymentResolveRequest**|  |
 
 ### Return type
 
@@ -2867,7 +3022,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2883,7 +3038,7 @@ Name | Type | Description  | Notes
 
 <a name="createCbxWalletVerify"></a>
 # **createCbxWalletVerify**
-> CreateCbxWalletVerifyResponse createCbxWalletVerify()
+> CreateCbxWalletVerifyResponse createCbxWalletVerify(createCbxWalletVerifyRequest).execute();
 
 Complete wallet verification with the user&#39;s signature.
 
@@ -2909,8 +3064,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CbxApi apiInstance = new CbxApi(defaultClient);
+    CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest = new CreateCbxWalletVerifyRequest(); // CreateCbxWalletVerifyRequest | 
     try {
-      CreateCbxWalletVerifyResponse result = apiInstance.createCbxWalletVerify();
+      CreateCbxWalletVerifyResponse result = apiInstance.createCbxWalletVerify(createCbxWalletVerifyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#createCbxWalletVerify");
@@ -2924,7 +3081,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletVerifyRequest** | **CreateCbxWalletVerifyRequest**|  |
 
 ### Return type
 
@@ -2936,7 +3096,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2952,7 +3112,7 @@ This endpoint does not need any parameter.
 
 <a name="getCbxAdCredit"></a>
 # **getCbxAdCredit**
-> GetCbxAdCreditResponse getCbxAdCredit()
+> GetCbxAdCreditResponse getCbxAdCredit().execute();
 
 Unspent advertising credit, in cents.
 
@@ -2979,7 +3139,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      GetCbxAdCreditResponse result = apiInstance.getCbxAdCredit();
+      GetCbxAdCreditResponse result = apiInstance.getCbxAdCredit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxAdCredit");
@@ -3021,7 +3182,7 @@ This endpoint does not need any parameter.
 
 <a name="getCbxClaim"></a>
 # **getCbxClaim**
-> GetCbxClaimResponse getCbxClaim(claimId)
+> GetCbxClaimResponse getCbxClaim(claimId).execute();
 
 A claim&#39;s current state.
 
@@ -3047,7 +3208,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String claimId = "claimId_example"; // String | 
     try {
-      GetCbxClaimResponse result = apiInstance.getCbxClaim(claimId);
+      GetCbxClaimResponse result = apiInstance.getCbxClaim(claimId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxClaim");
@@ -3092,7 +3254,7 @@ Name | Type | Description  | Notes
 
 <a name="getCbxCredit"></a>
 # **getCbxCredit**
-> GetCbxCreditResponse getCbxCredit()
+> GetCbxCreditResponse getCbxCredit().execute();
 
 A seller&#39;s wholesale credit line.
 
@@ -3119,7 +3281,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      GetCbxCreditResponse result = apiInstance.getCbxCredit();
+      GetCbxCreditResponse result = apiInstance.getCbxCredit()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxCredit");
@@ -3161,7 +3324,7 @@ This endpoint does not need any parameter.
 
 <a name="getCbxMe"></a>
 # **getCbxMe**
-> GetCbxMeResponse getCbxMe()
+> GetCbxMeResponse getCbxMe().execute();
 
 Identity check — which merchant this key belongs to, and its terms.
 
@@ -3188,7 +3351,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      GetCbxMeResponse result = apiInstance.getCbxMe();
+      GetCbxMeResponse result = apiInstance.getCbxMe()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxMe");
@@ -3230,7 +3394,7 @@ This endpoint does not need any parameter.
 
 <a name="getCbxPool"></a>
 # **getCbxPool**
-> GetCbxPoolResponse getCbxPool()
+> GetCbxPoolResponse getCbxPool().execute();
 
 Your events-pool balance.
 
@@ -3257,7 +3421,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      GetCbxPoolResponse result = apiInstance.getCbxPool();
+      GetCbxPoolResponse result = apiInstance.getCbxPool()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxPool");
@@ -3299,7 +3464,7 @@ This endpoint does not need any parameter.
 
 <a name="getCbxRevenue"></a>
 # **getCbxRevenue**
-> GetCbxRevenueResponse getCbxRevenue()
+> GetCbxRevenueResponse getCbxRevenue().execute();
 
 Operator revenue accrued and not yet withdrawn.
 
@@ -3326,7 +3491,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      GetCbxRevenueResponse result = apiInstance.getCbxRevenue();
+      GetCbxRevenueResponse result = apiInstance.getCbxRevenue()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxRevenue");
@@ -3368,7 +3534,7 @@ This endpoint does not need any parameter.
 
 <a name="getCbxSubjectBalance"></a>
 # **getCbxSubjectBalance**
-> GetCbxSubjectBalanceResponse getCbxSubjectBalance(subjectId)
+> GetCbxSubjectBalanceResponse getCbxSubjectBalance(subjectId).execute();
 
 What a subject holds: pending cents and available CBX.
 
@@ -3396,7 +3562,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
     try {
-      GetCbxSubjectBalanceResponse result = apiInstance.getCbxSubjectBalance(subjectId);
+      GetCbxSubjectBalanceResponse result = apiInstance.getCbxSubjectBalance(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxSubjectBalance");
@@ -3441,7 +3608,7 @@ Name | Type | Description  | Notes
 
 <a name="getCbxSubjectBalanceBySubjectId"></a>
 # **getCbxSubjectBalanceBySubjectId**
-> GetCbxSubjectBalanceBySubjectIdResponse getCbxSubjectBalanceBySubjectId(subjectId)
+> GetCbxSubjectBalanceBySubjectIdResponse getCbxSubjectBalanceBySubjectId(subjectId).execute();
 
 All three balances a subject holds.
 
@@ -3469,7 +3636,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
     try {
-      GetCbxSubjectBalanceBySubjectIdResponse result = apiInstance.getCbxSubjectBalanceBySubjectId(subjectId);
+      GetCbxSubjectBalanceBySubjectIdResponse result = apiInstance.getCbxSubjectBalanceBySubjectId(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxSubjectBalanceBySubjectId");
@@ -3514,7 +3682,7 @@ Name | Type | Description  | Notes
 
 <a name="getCbxSubjectSpent"></a>
 # **getCbxSubjectSpent**
-> GetCbxSubjectSpentResponse getCbxSubjectSpent(subjectId)
+> GetCbxSubjectSpentResponse getCbxSubjectSpent(subjectId).execute();
 
 Total CBX a subject has spent in your marketplace.
 
@@ -3540,7 +3708,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
     try {
-      GetCbxSubjectSpentResponse result = apiInstance.getCbxSubjectSpent(subjectId);
+      GetCbxSubjectSpentResponse result = apiInstance.getCbxSubjectSpent(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxSubjectSpent");
@@ -3585,7 +3754,7 @@ Name | Type | Description  | Notes
 
 <a name="getCbxSubjectStake"></a>
 # **getCbxSubjectStake**
-> GetCbxSubjectStakeResponse getCbxSubjectStake(subjectId)
+> GetCbxSubjectStakeResponse getCbxSubjectStake(subjectId).execute();
 
 A subject&#39;s staking state and spendable balance.
 
@@ -3613,7 +3782,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
     try {
-      GetCbxSubjectStakeResponse result = apiInstance.getCbxSubjectStake(subjectId);
+      GetCbxSubjectStakeResponse result = apiInstance.getCbxSubjectStake(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxSubjectStake");
@@ -3658,7 +3828,7 @@ Name | Type | Description  | Notes
 
 <a name="getCbxSubjectWallet"></a>
 # **getCbxSubjectWallet**
-> GetCbxSubjectWalletResponse getCbxSubjectWallet(subjectId)
+> GetCbxSubjectWalletResponse getCbxSubjectWallet(subjectId).execute();
 
 The verified payout address for a subject, if any.
 
@@ -3684,7 +3854,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
     try {
-      GetCbxSubjectWalletResponse result = apiInstance.getCbxSubjectWallet(subjectId);
+      GetCbxSubjectWalletResponse result = apiInstance.getCbxSubjectWallet(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxSubjectWallet");
@@ -3729,7 +3900,7 @@ Name | Type | Description  | Notes
 
 <a name="getCbxTreasury"></a>
 # **getCbxTreasury**
-> GetCbxTreasuryResponse getCbxTreasury()
+> GetCbxTreasuryResponse getCbxTreasury().execute();
 
 Your most recent reserve reconciliation.
 
@@ -3756,7 +3927,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      GetCbxTreasuryResponse result = apiInstance.getCbxTreasury();
+      GetCbxTreasuryResponse result = apiInstance.getCbxTreasury()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#getCbxTreasury");
@@ -3798,7 +3970,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxAdCreditLedger"></a>
 # **listCbxAdCreditLedger**
-> ListCbxAdCreditLedgerResponse listCbxAdCreditLedger()
+> ListCbxAdCreditLedgerResponse listCbxAdCreditLedger().execute();
 
 Ad-credit movements, newest first.
 
@@ -3825,7 +3997,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxAdCreditLedgerResponse result = apiInstance.listCbxAdCreditLedger();
+      ListCbxAdCreditLedgerResponse result = apiInstance.listCbxAdCreditLedger()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxAdCreditLedger");
@@ -3867,7 +4040,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxBoosts"></a>
 # **listCbxBoosts**
-> ListCbxBoostsResponse listCbxBoosts()
+> ListCbxBoostsResponse listCbxBoosts().execute();
 
 Your funded cashback boosts, newest first.
 
@@ -3894,7 +4067,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxBoostsResponse result = apiInstance.listCbxBoosts();
+      ListCbxBoostsResponse result = apiInstance.listCbxBoosts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxBoosts");
@@ -3936,7 +4110,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxCampaignPayouts"></a>
 # **listCbxCampaignPayouts**
-> ListCbxCampaignPayoutsResponse listCbxCampaignPayouts(campaignId)
+> ListCbxCampaignPayoutsResponse listCbxCampaignPayouts(campaignId).execute();
 
 What a campaign actually paid, with the weight behind each amount.
 
@@ -3964,7 +4138,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String campaignId = "campaignId_example"; // String | 
     try {
-      ListCbxCampaignPayoutsResponse result = apiInstance.listCbxCampaignPayouts(campaignId);
+      ListCbxCampaignPayoutsResponse result = apiInstance.listCbxCampaignPayouts(campaignId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxCampaignPayouts");
@@ -4009,7 +4184,7 @@ Name | Type | Description  | Notes
 
 <a name="listCbxCampaigns"></a>
 # **listCbxCampaigns**
-> ListCbxCampaignsResponse listCbxCampaigns()
+> ListCbxCampaignsResponse listCbxCampaigns().execute();
 
 Your campaigns, newest first.
 
@@ -4034,7 +4209,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxCampaignsResponse result = apiInstance.listCbxCampaigns();
+      ListCbxCampaignsResponse result = apiInstance.listCbxCampaigns()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxCampaigns");
@@ -4076,7 +4252,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxDisbursementProgress"></a>
 # **listCbxDisbursementProgress**
-> ListCbxDisbursementProgressResponse listCbxDisbursementProgress()
+> ListCbxDisbursementProgressResponse listCbxDisbursementProgress().execute();
 
 How close each rule is to firing — the public counter.
 
@@ -4103,7 +4279,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxDisbursementProgressResponse result = apiInstance.listCbxDisbursementProgress();
+      ListCbxDisbursementProgressResponse result = apiInstance.listCbxDisbursementProgress()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxDisbursementProgress");
@@ -4145,7 +4322,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxDisbursementRules"></a>
 # **listCbxDisbursementRules**
-> ListCbxDisbursementRulesResponse listCbxDisbursementRules()
+> ListCbxDisbursementRulesResponse listCbxDisbursementRules().execute();
 
 Threshold rules that fire community distributions.
 
@@ -4170,7 +4347,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxDisbursementRulesResponse result = apiInstance.listCbxDisbursementRules();
+      ListCbxDisbursementRulesResponse result = apiInstance.listCbxDisbursementRules()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxDisbursementRules");
@@ -4212,7 +4390,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxEarnTiers"></a>
 # **listCbxEarnTiers**
-> ListCbxEarnTiersResponse listCbxEarnTiers()
+> ListCbxEarnTiersResponse listCbxEarnTiers().execute();
 
 Earn terms on offer — longer maturation, higher rate.
 
@@ -4239,7 +4417,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxEarnTiersResponse result = apiInstance.listCbxEarnTiers();
+      ListCbxEarnTiersResponse result = apiInstance.listCbxEarnTiers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxEarnTiers");
@@ -4281,7 +4460,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxRedemptionServices"></a>
 # **listCbxRedemptionServices**
-> ListCbxRedemptionServicesResponse listCbxRedemptionServices()
+> ListCbxRedemptionServicesResponse listCbxRedemptionServices().execute();
 
 Services payable in CBX, and the discount each carries.
 
@@ -4308,7 +4487,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxRedemptionServicesResponse result = apiInstance.listCbxRedemptionServices();
+      ListCbxRedemptionServicesResponse result = apiInstance.listCbxRedemptionServices()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxRedemptionServices");
@@ -4350,7 +4530,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxStakeTiers"></a>
 # **listCbxStakeTiers**
-> ListCbxStakeTiersResponse listCbxStakeTiers()
+> ListCbxStakeTiersResponse listCbxStakeTiers().execute();
 
 Staking tiers — what locking tokens buys.
 
@@ -4377,7 +4557,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxStakeTiersResponse result = apiInstance.listCbxStakeTiers();
+      ListCbxStakeTiersResponse result = apiInstance.listCbxStakeTiers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxStakeTiers");
@@ -4419,7 +4600,7 @@ This endpoint does not need any parameter.
 
 <a name="listCbxSubjectGrants"></a>
 # **listCbxSubjectGrants**
-> ListCbxSubjectGrantsResponse listCbxSubjectGrants(subjectId)
+> ListCbxSubjectGrantsResponse listCbxSubjectGrants(subjectId).execute();
 
 Live grants, soonest-expiring first.
 
@@ -4447,7 +4628,8 @@ public class Example {
     CbxApi apiInstance = new CbxApi(defaultClient);
     String subjectId = "subjectId_example"; // String | 
     try {
-      ListCbxSubjectGrantsResponse result = apiInstance.listCbxSubjectGrants(subjectId);
+      ListCbxSubjectGrantsResponse result = apiInstance.listCbxSubjectGrants(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxSubjectGrants");
@@ -4492,7 +4674,7 @@ Name | Type | Description  | Notes
 
 <a name="listCbxSubjectLedger"></a>
 # **listCbxSubjectLedger**
-> ListCbxSubjectLedgerResponse listCbxSubjectLedger(subjectId, limit)
+> ListCbxSubjectLedgerResponse listCbxSubjectLedger(subjectId).limit(limit).execute();
 
 A subject&#39;s CBX ledger, newest first.
 
@@ -4521,7 +4703,9 @@ public class Example {
     String subjectId = "subjectId_example"; // String | 
     Integer limit = 50; // Integer | 
     try {
-      ListCbxSubjectLedgerResponse result = apiInstance.listCbxSubjectLedger(subjectId, limit);
+      ListCbxSubjectLedgerResponse result = apiInstance.listCbxSubjectLedger(subjectId)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxSubjectLedger");
@@ -4567,7 +4751,7 @@ Name | Type | Description  | Notes
 
 <a name="listCbxWalletPaymentReview"></a>
 # **listCbxWalletPaymentReview**
-> ListCbxWalletPaymentReviewResponse listCbxWalletPaymentReview()
+> ListCbxWalletPaymentReviewResponse listCbxWalletPaymentReview().execute();
 
 Payments held for a human — the ops queue.
 
@@ -4594,7 +4778,8 @@ public class Example {
 
     CbxApi apiInstance = new CbxApi(defaultClient);
     try {
-      ListCbxWalletPaymentReviewResponse result = apiInstance.listCbxWalletPaymentReview();
+      ListCbxWalletPaymentReviewResponse result = apiInstance.listCbxWalletPaymentReview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CbxApi#listCbxWalletPaymentReview");

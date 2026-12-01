@@ -7,12 +7,12 @@ Method | HTTP request | Description
 [**createPat**](PatApi.md#createPat) | **POST** /v1/pat | Mint a new PAT. Full token returned ONCE — store it on the client.
 [**deletePat**](PatApi.md#deletePat) | **DELETE** /v1/pat/{id} | Revoke a PAT by id.
 [**getPatScope**](PatApi.md#getPatScope) | **GET** /v1/pat/scopes | List the canonical scope catalog.
-[**listPat**](PatApi.md#listPat) | **GET** /v1/pat | List the caller&#39;s PATs (preview only).
+[**listPat**](PatApi.md#listPat) | **GET** /v1/pat | List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 
 <a name="createPat"></a>
 # **createPat**
-> CreatePatResponse createPat()
+> CreatePatResponse createPat(createPatRequest).execute();
 
 Mint a new PAT. Full token returned ONCE — store it on the client.
 
@@ -36,8 +36,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     PatApi apiInstance = new PatApi(defaultClient);
+    CreatePatRequest createPatRequest = new CreatePatRequest(); // CreatePatRequest | 
     try {
-      CreatePatResponse result = apiInstance.createPat();
+      CreatePatResponse result = apiInstance.createPat(createPatRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PatApi#createPat");
@@ -51,7 +53,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createPatRequest** | **CreatePatRequest**|  |
 
 ### Return type
 
@@ -63,7 +68,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -79,7 +84,7 @@ This endpoint does not need any parameter.
 
 <a name="deletePat"></a>
 # **deletePat**
-> OkResponse deletePat(id)
+> OkResponse deletePat(id).execute();
 
 Revoke a PAT by id.
 
@@ -105,7 +110,8 @@ public class Example {
     PatApi apiInstance = new PatApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deletePat(id);
+      OkResponse result = apiInstance.deletePat(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PatApi#deletePat");
@@ -150,7 +156,7 @@ Name | Type | Description  | Notes
 
 <a name="getPatScope"></a>
 # **getPatScope**
-> GetPatScopeResponse getPatScope()
+> GetPatScopeResponse getPatScope().execute();
 
 List the canonical scope catalog.
 
@@ -175,7 +181,8 @@ public class Example {
 
     PatApi apiInstance = new PatApi(defaultClient);
     try {
-      GetPatScopeResponse result = apiInstance.getPatScope();
+      GetPatScopeResponse result = apiInstance.getPatScope()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PatApi#getPatScope");
@@ -217,9 +224,9 @@ This endpoint does not need any parameter.
 
 <a name="listPat"></a>
 # **listPat**
-> ListPatResponse listPat()
+> ListPatResponse listPat().execute();
 
-List the caller&#39;s PATs (preview only).
+List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 ### Example
 ```java
@@ -242,7 +249,8 @@ public class Example {
 
     PatApi apiInstance = new PatApi(defaultClient);
     try {
-      ListPatResponse result = apiInstance.listPat();
+      ListPatResponse result = apiInstance.listPat()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PatApi#listPat");

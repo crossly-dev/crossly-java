@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,13 +26,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.event.ListEventsItemDropRef;
+import net.crossly.model.common.TypeId2;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListEventsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListEventsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -89,9 +89,9 @@ public class ListEventsItem {
   public enum PhaseEnum {
     LIVE("live"),
     
-    ENDED("ended"),
+    UPCOMING("upcoming"),
     
-    UPCOMING("upcoming");
+    ENDED("ended");
 
     private String value;
 
@@ -153,7 +153,7 @@ public class ListEventsItem {
 
   public static final String SERIALIZED_NAME_DROP_REF = "dropRef";
   @SerializedName(SERIALIZED_NAME_DROP_REF)
-  private ListEventsItemDropRef dropRef;
+  private TypeId2 dropRef;
 
   public static final String SERIALIZED_NAME_DISCOUNT_CODE_ID = "discountCodeId";
   @SerializedName(SERIALIZED_NAME_DISCOUNT_CODE_ID)
@@ -590,7 +590,7 @@ public class ListEventsItem {
   }
 
 
-  public ListEventsItem dropRef(ListEventsItemDropRef dropRef) {
+  public ListEventsItem dropRef(TypeId2 dropRef) {
     
     this.dropRef = dropRef;
     return this;
@@ -603,12 +603,12 @@ public class ListEventsItem {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public ListEventsItemDropRef getDropRef() {
+  public TypeId2 getDropRef() {
     return dropRef;
   }
 
 
-  public void setDropRef(ListEventsItemDropRef dropRef) {
+  public void setDropRef(TypeId2 dropRef) {
     this.dropRef = dropRef;
   }
 

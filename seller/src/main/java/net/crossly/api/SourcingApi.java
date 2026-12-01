@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.sourcing.CreateSourcingReceiptRequest;
 import net.crossly.model.sourcing.CreateSourcingReceiptResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.sourcing.GetSourcingReceiptResponse;
@@ -76,24 +77,7 @@ public class SourcingApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createSourcingReceipt
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSourcingReceiptCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSourcingReceiptCall(CreateSourcingReceiptRequest createSourcingReceiptRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -108,7 +92,7 @@ public class SourcingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSourcingReceiptRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sourcing/receipts";
@@ -128,7 +112,7 @@ public class SourcingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -140,89 +124,130 @@ public class SourcingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSourcingReceiptValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSourcingReceiptValidateBeforeCall(CreateSourcingReceiptRequest createSourcingReceiptRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSourcingReceiptRequest' is set
+        if (createSourcingReceiptRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSourcingReceiptRequest' when calling createSourcingReceipt(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSourcingReceiptCall(_callback);
+        okhttp3.Call localVarCall = createSourcingReceiptCall(createSourcingReceiptRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Append a parsed receipt to the sourcing ledger.
-     * 
-     * @return CreateSourcingReceiptResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSourcingReceiptResponse createSourcingReceipt() throws ApiException {
-        ApiResponse<CreateSourcingReceiptResponse> localVarResp = createSourcingReceiptWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Append a parsed receipt to the sourcing ledger.
-     * 
-     * @return ApiResponse&lt;CreateSourcingReceiptResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSourcingReceiptResponse> createSourcingReceiptWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSourcingReceiptValidateBeforeCall(null);
+    private ApiResponse<CreateSourcingReceiptResponse> createSourcingReceiptWithHttpInfo(CreateSourcingReceiptRequest createSourcingReceiptRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSourcingReceiptValidateBeforeCall(createSourcingReceiptRequest, null);
         Type localVarReturnType = new TypeToken<CreateSourcingReceiptResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Append a parsed receipt to the sourcing ledger. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSourcingReceiptAsync(final ApiCallback<CreateSourcingReceiptResponse> _callback) throws ApiException {
+    private okhttp3.Call createSourcingReceiptAsync(CreateSourcingReceiptRequest createSourcingReceiptRequest, final ApiCallback<CreateSourcingReceiptResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSourcingReceiptValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSourcingReceiptValidateBeforeCall(createSourcingReceiptRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSourcingReceiptResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSourcingReceiptRequest {
+        private final CreateSourcingReceiptRequest createSourcingReceiptRequest;
+
+        private APIcreateSourcingReceiptRequest(CreateSourcingReceiptRequest createSourcingReceiptRequest) {
+            this.createSourcingReceiptRequest = createSourcingReceiptRequest;
+        }
+
+        /**
+         * Build call for createSourcingReceipt
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSourcingReceiptCall(createSourcingReceiptRequest, _callback);
+        }
+
+        /**
+         * Execute createSourcingReceipt request
+         * @return CreateSourcingReceiptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSourcingReceiptResponse execute() throws ApiException {
+            ApiResponse<CreateSourcingReceiptResponse> localVarResp = createSourcingReceiptWithHttpInfo(createSourcingReceiptRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSourcingReceipt request with HTTP info returned
+         * @return ApiResponse&lt;CreateSourcingReceiptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSourcingReceiptResponse> executeWithHttpInfo() throws ApiException {
+            return createSourcingReceiptWithHttpInfo(createSourcingReceiptRequest);
+        }
+
+        /**
+         * Execute createSourcingReceipt request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSourcingReceiptResponse> _callback) throws ApiException {
+            return createSourcingReceiptAsync(createSourcingReceiptRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getSourcingReceipt
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Append a parsed receipt to the sourcing ledger.
+     * 
+     * @param createSourcingReceiptRequest  (required)
+     * @return APIcreateSourcingReceiptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -235,7 +260,10 @@ public class SourcingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSourcingReceiptCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSourcingReceiptRequest createSourcingReceipt(CreateSourcingReceiptRequest createSourcingReceiptRequest) {
+        return new APIcreateSourcingReceiptRequest(createSourcingReceiptRequest);
+    }
+    private okhttp3.Call getSourcingReceiptCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -290,84 +318,114 @@ public class SourcingApi {
 
     }
 
-    /**
-     * List parsed sourcing receipts in this user&#39;s ledger.
-     * 
-     * @return GetSourcingReceiptResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSourcingReceiptResponse getSourcingReceipt() throws ApiException {
-        ApiResponse<GetSourcingReceiptResponse> localVarResp = getSourcingReceiptWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List parsed sourcing receipts in this user&#39;s ledger.
-     * 
-     * @return ApiResponse&lt;GetSourcingReceiptResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetSourcingReceiptResponse> getSourcingReceiptWithHttpInfo() throws ApiException {
+    private ApiResponse<GetSourcingReceiptResponse> getSourcingReceiptWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getSourcingReceiptValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetSourcingReceiptResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List parsed sourcing receipts in this user&#39;s ledger. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSourcingReceiptAsync(final ApiCallback<GetSourcingReceiptResponse> _callback) throws ApiException {
+    private okhttp3.Call getSourcingReceiptAsync(final ApiCallback<GetSourcingReceiptResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSourcingReceiptValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetSourcingReceiptResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSourcingReceiptRequest {
+
+        private APIgetSourcingReceiptRequest() {
+        }
+
+        /**
+         * Build call for getSourcingReceipt
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSourcingReceiptCall(_callback);
+        }
+
+        /**
+         * Execute getSourcingReceipt request
+         * @return GetSourcingReceiptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSourcingReceiptResponse execute() throws ApiException {
+            ApiResponse<GetSourcingReceiptResponse> localVarResp = getSourcingReceiptWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSourcingReceipt request with HTTP info returned
+         * @return ApiResponse&lt;GetSourcingReceiptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSourcingReceiptResponse> executeWithHttpInfo() throws ApiException {
+            return getSourcingReceiptWithHttpInfo();
+        }
+
+        /**
+         * Execute getSourcingReceipt request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSourcingReceiptResponse> _callback) throws ApiException {
+            return getSourcingReceiptAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listSourcingDemand
-     * @param days  (optional, default to 30)
-     * @param minLooks  (optional, default to 3)
-     * @param limit  (optional, default to 50)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List parsed sourcing receipts in this user&#39;s ledger.
+     * 
+     * @return APIgetSourcingReceiptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -380,7 +438,10 @@ public class SourcingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSourcingDemandCall(Integer days, Integer minLooks, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIgetSourcingReceiptRequest getSourcingReceipt() {
+        return new APIgetSourcingReceiptRequest();
+    }
+    private okhttp3.Call listSourcingDemandCall(Integer days, Integer minLooks, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -447,93 +508,147 @@ public class SourcingApi {
 
     }
 
-    /**
-     * Items buyers looked for on other sites that Crossly did not have.
-     * Aggregate demand observed by the Scout extension, ranked by MISSES — the times somebody asked and we had nothing. &#x60;medianPageCents&#x60; is what the retailers were charging, which is the number to source against. Anonymous in every case; there is no per-buyer view of this.
-     * @param days  (optional, default to 30)
-     * @param minLooks  (optional, default to 3)
-     * @param limit  (optional, default to 50)
-     * @return ListSourcingDemandResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSourcingDemandResponse listSourcingDemand(Integer days, Integer minLooks, Integer limit) throws ApiException {
-        ApiResponse<ListSourcingDemandResponse> localVarResp = listSourcingDemandWithHttpInfo(days, minLooks, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Items buyers looked for on other sites that Crossly did not have.
-     * Aggregate demand observed by the Scout extension, ranked by MISSES — the times somebody asked and we had nothing. &#x60;medianPageCents&#x60; is what the retailers were charging, which is the number to source against. Anonymous in every case; there is no per-buyer view of this.
-     * @param days  (optional, default to 30)
-     * @param minLooks  (optional, default to 3)
-     * @param limit  (optional, default to 50)
-     * @return ApiResponse&lt;ListSourcingDemandResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSourcingDemandResponse> listSourcingDemandWithHttpInfo(Integer days, Integer minLooks, Integer limit) throws ApiException {
+    private ApiResponse<ListSourcingDemandResponse> listSourcingDemandWithHttpInfo(Integer days, Integer minLooks, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listSourcingDemandValidateBeforeCall(days, minLooks, limit, null);
         Type localVarReturnType = new TypeToken<ListSourcingDemandResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Items buyers looked for on other sites that Crossly did not have. (asynchronously)
-     * Aggregate demand observed by the Scout extension, ranked by MISSES — the times somebody asked and we had nothing. &#x60;medianPageCents&#x60; is what the retailers were charging, which is the number to source against. Anonymous in every case; there is no per-buyer view of this.
-     * @param days  (optional, default to 30)
-     * @param minLooks  (optional, default to 3)
-     * @param limit  (optional, default to 50)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSourcingDemandAsync(Integer days, Integer minLooks, Integer limit, final ApiCallback<ListSourcingDemandResponse> _callback) throws ApiException {
+    private okhttp3.Call listSourcingDemandAsync(Integer days, Integer minLooks, Integer limit, final ApiCallback<ListSourcingDemandResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listSourcingDemandValidateBeforeCall(days, minLooks, limit, _callback);
         Type localVarReturnType = new TypeToken<ListSourcingDemandResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSourcingDemandRequest {
+        private Integer days;
+        private Integer minLooks;
+        private Integer limit;
+
+        private APIlistSourcingDemandRequest() {
+        }
+
+        /**
+         * Set days
+         * @param days  (optional, default to 30)
+         * @return APIlistSourcingDemandRequest
+         */
+        public APIlistSourcingDemandRequest days(Integer days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Set minLooks
+         * @param minLooks  (optional, default to 3)
+         * @return APIlistSourcingDemandRequest
+         */
+        public APIlistSourcingDemandRequest minLooks(Integer minLooks) {
+            this.minLooks = minLooks;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 50)
+         * @return APIlistSourcingDemandRequest
+         */
+        public APIlistSourcingDemandRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listSourcingDemand
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSourcingDemandCall(days, minLooks, limit, _callback);
+        }
+
+        /**
+         * Execute listSourcingDemand request
+         * @return ListSourcingDemandResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSourcingDemandResponse execute() throws ApiException {
+            ApiResponse<ListSourcingDemandResponse> localVarResp = listSourcingDemandWithHttpInfo(days, minLooks, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSourcingDemand request with HTTP info returned
+         * @return ApiResponse&lt;ListSourcingDemandResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSourcingDemandResponse> executeWithHttpInfo() throws ApiException {
+            return listSourcingDemandWithHttpInfo(days, minLooks, limit);
+        }
+
+        /**
+         * Execute listSourcingDemand request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSourcingDemandResponse> _callback) throws ApiException {
+            return listSourcingDemandAsync(days, minLooks, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listSourcingDemandMine
-     * @param days  (optional, default to 60)
-     * @param minLookers  (optional, default to 2)
-     * @param limit  (optional, default to 25)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Items buyers looked for on other sites that Crossly did not have.
+     * Aggregate demand observed by the Scout extension, ranked by MISSES — the times somebody asked and we had nothing. &#x60;medianPageCents&#x60; is what the retailers were charging, which is the number to source against. Anonymous in every case; there is no per-buyer view of this.
+     * @return APIlistSourcingDemandRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -546,7 +661,10 @@ public class SourcingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSourcingDemandMineCall(Integer days, Integer minLookers, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistSourcingDemandRequest listSourcingDemand() {
+        return new APIlistSourcingDemandRequest();
+    }
+    private okhttp3.Call listSourcingDemandMineCall(Integer days, Integer minLookers, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -613,66 +731,147 @@ public class SourcingApi {
 
     }
 
-    /**
-     * Unmet buyer demand for items you hold or have sold before.
-     * 
-     * @param days  (optional, default to 60)
-     * @param minLookers  (optional, default to 2)
-     * @param limit  (optional, default to 25)
-     * @return ListSourcingDemandMineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSourcingDemandMineResponse listSourcingDemandMine(Integer days, Integer minLookers, Integer limit) throws ApiException {
-        ApiResponse<ListSourcingDemandMineResponse> localVarResp = listSourcingDemandMineWithHttpInfo(days, minLookers, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Unmet buyer demand for items you hold or have sold before.
-     * 
-     * @param days  (optional, default to 60)
-     * @param minLookers  (optional, default to 2)
-     * @param limit  (optional, default to 25)
-     * @return ApiResponse&lt;ListSourcingDemandMineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSourcingDemandMineResponse> listSourcingDemandMineWithHttpInfo(Integer days, Integer minLookers, Integer limit) throws ApiException {
+    private ApiResponse<ListSourcingDemandMineResponse> listSourcingDemandMineWithHttpInfo(Integer days, Integer minLookers, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listSourcingDemandMineValidateBeforeCall(days, minLookers, limit, null);
         Type localVarReturnType = new TypeToken<ListSourcingDemandMineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listSourcingDemandMineAsync(Integer days, Integer minLookers, Integer limit, final ApiCallback<ListSourcingDemandMineResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listSourcingDemandMineValidateBeforeCall(days, minLookers, limit, _callback);
+        Type localVarReturnType = new TypeToken<ListSourcingDemandMineResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistSourcingDemandMineRequest {
+        private Integer days;
+        private Integer minLookers;
+        private Integer limit;
+
+        private APIlistSourcingDemandMineRequest() {
+        }
+
+        /**
+         * Set days
+         * @param days  (optional, default to 60)
+         * @return APIlistSourcingDemandMineRequest
+         */
+        public APIlistSourcingDemandMineRequest days(Integer days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Set minLookers
+         * @param minLookers  (optional, default to 2)
+         * @return APIlistSourcingDemandMineRequest
+         */
+        public APIlistSourcingDemandMineRequest minLookers(Integer minLookers) {
+            this.minLookers = minLookers;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistSourcingDemandMineRequest
+         */
+        public APIlistSourcingDemandMineRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listSourcingDemandMine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSourcingDemandMineCall(days, minLookers, limit, _callback);
+        }
+
+        /**
+         * Execute listSourcingDemandMine request
+         * @return ListSourcingDemandMineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSourcingDemandMineResponse execute() throws ApiException {
+            ApiResponse<ListSourcingDemandMineResponse> localVarResp = listSourcingDemandMineWithHttpInfo(days, minLookers, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSourcingDemandMine request with HTTP info returned
+         * @return ApiResponse&lt;ListSourcingDemandMineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSourcingDemandMineResponse> executeWithHttpInfo() throws ApiException {
+            return listSourcingDemandMineWithHttpInfo(days, minLookers, limit);
+        }
+
+        /**
+         * Execute listSourcingDemandMine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSourcingDemandMineResponse> _callback) throws ApiException {
+            return listSourcingDemandMineAsync(days, minLookers, limit, _callback);
+        }
+    }
+
     /**
-     * Unmet buyer demand for items you hold or have sold before. (asynchronously)
+     * Unmet buyer demand for items you hold or have sold before.
      * 
-     * @param days  (optional, default to 60)
-     * @param minLookers  (optional, default to 2)
-     * @param limit  (optional, default to 25)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistSourcingDemandMineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -685,11 +884,7 @@ public class SourcingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSourcingDemandMineAsync(Integer days, Integer minLookers, Integer limit, final ApiCallback<ListSourcingDemandMineResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listSourcingDemandMineValidateBeforeCall(days, minLookers, limit, _callback);
-        Type localVarReturnType = new TypeToken<ListSourcingDemandMineResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistSourcingDemandMineRequest listSourcingDemandMine() {
+        return new APIlistSourcingDemandMineRequest();
     }
 }

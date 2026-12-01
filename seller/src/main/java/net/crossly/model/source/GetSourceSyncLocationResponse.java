@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,13 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.common.IdName;
+import net.crossly.model.integration.ListIntegrationQuickbookTaxCodesItem;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetSourceSyncLocationResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetSourceSyncLocationResponse {
   public static final String SERIALIZED_NAME_PLATFORM = "platform";
   @SerializedName(SERIALIZED_NAME_PLATFORM)
@@ -96,7 +96,7 @@ public class GetSourceSyncLocationResponse {
 
   public static final String SERIALIZED_NAME_LOCATIONS = "locations";
   @SerializedName(SERIALIZED_NAME_LOCATIONS)
-  private List<IdName> locations = new ArrayList<IdName>();
+  private List<ListIntegrationQuickbookTaxCodesItem> locations = new ArrayList<ListIntegrationQuickbookTaxCodesItem>();
 
   public GetSourceSyncLocationResponse() { 
   }
@@ -170,13 +170,13 @@ public class GetSourceSyncLocationResponse {
   }
 
 
-  public GetSourceSyncLocationResponse locations(List<IdName> locations) {
+  public GetSourceSyncLocationResponse locations(List<ListIntegrationQuickbookTaxCodesItem> locations) {
     
     this.locations = locations;
     return this;
   }
 
-  public GetSourceSyncLocationResponse addLocationsItem(IdName locationsItem) {
+  public GetSourceSyncLocationResponse addLocationsItem(ListIntegrationQuickbookTaxCodesItem locationsItem) {
     this.locations.add(locationsItem);
     return this;
   }
@@ -188,12 +188,12 @@ public class GetSourceSyncLocationResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<IdName> getLocations() {
+  public List<ListIntegrationQuickbookTaxCodesItem> getLocations() {
     return locations;
   }
 
 
-  public void setLocations(List<IdName> locations) {
+  public void setLocations(List<ListIntegrationQuickbookTaxCodesItem> locations) {
     this.locations = locations;
   }
 

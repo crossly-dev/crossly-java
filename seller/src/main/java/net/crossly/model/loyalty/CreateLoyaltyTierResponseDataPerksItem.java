@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,7 +33,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * CreateLoyaltyTierResponseDataPerksItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateLoyaltyTierResponseDataPerksItem {
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
@@ -177,6 +177,10 @@ public class CreateLoyaltyTierResponseDataPerksItem {
   public static final String SERIALIZED_NAME_BONUS_BPS = "bonusBps";
   @SerializedName(SERIALIZED_NAME_BONUS_BPS)
   private BigDecimal bonusBps;
+
+  public static final String SERIALIZED_NAME_DAYS = "days";
+  @SerializedName(SERIALIZED_NAME_DAYS)
+  private BigDecimal days;
 
   public CreateLoyaltyTierResponseDataPerksItem() { 
   }
@@ -749,6 +753,29 @@ public class CreateLoyaltyTierResponseDataPerksItem {
   }
 
 
+  public CreateLoyaltyTierResponseDataPerksItem days(BigDecimal days) {
+    
+    this.days = days;
+    return this;
+  }
+
+   /**
+   * Get days
+   * @return days
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getDays() {
+    return days;
+  }
+
+
+  public void setDays(BigDecimal days) {
+    this.days = days;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -781,7 +808,8 @@ public class CreateLoyaltyTierResponseDataPerksItem {
         Objects.equals(this.minutes, createLoyaltyTierResponseDataPerksItem.minutes) &&
         Objects.equals(this.itemId, createLoyaltyTierResponseDataPerksItem.itemId) &&
         Objects.equals(this.eventId, createLoyaltyTierResponseDataPerksItem.eventId) &&
-        Objects.equals(this.bonusBps, createLoyaltyTierResponseDataPerksItem.bonusBps);
+        Objects.equals(this.bonusBps, createLoyaltyTierResponseDataPerksItem.bonusBps) &&
+        Objects.equals(this.days, createLoyaltyTierResponseDataPerksItem.days);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -790,7 +818,7 @@ public class CreateLoyaltyTierResponseDataPerksItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, percentBps, id, scope, amountCents, minSubtotalCents, hours, listingIds, tag, catalogId, groupId, collectionId, quantity, multiplierBps, cents, cadence, validDays, windowDays, depositBps, weeks, minutes, itemId, eventId, bonusBps);
+    return Objects.hash(type, percentBps, id, scope, amountCents, minSubtotalCents, hours, listingIds, tag, catalogId, groupId, collectionId, quantity, multiplierBps, cents, cadence, validDays, windowDays, depositBps, weeks, minutes, itemId, eventId, bonusBps, days);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -828,6 +856,7 @@ public class CreateLoyaltyTierResponseDataPerksItem {
     sb.append("    itemId: ").append(toIndentedString(itemId)).append("\n");
     sb.append("    eventId: ").append(toIndentedString(eventId)).append("\n");
     sb.append("    bonusBps: ").append(toIndentedString(bonusBps)).append("\n");
+    sb.append("    days: ").append(toIndentedString(days)).append("\n");
     sb.append("}");
     return sb.toString();
   }

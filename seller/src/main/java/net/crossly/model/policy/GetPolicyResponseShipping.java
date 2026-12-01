@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,13 +25,13 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.policy.ListPolicyPresetsItem;
+import net.crossly.model.policy.GetPolicyResponseShippingPresets;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetPolicyResponseShipping
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetPolicyResponseShipping {
   public static final String SERIALIZED_NAME_DEFAULT_PRESET_ID = "defaultPresetId";
   @SerializedName(SERIALIZED_NAME_DEFAULT_PRESET_ID)
@@ -39,7 +39,7 @@ public class GetPolicyResponseShipping {
 
   public static final String SERIALIZED_NAME_PRESETS = "presets";
   @SerializedName(SERIALIZED_NAME_PRESETS)
-  private List<ListPolicyPresetsItem> presets = new ArrayList<ListPolicyPresetsItem>();
+  private List<GetPolicyResponseShippingPresets> presets = new ArrayList<GetPolicyResponseShippingPresets>();
 
   public GetPolicyResponseShipping() { 
   }
@@ -67,13 +67,13 @@ public class GetPolicyResponseShipping {
   }
 
 
-  public GetPolicyResponseShipping presets(List<ListPolicyPresetsItem> presets) {
+  public GetPolicyResponseShipping presets(List<GetPolicyResponseShippingPresets> presets) {
     
     this.presets = presets;
     return this;
   }
 
-  public GetPolicyResponseShipping addPresetsItem(ListPolicyPresetsItem presetsItem) {
+  public GetPolicyResponseShipping addPresetsItem(GetPolicyResponseShippingPresets presetsItem) {
     this.presets.add(presetsItem);
     return this;
   }
@@ -85,12 +85,12 @@ public class GetPolicyResponseShipping {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<ListPolicyPresetsItem> getPresets() {
+  public List<GetPolicyResponseShippingPresets> getPresets() {
     return presets;
   }
 
 
-  public void setPresets(List<ListPolicyPresetsItem> presets) {
+  public void setPresets(List<GetPolicyResponseShippingPresets> presets) {
     this.presets = presets;
   }
 

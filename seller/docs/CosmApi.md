@@ -38,7 +38,7 @@ Method | HTTP request | Description
 
 <a name="createCosmAttestationAnchor"></a>
 # **createCosmAttestationAnchor**
-> CreateCosmAttestationAnchorResponse createCosmAttestationAnchor(id)
+> CreateCosmAttestationAnchorResponse createCosmAttestationAnchor(id, createCosmAttestationAnchorRequest).execute();
 
 Record a signature for a commitment anchored BY HAND.
 
@@ -65,8 +65,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest = new CreateCosmAttestationAnchorRequest(); // CreateCosmAttestationAnchorRequest | 
     try {
-      CreateCosmAttestationAnchorResponse result = apiInstance.createCosmAttestationAnchor(id);
+      CreateCosmAttestationAnchorResponse result = apiInstance.createCosmAttestationAnchor(id, createCosmAttestationAnchorRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmAttestationAnchor");
@@ -84,6 +86,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createCosmAttestationAnchorRequest** | **CreateCosmAttestationAnchorRequest**|  |
 
 ### Return type
 
@@ -95,7 +98,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -111,7 +114,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmAuction"></a>
 # **createCosmAuction**
-> CreateCosmAuctionResponse createCosmAuction()
+> CreateCosmAuctionResponse createCosmAuction(createCosmAuctionRequest).execute();
 
 List an owned cosmetic for COSM.
 
@@ -137,8 +140,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    CreateCosmAuctionRequest createCosmAuctionRequest = new CreateCosmAuctionRequest(); // CreateCosmAuctionRequest | 
     try {
-      CreateCosmAuctionResponse result = apiInstance.createCosmAuction();
+      CreateCosmAuctionResponse result = apiInstance.createCosmAuction(createCosmAuctionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmAuction");
@@ -152,7 +157,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmAuctionRequest** | **CreateCosmAuctionRequest**|  |
 
 ### Return type
 
@@ -164,7 +172,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -180,7 +188,7 @@ This endpoint does not need any parameter.
 
 <a name="createCosmAuctionBuy"></a>
 # **createCosmAuctionBuy**
-> CreateCosmFusionResponse createCosmAuctionBuy(id)
+> CreateCosmFusionResponse createCosmAuctionBuy(id, subjectIdRequest).execute();
 
 Buy an open listing.
 
@@ -207,8 +215,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String id = "id_example"; // String | 
+    SubjectIdRequest subjectIdRequest = new SubjectIdRequest(); // SubjectIdRequest | 
     try {
-      CreateCosmFusionResponse result = apiInstance.createCosmAuctionBuy(id);
+      CreateCosmFusionResponse result = apiInstance.createCosmAuctionBuy(id, subjectIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmAuctionBuy");
@@ -226,6 +236,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -237,7 +248,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -253,7 +264,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmCosmeticBuy"></a>
 # **createCosmCosmeticBuy**
-> CreateCosmCosmeticBuyResponse createCosmCosmeticBuy(id)
+> CreateCosmCosmeticBuyResponse createCosmCosmeticBuy(id, subjectIdRequest).execute();
 
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
 
@@ -280,8 +291,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String id = "id_example"; // String | 
+    SubjectIdRequest subjectIdRequest = new SubjectIdRequest(); // SubjectIdRequest | 
     try {
-      CreateCosmCosmeticBuyResponse result = apiInstance.createCosmCosmeticBuy(id);
+      CreateCosmCosmeticBuyResponse result = apiInstance.createCosmCosmeticBuy(id, subjectIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmCosmeticBuy");
@@ -299,6 +312,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -310,7 +324,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -326,7 +340,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmCosmeticBuyCbx"></a>
 # **createCosmCosmeticBuyCbx**
-> CreateCosmCosmeticBuyCbxResponse createCosmCosmeticBuyCbx(id)
+> CreateCosmCosmeticBuyCbxResponse createCosmCosmeticBuyCbx(id, createCosmCosmeticBuyCbxRequest).execute();
 
 Buy a dollar-priced cosmetic, paying in CBX.
 
@@ -353,8 +367,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest = new CreateCosmCosmeticBuyCbxRequest(); // CreateCosmCosmeticBuyCbxRequest | 
     try {
-      CreateCosmCosmeticBuyCbxResponse result = apiInstance.createCosmCosmeticBuyCbx(id);
+      CreateCosmCosmeticBuyCbxResponse result = apiInstance.createCosmCosmeticBuyCbx(id, createCosmCosmeticBuyCbxRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmCosmeticBuyCbx");
@@ -372,6 +388,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createCosmCosmeticBuyCbxRequest** | **CreateCosmCosmeticBuyCbxRequest**|  |
 
 ### Return type
 
@@ -383,7 +400,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -399,7 +416,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmCosmeticClaim"></a>
 # **createCosmCosmeticClaim**
-> CreateCosmCosmeticClaimResponse createCosmCosmeticClaim(id)
+> CreateCosmCosmeticClaimResponse createCosmCosmeticClaim(id, subjectIdRequest).execute();
 
 Claim a stake-exclusive cosmetic once tenure qualifies.
 
@@ -426,8 +443,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String id = "id_example"; // String | 
+    SubjectIdRequest subjectIdRequest = new SubjectIdRequest(); // SubjectIdRequest | 
     try {
-      CreateCosmCosmeticClaimResponse result = apiInstance.createCosmCosmeticClaim(id);
+      CreateCosmCosmeticClaimResponse result = apiInstance.createCosmCosmeticClaim(id, subjectIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmCosmeticClaim");
@@ -445,6 +464,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -456,7 +476,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -472,7 +492,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmFusion"></a>
 # **createCosmFusion**
-> CreateCosmFusionResponse createCosmFusion(recipeId)
+> CreateCosmFusionResponse createCosmFusion(recipeId, subjectIdRequest).execute();
 
 Fuse two cosmetics plus COSM into a rarer one.
 
@@ -499,8 +519,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String recipeId = "recipeId_example"; // String | 
+    SubjectIdRequest subjectIdRequest = new SubjectIdRequest(); // SubjectIdRequest | 
     try {
-      CreateCosmFusionResponse result = apiInstance.createCosmFusion(recipeId);
+      CreateCosmFusionResponse result = apiInstance.createCosmFusion(recipeId, subjectIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmFusion");
@@ -518,6 +540,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **recipeId** | **String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -529,7 +552,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -545,7 +568,7 @@ Name | Type | Description  | Notes
 
 <a name="createCosmHandle"></a>
 # **createCosmHandle**
-> CreateCosmHandleResponse createCosmHandle()
+> CreateCosmHandleResponse createCosmHandle(createCosmHandleRequest).execute();
 
 Claim a vanity handle, burning COSM.
 
@@ -571,8 +594,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    CreateCosmHandleRequest createCosmHandleRequest = new CreateCosmHandleRequest(); // CreateCosmHandleRequest | 
     try {
-      CreateCosmHandleResponse result = apiInstance.createCosmHandle();
+      CreateCosmHandleResponse result = apiInstance.createCosmHandle(createCosmHandleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmHandle");
@@ -586,7 +611,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmHandleRequest** | **CreateCosmHandleRequest**|  |
 
 ### Return type
 
@@ -598,7 +626,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -614,7 +642,7 @@ This endpoint does not need any parameter.
 
 <a name="createCosmWithdrawal"></a>
 # **createCosmWithdrawal**
-> CreateCosmWithdrawalResponse createCosmWithdrawal()
+> CreateCosmWithdrawalResponse createCosmWithdrawal(createCosmWithdrawalRequest).execute();
 
 Request a withdrawal to your own proven wallet. REFUSES today.
 
@@ -640,8 +668,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    CreateCosmWithdrawalRequest createCosmWithdrawalRequest = new CreateCosmWithdrawalRequest(); // CreateCosmWithdrawalRequest | 
     try {
-      CreateCosmWithdrawalResponse result = apiInstance.createCosmWithdrawal();
+      CreateCosmWithdrawalResponse result = apiInstance.createCosmWithdrawal(createCosmWithdrawalRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#createCosmWithdrawal");
@@ -655,7 +685,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmWithdrawalRequest** | **CreateCosmWithdrawalRequest**|  |
 
 ### Return type
 
@@ -667,7 +700,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -683,7 +716,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteCosmHandle"></a>
 # **deleteCosmHandle**
-> DeleteCosmHandleResponse deleteCosmHandle()
+> DeleteCosmHandleResponse deleteCosmHandle().deleteCosmHandleRequest(deleteCosmHandleRequest).execute();
 
 Release a handle. NOTHING IS REFUNDED.
 
@@ -709,8 +742,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    DeleteCosmHandleRequest deleteCosmHandleRequest = new DeleteCosmHandleRequest(); // DeleteCosmHandleRequest | 
     try {
-      DeleteCosmHandleResponse result = apiInstance.deleteCosmHandle();
+      DeleteCosmHandleResponse result = apiInstance.deleteCosmHandle()
+            .deleteCosmHandleRequest(deleteCosmHandleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#deleteCosmHandle");
@@ -724,7 +760,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deleteCosmHandleRequest** | **DeleteCosmHandleRequest**|  | [optional]
 
 ### Return type
 
@@ -736,7 +775,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -752,7 +791,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteCosmPeg"></a>
 # **deleteCosmPeg**
-> DeleteCosmPegResponse deleteCosmPeg(listingId)
+> DeleteCosmPegResponse deleteCosmPeg(listingId).deleteCosmPegRequest(deleteCosmPegRequest).execute();
 
 Stop repricing. The current ask stays where it is.
 
@@ -779,8 +818,11 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String listingId = "listingId_example"; // String | 
+    DeleteCosmPegRequest deleteCosmPegRequest = new DeleteCosmPegRequest(); // DeleteCosmPegRequest | 
     try {
-      DeleteCosmPegResponse result = apiInstance.deleteCosmPeg(listingId);
+      DeleteCosmPegResponse result = apiInstance.deleteCosmPeg(listingId)
+            .deleteCosmPegRequest(deleteCosmPegRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#deleteCosmPeg");
@@ -798,6 +840,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listingId** | **String**|  |
+ **deleteCosmPegRequest** | **DeleteCosmPegRequest**|  | [optional]
 
 ### Return type
 
@@ -809,7 +852,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -825,7 +868,7 @@ Name | Type | Description  | Notes
 
 <a name="getCosmAttestationProof"></a>
 # **getCosmAttestationProof**
-> GetCosmAttestationProofResponse getCosmAttestationProof(id)
+> GetCosmAttestationProofResponse getCosmAttestationProof(id, subjectId).execute();
 
 A Merkle inclusion proof for one subject, against a published root.
 
@@ -852,8 +895,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String id = "id_example"; // String | 
+    String subjectId = "subjectId_example"; // String | 
     try {
-      GetCosmAttestationProofResponse result = apiInstance.getCosmAttestationProof(id);
+      GetCosmAttestationProofResponse result = apiInstance.getCosmAttestationProof(id, subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#getCosmAttestationProof");
@@ -871,6 +916,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **subjectId** | **String**|  |
 
 ### Return type
 
@@ -898,7 +944,7 @@ Name | Type | Description  | Notes
 
 <a name="getCosmAuctionQuote"></a>
 # **getCosmAuctionQuote**
-> GetCosmAuctionQuoteResponse getCosmAuctionQuote()
+> GetCosmAuctionQuoteResponse getCosmAuctionQuote().execute();
 
 What an auction listing would cost in fees.
 
@@ -925,7 +971,8 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     try {
-      GetCosmAuctionQuoteResponse result = apiInstance.getCosmAuctionQuote();
+      GetCosmAuctionQuoteResponse result = apiInstance.getCosmAuctionQuote()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#getCosmAuctionQuote");
@@ -967,7 +1014,7 @@ This endpoint does not need any parameter.
 
 <a name="getCosmBalance"></a>
 # **getCosmBalance**
-> GetCosmBalanceResponse getCosmBalance()
+> GetCosmBalanceResponse getCosmBalance(subjectId).execute();
 
 A subject&#39;s COSM balance and the earn rate in force.
 
@@ -993,8 +1040,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String subjectId = "subjectId_example"; // String | 
     try {
-      GetCosmBalanceResponse result = apiInstance.getCosmBalance();
+      GetCosmBalanceResponse result = apiInstance.getCosmBalance(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#getCosmBalance");
@@ -1008,7 +1057,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  |
 
 ### Return type
 
@@ -1036,7 +1088,7 @@ This endpoint does not need any parameter.
 
 <a name="getCosmEmployeeFeeQuote"></a>
 # **getCosmEmployeeFeeQuote**
-> GetCosmEmployeeFeeQuoteResponse getCosmEmployeeFeeQuote()
+> GetCosmEmployeeFeeQuoteResponse getCosmEmployeeFeeQuote(totalCents).execute();
 
 What one shop-employee conversation will cost, in COSM.
 
@@ -1062,8 +1114,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    BigDecimal totalCents = new BigDecimal(78); // BigDecimal | 
     try {
-      GetCosmEmployeeFeeQuoteResponse result = apiInstance.getCosmEmployeeFeeQuote();
+      GetCosmEmployeeFeeQuoteResponse result = apiInstance.getCosmEmployeeFeeQuote(totalCents)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#getCosmEmployeeFeeQuote");
@@ -1077,7 +1131,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **totalCents** | **BigDecimal**|  |
 
 ### Return type
 
@@ -1105,7 +1162,7 @@ This endpoint does not need any parameter.
 
 <a name="getCosmHandle"></a>
 # **getCosmHandle**
-> GetCosmHandleResponse getCosmHandle(handle)
+> GetCosmHandleResponse getCosmHandle(handle).execute();
 
 Is this handle available, and what does it cost?
 
@@ -1133,7 +1190,8 @@ public class Example {
     CosmApi apiInstance = new CosmApi(defaultClient);
     String handle = "handle_example"; // String | 
     try {
-      GetCosmHandleResponse result = apiInstance.getCosmHandle(handle);
+      GetCosmHandleResponse result = apiInstance.getCosmHandle(handle)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#getCosmHandle");
@@ -1178,7 +1236,7 @@ Name | Type | Description  | Notes
 
 <a name="getCosmStakeTenure"></a>
 # **getCosmStakeTenure**
-> GetCosmStakeTenureResponse getCosmStakeTenure()
+> GetCosmStakeTenureResponse getCosmStakeTenure(subjectId).execute();
 
 How long a subject has held a stake continuously, in days.
 
@@ -1204,8 +1262,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String subjectId = "subjectId_example"; // String | 
     try {
-      GetCosmStakeTenureResponse result = apiInstance.getCosmStakeTenure();
+      GetCosmStakeTenureResponse result = apiInstance.getCosmStakeTenure(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#getCosmStakeTenure");
@@ -1219,7 +1279,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  |
 
 ### Return type
 
@@ -1247,7 +1310,7 @@ This endpoint does not need any parameter.
 
 <a name="getCosmSupply"></a>
 # **getCosmSupply**
-> GetCosmSupplyResponse getCosmSupply()
+> GetCosmSupplyResponse getCosmSupply().execute();
 
 Total supply — minted, burned, circulating.
 
@@ -1274,7 +1337,8 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     try {
-      GetCosmSupplyResponse result = apiInstance.getCosmSupply();
+      GetCosmSupplyResponse result = apiInstance.getCosmSupply()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#getCosmSupply");
@@ -1316,7 +1380,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmAttestations"></a>
 # **listCosmAttestations**
-> ListCosmAttestationsResponse listCosmAttestations()
+> ListCosmAttestationsResponse listCosmAttestations().kind(kind).limit(limit).execute();
 
 Published Merkle commitments. What you can check instead of trusting us.
 
@@ -1342,8 +1406,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String kind = "cosm_emission"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListCosmAttestationsResponse result = apiInstance.listCosmAttestations();
+      ListCosmAttestationsResponse result = apiInstance.listCosmAttestations()
+            .kind(kind)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmAttestations");
@@ -1357,7 +1426,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] [enum: cosm_emission, cbx_liability]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -1385,7 +1458,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmAuction"></a>
 # **listCosmAuction**
-> ListCosmAuctionResponse listCosmAuction()
+> ListCosmAuctionResponse listCosmAuction().cosmeticId(cosmeticId).execute();
 
 Open auction listings, priced in COSM.
 
@@ -1411,8 +1484,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String cosmeticId = "cosmeticId_example"; // String | 
     try {
-      ListCosmAuctionResponse result = apiInstance.listCosmAuction();
+      ListCosmAuctionResponse result = apiInstance.listCosmAuction()
+            .cosmeticId(cosmeticId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmAuction");
@@ -1426,7 +1502,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosmeticId** | **String**|  | [optional]
 
 ### Return type
 
@@ -1454,7 +1533,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmCosmetics"></a>
 # **listCosmCosmetics**
-> ListCosmCosmeticsResponse listCosmCosmetics()
+> ListCosmCosmeticsResponse listCosmCosmetics().tier(tier).slot(slot).execute();
 
 The cosmetics catalogue.
 
@@ -1480,8 +1559,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String tier = "premium"; // String | 
+    String slot = "slot_example"; // String | 
     try {
-      ListCosmCosmeticsResponse result = apiInstance.listCosmCosmetics();
+      ListCosmCosmeticsResponse result = apiInstance.listCosmCosmetics()
+            .tier(tier)
+            .slot(slot)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmCosmetics");
@@ -1495,7 +1579,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tier** | **String**|  | [optional] [enum: premium, earned, stake_exclusive]
+ **slot** | **String**|  | [optional]
 
 ### Return type
 
@@ -1523,7 +1611,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmGoals"></a>
 # **listCosmGoals**
-> ListCosmGoalsResponse listCosmGoals()
+> ListCosmGoalsResponse listCosmGoals().execute();
 
 Community burn goal progress.
 
@@ -1550,7 +1638,8 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     try {
-      ListCosmGoalsResponse result = apiInstance.listCosmGoals();
+      ListCosmGoalsResponse result = apiInstance.listCosmGoals()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmGoals");
@@ -1592,7 +1681,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmInventory"></a>
 # **listCosmInventory**
-> ListCosmInventoryResponse listCosmInventory()
+> ListCosmInventoryResponse listCosmInventory(subjectId).execute();
 
 Cosmetics a subject holds.
 
@@ -1618,8 +1707,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String subjectId = "subjectId_example"; // String | 
     try {
-      ListCosmInventoryResponse result = apiInstance.listCosmInventory();
+      ListCosmInventoryResponse result = apiInstance.listCosmInventory(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmInventory");
@@ -1633,7 +1724,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  |
 
 ### Return type
 
@@ -1661,7 +1755,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmPegs"></a>
 # **listCosmPegs**
-> ListCosmPegsResponse listCosmPegs()
+> ListCosmPegsResponse listCosmPegs(sellerUserId).execute();
 
 CBX-pegged listings and why each last moved.
 
@@ -1687,8 +1781,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String sellerUserId = "sellerUserId_example"; // String | 
     try {
-      ListCosmPegsResponse result = apiInstance.listCosmPegs();
+      ListCosmPegsResponse result = apiInstance.listCosmPegs(sellerUserId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmPegs");
@@ -1702,7 +1798,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sellerUserId** | **String**|  |
 
 ### Return type
 
@@ -1730,7 +1829,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmSupplyEpochs"></a>
 # **listCosmSupplyEpochs**
-> ListCosmSupplyEpochsResponse listCosmSupplyEpochs()
+> ListCosmSupplyEpochsResponse listCosmSupplyEpochs().execute();
 
 Per-epoch emission against the backstop.
 
@@ -1757,7 +1856,8 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     try {
-      ListCosmSupplyEpochsResponse result = apiInstance.listCosmSupplyEpochs();
+      ListCosmSupplyEpochsResponse result = apiInstance.listCosmSupplyEpochs()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmSupplyEpochs");
@@ -1799,7 +1899,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmSupplySchedule"></a>
 # **listCosmSupplySchedule**
-> ListCosmSupplyScheduleResponse listCosmSupplySchedule()
+> ListCosmSupplyScheduleResponse listCosmSupplySchedule().execute();
 
 The published emission taper. Fixed years ahead.
 
@@ -1826,7 +1926,8 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     try {
-      ListCosmSupplyScheduleResponse result = apiInstance.listCosmSupplySchedule();
+      ListCosmSupplyScheduleResponse result = apiInstance.listCosmSupplySchedule()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmSupplySchedule");
@@ -1868,7 +1969,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmUnlocks"></a>
 # **listCosmUnlocks**
-> ListCosmUnlocksResponse listCosmUnlocks()
+> ListCosmUnlocksResponse listCosmUnlocks(subjectId).execute();
 
 Which spatial cosmetic values this subject may apply.
 
@@ -1894,8 +1995,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String subjectId = "subjectId_example"; // String | 
     try {
-      ListCosmUnlocksResponse result = apiInstance.listCosmUnlocks();
+      ListCosmUnlocksResponse result = apiInstance.listCosmUnlocks(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmUnlocks");
@@ -1909,7 +2012,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  |
 
 ### Return type
 
@@ -1937,7 +2043,7 @@ This endpoint does not need any parameter.
 
 <a name="listCosmWithdrawals"></a>
 # **listCosmWithdrawals**
-> ListCosmWithdrawalsResponse listCosmWithdrawals()
+> ListCosmWithdrawalsResponse listCosmWithdrawals(subjectId).execute();
 
 Withdrawal history, and whether withdrawals are open at all.
 
@@ -1963,8 +2069,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    String subjectId = "subjectId_example"; // String | 
     try {
-      ListCosmWithdrawalsResponse result = apiInstance.listCosmWithdrawals();
+      ListCosmWithdrawalsResponse result = apiInstance.listCosmWithdrawals(subjectId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#listCosmWithdrawals");
@@ -1978,7 +2086,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **String**|  |
 
 ### Return type
 
@@ -2006,7 +2117,7 @@ This endpoint does not need any parameter.
 
 <a name="updateCosmCosmeticUnlock"></a>
 # **updateCosmCosmeticUnlock**
-> UpdateCosmCosmeticUnlockResponse updateCosmCosmeticUnlock(id)
+> UpdateCosmCosmeticUnlockResponse updateCosmCosmeticUnlock(id, updateCosmCosmeticUnlockRequest).execute();
 
 Set (or clear) what a cosmetic unlocks spatially.
 
@@ -2033,8 +2144,10 @@ public class Example {
 
     CosmApi apiInstance = new CosmApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest = new UpdateCosmCosmeticUnlockRequest(); // UpdateCosmCosmeticUnlockRequest | 
     try {
-      UpdateCosmCosmeticUnlockResponse result = apiInstance.updateCosmCosmeticUnlock(id);
+      UpdateCosmCosmeticUnlockResponse result = apiInstance.updateCosmCosmeticUnlock(id, updateCosmCosmeticUnlockRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#updateCosmCosmeticUnlock");
@@ -2052,6 +2165,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateCosmCosmeticUnlockRequest** | **UpdateCosmCosmeticUnlockRequest**|  |
 
 ### Return type
 
@@ -2063,7 +2177,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2079,7 +2193,7 @@ Name | Type | Description  | Notes
 
 <a name="updateCosmPeg"></a>
 # **updateCosmPeg**
-> UpdateCosmPegResponse updateCosmPeg()
+> UpdateCosmPegResponse updateCosmPeg(updateCosmPegRequest).execute();
 
 Set or update a CBX price peg. OFF unless you turn it on.
 
@@ -2105,8 +2219,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     CosmApi apiInstance = new CosmApi(defaultClient);
+    UpdateCosmPegRequest updateCosmPegRequest = new UpdateCosmPegRequest(); // UpdateCosmPegRequest | 
     try {
-      UpdateCosmPegResponse result = apiInstance.updateCosmPeg();
+      UpdateCosmPegResponse result = apiInstance.updateCosmPeg(updateCosmPegRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CosmApi#updateCosmPeg");
@@ -2120,7 +2236,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateCosmPegRequest** | **UpdateCosmPegRequest**|  |
 
 ### Return type
 
@@ -2132,7 +2251,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

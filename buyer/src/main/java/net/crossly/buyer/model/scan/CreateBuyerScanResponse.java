@@ -30,13 +30,13 @@ import net.crossly.buyer.model.lockon.CreateBuyerLockonConfirmResponseAlternates
 import net.crossly.buyer.model.lockon.CreateBuyerLockonConfirmResponseCoupon;
 import net.crossly.buyer.model.lockon.CreateBuyerLockonConfirmResponseCrossly;
 import net.crossly.buyer.model.lockon.CreateBuyerLockonConfirmResponseOffsite;
-import net.crossly.buyer.model.scan.CreateBuyerScanResponseIdentifier;
+import net.crossly.buyer.model.common.NsValue;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateBuyerScanResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerScanResponse {
   /**
    * Gets or Sets verdict
@@ -182,7 +182,7 @@ public class CreateBuyerScanResponse {
 
   public static final String SERIALIZED_NAME_IDENTIFIER = "identifier";
   @SerializedName(SERIALIZED_NAME_IDENTIFIER)
-  private CreateBuyerScanResponseIdentifier identifier;
+  private NsValue identifier;
 
   public static final String SERIALIZED_NAME_VISUAL_MATCHES = "visualMatches";
   @SerializedName(SERIALIZED_NAME_VISUAL_MATCHES)
@@ -449,7 +449,7 @@ public class CreateBuyerScanResponse {
   }
 
 
-  public CreateBuyerScanResponse identifier(CreateBuyerScanResponseIdentifier identifier) {
+  public CreateBuyerScanResponse identifier(NsValue identifier) {
     
     this.identifier = identifier;
     return this;
@@ -462,12 +462,12 @@ public class CreateBuyerScanResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public CreateBuyerScanResponseIdentifier getIdentifier() {
+  public NsValue getIdentifier() {
     return identifier;
   }
 
 
-  public void setIdentifier(CreateBuyerScanResponseIdentifier identifier) {
+  public void setIdentifier(NsValue identifier) {
     this.identifier = identifier;
   }
 

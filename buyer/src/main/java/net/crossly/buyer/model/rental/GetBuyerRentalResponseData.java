@@ -42,7 +42,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBuyerRentalResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerRentalResponseData {
   public static final String SERIALIZED_NAME_LISTING_ID = "listingId";
   @SerializedName(SERIALIZED_NAME_LISTING_ID)
@@ -156,6 +156,14 @@ public class GetBuyerRentalResponseData {
   public static final String SERIALIZED_NAME_RETURN_POLICY = "returnPolicy";
   @SerializedName(SERIALIZED_NAME_RETURN_POLICY)
   private String returnPolicy;
+
+  public static final String SERIALIZED_NAME_POLICY = "policy";
+  @SerializedName(SERIALIZED_NAME_POLICY)
+  private Map<String, Object> policy = null;
+
+  public static final String SERIALIZED_NAME_CLAIM_WINDOW_DAYS = "claimWindowDays";
+  @SerializedName(SERIALIZED_NAME_CLAIM_WINDOW_DAYS)
+  private BigDecimal claimWindowDays;
 
   public static final String SERIALIZED_NAME_CANCELLATION = "cancellation";
   @SerializedName(SERIALIZED_NAME_CANCELLATION)
@@ -735,6 +743,60 @@ public class GetBuyerRentalResponseData {
 
   public void setReturnPolicy(String returnPolicy) {
     this.returnPolicy = returnPolicy;
+  }
+
+
+  public GetBuyerRentalResponseData policy(Map<String, Object> policy) {
+    
+    this.policy = policy;
+    return this;
+  }
+
+  public GetBuyerRentalResponseData putPolicyItem(String key, Object policyItem) {
+    if (this.policy == null) {
+      this.policy = new HashMap<String, Object>();
+    }
+    this.policy.put(key, policyItem);
+    return this;
+  }
+
+   /**
+   * Get policy
+   * @return policy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public Map<String, Object> getPolicy() {
+    return policy;
+  }
+
+
+  public void setPolicy(Map<String, Object> policy) {
+    this.policy = policy;
+  }
+
+
+  public GetBuyerRentalResponseData claimWindowDays(BigDecimal claimWindowDays) {
+    
+    this.claimWindowDays = claimWindowDays;
+    return this;
+  }
+
+   /**
+   * Get claimWindowDays
+   * @return claimWindowDays
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getClaimWindowDays() {
+    return claimWindowDays;
+  }
+
+
+  public void setClaimWindowDays(BigDecimal claimWindowDays) {
+    this.claimWindowDays = claimWindowDays;
   }
 
 
@@ -1996,6 +2058,8 @@ public class GetBuyerRentalResponseData {
         Objects.equals(this.inspection, getBuyerRentalResponseData.inspection) &&
         Objects.equals(this.checklist, getBuyerRentalResponseData.checklist) &&
         Objects.equals(this.returnPolicy, getBuyerRentalResponseData.returnPolicy) &&
+        Objects.equals(this.policy, getBuyerRentalResponseData.policy) &&
+        Objects.equals(this.claimWindowDays, getBuyerRentalResponseData.claimWindowDays) &&
         Objects.equals(this.cancellation, getBuyerRentalResponseData.cancellation) &&
         Objects.equals(this.claimWindowEndsAt, getBuyerRentalResponseData.claimWindowEndsAt) &&
         Objects.equals(this.daysLeft, getBuyerRentalResponseData.daysLeft) &&
@@ -2056,7 +2120,7 @@ public class GetBuyerRentalResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(listingId, threadId, shipping, depositStatus, statusLabel, overdue, renterName, timeline, events, extensions, extension, buyout, inspection, checklist, returnPolicy, cancellation, claimWindowEndsAt, daysLeft, actions, payments, shippedAt, returnedAt, closedAt, createdAt, shipTo, platformListingId, payoutTiming, payoutReleasedAt, orderId, crosslyFeeCents, id, status, slug, title, imageUrl, startDate, endDate, days, rentCents, shippingCents, depositCents, outboundTracking, returnTracking, labelUrl, claimCents, claimNote, claimPhotos, claimDisputed, conditionPhotosOut, conditionPhotosIn, approvalDueAt, depositRefundedCents, unit, fulfilment, cleaningFeeCents, damageWaiver, damageWaiverCents, lateFeeCents, rentRefundedCents, buyoutCents, charges, conditionPhotosReturn, approvedAt, deliveredAt, returnShippedAt, inspectedAt, boughtOutAt);
+    return Objects.hash(listingId, threadId, shipping, depositStatus, statusLabel, overdue, renterName, timeline, events, extensions, extension, buyout, inspection, checklist, returnPolicy, policy, claimWindowDays, cancellation, claimWindowEndsAt, daysLeft, actions, payments, shippedAt, returnedAt, closedAt, createdAt, shipTo, platformListingId, payoutTiming, payoutReleasedAt, orderId, crosslyFeeCents, id, status, slug, title, imageUrl, startDate, endDate, days, rentCents, shippingCents, depositCents, outboundTracking, returnTracking, labelUrl, claimCents, claimNote, claimPhotos, claimDisputed, conditionPhotosOut, conditionPhotosIn, approvalDueAt, depositRefundedCents, unit, fulfilment, cleaningFeeCents, damageWaiver, damageWaiverCents, lateFeeCents, rentRefundedCents, buyoutCents, charges, conditionPhotosReturn, approvedAt, deliveredAt, returnShippedAt, inspectedAt, boughtOutAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2085,6 +2149,8 @@ public class GetBuyerRentalResponseData {
     sb.append("    inspection: ").append(toIndentedString(inspection)).append("\n");
     sb.append("    checklist: ").append(toIndentedString(checklist)).append("\n");
     sb.append("    returnPolicy: ").append(toIndentedString(returnPolicy)).append("\n");
+    sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
+    sb.append("    claimWindowDays: ").append(toIndentedString(claimWindowDays)).append("\n");
     sb.append("    cancellation: ").append(toIndentedString(cancellation)).append("\n");
     sb.append("    claimWindowEndsAt: ").append(toIndentedString(claimWindowEndsAt)).append("\n");
     sb.append("    daysLeft: ").append(toIndentedString(daysLeft)).append("\n");

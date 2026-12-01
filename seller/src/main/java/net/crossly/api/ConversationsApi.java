@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -78,26 +78,7 @@ public class ConversationsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createConversationMessage
-     * @param id  (required)
-     * @param createConversationMessageRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createConversationMessageCall(UUID id, CreateConversationMessageRequest createConversationMessageRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createConversationMessageCall(UUID id, CreateConversationMessageRequest createConversationMessageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -163,91 +144,120 @@ public class ConversationsApi {
 
     }
 
-    /**
-     * Reply to the buyer, on the marketplace the conversation is on (Crossly marketplace: straight into the thread). The message is in the thread at once with deliveryStatus &#39;sending&#39;; it settles to &#39;sent&#39; or &#39;failed&#39;. reply_not_supported when the thread cannot take a reply (a no-reply sender, a platform with no reply wire).
-     * 
-     * @param id  (required)
-     * @param createConversationMessageRequest  (required)
-     * @return CreateConversationMessageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateConversationMessageResponse createConversationMessage(UUID id, CreateConversationMessageRequest createConversationMessageRequest) throws ApiException {
-        ApiResponse<CreateConversationMessageResponse> localVarResp = createConversationMessageWithHttpInfo(id, createConversationMessageRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reply to the buyer, on the marketplace the conversation is on (Crossly marketplace: straight into the thread). The message is in the thread at once with deliveryStatus &#39;sending&#39;; it settles to &#39;sent&#39; or &#39;failed&#39;. reply_not_supported when the thread cannot take a reply (a no-reply sender, a platform with no reply wire).
-     * 
-     * @param id  (required)
-     * @param createConversationMessageRequest  (required)
-     * @return ApiResponse&lt;CreateConversationMessageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateConversationMessageResponse> createConversationMessageWithHttpInfo(UUID id, CreateConversationMessageRequest createConversationMessageRequest) throws ApiException {
+    private ApiResponse<CreateConversationMessageResponse> createConversationMessageWithHttpInfo(UUID id, CreateConversationMessageRequest createConversationMessageRequest) throws ApiException {
         okhttp3.Call localVarCall = createConversationMessageValidateBeforeCall(id, createConversationMessageRequest, null);
         Type localVarReturnType = new TypeToken<CreateConversationMessageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reply to the buyer, on the marketplace the conversation is on (Crossly marketplace: straight into the thread). The message is in the thread at once with deliveryStatus &#39;sending&#39;; it settles to &#39;sent&#39; or &#39;failed&#39;. reply_not_supported when the thread cannot take a reply (a no-reply sender, a platform with no reply wire). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param createConversationMessageRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createConversationMessageAsync(UUID id, CreateConversationMessageRequest createConversationMessageRequest, final ApiCallback<CreateConversationMessageResponse> _callback) throws ApiException {
+    private okhttp3.Call createConversationMessageAsync(UUID id, CreateConversationMessageRequest createConversationMessageRequest, final ApiCallback<CreateConversationMessageResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createConversationMessageValidateBeforeCall(id, createConversationMessageRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateConversationMessageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateConversationMessageRequest {
+        private final UUID id;
+        private final CreateConversationMessageRequest createConversationMessageRequest;
+
+        private APIcreateConversationMessageRequest(UUID id, CreateConversationMessageRequest createConversationMessageRequest) {
+            this.id = id;
+            this.createConversationMessageRequest = createConversationMessageRequest;
+        }
+
+        /**
+         * Build call for createConversationMessage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createConversationMessageCall(id, createConversationMessageRequest, _callback);
+        }
+
+        /**
+         * Execute createConversationMessage request
+         * @return CreateConversationMessageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateConversationMessageResponse execute() throws ApiException {
+            ApiResponse<CreateConversationMessageResponse> localVarResp = createConversationMessageWithHttpInfo(id, createConversationMessageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createConversationMessage request with HTTP info returned
+         * @return ApiResponse&lt;CreateConversationMessageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateConversationMessageResponse> executeWithHttpInfo() throws ApiException {
+            return createConversationMessageWithHttpInfo(id, createConversationMessageRequest);
+        }
+
+        /**
+         * Execute createConversationMessage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateConversationMessageResponse> _callback) throws ApiException {
+            return createConversationMessageAsync(id, createConversationMessageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for listConversationMessages
+     * Reply to the buyer, on the marketplace the conversation is on (Crossly marketplace: straight into the thread). The message is in the thread at once with deliveryStatus &#39;sending&#39;; it settles to &#39;sent&#39; or &#39;failed&#39;. reply_not_supported when the thread cannot take a reply (a no-reply sender, a platform with no reply wire).
+     * 
      * @param id  (required)
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 50)
-     * @param since  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createConversationMessageRequest  (required)
+     * @return APIcreateConversationMessageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -260,7 +270,10 @@ public class ConversationsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listConversationMessagesCall(UUID id, Integer page, Integer limit, OffsetDateTime since, final ApiCallback _callback) throws ApiException {
+    public APIcreateConversationMessageRequest createConversationMessage(UUID id, CreateConversationMessageRequest createConversationMessageRequest) {
+        return new APIcreateConversationMessageRequest(id, createConversationMessageRequest);
+    }
+    private okhttp3.Call listConversationMessagesCall(UUID id, Integer page, Integer limit, OffsetDateTime since, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -333,100 +346,150 @@ public class ConversationsApi {
 
     }
 
-    /**
-     * A conversation&#39;s messages, oldest first. sender is buyer | seller; a reply you sent shows deliveryStatus sending → sent | failed. since (ISO 8601): only messages sent at or after it.
-     * 
-     * @param id  (required)
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 50)
-     * @param since  (optional)
-     * @return ListConversationMessagesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListConversationMessagesResponse listConversationMessages(UUID id, Integer page, Integer limit, OffsetDateTime since) throws ApiException {
-        ApiResponse<ListConversationMessagesResponse> localVarResp = listConversationMessagesWithHttpInfo(id, page, limit, since);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A conversation&#39;s messages, oldest first. sender is buyer | seller; a reply you sent shows deliveryStatus sending → sent | failed. since (ISO 8601): only messages sent at or after it.
-     * 
-     * @param id  (required)
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 50)
-     * @param since  (optional)
-     * @return ApiResponse&lt;ListConversationMessagesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListConversationMessagesResponse> listConversationMessagesWithHttpInfo(UUID id, Integer page, Integer limit, OffsetDateTime since) throws ApiException {
+    private ApiResponse<ListConversationMessagesResponse> listConversationMessagesWithHttpInfo(UUID id, Integer page, Integer limit, OffsetDateTime since) throws ApiException {
         okhttp3.Call localVarCall = listConversationMessagesValidateBeforeCall(id, page, limit, since, null);
         Type localVarReturnType = new TypeToken<ListConversationMessagesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A conversation&#39;s messages, oldest first. sender is buyer | seller; a reply you sent shows deliveryStatus sending → sent | failed. since (ISO 8601): only messages sent at or after it. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 50)
-     * @param since  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listConversationMessagesAsync(UUID id, Integer page, Integer limit, OffsetDateTime since, final ApiCallback<ListConversationMessagesResponse> _callback) throws ApiException {
+    private okhttp3.Call listConversationMessagesAsync(UUID id, Integer page, Integer limit, OffsetDateTime since, final ApiCallback<ListConversationMessagesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listConversationMessagesValidateBeforeCall(id, page, limit, since, _callback);
         Type localVarReturnType = new TypeToken<ListConversationMessagesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistConversationMessagesRequest {
+        private final UUID id;
+        private Integer page;
+        private Integer limit;
+        private OffsetDateTime since;
+
+        private APIlistConversationMessagesRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional, default to 1)
+         * @return APIlistConversationMessagesRequest
+         */
+        public APIlistConversationMessagesRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 50)
+         * @return APIlistConversationMessagesRequest
+         */
+        public APIlistConversationMessagesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set since
+         * @param since  (optional)
+         * @return APIlistConversationMessagesRequest
+         */
+        public APIlistConversationMessagesRequest since(OffsetDateTime since) {
+            this.since = since;
+            return this;
+        }
+
+        /**
+         * Build call for listConversationMessages
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConversationMessagesCall(id, page, limit, since, _callback);
+        }
+
+        /**
+         * Execute listConversationMessages request
+         * @return ListConversationMessagesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConversationMessagesResponse execute() throws ApiException {
+            ApiResponse<ListConversationMessagesResponse> localVarResp = listConversationMessagesWithHttpInfo(id, page, limit, since);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConversationMessages request with HTTP info returned
+         * @return ApiResponse&lt;ListConversationMessagesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConversationMessagesResponse> executeWithHttpInfo() throws ApiException {
+            return listConversationMessagesWithHttpInfo(id, page, limit, since);
+        }
+
+        /**
+         * Execute listConversationMessages request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConversationMessagesResponse> _callback) throws ApiException {
+            return listConversationMessagesAsync(id, page, limit, since, _callback);
+        }
+    }
+
     /**
-     * Build call for listConversations
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param orderId  (optional)
-     * @param listingId  (optional)
-     * @param platform  (optional)
-     * @param updatedSince  (optional)
-     * @param search Contains-match (case-insensitive) on the buyer username or the thread subject. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A conversation&#39;s messages, oldest first. sender is buyer | seller; a reply you sent shows deliveryStatus sending → sent | failed. since (ISO 8601): only messages sent at or after it.
+     * 
+     * @param id  (required)
+     * @return APIlistConversationMessagesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -439,7 +502,10 @@ public class ConversationsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listConversationsCall(Integer page, Integer limit, UUID orderId, UUID listingId, String platform, OffsetDateTime updatedSince, String search, final ApiCallback _callback) throws ApiException {
+    public APIlistConversationMessagesRequest listConversationMessages(UUID id) {
+        return new APIlistConversationMessagesRequest(id);
+    }
+    private okhttp3.Call listConversationsCall(Integer page, Integer limit, UUID orderId, UUID listingId, String platform, OffsetDateTime updatedSince, String search, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -522,78 +588,191 @@ public class ConversationsApi {
 
     }
 
-    /**
-     * List buyer conversations, newest activity first. orderId: the conversation(s) about that order (same platform, its listing, its buyer). listingId: about that listing. updatedSince (ISO 8601): only threads with activity at or after it, for polling. search: contains-match on the buyer username or the subject (case-insensitive). Pair with the message.received webhook.
-     * 
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param orderId  (optional)
-     * @param listingId  (optional)
-     * @param platform  (optional)
-     * @param updatedSince  (optional)
-     * @param search Contains-match (case-insensitive) on the buyer username or the thread subject. (optional)
-     * @return ListConversationsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListConversationsResponse listConversations(Integer page, Integer limit, UUID orderId, UUID listingId, String platform, OffsetDateTime updatedSince, String search) throws ApiException {
-        ApiResponse<ListConversationsResponse> localVarResp = listConversationsWithHttpInfo(page, limit, orderId, listingId, platform, updatedSince, search);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List buyer conversations, newest activity first. orderId: the conversation(s) about that order (same platform, its listing, its buyer). listingId: about that listing. updatedSince (ISO 8601): only threads with activity at or after it, for polling. search: contains-match on the buyer username or the subject (case-insensitive). Pair with the message.received webhook.
-     * 
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param orderId  (optional)
-     * @param listingId  (optional)
-     * @param platform  (optional)
-     * @param updatedSince  (optional)
-     * @param search Contains-match (case-insensitive) on the buyer username or the thread subject. (optional)
-     * @return ApiResponse&lt;ListConversationsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListConversationsResponse> listConversationsWithHttpInfo(Integer page, Integer limit, UUID orderId, UUID listingId, String platform, OffsetDateTime updatedSince, String search) throws ApiException {
+    private ApiResponse<ListConversationsResponse> listConversationsWithHttpInfo(Integer page, Integer limit, UUID orderId, UUID listingId, String platform, OffsetDateTime updatedSince, String search) throws ApiException {
         okhttp3.Call localVarCall = listConversationsValidateBeforeCall(page, limit, orderId, listingId, platform, updatedSince, search, null);
         Type localVarReturnType = new TypeToken<ListConversationsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listConversationsAsync(Integer page, Integer limit, UUID orderId, UUID listingId, String platform, OffsetDateTime updatedSince, String search, final ApiCallback<ListConversationsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listConversationsValidateBeforeCall(page, limit, orderId, listingId, platform, updatedSince, search, _callback);
+        Type localVarReturnType = new TypeToken<ListConversationsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistConversationsRequest {
+        private Integer page;
+        private Integer limit;
+        private UUID orderId;
+        private UUID listingId;
+        private String platform;
+        private OffsetDateTime updatedSince;
+        private String search;
+
+        private APIlistConversationsRequest() {
+        }
+
+        /**
+         * Set page
+         * @param page  (optional, default to 1)
+         * @return APIlistConversationsRequest
+         */
+        public APIlistConversationsRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistConversationsRequest
+         */
+        public APIlistConversationsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set orderId
+         * @param orderId  (optional)
+         * @return APIlistConversationsRequest
+         */
+        public APIlistConversationsRequest orderId(UUID orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+
+        /**
+         * Set listingId
+         * @param listingId  (optional)
+         * @return APIlistConversationsRequest
+         */
+        public APIlistConversationsRequest listingId(UUID listingId) {
+            this.listingId = listingId;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIlistConversationsRequest
+         */
+        public APIlistConversationsRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set updatedSince
+         * @param updatedSince  (optional)
+         * @return APIlistConversationsRequest
+         */
+        public APIlistConversationsRequest updatedSince(OffsetDateTime updatedSince) {
+            this.updatedSince = updatedSince;
+            return this;
+        }
+
+        /**
+         * Set search
+         * @param search Contains-match (case-insensitive) on the buyer username or the thread subject. (optional)
+         * @return APIlistConversationsRequest
+         */
+        public APIlistConversationsRequest search(String search) {
+            this.search = search;
+            return this;
+        }
+
+        /**
+         * Build call for listConversations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listConversationsCall(page, limit, orderId, listingId, platform, updatedSince, search, _callback);
+        }
+
+        /**
+         * Execute listConversations request
+         * @return ListConversationsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListConversationsResponse execute() throws ApiException {
+            ApiResponse<ListConversationsResponse> localVarResp = listConversationsWithHttpInfo(page, limit, orderId, listingId, platform, updatedSince, search);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listConversations request with HTTP info returned
+         * @return ApiResponse&lt;ListConversationsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListConversationsResponse> executeWithHttpInfo() throws ApiException {
+            return listConversationsWithHttpInfo(page, limit, orderId, listingId, platform, updatedSince, search);
+        }
+
+        /**
+         * Execute listConversations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListConversationsResponse> _callback) throws ApiException {
+            return listConversationsAsync(page, limit, orderId, listingId, platform, updatedSince, search, _callback);
+        }
+    }
+
     /**
-     * List buyer conversations, newest activity first. orderId: the conversation(s) about that order (same platform, its listing, its buyer). listingId: about that listing. updatedSince (ISO 8601): only threads with activity at or after it, for polling. search: contains-match on the buyer username or the subject (case-insensitive). Pair with the message.received webhook. (asynchronously)
+     * List buyer conversations, newest activity first. orderId: the conversation(s) about that order (same platform, its listing, its buyer). listingId: about that listing. updatedSince (ISO 8601): only threads with activity at or after it, for polling. search: contains-match on the buyer username or the subject (case-insensitive). Pair with the message.received webhook.
      * 
-     * @param page  (optional, default to 1)
-     * @param limit  (optional, default to 25)
-     * @param orderId  (optional)
-     * @param listingId  (optional)
-     * @param platform  (optional)
-     * @param updatedSince  (optional)
-     * @param search Contains-match (case-insensitive) on the buyer username or the thread subject. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistConversationsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -606,11 +785,7 @@ public class ConversationsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listConversationsAsync(Integer page, Integer limit, UUID orderId, UUID listingId, String platform, OffsetDateTime updatedSince, String search, final ApiCallback<ListConversationsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listConversationsValidateBeforeCall(page, limit, orderId, listingId, platform, updatedSince, search, _callback);
-        Type localVarReturnType = new TypeToken<ListConversationsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistConversationsRequest listConversations() {
+        return new APIlistConversationsRequest();
     }
 }

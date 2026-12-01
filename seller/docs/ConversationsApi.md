@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="createConversationMessage"></a>
 # **createConversationMessage**
-> CreateConversationMessageResponse createConversationMessage(id, createConversationMessageRequest)
+> CreateConversationMessageResponse createConversationMessage(id, createConversationMessageRequest).execute();
 
 Reply to the buyer, on the marketplace the conversation is on (Crossly marketplace: straight into the thread). The message is in the thread at once with deliveryStatus &#39;sending&#39;; it settles to &#39;sent&#39; or &#39;failed&#39;. reply_not_supported when the thread cannot take a reply (a no-reply sender, a platform with no reply wire).
 
@@ -38,7 +38,8 @@ public class Example {
     UUID id = UUID.randomUUID(); // UUID | 
     CreateConversationMessageRequest createConversationMessageRequest = new CreateConversationMessageRequest(); // CreateConversationMessageRequest | 
     try {
-      CreateConversationMessageResponse result = apiInstance.createConversationMessage(id, createConversationMessageRequest);
+      CreateConversationMessageResponse result = apiInstance.createConversationMessage(id, createConversationMessageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ConversationsApi#createConversationMessage");
@@ -84,7 +85,7 @@ Name | Type | Description  | Notes
 
 <a name="listConversationMessages"></a>
 # **listConversationMessages**
-> ListConversationMessagesResponse listConversationMessages(id, page, limit, since)
+> ListConversationMessagesResponse listConversationMessages(id).page(page).limit(limit).since(since).execute();
 
 A conversation&#39;s messages, oldest first. sender is buyer | seller; a reply you sent shows deliveryStatus sending → sent | failed. since (ISO 8601): only messages sent at or after it.
 
@@ -113,7 +114,11 @@ public class Example {
     Integer limit = 50; // Integer | 
     OffsetDateTime since = OffsetDateTime.now(); // OffsetDateTime | 
     try {
-      ListConversationMessagesResponse result = apiInstance.listConversationMessages(id, page, limit, since);
+      ListConversationMessagesResponse result = apiInstance.listConversationMessages(id)
+            .page(page)
+            .limit(limit)
+            .since(since)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ConversationsApi#listConversationMessages");
@@ -161,7 +166,7 @@ Name | Type | Description  | Notes
 
 <a name="listConversations"></a>
 # **listConversations**
-> ListConversationsResponse listConversations(page, limit, orderId, listingId, platform, updatedSince, search)
+> ListConversationsResponse listConversations().page(page).limit(limit).orderId(orderId).listingId(listingId).platform(platform).updatedSince(updatedSince).search(search).execute();
 
 List buyer conversations, newest activity first. orderId: the conversation(s) about that order (same platform, its listing, its buyer). listingId: about that listing. updatedSince (ISO 8601): only threads with activity at or after it, for polling. search: contains-match on the buyer username or the subject (case-insensitive). Pair with the message.received webhook.
 
@@ -193,7 +198,15 @@ public class Example {
     OffsetDateTime updatedSince = OffsetDateTime.now(); // OffsetDateTime | 
     String search = "search_example"; // String | Contains-match (case-insensitive) on the buyer username or the thread subject.
     try {
-      ListConversationsResponse result = apiInstance.listConversations(page, limit, orderId, listingId, platform, updatedSince, search);
+      ListConversationsResponse result = apiInstance.listConversations()
+            .page(page)
+            .limit(limit)
+            .orderId(orderId)
+            .listingId(listingId)
+            .platform(platform)
+            .updatedSince(updatedSince)
+            .search(search)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ConversationsApi#listConversations");

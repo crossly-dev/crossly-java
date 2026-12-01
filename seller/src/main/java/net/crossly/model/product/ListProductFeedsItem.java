@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,31 +27,47 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import net.crossly.model.product.ListProductFeedsItemFilters;
+import net.crossly.model.product.ListProductFeedsItemFormatLabels;
 import net.crossly.model.product.ListProductFeedsItemFormatsItem;
 import net.crossly.model.product.ListProductFeedsItemLastStats;
 import net.crossly.model.product.ListProductFeedsItemSettings;
-import net.crossly.model.product.ListProductFeedsItemUrls;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListProductFeedsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListProductFeedsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
 
   /**
    * Gets or Sets channel
    */
   @JsonAdapter(ChannelEnum.Adapter.class)
   public enum ChannelEnum {
+    JSON("json"),
+    
     GOOGLE("google"),
+    
+    CSV("csv"),
+    
+    TIKTOK("tiktok"),
     
     META("meta"),
     
-    TIKTOK("tiktok");
+    PINTEREST("pinterest"),
+    
+    BING("bing"),
+    
+    SNAPCHAT("snapchat"),
+    
+    RSS("rss");
 
     private String value;
 
@@ -99,6 +115,57 @@ public class ListProductFeedsItem {
   @SerializedName(SERIALIZED_NAME_CHANNEL_LABEL)
   private String channelLabel;
 
+  /**
+   * Gets or Sets kind
+   */
+  @JsonAdapter(KindEnum.Adapter.class)
+  public enum KindEnum {
+    MARKETPLACE("marketplace"),
+    
+    GENERIC("generic");
+
+    private String value;
+
+    KindEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static KindEnum fromValue(String value) {
+      for (KindEnum b : KindEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<KindEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final KindEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public KindEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return KindEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  private KindEnum kind;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   private String name;
@@ -108,11 +175,15 @@ public class ListProductFeedsItem {
    */
   @JsonAdapter(FormatEnum.Adapter.class)
   public enum FormatEnum {
+    JSON("json"),
+    
+    CSV("csv"),
+    
     XML("xml"),
     
     TSV("tsv"),
     
-    CSV("csv");
+    ATOM("atom");
 
     private String value;
 
@@ -160,6 +231,10 @@ public class ListProductFeedsItem {
   @SerializedName(SERIALIZED_NAME_FORMATS)
   private List<ListProductFeedsItemFormatsItem> formats = new ArrayList<ListProductFeedsItemFormatsItem>();
 
+  public static final String SERIALIZED_NAME_FORMAT_LABELS = "formatLabels";
+  @SerializedName(SERIALIZED_NAME_FORMAT_LABELS)
+  private ListProductFeedsItemFormatLabels formatLabels;
+
   public static final String SERIALIZED_NAME_ENABLED = "enabled";
   @SerializedName(SERIALIZED_NAME_ENABLED)
   private Boolean enabled;
@@ -170,11 +245,15 @@ public class ListProductFeedsItem {
 
   public static final String SERIALIZED_NAME_URLS = "urls";
   @SerializedName(SERIALIZED_NAME_URLS)
-  private ListProductFeedsItemUrls urls;
+  private ListProductFeedsItemFormatLabels urls;
 
   public static final String SERIALIZED_NAME_DESTINATION = "destination";
   @SerializedName(SERIALIZED_NAME_DESTINATION)
   private String destination;
+
+  public static final String SERIALIZED_NAME_RECOMMENDED_SCHEDULE = "recommendedSchedule";
+  @SerializedName(SERIALIZED_NAME_RECOMMENDED_SCHEDULE)
+  private String recommendedSchedule;
 
   public static final String SERIALIZED_NAME_FILTERS = "filters";
   @SerializedName(SERIALIZED_NAME_FILTERS)
@@ -187,6 +266,10 @@ public class ListProductFeedsItem {
   public static final String SERIALIZED_NAME_TOKEN_ROTATED_AT = "tokenRotatedAt";
   @SerializedName(SERIALIZED_NAME_TOKEN_ROTATED_AT)
   private String tokenRotatedAt;
+
+  public static final String SERIALIZED_NAME_PREVIOUS_URL_EXPIRES_AT = "previousUrlExpiresAt";
+  @SerializedName(SERIALIZED_NAME_PREVIOUS_URL_EXPIRES_AT)
+  private String previousUrlExpiresAt;
 
   public static final String SERIALIZED_NAME_LAST_FETCHED_AT = "lastFetchedAt";
   @SerializedName(SERIALIZED_NAME_LAST_FETCHED_AT)
@@ -242,6 +325,29 @@ public class ListProductFeedsItem {
   }
 
 
+  public ListProductFeedsItem storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
   public ListProductFeedsItem channel(ChannelEnum channel) {
     
     this.channel = channel;
@@ -285,6 +391,29 @@ public class ListProductFeedsItem {
 
   public void setChannelLabel(String channelLabel) {
     this.channelLabel = channelLabel;
+  }
+
+
+  public ListProductFeedsItem kind(KindEnum kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public KindEnum getKind() {
+    return kind;
+  }
+
+
+  public void setKind(KindEnum kind) {
+    this.kind = kind;
   }
 
 
@@ -362,6 +491,29 @@ public class ListProductFeedsItem {
   }
 
 
+  public ListProductFeedsItem formatLabels(ListProductFeedsItemFormatLabels formatLabels) {
+    
+    this.formatLabels = formatLabels;
+    return this;
+  }
+
+   /**
+   * Get formatLabels
+   * @return formatLabels
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public ListProductFeedsItemFormatLabels getFormatLabels() {
+    return formatLabels;
+  }
+
+
+  public void setFormatLabels(ListProductFeedsItemFormatLabels formatLabels) {
+    this.formatLabels = formatLabels;
+  }
+
+
   public ListProductFeedsItem enabled(Boolean enabled) {
     
     this.enabled = enabled;
@@ -408,7 +560,7 @@ public class ListProductFeedsItem {
   }
 
 
-  public ListProductFeedsItem urls(ListProductFeedsItemUrls urls) {
+  public ListProductFeedsItem urls(ListProductFeedsItemFormatLabels urls) {
     
     this.urls = urls;
     return this;
@@ -421,12 +573,12 @@ public class ListProductFeedsItem {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public ListProductFeedsItemUrls getUrls() {
+  public ListProductFeedsItemFormatLabels getUrls() {
     return urls;
   }
 
 
-  public void setUrls(ListProductFeedsItemUrls urls) {
+  public void setUrls(ListProductFeedsItemFormatLabels urls) {
     this.urls = urls;
   }
 
@@ -451,6 +603,29 @@ public class ListProductFeedsItem {
 
   public void setDestination(String destination) {
     this.destination = destination;
+  }
+
+
+  public ListProductFeedsItem recommendedSchedule(String recommendedSchedule) {
+    
+    this.recommendedSchedule = recommendedSchedule;
+    return this;
+  }
+
+   /**
+   * Get recommendedSchedule
+   * @return recommendedSchedule
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getRecommendedSchedule() {
+    return recommendedSchedule;
+  }
+
+
+  public void setRecommendedSchedule(String recommendedSchedule) {
+    this.recommendedSchedule = recommendedSchedule;
   }
 
 
@@ -520,6 +695,29 @@ public class ListProductFeedsItem {
 
   public void setTokenRotatedAt(String tokenRotatedAt) {
     this.tokenRotatedAt = tokenRotatedAt;
+  }
+
+
+  public ListProductFeedsItem previousUrlExpiresAt(String previousUrlExpiresAt) {
+    
+    this.previousUrlExpiresAt = previousUrlExpiresAt;
+    return this;
+  }
+
+   /**
+   * While the previous URL still answers (a rotation&#39;s grace window), its end.
+   * @return previousUrlExpiresAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "While the previous URL still answers (a rotation's grace window), its end.")
+
+  public String getPreviousUrlExpiresAt() {
+    return previousUrlExpiresAt;
+  }
+
+
+  public void setPreviousUrlExpiresAt(String previousUrlExpiresAt) {
+    this.previousUrlExpiresAt = previousUrlExpiresAt;
   }
 
 
@@ -694,18 +892,23 @@ public class ListProductFeedsItem {
     }
     ListProductFeedsItem listProductFeedsItem = (ListProductFeedsItem) o;
     return Objects.equals(this.id, listProductFeedsItem.id) &&
+        Objects.equals(this.storefrontId, listProductFeedsItem.storefrontId) &&
         Objects.equals(this.channel, listProductFeedsItem.channel) &&
         Objects.equals(this.channelLabel, listProductFeedsItem.channelLabel) &&
+        Objects.equals(this.kind, listProductFeedsItem.kind) &&
         Objects.equals(this.name, listProductFeedsItem.name) &&
         Objects.equals(this.format, listProductFeedsItem.format) &&
         Objects.equals(this.formats, listProductFeedsItem.formats) &&
+        Objects.equals(this.formatLabels, listProductFeedsItem.formatLabels) &&
         Objects.equals(this.enabled, listProductFeedsItem.enabled) &&
         Objects.equals(this.url, listProductFeedsItem.url) &&
         Objects.equals(this.urls, listProductFeedsItem.urls) &&
         Objects.equals(this.destination, listProductFeedsItem.destination) &&
+        Objects.equals(this.recommendedSchedule, listProductFeedsItem.recommendedSchedule) &&
         Objects.equals(this.filters, listProductFeedsItem.filters) &&
         Objects.equals(this.settings, listProductFeedsItem.settings) &&
         Objects.equals(this.tokenRotatedAt, listProductFeedsItem.tokenRotatedAt) &&
+        Objects.equals(this.previousUrlExpiresAt, listProductFeedsItem.previousUrlExpiresAt) &&
         Objects.equals(this.lastFetchedAt, listProductFeedsItem.lastFetchedAt) &&
         Objects.equals(this.lastFetchedBy, listProductFeedsItem.lastFetchedBy) &&
         Objects.equals(this.fetchCount, listProductFeedsItem.fetchCount) &&
@@ -721,7 +924,7 @@ public class ListProductFeedsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, channel, channelLabel, name, format, formats, enabled, url, urls, destination, filters, settings, tokenRotatedAt, lastFetchedAt, lastFetchedBy, fetchCount, lastItemCount, lastStats, createdAt, updatedAt);
+    return Objects.hash(id, storefrontId, channel, channelLabel, kind, name, format, formats, formatLabels, enabled, url, urls, destination, recommendedSchedule, filters, settings, tokenRotatedAt, previousUrlExpiresAt, lastFetchedAt, lastFetchedBy, fetchCount, lastItemCount, lastStats, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -736,18 +939,23 @@ public class ListProductFeedsItem {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListProductFeedsItem {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    channel: ").append(toIndentedString(channel)).append("\n");
     sb.append("    channelLabel: ").append(toIndentedString(channelLabel)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    formats: ").append(toIndentedString(formats)).append("\n");
+    sb.append("    formatLabels: ").append(toIndentedString(formatLabels)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    urls: ").append(toIndentedString(urls)).append("\n");
     sb.append("    destination: ").append(toIndentedString(destination)).append("\n");
+    sb.append("    recommendedSchedule: ").append(toIndentedString(recommendedSchedule)).append("\n");
     sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
     sb.append("    settings: ").append(toIndentedString(settings)).append("\n");
     sb.append("    tokenRotatedAt: ").append(toIndentedString(tokenRotatedAt)).append("\n");
+    sb.append("    previousUrlExpiresAt: ").append(toIndentedString(previousUrlExpiresAt)).append("\n");
     sb.append("    lastFetchedAt: ").append(toIndentedString(lastFetchedAt)).append("\n");
     sb.append("    lastFetchedBy: ").append(toIndentedString(lastFetchedBy)).append("\n");
     sb.append("    fetchCount: ").append(toIndentedString(fetchCount)).append("\n");

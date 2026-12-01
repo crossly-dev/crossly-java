@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * BuyerCompanyResponseDataYou
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class BuyerCompanyResponseDataYou {
   public static final String SERIALIZED_NAME_MEMBER_ID = "memberId";
   @SerializedName(SERIALIZED_NAME_MEMBER_ID)
@@ -42,9 +42,9 @@ public class BuyerCompanyResponseDataYou {
   public enum RoleEnum {
     BUYER("buyer"),
     
-    VIEWER("viewer"),
-    
     OWNER("owner"),
+    
+    VIEWER("viewer"),
     
     ACCOUNTS_PAYABLE("accounts_payable");
 

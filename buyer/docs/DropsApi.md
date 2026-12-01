@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerDropJoin"></a>
 # **createBuyerDropJoin**
-> CreateBuyerDropJoinResponse createBuyerDropJoin(id)
+> CreateBuyerDropJoinResponse createBuyerDropJoin(id).execute();
 
 Join a drop&#39;s line while it is open: one entry per account, the same odds as joining in the world. Repeating it returns the same entry.
 
@@ -37,7 +37,8 @@ public class Example {
     DropsApi apiInstance = new DropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateBuyerDropJoinResponse result = apiInstance.createBuyerDropJoin(id);
+      CreateBuyerDropJoinResponse result = apiInstance.createBuyerDropJoin(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#createBuyerDropJoin");
@@ -82,7 +83,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteBuyerDropJoin"></a>
 # **deleteBuyerDropJoin**
-> DeleteBuyerDropJoinResponse deleteBuyerDropJoin(id)
+> DeleteBuyerDropJoinResponse deleteBuyerDropJoin(id).execute();
 
 Leave a drop&#39;s line before the draw.
 
@@ -108,7 +109,8 @@ public class Example {
     DropsApi apiInstance = new DropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      DeleteBuyerDropJoinResponse result = apiInstance.deleteBuyerDropJoin(id);
+      DeleteBuyerDropJoinResponse result = apiInstance.deleteBuyerDropJoin(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#deleteBuyerDropJoin");
@@ -153,7 +155,7 @@ Name | Type | Description  | Notes
 
 <a name="getBuyerDropMe"></a>
 # **getBuyerDropMe**
-> GetBuyerDropMeResponse getBuyerDropMe(id)
+> GetBuyerDropMeResponse getBuyerDropMe(id).execute();
 
 Your entry in a drop: in line or not, your draw rank and outcome, and the checkout path while your 15-minute hold is live.
 
@@ -179,7 +181,8 @@ public class Example {
     DropsApi apiInstance = new DropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetBuyerDropMeResponse result = apiInstance.getBuyerDropMe(id);
+      GetBuyerDropMeResponse result = apiInstance.getBuyerDropMe(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DropsApi#getBuyerDropMe");

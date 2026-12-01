@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,8 +34,16 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListListingsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListListingsItem {
+  public static final String SERIALIZED_NAME_DAYS_LISTED = "daysListed";
+  @SerializedName(SERIALIZED_NAME_DAYS_LISTED)
+  private BigDecimal daysListed;
+
+  public static final String SERIALIZED_NAME_STALE = "stale";
+  @SerializedName(SERIALIZED_NAME_STALE)
+  private Boolean stale;
+
   public static final String SERIALIZED_NAME_AI_MEDIA = "aiMedia";
   @SerializedName(SERIALIZED_NAME_AI_MEDIA)
   private Boolean aiMedia;
@@ -80,9 +88,21 @@ public class ListListingsItem {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private String currency;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
   public static final String SERIALIZED_NAME_SOURCE = "source";
   @SerializedName(SERIALIZED_NAME_SOURCE)
   private String source;
+
+  public static final String SERIALIZED_NAME_IMAGES = "images";
+  @SerializedName(SERIALIZED_NAME_IMAGES)
+  private List<String> images = null;
 
   public static final String SERIALIZED_NAME_SKU = "sku";
   @SerializedName(SERIALIZED_NAME_SKU)
@@ -136,10 +156,6 @@ public class ListListingsItem {
   @SerializedName(SERIALIZED_NAME_COLOR)
   private List<String> color = new ArrayList<String>();
 
-  public static final String SERIALIZED_NAME_IMAGES = "images";
-  @SerializedName(SERIALIZED_NAME_IMAGES)
-  private List<String> images = null;
-
   public static final String SERIALIZED_NAME_VIDEO_URL = "videoUrl";
   @SerializedName(SERIALIZED_NAME_VIDEO_URL)
   private String videoUrl;
@@ -155,6 +171,10 @@ public class ListListingsItem {
   public static final String SERIALIZED_NAME_GRADING = "grading";
   @SerializedName(SERIALIZED_NAME_GRADING)
   private CreateBulkBatchItemResponseGrading grading;
+
+  public static final String SERIALIZED_NAME_FIRST_LISTED_AT = "firstListedAt";
+  @SerializedName(SERIALIZED_NAME_FIRST_LISTED_AT)
+  private OffsetDateTime firstListedAt;
 
   public static final String SERIALIZED_NAME_PRICE_FLOOR_CENTS = "priceFloorCents";
   @SerializedName(SERIALIZED_NAME_PRICE_FLOOR_CENTS)
@@ -184,6 +204,10 @@ public class ListListingsItem {
   @SerializedName(SERIALIZED_NAME_DIMENSION_H_IN)
   private String dimensionHIn;
 
+  public static final String SERIALIZED_NAME_ASSIGNEE_MEMBER_ID = "assigneeMemberId";
+  @SerializedName(SERIALIZED_NAME_ASSIGNEE_MEMBER_ID)
+  private String assigneeMemberId;
+
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
   private String title;
@@ -195,10 +219,6 @@ public class ListListingsItem {
   public static final String SERIALIZED_NAME_PRICE = "price";
   @SerializedName(SERIALIZED_NAME_PRICE)
   private String price;
-
-  public static final String SERIALIZED_NAME_CURRENCY = "currency";
-  @SerializedName(SERIALIZED_NAME_CURRENCY)
-  private String currency;
 
   public static final String SERIALIZED_NAME_AI_MEDIA_URLS = "aiMediaUrls";
   @SerializedName(SERIALIZED_NAME_AI_MEDIA_URLS)
@@ -333,6 +353,10 @@ public class ListListingsItem {
   @SerializedName(SERIALIZED_NAME_DUPLICATE_OF_LISTING_ID)
   private String duplicateOfListingId;
 
+  public static final String SERIALIZED_NAME_DUPLICATED_FROM_ID = "duplicatedFromId";
+  @SerializedName(SERIALIZED_NAME_DUPLICATED_FROM_ID)
+  private String duplicatedFromId;
+
   public static final String SERIALIZED_NAME_CLIENT_DRAFT_ID = "clientDraftId";
   @SerializedName(SERIALIZED_NAME_CLIENT_DRAFT_ID)
   private String clientDraftId;
@@ -349,8 +373,62 @@ public class ListListingsItem {
   @SerializedName(SERIALIZED_NAME_QUOTA_BUCKET)
   private String quotaBucket;
 
+  public static final String SERIALIZED_NAME_LAST_PRICE_CHANGE_AT = "lastPriceChangeAt";
+  @SerializedName(SERIALIZED_NAME_LAST_PRICE_CHANGE_AT)
+  private OffsetDateTime lastPriceChangeAt;
+
+  public static final String SERIALIZED_NAME_QUALITY_SCORE = "qualityScore";
+  @SerializedName(SERIALIZED_NAME_QUALITY_SCORE)
+  private BigDecimal qualityScore;
+
   public ListListingsItem() { 
   }
+
+  public ListListingsItem daysListed(BigDecimal daysListed) {
+    
+    this.daysListed = daysListed;
+    return this;
+  }
+
+   /**
+   * Get daysListed
+   * @return daysListed
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getDaysListed() {
+    return daysListed;
+  }
+
+
+  public void setDaysListed(BigDecimal daysListed) {
+    this.daysListed = daysListed;
+  }
+
+
+  public ListListingsItem stale(Boolean stale) {
+    
+    this.stale = stale;
+    return this;
+  }
+
+   /**
+   * Get stale
+   * @return stale
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getStale() {
+    return stale;
+  }
+
+
+  public void setStale(Boolean stale) {
+    this.stale = stale;
+  }
+
 
   public ListListingsItem aiMedia(Boolean aiMedia) {
     
@@ -605,6 +683,52 @@ public class ListListingsItem {
   }
 
 
+  public ListListingsItem currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * Get currency
+   * @return currency
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
+  public ListListingsItem storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
   public ListListingsItem source(String source) {
     
     this.source = source;
@@ -625,6 +749,37 @@ public class ListListingsItem {
 
   public void setSource(String source) {
     this.source = source;
+  }
+
+
+  public ListListingsItem images(List<String> images) {
+    
+    this.images = images;
+    return this;
+  }
+
+  public ListListingsItem addImagesItem(String imagesItem) {
+    if (this.images == null) {
+      this.images = new ArrayList<String>();
+    }
+    this.images.add(imagesItem);
+    return this;
+  }
+
+   /**
+   * Get images
+   * @return images
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public List<String> getImages() {
+    return images;
+  }
+
+
+  public void setImages(List<String> images) {
+    this.images = images;
   }
 
 
@@ -932,37 +1087,6 @@ public class ListListingsItem {
   }
 
 
-  public ListListingsItem images(List<String> images) {
-    
-    this.images = images;
-    return this;
-  }
-
-  public ListListingsItem addImagesItem(String imagesItem) {
-    if (this.images == null) {
-      this.images = new ArrayList<String>();
-    }
-    this.images.add(imagesItem);
-    return this;
-  }
-
-   /**
-   * Get images
-   * @return images
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public List<String> getImages() {
-    return images;
-  }
-
-
-  public void setImages(List<String> images) {
-    this.images = images;
-  }
-
-
   public ListListingsItem videoUrl(String videoUrl) {
     
     this.videoUrl = videoUrl;
@@ -1057,6 +1181,29 @@ public class ListListingsItem {
 
   public void setGrading(CreateBulkBatchItemResponseGrading grading) {
     this.grading = grading;
+  }
+
+
+  public ListListingsItem firstListedAt(OffsetDateTime firstListedAt) {
+    
+    this.firstListedAt = firstListedAt;
+    return this;
+  }
+
+   /**
+   * Get firstListedAt
+   * @return firstListedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getFirstListedAt() {
+    return firstListedAt;
+  }
+
+
+  public void setFirstListedAt(OffsetDateTime firstListedAt) {
+    this.firstListedAt = firstListedAt;
   }
 
 
@@ -1221,6 +1368,29 @@ public class ListListingsItem {
   }
 
 
+  public ListListingsItem assigneeMemberId(String assigneeMemberId) {
+    
+    this.assigneeMemberId = assigneeMemberId;
+    return this;
+  }
+
+   /**
+   * Get assigneeMemberId
+   * @return assigneeMemberId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAssigneeMemberId() {
+    return assigneeMemberId;
+  }
+
+
+  public void setAssigneeMemberId(String assigneeMemberId) {
+    this.assigneeMemberId = assigneeMemberId;
+  }
+
+
   public ListListingsItem title(String title) {
     
     this.title = title;
@@ -1287,29 +1457,6 @@ public class ListListingsItem {
 
   public void setPrice(String price) {
     this.price = price;
-  }
-
-
-  public ListListingsItem currency(String currency) {
-    
-    this.currency = currency;
-    return this;
-  }
-
-   /**
-   * Get currency
-   * @return currency
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getCurrency() {
-    return currency;
-  }
-
-
-  public void setCurrency(String currency) {
-    this.currency = currency;
   }
 
 
@@ -1844,6 +1991,29 @@ public class ListListingsItem {
   }
 
 
+  public ListListingsItem duplicatedFromId(String duplicatedFromId) {
+    
+    this.duplicatedFromId = duplicatedFromId;
+    return this;
+  }
+
+   /**
+   * Get duplicatedFromId
+   * @return duplicatedFromId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getDuplicatedFromId() {
+    return duplicatedFromId;
+  }
+
+
+  public void setDuplicatedFromId(String duplicatedFromId) {
+    this.duplicatedFromId = duplicatedFromId;
+  }
+
+
   public ListListingsItem clientDraftId(String clientDraftId) {
     
     this.clientDraftId = clientDraftId;
@@ -1936,6 +2106,52 @@ public class ListListingsItem {
   }
 
 
+  public ListListingsItem lastPriceChangeAt(OffsetDateTime lastPriceChangeAt) {
+    
+    this.lastPriceChangeAt = lastPriceChangeAt;
+    return this;
+  }
+
+   /**
+   * Get lastPriceChangeAt
+   * @return lastPriceChangeAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getLastPriceChangeAt() {
+    return lastPriceChangeAt;
+  }
+
+
+  public void setLastPriceChangeAt(OffsetDateTime lastPriceChangeAt) {
+    this.lastPriceChangeAt = lastPriceChangeAt;
+  }
+
+
+  public ListListingsItem qualityScore(BigDecimal qualityScore) {
+    
+    this.qualityScore = qualityScore;
+    return this;
+  }
+
+   /**
+   * Get qualityScore
+   * @return qualityScore
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getQualityScore() {
+    return qualityScore;
+  }
+
+
+  public void setQualityScore(BigDecimal qualityScore) {
+    this.qualityScore = qualityScore;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -1945,7 +2161,9 @@ public class ListListingsItem {
       return false;
     }
     ListListingsItem listListingsItem = (ListListingsItem) o;
-    return Objects.equals(this.aiMedia, listListingsItem.aiMedia) &&
+    return Objects.equals(this.daysListed, listListingsItem.daysListed) &&
+        Objects.equals(this.stale, listListingsItem.stale) &&
+        Objects.equals(this.aiMedia, listListingsItem.aiMedia) &&
         Objects.equals(this.aiMediaDetected, listListingsItem.aiMediaDetected) &&
         Objects.equals(this.pricing, listListingsItem.pricing) &&
         Objects.equals(this.id, listListingsItem.id) &&
@@ -1956,7 +2174,10 @@ public class ListListingsItem {
         Objects.equals(this.userId, listListingsItem.userId) &&
         Objects.equals(this.description, listListingsItem.description) &&
         Objects.equals(this.status, listListingsItem.status) &&
+        Objects.equals(this.currency, listListingsItem.currency) &&
+        Objects.equals(this.storefrontId, listListingsItem.storefrontId) &&
         Objects.equals(this.source, listListingsItem.source) &&
+        Objects.equals(this.images, listListingsItem.images) &&
         Objects.equals(this.sku, listListingsItem.sku) &&
         Objects.equals(this.quantity, listListingsItem.quantity) &&
         Objects.equals(this.quantityAvailable, listListingsItem.quantityAvailable) &&
@@ -1970,11 +2191,11 @@ public class ListListingsItem {
         Objects.equals(this.itemType, listListingsItem.itemType) &&
         Objects.equals(this.sizeSystem, listListingsItem.sizeSystem) &&
         Objects.equals(this.color, listListingsItem.color) &&
-        Objects.equals(this.images, listListingsItem.images) &&
         Objects.equals(this.videoUrl, listListingsItem.videoUrl) &&
         Objects.equals(this.tags, listListingsItem.tags) &&
         Objects.equals(this.gradeKey, listListingsItem.gradeKey) &&
         Objects.equals(this.grading, listListingsItem.grading) &&
+        Objects.equals(this.firstListedAt, listListingsItem.firstListedAt) &&
         Objects.equals(this.priceFloorCents, listListingsItem.priceFloorCents) &&
         Objects.equals(this.floorIsNet, listListingsItem.floorIsNet) &&
         Objects.equals(this.weightLb, listListingsItem.weightLb) &&
@@ -1982,10 +2203,10 @@ public class ListListingsItem {
         Objects.equals(this.dimensionLIn, listListingsItem.dimensionLIn) &&
         Objects.equals(this.dimensionWIn, listListingsItem.dimensionWIn) &&
         Objects.equals(this.dimensionHIn, listListingsItem.dimensionHIn) &&
+        Objects.equals(this.assigneeMemberId, listListingsItem.assigneeMemberId) &&
         Objects.equals(this.title, listListingsItem.title) &&
         Objects.equals(this.descriptionHtml, listListingsItem.descriptionHtml) &&
         Objects.equals(this.price, listListingsItem.price) &&
-        Objects.equals(this.currency, listListingsItem.currency) &&
         Objects.equals(this.aiMediaUrls, listListingsItem.aiMediaUrls) &&
         Objects.equals(this.aiMediaDeclared, listListingsItem.aiMediaDeclared) &&
         Objects.equals(this.aiMediaDetectedUrls, listListingsItem.aiMediaDetectedUrls) &&
@@ -2007,10 +2228,13 @@ public class ListListingsItem {
         Objects.equals(this.soldAt, listListingsItem.soldAt) &&
         Objects.equals(this.ebayAttributesEnrichedAt, listListingsItem.ebayAttributesEnrichedAt) &&
         Objects.equals(this.duplicateOfListingId, listListingsItem.duplicateOfListingId) &&
+        Objects.equals(this.duplicatedFromId, listListingsItem.duplicatedFromId) &&
         Objects.equals(this.clientDraftId, listListingsItem.clientDraftId) &&
         Objects.equals(this.attributedOauthAppId, listListingsItem.attributedOauthAppId) &&
         Objects.equals(this.attributedGrantId, listListingsItem.attributedGrantId) &&
-        Objects.equals(this.quotaBucket, listListingsItem.quotaBucket);
+        Objects.equals(this.quotaBucket, listListingsItem.quotaBucket) &&
+        Objects.equals(this.lastPriceChangeAt, listListingsItem.lastPriceChangeAt) &&
+        Objects.equals(this.qualityScore, listListingsItem.qualityScore);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -2019,7 +2243,7 @@ public class ListListingsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(aiMedia, aiMediaDetected, pricing, id, brand, name, createdAt, updatedAt, userId, description, status, source, sku, quantity, quantityAvailable, condition, size, material, style, pattern, department, gender, itemType, sizeSystem, color, images, videoUrl, tags, gradeKey, grading, priceFloorCents, floorIsNet, weightLb, weightOz, dimensionLIn, dimensionWIn, dimensionHIn, title, descriptionHtml, price, currency, aiMediaUrls, aiMediaDeclared, aiMediaDetectedUrls, isDigital, publishAt, scheduledPlatforms, parentListingId, groupKind, isBundle, automationAssignedRuleIds, automationBlockedRuleIds, automationAssignedChainIds, automationBlockedChainIds, workflowBlockedIds, workflowAssignedIds, hsCode, countryOfOrigin, delistedAt, soldAt, ebayAttributesEnrichedAt, duplicateOfListingId, clientDraftId, attributedOauthAppId, attributedGrantId, quotaBucket);
+    return Objects.hash(daysListed, stale, aiMedia, aiMediaDetected, pricing, id, brand, name, createdAt, updatedAt, userId, description, status, currency, storefrontId, source, images, sku, quantity, quantityAvailable, condition, size, material, style, pattern, department, gender, itemType, sizeSystem, color, videoUrl, tags, gradeKey, grading, firstListedAt, priceFloorCents, floorIsNet, weightLb, weightOz, dimensionLIn, dimensionWIn, dimensionHIn, assigneeMemberId, title, descriptionHtml, price, aiMediaUrls, aiMediaDeclared, aiMediaDetectedUrls, isDigital, publishAt, scheduledPlatforms, parentListingId, groupKind, isBundle, automationAssignedRuleIds, automationBlockedRuleIds, automationAssignedChainIds, automationBlockedChainIds, workflowBlockedIds, workflowAssignedIds, hsCode, countryOfOrigin, delistedAt, soldAt, ebayAttributesEnrichedAt, duplicateOfListingId, duplicatedFromId, clientDraftId, attributedOauthAppId, attributedGrantId, quotaBucket, lastPriceChangeAt, qualityScore);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2033,6 +2257,8 @@ public class ListListingsItem {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListListingsItem {\n");
+    sb.append("    daysListed: ").append(toIndentedString(daysListed)).append("\n");
+    sb.append("    stale: ").append(toIndentedString(stale)).append("\n");
     sb.append("    aiMedia: ").append(toIndentedString(aiMedia)).append("\n");
     sb.append("    aiMediaDetected: ").append(toIndentedString(aiMediaDetected)).append("\n");
     sb.append("    pricing: ").append(toIndentedString(pricing)).append("\n");
@@ -2044,7 +2270,10 @@ public class ListListingsItem {
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("    sku: ").append(toIndentedString(sku)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    quantityAvailable: ").append(toIndentedString(quantityAvailable)).append("\n");
@@ -2058,11 +2287,11 @@ public class ListListingsItem {
     sb.append("    itemType: ").append(toIndentedString(itemType)).append("\n");
     sb.append("    sizeSystem: ").append(toIndentedString(sizeSystem)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
-    sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("    videoUrl: ").append(toIndentedString(videoUrl)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    gradeKey: ").append(toIndentedString(gradeKey)).append("\n");
     sb.append("    grading: ").append(toIndentedString(grading)).append("\n");
+    sb.append("    firstListedAt: ").append(toIndentedString(firstListedAt)).append("\n");
     sb.append("    priceFloorCents: ").append(toIndentedString(priceFloorCents)).append("\n");
     sb.append("    floorIsNet: ").append(toIndentedString(floorIsNet)).append("\n");
     sb.append("    weightLb: ").append(toIndentedString(weightLb)).append("\n");
@@ -2070,10 +2299,10 @@ public class ListListingsItem {
     sb.append("    dimensionLIn: ").append(toIndentedString(dimensionLIn)).append("\n");
     sb.append("    dimensionWIn: ").append(toIndentedString(dimensionWIn)).append("\n");
     sb.append("    dimensionHIn: ").append(toIndentedString(dimensionHIn)).append("\n");
+    sb.append("    assigneeMemberId: ").append(toIndentedString(assigneeMemberId)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    descriptionHtml: ").append(toIndentedString(descriptionHtml)).append("\n");
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
-    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    aiMediaUrls: ").append(toIndentedString(aiMediaUrls)).append("\n");
     sb.append("    aiMediaDeclared: ").append(toIndentedString(aiMediaDeclared)).append("\n");
     sb.append("    aiMediaDetectedUrls: ").append(toIndentedString(aiMediaDetectedUrls)).append("\n");
@@ -2095,10 +2324,13 @@ public class ListListingsItem {
     sb.append("    soldAt: ").append(toIndentedString(soldAt)).append("\n");
     sb.append("    ebayAttributesEnrichedAt: ").append(toIndentedString(ebayAttributesEnrichedAt)).append("\n");
     sb.append("    duplicateOfListingId: ").append(toIndentedString(duplicateOfListingId)).append("\n");
+    sb.append("    duplicatedFromId: ").append(toIndentedString(duplicatedFromId)).append("\n");
     sb.append("    clientDraftId: ").append(toIndentedString(clientDraftId)).append("\n");
     sb.append("    attributedOauthAppId: ").append(toIndentedString(attributedOauthAppId)).append("\n");
     sb.append("    attributedGrantId: ").append(toIndentedString(attributedGrantId)).append("\n");
     sb.append("    quotaBucket: ").append(toIndentedString(quotaBucket)).append("\n");
+    sb.append("    lastPriceChangeAt: ").append(toIndentedString(lastPriceChangeAt)).append("\n");
+    sb.append("    qualityScore: ").append(toIndentedString(qualityScore)).append("\n");
     sb.append("}");
     return sb.toString();
   }

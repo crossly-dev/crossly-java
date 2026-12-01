@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBookTransactionResponseDataRows
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetBookTransactionResponseDataRows {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -38,6 +38,61 @@ public class GetBookTransactionResponseDataRows {
   public static final String SERIALIZED_NAME_DATE = "date";
   @SerializedName(SERIALIZED_NAME_DATE)
   private String date;
+
+  public static final String SERIALIZED_NAME_SALE_DATE = "saleDate";
+  @SerializedName(SERIALIZED_NAME_SALE_DATE)
+  private String saleDate;
+
+  /**
+   * Gets or Sets entry
+   */
+  @JsonAdapter(EntryEnum.Adapter.class)
+  public enum EntryEnum {
+    SALE("sale"),
+    
+    REFUND("refund");
+
+    private String value;
+
+    EntryEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static EntryEnum fromValue(String value) {
+      for (EntryEnum b : EntryEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<EntryEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final EntryEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public EntryEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return EntryEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_ENTRY = "entry";
+  @SerializedName(SERIALIZED_NAME_ENTRY)
+  private EntryEnum entry;
 
   public static final String SERIALIZED_NAME_PLATFORM = "platform";
   @SerializedName(SERIALIZED_NAME_PLATFORM)
@@ -166,6 +221,10 @@ public class GetBookTransactionResponseDataRows {
   @SerializedName(SERIALIZED_NAME_NET_CENTS)
   private BigDecimal netCents;
 
+  public static final String SERIALIZED_NAME_STORE_ID = "storeId";
+  @SerializedName(SERIALIZED_NAME_STORE_ID)
+  private String storeId;
+
   public GetBookTransactionResponseDataRows() { 
   }
 
@@ -199,11 +258,11 @@ public class GetBookTransactionResponseDataRows {
   }
 
    /**
-   * Get date
+   * The day this entry is booked on (the method&#39;s recognition date).
    * @return date
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(required = true, value = "The day this entry is booked on (the method's recognition date).")
 
   public String getDate() {
     return date;
@@ -212,6 +271,52 @@ public class GetBookTransactionResponseDataRows {
 
   public void setDate(String date) {
     this.date = date;
+  }
+
+
+  public GetBookTransactionResponseDataRows saleDate(String saleDate) {
+    
+    this.saleDate = saleDate;
+    return this;
+  }
+
+   /**
+   * The day the sale happened (local), whatever the method.
+   * @return saleDate
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "The day the sale happened (local), whatever the method.")
+
+  public String getSaleDate() {
+    return saleDate;
+  }
+
+
+  public void setSaleDate(String saleDate) {
+    this.saleDate = saleDate;
+  }
+
+
+  public GetBookTransactionResponseDataRows entry(EntryEnum entry) {
+    
+    this.entry = entry;
+    return this;
+  }
+
+   /**
+   * Get entry
+   * @return entry
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public EntryEnum getEntry() {
+    return entry;
+  }
+
+
+  public void setEntry(EntryEnum entry) {
+    this.entry = entry;
   }
 
 
@@ -652,6 +757,29 @@ public class GetBookTransactionResponseDataRows {
   }
 
 
+  public GetBookTransactionResponseDataRows storeId(String storeId) {
+    
+    this.storeId = storeId;
+    return this;
+  }
+
+   /**
+   * The store it sold in; null/absent &#x3D; the default store (books/stores.ts storeIdOfSale).
+   * @return storeId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The store it sold in; null/absent = the default store (books/stores.ts storeIdOfSale).")
+
+  public String getStoreId() {
+    return storeId;
+  }
+
+
+  public void setStoreId(String storeId) {
+    this.storeId = storeId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -663,6 +791,8 @@ public class GetBookTransactionResponseDataRows {
     GetBookTransactionResponseDataRows getBookTransactionResponseDataRows = (GetBookTransactionResponseDataRows) o;
     return Objects.equals(this.id, getBookTransactionResponseDataRows.id) &&
         Objects.equals(this.date, getBookTransactionResponseDataRows.date) &&
+        Objects.equals(this.saleDate, getBookTransactionResponseDataRows.saleDate) &&
+        Objects.equals(this.entry, getBookTransactionResponseDataRows.entry) &&
         Objects.equals(this.platform, getBookTransactionResponseDataRows.platform) &&
         Objects.equals(this.orderId, getBookTransactionResponseDataRows.orderId) &&
         Objects.equals(this.title, getBookTransactionResponseDataRows.title) &&
@@ -681,7 +811,8 @@ public class GetBookTransactionResponseDataRows {
         Objects.equals(this.appShareCents, getBookTransactionResponseDataRows.appShareCents) &&
         Objects.equals(this.taxCollectedCents, getBookTransactionResponseDataRows.taxCollectedCents) &&
         Objects.equals(this.currency, getBookTransactionResponseDataRows.currency) &&
-        Objects.equals(this.netCents, getBookTransactionResponseDataRows.netCents);
+        Objects.equals(this.netCents, getBookTransactionResponseDataRows.netCents) &&
+        Objects.equals(this.storeId, getBookTransactionResponseDataRows.storeId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -690,7 +821,7 @@ public class GetBookTransactionResponseDataRows {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, date, platform, orderId, title, status, money, grossCents, refundedCents, keptCents, feeCents, feeSource, shippingCostCents, shippingChargedCents, cogsCents, cogsKnown, fullyRefunded, appShareCents, taxCollectedCents, currency, netCents);
+    return Objects.hash(id, date, saleDate, entry, platform, orderId, title, status, money, grossCents, refundedCents, keptCents, feeCents, feeSource, shippingCostCents, shippingChargedCents, cogsCents, cogsKnown, fullyRefunded, appShareCents, taxCollectedCents, currency, netCents, storeId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -706,6 +837,8 @@ public class GetBookTransactionResponseDataRows {
     sb.append("class GetBookTransactionResponseDataRows {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    date: ").append(toIndentedString(date)).append("\n");
+    sb.append("    saleDate: ").append(toIndentedString(saleDate)).append("\n");
+    sb.append("    entry: ").append(toIndentedString(entry)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
@@ -725,6 +858,7 @@ public class GetBookTransactionResponseDataRows {
     sb.append("    taxCollectedCents: ").append(toIndentedString(taxCollectedCents)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    netCents: ").append(toIndentedString(netCents)).append("\n");
+    sb.append("    storeId: ").append(toIndentedString(storeId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

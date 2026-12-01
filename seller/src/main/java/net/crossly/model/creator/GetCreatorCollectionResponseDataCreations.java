@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,13 +29,13 @@ import java.util.List;
 import java.util.Map;
 import net.crossly.model.creator.ListCreatorCreationsItemMint;
 import net.crossly.model.creator.ListCreatorCreationsItemRating;
-import net.crossly.model.common.NameObject2;
+import net.crossly.model.common.NameObject3;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetCreatorCollectionResponseDataCreations
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetCreatorCollectionResponseDataCreations {
   public static final String SERIALIZED_NAME_REF = "ref";
   @SerializedName(SERIALIZED_NAME_REF)
@@ -230,16 +230,16 @@ public class GetCreatorCollectionResponseDataCreations {
 
   public static final String SERIALIZED_NAME_COLLECTION = "collection";
   @SerializedName(SERIALIZED_NAME_COLLECTION)
-  private NameObject2 collection;
+  private NameObject3 collection;
 
   /**
    * Gets or Sets rail
    */
   @JsonAdapter(RailEnum.Adapter.class)
   public enum RailEnum {
-    COSM("cosm"),
+    CASH("cash"),
     
-    CASH("cash");
+    COSM("cosm");
 
     private String value;
 
@@ -468,7 +468,7 @@ public class GetCreatorCollectionResponseDataCreations {
   }
 
 
-  public GetCreatorCollectionResponseDataCreations collection(NameObject2 collection) {
+  public GetCreatorCollectionResponseDataCreations collection(NameObject3 collection) {
     
     this.collection = collection;
     return this;
@@ -481,12 +481,12 @@ public class GetCreatorCollectionResponseDataCreations {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public NameObject2 getCollection() {
+  public NameObject3 getCollection() {
     return collection;
   }
 
 
-  public void setCollection(NameObject2 collection) {
+  public void setCollection(NameObject3 collection) {
     this.collection = collection;
   }
 

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,7 +34,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateBulkBatchItemResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateBulkBatchItemResponse {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -47,6 +47,10 @@ public class CreateBulkBatchItemResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
+
+  public static final String SERIALIZED_NAME_VARIANT_ID = "variantId";
+  @SerializedName(SERIALIZED_NAME_VARIANT_ID)
+  private String variantId;
 
   public static final String SERIALIZED_NAME_QUANTITY = "quantity";
   @SerializedName(SERIALIZED_NAME_QUANTITY)
@@ -72,21 +76,17 @@ public class CreateBulkBatchItemResponse {
   @SerializedName(SERIALIZED_NAME_LISTING_ID)
   private String listingId;
 
-  public static final String SERIALIZED_NAME_VARIANT_ID = "variantId";
-  @SerializedName(SERIALIZED_NAME_VARIANT_ID)
-  private String variantId;
-
-  public static final String SERIALIZED_NAME_BATCH_ID = "batchId";
-  @SerializedName(SERIALIZED_NAME_BATCH_ID)
-  private String batchId;
+  public static final String SERIALIZED_NAME_POSITION = "position";
+  @SerializedName(SERIALIZED_NAME_POSITION)
+  private BigDecimal position;
 
   public static final String SERIALIZED_NAME_ERROR = "error";
   @SerializedName(SERIALIZED_NAME_ERROR)
   private String error;
 
-  public static final String SERIALIZED_NAME_POSITION = "position";
-  @SerializedName(SERIALIZED_NAME_POSITION)
-  private BigDecimal position;
+  public static final String SERIALIZED_NAME_BATCH_ID = "batchId";
+  @SerializedName(SERIALIZED_NAME_BATCH_ID)
+  private String batchId;
 
   public static final String SERIALIZED_NAME_IDENTIFY_ROUTE = "identifyRoute";
   @SerializedName(SERIALIZED_NAME_IDENTIFY_ROUTE)
@@ -236,6 +236,29 @@ public class CreateBulkBatchItemResponse {
   }
 
 
+  public CreateBulkBatchItemResponse variantId(String variantId) {
+    
+    this.variantId = variantId;
+    return this;
+  }
+
+   /**
+   * Get variantId
+   * @return variantId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getVariantId() {
+    return variantId;
+  }
+
+
+  public void setVariantId(String variantId) {
+    this.variantId = variantId;
+  }
+
+
   public CreateBulkBatchItemResponse quantity(BigDecimal quantity) {
     
     this.quantity = quantity;
@@ -374,49 +397,26 @@ public class CreateBulkBatchItemResponse {
   }
 
 
-  public CreateBulkBatchItemResponse variantId(String variantId) {
+  public CreateBulkBatchItemResponse position(BigDecimal position) {
     
-    this.variantId = variantId;
+    this.position = position;
     return this;
   }
 
    /**
-   * Get variantId
-   * @return variantId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getVariantId() {
-    return variantId;
-  }
-
-
-  public void setVariantId(String variantId) {
-    this.variantId = variantId;
-  }
-
-
-  public CreateBulkBatchItemResponse batchId(String batchId) {
-    
-    this.batchId = batchId;
-    return this;
-  }
-
-   /**
-   * Get batchId
-   * @return batchId
+   * Get position
+   * @return position
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getBatchId() {
-    return batchId;
+  public BigDecimal getPosition() {
+    return position;
   }
 
 
-  public void setBatchId(String batchId) {
-    this.batchId = batchId;
+  public void setPosition(BigDecimal position) {
+    this.position = position;
   }
 
 
@@ -443,26 +443,26 @@ public class CreateBulkBatchItemResponse {
   }
 
 
-  public CreateBulkBatchItemResponse position(BigDecimal position) {
+  public CreateBulkBatchItemResponse batchId(String batchId) {
     
-    this.position = position;
+    this.batchId = batchId;
     return this;
   }
 
    /**
-   * Get position
-   * @return position
+   * Get batchId
+   * @return batchId
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public BigDecimal getPosition() {
-    return position;
+  public String getBatchId() {
+    return batchId;
   }
 
 
-  public void setPosition(BigDecimal position) {
-    this.position = position;
+  public void setBatchId(String batchId) {
+    this.batchId = batchId;
   }
 
 
@@ -920,16 +920,16 @@ public class CreateBulkBatchItemResponse {
     return Objects.equals(this.id, createBulkBatchItemResponse.id) &&
         Objects.equals(this.createdAt, createBulkBatchItemResponse.createdAt) &&
         Objects.equals(this.status, createBulkBatchItemResponse.status) &&
+        Objects.equals(this.variantId, createBulkBatchItemResponse.variantId) &&
         Objects.equals(this.quantity, createBulkBatchItemResponse.quantity) &&
         Objects.equals(this.condition, createBulkBatchItemResponse.condition) &&
         Objects.equals(this.grading, createBulkBatchItemResponse.grading) &&
         Objects.equals(this.costBasisCents, createBulkBatchItemResponse.costBasisCents) &&
         Objects.equals(this.title, createBulkBatchItemResponse.title) &&
         Objects.equals(this.listingId, createBulkBatchItemResponse.listingId) &&
-        Objects.equals(this.variantId, createBulkBatchItemResponse.variantId) &&
-        Objects.equals(this.batchId, createBulkBatchItemResponse.batchId) &&
-        Objects.equals(this.error, createBulkBatchItemResponse.error) &&
         Objects.equals(this.position, createBulkBatchItemResponse.position) &&
+        Objects.equals(this.error, createBulkBatchItemResponse.error) &&
+        Objects.equals(this.batchId, createBulkBatchItemResponse.batchId) &&
         Objects.equals(this.identifyRoute, createBulkBatchItemResponse.identifyRoute) &&
         Objects.equals(this.sourceImageUrl, createBulkBatchItemResponse.sourceImageUrl) &&
         Objects.equals(this.imageUrls, createBulkBatchItemResponse.imageUrls) &&
@@ -957,7 +957,7 @@ public class CreateBulkBatchItemResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, status, quantity, condition, grading, costBasisCents, title, listingId, variantId, batchId, error, position, identifyRoute, sourceImageUrl, imageUrls, cellRegion, cropUrl, backImageUrl, backCropUrl, anchorKind, anchorValue, skuId, confidence, priceSuggestedCents, priceCents, priceBasis, priceSampleSize, matchSource, magicRunId, magicDraftId, scanCaptureId);
+    return Objects.hash(id, createdAt, status, variantId, quantity, condition, grading, costBasisCents, title, listingId, position, error, batchId, identifyRoute, sourceImageUrl, imageUrls, cellRegion, cropUrl, backImageUrl, backCropUrl, anchorKind, anchorValue, skuId, confidence, priceSuggestedCents, priceCents, priceBasis, priceSampleSize, matchSource, magicRunId, magicDraftId, scanCaptureId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -974,16 +974,16 @@ public class CreateBulkBatchItemResponse {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    variantId: ").append(toIndentedString(variantId)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    condition: ").append(toIndentedString(condition)).append("\n");
     sb.append("    grading: ").append(toIndentedString(grading)).append("\n");
     sb.append("    costBasisCents: ").append(toIndentedString(costBasisCents)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
-    sb.append("    variantId: ").append(toIndentedString(variantId)).append("\n");
-    sb.append("    batchId: ").append(toIndentedString(batchId)).append("\n");
-    sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
+    sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    batchId: ").append(toIndentedString(batchId)).append("\n");
     sb.append("    identifyRoute: ").append(toIndentedString(identifyRoute)).append("\n");
     sb.append("    sourceImageUrl: ").append(toIndentedString(sourceImageUrl)).append("\n");
     sb.append("    imageUrls: ").append(toIndentedString(imageUrls)).append("\n");

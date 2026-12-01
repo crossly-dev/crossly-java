@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createNftMarketExternalResale"></a>
 # **createNftMarketExternalResale**
-> CreateNftMarketExternalResaleResponse createNftMarketExternalResale()
+> CreateNftMarketExternalResaleResponse createNftMarketExternalResale(createNftMarketExternalResaleRequest).execute();
 
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
 
@@ -37,8 +37,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     NftMarketApi apiInstance = new NftMarketApi(defaultClient);
+    CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest = new CreateNftMarketExternalResaleRequest(); // CreateNftMarketExternalResaleRequest | 
     try {
-      CreateNftMarketExternalResaleResponse result = apiInstance.createNftMarketExternalResale();
+      CreateNftMarketExternalResaleResponse result = apiInstance.createNftMarketExternalResale(createNftMarketExternalResaleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NftMarketApi#createNftMarketExternalResale");
@@ -52,7 +54,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketExternalResaleRequest** | **CreateNftMarketExternalResaleRequest**|  |
 
 ### Return type
 
@@ -64,7 +69,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -80,7 +85,7 @@ This endpoint does not need any parameter.
 
 <a name="createNftMarketListing"></a>
 # **createNftMarketListing**
-> CreateNftMarketListingResponse createNftMarketListing()
+> CreateNftMarketListingResponse createNftMarketListing(createNftMarketListingRequest).execute();
 
 List an NFT you own for resale on the Crossly marketplace.
 
@@ -104,8 +109,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     NftMarketApi apiInstance = new NftMarketApi(defaultClient);
+    CreateNftMarketListingRequest createNftMarketListingRequest = new CreateNftMarketListingRequest(); // CreateNftMarketListingRequest | 
     try {
-      CreateNftMarketListingResponse result = apiInstance.createNftMarketListing();
+      CreateNftMarketListingResponse result = apiInstance.createNftMarketListing(createNftMarketListingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NftMarketApi#createNftMarketListing");
@@ -119,7 +126,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketListingRequest** | **CreateNftMarketListingRequest**|  |
 
 ### Return type
 
@@ -131,7 +141,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -147,7 +157,7 @@ This endpoint does not need any parameter.
 
 <a name="createNftMarketListingCancel"></a>
 # **createNftMarketListingCancel**
-> OkResponse createNftMarketListingCancel(id)
+> OkResponse createNftMarketListingCancel(id).execute();
 
 Cancel one of your open NFT listings.
 
@@ -173,7 +183,8 @@ public class Example {
     NftMarketApi apiInstance = new NftMarketApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.createNftMarketListingCancel(id);
+      OkResponse result = apiInstance.createNftMarketListingCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NftMarketApi#createNftMarketListingCancel");
@@ -218,7 +229,7 @@ Name | Type | Description  | Notes
 
 <a name="createNftMarketListingConfirmSale"></a>
 # **createNftMarketListingConfirmSale**
-> OkResponse createNftMarketListingConfirmSale(id)
+> OkResponse createNftMarketListingConfirmSale(id, createNftMarketListingConfirmSaleRequest).execute();
 
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
 
@@ -243,8 +254,10 @@ public class Example {
 
     NftMarketApi apiInstance = new NftMarketApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest = new CreateNftMarketListingConfirmSaleRequest(); // CreateNftMarketListingConfirmSaleRequest | 
     try {
-      OkResponse result = apiInstance.createNftMarketListingConfirmSale(id);
+      OkResponse result = apiInstance.createNftMarketListingConfirmSale(id, createNftMarketListingConfirmSaleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NftMarketApi#createNftMarketListingConfirmSale");
@@ -262,6 +275,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createNftMarketListingConfirmSaleRequest** | **CreateNftMarketListingConfirmSaleRequest**|  |
 
 ### Return type
 
@@ -273,7 +287,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -289,7 +303,7 @@ Name | Type | Description  | Notes
 
 <a name="getNftMarketListing"></a>
 # **getNftMarketListing**
-> GetNftMarketListingResponse getNftMarketListing()
+> GetNftMarketListingResponse getNftMarketListing().execute();
 
 Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL).
 
@@ -314,7 +328,8 @@ public class Example {
 
     NftMarketApi apiInstance = new NftMarketApi(defaultClient);
     try {
-      GetNftMarketListingResponse result = apiInstance.getNftMarketListing();
+      GetNftMarketListingResponse result = apiInstance.getNftMarketListing()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling NftMarketApi#getNftMarketListing");

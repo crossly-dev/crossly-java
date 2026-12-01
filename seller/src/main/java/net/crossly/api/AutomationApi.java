@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,21 +27,43 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.common.AutomationResponse;
+import net.crossly.model.common.AutomationSharingScheduleResponse;
+import java.math.BigDecimal;
+import net.crossly.model.automation.CreateAutomationPauseRequest;
+import net.crossly.model.automation.CreateAutomationRuleImportRequest;
 import net.crossly.model.automation.CreateAutomationRuleImportResponse;
 import net.crossly.model.automation.CreateAutomationRuleRunNowResponse;
+import net.crossly.model.automation.CreateAutomationRuleValidateRecipeRequest;
 import net.crossly.model.automation.CreateAutomationRuleValidateRecipeResponse;
+import net.crossly.model.automation.CreateAutomationSharingScheduleRequest;
+import net.crossly.model.automation.CreateAutomationSharingScheduleRunResponse;
 import net.crossly.model.common.CreateRepriceEventSkipResponse;
+import net.crossly.model.repricing.CreateRepricingAssignmentRequest;
+import net.crossly.model.repricing.CreateRepricingAssignmentResponse;
+import net.crossly.model.story.DeleteStoryResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.automation.GetAutomationActivityOutcomeResponse;
+import net.crossly.model.automation.GetAutomationActivityResponse;
 import net.crossly.model.automation.GetAutomationCatalogResponse;
+import net.crossly.model.automation.GetAutomationGuardrailUsageResponse;
 import net.crossly.model.automation.GetAutomationRuleExportByIdResponse;
 import net.crossly.model.automation.GetAutomationRuleExportResponse;
 import net.crossly.model.automation.GetAutomationRuleResponse;
+import net.crossly.model.repricing.GetRepricingStrategyResponse;
+import net.crossly.model.automation.ListAutomationActivityEventsResponse;
 import net.crossly.model.automation.ListAutomationRulesItem;
 import net.crossly.model.automation.ListAutomationRulesResponse;
 import net.crossly.model.automation.ListAutomationRunsResponse;
+import net.crossly.model.automation.ListAutomationSharingScheduleOptionsResponse;
+import net.crossly.model.automation.ListAutomationSharingSchedulesResponse;
 import net.crossly.model.common.ListRepriceEventsResponse;
+import net.crossly.model.repricing.ListRepricingAssignmentsResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
+import net.crossly.model.automation.UpdateAutomationGuardrailRequest;
+import net.crossly.model.automation.UpdateAutomationSharingScheduleRequest;
+import net.crossly.model.repricing.UpdateRepricingAssignmentRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -86,11 +108,180 @@ public class AutomationApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call createAutomationPauseCall(CreateAutomationPauseRequest createAutomationPauseRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAutomationPauseRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/pause";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAutomationPauseValidateBeforeCall(CreateAutomationPauseRequest createAutomationPauseRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createAutomationPauseCall(createAutomationPauseRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AutomationResponse> createAutomationPauseWithHttpInfo(CreateAutomationPauseRequest createAutomationPauseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAutomationPauseValidateBeforeCall(createAutomationPauseRequest, null);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAutomationPauseAsync(CreateAutomationPauseRequest createAutomationPauseRequest, final ApiCallback<AutomationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAutomationPauseValidateBeforeCall(createAutomationPauseRequest, _callback);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAutomationPauseRequest {
+        private CreateAutomationPauseRequest createAutomationPauseRequest;
+
+        private APIcreateAutomationPauseRequest() {
+        }
+
+        /**
+         * Set createAutomationPauseRequest
+         * @param createAutomationPauseRequest  (optional)
+         * @return APIcreateAutomationPauseRequest
+         */
+        public APIcreateAutomationPauseRequest createAutomationPauseRequest(CreateAutomationPauseRequest createAutomationPauseRequest) {
+            this.createAutomationPauseRequest = createAutomationPauseRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createAutomationPause
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationPauseCall(createAutomationPauseRequest, _callback);
+        }
+
+        /**
+         * Execute createAutomationPause request
+         * @return AutomationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AutomationResponse execute() throws ApiException {
+            ApiResponse<AutomationResponse> localVarResp = createAutomationPauseWithHttpInfo(createAutomationPauseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationPause request with HTTP info returned
+         * @return ApiResponse&lt;AutomationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AutomationResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationPauseWithHttpInfo(createAutomationPauseRequest);
+        }
+
+        /**
+         * Execute createAutomationPause request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AutomationResponse> _callback) throws ApiException {
+            return createAutomationPauseAsync(createAutomationPauseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAutomationRule
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Pause every automation of the store.
+     * Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \&quot;Paused\&quot;. &#x60;until&#x60; (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+     * @return APIcreateAutomationPauseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -102,10 +293,189 @@ public class AutomationApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
-     * @deprecated
      */
-    @Deprecated
-    public okhttp3.Call createAutomationRuleCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomationPauseRequest createAutomationPause() {
+        return new APIcreateAutomationPauseRequest();
+    }
+    private okhttp3.Call createAutomationResumeCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/resume";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAutomationResumeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createAutomationResumeCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AutomationResponse> createAutomationResumeWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createAutomationResumeValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAutomationResumeAsync(final ApiCallback<AutomationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAutomationResumeValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAutomationResumeRequest {
+
+        private APIcreateAutomationResumeRequest() {
+        }
+
+        /**
+         * Build call for createAutomationResume
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationResumeCall(_callback);
+        }
+
+        /**
+         * Execute createAutomationResume request
+         * @return AutomationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AutomationResponse execute() throws ApiException {
+            ApiResponse<AutomationResponse> localVarResp = createAutomationResumeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationResume request with HTTP info returned
+         * @return ApiResponse&lt;AutomationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AutomationResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationResumeWithHttpInfo();
+        }
+
+        /**
+         * Execute createAutomationResume request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AutomationResponse> _callback) throws ApiException {
+            return createAutomationResumeAsync(_callback);
+        }
+    }
+
+    /**
+     * Resume the store&#39;s automations.
+     * Lifts the pause.
+     * @return APIcreateAutomationResumeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateAutomationResumeRequest createAutomationResume() {
+        return new APIcreateAutomationResumeRequest();
+    }
+    private okhttp3.Call createAutomationRuleCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -161,88 +531,122 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Create an automation rule.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return ListAutomationRulesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ListAutomationRulesItem createAutomationRule() throws ApiException {
-        ApiResponse<ListAutomationRulesItem> localVarResp = createAutomationRuleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create an automation rule.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return ApiResponse&lt;ListAutomationRulesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<ListAutomationRulesItem> createAutomationRuleWithHttpInfo() throws ApiException {
+    private ApiResponse<ListAutomationRulesItem> createAutomationRuleWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createAutomationRuleValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListAutomationRulesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create an automation rule. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call createAutomationRuleAsync(final ApiCallback<ListAutomationRulesItem> _callback) throws ApiException {
+    private okhttp3.Call createAutomationRuleAsync(final ApiCallback<ListAutomationRulesItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAutomationRuleValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListAutomationRulesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAutomationRuleRequest {
+
+        private APIcreateAutomationRuleRequest() {
+        }
+
+        /**
+         * Build call for createAutomationRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationRuleCall(_callback);
+        }
+
+        /**
+         * Execute createAutomationRule request
+         * @return ListAutomationRulesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListAutomationRulesItem execute() throws ApiException {
+            ApiResponse<ListAutomationRulesItem> localVarResp = createAutomationRuleWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationRule request with HTTP info returned
+         * @return ApiResponse&lt;ListAutomationRulesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListAutomationRulesItem> executeWithHttpInfo() throws ApiException {
+            return createAutomationRuleWithHttpInfo();
+        }
+
+        /**
+         * Execute createAutomationRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListAutomationRulesItem> _callback) throws ApiException {
+            return createAutomationRuleAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createAutomationRuleImport
-     * @param activate  (optional, default to false)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create an automation rule.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @return APIcreateAutomationRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -257,7 +661,10 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call createAutomationRuleImportCall(Boolean activate, final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomationRuleRequest createAutomationRule() {
+        return new APIcreateAutomationRuleRequest();
+    }
+    private okhttp3.Call createAutomationRuleImportCall(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, Boolean activate, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -272,7 +679,7 @@ public class AutomationApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAutomationRuleImportRequest;
 
         // create path and map variables
         String localVarPath = "/v1/automation/rules/import";
@@ -296,7 +703,7 @@ public class AutomationApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -309,99 +716,149 @@ public class AutomationApi {
 
     @Deprecated
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAutomationRuleImportValidateBeforeCall(Boolean activate, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAutomationRuleImportValidateBeforeCall(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, Boolean activate, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAutomationRuleImportRequest' is set
+        if (createAutomationRuleImportRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAutomationRuleImportRequest' when calling createAutomationRuleImport(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAutomationRuleImportCall(activate, _callback);
+        okhttp3.Call localVarCall = createAutomationRuleImportCall(createAutomationRuleImportRequest, activate, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Import one or more rules from recipe JSON (single or bundle).
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param activate  (optional, default to false)
-     * @return CreateAutomationRuleImportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public CreateAutomationRuleImportResponse createAutomationRuleImport(Boolean activate) throws ApiException {
-        ApiResponse<CreateAutomationRuleImportResponse> localVarResp = createAutomationRuleImportWithHttpInfo(activate);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Import one or more rules from recipe JSON (single or bundle).
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param activate  (optional, default to false)
-     * @return ApiResponse&lt;CreateAutomationRuleImportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<CreateAutomationRuleImportResponse> createAutomationRuleImportWithHttpInfo(Boolean activate) throws ApiException {
-        okhttp3.Call localVarCall = createAutomationRuleImportValidateBeforeCall(activate, null);
+    private ApiResponse<CreateAutomationRuleImportResponse> createAutomationRuleImportWithHttpInfo(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, Boolean activate) throws ApiException {
+        okhttp3.Call localVarCall = createAutomationRuleImportValidateBeforeCall(createAutomationRuleImportRequest, activate, null);
         Type localVarReturnType = new TypeToken<CreateAutomationRuleImportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Import one or more rules from recipe JSON (single or bundle). (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param activate  (optional, default to false)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call createAutomationRuleImportAsync(Boolean activate, final ApiCallback<CreateAutomationRuleImportResponse> _callback) throws ApiException {
+    private okhttp3.Call createAutomationRuleImportAsync(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, Boolean activate, final ApiCallback<CreateAutomationRuleImportResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAutomationRuleImportValidateBeforeCall(activate, _callback);
+        okhttp3.Call localVarCall = createAutomationRuleImportValidateBeforeCall(createAutomationRuleImportRequest, activate, _callback);
         Type localVarReturnType = new TypeToken<CreateAutomationRuleImportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAutomationRuleImportRequest {
+        private final CreateAutomationRuleImportRequest createAutomationRuleImportRequest;
+        private Boolean activate;
+
+        private APIcreateAutomationRuleImportRequest(CreateAutomationRuleImportRequest createAutomationRuleImportRequest) {
+            this.createAutomationRuleImportRequest = createAutomationRuleImportRequest;
+        }
+
+        /**
+         * Set activate
+         * @param activate  (optional, default to false)
+         * @return APIcreateAutomationRuleImportRequest
+         */
+        public APIcreateAutomationRuleImportRequest activate(Boolean activate) {
+            this.activate = activate;
+            return this;
+        }
+
+        /**
+         * Build call for createAutomationRuleImport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationRuleImportCall(createAutomationRuleImportRequest, activate, _callback);
+        }
+
+        /**
+         * Execute createAutomationRuleImport request
+         * @return CreateAutomationRuleImportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public CreateAutomationRuleImportResponse execute() throws ApiException {
+            ApiResponse<CreateAutomationRuleImportResponse> localVarResp = createAutomationRuleImportWithHttpInfo(createAutomationRuleImportRequest, activate);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationRuleImport request with HTTP info returned
+         * @return ApiResponse&lt;CreateAutomationRuleImportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<CreateAutomationRuleImportResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationRuleImportWithHttpInfo(createAutomationRuleImportRequest, activate);
+        }
+
+        /**
+         * Execute createAutomationRuleImport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAutomationRuleImportResponse> _callback) throws ApiException {
+            return createAutomationRuleImportAsync(createAutomationRuleImportRequest, activate, _callback);
+        }
+    }
+
     /**
-     * Build call for createAutomationRuleRunNow
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Import one or more rules from recipe JSON (single or bundle).
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @param createAutomationRuleImportRequest  (required)
+     * @return APIcreateAutomationRuleImportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -416,7 +873,10 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call createAutomationRuleRunNowCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomationRuleImportRequest createAutomationRuleImport(CreateAutomationRuleImportRequest createAutomationRuleImportRequest) {
+        return new APIcreateAutomationRuleImportRequest(createAutomationRuleImportRequest);
+    }
+    private okhttp3.Call createAutomationRuleRunNowCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -478,91 +938,125 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Fire an automation rule immediately.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return CreateAutomationRuleRunNowResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public CreateAutomationRuleRunNowResponse createAutomationRuleRunNow(UUID id) throws ApiException {
-        ApiResponse<CreateAutomationRuleRunNowResponse> localVarResp = createAutomationRuleRunNowWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Fire an automation rule immediately.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateAutomationRuleRunNowResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<CreateAutomationRuleRunNowResponse> createAutomationRuleRunNowWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<CreateAutomationRuleRunNowResponse> createAutomationRuleRunNowWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createAutomationRuleRunNowValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateAutomationRuleRunNowResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Fire an automation rule immediately. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call createAutomationRuleRunNowAsync(UUID id, final ApiCallback<CreateAutomationRuleRunNowResponse> _callback) throws ApiException {
+    private okhttp3.Call createAutomationRuleRunNowAsync(UUID id, final ApiCallback<CreateAutomationRuleRunNowResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAutomationRuleRunNowValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateAutomationRuleRunNowResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAutomationRuleRunNowRequest {
+        private final UUID id;
+
+        private APIcreateAutomationRuleRunNowRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createAutomationRuleRunNow
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationRuleRunNowCall(id, _callback);
+        }
+
+        /**
+         * Execute createAutomationRuleRunNow request
+         * @return CreateAutomationRuleRunNowResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public CreateAutomationRuleRunNowResponse execute() throws ApiException {
+            ApiResponse<CreateAutomationRuleRunNowResponse> localVarResp = createAutomationRuleRunNowWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationRuleRunNow request with HTTP info returned
+         * @return ApiResponse&lt;CreateAutomationRuleRunNowResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<CreateAutomationRuleRunNowResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationRuleRunNowWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createAutomationRuleRunNow request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAutomationRuleRunNowResponse> _callback) throws ApiException {
+            return createAutomationRuleRunNowAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createAutomationRuleToggle
+     * Fire an automation rule immediately.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateAutomationRuleRunNowRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -577,7 +1071,10 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call createAutomationRuleToggleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomationRuleRunNowRequest createAutomationRuleRunNow(UUID id) {
+        return new APIcreateAutomationRuleRunNowRequest(id);
+    }
+    private okhttp3.Call createAutomationRuleToggleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -639,90 +1136,125 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Flip an automation rule between active and inactive.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return GetAutomationRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public GetAutomationRuleResponse createAutomationRuleToggle(UUID id) throws ApiException {
-        ApiResponse<GetAutomationRuleResponse> localVarResp = createAutomationRuleToggleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Flip an automation rule between active and inactive.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return ApiResponse&lt;GetAutomationRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<GetAutomationRuleResponse> createAutomationRuleToggleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetAutomationRuleResponse> createAutomationRuleToggleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createAutomationRuleToggleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetAutomationRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Flip an automation rule between active and inactive. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call createAutomationRuleToggleAsync(UUID id, final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
+    private okhttp3.Call createAutomationRuleToggleAsync(UUID id, final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAutomationRuleToggleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetAutomationRuleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAutomationRuleToggleRequest {
+        private final UUID id;
+
+        private APIcreateAutomationRuleToggleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createAutomationRuleToggle
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationRuleToggleCall(id, _callback);
+        }
+
+        /**
+         * Execute createAutomationRuleToggle request
+         * @return GetAutomationRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetAutomationRuleResponse execute() throws ApiException {
+            ApiResponse<GetAutomationRuleResponse> localVarResp = createAutomationRuleToggleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationRuleToggle request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetAutomationRuleResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationRuleToggleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createAutomationRuleToggle request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
+            return createAutomationRuleToggleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createAutomationRuleValidateRecipe
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Flip an automation rule between active and inactive.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @param id  (required)
+     * @return APIcreateAutomationRuleToggleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -737,7 +1269,396 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call createAutomationRuleValidateRecipeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomationRuleToggleRequest createAutomationRuleToggle(UUID id) {
+        return new APIcreateAutomationRuleToggleRequest(id);
+    }
+    private okhttp3.Call createAutomationRuleValidateRecipeCall(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAutomationRuleValidateRecipeRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/rules/validate-recipe";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @Deprecated
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAutomationRuleValidateRecipeValidateBeforeCall(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAutomationRuleValidateRecipeRequest' is set
+        if (createAutomationRuleValidateRecipeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAutomationRuleValidateRecipeRequest' when calling createAutomationRuleValidateRecipe(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createAutomationRuleValidateRecipeCall(createAutomationRuleValidateRecipeRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateAutomationRuleValidateRecipeResponse> createAutomationRuleValidateRecipeWithHttpInfo(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAutomationRuleValidateRecipeValidateBeforeCall(createAutomationRuleValidateRecipeRequest, null);
+        Type localVarReturnType = new TypeToken<CreateAutomationRuleValidateRecipeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAutomationRuleValidateRecipeAsync(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest, final ApiCallback<CreateAutomationRuleValidateRecipeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAutomationRuleValidateRecipeValidateBeforeCall(createAutomationRuleValidateRecipeRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateAutomationRuleValidateRecipeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAutomationRuleValidateRecipeRequest {
+        private final CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest;
+
+        private APIcreateAutomationRuleValidateRecipeRequest(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest) {
+            this.createAutomationRuleValidateRecipeRequest = createAutomationRuleValidateRecipeRequest;
+        }
+
+        /**
+         * Build call for createAutomationRuleValidateRecipe
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationRuleValidateRecipeCall(createAutomationRuleValidateRecipeRequest, _callback);
+        }
+
+        /**
+         * Execute createAutomationRuleValidateRecipe request
+         * @return CreateAutomationRuleValidateRecipeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public CreateAutomationRuleValidateRecipeResponse execute() throws ApiException {
+            ApiResponse<CreateAutomationRuleValidateRecipeResponse> localVarResp = createAutomationRuleValidateRecipeWithHttpInfo(createAutomationRuleValidateRecipeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationRuleValidateRecipe request with HTTP info returned
+         * @return ApiResponse&lt;CreateAutomationRuleValidateRecipeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<CreateAutomationRuleValidateRecipeResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationRuleValidateRecipeWithHttpInfo(createAutomationRuleValidateRecipeRequest);
+        }
+
+        /**
+         * Execute createAutomationRuleValidateRecipe request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAutomationRuleValidateRecipeResponse> _callback) throws ApiException {
+            return createAutomationRuleValidateRecipeAsync(createAutomationRuleValidateRecipeRequest, _callback);
+        }
+    }
+
+    /**
+     * Dry-run validate one or more recipes against the live catalog.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @param createAutomationRuleValidateRecipeRequest  (required)
+     * @return APIcreateAutomationRuleValidateRecipeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     * @deprecated
+     */
+    @Deprecated
+    public APIcreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipe(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest) {
+        return new APIcreateAutomationRuleValidateRecipeRequest(createAutomationRuleValidateRecipeRequest);
+    }
+    private okhttp3.Call createAutomationSharingScheduleCall(CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createAutomationSharingScheduleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/sharing-schedules";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAutomationSharingScheduleValidateBeforeCall(CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createAutomationSharingScheduleCall(createAutomationSharingScheduleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AutomationSharingScheduleResponse> createAutomationSharingScheduleWithHttpInfo(CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAutomationSharingScheduleValidateBeforeCall(createAutomationSharingScheduleRequest, null);
+        Type localVarReturnType = new TypeToken<AutomationSharingScheduleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createAutomationSharingScheduleAsync(CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest, final ApiCallback<AutomationSharingScheduleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAutomationSharingScheduleValidateBeforeCall(createAutomationSharingScheduleRequest, _callback);
+        Type localVarReturnType = new TypeToken<AutomationSharingScheduleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateAutomationSharingScheduleRequest {
+        private CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest;
+
+        private APIcreateAutomationSharingScheduleRequest() {
+        }
+
+        /**
+         * Set createAutomationSharingScheduleRequest
+         * @param createAutomationSharingScheduleRequest  (optional)
+         * @return APIcreateAutomationSharingScheduleRequest
+         */
+        public APIcreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest(CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest) {
+            this.createAutomationSharingScheduleRequest = createAutomationSharingScheduleRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createAutomationSharingSchedule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationSharingScheduleCall(createAutomationSharingScheduleRequest, _callback);
+        }
+
+        /**
+         * Execute createAutomationSharingSchedule request
+         * @return AutomationSharingScheduleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AutomationSharingScheduleResponse execute() throws ApiException {
+            ApiResponse<AutomationSharingScheduleResponse> localVarResp = createAutomationSharingScheduleWithHttpInfo(createAutomationSharingScheduleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationSharingSchedule request with HTTP info returned
+         * @return ApiResponse&lt;AutomationSharingScheduleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AutomationSharingScheduleResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationSharingScheduleWithHttpInfo(createAutomationSharingScheduleRequest);
+        }
+
+        /**
+         * Execute createAutomationSharingSchedule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AutomationSharingScheduleResponse> _callback) throws ApiException {
+            return createAutomationSharingScheduleAsync(createAutomationSharingScheduleRequest, _callback);
+        }
+    }
+
+    /**
+     * Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 &#x3D; Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+     * 
+     * @return APIcreateAutomationSharingScheduleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateAutomationSharingScheduleRequest createAutomationSharingSchedule() {
+        return new APIcreateAutomationSharingScheduleRequest();
+    }
+    private okhttp3.Call createAutomationSharingScheduleRunCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -755,7 +1676,8 @@ public class AutomationApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/automation/rules/validate-recipe";
+        String localVarPath = "/v1/automation/sharing-schedules/{id}/run"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -783,98 +1705,131 @@ public class AutomationApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
-    @Deprecated
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAutomationRuleValidateRecipeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAutomationSharingScheduleRunValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createAutomationSharingScheduleRun(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAutomationRuleValidateRecipeCall(_callback);
+        okhttp3.Call localVarCall = createAutomationSharingScheduleRunCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Dry-run validate one or more recipes against the live catalog.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return CreateAutomationRuleValidateRecipeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public CreateAutomationRuleValidateRecipeResponse createAutomationRuleValidateRecipe() throws ApiException {
-        ApiResponse<CreateAutomationRuleValidateRecipeResponse> localVarResp = createAutomationRuleValidateRecipeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Dry-run validate one or more recipes against the live catalog.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return ApiResponse&lt;CreateAutomationRuleValidateRecipeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<CreateAutomationRuleValidateRecipeResponse> createAutomationRuleValidateRecipeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAutomationRuleValidateRecipeValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<CreateAutomationRuleValidateRecipeResponse>(){}.getType();
+    private ApiResponse<CreateAutomationSharingScheduleRunResponse> createAutomationSharingScheduleRunWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = createAutomationSharingScheduleRunValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateAutomationSharingScheduleRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Dry-run validate one or more recipes against the live catalog. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call createAutomationRuleValidateRecipeAsync(final ApiCallback<CreateAutomationRuleValidateRecipeResponse> _callback) throws ApiException {
+    private okhttp3.Call createAutomationSharingScheduleRunAsync(String id, final ApiCallback<CreateAutomationSharingScheduleRunResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAutomationRuleValidateRecipeValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreateAutomationRuleValidateRecipeResponse>(){}.getType();
+        okhttp3.Call localVarCall = createAutomationSharingScheduleRunValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateAutomationSharingScheduleRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAutomationSharingScheduleRunRequest {
+        private final String id;
+
+        private APIcreateAutomationSharingScheduleRunRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createAutomationSharingScheduleRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAutomationSharingScheduleRunCall(id, _callback);
+        }
+
+        /**
+         * Execute createAutomationSharingScheduleRun request
+         * @return CreateAutomationSharingScheduleRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAutomationSharingScheduleRunResponse execute() throws ApiException {
+            ApiResponse<CreateAutomationSharingScheduleRunResponse> localVarResp = createAutomationSharingScheduleRunWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAutomationSharingScheduleRun request with HTTP info returned
+         * @return ApiResponse&lt;CreateAutomationSharingScheduleRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAutomationSharingScheduleRunResponse> executeWithHttpInfo() throws ApiException {
+            return createAutomationSharingScheduleRunWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createAutomationSharingScheduleRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAutomationSharingScheduleRunResponse> _callback) throws ApiException {
+            return createAutomationSharingScheduleRunAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createRepriceEventApprove
+     * Share now: run one round of the schedule right away (the store&#39;s automation guardrails still apply).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateAutomationSharingScheduleRunRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -887,7 +1842,10 @@ public class AutomationApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createRepriceEventApproveCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateAutomationSharingScheduleRunRequest createAutomationSharingScheduleRun(String id) {
+        return new APIcreateAutomationSharingScheduleRunRequest(id);
+    }
+    private okhttp3.Call createRepriceEventApproveCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -948,85 +1906,117 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
-     * 
-     * @param id  (required)
-     * @return CreateRepriceEventSkipResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateRepriceEventSkipResponse createRepriceEventApprove(String id) throws ApiException {
-        ApiResponse<CreateRepriceEventSkipResponse> localVarResp = createRepriceEventApproveWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateRepriceEventSkipResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateRepriceEventSkipResponse> createRepriceEventApproveWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateRepriceEventSkipResponse> createRepriceEventApproveWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createRepriceEventApproveValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateRepriceEventSkipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createRepriceEventApproveAsync(String id, final ApiCallback<CreateRepriceEventSkipResponse> _callback) throws ApiException {
+    private okhttp3.Call createRepriceEventApproveAsync(String id, final ApiCallback<CreateRepriceEventSkipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createRepriceEventApproveValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateRepriceEventSkipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateRepriceEventApproveRequest {
+        private final String id;
+
+        private APIcreateRepriceEventApproveRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createRepriceEventApprove
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createRepriceEventApproveCall(id, _callback);
+        }
+
+        /**
+         * Execute createRepriceEventApprove request
+         * @return CreateRepriceEventSkipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateRepriceEventSkipResponse execute() throws ApiException {
+            ApiResponse<CreateRepriceEventSkipResponse> localVarResp = createRepriceEventApproveWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createRepriceEventApprove request with HTTP info returned
+         * @return ApiResponse&lt;CreateRepriceEventSkipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateRepriceEventSkipResponse> executeWithHttpInfo() throws ApiException {
+            return createRepriceEventApproveWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createRepriceEventApprove request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateRepriceEventSkipResponse> _callback) throws ApiException {
+            return createRepriceEventApproveAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createRepriceEventSkip
+     * Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateRepriceEventApproveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1039,7 +2029,10 @@ public class AutomationApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createRepriceEventSkipCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateRepriceEventApproveRequest createRepriceEventApprove(String id) {
+        return new APIcreateRepriceEventApproveRequest(id);
+    }
+    private okhttp3.Call createRepriceEventSkipCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1100,85 +2093,117 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Skip a pending reprice proposal; the price stays as it is.
-     * 
-     * @param id  (required)
-     * @return CreateRepriceEventSkipResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateRepriceEventSkipResponse createRepriceEventSkip(String id) throws ApiException {
-        ApiResponse<CreateRepriceEventSkipResponse> localVarResp = createRepriceEventSkipWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Skip a pending reprice proposal; the price stays as it is.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateRepriceEventSkipResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateRepriceEventSkipResponse> createRepriceEventSkipWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateRepriceEventSkipResponse> createRepriceEventSkipWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createRepriceEventSkipValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateRepriceEventSkipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Skip a pending reprice proposal; the price stays as it is. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createRepriceEventSkipAsync(String id, final ApiCallback<CreateRepriceEventSkipResponse> _callback) throws ApiException {
+    private okhttp3.Call createRepriceEventSkipAsync(String id, final ApiCallback<CreateRepriceEventSkipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createRepriceEventSkipValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateRepriceEventSkipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateRepriceEventSkipRequest {
+        private final String id;
+
+        private APIcreateRepriceEventSkipRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createRepriceEventSkip
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createRepriceEventSkipCall(id, _callback);
+        }
+
+        /**
+         * Execute createRepriceEventSkip request
+         * @return CreateRepriceEventSkipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateRepriceEventSkipResponse execute() throws ApiException {
+            ApiResponse<CreateRepriceEventSkipResponse> localVarResp = createRepriceEventSkipWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createRepriceEventSkip request with HTTP info returned
+         * @return ApiResponse&lt;CreateRepriceEventSkipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateRepriceEventSkipResponse> executeWithHttpInfo() throws ApiException {
+            return createRepriceEventSkipWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createRepriceEventSkip request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateRepriceEventSkipResponse> _callback) throws ApiException {
+            return createRepriceEventSkipAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteAutomationRule
+     * Skip a pending reprice proposal; the price stays as it is.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateRepriceEventSkipRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1190,10 +2215,200 @@ public class AutomationApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
-     * @deprecated
      */
-    @Deprecated
-    public okhttp3.Call deleteAutomationRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateRepriceEventSkipRequest createRepriceEventSkip(String id) {
+        return new APIcreateRepriceEventSkipRequest(id);
+    }
+    private okhttp3.Call createRepricingAssignmentCall(CreateRepricingAssignmentRequest createRepricingAssignmentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createRepricingAssignmentRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/repricing/assignments";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createRepricingAssignmentValidateBeforeCall(CreateRepricingAssignmentRequest createRepricingAssignmentRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createRepricingAssignmentCall(createRepricingAssignmentRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateRepricingAssignmentResponse> createRepricingAssignmentWithHttpInfo(CreateRepricingAssignmentRequest createRepricingAssignmentRequest) throws ApiException {
+        okhttp3.Call localVarCall = createRepricingAssignmentValidateBeforeCall(createRepricingAssignmentRequest, null);
+        Type localVarReturnType = new TypeToken<CreateRepricingAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createRepricingAssignmentAsync(CreateRepricingAssignmentRequest createRepricingAssignmentRequest, final ApiCallback<CreateRepricingAssignmentResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createRepricingAssignmentValidateBeforeCall(createRepricingAssignmentRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateRepricingAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateRepricingAssignmentRequest {
+        private CreateRepricingAssignmentRequest createRepricingAssignmentRequest;
+
+        private APIcreateRepricingAssignmentRequest() {
+        }
+
+        /**
+         * Set createRepricingAssignmentRequest
+         * @param createRepricingAssignmentRequest  (optional)
+         * @return APIcreateRepricingAssignmentRequest
+         */
+        public APIcreateRepricingAssignmentRequest createRepricingAssignmentRequest(CreateRepricingAssignmentRequest createRepricingAssignmentRequest) {
+            this.createRepricingAssignmentRequest = createRepricingAssignmentRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createRepricingAssignment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createRepricingAssignmentCall(createRepricingAssignmentRequest, _callback);
+        }
+
+        /**
+         * Execute createRepricingAssignment request
+         * @return CreateRepricingAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateRepricingAssignmentResponse execute() throws ApiException {
+            ApiResponse<CreateRepricingAssignmentResponse> localVarResp = createRepricingAssignmentWithHttpInfo(createRepricingAssignmentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createRepricingAssignment request with HTTP info returned
+         * @return ApiResponse&lt;CreateRepricingAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateRepricingAssignmentResponse> executeWithHttpInfo() throws ApiException {
+            return createRepricingAssignmentWithHttpInfo(createRepricingAssignmentRequest);
+        }
+
+        /**
+         * Execute createRepricingAssignment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateRepricingAssignmentResponse> _callback) throws ApiException {
+            return createRepricingAssignmentAsync(createRepricingAssignmentRequest, _callback);
+        }
+    }
+
+    /**
+     * Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \&quot;ask\&quot; records each change for approval instead of applying it.
+     * 
+     * @return APIcreateRepricingAssignmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateRepricingAssignmentRequest createRepricingAssignment() {
+        return new APIcreateRepricingAssignmentRequest();
+    }
+    private okhttp3.Call deleteAutomationRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1255,90 +2470,314 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Delete an automation rule.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public OkResponse deleteAutomationRule(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteAutomationRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete an automation rule.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<OkResponse> deleteAutomationRuleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteAutomationRuleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteAutomationRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete an automation rule. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call deleteAutomationRuleAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteAutomationRuleAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteAutomationRuleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteAutomationRuleRequest {
+        private final UUID id;
+
+        private APIdeleteAutomationRuleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteAutomationRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAutomationRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteAutomationRule request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteAutomationRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAutomationRule request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAutomationRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteAutomationRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteAutomationRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getAutomationCatalog
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete an automation rule.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @param id  (required)
+     * @return APIdeleteAutomationRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     * @deprecated
+     */
+    @Deprecated
+    public APIdeleteAutomationRuleRequest deleteAutomationRule(UUID id) {
+        return new APIdeleteAutomationRuleRequest(id);
+    }
+    private okhttp3.Call deleteAutomationSharingScheduleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/sharing-schedules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteAutomationSharingScheduleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteAutomationSharingSchedule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteAutomationSharingScheduleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteStoryResponse> deleteAutomationSharingScheduleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteAutomationSharingScheduleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteAutomationSharingScheduleAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteAutomationSharingScheduleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteAutomationSharingScheduleRequest {
+        private final String id;
+
+        private APIdeleteAutomationSharingScheduleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteAutomationSharingSchedule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAutomationSharingScheduleCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteAutomationSharingSchedule request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteAutomationSharingScheduleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAutomationSharingSchedule request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteAutomationSharingScheduleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteAutomationSharingSchedule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteAutomationSharingScheduleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+     * 
+     * @param id  (required)
+     * @return APIdeleteAutomationSharingScheduleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1351,7 +2790,583 @@ public class AutomationApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAutomationCatalogCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteAutomationSharingScheduleRequest deleteAutomationSharingSchedule(String id) {
+        return new APIdeleteAutomationSharingScheduleRequest(id);
+    }
+    private okhttp3.Call deleteRepricingAssignmentCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/repricing/assignments/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteRepricingAssignmentValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteRepricingAssignment(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteRepricingAssignmentCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteStoryResponse> deleteRepricingAssignmentWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteRepricingAssignmentValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteRepricingAssignmentAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteRepricingAssignmentValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteRepricingAssignmentRequest {
+        private final String id;
+
+        private APIdeleteRepricingAssignmentRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteRepricingAssignment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteRepricingAssignmentCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteRepricingAssignment request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteRepricingAssignmentWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteRepricingAssignment request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteRepricingAssignmentWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteRepricingAssignment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteRepricingAssignmentAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+     * 
+     * @param id  (required)
+     * @return APIdeleteRepricingAssignmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteRepricingAssignmentRequest deleteRepricingAssignment(String id) {
+        return new APIdeleteRepricingAssignmentRequest(id);
+    }
+    private okhttp3.Call getAutomationActivityCall(String range, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/activity";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (range != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("range", range));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAutomationActivityValidateBeforeCall(String range, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAutomationActivityCall(range, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAutomationActivityResponse> getAutomationActivityWithHttpInfo(String range) throws ApiException {
+        okhttp3.Call localVarCall = getAutomationActivityValidateBeforeCall(range, null);
+        Type localVarReturnType = new TypeToken<GetAutomationActivityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAutomationActivityAsync(String range, final ApiCallback<GetAutomationActivityResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAutomationActivityValidateBeforeCall(range, _callback);
+        Type localVarReturnType = new TypeToken<GetAutomationActivityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAutomationActivityRequest {
+        private String range;
+
+        private APIgetAutomationActivityRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+         * @return APIgetAutomationActivityRequest
+         */
+        public APIgetAutomationActivityRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Build call for getAutomationActivity
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationActivityCall(range, _callback);
+        }
+
+        /**
+         * Execute getAutomationActivity request
+         * @return GetAutomationActivityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAutomationActivityResponse execute() throws ApiException {
+            ApiResponse<GetAutomationActivityResponse> localVarResp = getAutomationActivityWithHttpInfo(range);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationActivity request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationActivityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAutomationActivityResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationActivityWithHttpInfo(range);
+        }
+
+        /**
+         * Execute getAutomationActivity request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationActivityResponse> _callback) throws ApiException {
+            return getAutomationActivityAsync(range, _callback);
+        }
+    }
+
+    /**
+     * What your sharing and engagement bots did, what runs next, and today&#39;s cap usage.
+     * &#x60;summary&#x60;: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (&#x60;counts&#x60;), with &#x60;failed&#x60; and &#x60;skipped&#x60;. &#x60;next&#x60;: the next scheduled fires of the workflows that take those actions. &#x60;caps&#x60;: today&#39;s counters against the daily limits (&#x60;used&#x60; / &#x60;cap&#x60;). &#x60;summary.partial&#x60; is true when the range held more steps than one read covers.
+     * @return APIgetAutomationActivityRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAutomationActivityRequest getAutomationActivity() {
+        return new APIgetAutomationActivityRequest();
+    }
+    private okhttp3.Call getAutomationActivityOutcomeCall(String range, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/activity/outcomes";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (range != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("range", range));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAutomationActivityOutcomeValidateBeforeCall(String range, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAutomationActivityOutcomeCall(range, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAutomationActivityOutcomeResponse> getAutomationActivityOutcomeWithHttpInfo(String range) throws ApiException {
+        okhttp3.Call localVarCall = getAutomationActivityOutcomeValidateBeforeCall(range, null);
+        Type localVarReturnType = new TypeToken<GetAutomationActivityOutcomeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAutomationActivityOutcomeAsync(String range, final ApiCallback<GetAutomationActivityOutcomeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAutomationActivityOutcomeValidateBeforeCall(range, _callback);
+        Type localVarReturnType = new TypeToken<GetAutomationActivityOutcomeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAutomationActivityOutcomeRequest {
+        private String range;
+
+        private APIgetAutomationActivityOutcomeRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+         * @return APIgetAutomationActivityOutcomeRequest
+         */
+        public APIgetAutomationActivityOutcomeRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Build call for getAutomationActivityOutcome
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationActivityOutcomeCall(range, _callback);
+        }
+
+        /**
+         * Execute getAutomationActivityOutcome request
+         * @return GetAutomationActivityOutcomeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAutomationActivityOutcomeResponse execute() throws ApiException {
+            ApiResponse<GetAutomationActivityOutcomeResponse> localVarResp = getAutomationActivityOutcomeWithHttpInfo(range);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationActivityOutcome request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationActivityOutcomeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAutomationActivityOutcomeResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationActivityOutcomeWithHttpInfo(range);
+        }
+
+        /**
+         * Execute getAutomationActivityOutcome request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationActivityOutcomeResponse> _callback) throws ApiException {
+            return getAutomationActivityOutcomeAsync(range, _callback);
+        }
+    }
+
+    /**
+     * What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+     * &#x60;treated&#x60;: listings shared, relisted or bumped in the range, with likes, offers and sales &#x60;per&#x60; action in the 72 hours after it (&#x60;byKind&#x60; splits share / relist / bump). &#x60;untreated&#x60;: listings live somewhere with none of those in the range, &#x60;per&#x60; listing per 72 hours. &#x60;lift&#x60; &#x3D; treated ÷ untreated (null when there is nothing to compare).
+     * @return APIgetAutomationActivityOutcomeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAutomationActivityOutcomeRequest getAutomationActivityOutcome() {
+        return new APIgetAutomationActivityOutcomeRequest();
+    }
+    private okhttp3.Call getAutomationCatalogCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1406,82 +3421,114 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Supported triggerType / actionType / conditionType values for automation rules.
-     * 
-     * @return GetAutomationCatalogResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAutomationCatalogResponse getAutomationCatalog() throws ApiException {
-        ApiResponse<GetAutomationCatalogResponse> localVarResp = getAutomationCatalogWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Supported triggerType / actionType / conditionType values for automation rules.
-     * 
-     * @return ApiResponse&lt;GetAutomationCatalogResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAutomationCatalogResponse> getAutomationCatalogWithHttpInfo() throws ApiException {
+    private ApiResponse<GetAutomationCatalogResponse> getAutomationCatalogWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getAutomationCatalogValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetAutomationCatalogResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Supported triggerType / actionType / conditionType values for automation rules. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAutomationCatalogAsync(final ApiCallback<GetAutomationCatalogResponse> _callback) throws ApiException {
+    private okhttp3.Call getAutomationCatalogAsync(final ApiCallback<GetAutomationCatalogResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAutomationCatalogValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetAutomationCatalogResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAutomationCatalogRequest {
+
+        private APIgetAutomationCatalogRequest() {
+        }
+
+        /**
+         * Build call for getAutomationCatalog
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationCatalogCall(_callback);
+        }
+
+        /**
+         * Execute getAutomationCatalog request
+         * @return GetAutomationCatalogResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAutomationCatalogResponse execute() throws ApiException {
+            ApiResponse<GetAutomationCatalogResponse> localVarResp = getAutomationCatalogWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationCatalog request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationCatalogResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAutomationCatalogResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationCatalogWithHttpInfo();
+        }
+
+        /**
+         * Execute getAutomationCatalog request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationCatalogResponse> _callback) throws ApiException {
+            return getAutomationCatalogAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getAutomationRule
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Supported triggerType / actionType / conditionType values for automation rules.
+     * 
+     * @return APIgetAutomationCatalogRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1493,10 +3540,367 @@ public class AutomationApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
-     * @deprecated
      */
-    @Deprecated
-    public okhttp3.Call getAutomationRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetAutomationCatalogRequest getAutomationCatalog() {
+        return new APIgetAutomationCatalogRequest();
+    }
+    private okhttp3.Call getAutomationGuardrailCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/guardrails";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAutomationGuardrailValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAutomationGuardrailCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AutomationResponse> getAutomationGuardrailWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAutomationGuardrailValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAutomationGuardrailAsync(final ApiCallback<AutomationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAutomationGuardrailValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAutomationGuardrailRequest {
+
+        private APIgetAutomationGuardrailRequest() {
+        }
+
+        /**
+         * Build call for getAutomationGuardrail
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationGuardrailCall(_callback);
+        }
+
+        /**
+         * Execute getAutomationGuardrail request
+         * @return AutomationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AutomationResponse execute() throws ApiException {
+            ApiResponse<AutomationResponse> localVarResp = getAutomationGuardrailWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationGuardrail request with HTTP info returned
+         * @return ApiResponse&lt;AutomationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AutomationResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationGuardrailWithHttpInfo();
+        }
+
+        /**
+         * Execute getAutomationGuardrail request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AutomationResponse> _callback) throws ApiException {
+            return getAutomationGuardrailAsync(_callback);
+        }
+    }
+
+    /**
+     * Get the store&#39;s automation guardrails.
+     * &#x60;paused&#x60; / &#x60;pausedUntil&#x60; (and &#x60;pausedNow&#x60;, whether the pause is in force), &#x60;quietHours&#x60; ({ start, end, tz, days }), &#x60;platformCaps&#x60; (the seller&#39;s own daily limits; missing &#x3D; recommended), &#x60;limits&#x60; (every daily limit in force with its recommended value), and price safety: &#x60;maxSingleDropBps&#x60;, &#x60;maxDropPer30dBps&#x60;, &#x60;protectedTags&#x60;, &#x60;minMarginBps&#x60; (basis points; null &#x3D; off). &#x60;timezone&#x60; is the zone days and quiet hours are counted in.
+     * @return APIgetAutomationGuardrailRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAutomationGuardrailRequest getAutomationGuardrail() {
+        return new APIgetAutomationGuardrailRequest();
+    }
+    private okhttp3.Call getAutomationGuardrailUsageCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/guardrails/usage";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAutomationGuardrailUsageValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getAutomationGuardrailUsageCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetAutomationGuardrailUsageResponse> getAutomationGuardrailUsageWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getAutomationGuardrailUsageValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetAutomationGuardrailUsageResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAutomationGuardrailUsageAsync(final ApiCallback<GetAutomationGuardrailUsageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAutomationGuardrailUsageValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetAutomationGuardrailUsageResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAutomationGuardrailUsageRequest {
+
+        private APIgetAutomationGuardrailUsageRequest() {
+        }
+
+        /**
+         * Build call for getAutomationGuardrailUsage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationGuardrailUsageCall(_callback);
+        }
+
+        /**
+         * Execute getAutomationGuardrailUsage request
+         * @return GetAutomationGuardrailUsageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAutomationGuardrailUsageResponse execute() throws ApiException {
+            ApiResponse<GetAutomationGuardrailUsageResponse> localVarResp = getAutomationGuardrailUsageWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationGuardrailUsage request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationGuardrailUsageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAutomationGuardrailUsageResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationGuardrailUsageWithHttpInfo();
+        }
+
+        /**
+         * Execute getAutomationGuardrailUsage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationGuardrailUsageResponse> _callback) throws ApiException {
+            return getAutomationGuardrailUsageAsync(_callback);
+        }
+    }
+
+    /**
+     * Get today&#39;s automation usage against the daily limits.
+     * One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
+     * @return APIgetAutomationGuardrailUsageRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAutomationGuardrailUsageRequest getAutomationGuardrailUsage() {
+        return new APIgetAutomationGuardrailUsageRequest();
+    }
+    private okhttp3.Call getAutomationRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1558,90 +3962,125 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Get a single automation rule.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return GetAutomationRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public GetAutomationRuleResponse getAutomationRule(UUID id) throws ApiException {
-        ApiResponse<GetAutomationRuleResponse> localVarResp = getAutomationRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get a single automation rule.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return ApiResponse&lt;GetAutomationRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<GetAutomationRuleResponse> getAutomationRuleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetAutomationRuleResponse> getAutomationRuleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getAutomationRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetAutomationRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get a single automation rule. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call getAutomationRuleAsync(UUID id, final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
+    private okhttp3.Call getAutomationRuleAsync(UUID id, final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAutomationRuleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetAutomationRuleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAutomationRuleRequest {
+        private final UUID id;
+
+        private APIgetAutomationRuleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAutomationRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute getAutomationRule request
+         * @return GetAutomationRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetAutomationRuleResponse execute() throws ApiException {
+            ApiResponse<GetAutomationRuleResponse> localVarResp = getAutomationRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationRule request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetAutomationRuleResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAutomationRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
+            return getAutomationRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getAutomationRuleExport
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get a single automation rule.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @param id  (required)
+     * @return APIgetAutomationRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1656,7 +4095,10 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call getAutomationRuleExportCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAutomationRuleRequest getAutomationRule(UUID id) {
+        return new APIgetAutomationRuleRequest(id);
+    }
+    private okhttp3.Call getAutomationRuleExportCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1712,88 +4154,122 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Export the user&#39;s full rule library as a portable recipe bundle.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return GetAutomationRuleExportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public GetAutomationRuleExportResponse getAutomationRuleExport() throws ApiException {
-        ApiResponse<GetAutomationRuleExportResponse> localVarResp = getAutomationRuleExportWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Export the user&#39;s full rule library as a portable recipe bundle.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return ApiResponse&lt;GetAutomationRuleExportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<GetAutomationRuleExportResponse> getAutomationRuleExportWithHttpInfo() throws ApiException {
+    private ApiResponse<GetAutomationRuleExportResponse> getAutomationRuleExportWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getAutomationRuleExportValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetAutomationRuleExportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Export the user&#39;s full rule library as a portable recipe bundle. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call getAutomationRuleExportAsync(final ApiCallback<GetAutomationRuleExportResponse> _callback) throws ApiException {
+    private okhttp3.Call getAutomationRuleExportAsync(final ApiCallback<GetAutomationRuleExportResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAutomationRuleExportValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetAutomationRuleExportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAutomationRuleExportRequest {
+
+        private APIgetAutomationRuleExportRequest() {
+        }
+
+        /**
+         * Build call for getAutomationRuleExport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationRuleExportCall(_callback);
+        }
+
+        /**
+         * Execute getAutomationRuleExport request
+         * @return GetAutomationRuleExportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetAutomationRuleExportResponse execute() throws ApiException {
+            ApiResponse<GetAutomationRuleExportResponse> localVarResp = getAutomationRuleExportWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationRuleExport request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationRuleExportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetAutomationRuleExportResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationRuleExportWithHttpInfo();
+        }
+
+        /**
+         * Execute getAutomationRuleExport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationRuleExportResponse> _callback) throws ApiException {
+            return getAutomationRuleExportAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getAutomationRuleExportById
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Export the user&#39;s full rule library as a portable recipe bundle.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @return APIgetAutomationRuleExportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1808,7 +4284,10 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call getAutomationRuleExportByIdCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetAutomationRuleExportRequest getAutomationRuleExport() {
+        return new APIgetAutomationRuleExportRequest();
+    }
+    private okhttp3.Call getAutomationRuleExportByIdCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1870,90 +4349,125 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Export a single automation rule as a portable recipe.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return GetAutomationRuleExportByIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public GetAutomationRuleExportByIdResponse getAutomationRuleExportById(UUID id) throws ApiException {
-        ApiResponse<GetAutomationRuleExportByIdResponse> localVarResp = getAutomationRuleExportByIdWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Export a single automation rule as a portable recipe.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return ApiResponse&lt;GetAutomationRuleExportByIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<GetAutomationRuleExportByIdResponse> getAutomationRuleExportByIdWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetAutomationRuleExportByIdResponse> getAutomationRuleExportByIdWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getAutomationRuleExportByIdValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetAutomationRuleExportByIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Export a single automation rule as a portable recipe. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call getAutomationRuleExportByIdAsync(UUID id, final ApiCallback<GetAutomationRuleExportByIdResponse> _callback) throws ApiException {
+    private okhttp3.Call getAutomationRuleExportByIdAsync(UUID id, final ApiCallback<GetAutomationRuleExportByIdResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAutomationRuleExportByIdValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetAutomationRuleExportByIdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAutomationRuleExportByIdRequest {
+        private final UUID id;
+
+        private APIgetAutomationRuleExportByIdRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAutomationRuleExportById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationRuleExportByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute getAutomationRuleExportById request
+         * @return GetAutomationRuleExportByIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetAutomationRuleExportByIdResponse execute() throws ApiException {
+            ApiResponse<GetAutomationRuleExportByIdResponse> localVarResp = getAutomationRuleExportByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationRuleExportById request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationRuleExportByIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetAutomationRuleExportByIdResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationRuleExportByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAutomationRuleExportById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationRuleExportByIdResponse> _callback) throws ApiException {
+            return getAutomationRuleExportByIdAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listAutomationRules
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Export a single automation rule as a portable recipe.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @param id  (required)
+     * @return APIgetAutomationRuleExportByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1968,7 +4482,673 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call listAutomationRulesCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAutomationRuleExportByIdRequest getAutomationRuleExportById(UUID id) {
+        return new APIgetAutomationRuleExportByIdRequest(id);
+    }
+    private okhttp3.Call getAutomationSharingScheduleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/sharing-schedules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAutomationSharingScheduleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getAutomationSharingSchedule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getAutomationSharingScheduleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AutomationSharingScheduleResponse> getAutomationSharingScheduleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getAutomationSharingScheduleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<AutomationSharingScheduleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAutomationSharingScheduleAsync(String id, final ApiCallback<AutomationSharingScheduleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAutomationSharingScheduleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<AutomationSharingScheduleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetAutomationSharingScheduleRequest {
+        private final String id;
+
+        private APIgetAutomationSharingScheduleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getAutomationSharingSchedule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAutomationSharingScheduleCall(id, _callback);
+        }
+
+        /**
+         * Execute getAutomationSharingSchedule request
+         * @return AutomationSharingScheduleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AutomationSharingScheduleResponse execute() throws ApiException {
+            ApiResponse<AutomationSharingScheduleResponse> localVarResp = getAutomationSharingScheduleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAutomationSharingSchedule request with HTTP info returned
+         * @return ApiResponse&lt;AutomationSharingScheduleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AutomationSharingScheduleResponse> executeWithHttpInfo() throws ApiException {
+            return getAutomationSharingScheduleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getAutomationSharingSchedule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AutomationSharingScheduleResponse> _callback) throws ApiException {
+            return getAutomationSharingScheduleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One sharing schedule.
+     * 
+     * @param id  (required)
+     * @return APIgetAutomationSharingScheduleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetAutomationSharingScheduleRequest getAutomationSharingSchedule(String id) {
+        return new APIgetAutomationSharingScheduleRequest(id);
+    }
+    private okhttp3.Call getRepricingStrategyCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/repricing/strategies";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getRepricingStrategyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getRepricingStrategyCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetRepricingStrategyResponse> getRepricingStrategyWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getRepricingStrategyValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetRepricingStrategyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getRepricingStrategyAsync(final ApiCallback<GetRepricingStrategyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getRepricingStrategyValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetRepricingStrategyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetRepricingStrategyRequest {
+
+        private APIgetRepricingStrategyRequest() {
+        }
+
+        /**
+         * Build call for getRepricingStrategy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getRepricingStrategyCall(_callback);
+        }
+
+        /**
+         * Execute getRepricingStrategy request
+         * @return GetRepricingStrategyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetRepricingStrategyResponse execute() throws ApiException {
+            ApiResponse<GetRepricingStrategyResponse> localVarResp = getRepricingStrategyWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getRepricingStrategy request with HTTP info returned
+         * @return ApiResponse&lt;GetRepricingStrategyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetRepricingStrategyResponse> executeWithHttpInfo() throws ApiException {
+            return getRepricingStrategyWithHttpInfo();
+        }
+
+        /**
+         * Execute getRepricingStrategy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetRepricingStrategyResponse> _callback) throws ApiException {
+            return getRepricingStrategyAsync(_callback);
+        }
+    }
+
+    /**
+     * The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+     * 
+     * @return APIgetRepricingStrategyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetRepricingStrategyRequest getRepricingStrategy() {
+        return new APIgetRepricingStrategyRequest();
+    }
+    private okhttp3.Call listAutomationActivityEventsCall(String range, String view, String action, String platform, String status, UUID workflowId, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/activity/events";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (range != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("range", range));
+        }
+
+        if (view != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("view", view));
+        }
+
+        if (action != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("action", action));
+        }
+
+        if (platform != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platform", platform));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (workflowId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("workflowId", workflowId));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listAutomationActivityEventsValidateBeforeCall(String range, String view, String action, String platform, String status, UUID workflowId, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listAutomationActivityEventsCall(range, view, action, platform, status, workflowId, page, limit, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListAutomationActivityEventsResponse> listAutomationActivityEventsWithHttpInfo(String range, String view, String action, String platform, String status, UUID workflowId, Integer page, Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = listAutomationActivityEventsValidateBeforeCall(range, view, action, platform, status, workflowId, page, limit, null);
+        Type localVarReturnType = new TypeToken<ListAutomationActivityEventsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listAutomationActivityEventsAsync(String range, String view, String action, String platform, String status, UUID workflowId, Integer page, Integer limit, final ApiCallback<ListAutomationActivityEventsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listAutomationActivityEventsValidateBeforeCall(range, view, action, platform, status, workflowId, page, limit, _callback);
+        Type localVarReturnType = new TypeToken<ListAutomationActivityEventsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistAutomationActivityEventsRequest {
+        private String range;
+        private String view;
+        private String action;
+        private String platform;
+        private String status;
+        private UUID workflowId;
+        private Integer page;
+        private Integer limit;
+
+        private APIlistAutomationActivityEventsRequest() {
+        }
+
+        /**
+         * Set range
+         * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest range(String range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * Set view
+         * @param view Only one family of actions. (optional)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest view(String view) {
+            this.view = view;
+            return this;
+        }
+
+        /**
+         * Set action
+         * @param action  (optional)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest action(String action) {
+            this.action = action;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform A marketplace id, e.g. poshmark. (optional)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set workflowId
+         * @param workflowId  (optional)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest workflowId(UUID workflowId) {
+            this.workflowId = workflowId;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional, default to 1)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistAutomationActivityEventsRequest
+         */
+        public APIlistAutomationActivityEventsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listAutomationActivityEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAutomationActivityEventsCall(range, view, action, platform, status, workflowId, page, limit, _callback);
+        }
+
+        /**
+         * Execute listAutomationActivityEvents request
+         * @return ListAutomationActivityEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListAutomationActivityEventsResponse execute() throws ApiException {
+            ApiResponse<ListAutomationActivityEventsResponse> localVarResp = listAutomationActivityEventsWithHttpInfo(range, view, action, platform, status, workflowId, page, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAutomationActivityEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListAutomationActivityEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListAutomationActivityEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listAutomationActivityEventsWithHttpInfo(range, view, action, platform, status, workflowId, page, limit);
+        }
+
+        /**
+         * Execute listAutomationActivityEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListAutomationActivityEventsResponse> _callback) throws ApiException {
+            return listAutomationActivityEventsAsync(range, view, action, platform, status, workflowId, page, limit, _callback);
+        }
+    }
+
+    /**
+     * The activity tracker: every share, relist, bump, offer and follow your automations made.
+     * Newest first. Each row: &#x60;at&#x60;, &#x60;platform&#x60;, &#x60;action&#x60;, &#x60;status&#x60; (done | failed | skipped), the &#x60;listingId&#x60; and &#x60;listingTitle&#x60; (or the follow &#x60;target&#x60;), &#x60;reason&#x60; + &#x60;reasonLabel&#x60; when skipped (excluded by filter, daily cap reached, likers got an offer recently…), &#x60;error&#x60; when failed, and the workflow and run.
+     * @return APIlistAutomationActivityEventsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistAutomationActivityEventsRequest listAutomationActivityEvents() {
+        return new APIlistAutomationActivityEventsRequest();
+    }
+    private okhttp3.Call listAutomationRulesCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2024,90 +5204,122 @@ public class AutomationApi {
 
     }
 
-    /**
-     * List automation rules.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return ListAutomationRulesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ListAutomationRulesResponse listAutomationRules() throws ApiException {
-        ApiResponse<ListAutomationRulesResponse> localVarResp = listAutomationRulesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List automation rules.
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @return ApiResponse&lt;ListAutomationRulesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<ListAutomationRulesResponse> listAutomationRulesWithHttpInfo() throws ApiException {
+    private ApiResponse<ListAutomationRulesResponse> listAutomationRulesWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listAutomationRulesValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListAutomationRulesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List automation rules. (asynchronously)
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call listAutomationRulesAsync(final ApiCallback<ListAutomationRulesResponse> _callback) throws ApiException {
+    private okhttp3.Call listAutomationRulesAsync(final ApiCallback<ListAutomationRulesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listAutomationRulesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListAutomationRulesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistAutomationRulesRequest {
+
+        private APIlistAutomationRulesRequest() {
+        }
+
+        /**
+         * Build call for listAutomationRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAutomationRulesCall(_callback);
+        }
+
+        /**
+         * Execute listAutomationRules request
+         * @return ListAutomationRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListAutomationRulesResponse execute() throws ApiException {
+            ApiResponse<ListAutomationRulesResponse> localVarResp = listAutomationRulesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAutomationRules request with HTTP info returned
+         * @return ApiResponse&lt;ListAutomationRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListAutomationRulesResponse> executeWithHttpInfo() throws ApiException {
+            return listAutomationRulesWithHttpInfo();
+        }
+
+        /**
+         * Execute listAutomationRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListAutomationRulesResponse> _callback) throws ApiException {
+            return listAutomationRulesAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listAutomationRuns
-     * @param ruleId  (optional)
-     * @param chainId  (optional)
-     * @param limit  (optional, default to 100)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List automation rules.
+     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+     * @return APIlistAutomationRulesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2122,7 +5334,10 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call listAutomationRunsCall(UUID ruleId, UUID chainId, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistAutomationRulesRequest listAutomationRules() {
+        return new APIlistAutomationRulesRequest();
+    }
+    private okhttp3.Call listAutomationRunsCall(UUID ruleId, UUID chainId, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2190,96 +5405,155 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Per-fire history for automation rules and workflow chain runs.
-     * Deprecated: use /v1/workflow-runs.
-     * @param ruleId  (optional)
-     * @param chainId  (optional)
-     * @param limit  (optional, default to 100)
-     * @return ListAutomationRunsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ListAutomationRunsResponse listAutomationRuns(UUID ruleId, UUID chainId, Integer limit) throws ApiException {
-        ApiResponse<ListAutomationRunsResponse> localVarResp = listAutomationRunsWithHttpInfo(ruleId, chainId, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Per-fire history for automation rules and workflow chain runs.
-     * Deprecated: use /v1/workflow-runs.
-     * @param ruleId  (optional)
-     * @param chainId  (optional)
-     * @param limit  (optional, default to 100)
-     * @return ApiResponse&lt;ListAutomationRunsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<ListAutomationRunsResponse> listAutomationRunsWithHttpInfo(UUID ruleId, UUID chainId, Integer limit) throws ApiException {
+    private ApiResponse<ListAutomationRunsResponse> listAutomationRunsWithHttpInfo(UUID ruleId, UUID chainId, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listAutomationRunsValidateBeforeCall(ruleId, chainId, limit, null);
         Type localVarReturnType = new TypeToken<ListAutomationRunsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Per-fire history for automation rules and workflow chain runs. (asynchronously)
-     * Deprecated: use /v1/workflow-runs.
-     * @param ruleId  (optional)
-     * @param chainId  (optional)
-     * @param limit  (optional, default to 100)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public okhttp3.Call listAutomationRunsAsync(UUID ruleId, UUID chainId, Integer limit, final ApiCallback<ListAutomationRunsResponse> _callback) throws ApiException {
+    private okhttp3.Call listAutomationRunsAsync(UUID ruleId, UUID chainId, Integer limit, final ApiCallback<ListAutomationRunsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listAutomationRunsValidateBeforeCall(ruleId, chainId, limit, _callback);
         Type localVarReturnType = new TypeToken<ListAutomationRunsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistAutomationRunsRequest {
+        private UUID ruleId;
+        private UUID chainId;
+        private Integer limit;
+
+        private APIlistAutomationRunsRequest() {
+        }
+
+        /**
+         * Set ruleId
+         * @param ruleId  (optional)
+         * @return APIlistAutomationRunsRequest
+         */
+        public APIlistAutomationRunsRequest ruleId(UUID ruleId) {
+            this.ruleId = ruleId;
+            return this;
+        }
+
+        /**
+         * Set chainId
+         * @param chainId  (optional)
+         * @return APIlistAutomationRunsRequest
+         */
+        public APIlistAutomationRunsRequest chainId(UUID chainId) {
+            this.chainId = chainId;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 100)
+         * @return APIlistAutomationRunsRequest
+         */
+        public APIlistAutomationRunsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listAutomationRuns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAutomationRunsCall(ruleId, chainId, limit, _callback);
+        }
+
+        /**
+         * Execute listAutomationRuns request
+         * @return ListAutomationRunsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListAutomationRunsResponse execute() throws ApiException {
+            ApiResponse<ListAutomationRunsResponse> localVarResp = listAutomationRunsWithHttpInfo(ruleId, chainId, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAutomationRuns request with HTTP info returned
+         * @return ApiResponse&lt;ListAutomationRunsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListAutomationRunsResponse> executeWithHttpInfo() throws ApiException {
+            return listAutomationRunsWithHttpInfo(ruleId, chainId, limit);
+        }
+
+        /**
+         * Execute listAutomationRuns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListAutomationRunsResponse> _callback) throws ApiException {
+            return listAutomationRunsAsync(ruleId, chainId, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listRepriceEvents
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Per-fire history for automation rules and workflow chain runs.
+     * Deprecated: use /v1/workflow-runs.
+     * @return APIlistAutomationRunsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2291,8 +5565,13 @@ public class AutomationApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call listRepriceEventsCall(final ApiCallback _callback) throws ApiException {
+    @Deprecated
+    public APIlistAutomationRunsRequest listAutomationRuns() {
+        return new APIlistAutomationRunsRequest();
+    }
+    private okhttp3.Call listAutomationSharingScheduleOptionsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2310,7 +5589,7 @@ public class AutomationApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/reprice-events";
+        String localVarPath = "/v1/automation/sharing-schedules/options";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2339,41 +5618,122 @@ public class AutomationApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listRepriceEventsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listAutomationSharingScheduleOptionsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listRepriceEventsCall(_callback);
+        okhttp3.Call localVarCall = listAutomationSharingScheduleOptionsCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
-     * 
-     * @return ListRepriceEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListRepriceEventsResponse listRepriceEvents() throws ApiException {
-        ApiResponse<ListRepriceEventsResponse> localVarResp = listRepriceEventsWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<ListAutomationSharingScheduleOptionsResponse> listAutomationSharingScheduleOptionsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listAutomationSharingScheduleOptionsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListAutomationSharingScheduleOptionsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listAutomationSharingScheduleOptionsAsync(final ApiCallback<ListAutomationSharingScheduleOptionsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listAutomationSharingScheduleOptionsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListAutomationSharingScheduleOptionsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistAutomationSharingScheduleOptionsRequest {
+
+        private APIlistAutomationSharingScheduleOptionsRequest() {
+        }
+
+        /**
+         * Build call for listAutomationSharingScheduleOptions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAutomationSharingScheduleOptionsCall(_callback);
+        }
+
+        /**
+         * Execute listAutomationSharingScheduleOptions request
+         * @return ListAutomationSharingScheduleOptionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListAutomationSharingScheduleOptionsResponse execute() throws ApiException {
+            ApiResponse<ListAutomationSharingScheduleOptionsResponse> localVarResp = listAutomationSharingScheduleOptionsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAutomationSharingScheduleOptions request with HTTP info returned
+         * @return ApiResponse&lt;ListAutomationSharingScheduleOptionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListAutomationSharingScheduleOptionsResponse> executeWithHttpInfo() throws ApiException {
+            return listAutomationSharingScheduleOptionsWithHttpInfo();
+        }
+
+        /**
+         * Execute listAutomationSharingScheduleOptions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListAutomationSharingScheduleOptionsResponse> _callback) throws ApiException {
+            return listAutomationSharingScheduleOptionsAsync(_callback);
+        }
     }
 
     /**
-     * Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
+     * Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
      * 
-     * @return ApiResponse&lt;ListRepriceEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @return APIlistAutomationSharingScheduleOptionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2386,43 +5746,395 @@ public class AutomationApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ListRepriceEventsResponse> listRepriceEventsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listRepriceEventsValidateBeforeCall(null);
+    public APIlistAutomationSharingScheduleOptionsRequest listAutomationSharingScheduleOptions() {
+        return new APIlistAutomationSharingScheduleOptionsRequest();
+    }
+    private okhttp3.Call listAutomationSharingSchedulesCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/sharing-schedules";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listAutomationSharingSchedulesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listAutomationSharingSchedulesCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListAutomationSharingSchedulesResponse> listAutomationSharingSchedulesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listAutomationSharingSchedulesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListAutomationSharingSchedulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listAutomationSharingSchedulesAsync(final ApiCallback<ListAutomationSharingSchedulesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listAutomationSharingSchedulesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListAutomationSharingSchedulesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistAutomationSharingSchedulesRequest {
+
+        private APIlistAutomationSharingSchedulesRequest() {
+        }
+
+        /**
+         * Build call for listAutomationSharingSchedules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listAutomationSharingSchedulesCall(_callback);
+        }
+
+        /**
+         * Execute listAutomationSharingSchedules request
+         * @return ListAutomationSharingSchedulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListAutomationSharingSchedulesResponse execute() throws ApiException {
+            ApiResponse<ListAutomationSharingSchedulesResponse> localVarResp = listAutomationSharingSchedulesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listAutomationSharingSchedules request with HTTP info returned
+         * @return ApiResponse&lt;ListAutomationSharingSchedulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListAutomationSharingSchedulesResponse> executeWithHttpInfo() throws ApiException {
+            return listAutomationSharingSchedulesWithHttpInfo();
+        }
+
+        /**
+         * Execute listAutomationSharingSchedules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListAutomationSharingSchedulesResponse> _callback) throws ApiException {
+            return listAutomationSharingSchedulesAsync(_callback);
+        }
+    }
+
+    /**
+     * Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+     * 
+     * @return APIlistAutomationSharingSchedulesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistAutomationSharingSchedulesRequest listAutomationSharingSchedules() {
+        return new APIlistAutomationSharingSchedulesRequest();
+    }
+    private okhttp3.Call listRepriceEventsCall(String pending, String listingId, BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/reprice-events";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (pending != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pending", pending));
+        }
+
+        if (listingId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("listingId", listingId));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listRepriceEventsValidateBeforeCall(String pending, String listingId, BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listRepriceEventsCall(pending, listingId, limit, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListRepriceEventsResponse> listRepriceEventsWithHttpInfo(String pending, String listingId, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listRepriceEventsValidateBeforeCall(pending, listingId, limit, null);
         Type localVarReturnType = new TypeToken<ListRepriceEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listRepriceEventsAsync(final ApiCallback<ListRepriceEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listRepriceEventsAsync(String pending, String listingId, BigDecimal limit, final ApiCallback<ListRepriceEventsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listRepriceEventsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listRepriceEventsValidateBeforeCall(pending, listingId, limit, _callback);
         Type localVarReturnType = new TypeToken<ListRepriceEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistRepriceEventsRequest {
+        private String pending;
+        private String listingId;
+        private BigDecimal limit;
+
+        private APIlistRepriceEventsRequest() {
+        }
+
+        /**
+         * Set pending
+         * @param pending  (optional)
+         * @return APIlistRepriceEventsRequest
+         */
+        public APIlistRepriceEventsRequest pending(String pending) {
+            this.pending = pending;
+            return this;
+        }
+
+        /**
+         * Set listingId
+         * @param listingId  (optional)
+         * @return APIlistRepriceEventsRequest
+         */
+        public APIlistRepriceEventsRequest listingId(String listingId) {
+            this.listingId = listingId;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistRepriceEventsRequest
+         */
+        public APIlistRepriceEventsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listRepriceEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listRepriceEventsCall(pending, listingId, limit, _callback);
+        }
+
+        /**
+         * Execute listRepriceEvents request
+         * @return ListRepriceEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListRepriceEventsResponse execute() throws ApiException {
+            ApiResponse<ListRepriceEventsResponse> localVarResp = listRepriceEventsWithHttpInfo(pending, listingId, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listRepriceEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListRepriceEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListRepriceEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listRepriceEventsWithHttpInfo(pending, listingId, limit);
+        }
+
+        /**
+         * Execute listRepriceEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListRepriceEventsResponse> _callback) throws ApiException {
+            return listRepriceEventsAsync(pending, listingId, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for updateAutomationRule
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
+     * 
+     * @return APIlistRepriceEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2434,10 +6146,378 @@ public class AutomationApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
-     * @deprecated
      */
-    @Deprecated
-    public okhttp3.Call updateAutomationRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistRepriceEventsRequest listRepriceEvents() {
+        return new APIlistRepriceEventsRequest();
+    }
+    private okhttp3.Call listRepricingAssignmentsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/repricing/assignments";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listRepricingAssignmentsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listRepricingAssignmentsCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListRepricingAssignmentsResponse> listRepricingAssignmentsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listRepricingAssignmentsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListRepricingAssignmentsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listRepricingAssignmentsAsync(final ApiCallback<ListRepricingAssignmentsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listRepricingAssignmentsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListRepricingAssignmentsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistRepricingAssignmentsRequest {
+
+        private APIlistRepricingAssignmentsRequest() {
+        }
+
+        /**
+         * Build call for listRepricingAssignments
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listRepricingAssignmentsCall(_callback);
+        }
+
+        /**
+         * Execute listRepricingAssignments request
+         * @return ListRepricingAssignmentsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListRepricingAssignmentsResponse execute() throws ApiException {
+            ApiResponse<ListRepricingAssignmentsResponse> localVarResp = listRepricingAssignmentsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listRepricingAssignments request with HTTP info returned
+         * @return ApiResponse&lt;ListRepricingAssignmentsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListRepricingAssignmentsResponse> executeWithHttpInfo() throws ApiException {
+            return listRepricingAssignmentsWithHttpInfo();
+        }
+
+        /**
+         * Execute listRepricingAssignments request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListRepricingAssignmentsResponse> _callback) throws ApiException {
+            return listRepricingAssignmentsAsync(_callback);
+        }
+    }
+
+    /**
+     * Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+     * 
+     * @return APIlistRepricingAssignmentsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistRepricingAssignmentsRequest listRepricingAssignments() {
+        return new APIlistRepricingAssignmentsRequest();
+    }
+    private okhttp3.Call updateAutomationGuardrailCall(UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAutomationGuardrailRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/guardrails";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAutomationGuardrailValidateBeforeCall(UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = updateAutomationGuardrailCall(updateAutomationGuardrailRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AutomationResponse> updateAutomationGuardrailWithHttpInfo(UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAutomationGuardrailValidateBeforeCall(updateAutomationGuardrailRequest, null);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAutomationGuardrailAsync(UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest, final ApiCallback<AutomationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAutomationGuardrailValidateBeforeCall(updateAutomationGuardrailRequest, _callback);
+        Type localVarReturnType = new TypeToken<AutomationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAutomationGuardrailRequest {
+        private UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest;
+
+        private APIupdateAutomationGuardrailRequest() {
+        }
+
+        /**
+         * Set updateAutomationGuardrailRequest
+         * @param updateAutomationGuardrailRequest  (optional)
+         * @return APIupdateAutomationGuardrailRequest
+         */
+        public APIupdateAutomationGuardrailRequest updateAutomationGuardrailRequest(UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest) {
+            this.updateAutomationGuardrailRequest = updateAutomationGuardrailRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateAutomationGuardrail
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAutomationGuardrailCall(updateAutomationGuardrailRequest, _callback);
+        }
+
+        /**
+         * Execute updateAutomationGuardrail request
+         * @return AutomationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AutomationResponse execute() throws ApiException {
+            ApiResponse<AutomationResponse> localVarResp = updateAutomationGuardrailWithHttpInfo(updateAutomationGuardrailRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAutomationGuardrail request with HTTP info returned
+         * @return ApiResponse&lt;AutomationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AutomationResponse> executeWithHttpInfo() throws ApiException {
+            return updateAutomationGuardrailWithHttpInfo(updateAutomationGuardrailRequest);
+        }
+
+        /**
+         * Execute updateAutomationGuardrail request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AutomationResponse> _callback) throws ApiException {
+            return updateAutomationGuardrailAsync(updateAutomationGuardrailRequest, _callback);
+        }
+    }
+
+    /**
+     * Update the store&#39;s automation guardrails.
+     * Only the fields sent change. &#x60;platformCaps&#x60; replaces the seller&#39;s own daily limits (&#x60;{ poshmark: { shares: 6000 } }&#x60;; a missing action uses the recommended limit, max 100000). &#x60;quietHours&#x60; is &#x60;{ start: \&quot;HH:MM\&quot;, end: \&quot;HH:MM\&quot;, tz?, days? }&#x60; (days 0 &#x3D; Sunday) or null. Price safety is in basis points (2500 &#x3D; 25%), null &#x3D; off. Returns the guardrails.
+     * @return APIupdateAutomationGuardrailRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateAutomationGuardrailRequest updateAutomationGuardrail() {
+        return new APIupdateAutomationGuardrailRequest();
+    }
+    private okhttp3.Call updateAutomationRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2499,64 +6579,125 @@ public class AutomationApi {
 
     }
 
-    /**
-     * Update an automation rule (full replace).
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return GetAutomationRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public GetAutomationRuleResponse updateAutomationRule(UUID id) throws ApiException {
-        ApiResponse<GetAutomationRuleResponse> localVarResp = updateAutomationRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update an automation rule (full replace).
-     * Deprecated: automation rules are workflows now. Use /v1/workflows.
-     * @param id  (required)
-     * @return ApiResponse&lt;GetAutomationRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     * @deprecated
-     */
-    @Deprecated
-    public ApiResponse<GetAutomationRuleResponse> updateAutomationRuleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetAutomationRuleResponse> updateAutomationRuleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = updateAutomationRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetAutomationRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateAutomationRuleAsync(UUID id, final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAutomationRuleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetAutomationRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateAutomationRuleRequest {
+        private final UUID id;
+
+        private APIupdateAutomationRuleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for updateAutomationRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAutomationRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute updateAutomationRule request
+         * @return GetAutomationRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetAutomationRuleResponse execute() throws ApiException {
+            ApiResponse<GetAutomationRuleResponse> localVarResp = updateAutomationRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAutomationRule request with HTTP info returned
+         * @return ApiResponse&lt;GetAutomationRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetAutomationRuleResponse> executeWithHttpInfo() throws ApiException {
+            return updateAutomationRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute updateAutomationRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
+            return updateAutomationRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Update an automation rule (full replace). (asynchronously)
+     * Update an automation rule (full replace).
      * Deprecated: automation rules are workflows now. Use /v1/workflows.
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateAutomationRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2571,11 +6712,403 @@ public class AutomationApi {
      * @deprecated
      */
     @Deprecated
-    public okhttp3.Call updateAutomationRuleAsync(UUID id, final ApiCallback<GetAutomationRuleResponse> _callback) throws ApiException {
+    public APIupdateAutomationRuleRequest updateAutomationRule(UUID id) {
+        return new APIupdateAutomationRuleRequest(id);
+    }
+    private okhttp3.Call updateAutomationSharingScheduleCall(String id, UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = updateAutomationRuleValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<GetAutomationRuleResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAutomationSharingScheduleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/automation/sharing-schedules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAutomationSharingScheduleValidateBeforeCall(String id, UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateAutomationSharingSchedule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateAutomationSharingScheduleCall(id, updateAutomationSharingScheduleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<AutomationSharingScheduleResponse> updateAutomationSharingScheduleWithHttpInfo(String id, UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAutomationSharingScheduleValidateBeforeCall(id, updateAutomationSharingScheduleRequest, null);
+        Type localVarReturnType = new TypeToken<AutomationSharingScheduleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateAutomationSharingScheduleAsync(String id, UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest, final ApiCallback<AutomationSharingScheduleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAutomationSharingScheduleValidateBeforeCall(id, updateAutomationSharingScheduleRequest, _callback);
+        Type localVarReturnType = new TypeToken<AutomationSharingScheduleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateAutomationSharingScheduleRequest {
+        private final String id;
+        private UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest;
+
+        private APIupdateAutomationSharingScheduleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateAutomationSharingScheduleRequest
+         * @param updateAutomationSharingScheduleRequest  (optional)
+         * @return APIupdateAutomationSharingScheduleRequest
+         */
+        public APIupdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest(UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest) {
+            this.updateAutomationSharingScheduleRequest = updateAutomationSharingScheduleRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateAutomationSharingSchedule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAutomationSharingScheduleCall(id, updateAutomationSharingScheduleRequest, _callback);
+        }
+
+        /**
+         * Execute updateAutomationSharingSchedule request
+         * @return AutomationSharingScheduleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public AutomationSharingScheduleResponse execute() throws ApiException {
+            ApiResponse<AutomationSharingScheduleResponse> localVarResp = updateAutomationSharingScheduleWithHttpInfo(id, updateAutomationSharingScheduleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAutomationSharingSchedule request with HTTP info returned
+         * @return ApiResponse&lt;AutomationSharingScheduleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AutomationSharingScheduleResponse> executeWithHttpInfo() throws ApiException {
+            return updateAutomationSharingScheduleWithHttpInfo(id, updateAutomationSharingScheduleRequest);
+        }
+
+        /**
+         * Execute updateAutomationSharingSchedule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AutomationSharingScheduleResponse> _callback) throws ApiException {
+            return updateAutomationSharingScheduleAsync(id, updateAutomationSharingScheduleRequest, _callback);
+        }
+    }
+
+    /**
+     * Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+     * 
+     * @param id  (required)
+     * @return APIupdateAutomationSharingScheduleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateAutomationSharingScheduleRequest updateAutomationSharingSchedule(String id) {
+        return new APIupdateAutomationSharingScheduleRequest(id);
+    }
+    private okhttp3.Call updateRepricingAssignmentCall(String id, UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateRepricingAssignmentRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/repricing/assignments/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateRepricingAssignmentValidateBeforeCall(String id, UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateRepricingAssignment(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateRepricingAssignmentCall(id, updateRepricingAssignmentRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateRepricingAssignmentResponse> updateRepricingAssignmentWithHttpInfo(String id, UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateRepricingAssignmentValidateBeforeCall(id, updateRepricingAssignmentRequest, null);
+        Type localVarReturnType = new TypeToken<CreateRepricingAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateRepricingAssignmentAsync(String id, UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest, final ApiCallback<CreateRepricingAssignmentResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateRepricingAssignmentValidateBeforeCall(id, updateRepricingAssignmentRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateRepricingAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateRepricingAssignmentRequest {
+        private final String id;
+        private UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest;
+
+        private APIupdateRepricingAssignmentRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateRepricingAssignmentRequest
+         * @param updateRepricingAssignmentRequest  (optional)
+         * @return APIupdateRepricingAssignmentRequest
+         */
+        public APIupdateRepricingAssignmentRequest updateRepricingAssignmentRequest(UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest) {
+            this.updateRepricingAssignmentRequest = updateRepricingAssignmentRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateRepricingAssignment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateRepricingAssignmentCall(id, updateRepricingAssignmentRequest, _callback);
+        }
+
+        /**
+         * Execute updateRepricingAssignment request
+         * @return CreateRepricingAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateRepricingAssignmentResponse execute() throws ApiException {
+            ApiResponse<CreateRepricingAssignmentResponse> localVarResp = updateRepricingAssignmentWithHttpInfo(id, updateRepricingAssignmentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateRepricingAssignment request with HTTP info returned
+         * @return ApiResponse&lt;CreateRepricingAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateRepricingAssignmentResponse> executeWithHttpInfo() throws ApiException {
+            return updateRepricingAssignmentWithHttpInfo(id, updateRepricingAssignmentRequest);
+        }
+
+        /**
+         * Execute updateRepricingAssignment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateRepricingAssignmentResponse> _callback) throws ApiException {
+            return updateRepricingAssignmentAsync(id, updateRepricingAssignmentRequest, _callback);
+        }
+    }
+
+    /**
+     * Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
+     * 
+     * @param id  (required)
+     * @return APIupdateRepricingAssignmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateRepricingAssignmentRequest updateRepricingAssignment(String id) {
+        return new APIupdateRepricingAssignmentRequest(id);
     }
 }

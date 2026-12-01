@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**createWholesaleBuyerInvite**](WholesaleApi.md#createWholesaleBuyerInvite) | **POST** /v1/wholesale/buyers/invite | Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
 [**createWholesaleBuyerRemove**](WholesaleApi.md#createWholesaleBuyerRemove) | **POST** /v1/wholesale/buyers/remove | Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
 [**createWholesaleCatalog**](WholesaleApi.md#createWholesaleCatalog) | **POST** /v1/wholesale/catalogs | Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
+[**createWholesaleCatalogAccessResend**](WholesaleApi.md#createWholesaleCatalogAccessResend) | **POST** /v1/wholesale/catalogs/{id}/access/{grantId}/resend | Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
 [**createWholesaleCatalogItem**](WholesaleApi.md#createWholesaleCatalogItem) | **POST** /v1/wholesale/catalogs/{id}/items | Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 [**createWholesaleDrop**](WholesaleApi.md#createWholesaleDrop) | **POST** /v1/wholesale/drops | Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
 [**createWholesaleDropRelease**](WholesaleApi.md#createWholesaleDropRelease) | **POST** /v1/wholesale/drops/{id}/release | Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
@@ -26,6 +27,7 @@ Method | HTTP request | Description
 [**createWholesaleTierBulk**](WholesaleApi.md#createWholesaleTierBulk) | **POST** /v1/wholesale/tiers/bulk | One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
 [**deleteWholesaleBuyerTerm**](WholesaleApi.md#deleteWholesaleBuyerTerm) | **DELETE** /v1/wholesale/buyers/{buyerUserId}/terms | Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
 [**deleteWholesaleCatalog**](WholesaleApi.md#deleteWholesaleCatalog) | **DELETE** /v1/wholesale/catalogs/{id} | Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
+[**deleteWholesaleCatalogAccess**](WholesaleApi.md#deleteWholesaleCatalogAccess) | **DELETE** /v1/wholesale/catalogs/{id}/access/{grantId} | Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
 [**deleteWholesaleCatalogItem**](WholesaleApi.md#deleteWholesaleCatalogItem) | **DELETE** /v1/wholesale/catalogs/{id}/items/{platformListingId} | Take an item out of a catalog. The listing itself is untouched.
 [**deleteWholesaleGroup**](WholesaleApi.md#deleteWholesaleGroup) | **DELETE** /v1/wholesale/groups/{id} | Delete a customer group. Its members keep any other group or account rate.
 [**deleteWholesaleGroupMember**](WholesaleApi.md#deleteWholesaleGroupMember) | **DELETE** /v1/wholesale/groups/{id}/members/{buyerUserId} | Take a buyer out of a group.
@@ -64,7 +66,7 @@ Method | HTTP request | Description
 
 <a name="createWholesaleBuyerInvite"></a>
 # **createWholesaleBuyerInvite**
-> CreateWholesaleBuyerInviteResponse createWholesaleBuyerInvite()
+> CreateWholesaleBuyerInviteResponse createWholesaleBuyerInvite().createWholesaleBuyerInviteRequest(createWholesaleBuyerInviteRequest).execute();
 
 Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
 
@@ -88,8 +90,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest = new CreateWholesaleBuyerInviteRequest(); // CreateWholesaleBuyerInviteRequest | 
     try {
-      CreateWholesaleBuyerInviteResponse result = apiInstance.createWholesaleBuyerInvite();
+      CreateWholesaleBuyerInviteResponse result = apiInstance.createWholesaleBuyerInvite()
+            .createWholesaleBuyerInviteRequest(createWholesaleBuyerInviteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleBuyerInvite");
@@ -103,7 +108,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerInviteRequest** | **CreateWholesaleBuyerInviteRequest**|  | [optional]
 
 ### Return type
 
@@ -115,7 +123,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -131,7 +139,7 @@ This endpoint does not need any parameter.
 
 <a name="createWholesaleBuyerRemove"></a>
 # **createWholesaleBuyerRemove**
-> CreateWholesaleBuyerRemoveResponse createWholesaleBuyerRemove()
+> CreateWholesaleBuyerRemoveResponse createWholesaleBuyerRemove().createWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest).execute();
 
 Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
 
@@ -155,8 +163,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest = new CreateWholesaleBuyerRemoveRequest(); // CreateWholesaleBuyerRemoveRequest | 
     try {
-      CreateWholesaleBuyerRemoveResponse result = apiInstance.createWholesaleBuyerRemove();
+      CreateWholesaleBuyerRemoveResponse result = apiInstance.createWholesaleBuyerRemove()
+            .createWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleBuyerRemove");
@@ -170,7 +181,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest**|  | [optional]
 
 ### Return type
 
@@ -182,7 +196,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -198,7 +212,7 @@ This endpoint does not need any parameter.
 
 <a name="createWholesaleCatalog"></a>
 # **createWholesaleCatalog**
-> CreateWholesaleCatalogResponse createWholesaleCatalog()
+> CreateWholesaleCatalogResponse createWholesaleCatalog().createWholesaleCatalogRequest(createWholesaleCatalogRequest).execute();
 
 Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
 
@@ -222,8 +236,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    CreateWholesaleCatalogRequest createWholesaleCatalogRequest = new CreateWholesaleCatalogRequest(); // CreateWholesaleCatalogRequest | 
     try {
-      CreateWholesaleCatalogResponse result = apiInstance.createWholesaleCatalog();
+      CreateWholesaleCatalogResponse result = apiInstance.createWholesaleCatalog()
+            .createWholesaleCatalogRequest(createWholesaleCatalogRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleCatalog");
@@ -237,11 +254,88 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleCatalogRequest** | **CreateWholesaleCatalogRequest**|  | [optional]
 
 ### Return type
 
 **CreateWholesaleCatalogResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createWholesaleCatalogAccessResend"></a>
+# **createWholesaleCatalogAccessResend**
+> CreateWholesaleCatalogAccessResendResponse createWholesaleCatalogAccessResend(id, grantId).execute();
+
+Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.WholesaleApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    String id = "id_example"; // String | 
+    String grantId = "grantId_example"; // String | 
+    try {
+      CreateWholesaleCatalogAccessResendResponse result = apiInstance.createWholesaleCatalogAccessResend(id, grantId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling WholesaleApi#createWholesaleCatalogAccessResend");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+ **grantId** | **String**|  |
+
+### Return type
+
+**CreateWholesaleCatalogAccessResendResponse**
 
 ### Authorization
 
@@ -265,7 +359,7 @@ This endpoint does not need any parameter.
 
 <a name="createWholesaleCatalogItem"></a>
 # **createWholesaleCatalogItem**
-> CreateWholesaleCatalogItemResponse createWholesaleCatalogItem(id)
+> CreateWholesaleCatalogItemResponse createWholesaleCatalogItem(id).createWholesaleCatalogItemRequest(createWholesaleCatalogItemRequest).execute();
 
 Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 
@@ -290,8 +384,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest = new CreateWholesaleCatalogItemRequest(); // CreateWholesaleCatalogItemRequest | 
     try {
-      CreateWholesaleCatalogItemResponse result = apiInstance.createWholesaleCatalogItem(id);
+      CreateWholesaleCatalogItemResponse result = apiInstance.createWholesaleCatalogItem(id)
+            .createWholesaleCatalogItemRequest(createWholesaleCatalogItemRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleCatalogItem");
@@ -309,6 +406,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWholesaleCatalogItemRequest** | **CreateWholesaleCatalogItemRequest**|  | [optional]
 
 ### Return type
 
@@ -320,7 +418,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -336,7 +434,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleDrop"></a>
 # **createWholesaleDrop**
-> CreateWholesaleDropResponse createWholesaleDrop()
+> CreateWholesaleDropResponse createWholesaleDrop().createWholesaleDropRequest(createWholesaleDropRequest).execute();
 
 Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
 
@@ -360,8 +458,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    CreateWholesaleDropRequest createWholesaleDropRequest = new CreateWholesaleDropRequest(); // CreateWholesaleDropRequest | 
     try {
-      CreateWholesaleDropResponse result = apiInstance.createWholesaleDrop();
+      CreateWholesaleDropResponse result = apiInstance.createWholesaleDrop()
+            .createWholesaleDropRequest(createWholesaleDropRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleDrop");
@@ -375,7 +476,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleDropRequest** | **CreateWholesaleDropRequest**|  | [optional]
 
 ### Return type
 
@@ -387,7 +491,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -403,7 +507,7 @@ This endpoint does not need any parameter.
 
 <a name="createWholesaleDropRelease"></a>
 # **createWholesaleDropRelease**
-> CreateWholesaleDropReleaseResponse createWholesaleDropRelease(id)
+> CreateWholesaleDropReleaseResponse createWholesaleDropRelease(id).execute();
 
 Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
 
@@ -429,7 +533,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWholesaleDropReleaseResponse result = apiInstance.createWholesaleDropRelease(id);
+      CreateWholesaleDropReleaseResponse result = apiInstance.createWholesaleDropRelease(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleDropRelease");
@@ -474,7 +579,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleFreightRequestAnswer"></a>
 # **createWholesaleFreightRequestAnswer**
-> CreateWholesaleFreightRequestAnswerResponse createWholesaleFreightRequestAnswer(id)
+> CreateWholesaleFreightRequestAnswerResponse createWholesaleFreightRequestAnswer(id).createWholesaleFreightRequestAnswerRequest(createWholesaleFreightRequestAnswerRequest).execute();
 
 Answer an open freight request with a figure in CENTS (and an optional note).
 
@@ -499,8 +604,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest = new CreateWholesaleFreightRequestAnswerRequest(); // CreateWholesaleFreightRequestAnswerRequest | 
     try {
-      CreateWholesaleFreightRequestAnswerResponse result = apiInstance.createWholesaleFreightRequestAnswer(id);
+      CreateWholesaleFreightRequestAnswerResponse result = apiInstance.createWholesaleFreightRequestAnswer(id)
+            .createWholesaleFreightRequestAnswerRequest(createWholesaleFreightRequestAnswerRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleFreightRequestAnswer");
@@ -518,6 +626,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWholesaleFreightRequestAnswerRequest** | **CreateWholesaleFreightRequestAnswerRequest**|  | [optional]
 
 ### Return type
 
@@ -529,7 +638,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -545,7 +654,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleGroup"></a>
 # **createWholesaleGroup**
-> CreateWholesaleGroupResponse createWholesaleGroup()
+> CreateWholesaleGroupResponse createWholesaleGroup().createWholesaleGroupRequest(createWholesaleGroupRequest).execute();
 
 Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
 
@@ -569,8 +678,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    CreateWholesaleGroupRequest createWholesaleGroupRequest = new CreateWholesaleGroupRequest(); // CreateWholesaleGroupRequest | 
     try {
-      CreateWholesaleGroupResponse result = apiInstance.createWholesaleGroup();
+      CreateWholesaleGroupResponse result = apiInstance.createWholesaleGroup()
+            .createWholesaleGroupRequest(createWholesaleGroupRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleGroup");
@@ -584,7 +696,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleGroupRequest** | **CreateWholesaleGroupRequest**|  | [optional]
 
 ### Return type
 
@@ -596,7 +711,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -612,7 +727,7 @@ This endpoint does not need any parameter.
 
 <a name="createWholesaleGroupMember"></a>
 # **createWholesaleGroupMember**
-> CreateWholesaleGroupMemberResponse createWholesaleGroupMember(id)
+> CreateWholesaleGroupMemberResponse createWholesaleGroupMember(id).createWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest).execute();
 
 Add a buyer to a group by account id or by the email of an existing Crossly account.
 
@@ -637,8 +752,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest = new CreateWholesaleBuyerRemoveRequest(); // CreateWholesaleBuyerRemoveRequest | 
     try {
-      CreateWholesaleGroupMemberResponse result = apiInstance.createWholesaleGroupMember(id);
+      CreateWholesaleGroupMemberResponse result = apiInstance.createWholesaleGroupMember(id)
+            .createWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleGroupMember");
@@ -656,6 +774,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest**|  | [optional]
 
 ### Return type
 
@@ -667,7 +786,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -683,7 +802,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleInvoiceCreditNote"></a>
 # **createWholesaleInvoiceCreditNote**
-> CreateWholesaleInvoiceCreditNoteResponse createWholesaleInvoiceCreditNote(id)
+> CreateWholesaleInvoiceCreditNoteResponse createWholesaleInvoiceCreditNote(id).createWholesaleInvoiceCreditNoteRequest(createWholesaleInvoiceCreditNoteRequest).execute();
 
 Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
 
@@ -708,8 +827,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest = new CreateWholesaleInvoiceCreditNoteRequest(); // CreateWholesaleInvoiceCreditNoteRequest | 
     try {
-      CreateWholesaleInvoiceCreditNoteResponse result = apiInstance.createWholesaleInvoiceCreditNote(id);
+      CreateWholesaleInvoiceCreditNoteResponse result = apiInstance.createWholesaleInvoiceCreditNote(id)
+            .createWholesaleInvoiceCreditNoteRequest(createWholesaleInvoiceCreditNoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleInvoiceCreditNote");
@@ -727,6 +849,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWholesaleInvoiceCreditNoteRequest** | **CreateWholesaleInvoiceCreditNoteRequest**|  | [optional]
 
 ### Return type
 
@@ -738,7 +861,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -754,7 +877,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleInvoiceLateFee"></a>
 # **createWholesaleInvoiceLateFee**
-> WholesaleInvoiceResponse createWholesaleInvoiceLateFee(id)
+> WholesaleInvoiceResponse createWholesaleInvoiceLateFee(id).execute();
 
 Add your late fee (invoice settings lateFeeBps) to an invoice by hand, once. The hourly sweep adds it automatically when an invoice goes overdue.
 
@@ -780,7 +903,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceLateFee(id);
+      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceLateFee(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleInvoiceLateFee");
@@ -825,7 +949,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleInvoiceMarkPaid"></a>
 # **createWholesaleInvoiceMarkPaid**
-> WholesaleInvoiceResponse createWholesaleInvoiceMarkPaid(id)
+> WholesaleInvoiceResponse createWholesaleInvoiceMarkPaid(id).createWholesaleInvoiceMarkPaidRequest(createWholesaleInvoiceMarkPaidRequest).execute();
 
 Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
 
@@ -850,8 +974,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest = new CreateWholesaleInvoiceMarkPaidRequest(); // CreateWholesaleInvoiceMarkPaidRequest | 
     try {
-      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceMarkPaid(id);
+      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceMarkPaid(id)
+            .createWholesaleInvoiceMarkPaidRequest(createWholesaleInvoiceMarkPaidRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleInvoiceMarkPaid");
@@ -869,6 +996,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWholesaleInvoiceMarkPaidRequest** | **CreateWholesaleInvoiceMarkPaidRequest**|  | [optional]
 
 ### Return type
 
@@ -880,7 +1008,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -896,7 +1024,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleInvoiceSend"></a>
 # **createWholesaleInvoiceSend**
-> CreateWholesaleInvoiceSendResponse createWholesaleInvoiceSend(id)
+> CreateWholesaleInvoiceSendResponse createWholesaleInvoiceSend(id).execute();
 
 Email the invoice to the buyer again (an overdue one goes as an overdue notice), with the link to pay it.
 
@@ -922,7 +1050,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWholesaleInvoiceSendResponse result = apiInstance.createWholesaleInvoiceSend(id);
+      CreateWholesaleInvoiceSendResponse result = apiInstance.createWholesaleInvoiceSend(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleInvoiceSend");
@@ -967,7 +1096,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleInvoiceVoid"></a>
 # **createWholesaleInvoiceVoid**
-> WholesaleInvoiceResponse createWholesaleInvoiceVoid(id)
+> WholesaleInvoiceResponse createWholesaleInvoiceVoid(id).execute();
 
 Void an invoice nobody has paid anything on (e.g. the order was cancelled). It stops counting against the buyer&#39;s credit limit.
 
@@ -993,7 +1122,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceVoid(id);
+      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceVoid(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleInvoiceVoid");
@@ -1038,7 +1168,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleInvoiceWriteOff"></a>
 # **createWholesaleInvoiceWriteOff**
-> WholesaleInvoiceResponse createWholesaleInvoiceWriteOff(id)
+> WholesaleInvoiceResponse createWholesaleInvoiceWriteOff(id).noteRequest(noteRequest).execute();
 
 Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
 
@@ -1063,8 +1193,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    NoteRequest noteRequest = new NoteRequest(); // NoteRequest | 
     try {
-      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceWriteOff(id);
+      WholesaleInvoiceResponse result = apiInstance.createWholesaleInvoiceWriteOff(id)
+            .noteRequest(noteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleInvoiceWriteOff");
@@ -1082,6 +1215,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **noteRequest** | **NoteRequest**|  | [optional]
 
 ### Return type
 
@@ -1093,7 +1227,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1109,7 +1243,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleProfileShipsFromValidate"></a>
 # **createWholesaleProfileShipsFromValidate**
-> CreateWholesaleProfileShipsFromValidateResponse createWholesaleProfileShipsFromValidate()
+> CreateWholesaleProfileShipsFromValidateResponse createWholesaleProfileShipsFromValidate().createWholesaleProfileShipsFromValidateRequest(createWholesaleProfileShipsFromValidateRequest).execute();
 
 Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
 
@@ -1133,8 +1267,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest = new CreateWholesaleProfileShipsFromValidateRequest(); // CreateWholesaleProfileShipsFromValidateRequest | 
     try {
-      CreateWholesaleProfileShipsFromValidateResponse result = apiInstance.createWholesaleProfileShipsFromValidate();
+      CreateWholesaleProfileShipsFromValidateResponse result = apiInstance.createWholesaleProfileShipsFromValidate()
+            .createWholesaleProfileShipsFromValidateRequest(createWholesaleProfileShipsFromValidateRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleProfileShipsFromValidate");
@@ -1148,7 +1285,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleProfileShipsFromValidateRequest** | **CreateWholesaleProfileShipsFromValidateRequest**|  | [optional]
 
 ### Return type
 
@@ -1160,7 +1300,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1176,7 +1316,7 @@ This endpoint does not need any parameter.
 
 <a name="createWholesaleQuoteAnswer"></a>
 # **createWholesaleQuoteAnswer**
-> WholesaleQuoteResponse createWholesaleQuoteAnswer(id)
+> WholesaleQuoteResponse createWholesaleQuoteAnswer(id).createWholesaleQuoteAnswerRequest(createWholesaleQuoteAnswerRequest).execute();
 
 Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
 
@@ -1201,8 +1341,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest = new CreateWholesaleQuoteAnswerRequest(); // CreateWholesaleQuoteAnswerRequest | 
     try {
-      WholesaleQuoteResponse result = apiInstance.createWholesaleQuoteAnswer(id);
+      WholesaleQuoteResponse result = apiInstance.createWholesaleQuoteAnswer(id)
+            .createWholesaleQuoteAnswerRequest(createWholesaleQuoteAnswerRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleQuoteAnswer");
@@ -1220,6 +1363,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWholesaleQuoteAnswerRequest** | **CreateWholesaleQuoteAnswerRequest**|  | [optional]
 
 ### Return type
 
@@ -1231,7 +1375,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1247,7 +1391,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleQuoteDecline"></a>
 # **createWholesaleQuoteDecline**
-> WholesaleQuoteResponse createWholesaleQuoteDecline(id)
+> WholesaleQuoteResponse createWholesaleQuoteDecline(id).reasonRequest2(reasonRequest2).execute();
 
 Decline a quote request, with an optional reason the buyer sees.
 
@@ -1272,8 +1416,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    ReasonRequest2 reasonRequest2 = new ReasonRequest2(); // ReasonRequest2 | 
     try {
-      WholesaleQuoteResponse result = apiInstance.createWholesaleQuoteDecline(id);
+      WholesaleQuoteResponse result = apiInstance.createWholesaleQuoteDecline(id)
+            .reasonRequest2(reasonRequest2)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleQuoteDecline");
@@ -1291,6 +1438,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -1302,7 +1450,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1318,7 +1466,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleRequestDecide"></a>
 # **createWholesaleRequestDecide**
-> CreateWholesaleRequestDecideResponse createWholesaleRequestDecide(id)
+> CreateWholesaleRequestDecideResponse createWholesaleRequestDecide(id).createWholesaleRequestDecideRequest(createWholesaleRequestDecideRequest).execute();
 
 Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
 
@@ -1343,8 +1491,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest = new CreateWholesaleRequestDecideRequest(); // CreateWholesaleRequestDecideRequest | 
     try {
-      CreateWholesaleRequestDecideResponse result = apiInstance.createWholesaleRequestDecide(id);
+      CreateWholesaleRequestDecideResponse result = apiInstance.createWholesaleRequestDecide(id)
+            .createWholesaleRequestDecideRequest(createWholesaleRequestDecideRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleRequestDecide");
@@ -1362,6 +1513,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWholesaleRequestDecideRequest** | **CreateWholesaleRequestDecideRequest**|  | [optional]
 
 ### Return type
 
@@ -1373,7 +1525,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1389,7 +1541,7 @@ Name | Type | Description  | Notes
 
 <a name="createWholesaleTierBulk"></a>
 # **createWholesaleTierBulk**
-> CreateWholesaleTierBulkResponse createWholesaleTierBulk()
+> CreateWholesaleTierBulkResponse createWholesaleTierBulk().createWholesaleTierBulkRequest(createWholesaleTierBulkRequest).execute();
 
 One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
 
@@ -1413,8 +1565,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest = new CreateWholesaleTierBulkRequest(); // CreateWholesaleTierBulkRequest | 
     try {
-      CreateWholesaleTierBulkResponse result = apiInstance.createWholesaleTierBulk();
+      CreateWholesaleTierBulkResponse result = apiInstance.createWholesaleTierBulk()
+            .createWholesaleTierBulkRequest(createWholesaleTierBulkRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#createWholesaleTierBulk");
@@ -1428,7 +1583,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleTierBulkRequest** | **CreateWholesaleTierBulkRequest**|  | [optional]
 
 ### Return type
 
@@ -1440,7 +1598,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1456,7 +1614,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteWholesaleBuyerTerm"></a>
 # **deleteWholesaleBuyerTerm**
-> UpdateGroupBuyResponse deleteWholesaleBuyerTerm(buyerUserId)
+> DeleteLiveClipResponse deleteWholesaleBuyerTerm(buyerUserId).execute();
 
 Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
 
@@ -1482,7 +1640,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String buyerUserId = "buyerUserId_example"; // String | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.deleteWholesaleBuyerTerm(buyerUserId);
+      DeleteLiveClipResponse result = apiInstance.deleteWholesaleBuyerTerm(buyerUserId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#deleteWholesaleBuyerTerm");
@@ -1503,7 +1662,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1527,7 +1686,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWholesaleCatalog"></a>
 # **deleteWholesaleCatalog**
-> UpdateGroupBuyResponse deleteWholesaleCatalog(id)
+> DeleteLiveClipResponse deleteWholesaleCatalog(id).execute();
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
 
@@ -1553,7 +1712,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.deleteWholesaleCatalog(id);
+      DeleteLiveClipResponse result = apiInstance.deleteWholesaleCatalog(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#deleteWholesaleCatalog");
@@ -1574,7 +1734,81 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="deleteWholesaleCatalogAccess"></a>
+# **deleteWholesaleCatalogAccess**
+> DeleteWholesaleCatalogAccessResponse deleteWholesaleCatalogAccess(id, grantId).execute();
+
+Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.WholesaleApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    String id = "id_example"; // String | 
+    String grantId = "grantId_example"; // String | 
+    try {
+      DeleteWholesaleCatalogAccessResponse result = apiInstance.deleteWholesaleCatalogAccess(id, grantId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling WholesaleApi#deleteWholesaleCatalogAccess");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+ **grantId** | **String**|  |
+
+### Return type
+
+**DeleteWholesaleCatalogAccessResponse**
 
 ### Authorization
 
@@ -1598,7 +1832,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWholesaleCatalogItem"></a>
 # **deleteWholesaleCatalogItem**
-> UpdateGroupBuyResponse deleteWholesaleCatalogItem(id, platformListingId)
+> DeleteLiveClipResponse deleteWholesaleCatalogItem(id, platformListingId).execute();
 
 Take an item out of a catalog. The listing itself is untouched.
 
@@ -1625,7 +1859,8 @@ public class Example {
     String id = "id_example"; // String | 
     String platformListingId = "platformListingId_example"; // String | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.deleteWholesaleCatalogItem(id, platformListingId);
+      DeleteLiveClipResponse result = apiInstance.deleteWholesaleCatalogItem(id, platformListingId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#deleteWholesaleCatalogItem");
@@ -1647,7 +1882,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1671,7 +1906,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWholesaleGroup"></a>
 # **deleteWholesaleGroup**
-> UpdateGroupBuyResponse deleteWholesaleGroup(id)
+> DeleteLiveClipResponse deleteWholesaleGroup(id).execute();
 
 Delete a customer group. Its members keep any other group or account rate.
 
@@ -1697,7 +1932,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.deleteWholesaleGroup(id);
+      DeleteLiveClipResponse result = apiInstance.deleteWholesaleGroup(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#deleteWholesaleGroup");
@@ -1718,7 +1954,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1742,7 +1978,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWholesaleGroupMember"></a>
 # **deleteWholesaleGroupMember**
-> UpdateGroupBuyResponse deleteWholesaleGroupMember(id, buyerUserId)
+> DeleteLiveClipResponse deleteWholesaleGroupMember(id, buyerUserId).execute();
 
 Take a buyer out of a group.
 
@@ -1769,7 +2005,8 @@ public class Example {
     String id = "id_example"; // String | 
     String buyerUserId = "buyerUserId_example"; // String | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.deleteWholesaleGroupMember(id, buyerUserId);
+      DeleteLiveClipResponse result = apiInstance.deleteWholesaleGroupMember(id, buyerUserId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#deleteWholesaleGroupMember");
@@ -1791,7 +2028,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1815,7 +2052,7 @@ Name | Type | Description  | Notes
 
 <a name="getWholesaleCatalogLineSheet"></a>
 # **getWholesaleCatalogLineSheet**
-> GetWholesaleCatalogLineSheetResponse getWholesaleCatalogLineSheet(id)
+> GetWholesaleCatalogLineSheetResponse getWholesaleCatalogLineSheet(id).execute();
 
 The catalog&#39;s line sheet: your company details and terms, then every item with retail and trade price, minimum, case pack and quantity breaks.
 
@@ -1841,7 +2078,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWholesaleCatalogLineSheetResponse result = apiInstance.getWholesaleCatalogLineSheet(id);
+      GetWholesaleCatalogLineSheetResponse result = apiInstance.getWholesaleCatalogLineSheet(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleCatalogLineSheet");
@@ -1886,7 +2124,7 @@ Name | Type | Description  | Notes
 
 <a name="getWholesaleCatalogShare"></a>
 # **getWholesaleCatalogShare**
-> GetWholesaleCatalogShareResponse getWholesaleCatalogShare(id)
+> GetWholesaleCatalogShareResponse getWholesaleCatalogShare(id).execute();
 
 The catalog&#39;s buyer link (null until you have a shop username), to share or print as a QR code.
 
@@ -1912,7 +2150,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWholesaleCatalogShareResponse result = apiInstance.getWholesaleCatalogShare(id);
+      GetWholesaleCatalogShareResponse result = apiInstance.getWholesaleCatalogShare(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleCatalogShare");
@@ -1957,7 +2196,7 @@ Name | Type | Description  | Notes
 
 <a name="getWholesaleCategory"></a>
 # **getWholesaleCategory**
-> GetWholesaleCategoryResponse getWholesaleCategory()
+> GetWholesaleCategoryResponse getWholesaleCategory().execute();
 
 The wholesale category taxonomy (id, label, group). A catalog or trade profile takes up to 12 ids, or \&quot;other:&lt;words&gt;\&quot;.
 
@@ -1982,7 +2221,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      GetWholesaleCategoryResponse result = apiInstance.getWholesaleCategory();
+      GetWholesaleCategoryResponse result = apiInstance.getWholesaleCategory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleCategory");
@@ -2024,7 +2264,7 @@ This endpoint does not need any parameter.
 
 <a name="getWholesaleDrop"></a>
 # **getWholesaleDrop**
-> GetWholesaleDropResponse getWholesaleDrop(id)
+> GetWholesaleDropResponse getWholesaleDrop(id).execute();
 
 One trade drop with its listings and, for a pre-book, every reservation: buyer, item, quantity, deposit, balance, status and the balance invoice once released.
 
@@ -2050,7 +2290,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWholesaleDropResponse result = apiInstance.getWholesaleDrop(id);
+      GetWholesaleDropResponse result = apiInstance.getWholesaleDrop(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleDrop");
@@ -2095,7 +2336,7 @@ Name | Type | Description  | Notes
 
 <a name="getWholesaleInvoice"></a>
 # **getWholesaleInvoice**
-> WholesaleInvoiceResponse getWholesaleInvoice(id)
+> WholesaleInvoiceResponse getWholesaleInvoice(id).execute();
 
 One invoice with its lines, PO reference, payments and whether Crossly dues on it are collected.
 
@@ -2121,7 +2362,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      WholesaleInvoiceResponse result = apiInstance.getWholesaleInvoice(id);
+      WholesaleInvoiceResponse result = apiInstance.getWholesaleInvoice(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleInvoice");
@@ -2166,7 +2408,7 @@ Name | Type | Description  | Notes
 
 <a name="getWholesaleOverview"></a>
 # **getWholesaleOverview**
-> GetWholesaleOverviewResponse getWholesaleOverview()
+> GetWholesaleOverviewResponse getWholesaleOverview().execute();
 
 Your wholesale store at a glance: the setup checklist, 30-day wholesale revenue, open orders, outstanding invoices, active buyers and pending access requests.
 
@@ -2191,7 +2433,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      GetWholesaleOverviewResponse result = apiInstance.getWholesaleOverview();
+      GetWholesaleOverviewResponse result = apiInstance.getWholesaleOverview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleOverview");
@@ -2233,7 +2476,7 @@ This endpoint does not need any parameter.
 
 <a name="getWholesaleProfile"></a>
 # **getWholesaleProfile**
-> GetWholesaleProfileResponse getWholesaleProfile()
+> GetWholesaleProfileResponse getWholesaleProfile().execute();
 
 A store&#39;s trade profile (X-Storefront-Id; default store when omitted): company, tagline, logo and banner, contact, ships-from origin, lead time, order minimums (opening, first order, reorder), the default MOQ / case pack / max per order / backorder / price visibility, return, payment and shipping preset ids, invoicing and its settings, buyer requirements and the directory defaults.
 
@@ -2258,7 +2501,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      GetWholesaleProfileResponse result = apiInstance.getWholesaleProfile();
+      GetWholesaleProfileResponse result = apiInstance.getWholesaleProfile()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleProfile");
@@ -2300,7 +2544,7 @@ This endpoint does not need any parameter.
 
 <a name="getWholesaleQuote"></a>
 # **getWholesaleQuote**
-> WholesaleQuoteResponse getWholesaleQuote(id)
+> WholesaleQuoteResponse getWholesaleQuote(id).execute();
 
 One quote request.
 
@@ -2326,7 +2570,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      WholesaleQuoteResponse result = apiInstance.getWholesaleQuote(id);
+      WholesaleQuoteResponse result = apiInstance.getWholesaleQuote(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleQuote");
@@ -2371,7 +2616,7 @@ Name | Type | Description  | Notes
 
 <a name="getWholesaleReserve"></a>
 # **getWholesaleReserve**
-> GetWholesaleReserveResponse getWholesaleReserve(inventoryItemId)
+> GetWholesaleReserveResponse getWholesaleReserve(inventoryItemId).execute();
 
 How many units of an inventory item are held back for wholesale, and what retail channels advertise.
 
@@ -2397,7 +2642,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String inventoryItemId = "inventoryItemId_example"; // String | 
     try {
-      GetWholesaleReserveResponse result = apiInstance.getWholesaleReserve(inventoryItemId);
+      GetWholesaleReserveResponse result = apiInstance.getWholesaleReserve(inventoryItemId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleReserve");
@@ -2442,7 +2688,7 @@ Name | Type | Description  | Notes
 
 <a name="getWholesaleTermPreview"></a>
 # **getWholesaleTermPreview**
-> GetWholesaleTermPreviewResponse getWholesaleTermPreview()
+> GetWholesaleTermPreviewResponse getWholesaleTermPreview().catalogId(catalogId).platformListingId(platformListingId).storefrontId(storefrontId).execute();
 
 The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
 
@@ -2466,8 +2712,15 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    String catalogId = "catalogId_example"; // String | 
+    String platformListingId = "platformListingId_example"; // String | 
+    String storefrontId = "storefrontId_example"; // String | 
     try {
-      GetWholesaleTermPreviewResponse result = apiInstance.getWholesaleTermPreview();
+      GetWholesaleTermPreviewResponse result = apiInstance.getWholesaleTermPreview()
+            .catalogId(catalogId)
+            .platformListingId(platformListingId)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#getWholesaleTermPreview");
@@ -2481,7 +2734,12 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **catalogId** | **String**|  | [optional]
+ **platformListingId** | **String**|  | [optional]
+ **storefrontId** | **String**|  | [optional]
 
 ### Return type
 
@@ -2509,7 +2767,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleBuyers"></a>
 # **listWholesaleBuyers**
-> ListWholesaleBuyersResponse listWholesaleBuyers()
+> ListWholesaleBuyersResponse listWholesaleBuyers().execute();
 
 Your trade buyers: catalogs they can open, customer groups, account terms, outstanding balance, wholesale spend, business verification and resale-certificate status (read-only — Crossly reviews those).
 
@@ -2534,7 +2792,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      ListWholesaleBuyersResponse result = apiInstance.listWholesaleBuyers();
+      ListWholesaleBuyersResponse result = apiInstance.listWholesaleBuyers()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleBuyers");
@@ -2576,7 +2835,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleCatalogItems"></a>
 # **listWholesaleCatalogItems**
-> ListWholesaleCatalogItemsResponse listWholesaleCatalogItems(id)
+> ListWholesaleCatalogItemsResponse listWholesaleCatalogItems(id).execute();
 
 A catalog&#39;s items in merchandising order, each with its retail price, trade price, minimum order quantity, case pack and quantity breaks.
 
@@ -2602,7 +2861,8 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListWholesaleCatalogItemsResponse result = apiInstance.listWholesaleCatalogItems(id);
+      ListWholesaleCatalogItemsResponse result = apiInstance.listWholesaleCatalogItems(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleCatalogItems");
@@ -2647,7 +2907,7 @@ Name | Type | Description  | Notes
 
 <a name="listWholesaleCatalogs"></a>
 # **listWholesaleCatalogs**
-> ListWholesaleCatalogsResponse listWholesaleCatalogs()
+> ListWholesaleCatalogsResponse listWholesaleCatalogs().execute();
 
 Your wholesale catalogs with item, buyer-grant and pending-request counts.
 
@@ -2672,7 +2932,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      ListWholesaleCatalogsResponse result = apiInstance.listWholesaleCatalogs();
+      ListWholesaleCatalogsResponse result = apiInstance.listWholesaleCatalogs()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleCatalogs");
@@ -2714,7 +2975,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleDrops"></a>
 # **listWholesaleDrops**
-> ListWholesaleDropsResponse listWholesaleDrops()
+> ListWholesaleDropsResponse listWholesaleDrops().status(status).execute();
 
 Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
 
@@ -2738,8 +2999,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    String status = "draft"; // String | 
     try {
-      ListWholesaleDropsResponse result = apiInstance.listWholesaleDrops();
+      ListWholesaleDropsResponse result = apiInstance.listWholesaleDrops()
+            .status(status)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleDrops");
@@ -2753,7 +3017,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] [enum: draft, live, cancelled, scheduled, ended, sold_out]
 
 ### Return type
 
@@ -2781,7 +3048,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleFreightRequests"></a>
 # **listWholesaleFreightRequests**
-> ListWholesaleFreightRequestsResponse listWholesaleFreightRequests()
+> ListWholesaleFreightRequestsResponse listWholesaleFreightRequests().execute();
 
 Freight (LTL) quote requests from buyers whose order is over your pallet threshold.
 
@@ -2806,7 +3073,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      ListWholesaleFreightRequestsResponse result = apiInstance.listWholesaleFreightRequests();
+      ListWholesaleFreightRequestsResponse result = apiInstance.listWholesaleFreightRequests()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleFreightRequests");
@@ -2848,7 +3116,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleGroups"></a>
 # **listWholesaleGroups**
-> ListWholesaleGroupsResponse listWholesaleGroups()
+> ListWholesaleGroupsResponse listWholesaleGroups().execute();
 
 Your customer groups with their discount and members.
 
@@ -2873,7 +3141,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      ListWholesaleGroupsResponse result = apiInstance.listWholesaleGroups();
+      ListWholesaleGroupsResponse result = apiInstance.listWholesaleGroups()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleGroups");
@@ -2915,7 +3184,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleInvoices"></a>
 # **listWholesaleInvoices**
-> ListWholesaleInvoicesResponse listWholesaleInvoices()
+> ListWholesaleInvoicesResponse listWholesaleInvoices().status(status).buyerUserId(buyerUserId).limit(limit).execute();
 
 On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
 
@@ -2939,8 +3208,15 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    String status = "partial"; // String | 
+    String buyerUserId = "buyerUserId_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListWholesaleInvoicesResponse result = apiInstance.listWholesaleInvoices();
+      ListWholesaleInvoicesResponse result = apiInstance.listWholesaleInvoices()
+            .status(status)
+            .buyerUserId(buyerUserId)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleInvoices");
@@ -2954,7 +3230,12 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] [enum: partial, open, void, paid, written_off, overdue, unpaid]
+ **buyerUserId** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -2982,7 +3263,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleOrders"></a>
 # **listWholesaleOrders**
-> ListWholesaleOrdersResponse listWholesaleOrders()
+> ListWholesaleOrdersResponse listWholesaleOrders().execute();
 
 Wholesale orders: Crossly orders priced through your trade terms (catalog price, quantity break or account rate) or placed on account. Fulfil them like any order.
 
@@ -3007,7 +3288,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      ListWholesaleOrdersResponse result = apiInstance.listWholesaleOrders();
+      ListWholesaleOrdersResponse result = apiInstance.listWholesaleOrders()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleOrders");
@@ -3049,7 +3331,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleQuotes"></a>
 # **listWholesaleQuotes**
-> ListWholesaleQuotesResponse listWholesaleQuotes()
+> ListWholesaleQuotesResponse listWholesaleQuotes().status(status).execute();
 
 Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
 
@@ -3073,8 +3355,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    String status = "all"; // String | 
     try {
-      ListWholesaleQuotesResponse result = apiInstance.listWholesaleQuotes();
+      ListWholesaleQuotesResponse result = apiInstance.listWholesaleQuotes()
+            .status(status)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleQuotes");
@@ -3088,7 +3373,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] [enum: all, expired, open, accepted, declined, requested, withdrawn, answered]
 
 ### Return type
 
@@ -3116,7 +3404,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleRequests"></a>
 # **listWholesaleRequests**
-> ListWholesaleRequestsResponse listWholesaleRequests()
+> ListWholesaleRequestsResponse listWholesaleRequests().execute();
 
 Requests from buyers to open your private or trade-only catalogs, with each buyer&#39;s business-verification and tax-exempt status. ?status&#x3D;all includes decided ones.
 
@@ -3141,7 +3429,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      ListWholesaleRequestsResponse result = apiInstance.listWholesaleRequests();
+      ListWholesaleRequestsResponse result = apiInstance.listWholesaleRequests()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleRequests");
@@ -3183,7 +3472,7 @@ This endpoint does not need any parameter.
 
 <a name="listWholesaleSetupSteps"></a>
 # **listWholesaleSetupSteps**
-> ListWholesaleSetupStepsResponse listWholesaleSetupSteps()
+> ListWholesaleSetupStepsResponse listWholesaleSetupSteps().execute();
 
 The wholesale setup checklist for a store: profile, ships-from, payment, returns, a catalog with items, visibility chosen, live. Each step is done because the thing exists.
 
@@ -3208,7 +3497,8 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     try {
-      ListWholesaleSetupStepsResponse result = apiInstance.listWholesaleSetupSteps();
+      ListWholesaleSetupStepsResponse result = apiInstance.listWholesaleSetupSteps()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#listWholesaleSetupSteps");
@@ -3250,7 +3540,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWholesaleBuyerTerm"></a>
 # **updateWholesaleBuyerTerm**
-> UpdateWholesaleBuyerTermResponse updateWholesaleBuyerTerm(buyerUserId)
+> UpdateWholesaleBuyerTermResponse updateWholesaleBuyerTerm(buyerUserId).updateWholesaleBuyerTermRequest(updateWholesaleBuyerTermRequest).execute();
 
 Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
 
@@ -3275,8 +3565,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String buyerUserId = "buyerUserId_example"; // String | 
+    UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest = new UpdateWholesaleBuyerTermRequest(); // UpdateWholesaleBuyerTermRequest | 
     try {
-      UpdateWholesaleBuyerTermResponse result = apiInstance.updateWholesaleBuyerTerm(buyerUserId);
+      UpdateWholesaleBuyerTermResponse result = apiInstance.updateWholesaleBuyerTerm(buyerUserId)
+            .updateWholesaleBuyerTermRequest(updateWholesaleBuyerTermRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleBuyerTerm");
@@ -3294,6 +3587,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **buyerUserId** | **String**|  |
+ **updateWholesaleBuyerTermRequest** | **UpdateWholesaleBuyerTermRequest**|  | [optional]
 
 ### Return type
 
@@ -3305,7 +3599,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3321,7 +3615,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleCatalog"></a>
 # **updateWholesaleCatalog**
-> CreateWholesaleCatalogResponse updateWholesaleCatalog(id)
+> CreateWholesaleCatalogResponse updateWholesaleCatalog(id).updateWholesaleCatalogRequest(updateWholesaleCatalogRequest).execute();
 
 Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
 
@@ -3346,8 +3640,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest = new UpdateWholesaleCatalogRequest(); // UpdateWholesaleCatalogRequest | 
     try {
-      CreateWholesaleCatalogResponse result = apiInstance.updateWholesaleCatalog(id);
+      CreateWholesaleCatalogResponse result = apiInstance.updateWholesaleCatalog(id)
+            .updateWholesaleCatalogRequest(updateWholesaleCatalogRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleCatalog");
@@ -3365,6 +3662,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWholesaleCatalogRequest** | **UpdateWholesaleCatalogRequest**|  | [optional]
 
 ### Return type
 
@@ -3376,7 +3674,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3392,7 +3690,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleCatalogItem"></a>
 # **updateWholesaleCatalogItem**
-> UpdateWholesaleCatalogItemResponse updateWholesaleCatalogItem(id)
+> UpdateWholesaleCatalogItemResponse updateWholesaleCatalogItem(id).updateWholesaleCatalogItemRequest(updateWholesaleCatalogItemRequest).execute();
 
 Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
 
@@ -3417,8 +3715,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest = new UpdateWholesaleCatalogItemRequest(); // UpdateWholesaleCatalogItemRequest | 
     try {
-      UpdateWholesaleCatalogItemResponse result = apiInstance.updateWholesaleCatalogItem(id);
+      UpdateWholesaleCatalogItemResponse result = apiInstance.updateWholesaleCatalogItem(id)
+            .updateWholesaleCatalogItemRequest(updateWholesaleCatalogItemRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleCatalogItem");
@@ -3436,6 +3737,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWholesaleCatalogItemRequest** | **UpdateWholesaleCatalogItemRequest**|  | [optional]
 
 ### Return type
 
@@ -3447,7 +3749,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3463,7 +3765,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleCatalogItemByPlatformListingId"></a>
 # **updateWholesaleCatalogItemByPlatformListingId**
-> UpdateGroupBuyResponse updateWholesaleCatalogItemByPlatformListingId(id, platformListingId)
+> DeleteLiveClipResponse updateWholesaleCatalogItemByPlatformListingId(id, platformListingId).updateWholesaleCatalogItemByPlatformListingIdRequest(updateWholesaleCatalogItemByPlatformListingIdRequest).execute();
 
 Change one item&#39;s trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears &#x3D; inherit from the catalog.
 
@@ -3489,8 +3791,11 @@ public class Example {
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
     String platformListingId = "platformListingId_example"; // String | 
+    UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest = new UpdateWholesaleCatalogItemByPlatformListingIdRequest(); // UpdateWholesaleCatalogItemByPlatformListingIdRequest | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.updateWholesaleCatalogItemByPlatformListingId(id, platformListingId);
+      DeleteLiveClipResponse result = apiInstance.updateWholesaleCatalogItemByPlatformListingId(id, platformListingId)
+            .updateWholesaleCatalogItemByPlatformListingIdRequest(updateWholesaleCatalogItemByPlatformListingIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleCatalogItemByPlatformListingId");
@@ -3509,10 +3814,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **platformListingId** | **String**|  |
+ **updateWholesaleCatalogItemByPlatformListingIdRequest** | **UpdateWholesaleCatalogItemByPlatformListingIdRequest**|  | [optional]
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3520,7 +3826,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3536,7 +3842,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleCatalogItemOrder"></a>
 # **updateWholesaleCatalogItemOrder**
-> ListWholesaleCatalogItemsResponse updateWholesaleCatalogItemOrder(id)
+> ListWholesaleCatalogItemsResponse updateWholesaleCatalogItemOrder(id).createSponsoredAdBoostRemoveRequest(createSponsoredAdBoostRemoveRequest).execute();
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
 
@@ -3561,8 +3867,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest = new CreateSponsoredAdBoostRemoveRequest(); // CreateSponsoredAdBoostRemoveRequest | 
     try {
-      ListWholesaleCatalogItemsResponse result = apiInstance.updateWholesaleCatalogItemOrder(id);
+      ListWholesaleCatalogItemsResponse result = apiInstance.updateWholesaleCatalogItemOrder(id)
+            .createSponsoredAdBoostRemoveRequest(createSponsoredAdBoostRemoveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleCatalogItemOrder");
@@ -3580,6 +3889,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest**|  | [optional]
 
 ### Return type
 
@@ -3591,7 +3901,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3607,7 +3917,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleDrop"></a>
 # **updateWholesaleDrop**
-> CreateWholesaleDropResponse updateWholesaleDrop(id)
+> CreateWholesaleDropResponse updateWholesaleDrop(id).updateWholesaleDropRequest(updateWholesaleDropRequest).execute();
 
 Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
 
@@ -3632,8 +3942,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWholesaleDropRequest updateWholesaleDropRequest = new UpdateWholesaleDropRequest(); // UpdateWholesaleDropRequest | 
     try {
-      CreateWholesaleDropResponse result = apiInstance.updateWholesaleDrop(id);
+      CreateWholesaleDropResponse result = apiInstance.updateWholesaleDrop(id)
+            .updateWholesaleDropRequest(updateWholesaleDropRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleDrop");
@@ -3651,6 +3964,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWholesaleDropRequest** | **UpdateWholesaleDropRequest**|  | [optional]
 
 ### Return type
 
@@ -3662,7 +3976,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3678,7 +3992,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleGroup"></a>
 # **updateWholesaleGroup**
-> CreateWholesaleGroupResponse updateWholesaleGroup(id)
+> CreateWholesaleGroupResponse updateWholesaleGroup(id).updateWholesaleGroupRequest(updateWholesaleGroupRequest).execute();
 
 Rename a group, change its discount, or pause it (active&#x3D;false).
 
@@ -3703,8 +4017,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWholesaleGroupRequest updateWholesaleGroupRequest = new UpdateWholesaleGroupRequest(); // UpdateWholesaleGroupRequest | 
     try {
-      CreateWholesaleGroupResponse result = apiInstance.updateWholesaleGroup(id);
+      CreateWholesaleGroupResponse result = apiInstance.updateWholesaleGroup(id)
+            .updateWholesaleGroupRequest(updateWholesaleGroupRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleGroup");
@@ -3722,6 +4039,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWholesaleGroupRequest** | **UpdateWholesaleGroupRequest**|  | [optional]
 
 ### Return type
 
@@ -3733,7 +4051,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3749,7 +4067,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleListingTier"></a>
 # **updateWholesaleListingTier**
-> UpdateWholesaleListingTierResponse updateWholesaleListingTier(platformListingId)
+> UpdateWholesaleListingTierResponse updateWholesaleListingTier(platformListingId).updateWholesaleListingTierRequest(updateWholesaleListingTierRequest).execute();
 
 Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
 
@@ -3774,8 +4092,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String platformListingId = "platformListingId_example"; // String | 
+    UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest = new UpdateWholesaleListingTierRequest(); // UpdateWholesaleListingTierRequest | 
     try {
-      UpdateWholesaleListingTierResponse result = apiInstance.updateWholesaleListingTier(platformListingId);
+      UpdateWholesaleListingTierResponse result = apiInstance.updateWholesaleListingTier(platformListingId)
+            .updateWholesaleListingTierRequest(updateWholesaleListingTierRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleListingTier");
@@ -3793,6 +4114,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platformListingId** | **String**|  |
+ **updateWholesaleListingTierRequest** | **UpdateWholesaleListingTierRequest**|  | [optional]
 
 ### Return type
 
@@ -3804,7 +4126,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3820,7 +4142,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWholesaleProfile"></a>
 # **updateWholesaleProfile**
-> UpdateWholesaleProfileResponse updateWholesaleProfile()
+> UpdateWholesaleProfileResponse updateWholesaleProfile().updateWholesaleProfileRequest(updateWholesaleProfileRequest).execute();
 
 Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
 
@@ -3844,8 +4166,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
+    UpdateWholesaleProfileRequest updateWholesaleProfileRequest = new UpdateWholesaleProfileRequest(); // UpdateWholesaleProfileRequest | 
     try {
-      UpdateWholesaleProfileResponse result = apiInstance.updateWholesaleProfile();
+      UpdateWholesaleProfileResponse result = apiInstance.updateWholesaleProfile()
+            .updateWholesaleProfileRequest(updateWholesaleProfileRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleProfile");
@@ -3859,7 +4184,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWholesaleProfileRequest** | **UpdateWholesaleProfileRequest**|  | [optional]
 
 ### Return type
 
@@ -3871,7 +4199,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3887,7 +4215,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWholesaleReserve"></a>
 # **updateWholesaleReserve**
-> GetWholesaleReserveResponse updateWholesaleReserve(inventoryItemId)
+> GetWholesaleReserveResponse updateWholesaleReserve(inventoryItemId).updateWholesaleReserveRequest(updateWholesaleReserveRequest).execute();
 
 Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
 
@@ -3912,8 +4240,11 @@ public class Example {
 
     WholesaleApi apiInstance = new WholesaleApi(defaultClient);
     String inventoryItemId = "inventoryItemId_example"; // String | 
+    UpdateWholesaleReserveRequest updateWholesaleReserveRequest = new UpdateWholesaleReserveRequest(); // UpdateWholesaleReserveRequest | 
     try {
-      GetWholesaleReserveResponse result = apiInstance.updateWholesaleReserve(inventoryItemId);
+      GetWholesaleReserveResponse result = apiInstance.updateWholesaleReserve(inventoryItemId)
+            .updateWholesaleReserveRequest(updateWholesaleReserveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WholesaleApi#updateWholesaleReserve");
@@ -3931,6 +4262,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventoryItemId** | **String**|  |
+ **updateWholesaleReserveRequest** | **UpdateWholesaleReserveRequest**|  | [optional]
 
 ### Return type
 
@@ -3942,7 +4274,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

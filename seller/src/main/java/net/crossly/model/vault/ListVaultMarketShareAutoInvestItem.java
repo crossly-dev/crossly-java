@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,13 +26,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.vault.ListVaultMarketShareAutoInvestItemTargets;
+import net.crossly.model.common.SeriesIdWeightBps;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListVaultMarketShareAutoInvestItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListVaultMarketShareAutoInvestItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -103,7 +103,7 @@ public class ListVaultMarketShareAutoInvestItem {
 
   public static final String SERIALIZED_NAME_TARGETS = "targets";
   @SerializedName(SERIALIZED_NAME_TARGETS)
-  private List<ListVaultMarketShareAutoInvestItemTargets> targets = new ArrayList<ListVaultMarketShareAutoInvestItemTargets>();
+  private List<SeriesIdWeightBps> targets = new ArrayList<SeriesIdWeightBps>();
 
   public static final String SERIALIZED_NAME_AMOUNT_CENTS = "amountCents";
   @SerializedName(SERIALIZED_NAME_AMOUNT_CENTS)
@@ -114,9 +114,9 @@ public class ListVaultMarketShareAutoInvestItem {
    */
   @JsonAdapter(EveryEnum.Adapter.class)
   public enum EveryEnum {
-    MONTHLY("monthly"),
+    WEEKLY("weekly"),
     
-    WEEKLY("weekly");
+    MONTHLY("monthly");
 
     private String value;
 
@@ -359,13 +359,13 @@ public class ListVaultMarketShareAutoInvestItem {
   }
 
 
-  public ListVaultMarketShareAutoInvestItem targets(List<ListVaultMarketShareAutoInvestItemTargets> targets) {
+  public ListVaultMarketShareAutoInvestItem targets(List<SeriesIdWeightBps> targets) {
     
     this.targets = targets;
     return this;
   }
 
-  public ListVaultMarketShareAutoInvestItem addTargetsItem(ListVaultMarketShareAutoInvestItemTargets targetsItem) {
+  public ListVaultMarketShareAutoInvestItem addTargetsItem(SeriesIdWeightBps targetsItem) {
     this.targets.add(targetsItem);
     return this;
   }
@@ -377,12 +377,12 @@ public class ListVaultMarketShareAutoInvestItem {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<ListVaultMarketShareAutoInvestItemTargets> getTargets() {
+  public List<SeriesIdWeightBps> getTargets() {
     return targets;
   }
 
 
-  public void setTargets(List<ListVaultMarketShareAutoInvestItemTargets> targets) {
+  public void setTargets(List<SeriesIdWeightBps> targets) {
     this.targets = targets;
   }
 

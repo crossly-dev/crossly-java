@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,7 +34,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateWholesaleDropResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWholesaleDropResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -64,21 +64,25 @@ public class CreateWholesaleDropResponseData {
   @SerializedName(SERIALIZED_NAME_RELEASED_AT)
   private OffsetDateTime releasedAt;
 
-  public static final String SERIALIZED_NAME_PUBLISHED = "published";
-  @SerializedName(SERIALIZED_NAME_PUBLISHED)
-  private Boolean published;
-
   public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
   private String storefrontId;
+
+  public static final String SERIALIZED_NAME_PUBLISHED = "published";
+  @SerializedName(SERIALIZED_NAME_PUBLISHED)
+  private Boolean published;
 
   public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
   @SerializedName(SERIALIZED_NAME_ENDS_AT)
   private OffsetDateTime endsAt;
 
-  public static final String SERIALIZED_NAME_EVENT_ID = "eventId";
-  @SerializedName(SERIALIZED_NAME_EVENT_ID)
-  private String eventId;
+  public static final String SERIALIZED_NAME_SUPPLIER_NAME = "supplierName";
+  @SerializedName(SERIALIZED_NAME_SUPPLIER_NAME)
+  private String supplierName;
+
+  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
+  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
+  private String sellerUserId;
 
   public static final String SERIALIZED_NAME_FORMAT = "format";
   @SerializedName(SERIALIZED_NAME_FORMAT)
@@ -87,10 +91,6 @@ public class CreateWholesaleDropResponseData {
   public static final String SERIALIZED_NAME_CONFIG = "config";
   @SerializedName(SERIALIZED_NAME_CONFIG)
   private Map<String, Object> config = new HashMap<String, Object>();
-
-  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
-  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
-  private String sellerUserId;
 
   public static final String SERIALIZED_NAME_COVER_IMAGE_URL = "coverImageUrl";
   @SerializedName(SERIALIZED_NAME_COVER_IMAGE_URL)
@@ -115,10 +115,6 @@ public class CreateWholesaleDropResponseData {
   public static final String SERIALIZED_NAME_UNITS_PURCHASED = "unitsPurchased";
   @SerializedName(SERIALIZED_NAME_UNITS_PURCHASED)
   private BigDecimal unitsPurchased;
-
-  public static final String SERIALIZED_NAME_SUPPLIER_NAME = "supplierName";
-  @SerializedName(SERIALIZED_NAME_SUPPLIER_NAME)
-  private String supplierName;
 
   public static final String SERIALIZED_NAME_PO_REFERENCE = "poReference";
   @SerializedName(SERIALIZED_NAME_PO_REFERENCE)
@@ -171,6 +167,10 @@ public class CreateWholesaleDropResponseData {
   public static final String SERIALIZED_NAME_LIVE_STREAM_ID = "liveStreamId";
   @SerializedName(SERIALIZED_NAME_LIVE_STREAM_ID)
   private String liveStreamId;
+
+  public static final String SERIALIZED_NAME_EVENT_ID = "eventId";
+  @SerializedName(SERIALIZED_NAME_EVENT_ID)
+  private String eventId;
 
   public static final String SERIALIZED_NAME_SPATIAL_DROP_ID = "spatialDropId";
   @SerializedName(SERIALIZED_NAME_SPATIAL_DROP_ID)
@@ -380,29 +380,6 @@ public class CreateWholesaleDropResponseData {
   }
 
 
-  public CreateWholesaleDropResponseData published(Boolean published) {
-    
-    this.published = published;
-    return this;
-  }
-
-   /**
-   * Get published
-   * @return published
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getPublished() {
-    return published;
-  }
-
-
-  public void setPublished(Boolean published) {
-    this.published = published;
-  }
-
-
   public CreateWholesaleDropResponseData storefrontId(String storefrontId) {
     
     this.storefrontId = storefrontId;
@@ -423,6 +400,29 @@ public class CreateWholesaleDropResponseData {
 
   public void setStorefrontId(String storefrontId) {
     this.storefrontId = storefrontId;
+  }
+
+
+  public CreateWholesaleDropResponseData published(Boolean published) {
+    
+    this.published = published;
+    return this;
+  }
+
+   /**
+   * Get published
+   * @return published
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getPublished() {
+    return published;
+  }
+
+
+  public void setPublished(Boolean published) {
+    this.published = published;
   }
 
 
@@ -449,26 +449,49 @@ public class CreateWholesaleDropResponseData {
   }
 
 
-  public CreateWholesaleDropResponseData eventId(String eventId) {
+  public CreateWholesaleDropResponseData supplierName(String supplierName) {
     
-    this.eventId = eventId;
+    this.supplierName = supplierName;
     return this;
   }
 
    /**
-   * Get eventId
-   * @return eventId
+   * Get supplierName
+   * @return supplierName
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public String getEventId() {
-    return eventId;
+  public String getSupplierName() {
+    return supplierName;
   }
 
 
-  public void setEventId(String eventId) {
-    this.eventId = eventId;
+  public void setSupplierName(String supplierName) {
+    this.supplierName = supplierName;
+  }
+
+
+  public CreateWholesaleDropResponseData sellerUserId(String sellerUserId) {
+    
+    this.sellerUserId = sellerUserId;
+    return this;
+  }
+
+   /**
+   * Get sellerUserId
+   * @return sellerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSellerUserId() {
+    return sellerUserId;
+  }
+
+
+  public void setSellerUserId(String sellerUserId) {
+    this.sellerUserId = sellerUserId;
   }
 
 
@@ -520,29 +543,6 @@ public class CreateWholesaleDropResponseData {
 
   public void setConfig(Map<String, Object> config) {
     this.config = config;
-  }
-
-
-  public CreateWholesaleDropResponseData sellerUserId(String sellerUserId) {
-    
-    this.sellerUserId = sellerUserId;
-    return this;
-  }
-
-   /**
-   * Get sellerUserId
-   * @return sellerUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getSellerUserId() {
-    return sellerUserId;
-  }
-
-
-  public void setSellerUserId(String sellerUserId) {
-    this.sellerUserId = sellerUserId;
   }
 
 
@@ -689,29 +689,6 @@ public class CreateWholesaleDropResponseData {
 
   public void setUnitsPurchased(BigDecimal unitsPurchased) {
     this.unitsPurchased = unitsPurchased;
-  }
-
-
-  public CreateWholesaleDropResponseData supplierName(String supplierName) {
-    
-    this.supplierName = supplierName;
-    return this;
-  }
-
-   /**
-   * Get supplierName
-   * @return supplierName
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getSupplierName() {
-    return supplierName;
-  }
-
-
-  public void setSupplierName(String supplierName) {
-    this.supplierName = supplierName;
   }
 
 
@@ -1019,6 +996,29 @@ public class CreateWholesaleDropResponseData {
   }
 
 
+  public CreateWholesaleDropResponseData eventId(String eventId) {
+    
+    this.eventId = eventId;
+    return this;
+  }
+
+   /**
+   * Get eventId
+   * @return eventId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getEventId() {
+    return eventId;
+  }
+
+
+  public void setEventId(String eventId) {
+    this.eventId = eventId;
+  }
+
+
   public CreateWholesaleDropResponseData spatialDropId(String spatialDropId) {
     
     this.spatialDropId = spatialDropId;
@@ -1288,20 +1288,19 @@ public class CreateWholesaleDropResponseData {
         Objects.equals(this.description, createWholesaleDropResponseData.description) &&
         Objects.equals(this.status, createWholesaleDropResponseData.status) &&
         Objects.equals(this.releasedAt, createWholesaleDropResponseData.releasedAt) &&
-        Objects.equals(this.published, createWholesaleDropResponseData.published) &&
         Objects.equals(this.storefrontId, createWholesaleDropResponseData.storefrontId) &&
+        Objects.equals(this.published, createWholesaleDropResponseData.published) &&
         Objects.equals(this.endsAt, createWholesaleDropResponseData.endsAt) &&
-        Objects.equals(this.eventId, createWholesaleDropResponseData.eventId) &&
+        Objects.equals(this.supplierName, createWholesaleDropResponseData.supplierName) &&
+        Objects.equals(this.sellerUserId, createWholesaleDropResponseData.sellerUserId) &&
         Objects.equals(this.format, createWholesaleDropResponseData.format) &&
         Objects.equals(this.config, createWholesaleDropResponseData.config) &&
-        Objects.equals(this.sellerUserId, createWholesaleDropResponseData.sellerUserId) &&
         Objects.equals(this.coverImageUrl, createWholesaleDropResponseData.coverImageUrl) &&
         Objects.equals(this.platformListingIds, createWholesaleDropResponseData.platformListingIds) &&
         Objects.equals(this.dropAt, createWholesaleDropResponseData.dropAt) &&
         Objects.equals(this.partnerId, createWholesaleDropResponseData.partnerId) &&
         Objects.equals(this.wholesaleUnitCostCents, createWholesaleDropResponseData.wholesaleUnitCostCents) &&
         Objects.equals(this.unitsPurchased, createWholesaleDropResponseData.unitsPurchased) &&
-        Objects.equals(this.supplierName, createWholesaleDropResponseData.supplierName) &&
         Objects.equals(this.poReference, createWholesaleDropResponseData.poReference) &&
         Objects.equals(this.retailUnitPriceCents, createWholesaleDropResponseData.retailUnitPriceCents) &&
         Objects.equals(this.buyerApiEnabled, createWholesaleDropResponseData.buyerApiEnabled) &&
@@ -1315,6 +1314,7 @@ public class CreateWholesaleDropResponseData {
         Objects.equals(this.countdownAt, createWholesaleDropResponseData.countdownAt) &&
         Objects.equals(this.pausedAt, createWholesaleDropResponseData.pausedAt) &&
         Objects.equals(this.liveStreamId, createWholesaleDropResponseData.liveStreamId) &&
+        Objects.equals(this.eventId, createWholesaleDropResponseData.eventId) &&
         Objects.equals(this.spatialDropId, createWholesaleDropResponseData.spatialDropId) &&
         Objects.equals(this.timezone, createWholesaleDropResponseData.timezone) &&
         Objects.equals(this.featuredStatus, createWholesaleDropResponseData.featuredStatus) &&
@@ -1334,7 +1334,7 @@ public class CreateWholesaleDropResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, createdAt, updatedAt, description, status, releasedAt, published, storefrontId, endsAt, eventId, format, config, sellerUserId, coverImageUrl, platformListingIds, dropAt, partnerId, wholesaleUnitCostCents, unitsPurchased, supplierName, poReference, retailUnitPriceCents, buyerApiEnabled, perCustomerLimit, previewFrom, publishedAt, reviewNote, reviewedAt, placements, announceAt, countdownAt, pausedAt, liveStreamId, spatialDropId, timezone, featuredStatus, audience, audienceCatalogId, dropKind, depositBps, shipBy, balanceNetDays, listingCount, catalogName);
+    return Objects.hash(id, name, createdAt, updatedAt, description, status, releasedAt, storefrontId, published, endsAt, supplierName, sellerUserId, format, config, coverImageUrl, platformListingIds, dropAt, partnerId, wholesaleUnitCostCents, unitsPurchased, poReference, retailUnitPriceCents, buyerApiEnabled, perCustomerLimit, previewFrom, publishedAt, reviewNote, reviewedAt, placements, announceAt, countdownAt, pausedAt, liveStreamId, eventId, spatialDropId, timezone, featuredStatus, audience, audienceCatalogId, dropKind, depositBps, shipBy, balanceNetDays, listingCount, catalogName);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1355,20 +1355,19 @@ public class CreateWholesaleDropResponseData {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    releasedAt: ").append(toIndentedString(releasedAt)).append("\n");
-    sb.append("    published: ").append(toIndentedString(published)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    published: ").append(toIndentedString(published)).append("\n");
     sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
-    sb.append("    eventId: ").append(toIndentedString(eventId)).append("\n");
+    sb.append("    supplierName: ").append(toIndentedString(supplierName)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    coverImageUrl: ").append(toIndentedString(coverImageUrl)).append("\n");
     sb.append("    platformListingIds: ").append(toIndentedString(platformListingIds)).append("\n");
     sb.append("    dropAt: ").append(toIndentedString(dropAt)).append("\n");
     sb.append("    partnerId: ").append(toIndentedString(partnerId)).append("\n");
     sb.append("    wholesaleUnitCostCents: ").append(toIndentedString(wholesaleUnitCostCents)).append("\n");
     sb.append("    unitsPurchased: ").append(toIndentedString(unitsPurchased)).append("\n");
-    sb.append("    supplierName: ").append(toIndentedString(supplierName)).append("\n");
     sb.append("    poReference: ").append(toIndentedString(poReference)).append("\n");
     sb.append("    retailUnitPriceCents: ").append(toIndentedString(retailUnitPriceCents)).append("\n");
     sb.append("    buyerApiEnabled: ").append(toIndentedString(buyerApiEnabled)).append("\n");
@@ -1382,6 +1381,7 @@ public class CreateWholesaleDropResponseData {
     sb.append("    countdownAt: ").append(toIndentedString(countdownAt)).append("\n");
     sb.append("    pausedAt: ").append(toIndentedString(pausedAt)).append("\n");
     sb.append("    liveStreamId: ").append(toIndentedString(liveStreamId)).append("\n");
+    sb.append("    eventId: ").append(toIndentedString(eventId)).append("\n");
     sb.append("    spatialDropId: ").append(toIndentedString(spatialDropId)).append("\n");
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
     sb.append("    featuredStatus: ").append(toIndentedString(featuredStatus)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetNetworkPoolResponseMember
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetNetworkPoolResponseMember {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -40,13 +40,13 @@ public class GetNetworkPoolResponseMember {
   @SerializedName(SERIALIZED_NAME_USER_ID)
   private String userId;
 
-  public static final String SERIALIZED_NAME_PLATFORMS = "platforms";
-  @SerializedName(SERIALIZED_NAME_PLATFORMS)
-  private String platforms;
-
   public static final String SERIALIZED_NAME_JOINED_AT = "joinedAt";
   @SerializedName(SERIALIZED_NAME_JOINED_AT)
   private OffsetDateTime joinedAt;
+
+  public static final String SERIALIZED_NAME_PLATFORMS = "platforms";
+  @SerializedName(SERIALIZED_NAME_PLATFORMS)
+  private String platforms;
 
   public static final String SERIALIZED_NAME_SHARE_ENABLED = "shareEnabled";
   @SerializedName(SERIALIZED_NAME_SHARE_ENABLED)
@@ -125,29 +125,6 @@ public class GetNetworkPoolResponseMember {
   }
 
 
-  public GetNetworkPoolResponseMember platforms(String platforms) {
-    
-    this.platforms = platforms;
-    return this;
-  }
-
-   /**
-   * Get platforms
-   * @return platforms
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getPlatforms() {
-    return platforms;
-  }
-
-
-  public void setPlatforms(String platforms) {
-    this.platforms = platforms;
-  }
-
-
   public GetNetworkPoolResponseMember joinedAt(OffsetDateTime joinedAt) {
     
     this.joinedAt = joinedAt;
@@ -168,6 +145,29 @@ public class GetNetworkPoolResponseMember {
 
   public void setJoinedAt(OffsetDateTime joinedAt) {
     this.joinedAt = joinedAt;
+  }
+
+
+  public GetNetworkPoolResponseMember platforms(String platforms) {
+    
+    this.platforms = platforms;
+    return this;
+  }
+
+   /**
+   * Get platforms
+   * @return platforms
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getPlatforms() {
+    return platforms;
+  }
+
+
+  public void setPlatforms(String platforms) {
+    this.platforms = platforms;
   }
 
 
@@ -343,8 +343,8 @@ public class GetNetworkPoolResponseMember {
     GetNetworkPoolResponseMember getNetworkPoolResponseMember = (GetNetworkPoolResponseMember) o;
     return Objects.equals(this.id, getNetworkPoolResponseMember.id) &&
         Objects.equals(this.userId, getNetworkPoolResponseMember.userId) &&
-        Objects.equals(this.platforms, getNetworkPoolResponseMember.platforms) &&
         Objects.equals(this.joinedAt, getNetworkPoolResponseMember.joinedAt) &&
+        Objects.equals(this.platforms, getNetworkPoolResponseMember.platforms) &&
         Objects.equals(this.shareEnabled, getNetworkPoolResponseMember.shareEnabled) &&
         Objects.equals(this.followEnabled, getNetworkPoolResponseMember.followEnabled) &&
         Objects.equals(this.likeEnabled, getNetworkPoolResponseMember.likeEnabled) &&
@@ -360,7 +360,7 @@ public class GetNetworkPoolResponseMember {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, userId, platforms, joinedAt, shareEnabled, followEnabled, likeEnabled, lastEngagementAt, engagementsPerformed, engagementsReceived, flaggedUntil);
+    return Objects.hash(id, userId, joinedAt, platforms, shareEnabled, followEnabled, likeEnabled, lastEngagementAt, engagementsPerformed, engagementsReceived, flaggedUntil);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -376,8 +376,8 @@ public class GetNetworkPoolResponseMember {
     sb.append("class GetNetworkPoolResponseMember {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
-    sb.append("    platforms: ").append(toIndentedString(platforms)).append("\n");
     sb.append("    joinedAt: ").append(toIndentedString(joinedAt)).append("\n");
+    sb.append("    platforms: ").append(toIndentedString(platforms)).append("\n");
     sb.append("    shareEnabled: ").append(toIndentedString(shareEnabled)).append("\n");
     sb.append("    followEnabled: ").append(toIndentedString(followEnabled)).append("\n");
     sb.append("    likeEnabled: ").append(toIndentedString(likeEnabled)).append("\n");

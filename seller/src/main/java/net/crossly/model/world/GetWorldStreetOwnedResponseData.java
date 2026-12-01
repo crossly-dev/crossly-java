@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,6 +30,7 @@ import net.crossly.model.world.GetWorldStreetOwnedResponseDataFund;
 import net.crossly.model.world.GetWorldStreetOwnedResponseDataTenantsItem;
 import net.crossly.model.world.GetWorldStreetOwnedResponseDataThemes;
 import net.crossly.model.world.GetWorldStreetOwnedResponseDataUpkeep;
+import net.crossly.model.common.IdName;
 import net.crossly.model.spatial.ListSpatialStreetMineItem;
 import net.crossly.model.world.ListWorldDecorStreetsItem;
 import net.crossly.model.common.ListingIdPriceCents;
@@ -38,7 +39,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetWorldStreetOwnedResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorldStreetOwnedResponseData {
   public static final String SERIALIZED_NAME_STREET = "street";
   @SerializedName(SERIALIZED_NAME_STREET)
@@ -55,6 +56,10 @@ public class GetWorldStreetOwnedResponseData {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   private String name;
+
+  public static final String SERIALIZED_NAME_STORE = "store";
+  @SerializedName(SERIALIZED_NAME_STORE)
+  private IdName store;
 
   public static final String SERIALIZED_NAME_ADMISSION = "admission";
   @SerializedName(SERIALIZED_NAME_ADMISSION)
@@ -235,6 +240,29 @@ public class GetWorldStreetOwnedResponseData {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+
+  public GetWorldStreetOwnedResponseData store(IdName store) {
+    
+    this.store = store;
+    return this;
+  }
+
+   /**
+   * Get store
+   * @return store
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public IdName getStore() {
+    return store;
+  }
+
+
+  public void setStore(IdName store) {
+    this.store = store;
   }
 
 
@@ -473,6 +501,7 @@ public class GetWorldStreetOwnedResponseData {
         Objects.equals(this.id, getWorldStreetOwnedResponseData.id) &&
         Objects.equals(this.slug, getWorldStreetOwnedResponseData.slug) &&
         Objects.equals(this.name, getWorldStreetOwnedResponseData.name) &&
+        Objects.equals(this.store, getWorldStreetOwnedResponseData.store) &&
         Objects.equals(this.admission, getWorldStreetOwnedResponseData.admission) &&
         Objects.equals(this.theme, getWorldStreetOwnedResponseData.theme) &&
         Objects.equals(this.themes, getWorldStreetOwnedResponseData.themes) &&
@@ -490,7 +519,7 @@ public class GetWorldStreetOwnedResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(street, id, slug, name, admission, theme, themes, tenants, applications, upkeep, look, fund, listing);
+    return Objects.hash(street, id, slug, name, store, admission, theme, themes, tenants, applications, upkeep, look, fund, listing);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -508,6 +537,7 @@ public class GetWorldStreetOwnedResponseData {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    store: ").append(toIndentedString(store)).append("\n");
     sb.append("    admission: ").append(toIndentedString(admission)).append("\n");
     sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
     sb.append("    themes: ").append(toIndentedString(themes)).append("\n");

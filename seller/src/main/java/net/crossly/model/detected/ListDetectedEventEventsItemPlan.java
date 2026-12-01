@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,18 +29,22 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListDetectedEventEventsItemPlan
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListDetectedEventEventsItemPlan {
   /**
    * Gets or Sets action
    */
   @JsonAdapter(ActionEnum.Adapter.class)
   public enum ActionEnum {
-    IGNORE("ignore"),
+    SHARE("share"),
     
     RELIST("relist"),
     
+    IGNORE("ignore"),
+    
     CANCEL_ORDER("cancel_order"),
+    
+    NOTIFY("notify"),
     
     ASK("ask"),
     
@@ -88,8 +92,6 @@ public class ListDetectedEventEventsItemPlan {
     
     RECORD_PLATFORM_CHANGE("record_platform_change"),
     
-    SHARE("share"),
-    
     APPLY_ORDER_EVENT("apply_order_event"),
     
     ACCEPT_CANCEL_REQUEST("accept_cancel_request"),
@@ -125,8 +127,6 @@ public class ListDetectedEventEventsItemPlan {
     FIRE_AUTOMATION("fire_automation"),
     
     OUTBOUND_WEBHOOK("outbound_webhook"),
-    
-    NOTIFY("notify"),
     
     CONFIRM_JOB("confirm_job"),
     
@@ -187,11 +187,11 @@ public class ListDetectedEventEventsItemPlan {
    */
   @JsonAdapter(VerbEnum.Adapter.class)
   public enum VerbEnum {
+    relist("relist"),
+    
     delist("delist"),
     
     update("update"),
-    
-    relist("relist"),
     
     ask("ask"),
     

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,13 +27,20 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
 import net.crossly.model.inbox.CreateInboxConversationBulkResponse;
 import net.crossly.model.sandbox.CreateSandboxResetResponse;
+import net.crossly.model.sandbox.CreateSandboxSimulateInventoryRequest;
+import net.crossly.model.sandbox.CreateSandboxSimulateListingSoldOutRequest;
 import net.crossly.model.sandbox.CreateSandboxSimulateListingSoldOutResponse;
+import net.crossly.model.sandbox.CreateSandboxSimulateOrderAddressRequest;
 import net.crossly.model.sandbox.CreateSandboxSimulateOrderAddressResponse;
+import net.crossly.model.sandbox.CreateSandboxSimulateOrderCancelledRequest;
 import net.crossly.model.sandbox.CreateSandboxSimulateOrderCancelledResponse;
 import net.crossly.model.sandbox.CreateSandboxSimulateOrderDeliveredResponse;
+import net.crossly.model.sandbox.CreateSandboxSimulateOrderRequest;
 import net.crossly.model.sandbox.CreateSandboxSimulateOrderResponse;
+import net.crossly.model.sandbox.CreateSandboxSimulateRefundRequest;
 import net.crossly.model.sandbox.CreateSandboxSimulateRefundResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.sandbox.GetSandboxResponse;
@@ -82,24 +89,7 @@ public class SandboxApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createSandboxReset
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxResetCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxResetCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -154,81 +144,114 @@ public class SandboxApi {
 
     }
 
-    /**
-     * Restore the sandbox seller to its seed. Your grant and webhook subscriptions are kept.
-     * 
-     * @return CreateSandboxResetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSandboxResetResponse createSandboxReset() throws ApiException {
-        ApiResponse<CreateSandboxResetResponse> localVarResp = createSandboxResetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Restore the sandbox seller to its seed. Your grant and webhook subscriptions are kept.
-     * 
-     * @return ApiResponse&lt;CreateSandboxResetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSandboxResetResponse> createSandboxResetWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateSandboxResetResponse> createSandboxResetWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createSandboxResetValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateSandboxResetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Restore the sandbox seller to its seed. Your grant and webhook subscriptions are kept. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxResetAsync(final ApiCallback<CreateSandboxResetResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxResetAsync(final ApiCallback<CreateSandboxResetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSandboxResetValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateSandboxResetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxResetRequest {
+
+        private APIcreateSandboxResetRequest() {
+        }
+
+        /**
+         * Build call for createSandboxReset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxResetCall(_callback);
+        }
+
+        /**
+         * Execute createSandboxReset request
+         * @return CreateSandboxResetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSandboxResetResponse execute() throws ApiException {
+            ApiResponse<CreateSandboxResetResponse> localVarResp = createSandboxResetWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxReset request with HTTP info returned
+         * @return ApiResponse&lt;CreateSandboxResetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSandboxResetResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxResetWithHttpInfo();
+        }
+
+        /**
+         * Execute createSandboxReset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSandboxResetResponse> _callback) throws ApiException {
+            return createSandboxResetAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createSandboxSimulateInventory
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Restore the sandbox seller to its seed. Your grant and webhook subscriptions are kept.
+     * 
+     * @return APIcreateSandboxResetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -241,7 +264,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSandboxSimulateInventoryCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxResetRequest createSandboxReset() {
+        return new APIcreateSandboxResetRequest();
+    }
+    private okhttp3.Call createSandboxSimulateInventoryCall(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -256,7 +282,7 @@ public class SandboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSandboxSimulateInventoryRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sandbox/simulate/inventory";
@@ -276,7 +302,7 @@ public class SandboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -288,89 +314,130 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSandboxSimulateInventoryValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateInventoryValidateBeforeCall(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSandboxSimulateInventoryRequest' is set
+        if (createSandboxSimulateInventoryRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSandboxSimulateInventoryRequest' when calling createSandboxSimulateInventory(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSandboxSimulateInventoryCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateInventoryCall(createSandboxSimulateInventoryRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
-     * 
-     * @return CreateInboxConversationBulkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateInboxConversationBulkResponse createSandboxSimulateInventory() throws ApiException {
-        ApiResponse<CreateInboxConversationBulkResponse> localVarResp = createSandboxSimulateInventoryWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
-     * 
-     * @return ApiResponse&lt;CreateInboxConversationBulkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateInboxConversationBulkResponse> createSandboxSimulateInventoryWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSandboxSimulateInventoryValidateBeforeCall(null);
+    private ApiResponse<CreateInboxConversationBulkResponse> createSandboxSimulateInventoryWithHttpInfo(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSandboxSimulateInventoryValidateBeforeCall(createSandboxSimulateInventoryRequest, null);
         Type localVarReturnType = new TypeToken<CreateInboxConversationBulkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change stock (set, increase or decrease); the new quantity is pushed to every channel. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxSimulateInventoryAsync(final ApiCallback<CreateInboxConversationBulkResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateInventoryAsync(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest, final ApiCallback<CreateInboxConversationBulkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSandboxSimulateInventoryValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateInventoryValidateBeforeCall(createSandboxSimulateInventoryRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateInboxConversationBulkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxSimulateInventoryRequest {
+        private final CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest;
+
+        private APIcreateSandboxSimulateInventoryRequest(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest) {
+            this.createSandboxSimulateInventoryRequest = createSandboxSimulateInventoryRequest;
+        }
+
+        /**
+         * Build call for createSandboxSimulateInventory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxSimulateInventoryCall(createSandboxSimulateInventoryRequest, _callback);
+        }
+
+        /**
+         * Execute createSandboxSimulateInventory request
+         * @return CreateInboxConversationBulkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateInboxConversationBulkResponse execute() throws ApiException {
+            ApiResponse<CreateInboxConversationBulkResponse> localVarResp = createSandboxSimulateInventoryWithHttpInfo(createSandboxSimulateInventoryRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxSimulateInventory request with HTTP info returned
+         * @return ApiResponse&lt;CreateInboxConversationBulkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateInboxConversationBulkResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxSimulateInventoryWithHttpInfo(createSandboxSimulateInventoryRequest);
+        }
+
+        /**
+         * Execute createSandboxSimulateInventory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateInboxConversationBulkResponse> _callback) throws ApiException {
+            return createSandboxSimulateInventoryAsync(createSandboxSimulateInventoryRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSandboxSimulateListingSoldOut
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
+     * 
+     * @param createSandboxSimulateInventoryRequest  (required)
+     * @return APIcreateSandboxSimulateInventoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -383,7 +450,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSandboxSimulateListingSoldOutCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxSimulateInventoryRequest createSandboxSimulateInventory(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest) {
+        return new APIcreateSandboxSimulateInventoryRequest(createSandboxSimulateInventoryRequest);
+    }
+    private okhttp3.Call createSandboxSimulateListingSoldOutCall(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -398,7 +468,7 @@ public class SandboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSandboxSimulateListingSoldOutRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sandbox/simulate/listing.sold_out";
@@ -418,7 +488,7 @@ public class SandboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -430,89 +500,130 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSandboxSimulateListingSoldOutValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateListingSoldOutValidateBeforeCall(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSandboxSimulateListingSoldOutRequest' is set
+        if (createSandboxSimulateListingSoldOutRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSandboxSimulateListingSoldOutRequest' when calling createSandboxSimulateListingSoldOut(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSandboxSimulateListingSoldOutCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateListingSoldOutCall(createSandboxSimulateListingSoldOutRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A listing sells out on a marketplace with no order (stock moves, other channels delist).
-     * 
-     * @return CreateSandboxSimulateListingSoldOutResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSandboxSimulateListingSoldOutResponse createSandboxSimulateListingSoldOut() throws ApiException {
-        ApiResponse<CreateSandboxSimulateListingSoldOutResponse> localVarResp = createSandboxSimulateListingSoldOutWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * A listing sells out on a marketplace with no order (stock moves, other channels delist).
-     * 
-     * @return ApiResponse&lt;CreateSandboxSimulateListingSoldOutResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSandboxSimulateListingSoldOutResponse> createSandboxSimulateListingSoldOutWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSandboxSimulateListingSoldOutValidateBeforeCall(null);
+    private ApiResponse<CreateSandboxSimulateListingSoldOutResponse> createSandboxSimulateListingSoldOutWithHttpInfo(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSandboxSimulateListingSoldOutValidateBeforeCall(createSandboxSimulateListingSoldOutRequest, null);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateListingSoldOutResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A listing sells out on a marketplace with no order (stock moves, other channels delist). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxSimulateListingSoldOutAsync(final ApiCallback<CreateSandboxSimulateListingSoldOutResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateListingSoldOutAsync(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest, final ApiCallback<CreateSandboxSimulateListingSoldOutResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSandboxSimulateListingSoldOutValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateListingSoldOutValidateBeforeCall(createSandboxSimulateListingSoldOutRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateListingSoldOutResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxSimulateListingSoldOutRequest {
+        private final CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest;
+
+        private APIcreateSandboxSimulateListingSoldOutRequest(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest) {
+            this.createSandboxSimulateListingSoldOutRequest = createSandboxSimulateListingSoldOutRequest;
+        }
+
+        /**
+         * Build call for createSandboxSimulateListingSoldOut
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxSimulateListingSoldOutCall(createSandboxSimulateListingSoldOutRequest, _callback);
+        }
+
+        /**
+         * Execute createSandboxSimulateListingSoldOut request
+         * @return CreateSandboxSimulateListingSoldOutResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSandboxSimulateListingSoldOutResponse execute() throws ApiException {
+            ApiResponse<CreateSandboxSimulateListingSoldOutResponse> localVarResp = createSandboxSimulateListingSoldOutWithHttpInfo(createSandboxSimulateListingSoldOutRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxSimulateListingSoldOut request with HTTP info returned
+         * @return ApiResponse&lt;CreateSandboxSimulateListingSoldOutResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSandboxSimulateListingSoldOutResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxSimulateListingSoldOutWithHttpInfo(createSandboxSimulateListingSoldOutRequest);
+        }
+
+        /**
+         * Execute createSandboxSimulateListingSoldOut request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSandboxSimulateListingSoldOutResponse> _callback) throws ApiException {
+            return createSandboxSimulateListingSoldOutAsync(createSandboxSimulateListingSoldOutRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSandboxSimulateOrder
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A listing sells out on a marketplace with no order (stock moves, other channels delist).
+     * 
+     * @param createSandboxSimulateListingSoldOutRequest  (required)
+     * @return APIcreateSandboxSimulateListingSoldOutRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -525,7 +636,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSandboxSimulateOrderCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOut(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest) {
+        return new APIcreateSandboxSimulateListingSoldOutRequest(createSandboxSimulateListingSoldOutRequest);
+    }
+    private okhttp3.Call createSandboxSimulateOrderCall(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -540,7 +654,7 @@ public class SandboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSandboxSimulateOrderRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sandbox/simulate/order";
@@ -560,7 +674,7 @@ public class SandboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -572,89 +686,130 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSandboxSimulateOrderValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderValidateBeforeCall(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSandboxSimulateOrderRequest' is set
+        if (createSandboxSimulateOrderRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSandboxSimulateOrderRequest' when calling createSandboxSimulateOrder(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderCall(createSandboxSimulateOrderRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
-     * 
-     * @return CreateSandboxSimulateOrderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSandboxSimulateOrderResponse createSandboxSimulateOrder() throws ApiException {
-        ApiResponse<CreateSandboxSimulateOrderResponse> localVarResp = createSandboxSimulateOrderWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
-     * 
-     * @return ApiResponse&lt;CreateSandboxSimulateOrderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSandboxSimulateOrderResponse> createSandboxSimulateOrderWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSandboxSimulateOrderValidateBeforeCall(null);
+    private ApiResponse<CreateSandboxSimulateOrderResponse> createSandboxSimulateOrderWithHttpInfo(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSandboxSimulateOrderValidateBeforeCall(createSandboxSimulateOrderRequest, null);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxSimulateOrderAsync(final ApiCallback<CreateSandboxSimulateOrderResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderAsync(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest, final ApiCallback<CreateSandboxSimulateOrderResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderValidateBeforeCall(createSandboxSimulateOrderRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxSimulateOrderRequest {
+        private final CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest;
+
+        private APIcreateSandboxSimulateOrderRequest(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest) {
+            this.createSandboxSimulateOrderRequest = createSandboxSimulateOrderRequest;
+        }
+
+        /**
+         * Build call for createSandboxSimulateOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxSimulateOrderCall(createSandboxSimulateOrderRequest, _callback);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrder request
+         * @return CreateSandboxSimulateOrderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSandboxSimulateOrderResponse execute() throws ApiException {
+            ApiResponse<CreateSandboxSimulateOrderResponse> localVarResp = createSandboxSimulateOrderWithHttpInfo(createSandboxSimulateOrderRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxSimulateOrder request with HTTP info returned
+         * @return ApiResponse&lt;CreateSandboxSimulateOrderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSandboxSimulateOrderResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxSimulateOrderWithHttpInfo(createSandboxSimulateOrderRequest);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSandboxSimulateOrderResponse> _callback) throws ApiException {
+            return createSandboxSimulateOrderAsync(createSandboxSimulateOrderRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSandboxSimulateOrderAddress
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
+     * 
+     * @param createSandboxSimulateOrderRequest  (required)
+     * @return APIcreateSandboxSimulateOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -667,7 +822,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSandboxSimulateOrderAddressCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxSimulateOrderRequest createSandboxSimulateOrder(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest) {
+        return new APIcreateSandboxSimulateOrderRequest(createSandboxSimulateOrderRequest);
+    }
+    private okhttp3.Call createSandboxSimulateOrderAddressCall(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -682,7 +840,7 @@ public class SandboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSandboxSimulateOrderAddressRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sandbox/simulate/order.address";
@@ -702,7 +860,7 @@ public class SandboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -714,89 +872,130 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSandboxSimulateOrderAddressValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderAddressValidateBeforeCall(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSandboxSimulateOrderAddressRequest' is set
+        if (createSandboxSimulateOrderAddressRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSandboxSimulateOrderAddressRequest' when calling createSandboxSimulateOrderAddress(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderAddressCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderAddressCall(createSandboxSimulateOrderAddressRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
-     * 
-     * @return CreateSandboxSimulateOrderAddressResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSandboxSimulateOrderAddressResponse createSandboxSimulateOrderAddress() throws ApiException {
-        ApiResponse<CreateSandboxSimulateOrderAddressResponse> localVarResp = createSandboxSimulateOrderAddressWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
-     * 
-     * @return ApiResponse&lt;CreateSandboxSimulateOrderAddressResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSandboxSimulateOrderAddressResponse> createSandboxSimulateOrderAddressWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSandboxSimulateOrderAddressValidateBeforeCall(null);
+    private ApiResponse<CreateSandboxSimulateOrderAddressResponse> createSandboxSimulateOrderAddressWithHttpInfo(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSandboxSimulateOrderAddressValidateBeforeCall(createSandboxSimulateOrderAddressRequest, null);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderAddressResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxSimulateOrderAddressAsync(final ApiCallback<CreateSandboxSimulateOrderAddressResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderAddressAsync(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest, final ApiCallback<CreateSandboxSimulateOrderAddressResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderAddressValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderAddressValidateBeforeCall(createSandboxSimulateOrderAddressRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderAddressResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxSimulateOrderAddressRequest {
+        private final CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest;
+
+        private APIcreateSandboxSimulateOrderAddressRequest(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest) {
+            this.createSandboxSimulateOrderAddressRequest = createSandboxSimulateOrderAddressRequest;
+        }
+
+        /**
+         * Build call for createSandboxSimulateOrderAddress
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxSimulateOrderAddressCall(createSandboxSimulateOrderAddressRequest, _callback);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderAddress request
+         * @return CreateSandboxSimulateOrderAddressResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSandboxSimulateOrderAddressResponse execute() throws ApiException {
+            ApiResponse<CreateSandboxSimulateOrderAddressResponse> localVarResp = createSandboxSimulateOrderAddressWithHttpInfo(createSandboxSimulateOrderAddressRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderAddress request with HTTP info returned
+         * @return ApiResponse&lt;CreateSandboxSimulateOrderAddressResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSandboxSimulateOrderAddressResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxSimulateOrderAddressWithHttpInfo(createSandboxSimulateOrderAddressRequest);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderAddress request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSandboxSimulateOrderAddressResponse> _callback) throws ApiException {
+            return createSandboxSimulateOrderAddressAsync(createSandboxSimulateOrderAddressRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSandboxSimulateOrderCancelled
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
+     * 
+     * @param createSandboxSimulateOrderAddressRequest  (required)
+     * @return APIcreateSandboxSimulateOrderAddressRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -809,7 +1008,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSandboxSimulateOrderCancelledCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddress(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest) {
+        return new APIcreateSandboxSimulateOrderAddressRequest(createSandboxSimulateOrderAddressRequest);
+    }
+    private okhttp3.Call createSandboxSimulateOrderCancelledCall(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -824,7 +1026,7 @@ public class SandboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSandboxSimulateOrderCancelledRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sandbox/simulate/order.cancelled";
@@ -844,7 +1046,7 @@ public class SandboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -856,89 +1058,130 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSandboxSimulateOrderCancelledValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderCancelledValidateBeforeCall(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSandboxSimulateOrderCancelledRequest' is set
+        if (createSandboxSimulateOrderCancelledRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSandboxSimulateOrderCancelledRequest' when calling createSandboxSimulateOrderCancelled(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderCancelledCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderCancelledCall(createSandboxSimulateOrderCancelledRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The buyer or the marketplace cancels an order (order.cancelled).
-     * 
-     * @return CreateSandboxSimulateOrderCancelledResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSandboxSimulateOrderCancelledResponse createSandboxSimulateOrderCancelled() throws ApiException {
-        ApiResponse<CreateSandboxSimulateOrderCancelledResponse> localVarResp = createSandboxSimulateOrderCancelledWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The buyer or the marketplace cancels an order (order.cancelled).
-     * 
-     * @return ApiResponse&lt;CreateSandboxSimulateOrderCancelledResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSandboxSimulateOrderCancelledResponse> createSandboxSimulateOrderCancelledWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSandboxSimulateOrderCancelledValidateBeforeCall(null);
+    private ApiResponse<CreateSandboxSimulateOrderCancelledResponse> createSandboxSimulateOrderCancelledWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSandboxSimulateOrderCancelledValidateBeforeCall(createSandboxSimulateOrderCancelledRequest, null);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderCancelledResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The buyer or the marketplace cancels an order (order.cancelled). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxSimulateOrderCancelledAsync(final ApiCallback<CreateSandboxSimulateOrderCancelledResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderCancelledAsync(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, final ApiCallback<CreateSandboxSimulateOrderCancelledResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderCancelledValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderCancelledValidateBeforeCall(createSandboxSimulateOrderCancelledRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderCancelledResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxSimulateOrderCancelledRequest {
+        private final CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest;
+
+        private APIcreateSandboxSimulateOrderCancelledRequest(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest) {
+            this.createSandboxSimulateOrderCancelledRequest = createSandboxSimulateOrderCancelledRequest;
+        }
+
+        /**
+         * Build call for createSandboxSimulateOrderCancelled
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxSimulateOrderCancelledCall(createSandboxSimulateOrderCancelledRequest, _callback);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderCancelled request
+         * @return CreateSandboxSimulateOrderCancelledResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSandboxSimulateOrderCancelledResponse execute() throws ApiException {
+            ApiResponse<CreateSandboxSimulateOrderCancelledResponse> localVarResp = createSandboxSimulateOrderCancelledWithHttpInfo(createSandboxSimulateOrderCancelledRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderCancelled request with HTTP info returned
+         * @return ApiResponse&lt;CreateSandboxSimulateOrderCancelledResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSandboxSimulateOrderCancelledResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxSimulateOrderCancelledWithHttpInfo(createSandboxSimulateOrderCancelledRequest);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderCancelled request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSandboxSimulateOrderCancelledResponse> _callback) throws ApiException {
+            return createSandboxSimulateOrderCancelledAsync(createSandboxSimulateOrderCancelledRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSandboxSimulateOrderDelivered
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The buyer or the marketplace cancels an order (order.cancelled).
+     * 
+     * @param createSandboxSimulateOrderCancelledRequest  (required)
+     * @return APIcreateSandboxSimulateOrderCancelledRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -951,7 +1194,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSandboxSimulateOrderDeliveredCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelled(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest) {
+        return new APIcreateSandboxSimulateOrderCancelledRequest(createSandboxSimulateOrderCancelledRequest);
+    }
+    private okhttp3.Call createSandboxSimulateOrderDeliveredCall(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -966,7 +1212,7 @@ public class SandboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSandboxSimulateOrderCancelledRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sandbox/simulate/order.delivered";
@@ -986,7 +1232,7 @@ public class SandboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -998,89 +1244,130 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSandboxSimulateOrderDeliveredValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderDeliveredValidateBeforeCall(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSandboxSimulateOrderCancelledRequest' is set
+        if (createSandboxSimulateOrderCancelledRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSandboxSimulateOrderCancelledRequest' when calling createSandboxSimulateOrderDelivered(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderDeliveredCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderDeliveredCall(createSandboxSimulateOrderCancelledRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The carrier delivers a shipped order (order.delivered).
-     * 
-     * @return CreateSandboxSimulateOrderDeliveredResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSandboxSimulateOrderDeliveredResponse createSandboxSimulateOrderDelivered() throws ApiException {
-        ApiResponse<CreateSandboxSimulateOrderDeliveredResponse> localVarResp = createSandboxSimulateOrderDeliveredWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The carrier delivers a shipped order (order.delivered).
-     * 
-     * @return ApiResponse&lt;CreateSandboxSimulateOrderDeliveredResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSandboxSimulateOrderDeliveredResponse> createSandboxSimulateOrderDeliveredWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSandboxSimulateOrderDeliveredValidateBeforeCall(null);
+    private ApiResponse<CreateSandboxSimulateOrderDeliveredResponse> createSandboxSimulateOrderDeliveredWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSandboxSimulateOrderDeliveredValidateBeforeCall(createSandboxSimulateOrderCancelledRequest, null);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderDeliveredResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The carrier delivers a shipped order (order.delivered). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxSimulateOrderDeliveredAsync(final ApiCallback<CreateSandboxSimulateOrderDeliveredResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateOrderDeliveredAsync(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, final ApiCallback<CreateSandboxSimulateOrderDeliveredResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSandboxSimulateOrderDeliveredValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateOrderDeliveredValidateBeforeCall(createSandboxSimulateOrderCancelledRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateOrderDeliveredResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxSimulateOrderDeliveredRequest {
+        private final CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest;
+
+        private APIcreateSandboxSimulateOrderDeliveredRequest(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest) {
+            this.createSandboxSimulateOrderCancelledRequest = createSandboxSimulateOrderCancelledRequest;
+        }
+
+        /**
+         * Build call for createSandboxSimulateOrderDelivered
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxSimulateOrderDeliveredCall(createSandboxSimulateOrderCancelledRequest, _callback);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderDelivered request
+         * @return CreateSandboxSimulateOrderDeliveredResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSandboxSimulateOrderDeliveredResponse execute() throws ApiException {
+            ApiResponse<CreateSandboxSimulateOrderDeliveredResponse> localVarResp = createSandboxSimulateOrderDeliveredWithHttpInfo(createSandboxSimulateOrderCancelledRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderDelivered request with HTTP info returned
+         * @return ApiResponse&lt;CreateSandboxSimulateOrderDeliveredResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSandboxSimulateOrderDeliveredResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxSimulateOrderDeliveredWithHttpInfo(createSandboxSimulateOrderCancelledRequest);
+        }
+
+        /**
+         * Execute createSandboxSimulateOrderDelivered request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSandboxSimulateOrderDeliveredResponse> _callback) throws ApiException {
+            return createSandboxSimulateOrderDeliveredAsync(createSandboxSimulateOrderCancelledRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSandboxSimulateRefund
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The carrier delivers a shipped order (order.delivered).
+     * 
+     * @param createSandboxSimulateOrderCancelledRequest  (required)
+     * @return APIcreateSandboxSimulateOrderDeliveredRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1093,7 +1380,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSandboxSimulateRefundCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxSimulateOrderDeliveredRequest createSandboxSimulateOrderDelivered(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest) {
+        return new APIcreateSandboxSimulateOrderDeliveredRequest(createSandboxSimulateOrderCancelledRequest);
+    }
+    private okhttp3.Call createSandboxSimulateRefundCall(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1108,7 +1398,7 @@ public class SandboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSandboxSimulateRefundRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sandbox/simulate/refund";
@@ -1128,7 +1418,7 @@ public class SandboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1140,89 +1430,130 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSandboxSimulateRefundValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateRefundValidateBeforeCall(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSandboxSimulateRefundRequest' is set
+        if (createSandboxSimulateRefundRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSandboxSimulateRefundRequest' when calling createSandboxSimulateRefund(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSandboxSimulateRefundCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateRefundCall(createSandboxSimulateRefundRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Refund an order in full or in part (refund.issued).
-     * 
-     * @return CreateSandboxSimulateRefundResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSandboxSimulateRefundResponse createSandboxSimulateRefund() throws ApiException {
-        ApiResponse<CreateSandboxSimulateRefundResponse> localVarResp = createSandboxSimulateRefundWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Refund an order in full or in part (refund.issued).
-     * 
-     * @return ApiResponse&lt;CreateSandboxSimulateRefundResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSandboxSimulateRefundResponse> createSandboxSimulateRefundWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSandboxSimulateRefundValidateBeforeCall(null);
+    private ApiResponse<CreateSandboxSimulateRefundResponse> createSandboxSimulateRefundWithHttpInfo(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSandboxSimulateRefundValidateBeforeCall(createSandboxSimulateRefundRequest, null);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateRefundResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Refund an order in full or in part (refund.issued). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSandboxSimulateRefundAsync(final ApiCallback<CreateSandboxSimulateRefundResponse> _callback) throws ApiException {
+    private okhttp3.Call createSandboxSimulateRefundAsync(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest, final ApiCallback<CreateSandboxSimulateRefundResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSandboxSimulateRefundValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSandboxSimulateRefundValidateBeforeCall(createSandboxSimulateRefundRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSandboxSimulateRefundResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSandboxSimulateRefundRequest {
+        private final CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest;
+
+        private APIcreateSandboxSimulateRefundRequest(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest) {
+            this.createSandboxSimulateRefundRequest = createSandboxSimulateRefundRequest;
+        }
+
+        /**
+         * Build call for createSandboxSimulateRefund
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSandboxSimulateRefundCall(createSandboxSimulateRefundRequest, _callback);
+        }
+
+        /**
+         * Execute createSandboxSimulateRefund request
+         * @return CreateSandboxSimulateRefundResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSandboxSimulateRefundResponse execute() throws ApiException {
+            ApiResponse<CreateSandboxSimulateRefundResponse> localVarResp = createSandboxSimulateRefundWithHttpInfo(createSandboxSimulateRefundRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSandboxSimulateRefund request with HTTP info returned
+         * @return ApiResponse&lt;CreateSandboxSimulateRefundResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSandboxSimulateRefundResponse> executeWithHttpInfo() throws ApiException {
+            return createSandboxSimulateRefundWithHttpInfo(createSandboxSimulateRefundRequest);
+        }
+
+        /**
+         * Execute createSandboxSimulateRefund request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSandboxSimulateRefundResponse> _callback) throws ApiException {
+            return createSandboxSimulateRefundAsync(createSandboxSimulateRefundRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getSandbox
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Refund an order in full or in part (refund.issued).
+     * 
+     * @param createSandboxSimulateRefundRequest  (required)
+     * @return APIcreateSandboxSimulateRefundRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1235,7 +1566,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSandboxCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSandboxSimulateRefundRequest createSandboxSimulateRefund(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest) {
+        return new APIcreateSandboxSimulateRefundRequest(createSandboxSimulateRefundRequest);
+    }
+    private okhttp3.Call getSandboxCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1290,81 +1624,114 @@ public class SandboxApi {
 
     }
 
-    /**
-     * The sandbox seller this token acts on, its simulated channels and the failure modes.
-     * 
-     * @return GetSandboxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSandboxResponse getSandbox() throws ApiException {
-        ApiResponse<GetSandboxResponse> localVarResp = getSandboxWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The sandbox seller this token acts on, its simulated channels and the failure modes.
-     * 
-     * @return ApiResponse&lt;GetSandboxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetSandboxResponse> getSandboxWithHttpInfo() throws ApiException {
+    private ApiResponse<GetSandboxResponse> getSandboxWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getSandboxValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetSandboxResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The sandbox seller this token acts on, its simulated channels and the failure modes. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSandboxAsync(final ApiCallback<GetSandboxResponse> _callback) throws ApiException {
+    private okhttp3.Call getSandboxAsync(final ApiCallback<GetSandboxResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSandboxValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetSandboxResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSandboxRequest {
+
+        private APIgetSandboxRequest() {
+        }
+
+        /**
+         * Build call for getSandbox
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSandboxCall(_callback);
+        }
+
+        /**
+         * Execute getSandbox request
+         * @return GetSandboxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSandboxResponse execute() throws ApiException {
+            ApiResponse<GetSandboxResponse> localVarResp = getSandboxWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSandbox request with HTTP info returned
+         * @return ApiResponse&lt;GetSandboxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSandboxResponse> executeWithHttpInfo() throws ApiException {
+            return getSandboxWithHttpInfo();
+        }
+
+        /**
+         * Execute getSandbox request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSandboxResponse> _callback) throws ApiException {
+            return getSandboxAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listSandboxEvents
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The sandbox seller this token acts on, its simulated channels and the failure modes.
+     * 
+     * @return APIgetSandboxRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1377,7 +1744,10 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSandboxEventsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetSandboxRequest getSandbox() {
+        return new APIgetSandboxRequest();
+    }
+    private okhttp3.Call listSandboxEventsCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1403,6 +1773,10 @@ public class SandboxApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1424,65 +1798,133 @@ public class SandboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listSandboxEventsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listSandboxEventsValidateBeforeCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listSandboxEventsCall(_callback);
+        okhttp3.Call localVarCall = listSandboxEventsCall(limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
-     * 
-     * @return ListSandboxEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSandboxEventsResponse listSandboxEvents() throws ApiException {
-        ApiResponse<ListSandboxEventsResponse> localVarResp = listSandboxEventsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
-     * 
-     * @return ApiResponse&lt;ListSandboxEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSandboxEventsResponse> listSandboxEventsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listSandboxEventsValidateBeforeCall(null);
+    private ApiResponse<ListSandboxEventsResponse> listSandboxEventsWithHttpInfo(BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listSandboxEventsValidateBeforeCall(limit, null);
         Type localVarReturnType = new TypeToken<ListSandboxEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listSandboxEventsAsync(BigDecimal limit, final ApiCallback<ListSandboxEventsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listSandboxEventsValidateBeforeCall(limit, _callback);
+        Type localVarReturnType = new TypeToken<ListSandboxEventsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistSandboxEventsRequest {
+        private BigDecimal limit;
+
+        private APIlistSandboxEventsRequest() {
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistSandboxEventsRequest
+         */
+        public APIlistSandboxEventsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listSandboxEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSandboxEventsCall(limit, _callback);
+        }
+
+        /**
+         * Execute listSandboxEvents request
+         * @return ListSandboxEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSandboxEventsResponse execute() throws ApiException {
+            ApiResponse<ListSandboxEventsResponse> localVarResp = listSandboxEventsWithHttpInfo(limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSandboxEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListSandboxEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSandboxEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listSandboxEventsWithHttpInfo(limit);
+        }
+
+        /**
+         * Execute listSandboxEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSandboxEventsResponse> _callback) throws ApiException {
+            return listSandboxEventsAsync(limit, _callback);
+        }
+    }
+
     /**
-     * The simulated marketplaces&#39; call log: verb, channel, outcome, latency. (asynchronously)
+     * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistSandboxEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1495,11 +1937,7 @@ public class SandboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSandboxEventsAsync(final ApiCallback<ListSandboxEventsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listSandboxEventsValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListSandboxEventsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistSandboxEventsRequest listSandboxEvents() {
+        return new APIlistSandboxEventsRequest();
     }
 }

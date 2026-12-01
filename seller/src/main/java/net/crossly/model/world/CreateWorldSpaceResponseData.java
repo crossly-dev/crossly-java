@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateWorldSpaceResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWorldSpaceResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -55,6 +55,10 @@ public class CreateWorldSpaceResponseData {
   @SerializedName(SERIALIZED_NAME_SLUG)
   private String slug;
 
+  public static final String SERIALIZED_NAME_ABOUT = "about";
+  @SerializedName(SERIALIZED_NAME_ABOUT)
+  private String about;
+
   public static final String SERIALIZED_NAME_VENUE = "venue";
   @SerializedName(SERIALIZED_NAME_VENUE)
   private String venue;
@@ -62,10 +66,6 @@ public class CreateWorldSpaceResponseData {
   public static final String SERIALIZED_NAME_HOST_USER_ID = "hostUserId";
   @SerializedName(SERIALIZED_NAME_HOST_USER_ID)
   private String hostUserId;
-
-  public static final String SERIALIZED_NAME_ABOUT = "about";
-  @SerializedName(SERIALIZED_NAME_ABOUT)
-  private String about;
 
   public static final String SERIALIZED_NAME_GATE_CHAIN = "gateChain";
   @SerializedName(SERIALIZED_NAME_GATE_CHAIN)
@@ -224,6 +224,29 @@ public class CreateWorldSpaceResponseData {
   }
 
 
+  public CreateWorldSpaceResponseData about(String about) {
+    
+    this.about = about;
+    return this;
+  }
+
+   /**
+   * Get about
+   * @return about
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAbout() {
+    return about;
+  }
+
+
+  public void setAbout(String about) {
+    this.about = about;
+  }
+
+
   public CreateWorldSpaceResponseData venue(String venue) {
     
     this.venue = venue;
@@ -267,29 +290,6 @@ public class CreateWorldSpaceResponseData {
 
   public void setHostUserId(String hostUserId) {
     this.hostUserId = hostUserId;
-  }
-
-
-  public CreateWorldSpaceResponseData about(String about) {
-    
-    this.about = about;
-    return this;
-  }
-
-   /**
-   * Get about
-   * @return about
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getAbout() {
-    return about;
-  }
-
-
-  public void setAbout(String about) {
-    this.about = about;
   }
 
 
@@ -400,9 +400,9 @@ public class CreateWorldSpaceResponseData {
         Objects.equals(this.updatedAt, createWorldSpaceResponseData.updatedAt) &&
         Objects.equals(this.status, createWorldSpaceResponseData.status) &&
         Objects.equals(this.slug, createWorldSpaceResponseData.slug) &&
+        Objects.equals(this.about, createWorldSpaceResponseData.about) &&
         Objects.equals(this.venue, createWorldSpaceResponseData.venue) &&
         Objects.equals(this.hostUserId, createWorldSpaceResponseData.hostUserId) &&
-        Objects.equals(this.about, createWorldSpaceResponseData.about) &&
         Objects.equals(this.gateChain, createWorldSpaceResponseData.gateChain) &&
         Objects.equals(this.gateContract, createWorldSpaceResponseData.gateContract) &&
         Objects.equals(this.gateName, createWorldSpaceResponseData.gateName) &&
@@ -415,7 +415,7 @@ public class CreateWorldSpaceResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, createdAt, updatedAt, status, slug, venue, hostUserId, about, gateChain, gateContract, gateName, membership);
+    return Objects.hash(id, name, createdAt, updatedAt, status, slug, about, venue, hostUserId, gateChain, gateContract, gateName, membership);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -435,9 +435,9 @@ public class CreateWorldSpaceResponseData {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
+    sb.append("    about: ").append(toIndentedString(about)).append("\n");
     sb.append("    venue: ").append(toIndentedString(venue)).append("\n");
     sb.append("    hostUserId: ").append(toIndentedString(hostUserId)).append("\n");
-    sb.append("    about: ").append(toIndentedString(about)).append("\n");
     sb.append("    gateChain: ").append(toIndentedString(gateChain)).append("\n");
     sb.append("    gateContract: ").append(toIndentedString(gateContract)).append("\n");
     sb.append("    gateName: ").append(toIndentedString(gateName)).append("\n");

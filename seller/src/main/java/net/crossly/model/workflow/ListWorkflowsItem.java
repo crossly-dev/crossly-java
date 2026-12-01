@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListWorkflowsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWorkflowsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -69,6 +69,10 @@ public class ListWorkflowsItem {
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
   private BigDecimal version;
+
+  public static final String SERIALIZED_NAME_MANAGED_BY = "managedBy";
+  @SerializedName(SERIALIZED_NAME_MANAGED_BY)
+  private String managedBy;
 
   public static final String SERIALIZED_NAME_TEMPLATE_ID = "templateId";
   @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
@@ -368,6 +372,29 @@ public class ListWorkflowsItem {
   }
 
 
+  public ListWorkflowsItem managedBy(String managedBy) {
+    
+    this.managedBy = managedBy;
+    return this;
+  }
+
+   /**
+   * The surface that owns the graph (&#39;offer-rules&#39;: an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null &#x3D; drawn by the seller.
+   * @return managedBy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.")
+
+  public String getManagedBy() {
+    return managedBy;
+  }
+
+
+  public void setManagedBy(String managedBy) {
+    this.managedBy = managedBy;
+  }
+
+
   public ListWorkflowsItem templateId(String templateId) {
     
     this.templateId = templateId;
@@ -562,6 +589,7 @@ public class ListWorkflowsItem {
         Objects.equals(this.tags, listWorkflowsItem.tags) &&
         Objects.equals(this.lastRunAt, listWorkflowsItem.lastRunAt) &&
         Objects.equals(this.version, listWorkflowsItem.version) &&
+        Objects.equals(this.managedBy, listWorkflowsItem.managedBy) &&
         Objects.equals(this.templateId, listWorkflowsItem.templateId) &&
         Objects.equals(this.lastRunStatus, listWorkflowsItem.lastRunStatus) &&
         Objects.equals(this.triggerTypes, listWorkflowsItem.triggerTypes) &&
@@ -577,7 +605,7 @@ public class ListWorkflowsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, active, createdAt, updatedAt, description, tags, lastRunAt, version, templateId, lastRunStatus, triggerTypes, nodeTypes, runCount, legacyRef, sparkline);
+    return Objects.hash(id, name, active, createdAt, updatedAt, description, tags, lastRunAt, version, managedBy, templateId, lastRunStatus, triggerTypes, nodeTypes, runCount, legacyRef, sparkline);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -600,6 +628,7 @@ public class ListWorkflowsItem {
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    lastRunAt: ").append(toIndentedString(lastRunAt)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    managedBy: ").append(toIndentedString(managedBy)).append("\n");
     sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    lastRunStatus: ").append(toIndentedString(lastRunStatus)).append("\n");
     sb.append("    triggerTypes: ").append(toIndentedString(triggerTypes)).append("\n");

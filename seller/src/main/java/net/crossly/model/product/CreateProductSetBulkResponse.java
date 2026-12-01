@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,13 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
-import net.crossly.model.product.CreateProductSetBulkResponseRefused;
+import net.crossly.model.listing.CreateListingBulkCrosspostResponseRefused;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateProductSetBulkResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateProductSetBulkResponse {
   public static final String SERIALIZED_NAME_BULK_JOB_ID = "bulkJobId";
   @SerializedName(SERIALIZED_NAME_BULK_JOB_ID)
@@ -46,7 +46,7 @@ public class CreateProductSetBulkResponse {
 
   public static final String SERIALIZED_NAME_REFUSED = "refused";
   @SerializedName(SERIALIZED_NAME_REFUSED)
-  private CreateProductSetBulkResponseRefused refused;
+  private CreateListingBulkCrosspostResponseRefused refused;
 
   public CreateProductSetBulkResponse() { 
   }
@@ -120,7 +120,7 @@ public class CreateProductSetBulkResponse {
   }
 
 
-  public CreateProductSetBulkResponse refused(CreateProductSetBulkResponseRefused refused) {
+  public CreateProductSetBulkResponse refused(CreateListingBulkCrosspostResponseRefused refused) {
     
     this.refused = refused;
     return this;
@@ -133,12 +133,12 @@ public class CreateProductSetBulkResponse {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public CreateProductSetBulkResponseRefused getRefused() {
+  public CreateListingBulkCrosspostResponseRefused getRefused() {
     return refused;
   }
 
 
-  public void setRefused(CreateProductSetBulkResponseRefused refused) {
+  public void setRefused(CreateListingBulkCrosspostResponseRefused refused) {
     this.refused = refused;
   }
 

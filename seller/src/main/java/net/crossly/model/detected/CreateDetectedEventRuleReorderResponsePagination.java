@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,11 +24,12 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateDetectedEventRuleReorderResponsePagination
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateDetectedEventRuleReorderResponsePagination {
   public static final String SERIALIZED_NAME_LIMIT = "limit";
   @SerializedName(SERIALIZED_NAME_LIMIT)
@@ -36,7 +37,7 @@ public class CreateDetectedEventRuleReorderResponsePagination {
 
   public static final String SERIALIZED_NAME_NEXT_CURSOR = "nextCursor";
   @SerializedName(SERIALIZED_NAME_NEXT_CURSOR)
-  private Object nextCursor = null;
+  private String nextCursor;
 
   public static final String SERIALIZED_NAME_HAS_MORE = "hasMore";
   @SerializedName(SERIALIZED_NAME_HAS_MORE)
@@ -68,25 +69,25 @@ public class CreateDetectedEventRuleReorderResponsePagination {
   }
 
 
-  public CreateDetectedEventRuleReorderResponsePagination nextCursor(Object nextCursor) {
+  public CreateDetectedEventRuleReorderResponsePagination nextCursor(String nextCursor) {
     
     this.nextCursor = nextCursor;
     return this;
   }
 
    /**
-   * Get nextCursor
+   * Pass back as &#x60;?cursor&#x3D;&#x60; for the next page; null when this was the last.
    * @return nextCursor
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(value = "Pass back as `?cursor=` for the next page; null when this was the last.")
 
-  public Object getNextCursor() {
+  public String getNextCursor() {
     return nextCursor;
   }
 
 
-  public void setNextCursor(Object nextCursor) {
+  public void setNextCursor(String nextCursor) {
     this.nextCursor = nextCursor;
   }
 
@@ -128,9 +129,20 @@ public class CreateDetectedEventRuleReorderResponsePagination {
         Objects.equals(this.hasMore, createDetectedEventRuleReorderResponsePagination.hasMore);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
     return Objects.hash(limit, nextCursor, hasMore);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

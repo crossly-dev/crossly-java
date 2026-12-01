@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,6 +34,7 @@ import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsExtensions;
 import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsLastMinute;
 import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsLateEscalation;
 import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsLengthDiscounts;
+import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsPhotosBack;
 import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsPhotosOut;
 import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsPickup;
 import net.crossly.model.rental.GetRentalSettingResponseDataDefaultsSeasonal;
@@ -43,7 +44,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetRentalSettingResponseDataDefaults
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetRentalSettingResponseDataDefaults {
   /**
    * Gets or Sets mode
@@ -321,9 +322,9 @@ public class GetRentalSettingResponseDataDefaults {
    */
   @JsonAdapter(ApprovalEnum.Adapter.class)
   public enum ApprovalEnum {
-    APPROVAL("approval"),
+    INSTANT("instant"),
     
-    INSTANT("instant");
+    APPROVAL("approval");
 
     private String value;
 
@@ -382,6 +383,10 @@ public class GetRentalSettingResponseDataDefaults {
   public static final String SERIALIZED_NAME_PHOTOS_RETURN = "photosReturn";
   @SerializedName(SERIALIZED_NAME_PHOTOS_RETURN)
   private Boolean photosReturn;
+
+  public static final String SERIALIZED_NAME_PHOTOS_BACK = "photosBack";
+  @SerializedName(SERIALIZED_NAME_PHOTOS_BACK)
+  private GetRentalSettingResponseDataDefaultsPhotosBack photosBack;
 
   public static final String SERIALIZED_NAME_CHECKLIST = "checklist";
   @SerializedName(SERIALIZED_NAME_CHECKLIST)
@@ -1293,6 +1298,29 @@ public class GetRentalSettingResponseDataDefaults {
   }
 
 
+  public GetRentalSettingResponseDataDefaults photosBack(GetRentalSettingResponseDataDefaultsPhotosBack photosBack) {
+    
+    this.photosBack = photosBack;
+    return this;
+  }
+
+   /**
+   * Get photosBack
+   * @return photosBack
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetRentalSettingResponseDataDefaultsPhotosBack getPhotosBack() {
+    return photosBack;
+  }
+
+
+  public void setPhotosBack(GetRentalSettingResponseDataDefaultsPhotosBack photosBack) {
+    this.photosBack = photosBack;
+  }
+
+
   public GetRentalSettingResponseDataDefaults checklist(List<String> checklist) {
     
     this.checklist = checklist;
@@ -1493,6 +1521,7 @@ public class GetRentalSettingResponseDataDefaults {
         Objects.equals(this.photosOut, getRentalSettingResponseDataDefaults.photosOut) &&
         Objects.equals(this.photosArrival, getRentalSettingResponseDataDefaults.photosArrival) &&
         Objects.equals(this.photosReturn, getRentalSettingResponseDataDefaults.photosReturn) &&
+        Objects.equals(this.photosBack, getRentalSettingResponseDataDefaults.photosBack) &&
         Objects.equals(this.checklist, getRentalSettingResponseDataDefaults.checklist) &&
         Objects.equals(this.extensions, getRentalSettingResponseDataDefaults.extensions) &&
         Objects.equals(this.buyout, getRentalSettingResponseDataDefaults.buyout) &&
@@ -1507,7 +1536,7 @@ public class GetRentalSettingResponseDataDefaults {
 
   @Override
   public int hashCode() {
-    return Objects.hash(mode, dailyCents, weeklyCents, monthlyCents, weekendCents, minDays, maxDays, lengthDiscounts, seasonal, lastMinute, earlyReturn, deposit, depositWaiveLoyaltyTierId, depositWaiveRepeatRenters, damageWaiver, cleaningFeeCents, lateFeePerDayCents, lateGraceHours, lostItemCents, quantity, bufferBeforeDays, bufferAfterDays, blackouts, leadDays, advanceDays, startDays, shipping, pickup, shippingPaidBy, insurance, minRenterRating, newRenterMaxConcurrent, approval, loyaltyTierOnlyId, photosOut, photosArrival, photosReturn, checklist, extensions, buyout, cancellation, lateEscalation, returnPolicy);
+    return Objects.hash(mode, dailyCents, weeklyCents, monthlyCents, weekendCents, minDays, maxDays, lengthDiscounts, seasonal, lastMinute, earlyReturn, deposit, depositWaiveLoyaltyTierId, depositWaiveRepeatRenters, damageWaiver, cleaningFeeCents, lateFeePerDayCents, lateGraceHours, lostItemCents, quantity, bufferBeforeDays, bufferAfterDays, blackouts, leadDays, advanceDays, startDays, shipping, pickup, shippingPaidBy, insurance, minRenterRating, newRenterMaxConcurrent, approval, loyaltyTierOnlyId, photosOut, photosArrival, photosReturn, photosBack, checklist, extensions, buyout, cancellation, lateEscalation, returnPolicy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1558,6 +1587,7 @@ public class GetRentalSettingResponseDataDefaults {
     sb.append("    photosOut: ").append(toIndentedString(photosOut)).append("\n");
     sb.append("    photosArrival: ").append(toIndentedString(photosArrival)).append("\n");
     sb.append("    photosReturn: ").append(toIndentedString(photosReturn)).append("\n");
+    sb.append("    photosBack: ").append(toIndentedString(photosBack)).append("\n");
     sb.append("    checklist: ").append(toIndentedString(checklist)).append("\n");
     sb.append("    extensions: ").append(toIndentedString(extensions)).append("\n");
     sb.append("    buyout: ").append(toIndentedString(buyout)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,14 +25,14 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import net.crossly.model.common.AmountCurrency;
 import net.crossly.model.email.ListEmailEventsItemCandidates;
-import net.crossly.model.email.ListEmailEventsItemPrice;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListEmailEventsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListEmailEventsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -52,7 +52,7 @@ public class ListEmailEventsItem {
 
   public static final String SERIALIZED_NAME_PRICE = "price";
   @SerializedName(SERIALIZED_NAME_PRICE)
-  private ListEmailEventsItemPrice price;
+  private AmountCurrency price;
 
   public static final String SERIALIZED_NAME_DETAIL = "detail";
   @SerializedName(SERIALIZED_NAME_DETAIL)
@@ -65,6 +65,10 @@ public class ListEmailEventsItem {
   public static final String SERIALIZED_NAME_CANDIDATES = "candidates";
   @SerializedName(SERIALIZED_NAME_CANDIDATES)
   private List<ListEmailEventsItemCandidates> candidates = new ArrayList<ListEmailEventsItemCandidates>();
+
+  public static final String SERIALIZED_NAME_DETECTED_EVENT_ID = "detectedEventId";
+  @SerializedName(SERIALIZED_NAME_DETECTED_EVENT_ID)
+  private String detectedEventId;
 
   public ListEmailEventsItem() { 
   }
@@ -161,7 +165,7 @@ public class ListEmailEventsItem {
   }
 
 
-  public ListEmailEventsItem price(ListEmailEventsItemPrice price) {
+  public ListEmailEventsItem price(AmountCurrency price) {
     
     this.price = price;
     return this;
@@ -174,12 +178,12 @@ public class ListEmailEventsItem {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public ListEmailEventsItemPrice getPrice() {
+  public AmountCurrency getPrice() {
     return price;
   }
 
 
-  public void setPrice(ListEmailEventsItemPrice price) {
+  public void setPrice(AmountCurrency price) {
     this.price = price;
   }
 
@@ -258,6 +262,29 @@ public class ListEmailEventsItem {
   }
 
 
+  public ListEmailEventsItem detectedEventId(String detectedEventId) {
+    
+    this.detectedEventId = detectedEventId;
+    return this;
+  }
+
+   /**
+   * The detected event the email was reported as (email_events.detected_event_id): the card&#39;s \&quot;Open in History\&quot;.
+   * @return detectedEventId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".")
+
+  public String getDetectedEventId() {
+    return detectedEventId;
+  }
+
+
+  public void setDetectedEventId(String detectedEventId) {
+    this.detectedEventId = detectedEventId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -274,7 +301,8 @@ public class ListEmailEventsItem {
         Objects.equals(this.price, listEmailEventsItem.price) &&
         Objects.equals(this.detail, listEmailEventsItem.detail) &&
         Objects.equals(this.createdAt, listEmailEventsItem.createdAt) &&
-        Objects.equals(this.candidates, listEmailEventsItem.candidates);
+        Objects.equals(this.candidates, listEmailEventsItem.candidates) &&
+        Objects.equals(this.detectedEventId, listEmailEventsItem.detectedEventId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -283,7 +311,7 @@ public class ListEmailEventsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, platform, event, title, price, detail, createdAt, candidates);
+    return Objects.hash(id, platform, event, title, price, detail, createdAt, candidates, detectedEventId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -305,6 +333,7 @@ public class ListEmailEventsItem {
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    candidates: ").append(toIndentedString(candidates)).append("\n");
+    sb.append("    detectedEventId: ").append(toIndentedString(detectedEventId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -29,7 +29,7 @@ import java.math.BigDecimal;
  * A booking that starts within &#x60;withinDays&#x60; of today gets &#x60;bps&#x60; off.
  */
 @ApiModel(description = "A booking that starts within `withinDays` of today gets `bps` off.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerCatalogListingRentalResponseDataOptionsLastMinute {
   public static final String SERIALIZED_NAME_WITHIN_DAYS = "withinDays";
   @SerializedName(SERIALIZED_NAME_WITHIN_DAYS)

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,7 +33,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListSalesItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListSalesItem {
   public static final String SERIALIZED_NAME_APP_SHARE = "appShare";
   @SerializedName(SERIALIZED_NAME_APP_SHARE)
@@ -51,6 +51,18 @@ public class ListSalesItem {
   @SerializedName(SERIALIZED_NAME_PLATFORM)
   private String platform;
 
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private String currency;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
+  public static final String SERIALIZED_NAME_VARIANT_ID = "variantId";
+  @SerializedName(SERIALIZED_NAME_VARIANT_ID)
+  private String variantId;
+
   public static final String SERIALIZED_NAME_NET_PROFIT = "netProfit";
   @SerializedName(SERIALIZED_NAME_NET_PROFIT)
   private String netProfit;
@@ -67,10 +79,6 @@ public class ListSalesItem {
   @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
   private String inventoryItemId;
 
-  public static final String SERIALIZED_NAME_CURRENCY = "currency";
-  @SerializedName(SERIALIZED_NAME_CURRENCY)
-  private String currency;
-
   public static final String SERIALIZED_NAME_LISTING_ID = "listingId";
   @SerializedName(SERIALIZED_NAME_LISTING_ID)
   private String listingId;
@@ -78,10 +86,6 @@ public class ListSalesItem {
   public static final String SERIALIZED_NAME_PLATFORM_LISTING_ID = "platformListingId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_LISTING_ID)
   private String platformListingId;
-
-  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
-  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
-  private String storefrontId;
 
   public static final String SERIALIZED_NAME_PLATFORM_ORDER_ID = "platformOrderId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_ORDER_ID)
@@ -142,10 +146,6 @@ public class ListSalesItem {
   public static final String SERIALIZED_NAME_VARIANT_SKU = "variantSku";
   @SerializedName(SERIALIZED_NAME_VARIANT_SKU)
   private String variantSku;
-
-  public static final String SERIALIZED_NAME_VARIANT_ID = "variantId";
-  @SerializedName(SERIALIZED_NAME_VARIANT_ID)
-  private String variantId;
 
   public ListSalesItem() { 
   }
@@ -242,6 +242,75 @@ public class ListSalesItem {
   }
 
 
+  public ListSalesItem currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * Get currency
+   * @return currency
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
+  public ListSalesItem storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
+  public ListSalesItem variantId(String variantId) {
+    
+    this.variantId = variantId;
+    return this;
+  }
+
+   /**
+   * Get variantId
+   * @return variantId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getVariantId() {
+    return variantId;
+  }
+
+
+  public void setVariantId(String variantId) {
+    this.variantId = variantId;
+  }
+
+
   public ListSalesItem netProfit(String netProfit) {
     
     this.netProfit = netProfit;
@@ -334,29 +403,6 @@ public class ListSalesItem {
   }
 
 
-  public ListSalesItem currency(String currency) {
-    
-    this.currency = currency;
-    return this;
-  }
-
-   /**
-   * Get currency
-   * @return currency
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getCurrency() {
-    return currency;
-  }
-
-
-  public void setCurrency(String currency) {
-    this.currency = currency;
-  }
-
-
   public ListSalesItem listingId(String listingId) {
     
     this.listingId = listingId;
@@ -400,29 +446,6 @@ public class ListSalesItem {
 
   public void setPlatformListingId(String platformListingId) {
     this.platformListingId = platformListingId;
-  }
-
-
-  public ListSalesItem storefrontId(String storefrontId) {
-    
-    this.storefrontId = storefrontId;
-    return this;
-  }
-
-   /**
-   * Get storefrontId
-   * @return storefrontId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStorefrontId() {
-    return storefrontId;
-  }
-
-
-  public void setStorefrontId(String storefrontId) {
-    this.storefrontId = storefrontId;
   }
 
 
@@ -779,29 +802,6 @@ public class ListSalesItem {
   }
 
 
-  public ListSalesItem variantId(String variantId) {
-    
-    this.variantId = variantId;
-    return this;
-  }
-
-   /**
-   * Get variantId
-   * @return variantId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getVariantId() {
-    return variantId;
-  }
-
-
-  public void setVariantId(String variantId) {
-    this.variantId = variantId;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -815,14 +815,15 @@ public class ListSalesItem {
         Objects.equals(this.id, listSalesItem.id) &&
         Objects.equals(this.userId, listSalesItem.userId) &&
         Objects.equals(this.platform, listSalesItem.platform) &&
+        Objects.equals(this.currency, listSalesItem.currency) &&
+        Objects.equals(this.storefrontId, listSalesItem.storefrontId) &&
+        Objects.equals(this.variantId, listSalesItem.variantId) &&
         Objects.equals(this.netProfit, listSalesItem.netProfit) &&
         Objects.equals(this.shippingCost, listSalesItem.shippingCost) &&
         Objects.equals(this.shippingCharged, listSalesItem.shippingCharged) &&
         Objects.equals(this.inventoryItemId, listSalesItem.inventoryItemId) &&
-        Objects.equals(this.currency, listSalesItem.currency) &&
         Objects.equals(this.listingId, listSalesItem.listingId) &&
         Objects.equals(this.platformListingId, listSalesItem.platformListingId) &&
-        Objects.equals(this.storefrontId, listSalesItem.storefrontId) &&
         Objects.equals(this.platformOrderId, listSalesItem.platformOrderId) &&
         Objects.equals(this.costOfGoods, listSalesItem.costOfGoods) &&
         Objects.equals(this.cancelledAt, listSalesItem.cancelledAt) &&
@@ -837,8 +838,7 @@ public class ListSalesItem {
         Objects.equals(this.documents, listSalesItem.documents) &&
         Objects.equals(this.refundedAmount, listSalesItem.refundedAmount) &&
         Objects.equals(this.detailsPending, listSalesItem.detailsPending) &&
-        Objects.equals(this.variantSku, listSalesItem.variantSku) &&
-        Objects.equals(this.variantId, listSalesItem.variantId);
+        Objects.equals(this.variantSku, listSalesItem.variantSku);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -847,7 +847,7 @@ public class ListSalesItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(appShare, id, userId, platform, netProfit, shippingCost, shippingCharged, inventoryItemId, currency, listingId, platformListingId, storefrontId, platformOrderId, costOfGoods, cancelledAt, deletedAt, orderId, salePrice, platformFee, taxCollected, feeSource, detectedBy, detectedAt, documents, refundedAmount, detailsPending, variantSku, variantId);
+    return Objects.hash(appShare, id, userId, platform, currency, storefrontId, variantId, netProfit, shippingCost, shippingCharged, inventoryItemId, listingId, platformListingId, platformOrderId, costOfGoods, cancelledAt, deletedAt, orderId, salePrice, platformFee, taxCollected, feeSource, detectedBy, detectedAt, documents, refundedAmount, detailsPending, variantSku);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -865,14 +865,15 @@ public class ListSalesItem {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    variantId: ").append(toIndentedString(variantId)).append("\n");
     sb.append("    netProfit: ").append(toIndentedString(netProfit)).append("\n");
     sb.append("    shippingCost: ").append(toIndentedString(shippingCost)).append("\n");
     sb.append("    shippingCharged: ").append(toIndentedString(shippingCharged)).append("\n");
     sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
-    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
-    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    platformOrderId: ").append(toIndentedString(platformOrderId)).append("\n");
     sb.append("    costOfGoods: ").append(toIndentedString(costOfGoods)).append("\n");
     sb.append("    cancelledAt: ").append(toIndentedString(cancelledAt)).append("\n");
@@ -888,7 +889,6 @@ public class ListSalesItem {
     sb.append("    refundedAmount: ").append(toIndentedString(refundedAmount)).append("\n");
     sb.append("    detailsPending: ").append(toIndentedString(detailsPending)).append("\n");
     sb.append("    variantSku: ").append(toIndentedString(variantSku)).append("\n");
-    sb.append("    variantId: ").append(toIndentedString(variantId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

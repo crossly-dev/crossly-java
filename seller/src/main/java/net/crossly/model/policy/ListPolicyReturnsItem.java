@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListPolicyReturnsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListPolicyReturnsItem {
   public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
@@ -60,6 +60,18 @@ public class ListPolicyReturnsItem {
   @SerializedName(SERIALIZED_NAME_REFUNDED_AT)
   private OffsetDateTime refundedAt;
 
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
+
+  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
+  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
+  private String sellerUserId;
+
+  public static final String SERIALIZED_NAME_RECEIVED_AT = "receivedAt";
+  @SerializedName(SERIALIZED_NAME_RECEIVED_AT)
+  private OffsetDateTime receivedAt;
+
   public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
   @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
   private String buyerUserId;
@@ -68,17 +80,9 @@ public class ListPolicyReturnsItem {
   @SerializedName(SERIALIZED_NAME_REASON)
   private String reason;
 
-  public static final String SERIALIZED_NAME_RECEIVED_AT = "receivedAt";
-  @SerializedName(SERIALIZED_NAME_RECEIVED_AT)
-  private OffsetDateTime receivedAt;
-
   public static final String SERIALIZED_NAME_LABEL_URL = "labelUrl";
   @SerializedName(SERIALIZED_NAME_LABEL_URL)
   private String labelUrl;
-
-  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
-  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
-  private String sellerUserId;
 
   public static final String SERIALIZED_NAME_REFUND_STRIPE_ID = "refundStripeId";
   @SerializedName(SERIALIZED_NAME_REFUND_STRIPE_ID)
@@ -87,10 +91,6 @@ public class ListPolicyReturnsItem {
   public static final String SERIALIZED_NAME_PURCHASE_ID = "purchaseId";
   @SerializedName(SERIALIZED_NAME_PURCHASE_ID)
   private String purchaseId;
-
-  public static final String SERIALIZED_NAME_NOTE = "note";
-  @SerializedName(SERIALIZED_NAME_NOTE)
-  private String note;
 
   public static final String SERIALIZED_NAME_FEE_CENTS = "feeCents";
   @SerializedName(SERIALIZED_NAME_FEE_CENTS)
@@ -111,6 +111,10 @@ public class ListPolicyReturnsItem {
   public static final String SERIALIZED_NAME_PREPAID_LABEL = "prepaidLabel";
   @SerializedName(SERIALIZED_NAME_PREPAID_LABEL)
   private Boolean prepaidLabel;
+
+  public static final String SERIALIZED_NAME_REFUND_STORE_CREDIT_CENTS = "refundStoreCreditCents";
+  @SerializedName(SERIALIZED_NAME_REFUND_STORE_CREDIT_CENTS)
+  private BigDecimal refundStoreCreditCents;
 
   public ListPolicyReturnsItem() { 
   }
@@ -276,6 +280,75 @@ public class ListPolicyReturnsItem {
   }
 
 
+  public ListPolicyReturnsItem note(String note) {
+    
+    this.note = note;
+    return this;
+  }
+
+   /**
+   * Get note
+   * @return note
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getNote() {
+    return note;
+  }
+
+
+  public void setNote(String note) {
+    this.note = note;
+  }
+
+
+  public ListPolicyReturnsItem sellerUserId(String sellerUserId) {
+    
+    this.sellerUserId = sellerUserId;
+    return this;
+  }
+
+   /**
+   * Get sellerUserId
+   * @return sellerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSellerUserId() {
+    return sellerUserId;
+  }
+
+
+  public void setSellerUserId(String sellerUserId) {
+    this.sellerUserId = sellerUserId;
+  }
+
+
+  public ListPolicyReturnsItem receivedAt(OffsetDateTime receivedAt) {
+    
+    this.receivedAt = receivedAt;
+    return this;
+  }
+
+   /**
+   * Get receivedAt
+   * @return receivedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getReceivedAt() {
+    return receivedAt;
+  }
+
+
+  public void setReceivedAt(OffsetDateTime receivedAt) {
+    this.receivedAt = receivedAt;
+  }
+
+
   public ListPolicyReturnsItem buyerUserId(String buyerUserId) {
     
     this.buyerUserId = buyerUserId;
@@ -322,29 +395,6 @@ public class ListPolicyReturnsItem {
   }
 
 
-  public ListPolicyReturnsItem receivedAt(OffsetDateTime receivedAt) {
-    
-    this.receivedAt = receivedAt;
-    return this;
-  }
-
-   /**
-   * Get receivedAt
-   * @return receivedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getReceivedAt() {
-    return receivedAt;
-  }
-
-
-  public void setReceivedAt(OffsetDateTime receivedAt) {
-    this.receivedAt = receivedAt;
-  }
-
-
   public ListPolicyReturnsItem labelUrl(String labelUrl) {
     
     this.labelUrl = labelUrl;
@@ -365,29 +415,6 @@ public class ListPolicyReturnsItem {
 
   public void setLabelUrl(String labelUrl) {
     this.labelUrl = labelUrl;
-  }
-
-
-  public ListPolicyReturnsItem sellerUserId(String sellerUserId) {
-    
-    this.sellerUserId = sellerUserId;
-    return this;
-  }
-
-   /**
-   * Get sellerUserId
-   * @return sellerUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getSellerUserId() {
-    return sellerUserId;
-  }
-
-
-  public void setSellerUserId(String sellerUserId) {
-    this.sellerUserId = sellerUserId;
   }
 
 
@@ -434,29 +461,6 @@ public class ListPolicyReturnsItem {
 
   public void setPurchaseId(String purchaseId) {
     this.purchaseId = purchaseId;
-  }
-
-
-  public ListPolicyReturnsItem note(String note) {
-    
-    this.note = note;
-    return this;
-  }
-
-   /**
-   * Get note
-   * @return note
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getNote() {
-    return note;
-  }
-
-
-  public void setNote(String note) {
-    this.note = note;
   }
 
 
@@ -575,6 +579,29 @@ public class ListPolicyReturnsItem {
   }
 
 
+  public ListPolicyReturnsItem refundStoreCreditCents(BigDecimal refundStoreCreditCents) {
+    
+    this.refundStoreCreditCents = refundStoreCreditCents;
+    return this;
+  }
+
+   /**
+   * Get refundStoreCreditCents
+   * @return refundStoreCreditCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getRefundStoreCreditCents() {
+    return refundStoreCreditCents;
+  }
+
+
+  public void setRefundStoreCreditCents(BigDecimal refundStoreCreditCents) {
+    this.refundStoreCreditCents = refundStoreCreditCents;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -591,19 +618,20 @@ public class ListPolicyReturnsItem {
         Objects.equals(this.carrier, listPolicyReturnsItem.carrier) &&
         Objects.equals(this.shippedAt, listPolicyReturnsItem.shippedAt) &&
         Objects.equals(this.refundedAt, listPolicyReturnsItem.refundedAt) &&
+        Objects.equals(this.note, listPolicyReturnsItem.note) &&
+        Objects.equals(this.sellerUserId, listPolicyReturnsItem.sellerUserId) &&
+        Objects.equals(this.receivedAt, listPolicyReturnsItem.receivedAt) &&
         Objects.equals(this.buyerUserId, listPolicyReturnsItem.buyerUserId) &&
         Objects.equals(this.reason, listPolicyReturnsItem.reason) &&
-        Objects.equals(this.receivedAt, listPolicyReturnsItem.receivedAt) &&
         Objects.equals(this.labelUrl, listPolicyReturnsItem.labelUrl) &&
-        Objects.equals(this.sellerUserId, listPolicyReturnsItem.sellerUserId) &&
         Objects.equals(this.refundStripeId, listPolicyReturnsItem.refundStripeId) &&
         Objects.equals(this.purchaseId, listPolicyReturnsItem.purchaseId) &&
-        Objects.equals(this.note, listPolicyReturnsItem.note) &&
         Objects.equals(this.feeCents, listPolicyReturnsItem.feeCents) &&
         Objects.equals(this.trackingCode, listPolicyReturnsItem.trackingCode) &&
         Objects.equals(this.fit, listPolicyReturnsItem.fit) &&
         Objects.equals(this.refundCents, listPolicyReturnsItem.refundCents) &&
-        Objects.equals(this.prepaidLabel, listPolicyReturnsItem.prepaidLabel);
+        Objects.equals(this.prepaidLabel, listPolicyReturnsItem.prepaidLabel) &&
+        Objects.equals(this.refundStoreCreditCents, listPolicyReturnsItem.refundStoreCreditCents);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -612,7 +640,7 @@ public class ListPolicyReturnsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(orderId, id, createdAt, status, carrier, shippedAt, refundedAt, buyerUserId, reason, receivedAt, labelUrl, sellerUserId, refundStripeId, purchaseId, note, feeCents, trackingCode, fit, refundCents, prepaidLabel);
+    return Objects.hash(orderId, id, createdAt, status, carrier, shippedAt, refundedAt, note, sellerUserId, receivedAt, buyerUserId, reason, labelUrl, refundStripeId, purchaseId, feeCents, trackingCode, fit, refundCents, prepaidLabel, refundStoreCreditCents);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -633,19 +661,20 @@ public class ListPolicyReturnsItem {
     sb.append("    carrier: ").append(toIndentedString(carrier)).append("\n");
     sb.append("    shippedAt: ").append(toIndentedString(shippedAt)).append("\n");
     sb.append("    refundedAt: ").append(toIndentedString(refundedAt)).append("\n");
+    sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    receivedAt: ").append(toIndentedString(receivedAt)).append("\n");
     sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
-    sb.append("    receivedAt: ").append(toIndentedString(receivedAt)).append("\n");
     sb.append("    labelUrl: ").append(toIndentedString(labelUrl)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    refundStripeId: ").append(toIndentedString(refundStripeId)).append("\n");
     sb.append("    purchaseId: ").append(toIndentedString(purchaseId)).append("\n");
-    sb.append("    note: ").append(toIndentedString(note)).append("\n");
     sb.append("    feeCents: ").append(toIndentedString(feeCents)).append("\n");
     sb.append("    trackingCode: ").append(toIndentedString(trackingCode)).append("\n");
     sb.append("    fit: ").append(toIndentedString(fit)).append("\n");
     sb.append("    refundCents: ").append(toIndentedString(refundCents)).append("\n");
     sb.append("    prepaidLabel: ").append(toIndentedString(prepaidLabel)).append("\n");
+    sb.append("    refundStoreCreditCents: ").append(toIndentedString(refundStoreCreditCents)).append("\n");
     sb.append("}");
     return sb.toString();
   }

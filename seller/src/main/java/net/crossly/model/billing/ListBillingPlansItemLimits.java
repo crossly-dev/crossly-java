@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * PLAN_LIMITS with Infinity as null (JSON has no Infinity).
  */
 @ApiModel(description = "PLAN_LIMITS with Infinity as null (JSON has no Infinity).")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListBillingPlansItemLimits {
   public static final String SERIALIZED_NAME_ITEMS_PER_MONTH = "itemsPerMonth";
   @SerializedName(SERIALIZED_NAME_ITEMS_PER_MONTH)
@@ -59,6 +59,14 @@ public class ListBillingPlansItemLimits {
   public static final String SERIALIZED_NAME_TEAM_MODE = "teamMode";
   @SerializedName(SERIALIZED_NAME_TEAM_MODE)
   private Boolean teamMode;
+
+  public static final String SERIALIZED_NAME_VISION_CALLS_PER_MONTH = "visionCallsPerMonth";
+  @SerializedName(SERIALIZED_NAME_VISION_CALLS_PER_MONTH)
+  private BigDecimal visionCallsPerMonth;
+
+  public static final String SERIALIZED_NAME_INCLUDED_ACCOUNTS = "includedAccounts";
+  @SerializedName(SERIALIZED_NAME_INCLUDED_ACCOUNTS)
+  private BigDecimal includedAccounts;
 
   public ListBillingPlansItemLimits() { 
   }
@@ -224,6 +232,52 @@ public class ListBillingPlansItemLimits {
   }
 
 
+  public ListBillingPlansItemLimits visionCallsPerMonth(BigDecimal visionCallsPerMonth) {
+    
+    this.visionCallsPerMonth = visionCallsPerMonth;
+    return this;
+  }
+
+   /**
+   * Magic List photo identifications a month.
+   * @return visionCallsPerMonth
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Magic List photo identifications a month.")
+
+  public BigDecimal getVisionCallsPerMonth() {
+    return visionCallsPerMonth;
+  }
+
+
+  public void setVisionCallsPerMonth(BigDecimal visionCallsPerMonth) {
+    this.visionCallsPerMonth = visionCallsPerMonth;
+  }
+
+
+  public ListBillingPlansItemLimits includedAccounts(BigDecimal includedAccounts) {
+    
+    this.includedAccounts = includedAccounts;
+    return this;
+  }
+
+   /**
+   * Connection addresses (region slots) included before the extra-account add-on.
+   * @return includedAccounts
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Connection addresses (region slots) included before the extra-account add-on.")
+
+  public BigDecimal getIncludedAccounts() {
+    return includedAccounts;
+  }
+
+
+  public void setIncludedAccounts(BigDecimal includedAccounts) {
+    this.includedAccounts = includedAccounts;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -239,7 +293,9 @@ public class ListBillingPlansItemLimits {
         Objects.equals(this.emailSaleDetection, listBillingPlansItemLimits.emailSaleDetection) &&
         Objects.equals(this.aiEnhancements, listBillingPlansItemLimits.aiEnhancements) &&
         Objects.equals(this.bulkActions, listBillingPlansItemLimits.bulkActions) &&
-        Objects.equals(this.teamMode, listBillingPlansItemLimits.teamMode);
+        Objects.equals(this.teamMode, listBillingPlansItemLimits.teamMode) &&
+        Objects.equals(this.visionCallsPerMonth, listBillingPlansItemLimits.visionCallsPerMonth) &&
+        Objects.equals(this.includedAccounts, listBillingPlansItemLimits.includedAccounts);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -248,7 +304,7 @@ public class ListBillingPlansItemLimits {
 
   @Override
   public int hashCode() {
-    return Objects.hash(itemsPerMonth, crosspostsPerMonth, automationRules, emailSaleDetection, aiEnhancements, bulkActions, teamMode);
+    return Objects.hash(itemsPerMonth, crosspostsPerMonth, automationRules, emailSaleDetection, aiEnhancements, bulkActions, teamMode, visionCallsPerMonth, includedAccounts);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -269,6 +325,8 @@ public class ListBillingPlansItemLimits {
     sb.append("    aiEnhancements: ").append(toIndentedString(aiEnhancements)).append("\n");
     sb.append("    bulkActions: ").append(toIndentedString(bulkActions)).append("\n");
     sb.append("    teamMode: ").append(toIndentedString(teamMode)).append("\n");
+    sb.append("    visionCallsPerMonth: ").append(toIndentedString(visionCallsPerMonth)).append("\n");
+    sb.append("    includedAccounts: ").append(toIndentedString(includedAccounts)).append("\n");
     sb.append("}");
     return sb.toString();
   }

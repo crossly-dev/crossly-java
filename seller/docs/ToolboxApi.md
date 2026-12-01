@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 <a name="createToolboxAsset"></a>
 # **createToolboxAsset**
-> ToolboxAssetResponse createToolboxAsset()
+> ToolboxAssetResponse createToolboxAsset().createToolboxAssetRequest(createToolboxAssetRequest).execute();
 
 Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
 
@@ -48,8 +48,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
+    CreateToolboxAssetRequest createToolboxAssetRequest = new CreateToolboxAssetRequest(); // CreateToolboxAssetRequest | 
     try {
-      ToolboxAssetResponse result = apiInstance.createToolboxAsset();
+      ToolboxAssetResponse result = apiInstance.createToolboxAsset()
+            .createToolboxAssetRequest(createToolboxAssetRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#createToolboxAsset");
@@ -63,7 +66,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createToolboxAssetRequest** | **CreateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -75,7 +81,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -91,7 +97,7 @@ This endpoint does not need any parameter.
 
 <a name="createToolboxAssetPurchase"></a>
 # **createToolboxAssetPurchase**
-> GetToolboxPurchaseResponse createToolboxAssetPurchase(assetId)
+> GetToolboxPurchaseResponse createToolboxAssetPurchase(assetId).execute();
 
 Open a Crossly checkout for a paid asset. Nothing is charged here: a person pays at checkoutUrl. The author earns 80% of net; the licence is use in your own experiences.
 
@@ -117,7 +123,8 @@ public class Example {
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
     try {
-      GetToolboxPurchaseResponse result = apiInstance.createToolboxAssetPurchase(assetId);
+      GetToolboxPurchaseResponse result = apiInstance.createToolboxAssetPurchase(assetId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#createToolboxAssetPurchase");
@@ -162,7 +169,7 @@ Name | Type | Description  | Notes
 
 <a name="createToolboxAssetRetire"></a>
 # **createToolboxAssetRetire**
-> ToolboxAssetResponse createToolboxAssetRetire(assetId)
+> ToolboxAssetResponse createToolboxAssetRetire(assetId).execute();
 
 Take an asset off the store for good. Licences already sold keep working.
 
@@ -188,7 +195,8 @@ public class Example {
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
     try {
-      ToolboxAssetResponse result = apiInstance.createToolboxAssetRetire(assetId);
+      ToolboxAssetResponse result = apiInstance.createToolboxAssetRetire(assetId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#createToolboxAssetRetire");
@@ -233,7 +241,7 @@ Name | Type | Description  | Notes
 
 <a name="createToolboxAssetUse"></a>
 # **createToolboxAssetUse**
-> CreateToolboxAssetUseResponse createToolboxAssetUse(assetId)
+> CreateToolboxAssetUseResponse createToolboxAssetUse(assetId).createToolboxAssetUseRequest(createToolboxAssetUseRequest).execute();
 
 Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
 
@@ -258,8 +266,11 @@ public class Example {
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
+    CreateToolboxAssetUseRequest createToolboxAssetUseRequest = new CreateToolboxAssetUseRequest(); // CreateToolboxAssetUseRequest | 
     try {
-      CreateToolboxAssetUseResponse result = apiInstance.createToolboxAssetUse(assetId);
+      CreateToolboxAssetUseResponse result = apiInstance.createToolboxAssetUse(assetId)
+            .createToolboxAssetUseRequest(createToolboxAssetUseRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#createToolboxAssetUse");
@@ -277,6 +288,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  |
+ **createToolboxAssetUseRequest** | **CreateToolboxAssetUseRequest**|  | [optional]
 
 ### Return type
 
@@ -288,7 +300,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -304,7 +316,7 @@ Name | Type | Description  | Notes
 
 <a name="createToolboxAssetVersion"></a>
 # **createToolboxAssetVersion**
-> ToolboxAssetResponse createToolboxAssetVersion(assetId)
+> ToolboxAssetResponse createToolboxAssetVersion(assetId).createToolboxAssetVersionRequest(createToolboxAssetVersionRequest).execute();
 
 A new version (reviewed); the live one keeps serving until it is approved.
 
@@ -329,8 +341,11 @@ public class Example {
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
+    CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest = new CreateToolboxAssetVersionRequest(); // CreateToolboxAssetVersionRequest | 
     try {
-      ToolboxAssetResponse result = apiInstance.createToolboxAssetVersion(assetId);
+      ToolboxAssetResponse result = apiInstance.createToolboxAssetVersion(assetId)
+            .createToolboxAssetVersionRequest(createToolboxAssetVersionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#createToolboxAssetVersion");
@@ -348,6 +363,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  |
+ **createToolboxAssetVersionRequest** | **CreateToolboxAssetVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -359,7 +375,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -375,7 +391,7 @@ Name | Type | Description  | Notes
 
 <a name="createToolboxPurchaseRefund"></a>
 # **createToolboxPurchaseRefund**
-> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId)
+> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId).reasonRequest2(reasonRequest2).execute();
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
 
@@ -400,8 +416,11 @@ public class Example {
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String purchaseId = "purchaseId_example"; // String | 
+    ReasonRequest2 reasonRequest2 = new ReasonRequest2(); // ReasonRequest2 | 
     try {
-      CreateWorldMeReceiptRefundResponse result = apiInstance.createToolboxPurchaseRefund(purchaseId);
+      CreateWorldMeReceiptRefundResponse result = apiInstance.createToolboxPurchaseRefund(purchaseId)
+            .reasonRequest2(reasonRequest2)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#createToolboxPurchaseRefund");
@@ -419,6 +438,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchaseId** | **String**|  |
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -430,7 +450,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -446,7 +466,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteToolboxAssetRatingMine"></a>
 # **deleteToolboxAssetRatingMine**
-> DeleteSpatialSceneGrantResponse deleteToolboxAssetRatingMine(assetId)
+> DeleteSpatialSceneGrantResponse deleteToolboxAssetRatingMine(assetId).execute();
 
 Remove your rating of an asset.
 
@@ -472,7 +492,8 @@ public class Example {
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteToolboxAssetRatingMine(assetId);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteToolboxAssetRatingMine(assetId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#deleteToolboxAssetRatingMine");
@@ -517,7 +538,7 @@ Name | Type | Description  | Notes
 
 <a name="getToolboxAsset"></a>
 # **getToolboxAsset**
-> GetToolboxAssetResponse getToolboxAsset(assetId)
+> GetToolboxAssetResponse getToolboxAsset(assetId).execute();
 
 One asset: versions, credits (assets it includes), licence, contents, your purchase.
 
@@ -543,7 +564,8 @@ public class Example {
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
     try {
-      GetToolboxAssetResponse result = apiInstance.getToolboxAsset(assetId);
+      GetToolboxAssetResponse result = apiInstance.getToolboxAsset(assetId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#getToolboxAsset");
@@ -588,7 +610,7 @@ Name | Type | Description  | Notes
 
 <a name="getToolboxAssetRating"></a>
 # **getToolboxAssetRating**
-> GetToolboxAssetRatingResponse getToolboxAssetRating(assetId)
+> GetToolboxAssetRatingResponse getToolboxAssetRating(assetId).execute();
 
 Ratings of an asset: average stars, breakdown, recent reviews, yours, and whether you may rate it.
 
@@ -614,7 +636,8 @@ public class Example {
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
     try {
-      GetToolboxAssetRatingResponse result = apiInstance.getToolboxAssetRating(assetId);
+      GetToolboxAssetRatingResponse result = apiInstance.getToolboxAssetRating(assetId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#getToolboxAssetRating");
@@ -659,7 +682,7 @@ Name | Type | Description  | Notes
 
 <a name="getToolboxPurchase"></a>
 # **getToolboxPurchase**
-> GetToolboxPurchaseResponse getToolboxPurchase(purchaseId)
+> GetToolboxPurchaseResponse getToolboxPurchase(purchaseId).execute();
 
 A purchase: status, price, tax, refundable until.
 
@@ -685,7 +708,8 @@ public class Example {
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String purchaseId = "purchaseId_example"; // String | 
     try {
-      GetToolboxPurchaseResponse result = apiInstance.getToolboxPurchase(purchaseId);
+      GetToolboxPurchaseResponse result = apiInstance.getToolboxPurchase(purchaseId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#getToolboxPurchase");
@@ -730,7 +754,7 @@ Name | Type | Description  | Notes
 
 <a name="listToolboxAssets"></a>
 # **listToolboxAssets**
-> ListToolboxAssetsResponse listToolboxAssets()
+> ListToolboxAssetsResponse listToolboxAssets().q(q).kind(kind).price(price).sort(sort).minRating(minRating).cursor(cursor).limit(limit).execute();
 
 Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
 
@@ -754,8 +778,23 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
+    String q = "q_example"; // String | 
+    String kind = "package"; // String | 
+    String price = "free"; // String | 
+    String sort = "price"; // String | 
+    BigDecimal minRating = new BigDecimal(78); // BigDecimal | 
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListToolboxAssetsResponse result = apiInstance.listToolboxAssets();
+      ListToolboxAssetsResponse result = apiInstance.listToolboxAssets()
+            .q(q)
+            .kind(kind)
+            .price(price)
+            .sort(sort)
+            .minRating(minRating)
+            .cursor(cursor)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#listToolboxAssets");
@@ -769,7 +808,16 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional]
+ **kind** | **String**|  | [optional] [enum: package, image, model, script, sound, animation, plugin]
+ **price** | **String**|  | [optional] [enum: free, all, paid]
+ **sort** | **String**|  | [optional] [enum: price, new, top_rated, popular]
+ **minRating** | **BigDecimal**|  | [optional]
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -797,7 +845,7 @@ This endpoint does not need any parameter.
 
 <a name="listToolboxLibrary"></a>
 # **listToolboxLibrary**
-> ListToolboxLibraryResponse listToolboxLibrary()
+> ListToolboxLibraryResponse listToolboxLibrary().execute();
 
 Assets you may insert: licences you bought, your own, free ones you used.
 
@@ -822,7 +870,8 @@ public class Example {
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     try {
-      ListToolboxLibraryResponse result = apiInstance.listToolboxLibrary();
+      ListToolboxLibraryResponse result = apiInstance.listToolboxLibrary()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#listToolboxLibrary");
@@ -864,7 +913,7 @@ This endpoint does not need any parameter.
 
 <a name="listToolboxMine"></a>
 # **listToolboxMine**
-> ListToolboxMineResponse listToolboxMine()
+> ListToolboxMineResponse listToolboxMine().execute();
 
 Your published assets: review state, reviewer note, what each earned you.
 
@@ -889,7 +938,8 @@ public class Example {
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     try {
-      ListToolboxMineResponse result = apiInstance.listToolboxMine();
+      ListToolboxMineResponse result = apiInstance.listToolboxMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#listToolboxMine");
@@ -931,7 +981,7 @@ This endpoint does not need any parameter.
 
 <a name="listToolboxSales"></a>
 # **listToolboxSales**
-> ListToolboxSalesResponse listToolboxSales()
+> ListToolboxSalesResponse listToolboxSales().cursor(cursor).limit(limit).execute();
 
 Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
 
@@ -955,8 +1005,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListToolboxSalesResponse result = apiInstance.listToolboxSales();
+      ListToolboxSalesResponse result = apiInstance.listToolboxSales()
+            .cursor(cursor)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#listToolboxSales");
@@ -970,7 +1025,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -998,7 +1057,7 @@ This endpoint does not need any parameter.
 
 <a name="updateToolboxAsset"></a>
 # **updateToolboxAsset**
-> ToolboxAssetResponse updateToolboxAsset(assetId)
+> ToolboxAssetResponse updateToolboxAsset(assetId).updateToolboxAssetRequest(updateToolboxAssetRequest).execute();
 
 Edit name, description, tags, thumbnail or price.
 
@@ -1023,8 +1082,11 @@ public class Example {
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
+    UpdateToolboxAssetRequest updateToolboxAssetRequest = new UpdateToolboxAssetRequest(); // UpdateToolboxAssetRequest | 
     try {
-      ToolboxAssetResponse result = apiInstance.updateToolboxAsset(assetId);
+      ToolboxAssetResponse result = apiInstance.updateToolboxAsset(assetId)
+            .updateToolboxAssetRequest(updateToolboxAssetRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#updateToolboxAsset");
@@ -1042,6 +1104,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  |
+ **updateToolboxAssetRequest** | **UpdateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -1053,7 +1116,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1069,7 +1132,7 @@ Name | Type | Description  | Notes
 
 <a name="updateToolboxAssetRatingMine"></a>
 # **updateToolboxAssetRatingMine**
-> UpdateToolboxAssetRatingMineResponse updateToolboxAssetRatingMine(assetId)
+> UpdateToolboxAssetRatingMineResponse updateToolboxAssetRatingMine(assetId).updateToolboxAssetRatingMineRequest(updateToolboxAssetRatingMineRequest).execute();
 
 Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
 
@@ -1094,8 +1157,11 @@ public class Example {
 
     ToolboxApi apiInstance = new ToolboxApi(defaultClient);
     String assetId = "assetId_example"; // String | 
+    UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest = new UpdateToolboxAssetRatingMineRequest(); // UpdateToolboxAssetRatingMineRequest | 
     try {
-      UpdateToolboxAssetRatingMineResponse result = apiInstance.updateToolboxAssetRatingMine(assetId);
+      UpdateToolboxAssetRatingMineResponse result = apiInstance.updateToolboxAssetRatingMine(assetId)
+            .updateToolboxAssetRatingMineRequest(updateToolboxAssetRatingMineRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ToolboxApi#updateToolboxAssetRatingMine");
@@ -1113,6 +1179,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **String**|  |
+ **updateToolboxAssetRatingMineRequest** | **UpdateToolboxAssetRatingMineRequest**|  | [optional]
 
 ### Return type
 
@@ -1124,7 +1191,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

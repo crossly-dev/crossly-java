@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * What resolves today (the stored choice, the only wallet, the Crossly wallet), or null &#x3D; none.
  */
 @ApiModel(description = "What resolves today (the stored choice, the only wallet, the Crossly wallet), or null = none.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWalletDefaultsItemResolved {
   /**
    * Gets or Sets source
@@ -96,6 +96,10 @@ public class ListWalletDefaultsItemResolved {
   @SerializedName(SERIALIZED_NAME_LABEL)
   private String label;
 
+  public static final String SERIALIZED_NAME_ADDRESS = "address";
+  @SerializedName(SERIALIZED_NAME_ADDRESS)
+  private String address;
+
   /**
    * Gets or Sets family
    */
@@ -146,10 +150,6 @@ public class ListWalletDefaultsItemResolved {
   public static final String SERIALIZED_NAME_FAMILY = "family";
   @SerializedName(SERIALIZED_NAME_FAMILY)
   private FamilyEnum family;
-
-  public static final String SERIALIZED_NAME_ADDRESS = "address";
-  @SerializedName(SERIALIZED_NAME_ADDRESS)
-  private String address;
 
   public static final String SERIALIZED_NAME_WALLET_ID = "walletId";
   @SerializedName(SERIALIZED_NAME_WALLET_ID)
@@ -208,29 +208,6 @@ public class ListWalletDefaultsItemResolved {
   }
 
 
-  public ListWalletDefaultsItemResolved family(FamilyEnum family) {
-    
-    this.family = family;
-    return this;
-  }
-
-   /**
-   * Get family
-   * @return family
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public FamilyEnum getFamily() {
-    return family;
-  }
-
-
-  public void setFamily(FamilyEnum family) {
-    this.family = family;
-  }
-
-
   public ListWalletDefaultsItemResolved address(String address) {
     
     this.address = address;
@@ -251,6 +228,29 @@ public class ListWalletDefaultsItemResolved {
 
   public void setAddress(String address) {
     this.address = address;
+  }
+
+
+  public ListWalletDefaultsItemResolved family(FamilyEnum family) {
+    
+    this.family = family;
+    return this;
+  }
+
+   /**
+   * Get family
+   * @return family
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public FamilyEnum getFamily() {
+    return family;
+  }
+
+
+  public void setFamily(FamilyEnum family) {
+    this.family = family;
   }
 
 
@@ -311,8 +311,8 @@ public class ListWalletDefaultsItemResolved {
     ListWalletDefaultsItemResolved listWalletDefaultsItemResolved = (ListWalletDefaultsItemResolved) o;
     return Objects.equals(this.source, listWalletDefaultsItemResolved.source) &&
         Objects.equals(this.label, listWalletDefaultsItemResolved.label) &&
-        Objects.equals(this.family, listWalletDefaultsItemResolved.family) &&
         Objects.equals(this.address, listWalletDefaultsItemResolved.address) &&
+        Objects.equals(this.family, listWalletDefaultsItemResolved.family) &&
         Objects.equals(this.walletId, listWalletDefaultsItemResolved.walletId) &&
         Objects.equals(this.isCrosslyWallet, listWalletDefaultsItemResolved.isCrosslyWallet);
   }
@@ -323,7 +323,7 @@ public class ListWalletDefaultsItemResolved {
 
   @Override
   public int hashCode() {
-    return Objects.hash(source, label, family, address, walletId, isCrosslyWallet);
+    return Objects.hash(source, label, address, family, walletId, isCrosslyWallet);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -339,8 +339,8 @@ public class ListWalletDefaultsItemResolved {
     sb.append("class ListWalletDefaultsItemResolved {\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
-    sb.append("    family: ").append(toIndentedString(family)).append("\n");
     sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append("    family: ").append(toIndentedString(family)).append("\n");
     sb.append("    walletId: ").append(toIndentedString(walletId)).append("\n");
     sb.append("    isCrosslyWallet: ").append(toIndentedString(isCrosslyWallet)).append("\n");
     sb.append("}");

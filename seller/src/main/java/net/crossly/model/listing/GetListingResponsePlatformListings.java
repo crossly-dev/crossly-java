@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -38,7 +38,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetListingResponsePlatformListings
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetListingResponsePlatformListings {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -63,6 +63,18 @@ public class GetListingResponsePlatformListings {
   public static final String SERIALIZED_NAME_MARKETPLACE_ID = "marketplaceId";
   @SerializedName(SERIALIZED_NAME_MARKETPLACE_ID)
   private String marketplaceId;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private String currency;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
+  public static final String SERIALIZED_NAME_PLATFORM_CONNECTION_ID = "platformConnectionId";
+  @SerializedName(SERIALIZED_NAME_PLATFORM_CONNECTION_ID)
+  private String platformConnectionId;
 
   /**
    * Gets or Sets origin
@@ -136,10 +148,6 @@ public class GetListingResponsePlatformListings {
   public static final String SERIALIZED_NAME_INVENTORY_ITEM_ID = "inventoryItemId";
   @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
   private String inventoryItemId;
-
-  public static final String SERIALIZED_NAME_CURRENCY = "currency";
-  @SerializedName(SERIALIZED_NAME_CURRENCY)
-  private String currency;
 
   public static final String SERIALIZED_NAME_DELISTED_AT = "delistedAt";
   @SerializedName(SERIALIZED_NAME_DELISTED_AT)
@@ -291,10 +299,6 @@ public class GetListingResponsePlatformListings {
   public static final String SERIALIZED_NAME_BUNDLE_PROMO = "bundlePromo";
   @SerializedName(SERIALIZED_NAME_BUNDLE_PROMO)
   private GetInventoryResponsePlatformListingsBundlePromo bundlePromo;
-
-  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
-  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
-  private String storefrontId;
 
   public static final String SERIALIZED_NAME_HASHTAGS = "hashtags";
   @SerializedName(SERIALIZED_NAME_HASHTAGS)
@@ -724,6 +728,75 @@ public class GetListingResponsePlatformListings {
   }
 
 
+  public GetListingResponsePlatformListings currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * Get currency
+   * @return currency
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
+  public GetListingResponsePlatformListings storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
+  public GetListingResponsePlatformListings platformConnectionId(String platformConnectionId) {
+    
+    this.platformConnectionId = platformConnectionId;
+    return this;
+  }
+
+   /**
+   * Get platformConnectionId
+   * @return platformConnectionId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getPlatformConnectionId() {
+    return platformConnectionId;
+  }
+
+
+  public void setPlatformConnectionId(String platformConnectionId) {
+    this.platformConnectionId = platformConnectionId;
+  }
+
+
   public GetListingResponsePlatformListings origin(OriginEnum origin) {
     
     this.origin = origin;
@@ -836,29 +909,6 @@ public class GetListingResponsePlatformListings {
 
   public void setInventoryItemId(String inventoryItemId) {
     this.inventoryItemId = inventoryItemId;
-  }
-
-
-  public GetListingResponsePlatformListings currency(String currency) {
-    
-    this.currency = currency;
-    return this;
-  }
-
-   /**
-   * Get currency
-   * @return currency
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getCurrency() {
-    return currency;
-  }
-
-
-  public void setCurrency(String currency) {
-    this.currency = currency;
   }
 
 
@@ -1434,29 +1484,6 @@ public class GetListingResponsePlatformListings {
 
   public void setBundlePromo(GetInventoryResponsePlatformListingsBundlePromo bundlePromo) {
     this.bundlePromo = bundlePromo;
-  }
-
-
-  public GetListingResponsePlatformListings storefrontId(String storefrontId) {
-    
-    this.storefrontId = storefrontId;
-    return this;
-  }
-
-   /**
-   * Get storefrontId
-   * @return storefrontId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStorefrontId() {
-    return storefrontId;
-  }
-
-
-  public void setStorefrontId(String storefrontId) {
-    this.storefrontId = storefrontId;
   }
 
 
@@ -2887,12 +2914,14 @@ public class GetListingResponsePlatformListings {
         Objects.equals(this.accountSlot, getListingResponsePlatformListings.accountSlot) &&
         Objects.equals(this.status, getListingResponsePlatformListings.status) &&
         Objects.equals(this.marketplaceId, getListingResponsePlatformListings.marketplaceId) &&
+        Objects.equals(this.currency, getListingResponsePlatformListings.currency) &&
+        Objects.equals(this.storefrontId, getListingResponsePlatformListings.storefrontId) &&
+        Objects.equals(this.platformConnectionId, getListingResponsePlatformListings.platformConnectionId) &&
         Objects.equals(this.origin, getListingResponsePlatformListings.origin) &&
         Objects.equals(this.views, getListingResponsePlatformListings.views) &&
         Objects.equals(this.favorites, getListingResponsePlatformListings.favorites) &&
         Objects.equals(this.quantity, getListingResponsePlatformListings.quantity) &&
         Objects.equals(this.inventoryItemId, getListingResponsePlatformListings.inventoryItemId) &&
-        Objects.equals(this.currency, getListingResponsePlatformListings.currency) &&
         Objects.equals(this.delistedAt, getListingResponsePlatformListings.delistedAt) &&
         Objects.equals(this.soldAt, getListingResponsePlatformListings.soldAt) &&
         Objects.equals(this.listingId, getListingResponsePlatformListings.listingId) &&
@@ -2918,7 +2947,6 @@ public class GetListingResponsePlatformListings {
         Objects.equals(this.crosslyPriceUsdCents, getListingResponsePlatformListings.crosslyPriceUsdCents) &&
         Objects.equals(this.crosslyPriceFxAsOf, getListingResponsePlatformListings.crosslyPriceFxAsOf) &&
         Objects.equals(this.bundlePromo, getListingResponsePlatformListings.bundlePromo) &&
-        Objects.equals(this.storefrontId, getListingResponsePlatformListings.storefrontId) &&
         Objects.equals(this.hashtags, getListingResponsePlatformListings.hashtags) &&
         Objects.equals(this.isDraft, getListingResponsePlatformListings.isDraft) &&
         Objects.equals(this.scheduledPublishAt, getListingResponsePlatformListings.scheduledPublishAt) &&
@@ -2987,7 +3015,7 @@ public class GetListingResponsePlatformListings {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, userId, platform, accountSlot, status, marketplaceId, origin, views, favorites, quantity, inventoryItemId, currency, delistedAt, soldAt, listingId, platformListingId, platformListingUrl, stockLocation, listedAt, sharedAt, delistReason, lastCheckedAt, commentsCount, impressions, ctrBps, viewsSemantics, lastStatsSyncedAt, errorMessage, delistRequestedAt, delistRequestedReason, delistFailedAt, delistError, delistErrorCode, listedPrice, crosslyPriceUsdCents, crosslyPriceFxAsOf, bundlePromo, storefrontId, hashtags, isDraft, scheduledPublishAt, isDutchAuction, dutchStartCents, dutchFloorCents, dutchEndsAt, isPreOrder, expectedShipBy, preorderDepositPercentBps, boostedAt, imageCaption, durationDays, endsAt, bestOfferEnabled, bestOfferAutoAcceptCents, bestOfferAutoDeclineCents, aestheticTags, personalization, tryDays, tryFeeCents, subscribeDiscountBps, measurements, allowsLocalPickup, pickupRadiusMiles, pickupLat, pickupLng, refurbishedTier, refurbWarrantyMonths, refurbBatteryPct, charitySlug, charityPercentBps, crosslyReturnPolicyId, crosslyShippingPolicyId, crosslyPaymentPolicyId, retailPriceCents, restrictedCountries, auctionExtendSeconds, authenticationProviderSlug, authenticationRequired, hasVariants, charityId, minOrderQuantity, wholesaleUnitPriceCents, wholesaleMinQuantity, auctionReserveCents, isGtc, handlingTimeDays, itemLocation, itemLocationZip, itemLocationCountry, declaredShippingCost, returnPolicyText, lastDriftCheckedAt, web3OrderId, verificationFailed, detailsPending, publishedOverrides, delistState, unmatchedSale);
+    return Objects.hash(id, userId, platform, accountSlot, status, marketplaceId, currency, storefrontId, platformConnectionId, origin, views, favorites, quantity, inventoryItemId, delistedAt, soldAt, listingId, platformListingId, platformListingUrl, stockLocation, listedAt, sharedAt, delistReason, lastCheckedAt, commentsCount, impressions, ctrBps, viewsSemantics, lastStatsSyncedAt, errorMessage, delistRequestedAt, delistRequestedReason, delistFailedAt, delistError, delistErrorCode, listedPrice, crosslyPriceUsdCents, crosslyPriceFxAsOf, bundlePromo, hashtags, isDraft, scheduledPublishAt, isDutchAuction, dutchStartCents, dutchFloorCents, dutchEndsAt, isPreOrder, expectedShipBy, preorderDepositPercentBps, boostedAt, imageCaption, durationDays, endsAt, bestOfferEnabled, bestOfferAutoAcceptCents, bestOfferAutoDeclineCents, aestheticTags, personalization, tryDays, tryFeeCents, subscribeDiscountBps, measurements, allowsLocalPickup, pickupRadiusMiles, pickupLat, pickupLng, refurbishedTier, refurbWarrantyMonths, refurbBatteryPct, charitySlug, charityPercentBps, crosslyReturnPolicyId, crosslyShippingPolicyId, crosslyPaymentPolicyId, retailPriceCents, restrictedCountries, auctionExtendSeconds, authenticationProviderSlug, authenticationRequired, hasVariants, charityId, minOrderQuantity, wholesaleUnitPriceCents, wholesaleMinQuantity, auctionReserveCents, isGtc, handlingTimeDays, itemLocation, itemLocationZip, itemLocationCountry, declaredShippingCost, returnPolicyText, lastDriftCheckedAt, web3OrderId, verificationFailed, detailsPending, publishedOverrides, delistState, unmatchedSale);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -3007,12 +3035,14 @@ public class GetListingResponsePlatformListings {
     sb.append("    accountSlot: ").append(toIndentedString(accountSlot)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    marketplaceId: ").append(toIndentedString(marketplaceId)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    platformConnectionId: ").append(toIndentedString(platformConnectionId)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    views: ").append(toIndentedString(views)).append("\n");
     sb.append("    favorites: ").append(toIndentedString(favorites)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
-    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    delistedAt: ").append(toIndentedString(delistedAt)).append("\n");
     sb.append("    soldAt: ").append(toIndentedString(soldAt)).append("\n");
     sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
@@ -3038,7 +3068,6 @@ public class GetListingResponsePlatformListings {
     sb.append("    crosslyPriceUsdCents: ").append(toIndentedString(crosslyPriceUsdCents)).append("\n");
     sb.append("    crosslyPriceFxAsOf: ").append(toIndentedString(crosslyPriceFxAsOf)).append("\n");
     sb.append("    bundlePromo: ").append(toIndentedString(bundlePromo)).append("\n");
-    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    hashtags: ").append(toIndentedString(hashtags)).append("\n");
     sb.append("    isDraft: ").append(toIndentedString(isDraft)).append("\n");
     sb.append("    scheduledPublishAt: ").append(toIndentedString(scheduledPublishAt)).append("\n");

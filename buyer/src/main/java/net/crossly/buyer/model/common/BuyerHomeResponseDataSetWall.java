@@ -34,7 +34,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * Your most complete set, filling in (set-wall.ts), when a set wall stands here.
  */
 @ApiModel(description = "Your most complete set, filling in (set-wall.ts), when a set wall stands here.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class BuyerHomeResponseDataSetWall {
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)

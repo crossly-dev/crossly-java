@@ -27,8 +27,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.buyer.model.agent.CreateBuyerAgentSessionActRequest;
 import net.crossly.buyer.model.agent.CreateBuyerAgentSessionActResponse;
+import net.crossly.buyer.model.agent.CreateBuyerAgentSessionReactRequest;
 import net.crossly.buyer.model.agent.CreateBuyerAgentSessionResponse;
+import net.crossly.buyer.model.agent.CreateBuyerAgentSessionTurnRequest;
 import net.crossly.buyer.model.agent.CreateBuyerAgentSessionTurnResponse;
 import net.crossly.buyer.model.agent.DeleteBuyerAgentSessionResponse;
 import net.crossly.buyer.model.common.Error;
@@ -78,24 +81,7 @@ public class BuyerAgentApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createBuyerAgentSession
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerAgentSessionCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -150,82 +136,114 @@ public class BuyerAgentApi {
 
     }
 
-    /**
-     * Start a shopping agent conversation.
-     * 
-     * @return CreateBuyerAgentSessionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerAgentSessionResponse createBuyerAgentSession() throws ApiException {
-        ApiResponse<CreateBuyerAgentSessionResponse> localVarResp = createBuyerAgentSessionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start a shopping agent conversation.
-     * 
-     * @return ApiResponse&lt;CreateBuyerAgentSessionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerAgentSessionResponse> createBuyerAgentSessionWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateBuyerAgentSessionResponse> createBuyerAgentSessionWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createBuyerAgentSessionValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateBuyerAgentSessionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start a shopping agent conversation. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerAgentSessionAsync(final ApiCallback<CreateBuyerAgentSessionResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionAsync(final ApiCallback<CreateBuyerAgentSessionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createBuyerAgentSessionValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateBuyerAgentSessionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerAgentSessionRequest {
+
+        private APIcreateBuyerAgentSessionRequest() {
+        }
+
+        /**
+         * Build call for createBuyerAgentSession
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerAgentSessionCall(_callback);
+        }
+
+        /**
+         * Execute createBuyerAgentSession request
+         * @return CreateBuyerAgentSessionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerAgentSessionResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerAgentSessionResponse> localVarResp = createBuyerAgentSessionWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerAgentSession request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerAgentSessionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerAgentSessionResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerAgentSessionWithHttpInfo();
+        }
+
+        /**
+         * Execute createBuyerAgentSession request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerAgentSessionResponse> _callback) throws ApiException {
+            return createBuyerAgentSessionAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerAgentSessionAct
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Start a shopping agent conversation.
+     * 
+     * @return APIcreateBuyerAgentSessionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -238,7 +256,10 @@ public class BuyerAgentApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerAgentSessionActCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerAgentSessionRequest createBuyerAgentSession() {
+        return new APIcreateBuyerAgentSessionRequest();
+    }
+    private okhttp3.Call createBuyerAgentSessionActCall(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -253,7 +274,7 @@ public class BuyerAgentApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerAgentSessionActRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/agent/sessions/{id}/act"
@@ -274,7 +295,7 @@ public class BuyerAgentApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -286,98 +307,138 @@ public class BuyerAgentApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerAgentSessionActValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionActValidateBeforeCall(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBuyerAgentSessionAct(Async)");
         }
         
+        // verify the required parameter 'createBuyerAgentSessionActRequest' is set
+        if (createBuyerAgentSessionActRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerAgentSessionActRequest' when calling createBuyerAgentSessionAct(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBuyerAgentSessionActCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerAgentSessionActCall(id, createBuyerAgentSessionActRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
-     * 
-     * @param id  (required)
-     * @return CreateBuyerAgentSessionActResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerAgentSessionActResponse createBuyerAgentSessionAct(String id) throws ApiException {
-        ApiResponse<CreateBuyerAgentSessionActResponse> localVarResp = createBuyerAgentSessionActWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBuyerAgentSessionActResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerAgentSessionActResponse> createBuyerAgentSessionActWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createBuyerAgentSessionActValidateBeforeCall(id, null);
+    private ApiResponse<CreateBuyerAgentSessionActResponse> createBuyerAgentSessionActWithHttpInfo(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerAgentSessionActValidateBeforeCall(id, createBuyerAgentSessionActRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerAgentSessionActResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerAgentSessionActAsync(String id, final ApiCallback<CreateBuyerAgentSessionActResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionActAsync(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest, final ApiCallback<CreateBuyerAgentSessionActResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerAgentSessionActValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerAgentSessionActValidateBeforeCall(id, createBuyerAgentSessionActRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerAgentSessionActResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerAgentSessionActRequest {
+        private final String id;
+        private final CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest;
+
+        private APIcreateBuyerAgentSessionActRequest(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest) {
+            this.id = id;
+            this.createBuyerAgentSessionActRequest = createBuyerAgentSessionActRequest;
+        }
+
+        /**
+         * Build call for createBuyerAgentSessionAct
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerAgentSessionActCall(id, createBuyerAgentSessionActRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerAgentSessionAct request
+         * @return CreateBuyerAgentSessionActResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerAgentSessionActResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerAgentSessionActResponse> localVarResp = createBuyerAgentSessionActWithHttpInfo(id, createBuyerAgentSessionActRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerAgentSessionAct request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerAgentSessionActResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerAgentSessionActResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerAgentSessionActWithHttpInfo(id, createBuyerAgentSessionActRequest);
+        }
+
+        /**
+         * Execute createBuyerAgentSessionAct request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerAgentSessionActResponse> _callback) throws ApiException {
+            return createBuyerAgentSessionActAsync(id, createBuyerAgentSessionActRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerAgentSessionReact
+     * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBuyerAgentSessionActRequest  (required)
+     * @return APIcreateBuyerAgentSessionActRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -390,7 +451,10 @@ public class BuyerAgentApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerAgentSessionReactCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerAgentSessionActRequest createBuyerAgentSessionAct(String id, CreateBuyerAgentSessionActRequest createBuyerAgentSessionActRequest) {
+        return new APIcreateBuyerAgentSessionActRequest(id, createBuyerAgentSessionActRequest);
+    }
+    private okhttp3.Call createBuyerAgentSessionReactCall(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -405,7 +469,7 @@ public class BuyerAgentApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerAgentSessionReactRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/agent/sessions/{id}/react"
@@ -426,7 +490,7 @@ public class BuyerAgentApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -438,98 +502,138 @@ public class BuyerAgentApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerAgentSessionReactValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionReactValidateBeforeCall(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBuyerAgentSessionReact(Async)");
         }
         
+        // verify the required parameter 'createBuyerAgentSessionReactRequest' is set
+        if (createBuyerAgentSessionReactRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerAgentSessionReactRequest' when calling createBuyerAgentSessionReact(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBuyerAgentSessionReactCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerAgentSessionReactCall(id, createBuyerAgentSessionReactRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Like or dislike an option; the next search leans toward likes and drops dislikes.
-     * 
-     * @param id  (required)
-     * @return DeleteBuyerAgentSessionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteBuyerAgentSessionResponse createBuyerAgentSessionReact(String id) throws ApiException {
-        ApiResponse<DeleteBuyerAgentSessionResponse> localVarResp = createBuyerAgentSessionReactWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Like or dislike an option; the next search leans toward likes and drops dislikes.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteBuyerAgentSessionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteBuyerAgentSessionResponse> createBuyerAgentSessionReactWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createBuyerAgentSessionReactValidateBeforeCall(id, null);
+    private ApiResponse<DeleteBuyerAgentSessionResponse> createBuyerAgentSessionReactWithHttpInfo(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerAgentSessionReactValidateBeforeCall(id, createBuyerAgentSessionReactRequest, null);
         Type localVarReturnType = new TypeToken<DeleteBuyerAgentSessionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Like or dislike an option; the next search leans toward likes and drops dislikes. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerAgentSessionReactAsync(String id, final ApiCallback<DeleteBuyerAgentSessionResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionReactAsync(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest, final ApiCallback<DeleteBuyerAgentSessionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerAgentSessionReactValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerAgentSessionReactValidateBeforeCall(id, createBuyerAgentSessionReactRequest, _callback);
         Type localVarReturnType = new TypeToken<DeleteBuyerAgentSessionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerAgentSessionReactRequest {
+        private final String id;
+        private final CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest;
+
+        private APIcreateBuyerAgentSessionReactRequest(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest) {
+            this.id = id;
+            this.createBuyerAgentSessionReactRequest = createBuyerAgentSessionReactRequest;
+        }
+
+        /**
+         * Build call for createBuyerAgentSessionReact
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerAgentSessionReactCall(id, createBuyerAgentSessionReactRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerAgentSessionReact request
+         * @return DeleteBuyerAgentSessionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteBuyerAgentSessionResponse execute() throws ApiException {
+            ApiResponse<DeleteBuyerAgentSessionResponse> localVarResp = createBuyerAgentSessionReactWithHttpInfo(id, createBuyerAgentSessionReactRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerAgentSessionReact request with HTTP info returned
+         * @return ApiResponse&lt;DeleteBuyerAgentSessionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteBuyerAgentSessionResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerAgentSessionReactWithHttpInfo(id, createBuyerAgentSessionReactRequest);
+        }
+
+        /**
+         * Execute createBuyerAgentSessionReact request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteBuyerAgentSessionResponse> _callback) throws ApiException {
+            return createBuyerAgentSessionReactAsync(id, createBuyerAgentSessionReactRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerAgentSessionTurn
+     * Like or dislike an option; the next search leans toward likes and drops dislikes.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBuyerAgentSessionReactRequest  (required)
+     * @return APIcreateBuyerAgentSessionReactRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -542,7 +646,10 @@ public class BuyerAgentApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerAgentSessionTurnCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerAgentSessionReactRequest createBuyerAgentSessionReact(String id, CreateBuyerAgentSessionReactRequest createBuyerAgentSessionReactRequest) {
+        return new APIcreateBuyerAgentSessionReactRequest(id, createBuyerAgentSessionReactRequest);
+    }
+    private okhttp3.Call createBuyerAgentSessionTurnCall(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -557,7 +664,7 @@ public class BuyerAgentApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerAgentSessionTurnRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/agent/sessions/{id}/turns"
@@ -578,7 +685,7 @@ public class BuyerAgentApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -590,98 +697,138 @@ public class BuyerAgentApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerAgentSessionTurnValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionTurnValidateBeforeCall(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBuyerAgentSessionTurn(Async)");
         }
         
+        // verify the required parameter 'createBuyerAgentSessionTurnRequest' is set
+        if (createBuyerAgentSessionTurnRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerAgentSessionTurnRequest' when calling createBuyerAgentSessionTurn(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBuyerAgentSessionTurnCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerAgentSessionTurnCall(id, createBuyerAgentSessionTurnRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
-     * 
-     * @param id  (required)
-     * @return CreateBuyerAgentSessionTurnResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerAgentSessionTurnResponse createBuyerAgentSessionTurn(String id) throws ApiException {
-        ApiResponse<CreateBuyerAgentSessionTurnResponse> localVarResp = createBuyerAgentSessionTurnWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBuyerAgentSessionTurnResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerAgentSessionTurnResponse> createBuyerAgentSessionTurnWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createBuyerAgentSessionTurnValidateBeforeCall(id, null);
+    private ApiResponse<CreateBuyerAgentSessionTurnResponse> createBuyerAgentSessionTurnWithHttpInfo(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerAgentSessionTurnValidateBeforeCall(id, createBuyerAgentSessionTurnRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerAgentSessionTurnResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerAgentSessionTurnAsync(String id, final ApiCallback<CreateBuyerAgentSessionTurnResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerAgentSessionTurnAsync(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest, final ApiCallback<CreateBuyerAgentSessionTurnResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerAgentSessionTurnValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerAgentSessionTurnValidateBeforeCall(id, createBuyerAgentSessionTurnRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerAgentSessionTurnResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerAgentSessionTurnRequest {
+        private final String id;
+        private final CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest;
+
+        private APIcreateBuyerAgentSessionTurnRequest(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest) {
+            this.id = id;
+            this.createBuyerAgentSessionTurnRequest = createBuyerAgentSessionTurnRequest;
+        }
+
+        /**
+         * Build call for createBuyerAgentSessionTurn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerAgentSessionTurnCall(id, createBuyerAgentSessionTurnRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerAgentSessionTurn request
+         * @return CreateBuyerAgentSessionTurnResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerAgentSessionTurnResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerAgentSessionTurnResponse> localVarResp = createBuyerAgentSessionTurnWithHttpInfo(id, createBuyerAgentSessionTurnRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerAgentSessionTurn request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerAgentSessionTurnResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerAgentSessionTurnResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerAgentSessionTurnWithHttpInfo(id, createBuyerAgentSessionTurnRequest);
+        }
+
+        /**
+         * Execute createBuyerAgentSessionTurn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerAgentSessionTurnResponse> _callback) throws ApiException {
+            return createBuyerAgentSessionTurnAsync(id, createBuyerAgentSessionTurnRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteBuyerAgentSession
+     * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBuyerAgentSessionTurnRequest  (required)
+     * @return APIcreateBuyerAgentSessionTurnRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -694,7 +841,10 @@ public class BuyerAgentApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteBuyerAgentSessionCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurn(String id, CreateBuyerAgentSessionTurnRequest createBuyerAgentSessionTurnRequest) {
+        return new APIcreateBuyerAgentSessionTurnRequest(id, createBuyerAgentSessionTurnRequest);
+    }
+    private okhttp3.Call deleteBuyerAgentSessionCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -755,85 +905,117 @@ public class BuyerAgentApi {
 
     }
 
-    /**
-     * Delete a conversation.
-     * 
-     * @param id  (required)
-     * @return DeleteBuyerAgentSessionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteBuyerAgentSessionResponse deleteBuyerAgentSession(String id) throws ApiException {
-        ApiResponse<DeleteBuyerAgentSessionResponse> localVarResp = deleteBuyerAgentSessionWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a conversation.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteBuyerAgentSessionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteBuyerAgentSessionResponse> deleteBuyerAgentSessionWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteBuyerAgentSessionResponse> deleteBuyerAgentSessionWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteBuyerAgentSessionValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteBuyerAgentSessionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a conversation. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteBuyerAgentSessionAsync(String id, final ApiCallback<DeleteBuyerAgentSessionResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteBuyerAgentSessionAsync(String id, final ApiCallback<DeleteBuyerAgentSessionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteBuyerAgentSessionValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteBuyerAgentSessionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteBuyerAgentSessionRequest {
+        private final String id;
+
+        private APIdeleteBuyerAgentSessionRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteBuyerAgentSession
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteBuyerAgentSessionCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteBuyerAgentSession request
+         * @return DeleteBuyerAgentSessionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteBuyerAgentSessionResponse execute() throws ApiException {
+            ApiResponse<DeleteBuyerAgentSessionResponse> localVarResp = deleteBuyerAgentSessionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteBuyerAgentSession request with HTTP info returned
+         * @return ApiResponse&lt;DeleteBuyerAgentSessionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteBuyerAgentSessionResponse> executeWithHttpInfo() throws ApiException {
+            return deleteBuyerAgentSessionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteBuyerAgentSession request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteBuyerAgentSessionResponse> _callback) throws ApiException {
+            return deleteBuyerAgentSessionAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerAgentSession
+     * Delete a conversation.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteBuyerAgentSessionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -846,7 +1028,10 @@ public class BuyerAgentApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerAgentSessionCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteBuyerAgentSessionRequest deleteBuyerAgentSession(String id) {
+        return new APIdeleteBuyerAgentSessionRequest(id);
+    }
+    private okhttp3.Call getBuyerAgentSessionCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -907,84 +1092,117 @@ public class BuyerAgentApi {
 
     }
 
-    /**
-     * A conversation: its brief and turns, with each turn’s options re-read live.
-     * 
-     * @param id  (required)
-     * @return GetBuyerAgentSessionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerAgentSessionResponse getBuyerAgentSession(String id) throws ApiException {
-        ApiResponse<GetBuyerAgentSessionResponse> localVarResp = getBuyerAgentSessionWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A conversation: its brief and turns, with each turn’s options re-read live.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetBuyerAgentSessionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerAgentSessionResponse> getBuyerAgentSessionWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetBuyerAgentSessionResponse> getBuyerAgentSessionWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getBuyerAgentSessionValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetBuyerAgentSessionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A conversation: its brief and turns, with each turn’s options re-read live. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerAgentSessionAsync(String id, final ApiCallback<GetBuyerAgentSessionResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerAgentSessionAsync(String id, final ApiCallback<GetBuyerAgentSessionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerAgentSessionValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetBuyerAgentSessionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerAgentSessionRequest {
+        private final String id;
+
+        private APIgetBuyerAgentSessionRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getBuyerAgentSession
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerAgentSessionCall(id, _callback);
+        }
+
+        /**
+         * Execute getBuyerAgentSession request
+         * @return GetBuyerAgentSessionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerAgentSessionResponse execute() throws ApiException {
+            ApiResponse<GetBuyerAgentSessionResponse> localVarResp = getBuyerAgentSessionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerAgentSession request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerAgentSessionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerAgentSessionResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerAgentSessionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getBuyerAgentSession request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerAgentSessionResponse> _callback) throws ApiException {
+            return getBuyerAgentSessionAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerAgentSessions
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A conversation: its brief and turns, with each turn’s options re-read live.
+     * 
+     * @param id  (required)
+     * @return APIgetBuyerAgentSessionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -997,7 +1215,10 @@ public class BuyerAgentApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerAgentSessionsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerAgentSessionRequest getBuyerAgentSession(String id) {
+        return new APIgetBuyerAgentSessionRequest(id);
+    }
+    private okhttp3.Call listBuyerAgentSessionsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1052,57 +1273,114 @@ public class BuyerAgentApi {
 
     }
 
-    /**
-     * Your shopping agent conversations, newest first.
-     * 
-     * @return ListBuyerAgentSessionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerAgentSessionsResponse listBuyerAgentSessions() throws ApiException {
-        ApiResponse<ListBuyerAgentSessionsResponse> localVarResp = listBuyerAgentSessionsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your shopping agent conversations, newest first.
-     * 
-     * @return ApiResponse&lt;ListBuyerAgentSessionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerAgentSessionsResponse> listBuyerAgentSessionsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListBuyerAgentSessionsResponse> listBuyerAgentSessionsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listBuyerAgentSessionsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListBuyerAgentSessionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listBuyerAgentSessionsAsync(final ApiCallback<ListBuyerAgentSessionsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBuyerAgentSessionsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListBuyerAgentSessionsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBuyerAgentSessionsRequest {
+
+        private APIlistBuyerAgentSessionsRequest() {
+        }
+
+        /**
+         * Build call for listBuyerAgentSessions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerAgentSessionsCall(_callback);
+        }
+
+        /**
+         * Execute listBuyerAgentSessions request
+         * @return ListBuyerAgentSessionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerAgentSessionsResponse execute() throws ApiException {
+            ApiResponse<ListBuyerAgentSessionsResponse> localVarResp = listBuyerAgentSessionsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerAgentSessions request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerAgentSessionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerAgentSessionsResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerAgentSessionsWithHttpInfo();
+        }
+
+        /**
+         * Execute listBuyerAgentSessions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerAgentSessionsResponse> _callback) throws ApiException {
+            return listBuyerAgentSessionsAsync(_callback);
+        }
+    }
+
     /**
-     * Your shopping agent conversations, newest first. (asynchronously)
+     * Your shopping agent conversations, newest first.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistBuyerAgentSessionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1115,11 +1393,7 @@ public class BuyerAgentApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerAgentSessionsAsync(final ApiCallback<ListBuyerAgentSessionsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listBuyerAgentSessionsValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListBuyerAgentSessionsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistBuyerAgentSessionsRequest listBuyerAgentSessions() {
+        return new APIlistBuyerAgentSessionsRequest();
     }
 }

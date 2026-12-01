@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,15 +26,15 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.crossly.model.ai.GetAiStatusResponseCapabilities;
-import net.crossly.model.ai.GetAiStatusResponseCustomConfig;
-import net.crossly.model.ai.GetAiStatusResponseImage;
+import net.crossly.model.ai.CreateAiKeyResponseKeyCustomConfig;
+import net.crossly.model.ai.GetAiRoutingResponseImage;
+import net.crossly.model.ai.GetAiStatusResponseOneOfCapabilities;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetAiStatusResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAiStatusResponse {
   public static final String SERIALIZED_NAME_HAS_KEY = "hasKey";
   @SerializedName(SERIALIZED_NAME_HAS_KEY)
@@ -86,7 +86,7 @@ public class GetAiStatusResponse {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return null;
     }
 
     public static class Adapter extends TypeAdapter<ActiveProviderEnum> {
@@ -107,21 +107,29 @@ public class GetAiStatusResponse {
   @SerializedName(SERIALIZED_NAME_ACTIVE_PROVIDER)
   private ActiveProviderEnum activeProvider;
 
-  public static final String SERIALIZED_NAME_PROVIDERS = "providers";
-  @SerializedName(SERIALIZED_NAME_PROVIDERS)
-  private Map<String, Object> providers = new HashMap<String, Object>();
-
   public static final String SERIALIZED_NAME_CAPABILITIES = "capabilities";
   @SerializedName(SERIALIZED_NAME_CAPABILITIES)
-  private GetAiStatusResponseCapabilities capabilities;
+  private GetAiStatusResponseOneOfCapabilities capabilities;
+
+  public static final String SERIALIZED_NAME_ACTIONS = "actions";
+  @SerializedName(SERIALIZED_NAME_ACTIONS)
+  private Object actions = null;
+
+  public static final String SERIALIZED_NAME_LIMITED = "limited";
+  @SerializedName(SERIALIZED_NAME_LIMITED)
+  private Boolean limited;
+
+  public static final String SERIALIZED_NAME_PROVIDERS = "providers";
+  @SerializedName(SERIALIZED_NAME_PROVIDERS)
+  private Map<String, Object> providers = null;
 
   public static final String SERIALIZED_NAME_CUSTOM_CONFIG = "customConfig";
   @SerializedName(SERIALIZED_NAME_CUSTOM_CONFIG)
-  private GetAiStatusResponseCustomConfig customConfig;
+  private CreateAiKeyResponseKeyCustomConfig customConfig;
 
   public static final String SERIALIZED_NAME_IMAGE = "image";
   @SerializedName(SERIALIZED_NAME_IMAGE)
-  private GetAiStatusResponseImage image;
+  private GetAiRoutingResponseImage image;
 
   public GetAiStatusResponse() { 
   }
@@ -182,8 +190,8 @@ public class GetAiStatusResponse {
    * Get activeProvider
    * @return activeProvider
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
   public ActiveProviderEnum getActiveProvider() {
     return activeProvider;
@@ -195,35 +203,7 @@ public class GetAiStatusResponse {
   }
 
 
-  public GetAiStatusResponse providers(Map<String, Object> providers) {
-    
-    this.providers = providers;
-    return this;
-  }
-
-  public GetAiStatusResponse putProvidersItem(String key, Object providersItem) {
-    this.providers.put(key, providersItem);
-    return this;
-  }
-
-   /**
-   * Get providers
-   * @return providers
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Map<String, Object> getProviders() {
-    return providers;
-  }
-
-
-  public void setProviders(Map<String, Object> providers) {
-    this.providers = providers;
-  }
-
-
-  public GetAiStatusResponse capabilities(GetAiStatusResponseCapabilities capabilities) {
+  public GetAiStatusResponse capabilities(GetAiStatusResponseOneOfCapabilities capabilities) {
     
     this.capabilities = capabilities;
     return this;
@@ -236,17 +216,94 @@ public class GetAiStatusResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAiStatusResponseCapabilities getCapabilities() {
+  public GetAiStatusResponseOneOfCapabilities getCapabilities() {
     return capabilities;
   }
 
 
-  public void setCapabilities(GetAiStatusResponseCapabilities capabilities) {
+  public void setCapabilities(GetAiStatusResponseOneOfCapabilities capabilities) {
     this.capabilities = capabilities;
   }
 
 
-  public GetAiStatusResponse customConfig(GetAiStatusResponseCustomConfig customConfig) {
+  public GetAiStatusResponse actions(Object actions) {
+    
+    this.actions = actions;
+    return this;
+  }
+
+   /**
+   * Get actions
+   * @return actions
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(required = true, value = "")
+
+  public Object getActions() {
+    return actions;
+  }
+
+
+  public void setActions(Object actions) {
+    this.actions = actions;
+  }
+
+
+  public GetAiStatusResponse limited(Boolean limited) {
+    
+    this.limited = limited;
+    return this;
+  }
+
+   /**
+   * Get limited
+   * @return limited
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public Boolean getLimited() {
+    return limited;
+  }
+
+
+  public void setLimited(Boolean limited) {
+    this.limited = limited;
+  }
+
+
+  public GetAiStatusResponse providers(Map<String, Object> providers) {
+    
+    this.providers = providers;
+    return this;
+  }
+
+  public GetAiStatusResponse putProvidersItem(String key, Object providersItem) {
+    if (this.providers == null) {
+      this.providers = new HashMap<String, Object>();
+    }
+    this.providers.put(key, providersItem);
+    return this;
+  }
+
+   /**
+   * Get providers
+   * @return providers
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public Map<String, Object> getProviders() {
+    return providers;
+  }
+
+
+  public void setProviders(Map<String, Object> providers) {
+    this.providers = providers;
+  }
+
+
+  public GetAiStatusResponse customConfig(CreateAiKeyResponseKeyCustomConfig customConfig) {
     
     this.customConfig = customConfig;
     return this;
@@ -259,17 +316,17 @@ public class GetAiStatusResponse {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public GetAiStatusResponseCustomConfig getCustomConfig() {
+  public CreateAiKeyResponseKeyCustomConfig getCustomConfig() {
     return customConfig;
   }
 
 
-  public void setCustomConfig(GetAiStatusResponseCustomConfig customConfig) {
+  public void setCustomConfig(CreateAiKeyResponseKeyCustomConfig customConfig) {
     this.customConfig = customConfig;
   }
 
 
-  public GetAiStatusResponse image(GetAiStatusResponseImage image) {
+  public GetAiStatusResponse image(GetAiRoutingResponseImage image) {
     
     this.image = image;
     return this;
@@ -279,15 +336,15 @@ public class GetAiStatusResponse {
    * Get image
    * @return image
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
-  public GetAiStatusResponseImage getImage() {
+  public GetAiRoutingResponseImage getImage() {
     return image;
   }
 
 
-  public void setImage(GetAiStatusResponseImage image) {
+  public void setImage(GetAiRoutingResponseImage image) {
     this.image = image;
   }
 
@@ -304,8 +361,10 @@ public class GetAiStatusResponse {
     return Objects.equals(this.hasKey, getAiStatusResponse.hasKey) &&
         Objects.equals(this.aiEnabled, getAiStatusResponse.aiEnabled) &&
         Objects.equals(this.activeProvider, getAiStatusResponse.activeProvider) &&
-        Objects.equals(this.providers, getAiStatusResponse.providers) &&
         Objects.equals(this.capabilities, getAiStatusResponse.capabilities) &&
+        Objects.equals(this.actions, getAiStatusResponse.actions) &&
+        Objects.equals(this.limited, getAiStatusResponse.limited) &&
+        Objects.equals(this.providers, getAiStatusResponse.providers) &&
         Objects.equals(this.customConfig, getAiStatusResponse.customConfig) &&
         Objects.equals(this.image, getAiStatusResponse.image);
   }
@@ -316,7 +375,7 @@ public class GetAiStatusResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hasKey, aiEnabled, activeProvider, providers, capabilities, customConfig, image);
+    return Objects.hash(hasKey, aiEnabled, activeProvider, capabilities, actions, limited, providers, customConfig, image);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -333,8 +392,10 @@ public class GetAiStatusResponse {
     sb.append("    hasKey: ").append(toIndentedString(hasKey)).append("\n");
     sb.append("    aiEnabled: ").append(toIndentedString(aiEnabled)).append("\n");
     sb.append("    activeProvider: ").append(toIndentedString(activeProvider)).append("\n");
-    sb.append("    providers: ").append(toIndentedString(providers)).append("\n");
     sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
+    sb.append("    actions: ").append(toIndentedString(actions)).append("\n");
+    sb.append("    limited: ").append(toIndentedString(limited)).append("\n");
+    sb.append("    providers: ").append(toIndentedString(providers)).append("\n");
     sb.append("    customConfig: ").append(toIndentedString(customConfig)).append("\n");
     sb.append("    image: ").append(toIndentedString(image)).append("\n");
     sb.append("}");

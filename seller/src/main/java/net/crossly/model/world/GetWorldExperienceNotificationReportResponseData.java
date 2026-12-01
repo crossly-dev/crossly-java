@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,13 +26,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.world.GetWorldExperienceNotificationReportResponseDataByReason;
+import net.crossly.model.listing.CreateListingBulkAutomationResponseDataSkippedWhy;
 import net.crossly.model.world.GetWorldExperienceNotificationReportResponseDataByTemplate;
 
 /**
  * GetWorldExperienceNotificationReportResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorldExperienceNotificationReportResponseData {
   public static final String SERIALIZED_NAME_DAYS = "days";
   @SerializedName(SERIALIZED_NAME_DAYS)
@@ -48,7 +48,7 @@ public class GetWorldExperienceNotificationReportResponseData {
 
   public static final String SERIALIZED_NAME_BY_REASON = "byReason";
   @SerializedName(SERIALIZED_NAME_BY_REASON)
-  private List<GetWorldExperienceNotificationReportResponseDataByReason> byReason = new ArrayList<GetWorldExperienceNotificationReportResponseDataByReason>();
+  private List<CreateListingBulkAutomationResponseDataSkippedWhy> byReason = new ArrayList<CreateListingBulkAutomationResponseDataSkippedWhy>();
 
   public static final String SERIALIZED_NAME_BY_TEMPLATE = "byTemplate";
   @SerializedName(SERIALIZED_NAME_BY_TEMPLATE)
@@ -130,13 +130,13 @@ public class GetWorldExperienceNotificationReportResponseData {
   }
 
 
-  public GetWorldExperienceNotificationReportResponseData byReason(List<GetWorldExperienceNotificationReportResponseDataByReason> byReason) {
+  public GetWorldExperienceNotificationReportResponseData byReason(List<CreateListingBulkAutomationResponseDataSkippedWhy> byReason) {
     
     this.byReason = byReason;
     return this;
   }
 
-  public GetWorldExperienceNotificationReportResponseData addByReasonItem(GetWorldExperienceNotificationReportResponseDataByReason byReasonItem) {
+  public GetWorldExperienceNotificationReportResponseData addByReasonItem(CreateListingBulkAutomationResponseDataSkippedWhy byReasonItem) {
     this.byReason.add(byReasonItem);
     return this;
   }
@@ -148,12 +148,12 @@ public class GetWorldExperienceNotificationReportResponseData {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<GetWorldExperienceNotificationReportResponseDataByReason> getByReason() {
+  public List<CreateListingBulkAutomationResponseDataSkippedWhy> getByReason() {
     return byReason;
   }
 
 
-  public void setByReason(List<GetWorldExperienceNotificationReportResponseDataByReason> byReason) {
+  public void setByReason(List<CreateListingBulkAutomationResponseDataSkippedWhy> byReason) {
     this.byReason = byReason;
   }
 

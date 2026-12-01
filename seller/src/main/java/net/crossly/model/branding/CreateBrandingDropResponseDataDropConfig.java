@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * CreateBrandingDropResponseDataDropConfig
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateBrandingDropResponseDataDropConfig {
   public static final String SERIALIZED_NAME_WHAT = "what";
   @SerializedName(SERIALIZED_NAME_WHAT)
@@ -72,6 +72,10 @@ public class CreateBrandingDropResponseDataDropConfig {
   public static final String SERIALIZED_NAME_AFTER = "after";
   @SerializedName(SERIALIZED_NAME_AFTER)
   private Map<String, Object> after = new HashMap<String, Object>();
+
+  public static final String SERIALIZED_NAME_RELEASE = "release";
+  @SerializedName(SERIALIZED_NAME_RELEASE)
+  private Map<String, Object> release = new HashMap<String, Object>();
 
   public static final String SERIALIZED_NAME_WORLD = "world";
   @SerializedName(SERIALIZED_NAME_WORLD)
@@ -360,6 +364,34 @@ public class CreateBrandingDropResponseDataDropConfig {
   }
 
 
+  public CreateBrandingDropResponseDataDropConfig release(Map<String, Object> release) {
+    
+    this.release = release;
+    return this;
+  }
+
+  public CreateBrandingDropResponseDataDropConfig putReleaseItem(String key, Object releaseItem) {
+    this.release.put(key, releaseItem);
+    return this;
+  }
+
+   /**
+   * Drop everywhere: the other marketplaces it releases on (shared branding/drop-release.ts).
+   * @return release
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Drop everywhere: the other marketplaces it releases on (shared branding/drop-release.ts).")
+
+  public Map<String, Object> getRelease() {
+    return release;
+  }
+
+
+  public void setRelease(Map<String, Object> release) {
+    this.release = release;
+  }
+
+
   public CreateBrandingDropResponseDataDropConfig world(Map<String, Object> world) {
     
     this.world = world;
@@ -410,6 +442,7 @@ public class CreateBrandingDropResponseDataDropConfig {
         Objects.equals(this.promotion, createBrandingDropResponseDataDropConfig.promotion) &&
         Objects.equals(this.fulfilment, createBrandingDropResponseDataDropConfig.fulfilment) &&
         Objects.equals(this.after, createBrandingDropResponseDataDropConfig.after) &&
+        Objects.equals(this.release, createBrandingDropResponseDataDropConfig.release) &&
         Objects.equals(this.world, createBrandingDropResponseDataDropConfig.world);
   }
 
@@ -419,7 +452,7 @@ public class CreateBrandingDropResponseDataDropConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(what, where, format, access, limits, pricing, schedule, promotion, fulfilment, after, world);
+    return Objects.hash(what, where, format, access, limits, pricing, schedule, promotion, fulfilment, after, release, world);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -443,6 +476,7 @@ public class CreateBrandingDropResponseDataDropConfig {
     sb.append("    promotion: ").append(toIndentedString(promotion)).append("\n");
     sb.append("    fulfilment: ").append(toIndentedString(fulfilment)).append("\n");
     sb.append("    after: ").append(toIndentedString(after)).append("\n");
+    sb.append("    release: ").append(toIndentedString(release)).append("\n");
     sb.append("    world: ").append(toIndentedString(world)).append("\n");
     sb.append("}");
     return sb.toString();

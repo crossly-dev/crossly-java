@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * UpdateProductionPoResponsePo
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateProductionPoResponsePo {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -56,13 +56,13 @@ public class UpdateProductionPoResponsePo {
   @SerializedName(SERIALIZED_NAME_SUPPLIER_NAME)
   private String supplierName;
 
-  public static final String SERIALIZED_NAME_TRACKING_CODE = "trackingCode";
-  @SerializedName(SERIALIZED_NAME_TRACKING_CODE)
-  private String trackingCode;
-
   public static final String SERIALIZED_NAME_MERCHANT_ID = "merchantId";
   @SerializedName(SERIALIZED_NAME_MERCHANT_ID)
   private String merchantId;
+
+  public static final String SERIALIZED_NAME_TRACKING_CODE = "trackingCode";
+  @SerializedName(SERIALIZED_NAME_TRACKING_CODE)
+  private String trackingCode;
 
   public static final String SERIALIZED_NAME_CANDIDATE_ID = "candidateId";
   @SerializedName(SERIALIZED_NAME_CANDIDATE_ID)
@@ -265,29 +265,6 @@ public class UpdateProductionPoResponsePo {
   }
 
 
-  public UpdateProductionPoResponsePo trackingCode(String trackingCode) {
-    
-    this.trackingCode = trackingCode;
-    return this;
-  }
-
-   /**
-   * Get trackingCode
-   * @return trackingCode
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getTrackingCode() {
-    return trackingCode;
-  }
-
-
-  public void setTrackingCode(String trackingCode) {
-    this.trackingCode = trackingCode;
-  }
-
-
   public UpdateProductionPoResponsePo merchantId(String merchantId) {
     
     this.merchantId = merchantId;
@@ -308,6 +285,29 @@ public class UpdateProductionPoResponsePo {
 
   public void setMerchantId(String merchantId) {
     this.merchantId = merchantId;
+  }
+
+
+  public UpdateProductionPoResponsePo trackingCode(String trackingCode) {
+    
+    this.trackingCode = trackingCode;
+    return this;
+  }
+
+   /**
+   * Get trackingCode
+   * @return trackingCode
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getTrackingCode() {
+    return trackingCode;
+  }
+
+
+  public void setTrackingCode(String trackingCode) {
+    this.trackingCode = trackingCode;
   }
 
 
@@ -671,8 +671,8 @@ public class UpdateProductionPoResponsePo {
         Objects.equals(this.status, updateProductionPoResponsePo.status) &&
         Objects.equals(this.notes, updateProductionPoResponsePo.notes) &&
         Objects.equals(this.supplierName, updateProductionPoResponsePo.supplierName) &&
-        Objects.equals(this.trackingCode, updateProductionPoResponsePo.trackingCode) &&
         Objects.equals(this.merchantId, updateProductionPoResponsePo.merchantId) &&
+        Objects.equals(this.trackingCode, updateProductionPoResponsePo.trackingCode) &&
         Objects.equals(this.candidateId, updateProductionPoResponsePo.candidateId) &&
         Objects.equals(this.supplierContact, updateProductionPoResponsePo.supplierContact) &&
         Objects.equals(this.freightMode, updateProductionPoResponsePo.freightMode) &&
@@ -696,7 +696,7 @@ public class UpdateProductionPoResponsePo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, status, notes, supplierName, trackingCode, merchantId, candidateId, supplierContact, freightMode, estimateLandedCents, actualUnitFobCents, actualToolingCents, actualSamplesCents, actualFreightCents, actualDutyCents, actualQcCents, actualThreeplCents, actualLandedCents, sampleRounds, qcStatus, qcNotes);
+    return Objects.hash(id, createdAt, updatedAt, status, notes, supplierName, merchantId, trackingCode, candidateId, supplierContact, freightMode, estimateLandedCents, actualUnitFobCents, actualToolingCents, actualSamplesCents, actualFreightCents, actualDutyCents, actualQcCents, actualThreeplCents, actualLandedCents, sampleRounds, qcStatus, qcNotes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -716,8 +716,8 @@ public class UpdateProductionPoResponsePo {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
     sb.append("    supplierName: ").append(toIndentedString(supplierName)).append("\n");
-    sb.append("    trackingCode: ").append(toIndentedString(trackingCode)).append("\n");
     sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
+    sb.append("    trackingCode: ").append(toIndentedString(trackingCode)).append("\n");
     sb.append("    candidateId: ").append(toIndentedString(candidateId)).append("\n");
     sb.append("    supplierContact: ").append(toIndentedString(supplierContact)).append("\n");
     sb.append("    freightMode: ").append(toIndentedString(freightMode)).append("\n");

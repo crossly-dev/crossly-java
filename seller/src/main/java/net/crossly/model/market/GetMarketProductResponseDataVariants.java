@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetMarketProductResponseDataVariants
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetMarketProductResponseDataVariants {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -44,13 +44,13 @@ public class GetMarketProductResponseDataVariants {
   @SerializedName(SERIALIZED_NAME_SORT_KEY)
   private BigDecimal sortKey;
 
-  public static final String SERIALIZED_NAME_SKU_ID = "skuId";
-  @SerializedName(SERIALIZED_NAME_SKU_ID)
-  private String skuId;
-
   public static final String SERIALIZED_NAME_EXTERNAL_ID = "externalId";
   @SerializedName(SERIALIZED_NAME_EXTERNAL_ID)
   private String externalId;
+
+  public static final String SERIALIZED_NAME_SKU_ID = "skuId";
+  @SerializedName(SERIALIZED_NAME_SKU_ID)
+  private String skuId;
 
   public static final String SERIALIZED_NAME_EXTERNAL_SOURCE = "externalSource";
   @SerializedName(SERIALIZED_NAME_EXTERNAL_SOURCE)
@@ -152,29 +152,6 @@ public class GetMarketProductResponseDataVariants {
   }
 
 
-  public GetMarketProductResponseDataVariants skuId(String skuId) {
-    
-    this.skuId = skuId;
-    return this;
-  }
-
-   /**
-   * Get skuId
-   * @return skuId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getSkuId() {
-    return skuId;
-  }
-
-
-  public void setSkuId(String skuId) {
-    this.skuId = skuId;
-  }
-
-
   public GetMarketProductResponseDataVariants externalId(String externalId) {
     
     this.externalId = externalId;
@@ -195,6 +172,29 @@ public class GetMarketProductResponseDataVariants {
 
   public void setExternalId(String externalId) {
     this.externalId = externalId;
+  }
+
+
+  public GetMarketProductResponseDataVariants skuId(String skuId) {
+    
+    this.skuId = skuId;
+    return this;
+  }
+
+   /**
+   * Get skuId
+   * @return skuId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSkuId() {
+    return skuId;
+  }
+
+
+  public void setSkuId(String skuId) {
+    this.skuId = skuId;
   }
 
 
@@ -371,8 +371,8 @@ public class GetMarketProductResponseDataVariants {
     return Objects.equals(this.id, getMarketProductResponseDataVariants.id) &&
         Objects.equals(this.label, getMarketProductResponseDataVariants.label) &&
         Objects.equals(this.sortKey, getMarketProductResponseDataVariants.sortKey) &&
-        Objects.equals(this.skuId, getMarketProductResponseDataVariants.skuId) &&
         Objects.equals(this.externalId, getMarketProductResponseDataVariants.externalId) &&
+        Objects.equals(this.skuId, getMarketProductResponseDataVariants.skuId) &&
         Objects.equals(this.externalSource, getMarketProductResponseDataVariants.externalSource) &&
         Objects.equals(this.externalSyncedAt, getMarketProductResponseDataVariants.externalSyncedAt) &&
         Objects.equals(this.lastSaleCents, getMarketProductResponseDataVariants.lastSaleCents) &&
@@ -388,7 +388,7 @@ public class GetMarketProductResponseDataVariants {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, label, sortKey, skuId, externalId, externalSource, externalSyncedAt, lastSaleCents, tradesCount, lastSaleAt, bestBidCents, bestAskCents);
+    return Objects.hash(id, label, sortKey, externalId, skuId, externalSource, externalSyncedAt, lastSaleCents, tradesCount, lastSaleAt, bestBidCents, bestAskCents);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -405,8 +405,8 @@ public class GetMarketProductResponseDataVariants {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
     sb.append("    sortKey: ").append(toIndentedString(sortKey)).append("\n");
-    sb.append("    skuId: ").append(toIndentedString(skuId)).append("\n");
     sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
+    sb.append("    skuId: ").append(toIndentedString(skuId)).append("\n");
     sb.append("    externalSource: ").append(toIndentedString(externalSource)).append("\n");
     sb.append("    externalSyncedAt: ").append(toIndentedString(externalSyncedAt)).append("\n");
     sb.append("    lastSaleCents: ").append(toIndentedString(lastSaleCents)).append("\n");

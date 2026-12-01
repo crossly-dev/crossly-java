@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,12 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import net.crossly.model.common.IdName;
 import net.crossly.model.world.ListWorldDecorStreetsItemDecor;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListWorldDecorStreetsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWorldDecorStreetsItem {
   public static final String SERIALIZED_NAME_STREET = "street";
   @SerializedName(SERIALIZED_NAME_STREET)
@@ -49,6 +51,14 @@ public class ListWorldDecorStreetsItem {
   public static final String SERIALIZED_NAME_DECOR = "decor";
   @SerializedName(SERIALIZED_NAME_DECOR)
   private ListWorldDecorStreetsItemDecor decor;
+
+  public static final String SERIALIZED_NAME_STORE_ID = "storeId";
+  @SerializedName(SERIALIZED_NAME_STORE_ID)
+  private String storeId;
+
+  public static final String SERIALIZED_NAME_STORE = "store";
+  @SerializedName(SERIALIZED_NAME_STORE)
+  private IdName store;
 
   public ListWorldDecorStreetsItem() { 
   }
@@ -168,6 +178,52 @@ public class ListWorldDecorStreetsItem {
   }
 
 
+  public ListWorldDecorStreetsItem storeId(String storeId) {
+    
+    this.storeId = storeId;
+    return this;
+  }
+
+   /**
+   * The store the street belongs to (s5-65; null: a platform street, or not stamped yet &#x3D; the default store).
+   * @return storeId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store).")
+
+  public String getStoreId() {
+    return storeId;
+  }
+
+
+  public void setStoreId(String storeId) {
+    this.storeId = storeId;
+  }
+
+
+  public ListWorldDecorStreetsItem store(IdName store) {
+    
+    this.store = store;
+    return this;
+  }
+
+   /**
+   * Get store
+   * @return store
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public IdName getStore() {
+    return store;
+  }
+
+
+  public void setStore(IdName store) {
+    this.store = store;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -181,12 +237,25 @@ public class ListWorldDecorStreetsItem {
         Objects.equals(this.name, listWorldDecorStreetsItem.name) &&
         Objects.equals(this.platform, listWorldDecorStreetsItem.platform) &&
         Objects.equals(this.canEdit, listWorldDecorStreetsItem.canEdit) &&
-        Objects.equals(this.decor, listWorldDecorStreetsItem.decor);
+        Objects.equals(this.decor, listWorldDecorStreetsItem.decor) &&
+        Objects.equals(this.storeId, listWorldDecorStreetsItem.storeId) &&
+        Objects.equals(this.store, listWorldDecorStreetsItem.store);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(street, name, platform, canEdit, decor);
+    return Objects.hash(street, name, platform, canEdit, decor, storeId, store);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -198,6 +267,8 @@ public class ListWorldDecorStreetsItem {
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    canEdit: ").append(toIndentedString(canEdit)).append("\n");
     sb.append("    decor: ").append(toIndentedString(decor)).append("\n");
+    sb.append("    storeId: ").append(toIndentedString(storeId)).append("\n");
+    sb.append("    store: ").append(toIndentedString(store)).append("\n");
     sb.append("}");
     return sb.toString();
   }

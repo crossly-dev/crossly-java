@@ -27,22 +27,22 @@ import java.io.IOException;
 /**
  * CreateBuyerLockonConfirmResponseIdentifier
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerLockonConfirmResponseIdentifier {
   /**
    * Gets or Sets ns
    */
   @JsonAdapter(NsEnum.Adapter.class)
   public enum NsEnum {
+    DISCOGS("discogs"),
+    
+    TCGPLAYER("tcgplayer"),
+    
     GTIN("gtin"),
     
     STYLE_CODE("style_code"),
     
     LEGO_SET("lego_set"),
-    
-    TCGPLAYER("tcgplayer"),
-    
-    DISCOGS("discogs"),
     
     ASIN("asin");
 

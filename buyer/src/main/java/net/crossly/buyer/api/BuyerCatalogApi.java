@@ -27,11 +27,18 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.buyer.model.common.CreateBuyerIdentifyRequest;
 import net.crossly.buyer.model.common.CreateBuyerIdentifyResponse;
+import net.crossly.buyer.model.lockon.CreateBuyerLockonConfirmRequest;
 import net.crossly.buyer.model.lockon.CreateBuyerLockonConfirmResponse;
+import net.crossly.buyer.model.lockon.CreateBuyerLockonObserveRequest;
+import net.crossly.buyer.model.lockon.CreateBuyerLockonRequest;
 import net.crossly.buyer.model.lockon.CreateBuyerLockonResponse;
+import net.crossly.buyer.model.scan.CreateBuyerScanRequest;
 import net.crossly.buyer.model.scan.CreateBuyerScanResponse;
 import net.crossly.buyer.model.scan.CreateBuyerScanSessionEndResponse;
+import net.crossly.buyer.model.scan.CreateBuyerScanSessionRequest;
 import net.crossly.buyer.model.scan.CreateBuyerScanSessionResponse;
 import net.crossly.buyer.model.common.Error;
 import net.crossly.buyer.model.common.GetBuyerAnywhereResponse;
@@ -92,24 +99,7 @@ public class BuyerCatalogApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createBuyerIdentify
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerIdentifyCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerIdentifyCall(CreateBuyerIdentifyRequest createBuyerIdentifyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -124,7 +114,7 @@ public class BuyerCatalogApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerIdentifyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/identify";
@@ -144,7 +134,7 @@ public class BuyerCatalogApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -156,89 +146,130 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerIdentifyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerIdentifyValidateBeforeCall(CreateBuyerIdentifyRequest createBuyerIdentifyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createBuyerIdentifyRequest' is set
+        if (createBuyerIdentifyRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerIdentifyRequest' when calling createBuyerIdentify(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createBuyerIdentifyCall(_callback);
+        okhttp3.Call localVarCall = createBuyerIdentifyCall(createBuyerIdentifyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Identify a held object and return a HUD-ready answer.
-     * The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). &#x60;hud&#x60; is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
-     * @return CreateBuyerIdentifyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerIdentifyResponse createBuyerIdentify() throws ApiException {
-        ApiResponse<CreateBuyerIdentifyResponse> localVarResp = createBuyerIdentifyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Identify a held object and return a HUD-ready answer.
-     * The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). &#x60;hud&#x60; is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
-     * @return ApiResponse&lt;CreateBuyerIdentifyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerIdentifyResponse> createBuyerIdentifyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBuyerIdentifyValidateBeforeCall(null);
+    private ApiResponse<CreateBuyerIdentifyResponse> createBuyerIdentifyWithHttpInfo(CreateBuyerIdentifyRequest createBuyerIdentifyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerIdentifyValidateBeforeCall(createBuyerIdentifyRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerIdentifyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Identify a held object and return a HUD-ready answer. (asynchronously)
-     * The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). &#x60;hud&#x60; is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerIdentifyAsync(final ApiCallback<CreateBuyerIdentifyResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerIdentifyAsync(CreateBuyerIdentifyRequest createBuyerIdentifyRequest, final ApiCallback<CreateBuyerIdentifyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerIdentifyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createBuyerIdentifyValidateBeforeCall(createBuyerIdentifyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerIdentifyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerIdentifyRequest {
+        private final CreateBuyerIdentifyRequest createBuyerIdentifyRequest;
+
+        private APIcreateBuyerIdentifyRequest(CreateBuyerIdentifyRequest createBuyerIdentifyRequest) {
+            this.createBuyerIdentifyRequest = createBuyerIdentifyRequest;
+        }
+
+        /**
+         * Build call for createBuyerIdentify
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerIdentifyCall(createBuyerIdentifyRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerIdentify request
+         * @return CreateBuyerIdentifyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerIdentifyResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerIdentifyResponse> localVarResp = createBuyerIdentifyWithHttpInfo(createBuyerIdentifyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerIdentify request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerIdentifyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerIdentifyResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerIdentifyWithHttpInfo(createBuyerIdentifyRequest);
+        }
+
+        /**
+         * Execute createBuyerIdentify request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerIdentifyResponse> _callback) throws ApiException {
+            return createBuyerIdentifyAsync(createBuyerIdentifyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerLockon
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Identify a held object and return a HUD-ready answer.
+     * The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). &#x60;hud&#x60; is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
+     * @param createBuyerIdentifyRequest  (required)
+     * @return APIcreateBuyerIdentifyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -251,7 +282,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerLockonCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerIdentifyRequest createBuyerIdentify(CreateBuyerIdentifyRequest createBuyerIdentifyRequest) {
+        return new APIcreateBuyerIdentifyRequest(createBuyerIdentifyRequest);
+    }
+    private okhttp3.Call createBuyerLockonCall(CreateBuyerLockonRequest createBuyerLockonRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -266,7 +300,7 @@ public class BuyerCatalogApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerLockonRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/lockons";
@@ -286,7 +320,7 @@ public class BuyerCatalogApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -298,90 +332,130 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerLockonValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerLockonValidateBeforeCall(CreateBuyerLockonRequest createBuyerLockonRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createBuyerLockonRequest' is set
+        if (createBuyerLockonRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerLockonRequest' when calling createBuyerLockon(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createBuyerLockonCall(_callback);
+        okhttp3.Call localVarCall = createBuyerLockonCall(createBuyerLockonRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Lock on to an object the buyer is holding.
-     * Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
-     * @return CreateBuyerLockonResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerLockonResponse createBuyerLockon() throws ApiException {
-        ApiResponse<CreateBuyerLockonResponse> localVarResp = createBuyerLockonWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Lock on to an object the buyer is holding.
-     * Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
-     * @return ApiResponse&lt;CreateBuyerLockonResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerLockonResponse> createBuyerLockonWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBuyerLockonValidateBeforeCall(null);
+    private ApiResponse<CreateBuyerLockonResponse> createBuyerLockonWithHttpInfo(CreateBuyerLockonRequest createBuyerLockonRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerLockonValidateBeforeCall(createBuyerLockonRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerLockonResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Lock on to an object the buyer is holding. (asynchronously)
-     * Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerLockonAsync(final ApiCallback<CreateBuyerLockonResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerLockonAsync(CreateBuyerLockonRequest createBuyerLockonRequest, final ApiCallback<CreateBuyerLockonResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerLockonValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createBuyerLockonValidateBeforeCall(createBuyerLockonRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerLockonResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerLockonRequest {
+        private final CreateBuyerLockonRequest createBuyerLockonRequest;
+
+        private APIcreateBuyerLockonRequest(CreateBuyerLockonRequest createBuyerLockonRequest) {
+            this.createBuyerLockonRequest = createBuyerLockonRequest;
+        }
+
+        /**
+         * Build call for createBuyerLockon
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerLockonCall(createBuyerLockonRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerLockon request
+         * @return CreateBuyerLockonResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerLockonResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerLockonResponse> localVarResp = createBuyerLockonWithHttpInfo(createBuyerLockonRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerLockon request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerLockonResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerLockonResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerLockonWithHttpInfo(createBuyerLockonRequest);
+        }
+
+        /**
+         * Execute createBuyerLockon request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerLockonResponse> _callback) throws ApiException {
+            return createBuyerLockonAsync(createBuyerLockonRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerLockonConfirm
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Lock on to an object the buyer is holding.
+     * Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
+     * @param createBuyerLockonRequest  (required)
+     * @return APIcreateBuyerLockonRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -394,7 +468,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerLockonConfirmCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerLockonRequest createBuyerLockon(CreateBuyerLockonRequest createBuyerLockonRequest) {
+        return new APIcreateBuyerLockonRequest(createBuyerLockonRequest);
+    }
+    private okhttp3.Call createBuyerLockonConfirmCall(UUID id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -409,7 +486,7 @@ public class BuyerCatalogApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerLockonConfirmRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/lockons/{id}/confirm"
@@ -430,7 +507,7 @@ public class BuyerCatalogApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -442,98 +519,138 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerLockonConfirmValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerLockonConfirmValidateBeforeCall(UUID id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBuyerLockonConfirm(Async)");
         }
         
+        // verify the required parameter 'createBuyerLockonConfirmRequest' is set
+        if (createBuyerLockonConfirmRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerLockonConfirmRequest' when calling createBuyerLockonConfirm(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBuyerLockonConfirmCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerLockonConfirmCall(id, createBuyerLockonConfirmRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The buyer picked one of the candidates.
-     * Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
-     * @param id  (required)
-     * @return CreateBuyerLockonConfirmResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerLockonConfirmResponse createBuyerLockonConfirm(UUID id) throws ApiException {
-        ApiResponse<CreateBuyerLockonConfirmResponse> localVarResp = createBuyerLockonConfirmWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The buyer picked one of the candidates.
-     * Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBuyerLockonConfirmResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerLockonConfirmResponse> createBuyerLockonConfirmWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBuyerLockonConfirmValidateBeforeCall(id, null);
+    private ApiResponse<CreateBuyerLockonConfirmResponse> createBuyerLockonConfirmWithHttpInfo(UUID id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerLockonConfirmValidateBeforeCall(id, createBuyerLockonConfirmRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerLockonConfirmResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The buyer picked one of the candidates. (asynchronously)
-     * Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerLockonConfirmAsync(UUID id, final ApiCallback<CreateBuyerLockonConfirmResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerLockonConfirmAsync(UUID id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest, final ApiCallback<CreateBuyerLockonConfirmResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerLockonConfirmValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerLockonConfirmValidateBeforeCall(id, createBuyerLockonConfirmRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerLockonConfirmResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerLockonConfirmRequest {
+        private final UUID id;
+        private final CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest;
+
+        private APIcreateBuyerLockonConfirmRequest(UUID id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest) {
+            this.id = id;
+            this.createBuyerLockonConfirmRequest = createBuyerLockonConfirmRequest;
+        }
+
+        /**
+         * Build call for createBuyerLockonConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerLockonConfirmCall(id, createBuyerLockonConfirmRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerLockonConfirm request
+         * @return CreateBuyerLockonConfirmResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerLockonConfirmResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerLockonConfirmResponse> localVarResp = createBuyerLockonConfirmWithHttpInfo(id, createBuyerLockonConfirmRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerLockonConfirm request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerLockonConfirmResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerLockonConfirmResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerLockonConfirmWithHttpInfo(id, createBuyerLockonConfirmRequest);
+        }
+
+        /**
+         * Execute createBuyerLockonConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerLockonConfirmResponse> _callback) throws ApiException {
+            return createBuyerLockonConfirmAsync(id, createBuyerLockonConfirmRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerLockonObserve
+     * The buyer picked one of the candidates.
+     * Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBuyerLockonConfirmRequest  (required)
+     * @return APIcreateBuyerLockonConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -546,7 +663,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerLockonObserveCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerLockonConfirmRequest createBuyerLockonConfirm(UUID id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest) {
+        return new APIcreateBuyerLockonConfirmRequest(id, createBuyerLockonConfirmRequest);
+    }
+    private okhttp3.Call createBuyerLockonObserveCall(UUID id, CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -561,7 +681,7 @@ public class BuyerCatalogApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerLockonObserveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/lockons/{id}/observe"
@@ -582,7 +702,7 @@ public class BuyerCatalogApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -594,7 +714,7 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerLockonObserveValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerLockonObserveValidateBeforeCall(UUID id, CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -602,89 +722,133 @@ public class BuyerCatalogApi {
         }
         
 
-        okhttp3.Call localVarCall = createBuyerLockonObserveCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerLockonObserveCall(id, createBuyerLockonObserveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add what this frame revealed, and get the current best answer.
-     * Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed &gt; barcode &gt; ocr &gt; visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, &#x60;candidates&#x60; comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
-     * @param id  (required)
-     * @return CreateBuyerLockonConfirmResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerLockonConfirmResponse createBuyerLockonObserve(UUID id) throws ApiException {
-        ApiResponse<CreateBuyerLockonConfirmResponse> localVarResp = createBuyerLockonObserveWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add what this frame revealed, and get the current best answer.
-     * Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed &gt; barcode &gt; ocr &gt; visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, &#x60;candidates&#x60; comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBuyerLockonConfirmResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerLockonConfirmResponse> createBuyerLockonObserveWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBuyerLockonObserveValidateBeforeCall(id, null);
+    private ApiResponse<CreateBuyerLockonConfirmResponse> createBuyerLockonObserveWithHttpInfo(UUID id, CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerLockonObserveValidateBeforeCall(id, createBuyerLockonObserveRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerLockonConfirmResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add what this frame revealed, and get the current best answer. (asynchronously)
-     * Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed &gt; barcode &gt; ocr &gt; visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, &#x60;candidates&#x60; comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerLockonObserveAsync(UUID id, final ApiCallback<CreateBuyerLockonConfirmResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerLockonObserveAsync(UUID id, CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest, final ApiCallback<CreateBuyerLockonConfirmResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerLockonObserveValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBuyerLockonObserveValidateBeforeCall(id, createBuyerLockonObserveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerLockonConfirmResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerLockonObserveRequest {
+        private final UUID id;
+        private CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest;
+
+        private APIcreateBuyerLockonObserveRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createBuyerLockonObserveRequest
+         * @param createBuyerLockonObserveRequest  (optional)
+         * @return APIcreateBuyerLockonObserveRequest
+         */
+        public APIcreateBuyerLockonObserveRequest createBuyerLockonObserveRequest(CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest) {
+            this.createBuyerLockonObserveRequest = createBuyerLockonObserveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createBuyerLockonObserve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerLockonObserveCall(id, createBuyerLockonObserveRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerLockonObserve request
+         * @return CreateBuyerLockonConfirmResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerLockonConfirmResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerLockonConfirmResponse> localVarResp = createBuyerLockonObserveWithHttpInfo(id, createBuyerLockonObserveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerLockonObserve request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerLockonConfirmResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerLockonConfirmResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerLockonObserveWithHttpInfo(id, createBuyerLockonObserveRequest);
+        }
+
+        /**
+         * Execute createBuyerLockonObserve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerLockonConfirmResponse> _callback) throws ApiException {
+            return createBuyerLockonObserveAsync(id, createBuyerLockonObserveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerScan
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Add what this frame revealed, and get the current best answer.
+     * Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed &gt; barcode &gt; ocr &gt; visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, &#x60;candidates&#x60; comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
+     * @param id  (required)
+     * @return APIcreateBuyerLockonObserveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -697,7 +861,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerScanCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerLockonObserveRequest createBuyerLockonObserve(UUID id) {
+        return new APIcreateBuyerLockonObserveRequest(id);
+    }
+    private okhttp3.Call createBuyerScanCall(CreateBuyerScanRequest createBuyerScanRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -712,7 +879,7 @@ public class BuyerCatalogApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerScanRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/scan";
@@ -732,7 +899,7 @@ public class BuyerCatalogApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -744,89 +911,130 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerScanValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerScanValidateBeforeCall(CreateBuyerScanRequest createBuyerScanRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createBuyerScanRequest' is set
+        if (createBuyerScanRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerScanRequest' when calling createBuyerScan(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createBuyerScanCall(_callback);
+        okhttp3.Call localVarCall = createBuyerScanCall(createBuyerScanRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Identify a physical item and find the cheapest place to buy it.
-     * Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, &#x60;comparable&#x60; is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
-     * @return CreateBuyerScanResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerScanResponse createBuyerScan() throws ApiException {
-        ApiResponse<CreateBuyerScanResponse> localVarResp = createBuyerScanWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Identify a physical item and find the cheapest place to buy it.
-     * Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, &#x60;comparable&#x60; is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
-     * @return ApiResponse&lt;CreateBuyerScanResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerScanResponse> createBuyerScanWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBuyerScanValidateBeforeCall(null);
+    private ApiResponse<CreateBuyerScanResponse> createBuyerScanWithHttpInfo(CreateBuyerScanRequest createBuyerScanRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerScanValidateBeforeCall(createBuyerScanRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerScanResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Identify a physical item and find the cheapest place to buy it. (asynchronously)
-     * Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, &#x60;comparable&#x60; is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerScanAsync(final ApiCallback<CreateBuyerScanResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerScanAsync(CreateBuyerScanRequest createBuyerScanRequest, final ApiCallback<CreateBuyerScanResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerScanValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createBuyerScanValidateBeforeCall(createBuyerScanRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerScanResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerScanRequest {
+        private final CreateBuyerScanRequest createBuyerScanRequest;
+
+        private APIcreateBuyerScanRequest(CreateBuyerScanRequest createBuyerScanRequest) {
+            this.createBuyerScanRequest = createBuyerScanRequest;
+        }
+
+        /**
+         * Build call for createBuyerScan
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerScanCall(createBuyerScanRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerScan request
+         * @return CreateBuyerScanResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerScanResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerScanResponse> localVarResp = createBuyerScanWithHttpInfo(createBuyerScanRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerScan request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerScanResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerScanResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerScanWithHttpInfo(createBuyerScanRequest);
+        }
+
+        /**
+         * Execute createBuyerScan request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerScanResponse> _callback) throws ApiException {
+            return createBuyerScanAsync(createBuyerScanRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerScanSession
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Identify a physical item and find the cheapest place to buy it.
+     * Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, &#x60;comparable&#x60; is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
+     * @param createBuyerScanRequest  (required)
+     * @return APIcreateBuyerScanRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -839,7 +1047,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerScanSessionCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerScanRequest createBuyerScan(CreateBuyerScanRequest createBuyerScanRequest) {
+        return new APIcreateBuyerScanRequest(createBuyerScanRequest);
+    }
+    private okhttp3.Call createBuyerScanSessionCall(CreateBuyerScanSessionRequest createBuyerScanSessionRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -854,7 +1065,7 @@ public class BuyerCatalogApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerScanSessionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/scan/sessions";
@@ -874,7 +1085,7 @@ public class BuyerCatalogApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -886,90 +1097,133 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerScanSessionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerScanSessionValidateBeforeCall(CreateBuyerScanSessionRequest createBuyerScanSessionRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createBuyerScanSessionCall(_callback);
+        okhttp3.Call localVarCall = createBuyerScanSessionCall(createBuyerScanSessionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Open a Live Shop session.
-     * Call this when the glasses connect, then pass the returned id as &#x60;sessionId&#x60; on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
-     * @return CreateBuyerScanSessionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerScanSessionResponse createBuyerScanSession() throws ApiException {
-        ApiResponse<CreateBuyerScanSessionResponse> localVarResp = createBuyerScanSessionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Open a Live Shop session.
-     * Call this when the glasses connect, then pass the returned id as &#x60;sessionId&#x60; on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
-     * @return ApiResponse&lt;CreateBuyerScanSessionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerScanSessionResponse> createBuyerScanSessionWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBuyerScanSessionValidateBeforeCall(null);
+    private ApiResponse<CreateBuyerScanSessionResponse> createBuyerScanSessionWithHttpInfo(CreateBuyerScanSessionRequest createBuyerScanSessionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerScanSessionValidateBeforeCall(createBuyerScanSessionRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerScanSessionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Open a Live Shop session. (asynchronously)
-     * Call this when the glasses connect, then pass the returned id as &#x60;sessionId&#x60; on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerScanSessionAsync(final ApiCallback<CreateBuyerScanSessionResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerScanSessionAsync(CreateBuyerScanSessionRequest createBuyerScanSessionRequest, final ApiCallback<CreateBuyerScanSessionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerScanSessionValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createBuyerScanSessionValidateBeforeCall(createBuyerScanSessionRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerScanSessionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerScanSessionRequest {
+        private CreateBuyerScanSessionRequest createBuyerScanSessionRequest;
+
+        private APIcreateBuyerScanSessionRequest() {
+        }
+
+        /**
+         * Set createBuyerScanSessionRequest
+         * @param createBuyerScanSessionRequest  (optional)
+         * @return APIcreateBuyerScanSessionRequest
+         */
+        public APIcreateBuyerScanSessionRequest createBuyerScanSessionRequest(CreateBuyerScanSessionRequest createBuyerScanSessionRequest) {
+            this.createBuyerScanSessionRequest = createBuyerScanSessionRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createBuyerScanSession
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerScanSessionCall(createBuyerScanSessionRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerScanSession request
+         * @return CreateBuyerScanSessionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerScanSessionResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerScanSessionResponse> localVarResp = createBuyerScanSessionWithHttpInfo(createBuyerScanSessionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerScanSession request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerScanSessionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerScanSessionResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerScanSessionWithHttpInfo(createBuyerScanSessionRequest);
+        }
+
+        /**
+         * Execute createBuyerScanSession request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerScanSessionResponse> _callback) throws ApiException {
+            return createBuyerScanSessionAsync(createBuyerScanSessionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBuyerScanSessionEnd
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Open a Live Shop session.
+     * Call this when the glasses connect, then pass the returned id as &#x60;sessionId&#x60; on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
+     * @return APIcreateBuyerScanSessionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -982,7 +1236,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerScanSessionEndCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerScanSessionRequest createBuyerScanSession() {
+        return new APIcreateBuyerScanSessionRequest();
+    }
+    private okhttp3.Call createBuyerScanSessionEndCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1043,84 +1300,117 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Close a Live Shop session.
-     * 
-     * @param id  (required)
-     * @return CreateBuyerScanSessionEndResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerScanSessionEndResponse createBuyerScanSessionEnd(UUID id) throws ApiException {
-        ApiResponse<CreateBuyerScanSessionEndResponse> localVarResp = createBuyerScanSessionEndWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Close a Live Shop session.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBuyerScanSessionEndResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerScanSessionEndResponse> createBuyerScanSessionEndWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<CreateBuyerScanSessionEndResponse> createBuyerScanSessionEndWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createBuyerScanSessionEndValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateBuyerScanSessionEndResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Close a Live Shop session. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerScanSessionEndAsync(UUID id, final ApiCallback<CreateBuyerScanSessionEndResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerScanSessionEndAsync(UUID id, final ApiCallback<CreateBuyerScanSessionEndResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createBuyerScanSessionEndValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerScanSessionEndResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerScanSessionEndRequest {
+        private final UUID id;
+
+        private APIcreateBuyerScanSessionEndRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createBuyerScanSessionEnd
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerScanSessionEndCall(id, _callback);
+        }
+
+        /**
+         * Execute createBuyerScanSessionEnd request
+         * @return CreateBuyerScanSessionEndResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerScanSessionEndResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerScanSessionEndResponse> localVarResp = createBuyerScanSessionEndWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerScanSessionEnd request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerScanSessionEndResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerScanSessionEndResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerScanSessionEndWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createBuyerScanSessionEnd request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerScanSessionEndResponse> _callback) throws ApiException {
+            return createBuyerScanSessionEndAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerAnywhere
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Close a Live Shop session.
+     * 
+     * @param id  (required)
+     * @return APIcreateBuyerScanSessionEndRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1133,7 +1423,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerAnywhereCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerScanSessionEndRequest createBuyerScanSessionEnd(UUID id) {
+        return new APIcreateBuyerScanSessionEndRequest(id);
+    }
+    private okhttp3.Call getBuyerAnywhereCall(String ns, String value, BigDecimal pagePriceCents, String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1159,6 +1452,22 @@ public class BuyerCatalogApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (ns != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("ns", ns));
+        }
+
+        if (value != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("value", value));
+        }
+
+        if (pagePriceCents != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pagePriceCents", pagePriceCents));
+        }
+
+        if (currency != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("currency", currency));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1180,89 +1489,160 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getBuyerAnywhereValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getBuyerAnywhereValidateBeforeCall(String ns, String value, BigDecimal pagePriceCents, String currency, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'ns' is set
+        if (ns == null) {
+            throw new ApiException("Missing the required parameter 'ns' when calling getBuyerAnywhere(Async)");
+        }
+        
+        // verify the required parameter 'value' is set
+        if (value == null) {
+            throw new ApiException("Missing the required parameter 'value' when calling getBuyerAnywhere(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getBuyerAnywhereCall(_callback);
+        okhttp3.Call localVarCall = getBuyerAnywhereCall(ns, value, pagePriceCents, currency, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Cheapest source for an item — Crossly first, then other retailers.
-     * Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. &#x60;shippingUnknown: true&#x60; means a compared price omitted postage, so present the result as \&quot;before postage\&quot; rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
-     * @return GetBuyerAnywhereResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerAnywhereResponse getBuyerAnywhere() throws ApiException {
-        ApiResponse<GetBuyerAnywhereResponse> localVarResp = getBuyerAnywhereWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cheapest source for an item — Crossly first, then other retailers.
-     * Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. &#x60;shippingUnknown: true&#x60; means a compared price omitted postage, so present the result as \&quot;before postage\&quot; rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
-     * @return ApiResponse&lt;GetBuyerAnywhereResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerAnywhereResponse> getBuyerAnywhereWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getBuyerAnywhereValidateBeforeCall(null);
+    private ApiResponse<GetBuyerAnywhereResponse> getBuyerAnywhereWithHttpInfo(String ns, String value, BigDecimal pagePriceCents, String currency) throws ApiException {
+        okhttp3.Call localVarCall = getBuyerAnywhereValidateBeforeCall(ns, value, pagePriceCents, currency, null);
         Type localVarReturnType = new TypeToken<GetBuyerAnywhereResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cheapest source for an item — Crossly first, then other retailers. (asynchronously)
-     * Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. &#x60;shippingUnknown: true&#x60; means a compared price omitted postage, so present the result as \&quot;before postage\&quot; rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerAnywhereAsync(final ApiCallback<GetBuyerAnywhereResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerAnywhereAsync(String ns, String value, BigDecimal pagePriceCents, String currency, final ApiCallback<GetBuyerAnywhereResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getBuyerAnywhereValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getBuyerAnywhereValidateBeforeCall(ns, value, pagePriceCents, currency, _callback);
         Type localVarReturnType = new TypeToken<GetBuyerAnywhereResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerAnywhereRequest {
+        private final String ns;
+        private final String value;
+        private BigDecimal pagePriceCents;
+        private String currency;
+
+        private APIgetBuyerAnywhereRequest(String ns, String value) {
+            this.ns = ns;
+            this.value = value;
+        }
+
+        /**
+         * Set pagePriceCents
+         * @param pagePriceCents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+         * @return APIgetBuyerAnywhereRequest
+         */
+        public APIgetBuyerAnywhereRequest pagePriceCents(BigDecimal pagePriceCents) {
+            this.pagePriceCents = pagePriceCents;
+            return this;
+        }
+
+        /**
+         * Set currency
+         * @param currency  (optional)
+         * @return APIgetBuyerAnywhereRequest
+         */
+        public APIgetBuyerAnywhereRequest currency(String currency) {
+            this.currency = currency;
+            return this;
+        }
+
+        /**
+         * Build call for getBuyerAnywhere
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerAnywhereCall(ns, value, pagePriceCents, currency, _callback);
+        }
+
+        /**
+         * Execute getBuyerAnywhere request
+         * @return GetBuyerAnywhereResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerAnywhereResponse execute() throws ApiException {
+            ApiResponse<GetBuyerAnywhereResponse> localVarResp = getBuyerAnywhereWithHttpInfo(ns, value, pagePriceCents, currency);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerAnywhere request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerAnywhereResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerAnywhereResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerAnywhereWithHttpInfo(ns, value, pagePriceCents, currency);
+        }
+
+        /**
+         * Execute getBuyerAnywhere request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerAnywhereResponse> _callback) throws ApiException {
+            return getBuyerAnywhereAsync(ns, value, pagePriceCents, currency, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerCatalogFacet
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Cheapest source for an item — Crossly first, then other retailers.
+     * Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. &#x60;shippingUnknown: true&#x60; means a compared price omitted postage, so present the result as \&quot;before postage\&quot; rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
+     * @param ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. (required)
+     * @param value  (required)
+     * @return APIgetBuyerAnywhereRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1275,7 +1655,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerCatalogFacetCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerAnywhereRequest getBuyerAnywhere(String ns, String value) {
+        return new APIgetBuyerAnywhereRequest(ns, value);
+    }
+    private okhttp3.Call getBuyerCatalogFacetCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1330,81 +1713,114 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Brands, categories and conditions that currently have stock.
-     * The vocabulary the search filters accept. Counts are live, so a filter built from this will never return an empty page for a value that has since sold out.
-     * @return GetBuyerCatalogFacetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerCatalogFacetResponse getBuyerCatalogFacet() throws ApiException {
-        ApiResponse<GetBuyerCatalogFacetResponse> localVarResp = getBuyerCatalogFacetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Brands, categories and conditions that currently have stock.
-     * The vocabulary the search filters accept. Counts are live, so a filter built from this will never return an empty page for a value that has since sold out.
-     * @return ApiResponse&lt;GetBuyerCatalogFacetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerCatalogFacetResponse> getBuyerCatalogFacetWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBuyerCatalogFacetResponse> getBuyerCatalogFacetWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getBuyerCatalogFacetValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogFacetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Brands, categories and conditions that currently have stock. (asynchronously)
-     * The vocabulary the search filters accept. Counts are live, so a filter built from this will never return an empty page for a value that has since sold out.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerCatalogFacetAsync(final ApiCallback<GetBuyerCatalogFacetResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerCatalogFacetAsync(final ApiCallback<GetBuyerCatalogFacetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerCatalogFacetValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogFacetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerCatalogFacetRequest {
+
+        private APIgetBuyerCatalogFacetRequest() {
+        }
+
+        /**
+         * Build call for getBuyerCatalogFacet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerCatalogFacetCall(_callback);
+        }
+
+        /**
+         * Execute getBuyerCatalogFacet request
+         * @return GetBuyerCatalogFacetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerCatalogFacetResponse execute() throws ApiException {
+            ApiResponse<GetBuyerCatalogFacetResponse> localVarResp = getBuyerCatalogFacetWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerCatalogFacet request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerCatalogFacetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerCatalogFacetResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerCatalogFacetWithHttpInfo();
+        }
+
+        /**
+         * Execute getBuyerCatalogFacet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerCatalogFacetResponse> _callback) throws ApiException {
+            return getBuyerCatalogFacetAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerCatalogFx
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Brands, categories and conditions that currently have stock.
+     * The vocabulary the search filters accept. Counts are live, so a filter built from this will never return an empty page for a value that has since sold out.
+     * @return APIgetBuyerCatalogFacetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1417,7 +1833,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerCatalogFxCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerCatalogFacetRequest getBuyerCatalogFacet() {
+        return new APIgetBuyerCatalogFacetRequest();
+    }
+    private okhttp3.Call getBuyerCatalogFxCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1472,82 +1891,114 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Display-only exchange rates (units per 1 USD).
-     * ECB daily reference rates rebased to US dollars: &#x60;rates.EUR &#x3D; 0.92&#x60; means $1 ≈ €0.92. &#x60;asOf&#x60; is the ECB publication date (null until the first refresh). For showing an approximate price only — every Crossly price and charge is in USD, and the card issuer sets the final exchange rate.
-     * @return GetBuyerCatalogFxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerCatalogFxResponse getBuyerCatalogFx() throws ApiException {
-        ApiResponse<GetBuyerCatalogFxResponse> localVarResp = getBuyerCatalogFxWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Display-only exchange rates (units per 1 USD).
-     * ECB daily reference rates rebased to US dollars: &#x60;rates.EUR &#x3D; 0.92&#x60; means $1 ≈ €0.92. &#x60;asOf&#x60; is the ECB publication date (null until the first refresh). For showing an approximate price only — every Crossly price and charge is in USD, and the card issuer sets the final exchange rate.
-     * @return ApiResponse&lt;GetBuyerCatalogFxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerCatalogFxResponse> getBuyerCatalogFxWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBuyerCatalogFxResponse> getBuyerCatalogFxWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getBuyerCatalogFxValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogFxResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Display-only exchange rates (units per 1 USD). (asynchronously)
-     * ECB daily reference rates rebased to US dollars: &#x60;rates.EUR &#x3D; 0.92&#x60; means $1 ≈ €0.92. &#x60;asOf&#x60; is the ECB publication date (null until the first refresh). For showing an approximate price only — every Crossly price and charge is in USD, and the card issuer sets the final exchange rate.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerCatalogFxAsync(final ApiCallback<GetBuyerCatalogFxResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerCatalogFxAsync(final ApiCallback<GetBuyerCatalogFxResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerCatalogFxValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogFxResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerCatalogFxRequest {
+
+        private APIgetBuyerCatalogFxRequest() {
+        }
+
+        /**
+         * Build call for getBuyerCatalogFx
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerCatalogFxCall(_callback);
+        }
+
+        /**
+         * Execute getBuyerCatalogFx request
+         * @return GetBuyerCatalogFxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerCatalogFxResponse execute() throws ApiException {
+            ApiResponse<GetBuyerCatalogFxResponse> localVarResp = getBuyerCatalogFxWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerCatalogFx request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerCatalogFxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerCatalogFxResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerCatalogFxWithHttpInfo();
+        }
+
+        /**
+         * Execute getBuyerCatalogFx request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerCatalogFxResponse> _callback) throws ApiException {
+            return getBuyerCatalogFxAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerCatalogListing
-     * @param slug  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Display-only exchange rates (units per 1 USD).
+     * ECB daily reference rates rebased to US dollars: &#x60;rates.EUR &#x3D; 0.92&#x60; means $1 ≈ €0.92. &#x60;asOf&#x60; is the ECB publication date (null until the first refresh). For showing an approximate price only — every Crossly price and charge is in USD, and the card issuer sets the final exchange rate.
+     * @return APIgetBuyerCatalogFxRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1560,7 +2011,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerCatalogListingCall(String slug, final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerCatalogFxRequest getBuyerCatalogFx() {
+        return new APIgetBuyerCatalogFxRequest();
+    }
+    private okhttp3.Call getBuyerCatalogListingCall(String slug, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1621,85 +2075,117 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * One listing, in full.
-     * 
-     * @param slug  (required)
-     * @return GetBuyerCatalogListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerCatalogListingResponse getBuyerCatalogListing(String slug) throws ApiException {
-        ApiResponse<GetBuyerCatalogListingResponse> localVarResp = getBuyerCatalogListingWithHttpInfo(slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One listing, in full.
-     * 
-     * @param slug  (required)
-     * @return ApiResponse&lt;GetBuyerCatalogListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerCatalogListingResponse> getBuyerCatalogListingWithHttpInfo(String slug) throws ApiException {
+    private ApiResponse<GetBuyerCatalogListingResponse> getBuyerCatalogListingWithHttpInfo(String slug) throws ApiException {
         okhttp3.Call localVarCall = getBuyerCatalogListingValidateBeforeCall(slug, null);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One listing, in full. (asynchronously)
-     * 
-     * @param slug  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerCatalogListingAsync(String slug, final ApiCallback<GetBuyerCatalogListingResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerCatalogListingAsync(String slug, final ApiCallback<GetBuyerCatalogListingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerCatalogListingValidateBeforeCall(slug, _callback);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerCatalogListingRequest {
+        private final String slug;
+
+        private APIgetBuyerCatalogListingRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Build call for getBuyerCatalogListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerCatalogListingCall(slug, _callback);
+        }
+
+        /**
+         * Execute getBuyerCatalogListing request
+         * @return GetBuyerCatalogListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerCatalogListingResponse execute() throws ApiException {
+            ApiResponse<GetBuyerCatalogListingResponse> localVarResp = getBuyerCatalogListingWithHttpInfo(slug);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerCatalogListing request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerCatalogListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerCatalogListingResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerCatalogListingWithHttpInfo(slug);
+        }
+
+        /**
+         * Execute getBuyerCatalogListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerCatalogListingResponse> _callback) throws ApiException {
+            return getBuyerCatalogListingAsync(slug, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerCatalogListingAvailability
+     * One listing, in full.
+     * 
      * @param slug  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetBuyerCatalogListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1712,7 +2198,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerCatalogListingAvailabilityCall(String slug, final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerCatalogListingRequest getBuyerCatalogListing(String slug) {
+        return new APIgetBuyerCatalogListingRequest(slug);
+    }
+    private okhttp3.Call getBuyerCatalogListingAvailabilityCall(String slug, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1773,89 +2262,117 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Is it still buyable, and at what price.
-     * The cheapest endpoint here, and the one to poll if you are going to poll — a single indexed row, no joins beyond stock, and an ETag so an unchanged answer is a 304. If you want to be TOLD instead of asking, create a monitor.
-     * @param slug  (required)
-     * @return GetBuyerCatalogListingAvailabilityResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerCatalogListingAvailabilityResponse getBuyerCatalogListingAvailability(String slug) throws ApiException {
-        ApiResponse<GetBuyerCatalogListingAvailabilityResponse> localVarResp = getBuyerCatalogListingAvailabilityWithHttpInfo(slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Is it still buyable, and at what price.
-     * The cheapest endpoint here, and the one to poll if you are going to poll — a single indexed row, no joins beyond stock, and an ETag so an unchanged answer is a 304. If you want to be TOLD instead of asking, create a monitor.
-     * @param slug  (required)
-     * @return ApiResponse&lt;GetBuyerCatalogListingAvailabilityResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerCatalogListingAvailabilityResponse> getBuyerCatalogListingAvailabilityWithHttpInfo(String slug) throws ApiException {
+    private ApiResponse<GetBuyerCatalogListingAvailabilityResponse> getBuyerCatalogListingAvailabilityWithHttpInfo(String slug) throws ApiException {
         okhttp3.Call localVarCall = getBuyerCatalogListingAvailabilityValidateBeforeCall(slug, null);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogListingAvailabilityResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Is it still buyable, and at what price. (asynchronously)
-     * The cheapest endpoint here, and the one to poll if you are going to poll — a single indexed row, no joins beyond stock, and an ETag so an unchanged answer is a 304. If you want to be TOLD instead of asking, create a monitor.
-     * @param slug  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerCatalogListingAvailabilityAsync(String slug, final ApiCallback<GetBuyerCatalogListingAvailabilityResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerCatalogListingAvailabilityAsync(String slug, final ApiCallback<GetBuyerCatalogListingAvailabilityResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerCatalogListingAvailabilityValidateBeforeCall(slug, _callback);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogListingAvailabilityResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerCatalogListingAvailabilityRequest {
+        private final String slug;
+
+        private APIgetBuyerCatalogListingAvailabilityRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Build call for getBuyerCatalogListingAvailability
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerCatalogListingAvailabilityCall(slug, _callback);
+        }
+
+        /**
+         * Execute getBuyerCatalogListingAvailability request
+         * @return GetBuyerCatalogListingAvailabilityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerCatalogListingAvailabilityResponse execute() throws ApiException {
+            ApiResponse<GetBuyerCatalogListingAvailabilityResponse> localVarResp = getBuyerCatalogListingAvailabilityWithHttpInfo(slug);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerCatalogListingAvailability request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerCatalogListingAvailabilityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerCatalogListingAvailabilityResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerCatalogListingAvailabilityWithHttpInfo(slug);
+        }
+
+        /**
+         * Execute getBuyerCatalogListingAvailability request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerCatalogListingAvailabilityResponse> _callback) throws ApiException {
+            return getBuyerCatalogListingAvailabilityAsync(slug, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerCatalogListingShipping
+     * Is it still buyable, and at what price.
+     * The cheapest endpoint here, and the one to poll if you are going to poll — a single indexed row, no joins beyond stock, and an ETag so an unchanged answer is a 304. If you want to be TOLD instead of asking, create a monitor.
      * @param slug  (required)
-     * @param zip  (optional)
-     * @param state  (optional)
-     * @param country  (optional)
-     * @param quantity  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetBuyerCatalogListingAvailabilityRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1868,7 +2385,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerCatalogListingShippingCall(String slug, String zip, String state, String country, Integer quantity, final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerCatalogListingAvailabilityRequest getBuyerCatalogListingAvailability(String slug) {
+        return new APIgetBuyerCatalogListingAvailabilityRequest(slug);
+    }
+    private okhttp3.Call getBuyerCatalogListingShippingCall(String slug, String zip, String state, String country, Integer quantity, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1945,100 +2465,161 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Shipping services and prices to a destination.
-     * Lists every shipping service the seller offers to &#x60;country&#x60; (default: the seller’s own country) with its price for &#x60;quantity&#x60; units and its delivery window in business days (handling included). &#x60;zip&#x60; is required for a domestic quote; &#x60;state&#x60; is optional. &#x60;shipsToCountry: false&#x60; means the seller does not ship there (&#x60;noShipMessage&#x60; says why); &#x60;partial: true&#x60; means a ZIP or postcode could change the answer. Pass a service &#x60;id&#x60; as &#x60;shippingServiceId&#x60; to POST /api/v1/buyer/checkout, or in &#x60;shippingServiceBySeller&#x60; to POST /api/v1/buyer/cart/quote. A seller on \&quot;buyer pays: calculated\&quot; prices each allowed carrier service from the live label rate for this parcel plus their handling fee (rates cached 15 minutes): those services carry &#x60;carrier&#x60; and &#x60;carrierService&#x60;, and &#x60;calculatedAtCheckout: true&#x60; means a ZIP is needed first.
-     * @param slug  (required)
-     * @param zip  (optional)
-     * @param state  (optional)
-     * @param country  (optional)
-     * @param quantity  (optional)
-     * @return GetBuyerCatalogListingShippingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerCatalogListingShippingResponse getBuyerCatalogListingShipping(String slug, String zip, String state, String country, Integer quantity) throws ApiException {
-        ApiResponse<GetBuyerCatalogListingShippingResponse> localVarResp = getBuyerCatalogListingShippingWithHttpInfo(slug, zip, state, country, quantity);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Shipping services and prices to a destination.
-     * Lists every shipping service the seller offers to &#x60;country&#x60; (default: the seller’s own country) with its price for &#x60;quantity&#x60; units and its delivery window in business days (handling included). &#x60;zip&#x60; is required for a domestic quote; &#x60;state&#x60; is optional. &#x60;shipsToCountry: false&#x60; means the seller does not ship there (&#x60;noShipMessage&#x60; says why); &#x60;partial: true&#x60; means a ZIP or postcode could change the answer. Pass a service &#x60;id&#x60; as &#x60;shippingServiceId&#x60; to POST /api/v1/buyer/checkout, or in &#x60;shippingServiceBySeller&#x60; to POST /api/v1/buyer/cart/quote. A seller on \&quot;buyer pays: calculated\&quot; prices each allowed carrier service from the live label rate for this parcel plus their handling fee (rates cached 15 minutes): those services carry &#x60;carrier&#x60; and &#x60;carrierService&#x60;, and &#x60;calculatedAtCheckout: true&#x60; means a ZIP is needed first.
-     * @param slug  (required)
-     * @param zip  (optional)
-     * @param state  (optional)
-     * @param country  (optional)
-     * @param quantity  (optional)
-     * @return ApiResponse&lt;GetBuyerCatalogListingShippingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerCatalogListingShippingResponse> getBuyerCatalogListingShippingWithHttpInfo(String slug, String zip, String state, String country, Integer quantity) throws ApiException {
+    private ApiResponse<GetBuyerCatalogListingShippingResponse> getBuyerCatalogListingShippingWithHttpInfo(String slug, String zip, String state, String country, Integer quantity) throws ApiException {
         okhttp3.Call localVarCall = getBuyerCatalogListingShippingValidateBeforeCall(slug, zip, state, country, quantity, null);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogListingShippingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Shipping services and prices to a destination. (asynchronously)
-     * Lists every shipping service the seller offers to &#x60;country&#x60; (default: the seller’s own country) with its price for &#x60;quantity&#x60; units and its delivery window in business days (handling included). &#x60;zip&#x60; is required for a domestic quote; &#x60;state&#x60; is optional. &#x60;shipsToCountry: false&#x60; means the seller does not ship there (&#x60;noShipMessage&#x60; says why); &#x60;partial: true&#x60; means a ZIP or postcode could change the answer. Pass a service &#x60;id&#x60; as &#x60;shippingServiceId&#x60; to POST /api/v1/buyer/checkout, or in &#x60;shippingServiceBySeller&#x60; to POST /api/v1/buyer/cart/quote. A seller on \&quot;buyer pays: calculated\&quot; prices each allowed carrier service from the live label rate for this parcel plus their handling fee (rates cached 15 minutes): those services carry &#x60;carrier&#x60; and &#x60;carrierService&#x60;, and &#x60;calculatedAtCheckout: true&#x60; means a ZIP is needed first.
-     * @param slug  (required)
-     * @param zip  (optional)
-     * @param state  (optional)
-     * @param country  (optional)
-     * @param quantity  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerCatalogListingShippingAsync(String slug, String zip, String state, String country, Integer quantity, final ApiCallback<GetBuyerCatalogListingShippingResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerCatalogListingShippingAsync(String slug, String zip, String state, String country, Integer quantity, final ApiCallback<GetBuyerCatalogListingShippingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerCatalogListingShippingValidateBeforeCall(slug, zip, state, country, quantity, _callback);
         Type localVarReturnType = new TypeToken<GetBuyerCatalogListingShippingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerCatalogListingShippingRequest {
+        private final String slug;
+        private String zip;
+        private String state;
+        private String country;
+        private Integer quantity;
+
+        private APIgetBuyerCatalogListingShippingRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Set zip
+         * @param zip  (optional)
+         * @return APIgetBuyerCatalogListingShippingRequest
+         */
+        public APIgetBuyerCatalogListingShippingRequest zip(String zip) {
+            this.zip = zip;
+            return this;
+        }
+
+        /**
+         * Set state
+         * @param state  (optional)
+         * @return APIgetBuyerCatalogListingShippingRequest
+         */
+        public APIgetBuyerCatalogListingShippingRequest state(String state) {
+            this.state = state;
+            return this;
+        }
+
+        /**
+         * Set country
+         * @param country  (optional)
+         * @return APIgetBuyerCatalogListingShippingRequest
+         */
+        public APIgetBuyerCatalogListingShippingRequest country(String country) {
+            this.country = country;
+            return this;
+        }
+
+        /**
+         * Set quantity
+         * @param quantity  (optional)
+         * @return APIgetBuyerCatalogListingShippingRequest
+         */
+        public APIgetBuyerCatalogListingShippingRequest quantity(Integer quantity) {
+            this.quantity = quantity;
+            return this;
+        }
+
+        /**
+         * Build call for getBuyerCatalogListingShipping
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerCatalogListingShippingCall(slug, zip, state, country, quantity, _callback);
+        }
+
+        /**
+         * Execute getBuyerCatalogListingShipping request
+         * @return GetBuyerCatalogListingShippingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerCatalogListingShippingResponse execute() throws ApiException {
+            ApiResponse<GetBuyerCatalogListingShippingResponse> localVarResp = getBuyerCatalogListingShippingWithHttpInfo(slug, zip, state, country, quantity);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerCatalogListingShipping request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerCatalogListingShippingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerCatalogListingShippingResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerCatalogListingShippingWithHttpInfo(slug, zip, state, country, quantity);
+        }
+
+        /**
+         * Execute getBuyerCatalogListingShipping request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerCatalogListingShippingResponse> _callback) throws ApiException {
+            return getBuyerCatalogListingShippingAsync(slug, zip, state, country, quantity, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerListingLandedCost
-     * @param country  (required)
+     * Shipping services and prices to a destination.
+     * Lists every shipping service the seller offers to &#x60;country&#x60; (default: the seller’s own country) with its price for &#x60;quantity&#x60; units and its delivery window in business days (handling included). &#x60;zip&#x60; is required for a domestic quote; &#x60;state&#x60; is optional. &#x60;shipsToCountry: false&#x60; means the seller does not ship there (&#x60;noShipMessage&#x60; says why); &#x60;partial: true&#x60; means a ZIP or postcode could change the answer. Pass a service &#x60;id&#x60; as &#x60;shippingServiceId&#x60; to POST /api/v1/buyer/checkout, or in &#x60;shippingServiceBySeller&#x60; to POST /api/v1/buyer/cart/quote. A seller on \&quot;buyer pays: calculated\&quot; prices each allowed carrier service from the live label rate for this parcel plus their handling fee (rates cached 15 minutes): those services carry &#x60;carrier&#x60; and &#x60;carrierService&#x60;, and &#x60;calculatedAtCheckout: true&#x60; means a ZIP is needed first.
      * @param slug  (required)
-     * @param postalCode  (optional)
-     * @param quantity  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetBuyerCatalogListingShippingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2051,7 +2632,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerListingLandedCostCall(String country, String slug, String postalCode, Integer quantity, final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerCatalogListingShippingRequest getBuyerCatalogListingShipping(String slug) {
+        return new APIgetBuyerCatalogListingShippingRequest(slug);
+    }
+    private okhttp3.Call getBuyerListingLandedCostCall(String country, String slug, String postalCode, Integer quantity, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2129,94 +2713,142 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Import duties, taxes and fees to a country (landed cost).
-     * Quotes the import duties, import taxes and fees for this listing shipped to &#x60;country&#x60; (ISO 3166-1 alpha-2), using the cheapest shipping service the seller offers there. &#x60;status: included&#x60; means checkout charges them now and the parcel ships DDP — no bill at the door; &#x60;unavailable&#x60; means it ships DDU and &#x60;notice&#x60; says the carrier or customs may charge on delivery; &#x60;none&#x60; means the parcel does not cross a border. Amounts are US-dollar cents. Answers 503 with &#x60;missingEnv&#x60; when landed-cost quoting is not configured on this deployment.
-     * @param country  (required)
-     * @param slug  (required)
-     * @param postalCode  (optional)
-     * @param quantity  (optional)
-     * @return GetBuyerListingLandedCostResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerListingLandedCostResponse getBuyerListingLandedCost(String country, String slug, String postalCode, Integer quantity) throws ApiException {
-        ApiResponse<GetBuyerListingLandedCostResponse> localVarResp = getBuyerListingLandedCostWithHttpInfo(country, slug, postalCode, quantity);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Import duties, taxes and fees to a country (landed cost).
-     * Quotes the import duties, import taxes and fees for this listing shipped to &#x60;country&#x60; (ISO 3166-1 alpha-2), using the cheapest shipping service the seller offers there. &#x60;status: included&#x60; means checkout charges them now and the parcel ships DDP — no bill at the door; &#x60;unavailable&#x60; means it ships DDU and &#x60;notice&#x60; says the carrier or customs may charge on delivery; &#x60;none&#x60; means the parcel does not cross a border. Amounts are US-dollar cents. Answers 503 with &#x60;missingEnv&#x60; when landed-cost quoting is not configured on this deployment.
-     * @param country  (required)
-     * @param slug  (required)
-     * @param postalCode  (optional)
-     * @param quantity  (optional)
-     * @return ApiResponse&lt;GetBuyerListingLandedCostResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerListingLandedCostResponse> getBuyerListingLandedCostWithHttpInfo(String country, String slug, String postalCode, Integer quantity) throws ApiException {
+    private ApiResponse<GetBuyerListingLandedCostResponse> getBuyerListingLandedCostWithHttpInfo(String country, String slug, String postalCode, Integer quantity) throws ApiException {
         okhttp3.Call localVarCall = getBuyerListingLandedCostValidateBeforeCall(country, slug, postalCode, quantity, null);
         Type localVarReturnType = new TypeToken<GetBuyerListingLandedCostResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Import duties, taxes and fees to a country (landed cost). (asynchronously)
-     * Quotes the import duties, import taxes and fees for this listing shipped to &#x60;country&#x60; (ISO 3166-1 alpha-2), using the cheapest shipping service the seller offers there. &#x60;status: included&#x60; means checkout charges them now and the parcel ships DDP — no bill at the door; &#x60;unavailable&#x60; means it ships DDU and &#x60;notice&#x60; says the carrier or customs may charge on delivery; &#x60;none&#x60; means the parcel does not cross a border. Amounts are US-dollar cents. Answers 503 with &#x60;missingEnv&#x60; when landed-cost quoting is not configured on this deployment.
-     * @param country  (required)
-     * @param slug  (required)
-     * @param postalCode  (optional)
-     * @param quantity  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerListingLandedCostAsync(String country, String slug, String postalCode, Integer quantity, final ApiCallback<GetBuyerListingLandedCostResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerListingLandedCostAsync(String country, String slug, String postalCode, Integer quantity, final ApiCallback<GetBuyerListingLandedCostResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerListingLandedCostValidateBeforeCall(country, slug, postalCode, quantity, _callback);
         Type localVarReturnType = new TypeToken<GetBuyerListingLandedCostResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerListingLandedCostRequest {
+        private final String country;
+        private final String slug;
+        private String postalCode;
+        private Integer quantity;
+
+        private APIgetBuyerListingLandedCostRequest(String country, String slug) {
+            this.country = country;
+            this.slug = slug;
+        }
+
+        /**
+         * Set postalCode
+         * @param postalCode  (optional)
+         * @return APIgetBuyerListingLandedCostRequest
+         */
+        public APIgetBuyerListingLandedCostRequest postalCode(String postalCode) {
+            this.postalCode = postalCode;
+            return this;
+        }
+
+        /**
+         * Set quantity
+         * @param quantity  (optional)
+         * @return APIgetBuyerListingLandedCostRequest
+         */
+        public APIgetBuyerListingLandedCostRequest quantity(Integer quantity) {
+            this.quantity = quantity;
+            return this;
+        }
+
+        /**
+         * Build call for getBuyerListingLandedCost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerListingLandedCostCall(country, slug, postalCode, quantity, _callback);
+        }
+
+        /**
+         * Execute getBuyerListingLandedCost request
+         * @return GetBuyerListingLandedCostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerListingLandedCostResponse execute() throws ApiException {
+            ApiResponse<GetBuyerListingLandedCostResponse> localVarResp = getBuyerListingLandedCostWithHttpInfo(country, slug, postalCode, quantity);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerListingLandedCost request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerListingLandedCostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerListingLandedCostResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerListingLandedCostWithHttpInfo(country, slug, postalCode, quantity);
+        }
+
+        /**
+         * Execute getBuyerListingLandedCost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerListingLandedCostResponse> _callback) throws ApiException {
+            return getBuyerListingLandedCostAsync(country, slug, postalCode, quantity, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerScanSession
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Import duties, taxes and fees to a country (landed cost).
+     * Quotes the import duties, import taxes and fees for this listing shipped to &#x60;country&#x60; (ISO 3166-1 alpha-2), using the cheapest shipping service the seller offers there. &#x60;status: included&#x60; means checkout charges them now and the parcel ships DDP — no bill at the door; &#x60;unavailable&#x60; means it ships DDU and &#x60;notice&#x60; says the carrier or customs may charge on delivery; &#x60;none&#x60; means the parcel does not cross a border. Amounts are US-dollar cents. Answers 503 with &#x60;missingEnv&#x60; when landed-cost quoting is not configured on this deployment.
+     * @param country  (required)
+     * @param slug  (required)
+     * @return APIgetBuyerListingLandedCostRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2229,7 +2861,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerScanSessionCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerListingLandedCostRequest getBuyerListingLandedCost(String country, String slug) {
+        return new APIgetBuyerListingLandedCostRequest(country, slug);
+    }
+    private okhttp3.Call getBuyerScanSessionCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2290,96 +2925,117 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * One trip and everything it found.
-     * Verdicts are returned EXACTLY as they were given at the time, not re-priced. A history screen that silently refreshes old prices shows a saving that was never actually on offer.
-     * @param id  (required)
-     * @return GetBuyerScanSessionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerScanSessionResponse getBuyerScanSession(UUID id) throws ApiException {
-        ApiResponse<GetBuyerScanSessionResponse> localVarResp = getBuyerScanSessionWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One trip and everything it found.
-     * Verdicts are returned EXACTLY as they were given at the time, not re-priced. A history screen that silently refreshes old prices shows a saving that was never actually on offer.
-     * @param id  (required)
-     * @return ApiResponse&lt;GetBuyerScanSessionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerScanSessionResponse> getBuyerScanSessionWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetBuyerScanSessionResponse> getBuyerScanSessionWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getBuyerScanSessionValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetBuyerScanSessionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One trip and everything it found. (asynchronously)
-     * Verdicts are returned EXACTLY as they were given at the time, not re-priced. A history screen that silently refreshes old prices shows a saving that was never actually on offer.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerScanSessionAsync(UUID id, final ApiCallback<GetBuyerScanSessionResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerScanSessionAsync(UUID id, final ApiCallback<GetBuyerScanSessionResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerScanSessionValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetBuyerScanSessionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerScanSessionRequest {
+        private final UUID id;
+
+        private APIgetBuyerScanSessionRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getBuyerScanSession
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerScanSessionCall(id, _callback);
+        }
+
+        /**
+         * Execute getBuyerScanSession request
+         * @return GetBuyerScanSessionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerScanSessionResponse execute() throws ApiException {
+            ApiResponse<GetBuyerScanSessionResponse> localVarResp = getBuyerScanSessionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerScanSession request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerScanSessionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerScanSessionResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerScanSessionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getBuyerScanSession request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerScanSessionResponse> _callback) throws ApiException {
+            return getBuyerScanSessionAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerCatalogBrowse
-     * @param q Free text; every word must appear in the title or brand. (optional)
-     * @param format auction, buy_it_now, or offers (accepts offers). (optional)
-     * @param returns true &#x3D; only listings that accept returns. (optional)
-     * @param sold true &#x3D; recent sales instead of live listings. (optional)
-     * @param size Exact size, case-insensitive (M does not match XL). (optional)
-     * @param color Exact colour, case-insensitive. (optional)
-     * @param shipsTo ISO 3166-1 alpha-2 destination (e.g. GB): only listings whose seller ships there, decided as checkout decides it (the listing&#39;s shipping policy and its own restricted countries). An embargoed destination matches nothing. Omitted, or &#x60;any&#x60;, means no destination filter — the storefront grid defaults to the buyer&#39;s country, this endpoint does not. (optional)
-     * @param sort Default best_match with q, newest without. (optional)
-     * @param minPriceCents Lowest price, in cents. (optional)
-     * @param maxPriceCents Highest price, in cents. (optional)
-     * @param page 1-indexed page. (optional, default to 1)
-     * @param limit Rows per page. (optional, default to 24)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One trip and everything it found.
+     * Verdicts are returned EXACTLY as they were given at the time, not re-priced. A history screen that silently refreshes old prices shows a saving that was never actually on offer.
+     * @param id  (required)
+     * @return APIgetBuyerScanSessionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2392,7 +3048,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerCatalogBrowseCall(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerScanSessionRequest getBuyerScanSession(UUID id) {
+        return new APIgetBuyerScanSessionRequest(id);
+    }
+    private okhttp3.Call listBuyerCatalogBrowseCall(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2466,6 +3125,42 @@ public class BuyerCatalogApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
         }
 
+        if (brand != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("brand", brand));
+        }
+
+        if (condition != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("condition", condition));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
+        if (subcategory != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subcategory", subcategory));
+        }
+
+        if (freeShipping != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("freeShipping", freeShipping));
+        }
+
+        if (localPickup != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("localPickup", localPickup));
+        }
+
+        if (deals != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("deals", deals));
+        }
+
+        if (state != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("state", state));
+        }
+
+        if (zip != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("zip", zip));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2487,126 +3182,353 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listBuyerCatalogBrowseValidateBeforeCall(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listBuyerCatalogBrowseValidateBeforeCall(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listBuyerCatalogBrowseCall(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, _callback);
+        okhttp3.Call localVarCall = listBuyerCatalogBrowseCall(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
-     * Page-numbered and capped at 50 pages of up to 60, like the storefront. For walking the whole catalogue use /v1/buyer/catalog/search, which pages by cursor. Prices are integer CENTS (&#x60;minPriceCents&#x3D;2500&#x60; is $25.00). &#x60;sold&#x3D;true&#x60; returns recent sales of matching listings (last 90 days) with &#x60;soldPriceCents&#x60; and &#x60;soldAt&#x60;, instead of live stock.
-     * @param q Free text; every word must appear in the title or brand. (optional)
-     * @param format auction, buy_it_now, or offers (accepts offers). (optional)
-     * @param returns true &#x3D; only listings that accept returns. (optional)
-     * @param sold true &#x3D; recent sales instead of live listings. (optional)
-     * @param size Exact size, case-insensitive (M does not match XL). (optional)
-     * @param color Exact colour, case-insensitive. (optional)
-     * @param shipsTo ISO 3166-1 alpha-2 destination (e.g. GB): only listings whose seller ships there, decided as checkout decides it (the listing&#39;s shipping policy and its own restricted countries). An embargoed destination matches nothing. Omitted, or &#x60;any&#x60;, means no destination filter — the storefront grid defaults to the buyer&#39;s country, this endpoint does not. (optional)
-     * @param sort Default best_match with q, newest without. (optional)
-     * @param minPriceCents Lowest price, in cents. (optional)
-     * @param maxPriceCents Highest price, in cents. (optional)
-     * @param page 1-indexed page. (optional, default to 1)
-     * @param limit Rows per page. (optional, default to 24)
-     * @return ListBuyerCatalogBrowseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerCatalogBrowseResponse listBuyerCatalogBrowse(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit) throws ApiException {
-        ApiResponse<ListBuyerCatalogBrowseResponse> localVarResp = listBuyerCatalogBrowseWithHttpInfo(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
-     * Page-numbered and capped at 50 pages of up to 60, like the storefront. For walking the whole catalogue use /v1/buyer/catalog/search, which pages by cursor. Prices are integer CENTS (&#x60;minPriceCents&#x3D;2500&#x60; is $25.00). &#x60;sold&#x3D;true&#x60; returns recent sales of matching listings (last 90 days) with &#x60;soldPriceCents&#x60; and &#x60;soldAt&#x60;, instead of live stock.
-     * @param q Free text; every word must appear in the title or brand. (optional)
-     * @param format auction, buy_it_now, or offers (accepts offers). (optional)
-     * @param returns true &#x3D; only listings that accept returns. (optional)
-     * @param sold true &#x3D; recent sales instead of live listings. (optional)
-     * @param size Exact size, case-insensitive (M does not match XL). (optional)
-     * @param color Exact colour, case-insensitive. (optional)
-     * @param shipsTo ISO 3166-1 alpha-2 destination (e.g. GB): only listings whose seller ships there, decided as checkout decides it (the listing&#39;s shipping policy and its own restricted countries). An embargoed destination matches nothing. Omitted, or &#x60;any&#x60;, means no destination filter — the storefront grid defaults to the buyer&#39;s country, this endpoint does not. (optional)
-     * @param sort Default best_match with q, newest without. (optional)
-     * @param minPriceCents Lowest price, in cents. (optional)
-     * @param maxPriceCents Highest price, in cents. (optional)
-     * @param page 1-indexed page. (optional, default to 1)
-     * @param limit Rows per page. (optional, default to 24)
-     * @return ApiResponse&lt;ListBuyerCatalogBrowseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerCatalogBrowseResponse> listBuyerCatalogBrowseWithHttpInfo(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit) throws ApiException {
-        okhttp3.Call localVarCall = listBuyerCatalogBrowseValidateBeforeCall(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, null);
+    private ApiResponse<ListBuyerCatalogBrowseResponse> listBuyerCatalogBrowseWithHttpInfo(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip) throws ApiException {
+        okhttp3.Call localVarCall = listBuyerCatalogBrowseValidateBeforeCall(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip, null);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogBrowseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Browse the way the shop does — buying format, returns, size, color, sold items, Best Match. (asynchronously)
-     * Page-numbered and capped at 50 pages of up to 60, like the storefront. For walking the whole catalogue use /v1/buyer/catalog/search, which pages by cursor. Prices are integer CENTS (&#x60;minPriceCents&#x3D;2500&#x60; is $25.00). &#x60;sold&#x3D;true&#x60; returns recent sales of matching listings (last 90 days) with &#x60;soldPriceCents&#x60; and &#x60;soldAt&#x60;, instead of live stock.
-     * @param q Free text; every word must appear in the title or brand. (optional)
-     * @param format auction, buy_it_now, or offers (accepts offers). (optional)
-     * @param returns true &#x3D; only listings that accept returns. (optional)
-     * @param sold true &#x3D; recent sales instead of live listings. (optional)
-     * @param size Exact size, case-insensitive (M does not match XL). (optional)
-     * @param color Exact colour, case-insensitive. (optional)
-     * @param shipsTo ISO 3166-1 alpha-2 destination (e.g. GB): only listings whose seller ships there, decided as checkout decides it (the listing&#39;s shipping policy and its own restricted countries). An embargoed destination matches nothing. Omitted, or &#x60;any&#x60;, means no destination filter — the storefront grid defaults to the buyer&#39;s country, this endpoint does not. (optional)
-     * @param sort Default best_match with q, newest without. (optional)
-     * @param minPriceCents Lowest price, in cents. (optional)
-     * @param maxPriceCents Highest price, in cents. (optional)
-     * @param page 1-indexed page. (optional, default to 1)
-     * @param limit Rows per page. (optional, default to 24)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBuyerCatalogBrowseAsync(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit, final ApiCallback<ListBuyerCatalogBrowseResponse> _callback) throws ApiException {
+    private okhttp3.Call listBuyerCatalogBrowseAsync(String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, Integer minPriceCents, Integer maxPriceCents, Integer page, Integer limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip, final ApiCallback<ListBuyerCatalogBrowseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listBuyerCatalogBrowseValidateBeforeCall(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, _callback);
+        okhttp3.Call localVarCall = listBuyerCatalogBrowseValidateBeforeCall(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip, _callback);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogBrowseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBuyerCatalogBrowseRequest {
+        private String q;
+        private String format;
+        private String returns;
+        private String sold;
+        private String size;
+        private String color;
+        private String shipsTo;
+        private String sort;
+        private Integer minPriceCents;
+        private Integer maxPriceCents;
+        private Integer page;
+        private Integer limit;
+        private String brand;
+        private String condition;
+        private String category;
+        private String subcategory;
+        private String freeShipping;
+        private String localPickup;
+        private String deals;
+        private String state;
+        private String zip;
+
+        private APIlistBuyerCatalogBrowseRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q Free text; every word must appear in the title or brand. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set format
+         * @param format auction, buy_it_now, or offers (accepts offers). (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest format(String format) {
+            this.format = format;
+            return this;
+        }
+
+        /**
+         * Set returns
+         * @param returns true &#x3D; only listings that accept returns. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest returns(String returns) {
+            this.returns = returns;
+            return this;
+        }
+
+        /**
+         * Set sold
+         * @param sold true &#x3D; recent sales instead of live listings. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest sold(String sold) {
+            this.sold = sold;
+            return this;
+        }
+
+        /**
+         * Set size
+         * @param size Exact size, case-insensitive (M does not match XL). (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest size(String size) {
+            this.size = size;
+            return this;
+        }
+
+        /**
+         * Set color
+         * @param color Exact colour, case-insensitive. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest color(String color) {
+            this.color = color;
+            return this;
+        }
+
+        /**
+         * Set shipsTo
+         * @param shipsTo ISO 3166-1 alpha-2 destination (e.g. GB): only listings whose seller ships there, decided as checkout decides it (the listing&#39;s shipping policy and its own restricted countries). An embargoed destination matches nothing. Omitted, or &#x60;any&#x60;, means no destination filter — the storefront grid defaults to the buyer&#39;s country, this endpoint does not. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest shipsTo(String shipsTo) {
+            this.shipsTo = shipsTo;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort Default best_match with q, newest without. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set minPriceCents
+         * @param minPriceCents Lowest price, in cents. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest minPriceCents(Integer minPriceCents) {
+            this.minPriceCents = minPriceCents;
+            return this;
+        }
+
+        /**
+         * Set maxPriceCents
+         * @param maxPriceCents Highest price, in cents. (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest maxPriceCents(Integer maxPriceCents) {
+            this.maxPriceCents = maxPriceCents;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page 1-indexed page. (optional, default to 1)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit Rows per page. (optional, default to 24)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set condition
+         * @param condition  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest condition(String condition) {
+            this.condition = condition;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set subcategory
+         * @param subcategory  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest subcategory(String subcategory) {
+            this.subcategory = subcategory;
+            return this;
+        }
+
+        /**
+         * Set freeShipping
+         * @param freeShipping  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest freeShipping(String freeShipping) {
+            this.freeShipping = freeShipping;
+            return this;
+        }
+
+        /**
+         * Set localPickup
+         * @param localPickup  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest localPickup(String localPickup) {
+            this.localPickup = localPickup;
+            return this;
+        }
+
+        /**
+         * Set deals
+         * @param deals  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest deals(String deals) {
+            this.deals = deals;
+            return this;
+        }
+
+        /**
+         * Set state
+         * @param state  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest state(String state) {
+            this.state = state;
+            return this;
+        }
+
+        /**
+         * Set zip
+         * @param zip  (optional)
+         * @return APIlistBuyerCatalogBrowseRequest
+         */
+        public APIlistBuyerCatalogBrowseRequest zip(String zip) {
+            this.zip = zip;
+            return this;
+        }
+
+        /**
+         * Build call for listBuyerCatalogBrowse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerCatalogBrowseCall(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip, _callback);
+        }
+
+        /**
+         * Execute listBuyerCatalogBrowse request
+         * @return ListBuyerCatalogBrowseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerCatalogBrowseResponse execute() throws ApiException {
+            ApiResponse<ListBuyerCatalogBrowseResponse> localVarResp = listBuyerCatalogBrowseWithHttpInfo(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerCatalogBrowse request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerCatalogBrowseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerCatalogBrowseResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerCatalogBrowseWithHttpInfo(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip);
+        }
+
+        /**
+         * Execute listBuyerCatalogBrowse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerCatalogBrowseResponse> _callback) throws ApiException {
+            return listBuyerCatalogBrowseAsync(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerCatalogListingSoldHistory
-     * @param slug The listing slug. (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
+     * Page-numbered and capped at 50 pages of up to 60, like the storefront. For walking the whole catalogue use /v1/buyer/catalog/search, which pages by cursor. Prices are integer CENTS (&#x60;minPriceCents&#x3D;2500&#x60; is $25.00). &#x60;sold&#x3D;true&#x60; returns recent sales of matching listings (last 90 days) with &#x60;soldPriceCents&#x60; and &#x60;soldAt&#x60;, instead of live stock.
+     * @return APIlistBuyerCatalogBrowseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2619,7 +3541,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerCatalogListingSoldHistoryCall(String slug, final ApiCallback _callback) throws ApiException {
+    public APIlistBuyerCatalogBrowseRequest listBuyerCatalogBrowse() {
+        return new APIlistBuyerCatalogBrowseRequest();
+    }
+    private okhttp3.Call listBuyerCatalogListingSoldHistoryCall(String slug, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2680,84 +3605,117 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * What THIS listing has sold for, newest first (last 50), with the median.
-     * This listing only — never \&quot;similar items\&quot;, which would mean matching other listings by resemblance. Prices are per unit, in cents, excluding shipping and tax.
-     * @param slug The listing slug. (required)
-     * @return ListBuyerCatalogListingSoldHistoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerCatalogListingSoldHistoryResponse listBuyerCatalogListingSoldHistory(String slug) throws ApiException {
-        ApiResponse<ListBuyerCatalogListingSoldHistoryResponse> localVarResp = listBuyerCatalogListingSoldHistoryWithHttpInfo(slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * What THIS listing has sold for, newest first (last 50), with the median.
-     * This listing only — never \&quot;similar items\&quot;, which would mean matching other listings by resemblance. Prices are per unit, in cents, excluding shipping and tax.
-     * @param slug The listing slug. (required)
-     * @return ApiResponse&lt;ListBuyerCatalogListingSoldHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerCatalogListingSoldHistoryResponse> listBuyerCatalogListingSoldHistoryWithHttpInfo(String slug) throws ApiException {
+    private ApiResponse<ListBuyerCatalogListingSoldHistoryResponse> listBuyerCatalogListingSoldHistoryWithHttpInfo(String slug) throws ApiException {
         okhttp3.Call localVarCall = listBuyerCatalogListingSoldHistoryValidateBeforeCall(slug, null);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogListingSoldHistoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What THIS listing has sold for, newest first (last 50), with the median. (asynchronously)
-     * This listing only — never \&quot;similar items\&quot;, which would mean matching other listings by resemblance. Prices are per unit, in cents, excluding shipping and tax.
-     * @param slug The listing slug. (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBuyerCatalogListingSoldHistoryAsync(String slug, final ApiCallback<ListBuyerCatalogListingSoldHistoryResponse> _callback) throws ApiException {
+    private okhttp3.Call listBuyerCatalogListingSoldHistoryAsync(String slug, final ApiCallback<ListBuyerCatalogListingSoldHistoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listBuyerCatalogListingSoldHistoryValidateBeforeCall(slug, _callback);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogListingSoldHistoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBuyerCatalogListingSoldHistoryRequest {
+        private final String slug;
+
+        private APIlistBuyerCatalogListingSoldHistoryRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Build call for listBuyerCatalogListingSoldHistory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerCatalogListingSoldHistoryCall(slug, _callback);
+        }
+
+        /**
+         * Execute listBuyerCatalogListingSoldHistory request
+         * @return ListBuyerCatalogListingSoldHistoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerCatalogListingSoldHistoryResponse execute() throws ApiException {
+            ApiResponse<ListBuyerCatalogListingSoldHistoryResponse> localVarResp = listBuyerCatalogListingSoldHistoryWithHttpInfo(slug);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerCatalogListingSoldHistory request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerCatalogListingSoldHistoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerCatalogListingSoldHistoryResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerCatalogListingSoldHistoryWithHttpInfo(slug);
+        }
+
+        /**
+         * Execute listBuyerCatalogListingSoldHistory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerCatalogListingSoldHistoryResponse> _callback) throws ApiException {
+            return listBuyerCatalogListingSoldHistoryAsync(slug, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerCatalogSearch
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What THIS listing has sold for, newest first (last 50), with the median.
+     * This listing only — never \&quot;similar items\&quot;, which would mean matching other listings by resemblance. Prices are per unit, in cents, excluding shipping and tax.
+     * @param slug The listing slug. (required)
+     * @return APIlistBuyerCatalogListingSoldHistoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2770,7 +3728,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerCatalogSearchCall(final ApiCallback _callback) throws ApiException {
+    public APIlistBuyerCatalogListingSoldHistoryRequest listBuyerCatalogListingSoldHistory(String slug) {
+        return new APIlistBuyerCatalogListingSoldHistoryRequest(slug);
+    }
+    private okhttp3.Call listBuyerCatalogSearchCall(String q, String brand, String category, String condition, String seller, BigDecimal minPriceCents, BigDecimal maxPriceCents, String listedAfter, String inStockOnly, String sort, BigDecimal limit, String cursor, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2796,6 +3757,54 @@ public class BuyerCatalogApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (brand != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("brand", brand));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
+        if (condition != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("condition", condition));
+        }
+
+        if (seller != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("seller", seller));
+        }
+
+        if (minPriceCents != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("minPriceCents", minPriceCents));
+        }
+
+        if (maxPriceCents != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("maxPriceCents", maxPriceCents));
+        }
+
+        if (listedAfter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("listedAfter", listedAfter));
+        }
+
+        if (inStockOnly != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("inStockOnly", inStockOnly));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2817,91 +3826,254 @@ public class BuyerCatalogApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listBuyerCatalogSearchValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listBuyerCatalogSearchValidateBeforeCall(String q, String brand, String category, String condition, String seller, BigDecimal minPriceCents, BigDecimal maxPriceCents, String listedAfter, String inStockOnly, String sort, BigDecimal limit, String cursor, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listBuyerCatalogSearchCall(_callback);
+        okhttp3.Call localVarCall = listBuyerCatalogSearchCall(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Search the Crossly catalogue.
-     * Keyset-paginated. Pass the &#x60;nextCursor&#x60; you were given back as &#x60;cursor&#x60;; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. &#x60;sort&#x3D;popular&#x60; is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
-     * @return ListBuyerCatalogSearchResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerCatalogSearchResponse listBuyerCatalogSearch() throws ApiException {
-        ApiResponse<ListBuyerCatalogSearchResponse> localVarResp = listBuyerCatalogSearchWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Search the Crossly catalogue.
-     * Keyset-paginated. Pass the &#x60;nextCursor&#x60; you were given back as &#x60;cursor&#x60;; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. &#x60;sort&#x3D;popular&#x60; is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
-     * @return ApiResponse&lt;ListBuyerCatalogSearchResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerCatalogSearchResponse> listBuyerCatalogSearchWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listBuyerCatalogSearchValidateBeforeCall(null);
+    private ApiResponse<ListBuyerCatalogSearchResponse> listBuyerCatalogSearchWithHttpInfo(String q, String brand, String category, String condition, String seller, BigDecimal minPriceCents, BigDecimal maxPriceCents, String listedAfter, String inStockOnly, String sort, BigDecimal limit, String cursor) throws ApiException {
+        okhttp3.Call localVarCall = listBuyerCatalogSearchValidateBeforeCall(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor, null);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogSearchResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Search the Crossly catalogue. (asynchronously)
-     * Keyset-paginated. Pass the &#x60;nextCursor&#x60; you were given back as &#x60;cursor&#x60;; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. &#x60;sort&#x3D;popular&#x60; is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBuyerCatalogSearchAsync(final ApiCallback<ListBuyerCatalogSearchResponse> _callback) throws ApiException {
+    private okhttp3.Call listBuyerCatalogSearchAsync(String q, String brand, String category, String condition, String seller, BigDecimal minPriceCents, BigDecimal maxPriceCents, String listedAfter, String inStockOnly, String sort, BigDecimal limit, String cursor, final ApiCallback<ListBuyerCatalogSearchResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listBuyerCatalogSearchValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listBuyerCatalogSearchValidateBeforeCall(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor, _callback);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogSearchResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBuyerCatalogSearchRequest {
+        private String q;
+        private String brand;
+        private String category;
+        private String condition;
+        private String seller;
+        private BigDecimal minPriceCents;
+        private BigDecimal maxPriceCents;
+        private String listedAfter;
+        private String inStockOnly;
+        private String sort;
+        private BigDecimal limit;
+        private String cursor;
+
+        private APIlistBuyerCatalogSearchRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set brand
+         * @param brand  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest brand(String brand) {
+            this.brand = brand;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set condition
+         * @param condition  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest condition(String condition) {
+            this.condition = condition;
+            return this;
+        }
+
+        /**
+         * Set seller
+         * @param seller  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest seller(String seller) {
+            this.seller = seller;
+            return this;
+        }
+
+        /**
+         * Set minPriceCents
+         * @param minPriceCents  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest minPriceCents(BigDecimal minPriceCents) {
+            this.minPriceCents = minPriceCents;
+            return this;
+        }
+
+        /**
+         * Set maxPriceCents
+         * @param maxPriceCents  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest maxPriceCents(BigDecimal maxPriceCents) {
+            this.maxPriceCents = maxPriceCents;
+            return this;
+        }
+
+        /**
+         * Set listedAfter
+         * @param listedAfter  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest listedAfter(String listedAfter) {
+            this.listedAfter = listedAfter;
+            return this;
+        }
+
+        /**
+         * Set inStockOnly
+         * @param inStockOnly  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest inStockOnly(String inStockOnly) {
+            this.inStockOnly = inStockOnly;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistBuyerCatalogSearchRequest
+         */
+        public APIlistBuyerCatalogSearchRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Build call for listBuyerCatalogSearch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerCatalogSearchCall(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor, _callback);
+        }
+
+        /**
+         * Execute listBuyerCatalogSearch request
+         * @return ListBuyerCatalogSearchResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerCatalogSearchResponse execute() throws ApiException {
+            ApiResponse<ListBuyerCatalogSearchResponse> localVarResp = listBuyerCatalogSearchWithHttpInfo(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerCatalogSearch request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerCatalogSearchResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerCatalogSearchResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerCatalogSearchWithHttpInfo(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor);
+        }
+
+        /**
+         * Execute listBuyerCatalogSearch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerCatalogSearchResponse> _callback) throws ApiException {
+            return listBuyerCatalogSearchAsync(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerCatalogSellers
-     * @param q At least two characters of a handle or shop name. (required)
-     * @param limit How many shops to return. (optional, default to 12)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Search the Crossly catalogue.
+     * Keyset-paginated. Pass the &#x60;nextCursor&#x60; you were given back as &#x60;cursor&#x60;; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. &#x60;sort&#x3D;popular&#x60; is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
+     * @return APIlistBuyerCatalogSearchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2914,7 +4086,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerCatalogSellersCall(String q, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistBuyerCatalogSearchRequest listBuyerCatalogSearch() {
+        return new APIlistBuyerCatalogSearchRequest();
+    }
+    private okhttp3.Call listBuyerCatalogSellersCall(String q, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2982,87 +4157,128 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Find a seller by shop handle or shop name.
-     * Only shops that have listed on Crossly. Exact matches first, then prefix, then by live listing count.
-     * @param q At least two characters of a handle or shop name. (required)
-     * @param limit How many shops to return. (optional, default to 12)
-     * @return ListBuyerCatalogSellersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerCatalogSellersResponse listBuyerCatalogSellers(String q, Integer limit) throws ApiException {
-        ApiResponse<ListBuyerCatalogSellersResponse> localVarResp = listBuyerCatalogSellersWithHttpInfo(q, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Find a seller by shop handle or shop name.
-     * Only shops that have listed on Crossly. Exact matches first, then prefix, then by live listing count.
-     * @param q At least two characters of a handle or shop name. (required)
-     * @param limit How many shops to return. (optional, default to 12)
-     * @return ApiResponse&lt;ListBuyerCatalogSellersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerCatalogSellersResponse> listBuyerCatalogSellersWithHttpInfo(String q, Integer limit) throws ApiException {
+    private ApiResponse<ListBuyerCatalogSellersResponse> listBuyerCatalogSellersWithHttpInfo(String q, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listBuyerCatalogSellersValidateBeforeCall(q, limit, null);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogSellersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Find a seller by shop handle or shop name. (asynchronously)
-     * Only shops that have listed on Crossly. Exact matches first, then prefix, then by live listing count.
-     * @param q At least two characters of a handle or shop name. (required)
-     * @param limit How many shops to return. (optional, default to 12)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBuyerCatalogSellersAsync(String q, Integer limit, final ApiCallback<ListBuyerCatalogSellersResponse> _callback) throws ApiException {
+    private okhttp3.Call listBuyerCatalogSellersAsync(String q, Integer limit, final ApiCallback<ListBuyerCatalogSellersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listBuyerCatalogSellersValidateBeforeCall(q, limit, _callback);
         Type localVarReturnType = new TypeToken<ListBuyerCatalogSellersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBuyerCatalogSellersRequest {
+        private final String q;
+        private Integer limit;
+
+        private APIlistBuyerCatalogSellersRequest(String q) {
+            this.q = q;
+        }
+
+        /**
+         * Set limit
+         * @param limit How many shops to return. (optional, default to 12)
+         * @return APIlistBuyerCatalogSellersRequest
+         */
+        public APIlistBuyerCatalogSellersRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listBuyerCatalogSellers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerCatalogSellersCall(q, limit, _callback);
+        }
+
+        /**
+         * Execute listBuyerCatalogSellers request
+         * @return ListBuyerCatalogSellersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerCatalogSellersResponse execute() throws ApiException {
+            ApiResponse<ListBuyerCatalogSellersResponse> localVarResp = listBuyerCatalogSellersWithHttpInfo(q, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerCatalogSellers request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerCatalogSellersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerCatalogSellersResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerCatalogSellersWithHttpInfo(q, limit);
+        }
+
+        /**
+         * Execute listBuyerCatalogSellers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerCatalogSellersResponse> _callback) throws ApiException {
+            return listBuyerCatalogSellersAsync(q, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerScanSessions
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Find a seller by shop handle or shop name.
+     * Only shops that have listed on Crossly. Exact matches first, then prefix, then by live listing count.
+     * @param q At least two characters of a handle or shop name. (required)
+     * @return APIlistBuyerCatalogSellersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3075,7 +4291,10 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerScanSessionsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistBuyerCatalogSellersRequest listBuyerCatalogSellers(String q) {
+        return new APIlistBuyerCatalogSellersRequest(q);
+    }
+    private okhttp3.Call listBuyerScanSessionsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3130,57 +4349,114 @@ public class BuyerCatalogApi {
 
     }
 
-    /**
-     * Your scanning trips, newest first.
-     * 
-     * @return ListBuyerScanSessionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerScanSessionsResponse listBuyerScanSessions() throws ApiException {
-        ApiResponse<ListBuyerScanSessionsResponse> localVarResp = listBuyerScanSessionsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your scanning trips, newest first.
-     * 
-     * @return ApiResponse&lt;ListBuyerScanSessionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerScanSessionsResponse> listBuyerScanSessionsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListBuyerScanSessionsResponse> listBuyerScanSessionsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listBuyerScanSessionsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListBuyerScanSessionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listBuyerScanSessionsAsync(final ApiCallback<ListBuyerScanSessionsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBuyerScanSessionsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListBuyerScanSessionsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBuyerScanSessionsRequest {
+
+        private APIlistBuyerScanSessionsRequest() {
+        }
+
+        /**
+         * Build call for listBuyerScanSessions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerScanSessionsCall(_callback);
+        }
+
+        /**
+         * Execute listBuyerScanSessions request
+         * @return ListBuyerScanSessionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerScanSessionsResponse execute() throws ApiException {
+            ApiResponse<ListBuyerScanSessionsResponse> localVarResp = listBuyerScanSessionsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerScanSessions request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerScanSessionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerScanSessionsResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerScanSessionsWithHttpInfo();
+        }
+
+        /**
+         * Execute listBuyerScanSessions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerScanSessionsResponse> _callback) throws ApiException {
+            return listBuyerScanSessionsAsync(_callback);
+        }
+    }
+
     /**
-     * Your scanning trips, newest first. (asynchronously)
+     * Your scanning trips, newest first.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistBuyerScanSessionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3193,11 +4469,7 @@ public class BuyerCatalogApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerScanSessionsAsync(final ApiCallback<ListBuyerScanSessionsResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listBuyerScanSessionsValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListBuyerScanSessionsResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistBuyerScanSessionsRequest listBuyerScanSessions() {
+        return new APIlistBuyerScanSessionsRequest();
     }
 }

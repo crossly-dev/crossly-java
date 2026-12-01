@@ -35,6 +35,7 @@ import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataO
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptionsLastMinute;
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation;
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts;
+import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack;
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut;
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptionsPickup;
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptionsSeasonal;
@@ -43,7 +44,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBuyerCatalogListingRentalResponseDataOptions
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerCatalogListingRentalResponseDataOptions {
   public static final String SERIALIZED_NAME_TIER_ONLY = "tierOnly";
   @SerializedName(SERIALIZED_NAME_TIER_ONLY)
@@ -321,9 +322,9 @@ public class GetBuyerCatalogListingRentalResponseDataOptions {
    */
   @JsonAdapter(ApprovalEnum.Adapter.class)
   public enum ApprovalEnum {
-    APPROVAL("approval"),
+    INSTANT("instant"),
     
-    INSTANT("instant");
+    APPROVAL("approval");
 
     private String value;
 
@@ -378,6 +379,10 @@ public class GetBuyerCatalogListingRentalResponseDataOptions {
   public static final String SERIALIZED_NAME_PHOTOS_RETURN = "photosReturn";
   @SerializedName(SERIALIZED_NAME_PHOTOS_RETURN)
   private Boolean photosReturn;
+
+  public static final String SERIALIZED_NAME_PHOTOS_BACK = "photosBack";
+  @SerializedName(SERIALIZED_NAME_PHOTOS_BACK)
+  private GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack photosBack;
 
   public static final String SERIALIZED_NAME_CHECKLIST = "checklist";
   @SerializedName(SERIALIZED_NAME_CHECKLIST)
@@ -1254,6 +1259,29 @@ public class GetBuyerCatalogListingRentalResponseDataOptions {
   }
 
 
+  public GetBuyerCatalogListingRentalResponseDataOptions photosBack(GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack photosBack) {
+    
+    this.photosBack = photosBack;
+    return this;
+  }
+
+   /**
+   * Get photosBack
+   * @return photosBack
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack getPhotosBack() {
+    return photosBack;
+  }
+
+
+  public void setPhotosBack(GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack photosBack) {
+    this.photosBack = photosBack;
+  }
+
+
   public GetBuyerCatalogListingRentalResponseDataOptions checklist(List<String> checklist) {
     
     this.checklist = checklist;
@@ -1447,6 +1475,7 @@ public class GetBuyerCatalogListingRentalResponseDataOptions {
         Objects.equals(this.photosOut, getBuyerCatalogListingRentalResponseDataOptions.photosOut) &&
         Objects.equals(this.photosArrival, getBuyerCatalogListingRentalResponseDataOptions.photosArrival) &&
         Objects.equals(this.photosReturn, getBuyerCatalogListingRentalResponseDataOptions.photosReturn) &&
+        Objects.equals(this.photosBack, getBuyerCatalogListingRentalResponseDataOptions.photosBack) &&
         Objects.equals(this.checklist, getBuyerCatalogListingRentalResponseDataOptions.checklist) &&
         Objects.equals(this.extensions, getBuyerCatalogListingRentalResponseDataOptions.extensions) &&
         Objects.equals(this.buyout, getBuyerCatalogListingRentalResponseDataOptions.buyout) &&
@@ -1461,7 +1490,7 @@ public class GetBuyerCatalogListingRentalResponseDataOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(tierOnly, ratingRequired, mode, dailyCents, weeklyCents, monthlyCents, weekendCents, minDays, maxDays, lengthDiscounts, seasonal, lastMinute, earlyReturn, deposit, depositWaiveRepeatRenters, damageWaiver, cleaningFeeCents, lateFeePerDayCents, lateGraceHours, lostItemCents, quantity, bufferBeforeDays, bufferAfterDays, blackouts, leadDays, advanceDays, startDays, shipping, pickup, shippingPaidBy, insurance, newRenterMaxConcurrent, approval, photosOut, photosArrival, photosReturn, checklist, extensions, buyout, cancellation, lateEscalation, returnPolicy);
+    return Objects.hash(tierOnly, ratingRequired, mode, dailyCents, weeklyCents, monthlyCents, weekendCents, minDays, maxDays, lengthDiscounts, seasonal, lastMinute, earlyReturn, deposit, depositWaiveRepeatRenters, damageWaiver, cleaningFeeCents, lateFeePerDayCents, lateGraceHours, lostItemCents, quantity, bufferBeforeDays, bufferAfterDays, blackouts, leadDays, advanceDays, startDays, shipping, pickup, shippingPaidBy, insurance, newRenterMaxConcurrent, approval, photosOut, photosArrival, photosReturn, photosBack, checklist, extensions, buyout, cancellation, lateEscalation, returnPolicy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1511,6 +1540,7 @@ public class GetBuyerCatalogListingRentalResponseDataOptions {
     sb.append("    photosOut: ").append(toIndentedString(photosOut)).append("\n");
     sb.append("    photosArrival: ").append(toIndentedString(photosArrival)).append("\n");
     sb.append("    photosReturn: ").append(toIndentedString(photosReturn)).append("\n");
+    sb.append("    photosBack: ").append(toIndentedString(photosBack)).append("\n");
     sb.append("    checklist: ").append(toIndentedString(checklist)).append("\n");
     sb.append("    extensions: ").append(toIndentedString(extensions)).append("\n");
     sb.append("    buyout: ").append(toIndentedString(buyout)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateWorldSpaceEventResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWorldSpaceEventResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -38,6 +38,10 @@ public class CreateWorldSpaceEventResponseData {
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
   private OffsetDateTime createdAt;
+
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  private String kind;
 
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
@@ -50,10 +54,6 @@ public class CreateWorldSpaceEventResponseData {
   public static final String SERIALIZED_NAME_CANCELLED_AT = "cancelledAt";
   @SerializedName(SERIALIZED_NAME_CANCELLED_AT)
   private OffsetDateTime cancelledAt;
-
-  public static final String SERIALIZED_NAME_KIND = "kind";
-  @SerializedName(SERIALIZED_NAME_KIND)
-  private String kind;
 
   public static final String SERIALIZED_NAME_STARTS_AT = "startsAt";
   @SerializedName(SERIALIZED_NAME_STARTS_AT)
@@ -128,6 +128,29 @@ public class CreateWorldSpaceEventResponseData {
   }
 
 
+  public CreateWorldSpaceEventResponseData kind(String kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getKind() {
+    return kind;
+  }
+
+
+  public void setKind(String kind) {
+    this.kind = kind;
+  }
+
+
   public CreateWorldSpaceEventResponseData title(String title) {
     
     this.title = title;
@@ -194,29 +217,6 @@ public class CreateWorldSpaceEventResponseData {
 
   public void setCancelledAt(OffsetDateTime cancelledAt) {
     this.cancelledAt = cancelledAt;
-  }
-
-
-  public CreateWorldSpaceEventResponseData kind(String kind) {
-    
-    this.kind = kind;
-    return this;
-  }
-
-   /**
-   * Get kind
-   * @return kind
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getKind() {
-    return kind;
-  }
-
-
-  public void setKind(String kind) {
-    this.kind = kind;
   }
 
 
@@ -369,10 +369,10 @@ public class CreateWorldSpaceEventResponseData {
     CreateWorldSpaceEventResponseData createWorldSpaceEventResponseData = (CreateWorldSpaceEventResponseData) o;
     return Objects.equals(this.id, createWorldSpaceEventResponseData.id) &&
         Objects.equals(this.createdAt, createWorldSpaceEventResponseData.createdAt) &&
+        Objects.equals(this.kind, createWorldSpaceEventResponseData.kind) &&
         Objects.equals(this.title, createWorldSpaceEventResponseData.title) &&
         Objects.equals(this.endsAt, createWorldSpaceEventResponseData.endsAt) &&
         Objects.equals(this.cancelledAt, createWorldSpaceEventResponseData.cancelledAt) &&
-        Objects.equals(this.kind, createWorldSpaceEventResponseData.kind) &&
         Objects.equals(this.startsAt, createWorldSpaceEventResponseData.startsAt) &&
         Objects.equals(this.createdBy, createWorldSpaceEventResponseData.createdBy) &&
         Objects.equals(this.about, createWorldSpaceEventResponseData.about) &&
@@ -387,7 +387,7 @@ public class CreateWorldSpaceEventResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, title, endsAt, cancelledAt, kind, startsAt, createdBy, about, spaceId, remindedAt, clubOnly);
+    return Objects.hash(id, createdAt, kind, title, endsAt, cancelledAt, startsAt, createdBy, about, spaceId, remindedAt, clubOnly);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -403,10 +403,10 @@ public class CreateWorldSpaceEventResponseData {
     sb.append("class CreateWorldSpaceEventResponseData {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
     sb.append("    cancelledAt: ").append(toIndentedString(cancelledAt)).append("\n");
-    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    startsAt: ").append(toIndentedString(startsAt)).append("\n");
     sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
     sb.append("    about: ").append(toIndentedString(about)).append("\n");

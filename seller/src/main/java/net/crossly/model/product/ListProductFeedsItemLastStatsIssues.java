@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListProductFeedsItemLastStatsIssues
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListProductFeedsItemLastStatsIssues {
   public static final String SERIALIZED_NAME_MISSING_IMAGE = "missing_image";
   @SerializedName(SERIALIZED_NAME_MISSING_IMAGE)
@@ -62,6 +62,22 @@ public class ListProductFeedsItemLastStatsIssues {
   public static final String SERIALIZED_NAME_INVALID_GTIN = "invalid_gtin";
   @SerializedName(SERIALIZED_NAME_INVALID_GTIN)
   private BigDecimal invalidGtin;
+
+  public static final String SERIALIZED_NAME_MISSING_LINK = "missing_link";
+  @SerializedName(SERIALIZED_NAME_MISSING_LINK)
+  private BigDecimal missingLink;
+
+  public static final String SERIALIZED_NAME_INVALID_LINK = "invalid_link";
+  @SerializedName(SERIALIZED_NAME_INVALID_LINK)
+  private BigDecimal invalidLink;
+
+  public static final String SERIALIZED_NAME_TITLE_TOO_LONG = "title_too_long";
+  @SerializedName(SERIALIZED_NAME_TITLE_TOO_LONG)
+  private BigDecimal titleTooLong;
+
+  public static final String SERIALIZED_NAME_DESCRIPTION_TOO_LONG = "description_too_long";
+  @SerializedName(SERIALIZED_NAME_DESCRIPTION_TOO_LONG)
+  private BigDecimal descriptionTooLong;
 
   public ListProductFeedsItemLastStatsIssues() { 
   }
@@ -250,6 +266,98 @@ public class ListProductFeedsItemLastStatsIssues {
   }
 
 
+  public ListProductFeedsItemLastStatsIssues missingLink(BigDecimal missingLink) {
+    
+    this.missingLink = missingLink;
+    return this;
+  }
+
+   /**
+   * Get missingLink
+   * @return missingLink
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getMissingLink() {
+    return missingLink;
+  }
+
+
+  public void setMissingLink(BigDecimal missingLink) {
+    this.missingLink = missingLink;
+  }
+
+
+  public ListProductFeedsItemLastStatsIssues invalidLink(BigDecimal invalidLink) {
+    
+    this.invalidLink = invalidLink;
+    return this;
+  }
+
+   /**
+   * Get invalidLink
+   * @return invalidLink
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getInvalidLink() {
+    return invalidLink;
+  }
+
+
+  public void setInvalidLink(BigDecimal invalidLink) {
+    this.invalidLink = invalidLink;
+  }
+
+
+  public ListProductFeedsItemLastStatsIssues titleTooLong(BigDecimal titleTooLong) {
+    
+    this.titleTooLong = titleTooLong;
+    return this;
+  }
+
+   /**
+   * Get titleTooLong
+   * @return titleTooLong
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getTitleTooLong() {
+    return titleTooLong;
+  }
+
+
+  public void setTitleTooLong(BigDecimal titleTooLong) {
+    this.titleTooLong = titleTooLong;
+  }
+
+
+  public ListProductFeedsItemLastStatsIssues descriptionTooLong(BigDecimal descriptionTooLong) {
+    
+    this.descriptionTooLong = descriptionTooLong;
+    return this;
+  }
+
+   /**
+   * Get descriptionTooLong
+   * @return descriptionTooLong
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getDescriptionTooLong() {
+    return descriptionTooLong;
+  }
+
+
+  public void setDescriptionTooLong(BigDecimal descriptionTooLong) {
+    this.descriptionTooLong = descriptionTooLong;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -266,7 +374,11 @@ public class ListProductFeedsItemLastStatsIssues {
         Objects.equals(this.missingBrand, listProductFeedsItemLastStatsIssues.missingBrand) &&
         Objects.equals(this.missingGtin, listProductFeedsItemLastStatsIssues.missingGtin) &&
         Objects.equals(this.missingCategory, listProductFeedsItemLastStatsIssues.missingCategory) &&
-        Objects.equals(this.invalidGtin, listProductFeedsItemLastStatsIssues.invalidGtin);
+        Objects.equals(this.invalidGtin, listProductFeedsItemLastStatsIssues.invalidGtin) &&
+        Objects.equals(this.missingLink, listProductFeedsItemLastStatsIssues.missingLink) &&
+        Objects.equals(this.invalidLink, listProductFeedsItemLastStatsIssues.invalidLink) &&
+        Objects.equals(this.titleTooLong, listProductFeedsItemLastStatsIssues.titleTooLong) &&
+        Objects.equals(this.descriptionTooLong, listProductFeedsItemLastStatsIssues.descriptionTooLong);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -275,7 +387,7 @@ public class ListProductFeedsItemLastStatsIssues {
 
   @Override
   public int hashCode() {
-    return Objects.hash(missingImage, missingTitle, missingPrice, missingDescription, missingBrand, missingGtin, missingCategory, invalidGtin);
+    return Objects.hash(missingImage, missingTitle, missingPrice, missingDescription, missingBrand, missingGtin, missingCategory, invalidGtin, missingLink, invalidLink, titleTooLong, descriptionTooLong);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -297,6 +409,10 @@ public class ListProductFeedsItemLastStatsIssues {
     sb.append("    missingGtin: ").append(toIndentedString(missingGtin)).append("\n");
     sb.append("    missingCategory: ").append(toIndentedString(missingCategory)).append("\n");
     sb.append("    invalidGtin: ").append(toIndentedString(invalidGtin)).append("\n");
+    sb.append("    missingLink: ").append(toIndentedString(missingLink)).append("\n");
+    sb.append("    invalidLink: ").append(toIndentedString(invalidLink)).append("\n");
+    sb.append("    titleTooLong: ").append(toIndentedString(titleTooLong)).append("\n");
+    sb.append("    descriptionTooLong: ").append(toIndentedString(descriptionTooLong)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,6 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -32,7 +33,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetProductFeedReportResponseSample
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetProductFeedReportResponseSample {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -202,6 +203,10 @@ public class GetProductFeedReportResponseSample {
   @SerializedName(SERIALIZED_NAME_ITEM_GROUP_ID)
   private String itemGroupId;
 
+  public static final String SERIALIZED_NAME_SKU = "sku";
+  @SerializedName(SERIALIZED_NAME_SKU)
+  private String sku;
+
   public static final String SERIALIZED_NAME_COLOR = "color";
   @SerializedName(SERIALIZED_NAME_COLOR)
   private String color;
@@ -274,6 +279,30 @@ public class GetProductFeedReportResponseSample {
   public static final String SERIALIZED_NAME_IDENTIFIER_EXISTS = "identifierExists";
   @SerializedName(SERIALIZED_NAME_IDENTIFIER_EXISTS)
   private Boolean identifierExists;
+
+  public static final String SERIALIZED_NAME_CUSTOM_LABELS = "customLabels";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_LABELS)
+  private List<String> customLabels = new ArrayList<String>();
+
+  public static final String SERIALIZED_NAME_SHIPPING = "shipping";
+  @SerializedName(SERIALIZED_NAME_SHIPPING)
+  private List<Map<String, Object>> shipping = new ArrayList<Map<String, Object>>();
+
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  private List<String> tags = new ArrayList<String>();
+
+  public static final String SERIALIZED_NAME_PUBLISHED_AT = "publishedAt";
+  @SerializedName(SERIALIZED_NAME_PUBLISHED_AT)
+  private String publishedAt;
+
+  public static final String SERIALIZED_NAME_UPDATED_AT = "updatedAt";
+  @SerializedName(SERIALIZED_NAME_UPDATED_AT)
+  private String updatedAt;
+
+  public static final String SERIALIZED_NAME_EXTRA = "extra";
+  @SerializedName(SERIALIZED_NAME_EXTRA)
+  private Map<String, Object> extra = new HashMap<String, Object>();
 
   public static final String SERIALIZED_NAME_ISSUES = "issues";
   @SerializedName(SERIALIZED_NAME_ISSUES)
@@ -432,11 +461,11 @@ public class GetProductFeedReportResponseSample {
   }
 
    /**
-   * \&quot;12.50 USD\&quot;.
+   * \&quot;12.50 USD\&quot; (or the feed&#39;s currency).
    * @return price
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "\"12.50 USD\".")
+  @ApiModelProperty(value = "\"12.50 USD\" (or the feed's currency).")
 
   public String getPrice() {
     return price;
@@ -701,6 +730,29 @@ public class GetProductFeedReportResponseSample {
   }
 
 
+  public GetProductFeedReportResponseSample sku(String sku) {
+    
+    this.sku = sku;
+    return this;
+  }
+
+   /**
+   * Get sku
+   * @return sku
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getSku() {
+    return sku;
+  }
+
+
+  public void setSku(String sku) {
+    this.sku = sku;
+  }
+
+
   public GetProductFeedReportResponseSample color(String color) {
     
     this.color = color;
@@ -839,6 +891,164 @@ public class GetProductFeedReportResponseSample {
   }
 
 
+  public GetProductFeedReportResponseSample customLabels(List<String> customLabels) {
+    
+    this.customLabels = customLabels;
+    return this;
+  }
+
+  public GetProductFeedReportResponseSample addCustomLabelsItem(String customLabelsItem) {
+    this.customLabels.add(customLabelsItem);
+    return this;
+  }
+
+   /**
+   * custom_label_0..4 (mapping or per-item override).
+   * @return customLabels
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "custom_label_0..4 (mapping or per-item override).")
+
+  public List<String> getCustomLabels() {
+    return customLabels;
+  }
+
+
+  public void setCustomLabels(List<String> customLabels) {
+    this.customLabels = customLabels;
+  }
+
+
+  public GetProductFeedReportResponseSample shipping(List<Map<String, Object>> shipping) {
+    
+    this.shipping = shipping;
+    return this;
+  }
+
+  public GetProductFeedReportResponseSample addShippingItem(Map<String, Object> shippingItem) {
+    this.shipping.add(shippingItem);
+    return this;
+  }
+
+   /**
+   * Per-item shipping rates, already in the feed&#39;s currency (\&quot;4.95 USD\&quot;).
+   * @return shipping
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Per-item shipping rates, already in the feed's currency (\"4.95 USD\").")
+
+  public List<Map<String, Object>> getShipping() {
+    return shipping;
+  }
+
+
+  public void setShipping(List<Map<String, Object>> shipping) {
+    this.shipping = shipping;
+  }
+
+
+  public GetProductFeedReportResponseSample tags(List<String> tags) {
+    
+    this.tags = tags;
+    return this;
+  }
+
+  public GetProductFeedReportResponseSample addTagsItem(String tagsItem) {
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+   /**
+   * The listing&#39;s tags and dates, for generic feeds.
+   * @return tags
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "The listing's tags and dates, for generic feeds.")
+
+  public List<String> getTags() {
+    return tags;
+  }
+
+
+  public void setTags(List<String> tags) {
+    this.tags = tags;
+  }
+
+
+  public GetProductFeedReportResponseSample publishedAt(String publishedAt) {
+    
+    this.publishedAt = publishedAt;
+    return this;
+  }
+
+   /**
+   * Get publishedAt
+   * @return publishedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getPublishedAt() {
+    return publishedAt;
+  }
+
+
+  public void setPublishedAt(String publishedAt) {
+    this.publishedAt = publishedAt;
+  }
+
+
+  public GetProductFeedReportResponseSample updatedAt(String updatedAt) {
+    
+    this.updatedAt = updatedAt;
+    return this;
+  }
+
+   /**
+   * Get updatedAt
+   * @return updatedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getUpdatedAt() {
+    return updatedAt;
+  }
+
+
+  public void setUpdatedAt(String updatedAt) {
+    this.updatedAt = updatedAt;
+  }
+
+
+  public GetProductFeedReportResponseSample extra(Map<String, Object> extra) {
+    
+    this.extra = extra;
+    return this;
+  }
+
+  public GetProductFeedReportResponseSample putExtraItem(String key, Object extraItem) {
+    this.extra.put(key, extraItem);
+    return this;
+  }
+
+   /**
+   * Values a field mapping produced for columns that have no typed field (generic feeds).
+   * @return extra
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Values a field mapping produced for columns that have no typed field (generic feeds).")
+
+  public Map<String, Object> getExtra() {
+    return extra;
+  }
+
+
+  public void setExtra(Map<String, Object> extra) {
+    this.extra = extra;
+  }
+
+
   public GetProductFeedReportResponseSample issues(List<Map<String, Object>> issues) {
     
     this.issues = issues;
@@ -894,12 +1104,19 @@ public class GetProductFeedReportResponseSample {
         Objects.equals(this.googleProductCategory, getProductFeedReportResponseSample.googleProductCategory) &&
         Objects.equals(this.productType, getProductFeedReportResponseSample.productType) &&
         Objects.equals(this.itemGroupId, getProductFeedReportResponseSample.itemGroupId) &&
+        Objects.equals(this.sku, getProductFeedReportResponseSample.sku) &&
         Objects.equals(this.color, getProductFeedReportResponseSample.color) &&
         Objects.equals(this.size, getProductFeedReportResponseSample.size) &&
         Objects.equals(this.material, getProductFeedReportResponseSample.material) &&
         Objects.equals(this.gender, getProductFeedReportResponseSample.gender) &&
         Objects.equals(this.shippingWeight, getProductFeedReportResponseSample.shippingWeight) &&
         Objects.equals(this.identifierExists, getProductFeedReportResponseSample.identifierExists) &&
+        Objects.equals(this.customLabels, getProductFeedReportResponseSample.customLabels) &&
+        Objects.equals(this.shipping, getProductFeedReportResponseSample.shipping) &&
+        Objects.equals(this.tags, getProductFeedReportResponseSample.tags) &&
+        Objects.equals(this.publishedAt, getProductFeedReportResponseSample.publishedAt) &&
+        Objects.equals(this.updatedAt, getProductFeedReportResponseSample.updatedAt) &&
+        Objects.equals(this.extra, getProductFeedReportResponseSample.extra) &&
         Objects.equals(this.issues, getProductFeedReportResponseSample.issues);
   }
 
@@ -909,7 +1126,7 @@ public class GetProductFeedReportResponseSample {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, description, link, imageLink, additionalImageLinks, price, salePrice, salePriceEffectiveDate, availability, quantity, condition, brand, gtin, mpn, googleProductCategory, productType, itemGroupId, color, size, material, gender, shippingWeight, identifierExists, issues);
+    return Objects.hash(id, title, description, link, imageLink, additionalImageLinks, price, salePrice, salePriceEffectiveDate, availability, quantity, condition, brand, gtin, mpn, googleProductCategory, productType, itemGroupId, sku, color, size, material, gender, shippingWeight, identifierExists, customLabels, shipping, tags, publishedAt, updatedAt, extra, issues);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -941,12 +1158,19 @@ public class GetProductFeedReportResponseSample {
     sb.append("    googleProductCategory: ").append(toIndentedString(googleProductCategory)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    itemGroupId: ").append(toIndentedString(itemGroupId)).append("\n");
+    sb.append("    sku: ").append(toIndentedString(sku)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    material: ").append(toIndentedString(material)).append("\n");
     sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
     sb.append("    shippingWeight: ").append(toIndentedString(shippingWeight)).append("\n");
     sb.append("    identifierExists: ").append(toIndentedString(identifierExists)).append("\n");
+    sb.append("    customLabels: ").append(toIndentedString(customLabels)).append("\n");
+    sb.append("    shipping: ").append(toIndentedString(shipping)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    publishedAt: ").append(toIndentedString(publishedAt)).append("\n");
+    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    extra: ").append(toIndentedString(extra)).append("\n");
     sb.append("    issues: ").append(toIndentedString(issues)).append("\n");
     sb.append("}");
     return sb.toString();

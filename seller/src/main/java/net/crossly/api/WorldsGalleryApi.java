@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,11 +27,17 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.common.CreateSaleBulkDeleteRequest;
+import net.crossly.model.world.CreateWorldExperienceGalleryRequest;
+import net.crossly.model.world.CreateWorldExperienceGalleryUploadUrlRequest;
 import net.crossly.model.world.CreateWorldExperienceGalleryUploadUrlResponse;
 import net.crossly.model.spatial.DeleteSpatialSceneGrantResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.world.GetWorldExperienceGalleryResponse;
+import net.crossly.model.world.UpdateWorldExperienceGalleryRequest;
+import net.crossly.model.world.UpdateWorldExperienceGalleryRoleRequest;
 import net.crossly.model.world.UpdateWorldExperienceGalleryRoleResponse;
+import net.crossly.model.world.UpdateWorldExperienceGalleryTrailerUrlRequest;
 import net.crossly.model.common.WorldExperienceGalleryResponse;
 
 import java.lang.reflect.Type;
@@ -77,25 +83,7 @@ public class WorldsGalleryApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createWorldExperienceGallery
-     * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceGalleryCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceGalleryCall(String experienceId, CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -110,7 +98,7 @@ public class WorldsGalleryApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperienceGalleryRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/gallery"
@@ -131,7 +119,7 @@ public class WorldsGalleryApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -143,7 +131,7 @@ public class WorldsGalleryApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperienceGalleryValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceGalleryValidateBeforeCall(String experienceId, CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -151,90 +139,133 @@ public class WorldsGalleryApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperienceGalleryCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceGalleryCall(experienceId, createWorldExperienceGalleryRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
-     * 
-     * @param experienceId  (required)
-     * @return WorldExperienceGalleryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldExperienceGalleryResponse createWorldExperienceGallery(String experienceId) throws ApiException {
-        ApiResponse<WorldExperienceGalleryResponse> localVarResp = createWorldExperienceGalleryWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;WorldExperienceGalleryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WorldExperienceGalleryResponse> createWorldExperienceGalleryWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperienceGalleryValidateBeforeCall(experienceId, null);
+    private ApiResponse<WorldExperienceGalleryResponse> createWorldExperienceGalleryWithHttpInfo(String experienceId, CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperienceGalleryValidateBeforeCall(experienceId, createWorldExperienceGalleryRequest, null);
         Type localVarReturnType = new TypeToken<WorldExperienceGalleryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceGalleryAsync(String experienceId, final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceGalleryAsync(String experienceId, CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest, final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperienceGalleryValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceGalleryValidateBeforeCall(experienceId, createWorldExperienceGalleryRequest, _callback);
         Type localVarReturnType = new TypeToken<WorldExperienceGalleryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceGalleryRequest {
+        private final String experienceId;
+        private CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest;
+
+        private APIcreateWorldExperienceGalleryRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set createWorldExperienceGalleryRequest
+         * @param createWorldExperienceGalleryRequest  (optional)
+         * @return APIcreateWorldExperienceGalleryRequest
+         */
+        public APIcreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest(CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest) {
+            this.createWorldExperienceGalleryRequest = createWorldExperienceGalleryRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperienceGallery
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceGalleryCall(experienceId, createWorldExperienceGalleryRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceGallery request
+         * @return WorldExperienceGalleryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WorldExperienceGalleryResponse execute() throws ApiException {
+            ApiResponse<WorldExperienceGalleryResponse> localVarResp = createWorldExperienceGalleryWithHttpInfo(experienceId, createWorldExperienceGalleryRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceGallery request with HTTP info returned
+         * @return ApiResponse&lt;WorldExperienceGalleryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WorldExperienceGalleryResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceGalleryWithHttpInfo(experienceId, createWorldExperienceGalleryRequest);
+        }
+
+        /**
+         * Execute createWorldExperienceGallery request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
+            return createWorldExperienceGalleryAsync(experienceId, createWorldExperienceGalleryRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldExperienceGalleryUploadUrl
+     * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldExperienceGalleryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -247,7 +278,10 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldExperienceGalleryUploadUrlCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceGalleryRequest createWorldExperienceGallery(String experienceId) {
+        return new APIcreateWorldExperienceGalleryRequest(experienceId);
+    }
+    private okhttp3.Call createWorldExperienceGalleryUploadUrlCall(String experienceId, CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -262,7 +296,7 @@ public class WorldsGalleryApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperienceGalleryUploadUrlRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/gallery/upload-url"
@@ -283,7 +317,7 @@ public class WorldsGalleryApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -295,7 +329,7 @@ public class WorldsGalleryApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperienceGalleryUploadUrlValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceGalleryUploadUrlValidateBeforeCall(String experienceId, CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -303,91 +337,133 @@ public class WorldsGalleryApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperienceGalleryUploadUrlCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceGalleryUploadUrlCall(experienceId, createWorldExperienceGalleryUploadUrlRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
-     * 
-     * @param experienceId  (required)
-     * @return CreateWorldExperienceGalleryUploadUrlResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldExperienceGalleryUploadUrlResponse createWorldExperienceGalleryUploadUrl(String experienceId) throws ApiException {
-        ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse> localVarResp = createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;CreateWorldExperienceGalleryUploadUrlResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse> createWorldExperienceGalleryUploadUrlWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperienceGalleryUploadUrlValidateBeforeCall(experienceId, null);
+    private ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse> createWorldExperienceGalleryUploadUrlWithHttpInfo(String experienceId, CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperienceGalleryUploadUrlValidateBeforeCall(experienceId, createWorldExperienceGalleryUploadUrlRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceGalleryUploadUrlResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceGalleryUploadUrlAsync(String experienceId, final ApiCallback<CreateWorldExperienceGalleryUploadUrlResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceGalleryUploadUrlAsync(String experienceId, CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest, final ApiCallback<CreateWorldExperienceGalleryUploadUrlResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperienceGalleryUploadUrlValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceGalleryUploadUrlValidateBeforeCall(experienceId, createWorldExperienceGalleryUploadUrlRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceGalleryUploadUrlResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceGalleryUploadUrlRequest {
+        private final String experienceId;
+        private CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest;
+
+        private APIcreateWorldExperienceGalleryUploadUrlRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set createWorldExperienceGalleryUploadUrlRequest
+         * @param createWorldExperienceGalleryUploadUrlRequest  (optional)
+         * @return APIcreateWorldExperienceGalleryUploadUrlRequest
+         */
+        public APIcreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest(CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest) {
+            this.createWorldExperienceGalleryUploadUrlRequest = createWorldExperienceGalleryUploadUrlRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperienceGalleryUploadUrl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceGalleryUploadUrlCall(experienceId, createWorldExperienceGalleryUploadUrlRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceGalleryUploadUrl request
+         * @return CreateWorldExperienceGalleryUploadUrlResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldExperienceGalleryUploadUrlResponse execute() throws ApiException {
+            ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse> localVarResp = createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId, createWorldExperienceGalleryUploadUrlRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceGalleryUploadUrl request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldExperienceGalleryUploadUrlResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId, createWorldExperienceGalleryUploadUrlRequest);
+        }
+
+        /**
+         * Execute createWorldExperienceGalleryUploadUrl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldExperienceGalleryUploadUrlResponse> _callback) throws ApiException {
+            return createWorldExperienceGalleryUploadUrlAsync(experienceId, createWorldExperienceGalleryUploadUrlRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWorldExperienceGallery
+     * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
+     * 
      * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldExperienceGalleryUploadUrlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -400,7 +476,10 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWorldExperienceGalleryCall(String experienceId, String mediaId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrl(String experienceId) {
+        return new APIcreateWorldExperienceGalleryUploadUrlRequest(experienceId);
+    }
+    private okhttp3.Call deleteWorldExperienceGalleryCall(String experienceId, String mediaId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -467,88 +546,120 @@ public class WorldsGalleryApi {
 
     }
 
-    /**
-     * Take an item off the game&#39;s page now.
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @return DeleteSpatialSceneGrantResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteSpatialSceneGrantResponse deleteWorldExperienceGallery(String experienceId, String mediaId) throws ApiException {
-        ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteWorldExperienceGalleryWithHttpInfo(experienceId, mediaId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take an item off the game&#39;s page now.
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteSpatialSceneGrantResponse> deleteWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId) throws ApiException {
+    private ApiResponse<DeleteSpatialSceneGrantResponse> deleteWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId) throws ApiException {
         okhttp3.Call localVarCall = deleteWorldExperienceGalleryValidateBeforeCall(experienceId, mediaId, null);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take an item off the game&#39;s page now. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWorldExperienceGalleryAsync(String experienceId, String mediaId, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWorldExperienceGalleryAsync(String experienceId, String mediaId, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWorldExperienceGalleryValidateBeforeCall(experienceId, mediaId, _callback);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWorldExperienceGalleryRequest {
+        private final String experienceId;
+        private final String mediaId;
+
+        private APIdeleteWorldExperienceGalleryRequest(String experienceId, String mediaId) {
+            this.experienceId = experienceId;
+            this.mediaId = mediaId;
+        }
+
+        /**
+         * Build call for deleteWorldExperienceGallery
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWorldExperienceGalleryCall(experienceId, mediaId, _callback);
+        }
+
+        /**
+         * Execute deleteWorldExperienceGallery request
+         * @return DeleteSpatialSceneGrantResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteSpatialSceneGrantResponse execute() throws ApiException {
+            ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteWorldExperienceGalleryWithHttpInfo(experienceId, mediaId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWorldExperienceGallery request with HTTP info returned
+         * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteSpatialSceneGrantResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWorldExperienceGalleryWithHttpInfo(experienceId, mediaId);
+        }
+
+        /**
+         * Execute deleteWorldExperienceGallery request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+            return deleteWorldExperienceGalleryAsync(experienceId, mediaId, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldExperienceGallery
+     * Take an item off the game&#39;s page now.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param mediaId  (required)
+     * @return APIdeleteWorldExperienceGalleryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -561,7 +672,10 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldExperienceGalleryCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWorldExperienceGalleryRequest deleteWorldExperienceGallery(String experienceId, String mediaId) {
+        return new APIdeleteWorldExperienceGalleryRequest(experienceId, mediaId);
+    }
+    private okhttp3.Call getWorldExperienceGalleryCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -622,86 +736,117 @@ public class WorldsGalleryApi {
 
     }
 
-    /**
-     * The game&#39;s gallery: every screenshot and video with its review state (pending / approved / rejected with the reviewer&#39;s note), position and caption, plus the limits.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceGalleryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceGalleryResponse getWorldExperienceGallery(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceGalleryResponse> localVarResp = getWorldExperienceGalleryWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The game&#39;s gallery: every screenshot and video with its review state (pending / approved / rejected with the reviewer&#39;s note), position and caption, plus the limits.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceGalleryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceGalleryResponse> getWorldExperienceGalleryWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<GetWorldExperienceGalleryResponse> getWorldExperienceGalleryWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = getWorldExperienceGalleryValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceGalleryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The game&#39;s gallery: every screenshot and video with its review state (pending / approved / rejected with the reviewer&#39;s note), position and caption, plus the limits. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceGalleryAsync(String experienceId, final ApiCallback<GetWorldExperienceGalleryResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceGalleryAsync(String experienceId, final ApiCallback<GetWorldExperienceGalleryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldExperienceGalleryValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceGalleryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceGalleryRequest {
+        private final String experienceId;
+
+        private APIgetWorldExperienceGalleryRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for getWorldExperienceGallery
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceGalleryCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceGallery request
+         * @return GetWorldExperienceGalleryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceGalleryResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceGalleryResponse> localVarResp = getWorldExperienceGalleryWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceGallery request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceGalleryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceGalleryResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceGalleryWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute getWorldExperienceGallery request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceGalleryResponse> _callback) throws ApiException {
+            return getWorldExperienceGalleryAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceGallery
+     * The game&#39;s gallery: every screenshot and video with its review state (pending / approved / rejected with the reviewer&#39;s note), position and caption, plus the limits.
+     * 
      * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWorldExperienceGalleryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -714,7 +859,10 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceGalleryCall(String experienceId, String mediaId, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceGalleryRequest getWorldExperienceGallery(String experienceId) {
+        return new APIgetWorldExperienceGalleryRequest(experienceId);
+    }
+    private okhttp3.Call updateWorldExperienceGalleryCall(String experienceId, String mediaId, UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -729,7 +877,7 @@ public class WorldsGalleryApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperienceGalleryRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/gallery/{mediaId}"
@@ -751,7 +899,7 @@ public class WorldsGalleryApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -763,7 +911,7 @@ public class WorldsGalleryApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceGalleryValidateBeforeCall(String experienceId, String mediaId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceGalleryValidateBeforeCall(String experienceId, String mediaId, UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -776,93 +924,136 @@ public class WorldsGalleryApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryCall(experienceId, mediaId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryCall(experienceId, mediaId, updateWorldExperienceGalleryRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change an item&#39;s caption (filtered; an approved item with a new caption goes back to review).
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @return WorldExperienceGalleryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldExperienceGalleryResponse updateWorldExperienceGallery(String experienceId, String mediaId) throws ApiException {
-        ApiResponse<WorldExperienceGalleryResponse> localVarResp = updateWorldExperienceGalleryWithHttpInfo(experienceId, mediaId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change an item&#39;s caption (filtered; an approved item with a new caption goes back to review).
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @return ApiResponse&lt;WorldExperienceGalleryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WorldExperienceGalleryResponse> updateWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryValidateBeforeCall(experienceId, mediaId, null);
+    private ApiResponse<WorldExperienceGalleryResponse> updateWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId, UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryValidateBeforeCall(experienceId, mediaId, updateWorldExperienceGalleryRequest, null);
         Type localVarReturnType = new TypeToken<WorldExperienceGalleryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change an item&#39;s caption (filtered; an approved item with a new caption goes back to review). (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWorldExperienceGalleryAsync(String experienceId, String mediaId, final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceGalleryAsync(String experienceId, String mediaId, UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest, final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryValidateBeforeCall(experienceId, mediaId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryValidateBeforeCall(experienceId, mediaId, updateWorldExperienceGalleryRequest, _callback);
         Type localVarReturnType = new TypeToken<WorldExperienceGalleryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWorldExperienceGalleryRequest {
+        private final String experienceId;
+        private final String mediaId;
+        private UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest;
+
+        private APIupdateWorldExperienceGalleryRequest(String experienceId, String mediaId) {
+            this.experienceId = experienceId;
+            this.mediaId = mediaId;
+        }
+
+        /**
+         * Set updateWorldExperienceGalleryRequest
+         * @param updateWorldExperienceGalleryRequest  (optional)
+         * @return APIupdateWorldExperienceGalleryRequest
+         */
+        public APIupdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest(UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest) {
+            this.updateWorldExperienceGalleryRequest = updateWorldExperienceGalleryRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceGallery
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceGalleryCall(experienceId, mediaId, updateWorldExperienceGalleryRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceGallery request
+         * @return WorldExperienceGalleryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WorldExperienceGalleryResponse execute() throws ApiException {
+            ApiResponse<WorldExperienceGalleryResponse> localVarResp = updateWorldExperienceGalleryWithHttpInfo(experienceId, mediaId, updateWorldExperienceGalleryRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceGallery request with HTTP info returned
+         * @return ApiResponse&lt;WorldExperienceGalleryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WorldExperienceGalleryResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceGalleryWithHttpInfo(experienceId, mediaId, updateWorldExperienceGalleryRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceGallery request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
+            return updateWorldExperienceGalleryAsync(experienceId, mediaId, updateWorldExperienceGalleryRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceGalleryOrder
+     * Change an item&#39;s caption (filtered; an approved item with a new caption goes back to review).
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param mediaId  (required)
+     * @return APIupdateWorldExperienceGalleryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -875,7 +1066,10 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceGalleryOrderCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWorldExperienceGalleryRequest updateWorldExperienceGallery(String experienceId, String mediaId) {
+        return new APIupdateWorldExperienceGalleryRequest(experienceId, mediaId);
+    }
+    private okhttp3.Call updateWorldExperienceGalleryOrderCall(String experienceId, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -890,7 +1084,7 @@ public class WorldsGalleryApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSaleBulkDeleteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/gallery/order"
@@ -911,7 +1105,7 @@ public class WorldsGalleryApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -923,7 +1117,7 @@ public class WorldsGalleryApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceGalleryOrderValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceGalleryOrderValidateBeforeCall(String experienceId, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -931,91 +1125,133 @@ public class WorldsGalleryApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryOrderCall(experienceId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryOrderCall(experienceId, createSaleBulkDeleteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
-     * 
-     * @param experienceId  (required)
-     * @return UpdateWorldExperienceGalleryRoleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryOrder(String experienceId) throws ApiException {
-        ApiResponse<UpdateWorldExperienceGalleryRoleResponse> localVarResp = updateWorldExperienceGalleryOrderWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;UpdateWorldExperienceGalleryRoleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryOrderWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryOrderValidateBeforeCall(experienceId, null);
+    private ApiResponse<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryOrderWithHttpInfo(String experienceId, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryOrderValidateBeforeCall(experienceId, createSaleBulkDeleteRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceGalleryRoleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWorldExperienceGalleryOrderAsync(String experienceId, final ApiCallback<UpdateWorldExperienceGalleryRoleResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceGalleryOrderAsync(String experienceId, CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, final ApiCallback<UpdateWorldExperienceGalleryRoleResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryOrderValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryOrderValidateBeforeCall(experienceId, createSaleBulkDeleteRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceGalleryRoleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWorldExperienceGalleryOrderRequest {
+        private final String experienceId;
+        private CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest;
+
+        private APIupdateWorldExperienceGalleryOrderRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set createSaleBulkDeleteRequest
+         * @param createSaleBulkDeleteRequest  (optional)
+         * @return APIupdateWorldExperienceGalleryOrderRequest
+         */
+        public APIupdateWorldExperienceGalleryOrderRequest createSaleBulkDeleteRequest(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest) {
+            this.createSaleBulkDeleteRequest = createSaleBulkDeleteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceGalleryOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceGalleryOrderCall(experienceId, createSaleBulkDeleteRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryOrder request
+         * @return UpdateWorldExperienceGalleryRoleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWorldExperienceGalleryRoleResponse execute() throws ApiException {
+            ApiResponse<UpdateWorldExperienceGalleryRoleResponse> localVarResp = updateWorldExperienceGalleryOrderWithHttpInfo(experienceId, createSaleBulkDeleteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryOrder request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWorldExperienceGalleryRoleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWorldExperienceGalleryRoleResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceGalleryOrderWithHttpInfo(experienceId, createSaleBulkDeleteRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWorldExperienceGalleryRoleResponse> _callback) throws ApiException {
+            return updateWorldExperienceGalleryOrderAsync(experienceId, createSaleBulkDeleteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceGalleryRole
+     * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
+     * 
      * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateWorldExperienceGalleryOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1028,7 +1264,10 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceGalleryRoleCall(String experienceId, String mediaId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWorldExperienceGalleryOrderRequest updateWorldExperienceGalleryOrder(String experienceId) {
+        return new APIupdateWorldExperienceGalleryOrderRequest(experienceId);
+    }
+    private okhttp3.Call updateWorldExperienceGalleryRoleCall(String experienceId, String mediaId, UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1043,7 +1282,7 @@ public class WorldsGalleryApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperienceGalleryRoleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/gallery/{mediaId}/role"
@@ -1065,7 +1304,7 @@ public class WorldsGalleryApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1077,7 +1316,7 @@ public class WorldsGalleryApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceGalleryRoleValidateBeforeCall(String experienceId, String mediaId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceGalleryRoleValidateBeforeCall(String experienceId, String mediaId, UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -1090,93 +1329,136 @@ public class WorldsGalleryApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryRoleCall(experienceId, mediaId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryRoleCall(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Make an item the game&#39;s icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @return UpdateWorldExperienceGalleryRoleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryRole(String experienceId, String mediaId) throws ApiException {
-        ApiResponse<UpdateWorldExperienceGalleryRoleResponse> localVarResp = updateWorldExperienceGalleryRoleWithHttpInfo(experienceId, mediaId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Make an item the game&#39;s icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @return ApiResponse&lt;UpdateWorldExperienceGalleryRoleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryRoleWithHttpInfo(String experienceId, String mediaId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryRoleValidateBeforeCall(experienceId, mediaId, null);
+    private ApiResponse<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryRoleWithHttpInfo(String experienceId, String mediaId, UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryRoleValidateBeforeCall(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceGalleryRoleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Make an item the game&#39;s icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param mediaId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWorldExperienceGalleryRoleAsync(String experienceId, String mediaId, final ApiCallback<UpdateWorldExperienceGalleryRoleResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceGalleryRoleAsync(String experienceId, String mediaId, UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest, final ApiCallback<UpdateWorldExperienceGalleryRoleResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryRoleValidateBeforeCall(experienceId, mediaId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryRoleValidateBeforeCall(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceGalleryRoleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWorldExperienceGalleryRoleRequest {
+        private final String experienceId;
+        private final String mediaId;
+        private UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest;
+
+        private APIupdateWorldExperienceGalleryRoleRequest(String experienceId, String mediaId) {
+            this.experienceId = experienceId;
+            this.mediaId = mediaId;
+        }
+
+        /**
+         * Set updateWorldExperienceGalleryRoleRequest
+         * @param updateWorldExperienceGalleryRoleRequest  (optional)
+         * @return APIupdateWorldExperienceGalleryRoleRequest
+         */
+        public APIupdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest(UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest) {
+            this.updateWorldExperienceGalleryRoleRequest = updateWorldExperienceGalleryRoleRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceGalleryRole
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceGalleryRoleCall(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryRole request
+         * @return UpdateWorldExperienceGalleryRoleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWorldExperienceGalleryRoleResponse execute() throws ApiException {
+            ApiResponse<UpdateWorldExperienceGalleryRoleResponse> localVarResp = updateWorldExperienceGalleryRoleWithHttpInfo(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryRole request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWorldExperienceGalleryRoleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWorldExperienceGalleryRoleResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceGalleryRoleWithHttpInfo(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryRole request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWorldExperienceGalleryRoleResponse> _callback) throws ApiException {
+            return updateWorldExperienceGalleryRoleAsync(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceGalleryTrailerUrl
+     * Make an item the game&#39;s icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param mediaId  (required)
+     * @return APIupdateWorldExperienceGalleryRoleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1189,7 +1471,10 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceGalleryTrailerUrlCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRole(String experienceId, String mediaId) {
+        return new APIupdateWorldExperienceGalleryRoleRequest(experienceId, mediaId);
+    }
+    private okhttp3.Call updateWorldExperienceGalleryTrailerUrlCall(String experienceId, UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1204,7 +1489,7 @@ public class WorldsGalleryApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperienceGalleryTrailerUrlRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/gallery/trailer-url"
@@ -1225,7 +1510,7 @@ public class WorldsGalleryApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1237,7 +1522,7 @@ public class WorldsGalleryApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceGalleryTrailerUrlValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceGalleryTrailerUrlValidateBeforeCall(String experienceId, UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -1245,65 +1530,133 @@ public class WorldsGalleryApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryTrailerUrlCall(experienceId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryTrailerUrlCall(experienceId, updateWorldExperienceGalleryTrailerUrlRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
-     * 
-     * @param experienceId  (required)
-     * @return WorldExperienceGalleryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldExperienceGalleryResponse updateWorldExperienceGalleryTrailerUrl(String experienceId) throws ApiException {
-        ApiResponse<WorldExperienceGalleryResponse> localVarResp = updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;WorldExperienceGalleryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WorldExperienceGalleryResponse> updateWorldExperienceGalleryTrailerUrlWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryTrailerUrlValidateBeforeCall(experienceId, null);
+    private ApiResponse<WorldExperienceGalleryResponse> updateWorldExperienceGalleryTrailerUrlWithHttpInfo(String experienceId, UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryTrailerUrlValidateBeforeCall(experienceId, updateWorldExperienceGalleryTrailerUrlRequest, null);
         Type localVarReturnType = new TypeToken<WorldExperienceGalleryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateWorldExperienceGalleryTrailerUrlAsync(String experienceId, UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest, final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateWorldExperienceGalleryTrailerUrlValidateBeforeCall(experienceId, updateWorldExperienceGalleryTrailerUrlRequest, _callback);
+        Type localVarReturnType = new TypeToken<WorldExperienceGalleryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateWorldExperienceGalleryTrailerUrlRequest {
+        private final String experienceId;
+        private UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest;
+
+        private APIupdateWorldExperienceGalleryTrailerUrlRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set updateWorldExperienceGalleryTrailerUrlRequest
+         * @param updateWorldExperienceGalleryTrailerUrlRequest  (optional)
+         * @return APIupdateWorldExperienceGalleryTrailerUrlRequest
+         */
+        public APIupdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest(UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest) {
+            this.updateWorldExperienceGalleryTrailerUrlRequest = updateWorldExperienceGalleryTrailerUrlRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceGalleryTrailerUrl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceGalleryTrailerUrlCall(experienceId, updateWorldExperienceGalleryTrailerUrlRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryTrailerUrl request
+         * @return WorldExperienceGalleryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WorldExperienceGalleryResponse execute() throws ApiException {
+            ApiResponse<WorldExperienceGalleryResponse> localVarResp = updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId, updateWorldExperienceGalleryTrailerUrlRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryTrailerUrl request with HTTP info returned
+         * @return ApiResponse&lt;WorldExperienceGalleryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WorldExperienceGalleryResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId, updateWorldExperienceGalleryTrailerUrlRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceGalleryTrailerUrl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
+            return updateWorldExperienceGalleryTrailerUrlAsync(experienceId, updateWorldExperienceGalleryTrailerUrlRequest, _callback);
+        }
+    }
+
     /**
-     * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link). (asynchronously)
+     * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
      * 
      * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateWorldExperienceGalleryTrailerUrlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1316,11 +1669,7 @@ public class WorldsGalleryApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceGalleryTrailerUrlAsync(String experienceId, final ApiCallback<WorldExperienceGalleryResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateWorldExperienceGalleryTrailerUrlValidateBeforeCall(experienceId, _callback);
-        Type localVarReturnType = new TypeToken<WorldExperienceGalleryResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrl(String experienceId) {
+        return new APIupdateWorldExperienceGalleryTrailerUrlRequest(experienceId);
     }
 }

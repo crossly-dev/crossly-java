@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 <a name="createStallBook"></a>
 # **createStallBook**
-> CreateStallBookResponse createStallBook()
+> CreateStallBookResponse createStallBook().execute();
 
 Book and pay for a pop-up stall: { street, spotIndex, rail, unit: \&quot;day\&quot;, startDate, days } or { ..., unit: \&quot;event\&quot;, eventIds }, optional booth { canopy, pattern, lights, counter, piece } (premium values need holding; checked before paying). Paid up front; full-access token and Idempotency-Key required.
 
@@ -43,7 +43,8 @@ public class Example {
 
     StallsApi apiInstance = new StallsApi(defaultClient);
     try {
-      CreateStallBookResponse result = apiInstance.createStallBook();
+      CreateStallBookResponse result = apiInstance.createStallBook()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#createStallBook");
@@ -85,7 +86,7 @@ This endpoint does not need any parameter.
 
 <a name="createStallBookingCancel"></a>
 # **createStallBookingCancel**
-> CreateStallBookingCancelResponse createStallBookingCancel(id)
+> CreateStallBookingCancelResponse createStallBookingCancel(id).execute();
 
 Cancel a stall before it opens: a full refund on the rail it was paid on. Final once it has opened.
 
@@ -111,7 +112,8 @@ public class Example {
     StallsApi apiInstance = new StallsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateStallBookingCancelResponse result = apiInstance.createStallBookingCancel(id);
+      CreateStallBookingCancelResponse result = apiInstance.createStallBookingCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#createStallBookingCancel");
@@ -156,7 +158,7 @@ Name | Type | Description  | Notes
 
 <a name="getStallBookingCounter"></a>
 # **getStallBookingCounter**
-> GetStallBookingCounterResponse getStallBookingCounter(id)
+> GetStallBookingCounterResponse getStallBookingCounter(id).execute();
 
 A stall counter: the listings you picked (in order), its booth kind and capacity.
 
@@ -182,7 +184,8 @@ public class Example {
     StallsApi apiInstance = new StallsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetStallBookingCounterResponse result = apiInstance.getStallBookingCounter(id);
+      GetStallBookingCounterResponse result = apiInstance.getStallBookingCounter(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#getStallBookingCounter");
@@ -227,7 +230,7 @@ Name | Type | Description  | Notes
 
 <a name="getStallQuote"></a>
 # **getStallQuote**
-> GetStallQuoteResponse getStallQuote(street, spot, unit, start, days, events)
+> GetStallQuoteResponse getStallQuote(street, spot).unit(unit).start(start).days(days).events(events).execute();
 
 Quote a stall: street, spot, and either unit&#x3D;day with start (YYYY-MM-DD) and days, or unit&#x3D;event with events (comma-separated event ids). Returns the line items in cents, the rails the spot accepts and whether it is bookable.
 
@@ -258,7 +261,12 @@ public class Example {
     Integer days = 56; // Integer | How many days (unit=day).
     String events = "events_example"; // String | Comma-separated street event ids (unit=event).
     try {
-      GetStallQuoteResponse result = apiInstance.getStallQuote(street, spot, unit, start, days, events);
+      GetStallQuoteResponse result = apiInstance.getStallQuote(street, spot)
+            .unit(unit)
+            .start(start)
+            .days(days)
+            .events(events)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#getStallQuote");
@@ -308,7 +316,7 @@ Name | Type | Description  | Notes
 
 <a name="getStallStreetAerial"></a>
 # **getStallStreetAerial**
-> GetStallStreetAerialResponse getStallStreetAerial(slug)
+> GetStallStreetAerialResponse getStallStreetAerial(slug).from(from).days(days).execute();
 
 A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
 
@@ -333,8 +341,13 @@ public class Example {
 
     StallsApi apiInstance = new StallsApi(defaultClient);
     String slug = "slug_example"; // String | 
+    String from = "from_example"; // String | 
+    BigDecimal days = new BigDecimal(78); // BigDecimal | 
     try {
-      GetStallStreetAerialResponse result = apiInstance.getStallStreetAerial(slug);
+      GetStallStreetAerialResponse result = apiInstance.getStallStreetAerial(slug)
+            .from(from)
+            .days(days)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#getStallStreetAerial");
@@ -352,6 +365,8 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **from** | **String**|  | [optional]
+ **days** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -379,7 +394,7 @@ Name | Type | Description  | Notes
 
 <a name="listStallListingSearch"></a>
 # **listStallListingSearch**
-> ListStallListingSearchResponse listStallListingSearch()
+> ListStallListingSearchResponse listStallListingSearch().execute();
 
 Search ANY of your live Crossly listings for a stall counter or convention booth: q, category, min, max (cents), street (marks what its terms allow), limit, offset.
 
@@ -404,7 +419,8 @@ public class Example {
 
     StallsApi apiInstance = new StallsApi(defaultClient);
     try {
-      ListStallListingSearchResponse result = apiInstance.listStallListingSearch();
+      ListStallListingSearchResponse result = apiInstance.listStallListingSearch()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#listStallListingSearch");
@@ -446,7 +462,7 @@ This endpoint does not need any parameter.
 
 <a name="listStallMine"></a>
 # **listStallMine**
-> ListStallMineResponse listStallMine()
+> ListStallMineResponse listStallMine().execute();
 
 Your stall bookings, newest first, with visits, offers and sales while the stall was up.
 
@@ -471,7 +487,8 @@ public class Example {
 
     StallsApi apiInstance = new StallsApi(defaultClient);
     try {
-      ListStallMineResponse result = apiInstance.listStallMine();
+      ListStallMineResponse result = apiInstance.listStallMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#listStallMine");
@@ -513,7 +530,7 @@ This endpoint does not need any parameter.
 
 <a name="listStreetEvents"></a>
 # **listStreetEvents**
-> ListStreetEventsResponse listStreetEvents(slug)
+> ListStreetEventsResponse listStreetEvents(slug).execute();
 
 Current and upcoming street events (Night Market, Swap Meet) on a street, soonest first.
 
@@ -539,7 +556,8 @@ public class Example {
     StallsApi apiInstance = new StallsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListStreetEventsResponse result = apiInstance.listStreetEvents(slug);
+      ListStreetEventsResponse result = apiInstance.listStreetEvents(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#listStreetEvents");
@@ -584,7 +602,7 @@ Name | Type | Description  | Notes
 
 <a name="listStreetStalls"></a>
 # **listStreetStalls**
-> ListStreetStallsResponse listStreetStalls(slug)
+> ListStreetStallsResponse listStreetStalls(slug).execute();
 
 Today&#39;s pop-up stalls on a street (each with its live listings, awning, sign and seller), plus the spots still free today. meta carries the street, the phase (day / night_market / swap_meet) and the free spots.
 
@@ -610,7 +628,8 @@ public class Example {
     StallsApi apiInstance = new StallsApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListStreetStallsResponse result = apiInstance.listStreetStalls(slug);
+      ListStreetStallsResponse result = apiInstance.listStreetStalls(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#listStreetStalls");
@@ -655,7 +674,7 @@ Name | Type | Description  | Notes
 
 <a name="updateStallBooking"></a>
 # **updateStallBooking**
-> CreateStallBookResponse updateStallBooking(id)
+> CreateStallBookResponse updateStallBooking(id).updateStallBookingRequest(updateStallBookingRequest).execute();
 
 Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
 
@@ -680,8 +699,11 @@ public class Example {
 
     StallsApi apiInstance = new StallsApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateStallBookingRequest updateStallBookingRequest = new UpdateStallBookingRequest(); // UpdateStallBookingRequest | 
     try {
-      CreateStallBookResponse result = apiInstance.updateStallBooking(id);
+      CreateStallBookResponse result = apiInstance.updateStallBooking(id)
+            .updateStallBookingRequest(updateStallBookingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StallsApi#updateStallBooking");
@@ -699,6 +721,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateStallBookingRequest** | **UpdateStallBookingRequest**|  | [optional]
 
 ### Return type
 
@@ -710,7 +733,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

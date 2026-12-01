@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,12 +23,15 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import net.crossly.model.web3.ListWeb3StoreWalletsItemMarketplacesItem;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListWeb3StoreWalletsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWeb3StoreWalletsItem {
   public static final String SERIALIZED_NAME_WALLET_ID = "walletId";
   @SerializedName(SERIALIZED_NAME_WALLET_ID)
@@ -112,6 +115,10 @@ public class ListWeb3StoreWalletsItem {
   public static final String SERIALIZED_NAME_AUTO_IMPORT = "autoImport";
   @SerializedName(SERIALIZED_NAME_AUTO_IMPORT)
   private Boolean autoImport;
+
+  public static final String SERIALIZED_NAME_MARKETPLACES = "marketplaces";
+  @SerializedName(SERIALIZED_NAME_MARKETPLACES)
+  private List<ListWeb3StoreWalletsItemMarketplacesItem> marketplaces = new ArrayList<ListWeb3StoreWalletsItemMarketplacesItem>();
 
   public ListWeb3StoreWalletsItem() { 
   }
@@ -323,6 +330,34 @@ public class ListWeb3StoreWalletsItem {
   }
 
 
+  public ListWeb3StoreWalletsItem marketplaces(List<ListWeb3StoreWalletsItemMarketplacesItem> marketplaces) {
+    
+    this.marketplaces = marketplaces;
+    return this;
+  }
+
+  public ListWeb3StoreWalletsItem addMarketplacesItem(ListWeb3StoreWalletsItemMarketplacesItem marketplacesItem) {
+    this.marketplaces.add(marketplacesItem);
+    return this;
+  }
+
+   /**
+   * 1197 (spec CN3): the NFT marketplaces this store lists from this wallet on (only its network&#39;s).
+   * @return marketplaces
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "1197 (spec CN3): the NFT marketplaces this store lists from this wallet on (only its network's).")
+
+  public List<ListWeb3StoreWalletsItemMarketplacesItem> getMarketplaces() {
+    return marketplaces;
+  }
+
+
+  public void setMarketplaces(List<ListWeb3StoreWalletsItemMarketplacesItem> marketplaces) {
+    this.marketplaces = marketplaces;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -340,7 +375,8 @@ public class ListWeb3StoreWalletsItem {
         Objects.equals(this.linkedAt, listWeb3StoreWalletsItem.linkedAt) &&
         Objects.equals(this.linkedByUserId, listWeb3StoreWalletsItem.linkedByUserId) &&
         Objects.equals(this.isDefault, listWeb3StoreWalletsItem.isDefault) &&
-        Objects.equals(this.autoImport, listWeb3StoreWalletsItem.autoImport);
+        Objects.equals(this.autoImport, listWeb3StoreWalletsItem.autoImport) &&
+        Objects.equals(this.marketplaces, listWeb3StoreWalletsItem.marketplaces);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -349,7 +385,7 @@ public class ListWeb3StoreWalletsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(walletId, family, address, label, verifiedAt, linkedAt, linkedByUserId, isDefault, autoImport);
+    return Objects.hash(walletId, family, address, label, verifiedAt, linkedAt, linkedByUserId, isDefault, autoImport, marketplaces);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -372,6 +408,7 @@ public class ListWeb3StoreWalletsItem {
     sb.append("    linkedByUserId: ").append(toIndentedString(linkedByUserId)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
     sb.append("    autoImport: ").append(toIndentedString(autoImport)).append("\n");
+    sb.append("    marketplaces: ").append(toIndentedString(marketplaces)).append("\n");
     sb.append("}");
     return sb.toString();
   }

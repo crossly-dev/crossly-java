@@ -30,12 +30,13 @@ import java.util.List;
 import java.util.Map;
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataBooked;
 import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataOptions;
+import net.crossly.buyer.model.catalog.GetBuyerCatalogListingRentalResponseDataPolicy;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetBuyerCatalogListingRentalResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerCatalogListingRentalResponseData {
   public static final String SERIALIZED_NAME_DAILY_CENTS = "dailyCents";
   @SerializedName(SERIALIZED_NAME_DAILY_CENTS)
@@ -76,6 +77,10 @@ public class GetBuyerCatalogListingRentalResponseData {
   public static final String SERIALIZED_NAME_RETURN_POLICY = "returnPolicy";
   @SerializedName(SERIALIZED_NAME_RETURN_POLICY)
   private String returnPolicy;
+
+  public static final String SERIALIZED_NAME_POLICY = "policy";
+  @SerializedName(SERIALIZED_NAME_POLICY)
+  private GetBuyerCatalogListingRentalResponseDataPolicy policy;
 
   public static final String SERIALIZED_NAME_BOOKED = "booked";
   @SerializedName(SERIALIZED_NAME_BOOKED)
@@ -322,6 +327,29 @@ public class GetBuyerCatalogListingRentalResponseData {
   }
 
 
+  public GetBuyerCatalogListingRentalResponseData policy(GetBuyerCatalogListingRentalResponseDataPolicy policy) {
+    
+    this.policy = policy;
+    return this;
+  }
+
+   /**
+   * Get policy
+   * @return policy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetBuyerCatalogListingRentalResponseDataPolicy getPolicy() {
+    return policy;
+  }
+
+
+  public void setPolicy(GetBuyerCatalogListingRentalResponseDataPolicy policy) {
+    this.policy = policy;
+  }
+
+
   public GetBuyerCatalogListingRentalResponseData booked(List<GetBuyerCatalogListingRentalResponseDataBooked> booked) {
     
     this.booked = booked;
@@ -420,6 +448,7 @@ public class GetBuyerCatalogListingRentalResponseData {
         Objects.equals(this.requireApproval, getBuyerCatalogListingRentalResponseData.requireApproval) &&
         Objects.equals(this.available, getBuyerCatalogListingRentalResponseData.available) &&
         Objects.equals(this.returnPolicy, getBuyerCatalogListingRentalResponseData.returnPolicy) &&
+        Objects.equals(this.policy, getBuyerCatalogListingRentalResponseData.policy) &&
         Objects.equals(this.booked, getBuyerCatalogListingRentalResponseData.booked) &&
         Objects.equals(this.options, getBuyerCatalogListingRentalResponseData.options) &&
         Objects.equals(this.unitsFree, getBuyerCatalogListingRentalResponseData.unitsFree);
@@ -431,7 +460,7 @@ public class GetBuyerCatalogListingRentalResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dailyCents, weeklyCents, depositCents, minDays, maxDays, bufferDays, rentOnly, requireApproval, available, returnPolicy, booked, options, unitsFree);
+    return Objects.hash(dailyCents, weeklyCents, depositCents, minDays, maxDays, bufferDays, rentOnly, requireApproval, available, returnPolicy, policy, booked, options, unitsFree);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -455,6 +484,7 @@ public class GetBuyerCatalogListingRentalResponseData {
     sb.append("    requireApproval: ").append(toIndentedString(requireApproval)).append("\n");
     sb.append("    available: ").append(toIndentedString(available)).append("\n");
     sb.append("    returnPolicy: ").append(toIndentedString(returnPolicy)).append("\n");
+    sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
     sb.append("    booked: ").append(toIndentedString(booked)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    unitsFree: ").append(toIndentedString(unitsFree)).append("\n");

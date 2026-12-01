@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateBuyerCatalogListingVideoRequestResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerCatalogListingVideoRequestResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -51,17 +51,17 @@ public class CreateBuyerCatalogListingVideoRequestResponseData {
   @SerializedName(SERIALIZED_NAME_PLATFORM_LISTING_ID)
   private String platformListingId;
 
-  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
-  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
-  private String buyerUserId;
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
 
   public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
 
-  public static final String SERIALIZED_NAME_NOTE = "note";
-  @SerializedName(SERIALIZED_NAME_NOTE)
-  private String note;
+  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
+  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
+  private String buyerUserId;
 
   public static final String SERIALIZED_NAME_ANSWERED_AT = "answeredAt";
   @SerializedName(SERIALIZED_NAME_ANSWERED_AT)
@@ -189,26 +189,26 @@ public class CreateBuyerCatalogListingVideoRequestResponseData {
   }
 
 
-  public CreateBuyerCatalogListingVideoRequestResponseData buyerUserId(String buyerUserId) {
+  public CreateBuyerCatalogListingVideoRequestResponseData note(String note) {
     
-    this.buyerUserId = buyerUserId;
+    this.note = note;
     return this;
   }
 
    /**
-   * Get buyerUserId
-   * @return buyerUserId
+   * Get note
+   * @return note
   **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
 
-  public String getBuyerUserId() {
-    return buyerUserId;
+  public String getNote() {
+    return note;
   }
 
 
-  public void setBuyerUserId(String buyerUserId) {
-    this.buyerUserId = buyerUserId;
+  public void setNote(String note) {
+    this.note = note;
   }
 
 
@@ -235,26 +235,26 @@ public class CreateBuyerCatalogListingVideoRequestResponseData {
   }
 
 
-  public CreateBuyerCatalogListingVideoRequestResponseData note(String note) {
+  public CreateBuyerCatalogListingVideoRequestResponseData buyerUserId(String buyerUserId) {
     
-    this.note = note;
+    this.buyerUserId = buyerUserId;
     return this;
   }
 
    /**
-   * Get note
-   * @return note
+   * Get buyerUserId
+   * @return buyerUserId
   **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
 
-  public String getNote() {
-    return note;
+  public String getBuyerUserId() {
+    return buyerUserId;
   }
 
 
-  public void setNote(String note) {
-    this.note = note;
+  public void setBuyerUserId(String buyerUserId) {
+    this.buyerUserId = buyerUserId;
   }
 
 
@@ -318,9 +318,9 @@ public class CreateBuyerCatalogListingVideoRequestResponseData {
         Objects.equals(this.status, createBuyerCatalogListingVideoRequestResponseData.status) &&
         Objects.equals(this.videoUrl, createBuyerCatalogListingVideoRequestResponseData.videoUrl) &&
         Objects.equals(this.platformListingId, createBuyerCatalogListingVideoRequestResponseData.platformListingId) &&
-        Objects.equals(this.buyerUserId, createBuyerCatalogListingVideoRequestResponseData.buyerUserId) &&
-        Objects.equals(this.sellerUserId, createBuyerCatalogListingVideoRequestResponseData.sellerUserId) &&
         Objects.equals(this.note, createBuyerCatalogListingVideoRequestResponseData.note) &&
+        Objects.equals(this.sellerUserId, createBuyerCatalogListingVideoRequestResponseData.sellerUserId) &&
+        Objects.equals(this.buyerUserId, createBuyerCatalogListingVideoRequestResponseData.buyerUserId) &&
         Objects.equals(this.answeredAt, createBuyerCatalogListingVideoRequestResponseData.answeredAt) &&
         Objects.equals(this.sellerNote, createBuyerCatalogListingVideoRequestResponseData.sellerNote);
   }
@@ -331,7 +331,7 @@ public class CreateBuyerCatalogListingVideoRequestResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, status, videoUrl, platformListingId, buyerUserId, sellerUserId, note, answeredAt, sellerNote);
+    return Objects.hash(id, createdAt, status, videoUrl, platformListingId, note, sellerUserId, buyerUserId, answeredAt, sellerNote);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -350,9 +350,9 @@ public class CreateBuyerCatalogListingVideoRequestResponseData {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    videoUrl: ").append(toIndentedString(videoUrl)).append("\n");
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
-    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
     sb.append("    answeredAt: ").append(toIndentedString(answeredAt)).append("\n");
     sb.append("    sellerNote: ").append(toIndentedString(sellerNote)).append("\n");
     sb.append("}");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import java.util.Map;
 /**
  * GetActionLogExportDownloadResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetActionLogExportDownloadResponse {
   public static final String SERIALIZED_NAME_LOCKED = "locked";
   @SerializedName(SERIALIZED_NAME_LOCKED)
@@ -60,9 +60,9 @@ public class GetActionLogExportDownloadResponse {
   @SerializedName(SERIALIZED_NAME_VALUES)
   private Map<String, Object> values = new HashMap<String, Object>();
 
-  public static final String SERIALIZED_NAME_AT_ASYNC_ITERATOR_AT6022 = "__@asyncIterator@6022";
-  @SerializedName(SERIALIZED_NAME_AT_ASYNC_ITERATOR_AT6022)
-  private Map<String, Object> atAsyncIteratorAt6022 = new HashMap<String, Object>();
+  public static final String SERIALIZED_NAME_AT_ASYNC_ITERATOR_AT6143 = "__@asyncIterator@6143";
+  @SerializedName(SERIALIZED_NAME_AT_ASYNC_ITERATOR_AT6143)
+  private Map<String, Object> atAsyncIteratorAt6143 = new HashMap<String, Object>();
 
   public GetActionLogExportDownloadResponse() { 
   }
@@ -258,31 +258,31 @@ public class GetActionLogExportDownloadResponse {
   }
 
 
-  public GetActionLogExportDownloadResponse atAsyncIteratorAt6022(Map<String, Object> atAsyncIteratorAt6022) {
+  public GetActionLogExportDownloadResponse atAsyncIteratorAt6143(Map<String, Object> atAsyncIteratorAt6143) {
     
-    this.atAsyncIteratorAt6022 = atAsyncIteratorAt6022;
+    this.atAsyncIteratorAt6143 = atAsyncIteratorAt6143;
     return this;
   }
 
-  public GetActionLogExportDownloadResponse putAtAsyncIteratorAt6022Item(String key, Object atAsyncIteratorAt6022Item) {
-    this.atAsyncIteratorAt6022.put(key, atAsyncIteratorAt6022Item);
+  public GetActionLogExportDownloadResponse putAtAsyncIteratorAt6143Item(String key, Object atAsyncIteratorAt6143Item) {
+    this.atAsyncIteratorAt6143.put(key, atAsyncIteratorAt6143Item);
     return this;
   }
 
    /**
-   * Get atAsyncIteratorAt6022
-   * @return atAsyncIteratorAt6022
+   * Get atAsyncIteratorAt6143
+   * @return atAsyncIteratorAt6143
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public Map<String, Object> getAtAsyncIteratorAt6022() {
-    return atAsyncIteratorAt6022;
+  public Map<String, Object> getAtAsyncIteratorAt6143() {
+    return atAsyncIteratorAt6143;
   }
 
 
-  public void setAtAsyncIteratorAt6022(Map<String, Object> atAsyncIteratorAt6022) {
-    this.atAsyncIteratorAt6022 = atAsyncIteratorAt6022;
+  public void setAtAsyncIteratorAt6143(Map<String, Object> atAsyncIteratorAt6143) {
+    this.atAsyncIteratorAt6143 = atAsyncIteratorAt6143;
   }
 
 
@@ -302,12 +302,12 @@ public class GetActionLogExportDownloadResponse {
         Objects.equals(this.pipeTo, getActionLogExportDownloadResponse.pipeTo) &&
         Objects.equals(this.tee, getActionLogExportDownloadResponse.tee) &&
         Objects.equals(this.values, getActionLogExportDownloadResponse.values) &&
-        Objects.equals(this.atAsyncIteratorAt6022, getActionLogExportDownloadResponse.atAsyncIteratorAt6022);
+        Objects.equals(this.atAsyncIteratorAt6143, getActionLogExportDownloadResponse.atAsyncIteratorAt6143);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(locked, cancel, getReader, pipeThrough, pipeTo, tee, values, atAsyncIteratorAt6022);
+    return Objects.hash(locked, cancel, getReader, pipeThrough, pipeTo, tee, values, atAsyncIteratorAt6143);
   }
 
   @Override
@@ -321,7 +321,7 @@ public class GetActionLogExportDownloadResponse {
     sb.append("    pipeTo: ").append(toIndentedString(pipeTo)).append("\n");
     sb.append("    tee: ").append(toIndentedString(tee)).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
-    sb.append("    atAsyncIteratorAt6022: ").append(toIndentedString(atAsyncIteratorAt6022)).append("\n");
+    sb.append("    atAsyncIteratorAt6143: ").append(toIndentedString(atAsyncIteratorAt6143)).append("\n");
     sb.append("}");
     return sb.toString();
   }

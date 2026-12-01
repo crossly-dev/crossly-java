@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,10 +27,12 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.world.CreateWorldExperienceHttpDomainRequest;
 import net.crossly.model.world.CreateWorldExperienceHttpDomainResponse;
 import net.crossly.model.spatial.DeleteSpatialSceneGrantResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.world.GetWorldExperienceHttpResponse;
+import net.crossly.model.world.UpdateWorldExperienceHttpSecretRequest;
 import net.crossly.model.world.UpdateWorldExperienceHttpSecretResponse;
 
 import java.lang.reflect.Type;
@@ -76,25 +78,7 @@ public class WorldsHttpApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createWorldExperienceHttpDomain
-     * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceHttpDomainCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceHttpDomainCall(String experienceId, CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -109,7 +93,7 @@ public class WorldsHttpApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperienceHttpDomainRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/http/domains"
@@ -130,7 +114,7 @@ public class WorldsHttpApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -142,7 +126,7 @@ public class WorldsHttpApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperienceHttpDomainValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceHttpDomainValidateBeforeCall(String experienceId, CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -150,91 +134,133 @@ public class WorldsHttpApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperienceHttpDomainCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceHttpDomainCall(experienceId, createWorldExperienceHttpDomainRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
-     * 
-     * @param experienceId  (required)
-     * @return CreateWorldExperienceHttpDomainResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldExperienceHttpDomainResponse createWorldExperienceHttpDomain(String experienceId) throws ApiException {
-        ApiResponse<CreateWorldExperienceHttpDomainResponse> localVarResp = createWorldExperienceHttpDomainWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;CreateWorldExperienceHttpDomainResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldExperienceHttpDomainResponse> createWorldExperienceHttpDomainWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperienceHttpDomainValidateBeforeCall(experienceId, null);
+    private ApiResponse<CreateWorldExperienceHttpDomainResponse> createWorldExperienceHttpDomainWithHttpInfo(String experienceId, CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperienceHttpDomainValidateBeforeCall(experienceId, createWorldExperienceHttpDomainRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceHttpDomainResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceHttpDomainAsync(String experienceId, final ApiCallback<CreateWorldExperienceHttpDomainResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceHttpDomainAsync(String experienceId, CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest, final ApiCallback<CreateWorldExperienceHttpDomainResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperienceHttpDomainValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceHttpDomainValidateBeforeCall(experienceId, createWorldExperienceHttpDomainRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceHttpDomainResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceHttpDomainRequest {
+        private final String experienceId;
+        private CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest;
+
+        private APIcreateWorldExperienceHttpDomainRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set createWorldExperienceHttpDomainRequest
+         * @param createWorldExperienceHttpDomainRequest  (optional)
+         * @return APIcreateWorldExperienceHttpDomainRequest
+         */
+        public APIcreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest(CreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomainRequest) {
+            this.createWorldExperienceHttpDomainRequest = createWorldExperienceHttpDomainRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperienceHttpDomain
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceHttpDomainCall(experienceId, createWorldExperienceHttpDomainRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceHttpDomain request
+         * @return CreateWorldExperienceHttpDomainResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldExperienceHttpDomainResponse execute() throws ApiException {
+            ApiResponse<CreateWorldExperienceHttpDomainResponse> localVarResp = createWorldExperienceHttpDomainWithHttpInfo(experienceId, createWorldExperienceHttpDomainRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceHttpDomain request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldExperienceHttpDomainResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldExperienceHttpDomainResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceHttpDomainWithHttpInfo(experienceId, createWorldExperienceHttpDomainRequest);
+        }
+
+        /**
+         * Execute createWorldExperienceHttpDomain request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldExperienceHttpDomainResponse> _callback) throws ApiException {
+            return createWorldExperienceHttpDomainAsync(experienceId, createWorldExperienceHttpDomainRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWorldExperienceHttpDomain
+     * Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
+     * 
      * @param experienceId  (required)
-     * @param domainId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldExperienceHttpDomainRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -247,7 +273,10 @@ public class WorldsHttpApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWorldExperienceHttpDomainCall(String experienceId, String domainId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceHttpDomainRequest createWorldExperienceHttpDomain(String experienceId) {
+        return new APIcreateWorldExperienceHttpDomainRequest(experienceId);
+    }
+    private okhttp3.Call deleteWorldExperienceHttpDomainCall(String experienceId, String domainId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -314,89 +343,120 @@ public class WorldsHttpApi {
 
     }
 
-    /**
-     * Remove a domain: scripts lose access at once.
-     * 
-     * @param experienceId  (required)
-     * @param domainId  (required)
-     * @return DeleteSpatialSceneGrantResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteSpatialSceneGrantResponse deleteWorldExperienceHttpDomain(String experienceId, String domainId) throws ApiException {
-        ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteWorldExperienceHttpDomainWithHttpInfo(experienceId, domainId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove a domain: scripts lose access at once.
-     * 
-     * @param experienceId  (required)
-     * @param domainId  (required)
-     * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteSpatialSceneGrantResponse> deleteWorldExperienceHttpDomainWithHttpInfo(String experienceId, String domainId) throws ApiException {
+    private ApiResponse<DeleteSpatialSceneGrantResponse> deleteWorldExperienceHttpDomainWithHttpInfo(String experienceId, String domainId) throws ApiException {
         okhttp3.Call localVarCall = deleteWorldExperienceHttpDomainValidateBeforeCall(experienceId, domainId, null);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove a domain: scripts lose access at once. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param domainId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWorldExperienceHttpDomainAsync(String experienceId, String domainId, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWorldExperienceHttpDomainAsync(String experienceId, String domainId, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWorldExperienceHttpDomainValidateBeforeCall(experienceId, domainId, _callback);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWorldExperienceHttpDomainRequest {
+        private final String experienceId;
+        private final String domainId;
+
+        private APIdeleteWorldExperienceHttpDomainRequest(String experienceId, String domainId) {
+            this.experienceId = experienceId;
+            this.domainId = domainId;
+        }
+
+        /**
+         * Build call for deleteWorldExperienceHttpDomain
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWorldExperienceHttpDomainCall(experienceId, domainId, _callback);
+        }
+
+        /**
+         * Execute deleteWorldExperienceHttpDomain request
+         * @return DeleteSpatialSceneGrantResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteSpatialSceneGrantResponse execute() throws ApiException {
+            ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteWorldExperienceHttpDomainWithHttpInfo(experienceId, domainId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWorldExperienceHttpDomain request with HTTP info returned
+         * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteSpatialSceneGrantResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWorldExperienceHttpDomainWithHttpInfo(experienceId, domainId);
+        }
+
+        /**
+         * Execute deleteWorldExperienceHttpDomain request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+            return deleteWorldExperienceHttpDomainAsync(experienceId, domainId, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWorldExperienceHttpSecret
+     * Remove a domain: scripts lose access at once.
+     * 
      * @param experienceId  (required)
-     * @param name  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param domainId  (required)
+     * @return APIdeleteWorldExperienceHttpDomainRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -409,7 +469,10 @@ public class WorldsHttpApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWorldExperienceHttpSecretCall(String experienceId, String name, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWorldExperienceHttpDomainRequest deleteWorldExperienceHttpDomain(String experienceId, String domainId) {
+        return new APIdeleteWorldExperienceHttpDomainRequest(experienceId, domainId);
+    }
+    private okhttp3.Call deleteWorldExperienceHttpSecretCall(String experienceId, String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -476,88 +539,120 @@ public class WorldsHttpApi {
 
     }
 
-    /**
-     * Delete a secret.
-     * 
-     * @param experienceId  (required)
-     * @param name  (required)
-     * @return DeleteSpatialSceneGrantResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteSpatialSceneGrantResponse deleteWorldExperienceHttpSecret(String experienceId, String name) throws ApiException {
-        ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteWorldExperienceHttpSecretWithHttpInfo(experienceId, name);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a secret.
-     * 
-     * @param experienceId  (required)
-     * @param name  (required)
-     * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteSpatialSceneGrantResponse> deleteWorldExperienceHttpSecretWithHttpInfo(String experienceId, String name) throws ApiException {
+    private ApiResponse<DeleteSpatialSceneGrantResponse> deleteWorldExperienceHttpSecretWithHttpInfo(String experienceId, String name) throws ApiException {
         okhttp3.Call localVarCall = deleteWorldExperienceHttpSecretValidateBeforeCall(experienceId, name, null);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a secret. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param name  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWorldExperienceHttpSecretAsync(String experienceId, String name, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWorldExperienceHttpSecretAsync(String experienceId, String name, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWorldExperienceHttpSecretValidateBeforeCall(experienceId, name, _callback);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWorldExperienceHttpSecretRequest {
+        private final String experienceId;
+        private final String name;
+
+        private APIdeleteWorldExperienceHttpSecretRequest(String experienceId, String name) {
+            this.experienceId = experienceId;
+            this.name = name;
+        }
+
+        /**
+         * Build call for deleteWorldExperienceHttpSecret
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWorldExperienceHttpSecretCall(experienceId, name, _callback);
+        }
+
+        /**
+         * Execute deleteWorldExperienceHttpSecret request
+         * @return DeleteSpatialSceneGrantResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteSpatialSceneGrantResponse execute() throws ApiException {
+            ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteWorldExperienceHttpSecretWithHttpInfo(experienceId, name);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWorldExperienceHttpSecret request with HTTP info returned
+         * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteSpatialSceneGrantResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWorldExperienceHttpSecretWithHttpInfo(experienceId, name);
+        }
+
+        /**
+         * Execute deleteWorldExperienceHttpSecret request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+            return deleteWorldExperienceHttpSecretAsync(experienceId, name, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldExperienceHttp
+     * Delete a secret.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param name  (required)
+     * @return APIdeleteWorldExperienceHttpSecretRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -570,7 +665,10 @@ public class WorldsHttpApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldExperienceHttpCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWorldExperienceHttpSecretRequest deleteWorldExperienceHttpSecret(String experienceId, String name) {
+        return new APIdeleteWorldExperienceHttpSecretRequest(experienceId, name);
+    }
+    private okhttp3.Call getWorldExperienceHttpCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -631,86 +729,117 @@ public class WorldsHttpApi {
 
     }
 
-    /**
-     * Http settings: declared domains with their review state, secret names (never values), limits and rules.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceHttpResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceHttpResponse getWorldExperienceHttp(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceHttpResponse> localVarResp = getWorldExperienceHttpWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Http settings: declared domains with their review state, secret names (never values), limits and rules.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceHttpResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceHttpResponse> getWorldExperienceHttpWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<GetWorldExperienceHttpResponse> getWorldExperienceHttpWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = getWorldExperienceHttpValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceHttpResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Http settings: declared domains with their review state, secret names (never values), limits and rules. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceHttpAsync(String experienceId, final ApiCallback<GetWorldExperienceHttpResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceHttpAsync(String experienceId, final ApiCallback<GetWorldExperienceHttpResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldExperienceHttpValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceHttpResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceHttpRequest {
+        private final String experienceId;
+
+        private APIgetWorldExperienceHttpRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for getWorldExperienceHttp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceHttpCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceHttp request
+         * @return GetWorldExperienceHttpResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceHttpResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceHttpResponse> localVarResp = getWorldExperienceHttpWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceHttp request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceHttpResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceHttpResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceHttpWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute getWorldExperienceHttp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceHttpResponse> _callback) throws ApiException {
+            return getWorldExperienceHttpAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceHttpSecret
+     * Http settings: declared domains with their review state, secret names (never values), limits and rules.
+     * 
      * @param experienceId  (required)
-     * @param name  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWorldExperienceHttpRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -723,7 +852,10 @@ public class WorldsHttpApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceHttpSecretCall(String experienceId, String name, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceHttpRequest getWorldExperienceHttp(String experienceId) {
+        return new APIgetWorldExperienceHttpRequest(experienceId);
+    }
+    private okhttp3.Call updateWorldExperienceHttpSecretCall(String experienceId, String name, UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -738,7 +870,7 @@ public class WorldsHttpApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperienceHttpSecretRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/http/secrets/{name}"
@@ -760,7 +892,7 @@ public class WorldsHttpApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -772,7 +904,7 @@ public class WorldsHttpApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceHttpSecretValidateBeforeCall(String experienceId, String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceHttpSecretValidateBeforeCall(String experienceId, String name, UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -785,68 +917,136 @@ public class WorldsHttpApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceHttpSecretCall(experienceId, name, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceHttpSecretCall(experienceId, name, updateWorldExperienceHttpSecretRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\&quot;NAME\&quot;); the value is never returned.
-     * 
-     * @param experienceId  (required)
-     * @param name  (required)
-     * @return UpdateWorldExperienceHttpSecretResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWorldExperienceHttpSecretResponse updateWorldExperienceHttpSecret(String experienceId, String name) throws ApiException {
-        ApiResponse<UpdateWorldExperienceHttpSecretResponse> localVarResp = updateWorldExperienceHttpSecretWithHttpInfo(experienceId, name);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\&quot;NAME\&quot;); the value is never returned.
-     * 
-     * @param experienceId  (required)
-     * @param name  (required)
-     * @return ApiResponse&lt;UpdateWorldExperienceHttpSecretResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWorldExperienceHttpSecretResponse> updateWorldExperienceHttpSecretWithHttpInfo(String experienceId, String name) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceHttpSecretValidateBeforeCall(experienceId, name, null);
+    private ApiResponse<UpdateWorldExperienceHttpSecretResponse> updateWorldExperienceHttpSecretWithHttpInfo(String experienceId, String name, UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceHttpSecretValidateBeforeCall(experienceId, name, updateWorldExperienceHttpSecretRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceHttpSecretResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateWorldExperienceHttpSecretAsync(String experienceId, String name, UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest, final ApiCallback<UpdateWorldExperienceHttpSecretResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateWorldExperienceHttpSecretValidateBeforeCall(experienceId, name, updateWorldExperienceHttpSecretRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateWorldExperienceHttpSecretResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateWorldExperienceHttpSecretRequest {
+        private final String experienceId;
+        private final String name;
+        private UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest;
+
+        private APIupdateWorldExperienceHttpSecretRequest(String experienceId, String name) {
+            this.experienceId = experienceId;
+            this.name = name;
+        }
+
+        /**
+         * Set updateWorldExperienceHttpSecretRequest
+         * @param updateWorldExperienceHttpSecretRequest  (optional)
+         * @return APIupdateWorldExperienceHttpSecretRequest
+         */
+        public APIupdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest(UpdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecretRequest) {
+            this.updateWorldExperienceHttpSecretRequest = updateWorldExperienceHttpSecretRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceHttpSecret
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceHttpSecretCall(experienceId, name, updateWorldExperienceHttpSecretRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceHttpSecret request
+         * @return UpdateWorldExperienceHttpSecretResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWorldExperienceHttpSecretResponse execute() throws ApiException {
+            ApiResponse<UpdateWorldExperienceHttpSecretResponse> localVarResp = updateWorldExperienceHttpSecretWithHttpInfo(experienceId, name, updateWorldExperienceHttpSecretRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceHttpSecret request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWorldExperienceHttpSecretResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWorldExperienceHttpSecretResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceHttpSecretWithHttpInfo(experienceId, name, updateWorldExperienceHttpSecretRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceHttpSecret request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWorldExperienceHttpSecretResponse> _callback) throws ApiException {
+            return updateWorldExperienceHttpSecretAsync(experienceId, name, updateWorldExperienceHttpSecretRequest, _callback);
+        }
+    }
+
     /**
-     * Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\&quot;NAME\&quot;); the value is never returned. (asynchronously)
+     * Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\&quot;NAME\&quot;); the value is never returned.
      * 
      * @param experienceId  (required)
      * @param name  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateWorldExperienceHttpSecretRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -859,11 +1059,7 @@ public class WorldsHttpApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceHttpSecretAsync(String experienceId, String name, final ApiCallback<UpdateWorldExperienceHttpSecretResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateWorldExperienceHttpSecretValidateBeforeCall(experienceId, name, _callback);
-        Type localVarReturnType = new TypeToken<UpdateWorldExperienceHttpSecretResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateWorldExperienceHttpSecretRequest updateWorldExperienceHttpSecret(String experienceId, String name) {
+        return new APIupdateWorldExperienceHttpSecretRequest(experienceId, name);
     }
 }

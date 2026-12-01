@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import java.math.BigDecimal;
  * The same figures in integer cents.
  */
 @ApiModel(description = "The same figures in integer cents.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetTaxScheduleCResponseCents {
   public static final String SERIALIZED_NAME_LINE1 = "line1";
   @SerializedName(SERIALIZED_NAME_LINE1)
@@ -50,6 +50,14 @@ public class GetTaxScheduleCResponseCents {
   public static final String SERIALIZED_NAME_LINE5 = "line5";
   @SerializedName(SERIALIZED_NAME_LINE5)
   private BigDecimal line5;
+
+  public static final String SERIALIZED_NAME_LINE6 = "line6";
+  @SerializedName(SERIALIZED_NAME_LINE6)
+  private BigDecimal line6;
+
+  public static final String SERIALIZED_NAME_LINE7 = "line7";
+  @SerializedName(SERIALIZED_NAME_LINE7)
+  private BigDecimal line7;
 
   public static final String SERIALIZED_NAME_LINE28 = "line28";
   @SerializedName(SERIALIZED_NAME_LINE28)
@@ -177,6 +185,52 @@ public class GetTaxScheduleCResponseCents {
   }
 
 
+  public GetTaxScheduleCResponseCents line6(BigDecimal line6) {
+    
+    this.line6 = line6;
+    return this;
+  }
+
+   /**
+   * Get line6
+   * @return line6
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getLine6() {
+    return line6;
+  }
+
+
+  public void setLine6(BigDecimal line6) {
+    this.line6 = line6;
+  }
+
+
+  public GetTaxScheduleCResponseCents line7(BigDecimal line7) {
+    
+    this.line7 = line7;
+    return this;
+  }
+
+   /**
+   * Line 5 + line 6.
+   * @return line7
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Line 5 + line 6.")
+
+  public BigDecimal getLine7() {
+    return line7;
+  }
+
+
+  public void setLine7(BigDecimal line7) {
+    this.line7 = line7;
+  }
+
+
   public GetTaxScheduleCResponseCents line28(BigDecimal line28) {
     
     this.line28 = line28;
@@ -237,13 +291,15 @@ public class GetTaxScheduleCResponseCents {
         Objects.equals(this.line3, getTaxScheduleCResponseCents.line3) &&
         Objects.equals(this.line4, getTaxScheduleCResponseCents.line4) &&
         Objects.equals(this.line5, getTaxScheduleCResponseCents.line5) &&
+        Objects.equals(this.line6, getTaxScheduleCResponseCents.line6) &&
+        Objects.equals(this.line7, getTaxScheduleCResponseCents.line7) &&
         Objects.equals(this.line28, getTaxScheduleCResponseCents.line28) &&
         Objects.equals(this.line31, getTaxScheduleCResponseCents.line31);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(line1, line2, line3, line4, line5, line28, line31);
+    return Objects.hash(line1, line2, line3, line4, line5, line6, line7, line28, line31);
   }
 
   @Override
@@ -255,6 +311,8 @@ public class GetTaxScheduleCResponseCents {
     sb.append("    line3: ").append(toIndentedString(line3)).append("\n");
     sb.append("    line4: ").append(toIndentedString(line4)).append("\n");
     sb.append("    line5: ").append(toIndentedString(line5)).append("\n");
+    sb.append("    line6: ").append(toIndentedString(line6)).append("\n");
+    sb.append("    line7: ").append(toIndentedString(line7)).append("\n");
     sb.append("    line28: ").append(toIndentedString(line28)).append("\n");
     sb.append("    line31: ").append(toIndentedString(line31)).append("\n");
     sb.append("}");

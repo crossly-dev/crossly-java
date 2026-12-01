@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListFieldRulesItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListFieldRulesItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -60,6 +60,10 @@ public class ListFieldRulesItem {
   @SerializedName(SERIALIZED_NAME_ACCOUNT_SLOT)
   private BigDecimal accountSlot;
 
+  public static final String SERIALIZED_NAME_ENABLED = "enabled";
+  @SerializedName(SERIALIZED_NAME_ENABLED)
+  private Boolean enabled;
+
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
   private BigDecimal position;
@@ -67,10 +71,6 @@ public class ListFieldRulesItem {
   public static final String SERIALIZED_NAME_TARGET = "target";
   @SerializedName(SERIALIZED_NAME_TARGET)
   private String target;
-
-  public static final String SERIALIZED_NAME_ENABLED = "enabled";
-  @SerializedName(SERIALIZED_NAME_ENABLED)
-  private Boolean enabled;
 
   public static final String SERIALIZED_NAME_TARGET_KEY = "targetKey";
   @SerializedName(SERIALIZED_NAME_TARGET_KEY)
@@ -244,6 +244,29 @@ public class ListFieldRulesItem {
   }
 
 
+  public ListFieldRulesItem enabled(Boolean enabled) {
+    
+    this.enabled = enabled;
+    return this;
+  }
+
+   /**
+   * Get enabled
+   * @return enabled
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getEnabled() {
+    return enabled;
+  }
+
+
+  public void setEnabled(Boolean enabled) {
+    this.enabled = enabled;
+  }
+
+
   public ListFieldRulesItem position(BigDecimal position) {
     
     this.position = position;
@@ -287,29 +310,6 @@ public class ListFieldRulesItem {
 
   public void setTarget(String target) {
     this.target = target;
-  }
-
-
-  public ListFieldRulesItem enabled(Boolean enabled) {
-    
-    this.enabled = enabled;
-    return this;
-  }
-
-   /**
-   * Get enabled
-   * @return enabled
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getEnabled() {
-    return enabled;
-  }
-
-
-  public void setEnabled(Boolean enabled) {
-    this.enabled = enabled;
   }
 
 
@@ -375,9 +375,9 @@ public class ListFieldRulesItem {
         Objects.equals(this.userId, listFieldRulesItem.userId) &&
         Objects.equals(this.platform, listFieldRulesItem.platform) &&
         Objects.equals(this.accountSlot, listFieldRulesItem.accountSlot) &&
+        Objects.equals(this.enabled, listFieldRulesItem.enabled) &&
         Objects.equals(this.position, listFieldRulesItem.position) &&
         Objects.equals(this.target, listFieldRulesItem.target) &&
-        Objects.equals(this.enabled, listFieldRulesItem.enabled) &&
         Objects.equals(this.targetKey, listFieldRulesItem.targetKey) &&
         Objects.equals(this.stopAfter, listFieldRulesItem.stopAfter);
   }
@@ -388,7 +388,7 @@ public class ListFieldRulesItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, createdAt, updatedAt, userId, platform, accountSlot, position, target, enabled, targetKey, stopAfter);
+    return Objects.hash(id, name, createdAt, updatedAt, userId, platform, accountSlot, enabled, position, target, targetKey, stopAfter);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -409,9 +409,9 @@ public class ListFieldRulesItem {
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    accountSlot: ").append(toIndentedString(accountSlot)).append("\n");
+    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    target: ").append(toIndentedString(target)).append("\n");
-    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    targetKey: ").append(toIndentedString(targetKey)).append("\n");
     sb.append("    stopAfter: ").append(toIndentedString(stopAfter)).append("\n");
     sb.append("}");

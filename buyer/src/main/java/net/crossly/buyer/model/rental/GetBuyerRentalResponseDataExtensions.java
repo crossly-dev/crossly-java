@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBuyerRentalResponseDataExtensions
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerRentalResponseDataExtensions {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -42,6 +42,10 @@ public class GetBuyerRentalResponseDataExtensions {
   public static final String SERIALIZED_NAME_CENTS = "cents";
   @SerializedName(SERIALIZED_NAME_CENTS)
   private BigDecimal cents;
+
+  public static final String SERIALIZED_NAME_FREE_DAYS = "freeDays";
+  @SerializedName(SERIALIZED_NAME_FREE_DAYS)
+  private BigDecimal freeDays;
 
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -127,6 +131,29 @@ public class GetBuyerRentalResponseDataExtensions {
   }
 
 
+  public GetBuyerRentalResponseDataExtensions freeDays(BigDecimal freeDays) {
+    
+    this.freeDays = freeDays;
+    return this;
+  }
+
+   /**
+   * Get freeDays
+   * @return freeDays
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getFreeDays() {
+    return freeDays;
+  }
+
+
+  public void setFreeDays(BigDecimal freeDays) {
+    this.freeDays = freeDays;
+  }
+
+
   public GetBuyerRentalResponseDataExtensions status(String status) {
     
     this.status = status;
@@ -208,6 +235,7 @@ public class GetBuyerRentalResponseDataExtensions {
     return Objects.equals(this.id, getBuyerRentalResponseDataExtensions.id) &&
         Objects.equals(this.days, getBuyerRentalResponseDataExtensions.days) &&
         Objects.equals(this.cents, getBuyerRentalResponseDataExtensions.cents) &&
+        Objects.equals(this.freeDays, getBuyerRentalResponseDataExtensions.freeDays) &&
         Objects.equals(this.status, getBuyerRentalResponseDataExtensions.status) &&
         Objects.equals(this.createdAt, getBuyerRentalResponseDataExtensions.createdAt) &&
         Objects.equals(this.decidedAt, getBuyerRentalResponseDataExtensions.decidedAt);
@@ -219,7 +247,7 @@ public class GetBuyerRentalResponseDataExtensions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, days, cents, status, createdAt, decidedAt);
+    return Objects.hash(id, days, cents, freeDays, status, createdAt, decidedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -236,6 +264,7 @@ public class GetBuyerRentalResponseDataExtensions {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    days: ").append(toIndentedString(days)).append("\n");
     sb.append("    cents: ").append(toIndentedString(cents)).append("\n");
+    sb.append("    freeDays: ").append(toIndentedString(freeDays)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    decidedAt: ").append(toIndentedString(decidedAt)).append("\n");

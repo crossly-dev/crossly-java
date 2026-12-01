@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,6 +23,7 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,7 +33,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListEmailProvidersItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListEmailProvidersItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -81,6 +82,18 @@ public class ListEmailProvidersItem {
   public static final String SERIALIZED_NAME_LAST_TEST_ERROR = "lastTestError";
   @SerializedName(SERIALIZED_NAME_LAST_TEST_ERROR)
   private String lastTestError;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
+  public static final String SERIALIZED_NAME_LAST_USED_AT = "lastUsedAt";
+  @SerializedName(SERIALIZED_NAME_LAST_USED_AT)
+  private OffsetDateTime lastUsedAt;
+
+  public static final String SERIALIZED_NAME_USES = "uses";
+  @SerializedName(SERIALIZED_NAME_USES)
+  private List<String> uses = new ArrayList<String>();
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -354,11 +367,11 @@ public class ListEmailProvidersItem {
   }
 
    /**
-   * Get lastTestError
+   * A sanitized line (spec SE4), never the provider&#39;s own text.
    * @return lastTestError
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(value = "A sanitized line (spec SE4), never the provider's own text.")
 
   public String getLastTestError() {
     return lastTestError;
@@ -367,6 +380,80 @@ public class ListEmailProvidersItem {
 
   public void setLastTestError(String lastTestError) {
     this.lastTestError = lastTestError;
+  }
+
+
+  public ListEmailProvidersItem storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
+  public ListEmailProvidersItem lastUsedAt(OffsetDateTime lastUsedAt) {
+    
+    this.lastUsedAt = lastUsedAt;
+    return this;
+  }
+
+   /**
+   * Get lastUsedAt
+   * @return lastUsedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getLastUsedAt() {
+    return lastUsedAt;
+  }
+
+
+  public void setLastUsedAt(OffsetDateTime lastUsedAt) {
+    this.lastUsedAt = lastUsedAt;
+  }
+
+
+  public ListEmailProvidersItem uses(List<String> uses) {
+    
+    this.uses = uses;
+    return this;
+  }
+
+  public ListEmailProvidersItem addUsesItem(String usesItem) {
+    this.uses.add(usesItem);
+    return this;
+  }
+
+   /**
+   * What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.
+   * @return uses
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.")
+
+  public List<String> getUses() {
+    return uses;
+  }
+
+
+  public void setUses(List<String> uses) {
+    this.uses = uses;
   }
 
 
@@ -414,6 +501,9 @@ public class ListEmailProvidersItem {
         Objects.equals(this.lastTestedAt, listEmailProvidersItem.lastTestedAt) &&
         Objects.equals(this.lastTestOk, listEmailProvidersItem.lastTestOk) &&
         Objects.equals(this.lastTestError, listEmailProvidersItem.lastTestError) &&
+        Objects.equals(this.storefrontId, listEmailProvidersItem.storefrontId) &&
+        Objects.equals(this.lastUsedAt, listEmailProvidersItem.lastUsedAt) &&
+        Objects.equals(this.uses, listEmailProvidersItem.uses) &&
         Objects.equals(this.createdAt, listEmailProvidersItem.createdAt);
   }
 
@@ -423,7 +513,7 @@ public class ListEmailProvidersItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, provider, providerLabel, label, fromEmail, fromName, replyTo, configPreview, isDefault, lastTestedAt, lastTestOk, lastTestError, createdAt);
+    return Objects.hash(id, provider, providerLabel, label, fromEmail, fromName, replyTo, configPreview, isDefault, lastTestedAt, lastTestOk, lastTestError, storefrontId, lastUsedAt, uses, createdAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -449,6 +539,9 @@ public class ListEmailProvidersItem {
     sb.append("    lastTestedAt: ").append(toIndentedString(lastTestedAt)).append("\n");
     sb.append("    lastTestOk: ").append(toIndentedString(lastTestOk)).append("\n");
     sb.append("    lastTestError: ").append(toIndentedString(lastTestError)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    lastUsedAt: ").append(toIndentedString(lastUsedAt)).append("\n");
+    sb.append("    uses: ").append(toIndentedString(uses)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("}");
     return sb.toString();

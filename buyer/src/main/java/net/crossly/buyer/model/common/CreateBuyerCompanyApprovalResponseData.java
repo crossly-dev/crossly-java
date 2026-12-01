@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateBuyerCompanyApprovalResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerCompanyApprovalResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -48,33 +48,33 @@ public class CreateBuyerCompanyApprovalResponseData {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
-  public static final String SERIALIZED_NAME_AMOUNT_CENTS = "amountCents";
-  @SerializedName(SERIALIZED_NAME_AMOUNT_CENTS)
-  private BigDecimal amountCents;
-
-  public static final String SERIALIZED_NAME_DECIDED_AT = "decidedAt";
-  @SerializedName(SERIALIZED_NAME_DECIDED_AT)
-  private OffsetDateTime decidedAt;
-
-  public static final String SERIALIZED_NAME_USED_AT = "usedAt";
-  @SerializedName(SERIALIZED_NAME_USED_AT)
-  private OffsetDateTime usedAt;
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
 
   public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
 
+  public static final String SERIALIZED_NAME_AMOUNT_CENTS = "amountCents";
+  @SerializedName(SERIALIZED_NAME_AMOUNT_CENTS)
+  private BigDecimal amountCents;
+
   public static final String SERIALIZED_NAME_PO_REFERENCE = "poReference";
   @SerializedName(SERIALIZED_NAME_PO_REFERENCE)
   private String poReference;
 
-  public static final String SERIALIZED_NAME_NOTE = "note";
-  @SerializedName(SERIALIZED_NAME_NOTE)
-  private String note;
+  public static final String SERIALIZED_NAME_DECIDED_AT = "decidedAt";
+  @SerializedName(SERIALIZED_NAME_DECIDED_AT)
+  private OffsetDateTime decidedAt;
 
   public static final String SERIALIZED_NAME_DECISION_NOTE = "decisionNote";
   @SerializedName(SERIALIZED_NAME_DECISION_NOTE)
   private String decisionNote;
+
+  public static final String SERIALIZED_NAME_USED_AT = "usedAt";
+  @SerializedName(SERIALIZED_NAME_USED_AT)
+  private OffsetDateTime usedAt;
 
   public static final String SERIALIZED_NAME_REQUESTER_USER_ID = "requesterUserId";
   @SerializedName(SERIALIZED_NAME_REQUESTER_USER_ID)
@@ -183,72 +183,26 @@ public class CreateBuyerCompanyApprovalResponseData {
   }
 
 
-  public CreateBuyerCompanyApprovalResponseData amountCents(BigDecimal amountCents) {
+  public CreateBuyerCompanyApprovalResponseData note(String note) {
     
-    this.amountCents = amountCents;
+    this.note = note;
     return this;
   }
 
    /**
-   * Get amountCents
-   * @return amountCents
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal getAmountCents() {
-    return amountCents;
-  }
-
-
-  public void setAmountCents(BigDecimal amountCents) {
-    this.amountCents = amountCents;
-  }
-
-
-  public CreateBuyerCompanyApprovalResponseData decidedAt(OffsetDateTime decidedAt) {
-    
-    this.decidedAt = decidedAt;
-    return this;
-  }
-
-   /**
-   * Get decidedAt
-   * @return decidedAt
+   * Get note
+   * @return note
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OffsetDateTime getDecidedAt() {
-    return decidedAt;
+  public String getNote() {
+    return note;
   }
 
 
-  public void setDecidedAt(OffsetDateTime decidedAt) {
-    this.decidedAt = decidedAt;
-  }
-
-
-  public CreateBuyerCompanyApprovalResponseData usedAt(OffsetDateTime usedAt) {
-    
-    this.usedAt = usedAt;
-    return this;
-  }
-
-   /**
-   * Get usedAt
-   * @return usedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getUsedAt() {
-    return usedAt;
-  }
-
-
-  public void setUsedAt(OffsetDateTime usedAt) {
-    this.usedAt = usedAt;
+  public void setNote(String note) {
+    this.note = note;
   }
 
 
@@ -275,6 +229,29 @@ public class CreateBuyerCompanyApprovalResponseData {
   }
 
 
+  public CreateBuyerCompanyApprovalResponseData amountCents(BigDecimal amountCents) {
+    
+    this.amountCents = amountCents;
+    return this;
+  }
+
+   /**
+   * Get amountCents
+   * @return amountCents
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getAmountCents() {
+    return amountCents;
+  }
+
+
+  public void setAmountCents(BigDecimal amountCents) {
+    this.amountCents = amountCents;
+  }
+
+
   public CreateBuyerCompanyApprovalResponseData poReference(String poReference) {
     
     this.poReference = poReference;
@@ -298,26 +275,26 @@ public class CreateBuyerCompanyApprovalResponseData {
   }
 
 
-  public CreateBuyerCompanyApprovalResponseData note(String note) {
+  public CreateBuyerCompanyApprovalResponseData decidedAt(OffsetDateTime decidedAt) {
     
-    this.note = note;
+    this.decidedAt = decidedAt;
     return this;
   }
 
    /**
-   * Get note
-   * @return note
+   * Get decidedAt
+   * @return decidedAt
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public String getNote() {
-    return note;
+  public OffsetDateTime getDecidedAt() {
+    return decidedAt;
   }
 
 
-  public void setNote(String note) {
-    this.note = note;
+  public void setDecidedAt(OffsetDateTime decidedAt) {
+    this.decidedAt = decidedAt;
   }
 
 
@@ -341,6 +318,29 @@ public class CreateBuyerCompanyApprovalResponseData {
 
   public void setDecisionNote(String decisionNote) {
     this.decisionNote = decisionNote;
+  }
+
+
+  public CreateBuyerCompanyApprovalResponseData usedAt(OffsetDateTime usedAt) {
+    
+    this.usedAt = usedAt;
+    return this;
+  }
+
+   /**
+   * Get usedAt
+   * @return usedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getUsedAt() {
+    return usedAt;
+  }
+
+
+  public void setUsedAt(OffsetDateTime usedAt) {
+    this.usedAt = usedAt;
   }
 
 
@@ -426,13 +426,13 @@ public class CreateBuyerCompanyApprovalResponseData {
         Objects.equals(this.createdAt, createBuyerCompanyApprovalResponseData.createdAt) &&
         Objects.equals(this.expiresAt, createBuyerCompanyApprovalResponseData.expiresAt) &&
         Objects.equals(this.status, createBuyerCompanyApprovalResponseData.status) &&
-        Objects.equals(this.amountCents, createBuyerCompanyApprovalResponseData.amountCents) &&
-        Objects.equals(this.decidedAt, createBuyerCompanyApprovalResponseData.decidedAt) &&
-        Objects.equals(this.usedAt, createBuyerCompanyApprovalResponseData.usedAt) &&
-        Objects.equals(this.sellerUserId, createBuyerCompanyApprovalResponseData.sellerUserId) &&
-        Objects.equals(this.poReference, createBuyerCompanyApprovalResponseData.poReference) &&
         Objects.equals(this.note, createBuyerCompanyApprovalResponseData.note) &&
+        Objects.equals(this.sellerUserId, createBuyerCompanyApprovalResponseData.sellerUserId) &&
+        Objects.equals(this.amountCents, createBuyerCompanyApprovalResponseData.amountCents) &&
+        Objects.equals(this.poReference, createBuyerCompanyApprovalResponseData.poReference) &&
+        Objects.equals(this.decidedAt, createBuyerCompanyApprovalResponseData.decidedAt) &&
         Objects.equals(this.decisionNote, createBuyerCompanyApprovalResponseData.decisionNote) &&
+        Objects.equals(this.usedAt, createBuyerCompanyApprovalResponseData.usedAt) &&
         Objects.equals(this.requesterUserId, createBuyerCompanyApprovalResponseData.requesterUserId) &&
         Objects.equals(this.companyId, createBuyerCompanyApprovalResponseData.companyId) &&
         Objects.equals(this.decidedByUserId, createBuyerCompanyApprovalResponseData.decidedByUserId);
@@ -444,7 +444,7 @@ public class CreateBuyerCompanyApprovalResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, expiresAt, status, amountCents, decidedAt, usedAt, sellerUserId, poReference, note, decisionNote, requesterUserId, companyId, decidedByUserId);
+    return Objects.hash(id, createdAt, expiresAt, status, note, sellerUserId, amountCents, poReference, decidedAt, decisionNote, usedAt, requesterUserId, companyId, decidedByUserId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -462,13 +462,13 @@ public class CreateBuyerCompanyApprovalResponseData {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    amountCents: ").append(toIndentedString(amountCents)).append("\n");
-    sb.append("    decidedAt: ").append(toIndentedString(decidedAt)).append("\n");
-    sb.append("    usedAt: ").append(toIndentedString(usedAt)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
-    sb.append("    poReference: ").append(toIndentedString(poReference)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    amountCents: ").append(toIndentedString(amountCents)).append("\n");
+    sb.append("    poReference: ").append(toIndentedString(poReference)).append("\n");
+    sb.append("    decidedAt: ").append(toIndentedString(decidedAt)).append("\n");
     sb.append("    decisionNote: ").append(toIndentedString(decisionNote)).append("\n");
+    sb.append("    usedAt: ").append(toIndentedString(usedAt)).append("\n");
     sb.append("    requesterUserId: ").append(toIndentedString(requesterUserId)).append("\n");
     sb.append("    companyId: ").append(toIndentedString(companyId)).append("\n");
     sb.append("    decidedByUserId: ").append(toIndentedString(decidedByUserId)).append("\n");

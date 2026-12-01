@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,15 +23,18 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.threeten.bp.OffsetDateTime;
 
 /**
  * ListStorefrontTeamAccessItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListStorefrontTeamAccessItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -60,6 +63,26 @@ public class ListStorefrontTeamAccessItem {
   public static final String SERIALIZED_NAME_MEMBER_USER_ID = "memberUserId";
   @SerializedName(SERIALIZED_NAME_MEMBER_USER_ID)
   private String memberUserId;
+
+  public static final String SERIALIZED_NAME_SPENDING_CAP_CENTS = "spendingCapCents";
+  @SerializedName(SERIALIZED_NAME_SPENDING_CAP_CENTS)
+  private BigDecimal spendingCapCents;
+
+  public static final String SERIALIZED_NAME_UPDATED_BY_USER_ID = "updatedByUserId";
+  @SerializedName(SERIALIZED_NAME_UPDATED_BY_USER_ID)
+  private String updatedByUserId;
+
+  public static final String SERIALIZED_NAME_LIMITS = "limits";
+  @SerializedName(SERIALIZED_NAME_LIMITS)
+  private Map<String, Object> limits = new HashMap<String, Object>();
+
+  public static final String SERIALIZED_NAME_ROLE_ID = "roleId";
+  @SerializedName(SERIALIZED_NAME_ROLE_ID)
+  private String roleId;
+
+  public static final String SERIALIZED_NAME_OVERRIDES = "overrides";
+  @SerializedName(SERIALIZED_NAME_OVERRIDES)
+  private List<String> overrides = new ArrayList<String>();
 
   public ListStorefrontTeamAccessItem() { 
   }
@@ -230,6 +253,131 @@ public class ListStorefrontTeamAccessItem {
   }
 
 
+  public ListStorefrontTeamAccessItem spendingCapCents(BigDecimal spendingCapCents) {
+    
+    this.spendingCapCents = spendingCapCents;
+    return this;
+  }
+
+   /**
+   * Get spendingCapCents
+   * @return spendingCapCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getSpendingCapCents() {
+    return spendingCapCents;
+  }
+
+
+  public void setSpendingCapCents(BigDecimal spendingCapCents) {
+    this.spendingCapCents = spendingCapCents;
+  }
+
+
+  public ListStorefrontTeamAccessItem updatedByUserId(String updatedByUserId) {
+    
+    this.updatedByUserId = updatedByUserId;
+    return this;
+  }
+
+   /**
+   * Get updatedByUserId
+   * @return updatedByUserId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getUpdatedByUserId() {
+    return updatedByUserId;
+  }
+
+
+  public void setUpdatedByUserId(String updatedByUserId) {
+    this.updatedByUserId = updatedByUserId;
+  }
+
+
+  public ListStorefrontTeamAccessItem limits(Map<String, Object> limits) {
+    
+    this.limits = limits;
+    return this;
+  }
+
+  public ListStorefrontTeamAccessItem putLimitsItem(String key, Object limitsItem) {
+    this.limits.put(key, limitsItem);
+    return this;
+  }
+
+   /**
+   * Get limits
+   * @return limits
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Map<String, Object> getLimits() {
+    return limits;
+  }
+
+
+  public void setLimits(Map<String, Object> limits) {
+    this.limits = limits;
+  }
+
+
+  public ListStorefrontTeamAccessItem roleId(String roleId) {
+    
+    this.roleId = roleId;
+    return this;
+  }
+
+   /**
+   * Get roleId
+   * @return roleId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getRoleId() {
+    return roleId;
+  }
+
+
+  public void setRoleId(String roleId) {
+    this.roleId = roleId;
+  }
+
+
+  public ListStorefrontTeamAccessItem overrides(List<String> overrides) {
+    
+    this.overrides = overrides;
+    return this;
+  }
+
+  public ListStorefrontTeamAccessItem addOverridesItem(String overridesItem) {
+    this.overrides.add(overridesItem);
+    return this;
+  }
+
+   /**
+   * Get overrides
+   * @return overrides
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public List<String> getOverrides() {
+    return overrides;
+  }
+
+
+  public void setOverrides(List<String> overrides) {
+    this.overrides = overrides;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -245,7 +393,12 @@ public class ListStorefrontTeamAccessItem {
         Objects.equals(this.scopes, listStorefrontTeamAccessItem.scopes) &&
         Objects.equals(this.ownerUserId, listStorefrontTeamAccessItem.ownerUserId) &&
         Objects.equals(this.storefrontId, listStorefrontTeamAccessItem.storefrontId) &&
-        Objects.equals(this.memberUserId, listStorefrontTeamAccessItem.memberUserId);
+        Objects.equals(this.memberUserId, listStorefrontTeamAccessItem.memberUserId) &&
+        Objects.equals(this.spendingCapCents, listStorefrontTeamAccessItem.spendingCapCents) &&
+        Objects.equals(this.updatedByUserId, listStorefrontTeamAccessItem.updatedByUserId) &&
+        Objects.equals(this.limits, listStorefrontTeamAccessItem.limits) &&
+        Objects.equals(this.roleId, listStorefrontTeamAccessItem.roleId) &&
+        Objects.equals(this.overrides, listStorefrontTeamAccessItem.overrides);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -254,7 +407,7 @@ public class ListStorefrontTeamAccessItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, revokedAt, scopes, ownerUserId, storefrontId, memberUserId);
+    return Objects.hash(id, createdAt, revokedAt, scopes, ownerUserId, storefrontId, memberUserId, spendingCapCents, updatedByUserId, limits, roleId, overrides);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -275,6 +428,11 @@ public class ListStorefrontTeamAccessItem {
     sb.append("    ownerUserId: ").append(toIndentedString(ownerUserId)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    memberUserId: ").append(toIndentedString(memberUserId)).append("\n");
+    sb.append("    spendingCapCents: ").append(toIndentedString(spendingCapCents)).append("\n");
+    sb.append("    updatedByUserId: ").append(toIndentedString(updatedByUserId)).append("\n");
+    sb.append("    limits: ").append(toIndentedString(limits)).append("\n");
+    sb.append("    roleId: ").append(toIndentedString(roleId)).append("\n");
+    sb.append("    overrides: ").append(toIndentedString(overrides)).append("\n");
     sb.append("}");
     return sb.toString();
   }

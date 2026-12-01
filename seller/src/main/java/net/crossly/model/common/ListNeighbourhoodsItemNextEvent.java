@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,23 +27,15 @@ import java.io.IOException;
 /**
  * ListNeighbourhoodsItemNextEvent
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListNeighbourhoodsItemNextEvent {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
 
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  private String title;
-
   public static final String SERIALIZED_NAME_LIVE = "live";
   @SerializedName(SERIALIZED_NAME_LIVE)
   private Boolean live;
-
-  public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
-  @SerializedName(SERIALIZED_NAME_ENDS_AT)
-  private String endsAt;
 
   /**
    * Gets or Sets kind
@@ -96,6 +88,14 @@ public class ListNeighbourhoodsItemNextEvent {
   @SerializedName(SERIALIZED_NAME_KIND)
   private KindEnum kind;
 
+  public static final String SERIALIZED_NAME_TITLE = "title";
+  @SerializedName(SERIALIZED_NAME_TITLE)
+  private String title;
+
+  public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
+  @SerializedName(SERIALIZED_NAME_ENDS_AT)
+  private String endsAt;
+
   public static final String SERIALIZED_NAME_STARTS_AT = "startsAt";
   @SerializedName(SERIALIZED_NAME_STARTS_AT)
   private String startsAt;
@@ -126,29 +126,6 @@ public class ListNeighbourhoodsItemNextEvent {
   }
 
 
-  public ListNeighbourhoodsItemNextEvent title(String title) {
-    
-    this.title = title;
-    return this;
-  }
-
-   /**
-   * Get title
-   * @return title
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getTitle() {
-    return title;
-  }
-
-
-  public void setTitle(String title) {
-    this.title = title;
-  }
-
-
   public ListNeighbourhoodsItemNextEvent live(Boolean live) {
     
     this.live = live;
@@ -172,29 +149,6 @@ public class ListNeighbourhoodsItemNextEvent {
   }
 
 
-  public ListNeighbourhoodsItemNextEvent endsAt(String endsAt) {
-    
-    this.endsAt = endsAt;
-    return this;
-  }
-
-   /**
-   * Get endsAt
-   * @return endsAt
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getEndsAt() {
-    return endsAt;
-  }
-
-
-  public void setEndsAt(String endsAt) {
-    this.endsAt = endsAt;
-  }
-
-
   public ListNeighbourhoodsItemNextEvent kind(KindEnum kind) {
     
     this.kind = kind;
@@ -215,6 +169,52 @@ public class ListNeighbourhoodsItemNextEvent {
 
   public void setKind(KindEnum kind) {
     this.kind = kind;
+  }
+
+
+  public ListNeighbourhoodsItemNextEvent title(String title) {
+    
+    this.title = title;
+    return this;
+  }
+
+   /**
+   * Get title
+   * @return title
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getTitle() {
+    return title;
+  }
+
+
+  public void setTitle(String title) {
+    this.title = title;
+  }
+
+
+  public ListNeighbourhoodsItemNextEvent endsAt(String endsAt) {
+    
+    this.endsAt = endsAt;
+    return this;
+  }
+
+   /**
+   * Get endsAt
+   * @return endsAt
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getEndsAt() {
+    return endsAt;
+  }
+
+
+  public void setEndsAt(String endsAt) {
+    this.endsAt = endsAt;
   }
 
 
@@ -251,16 +251,16 @@ public class ListNeighbourhoodsItemNextEvent {
     }
     ListNeighbourhoodsItemNextEvent listNeighbourhoodsItemNextEvent = (ListNeighbourhoodsItemNextEvent) o;
     return Objects.equals(this.id, listNeighbourhoodsItemNextEvent.id) &&
-        Objects.equals(this.title, listNeighbourhoodsItemNextEvent.title) &&
         Objects.equals(this.live, listNeighbourhoodsItemNextEvent.live) &&
-        Objects.equals(this.endsAt, listNeighbourhoodsItemNextEvent.endsAt) &&
         Objects.equals(this.kind, listNeighbourhoodsItemNextEvent.kind) &&
+        Objects.equals(this.title, listNeighbourhoodsItemNextEvent.title) &&
+        Objects.equals(this.endsAt, listNeighbourhoodsItemNextEvent.endsAt) &&
         Objects.equals(this.startsAt, listNeighbourhoodsItemNextEvent.startsAt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, live, endsAt, kind, startsAt);
+    return Objects.hash(id, live, kind, title, endsAt, startsAt);
   }
 
   @Override
@@ -268,10 +268,10 @@ public class ListNeighbourhoodsItemNextEvent {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListNeighbourhoodsItemNextEvent {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    live: ").append(toIndentedString(live)).append("\n");
-    sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
     sb.append("    startsAt: ").append(toIndentedString(startsAt)).append("\n");
     sb.append("}");
     return sb.toString();

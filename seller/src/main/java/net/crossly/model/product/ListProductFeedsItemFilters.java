@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,12 +26,14 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import net.crossly.model.product.ListProductFeedsItemFiltersConditionsItem;
+import net.crossly.model.product.ListProductFeedsItemFiltersStatusesItem;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListProductFeedsItemFilters
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListProductFeedsItemFilters {
   public static final String SERIALIZED_NAME_INCLUDE_CATEGORIES = "includeCategories";
   @SerializedName(SERIALIZED_NAME_INCLUDE_CATEGORIES)
@@ -48,6 +50,14 @@ public class ListProductFeedsItemFilters {
   public static final String SERIALIZED_NAME_EXCLUDE_BRANDS = "excludeBrands";
   @SerializedName(SERIALIZED_NAME_EXCLUDE_BRANDS)
   private List<String> excludeBrands = null;
+
+  public static final String SERIALIZED_NAME_INCLUDE_TAGS = "includeTags";
+  @SerializedName(SERIALIZED_NAME_INCLUDE_TAGS)
+  private List<String> includeTags = null;
+
+  public static final String SERIALIZED_NAME_EXCLUDE_TAGS = "excludeTags";
+  @SerializedName(SERIALIZED_NAME_EXCLUDE_TAGS)
+  private List<String> excludeTags = null;
 
   public static final String SERIALIZED_NAME_INCLUDE_LISTING_IDS = "includeListingIds";
   @SerializedName(SERIALIZED_NAME_INCLUDE_LISTING_IDS)
@@ -69,6 +79,30 @@ public class ListProductFeedsItemFilters {
   @SerializedName(SERIALIZED_NAME_INCLUDE_OUT_OF_STOCK)
   private Boolean includeOutOfStock;
 
+  public static final String SERIALIZED_NAME_MIN_QUANTITY = "minQuantity";
+  @SerializedName(SERIALIZED_NAME_MIN_QUANTITY)
+  private BigDecimal minQuantity;
+
+  public static final String SERIALIZED_NAME_STATUSES = "statuses";
+  @SerializedName(SERIALIZED_NAME_STATUSES)
+  private List<ListProductFeedsItemFiltersStatusesItem> statuses = null;
+
+  public static final String SERIALIZED_NAME_CONDITIONS = "conditions";
+  @SerializedName(SERIALIZED_NAME_CONDITIONS)
+  private List<ListProductFeedsItemFiltersConditionsItem> conditions = null;
+
+  public static final String SERIALIZED_NAME_ON_PLATFORMS = "onPlatforms";
+  @SerializedName(SERIALIZED_NAME_ON_PLATFORMS)
+  private List<String> onPlatforms = null;
+
+  public static final String SERIALIZED_NAME_NOT_ON_PLATFORMS = "notOnPlatforms";
+  @SerializedName(SERIALIZED_NAME_NOT_ON_PLATFORMS)
+  private List<String> notOnPlatforms = null;
+
+  public static final String SERIALIZED_NAME_LISTED_WITHIN_DAYS = "listedWithinDays";
+  @SerializedName(SERIALIZED_NAME_LISTED_WITHIN_DAYS)
+  private BigDecimal listedWithinDays;
+
   public ListProductFeedsItemFilters() { 
   }
 
@@ -87,11 +121,11 @@ public class ListProductFeedsItemFilters {
   }
 
    /**
-   * Only these top-level categories (listing category &#x60;main&#x60;).
+   * Only listings in one of these categories, at ANY level (main, sub or leaf name).
    * @return includeCategories
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Only these top-level categories (listing category `main`).")
+  @ApiModelProperty(value = "Only listings in one of these categories, at ANY level (main, sub or leaf name).")
 
   public List<String> getIncludeCategories() {
     return includeCategories;
@@ -118,11 +152,11 @@ public class ListProductFeedsItemFilters {
   }
 
    /**
-   * Never these top-level categories.
+   * Never listings in one of these categories, at any level.
    * @return excludeCategories
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Never these top-level categories.")
+  @ApiModelProperty(value = "Never listings in one of these categories, at any level.")
 
   public List<String> getExcludeCategories() {
     return excludeCategories;
@@ -196,6 +230,68 @@ public class ListProductFeedsItemFilters {
   }
 
 
+  public ListProductFeedsItemFilters includeTags(List<String> includeTags) {
+    
+    this.includeTags = includeTags;
+    return this;
+  }
+
+  public ListProductFeedsItemFilters addIncludeTagsItem(String includeTagsItem) {
+    if (this.includeTags == null) {
+      this.includeTags = new ArrayList<String>();
+    }
+    this.includeTags.add(includeTagsItem);
+    return this;
+  }
+
+   /**
+   * Only listings carrying at least one of these tags.
+   * @return includeTags
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Only listings carrying at least one of these tags.")
+
+  public List<String> getIncludeTags() {
+    return includeTags;
+  }
+
+
+  public void setIncludeTags(List<String> includeTags) {
+    this.includeTags = includeTags;
+  }
+
+
+  public ListProductFeedsItemFilters excludeTags(List<String> excludeTags) {
+    
+    this.excludeTags = excludeTags;
+    return this;
+  }
+
+  public ListProductFeedsItemFilters addExcludeTagsItem(String excludeTagsItem) {
+    if (this.excludeTags == null) {
+      this.excludeTags = new ArrayList<String>();
+    }
+    this.excludeTags.add(excludeTagsItem);
+    return this;
+  }
+
+   /**
+   * Never listings carrying any of these tags.
+   * @return excludeTags
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Never listings carrying any of these tags.")
+
+  public List<String> getExcludeTags() {
+    return excludeTags;
+  }
+
+
+  public void setExcludeTags(List<String> excludeTags) {
+    this.excludeTags = excludeTags;
+  }
+
+
   public ListProductFeedsItemFilters includeListingIds(List<String> includeListingIds) {
     
     this.includeListingIds = includeListingIds;
@@ -242,11 +338,11 @@ public class ListProductFeedsItemFilters {
   }
 
    /**
-   * Never these listings (listing ids) — the per-item \&quot;block\&quot; switch.
+   * Never these listings (listing ids) — the per-item \&quot;leave out\&quot; switch.
    * @return excludeListingIds
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Never these listings (listing ids) — the per-item \"block\" switch.")
+  @ApiModelProperty(value = "Never these listings (listing ids) — the per-item \"leave out\" switch.")
 
   public List<String> getExcludeListingIds() {
     return excludeListingIds;
@@ -265,11 +361,11 @@ public class ListProductFeedsItemFilters {
   }
 
    /**
-   * Price floor in DOLLARS of the shop price (USD).
+   * Price floor in the FEED&#39;s currency (settings.currency, USD when unset), on the shop price.
    * @return minPrice
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Price floor in DOLLARS of the shop price (USD).")
+  @ApiModelProperty(value = "Price floor in the FEED's currency (settings.currency, USD when unset), on the shop price.")
 
   public BigDecimal getMinPrice() {
     return minPrice;
@@ -288,11 +384,11 @@ public class ListProductFeedsItemFilters {
   }
 
    /**
-   * Price ceiling in DOLLARS of the shop price (USD).
+   * Price ceiling in the feed&#39;s currency.
    * @return maxPrice
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Price ceiling in DOLLARS of the shop price (USD).")
+  @ApiModelProperty(value = "Price ceiling in the feed's currency.")
 
   public BigDecimal getMaxPrice() {
     return maxPrice;
@@ -327,6 +423,176 @@ public class ListProductFeedsItemFilters {
   }
 
 
+  public ListProductFeedsItemFilters minQuantity(BigDecimal minQuantity) {
+    
+    this.minQuantity = minQuantity;
+    return this;
+  }
+
+   /**
+   * Only listings with at least this many in stock (0/absent &#x3D; no floor).
+   * @return minQuantity
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Only listings with at least this many in stock (0/absent = no floor).")
+
+  public BigDecimal getMinQuantity() {
+    return minQuantity;
+  }
+
+
+  public void setMinQuantity(BigDecimal minQuantity) {
+    this.minQuantity = minQuantity;
+  }
+
+
+  public ListProductFeedsItemFilters statuses(List<ListProductFeedsItemFiltersStatusesItem> statuses) {
+    
+    this.statuses = statuses;
+    return this;
+  }
+
+  public ListProductFeedsItemFilters addStatusesItem(ListProductFeedsItemFiltersStatusesItem statusesItem) {
+    if (this.statuses == null) {
+      this.statuses = new ArrayList<ListProductFeedsItemFiltersStatusesItem>();
+    }
+    this.statuses.add(statusesItem);
+    return this;
+  }
+
+   /**
+   * Stock / sale status: empty &#x3D; all. &#x60;on_sale&#x60; &#x3D; a storefront sale is running on it.
+   * @return statuses
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Stock / sale status: empty = all. `on_sale` = a storefront sale is running on it.")
+
+  public List<ListProductFeedsItemFiltersStatusesItem> getStatuses() {
+    return statuses;
+  }
+
+
+  public void setStatuses(List<ListProductFeedsItemFiltersStatusesItem> statuses) {
+    this.statuses = statuses;
+  }
+
+
+  public ListProductFeedsItemFilters conditions(List<ListProductFeedsItemFiltersConditionsItem> conditions) {
+    
+    this.conditions = conditions;
+    return this;
+  }
+
+  public ListProductFeedsItemFilters addConditionsItem(ListProductFeedsItemFiltersConditionsItem conditionsItem) {
+    if (this.conditions == null) {
+      this.conditions = new ArrayList<ListProductFeedsItemFiltersConditionsItem>();
+    }
+    this.conditions.add(conditionsItem);
+    return this;
+  }
+
+   /**
+   * Item condition as the channels read it: empty &#x3D; all.
+   * @return conditions
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Item condition as the channels read it: empty = all.")
+
+  public List<ListProductFeedsItemFiltersConditionsItem> getConditions() {
+    return conditions;
+  }
+
+
+  public void setConditions(List<ListProductFeedsItemFiltersConditionsItem> conditions) {
+    this.conditions = conditions;
+  }
+
+
+  public ListProductFeedsItemFilters onPlatforms(List<String> onPlatforms) {
+    
+    this.onPlatforms = onPlatforms;
+    return this;
+  }
+
+  public ListProductFeedsItemFilters addOnPlatformsItem(String onPlatformsItem) {
+    if (this.onPlatforms == null) {
+      this.onPlatforms = new ArrayList<String>();
+    }
+    this.onPlatforms.add(onPlatformsItem);
+    return this;
+  }
+
+   /**
+   * Only listings ALSO live on one of these marketplaces (platform ids, e.g. &#39;ebay&#39;).
+   * @return onPlatforms
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Only listings ALSO live on one of these marketplaces (platform ids, e.g. 'ebay').")
+
+  public List<String> getOnPlatforms() {
+    return onPlatforms;
+  }
+
+
+  public void setOnPlatforms(List<String> onPlatforms) {
+    this.onPlatforms = onPlatforms;
+  }
+
+
+  public ListProductFeedsItemFilters notOnPlatforms(List<String> notOnPlatforms) {
+    
+    this.notOnPlatforms = notOnPlatforms;
+    return this;
+  }
+
+  public ListProductFeedsItemFilters addNotOnPlatformsItem(String notOnPlatformsItem) {
+    if (this.notOnPlatforms == null) {
+      this.notOnPlatforms = new ArrayList<String>();
+    }
+    this.notOnPlatforms.add(notOnPlatformsItem);
+    return this;
+  }
+
+   /**
+   * Never listings live on any of these marketplaces.
+   * @return notOnPlatforms
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Never listings live on any of these marketplaces.")
+
+  public List<String> getNotOnPlatforms() {
+    return notOnPlatforms;
+  }
+
+
+  public void setNotOnPlatforms(List<String> notOnPlatforms) {
+    this.notOnPlatforms = notOnPlatforms;
+  }
+
+
+  public ListProductFeedsItemFilters listedWithinDays(BigDecimal listedWithinDays) {
+    
+    this.listedWithinDays = listedWithinDays;
+    return this;
+  }
+
+   /**
+   * Only listings put on the storefront in the last N days (new arrivals).
+   * @return listedWithinDays
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Only listings put on the storefront in the last N days (new arrivals).")
+
+  public BigDecimal getListedWithinDays() {
+    return listedWithinDays;
+  }
+
+
+  public void setListedWithinDays(BigDecimal listedWithinDays) {
+    this.listedWithinDays = listedWithinDays;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -340,11 +606,19 @@ public class ListProductFeedsItemFilters {
         Objects.equals(this.excludeCategories, listProductFeedsItemFilters.excludeCategories) &&
         Objects.equals(this.includeBrands, listProductFeedsItemFilters.includeBrands) &&
         Objects.equals(this.excludeBrands, listProductFeedsItemFilters.excludeBrands) &&
+        Objects.equals(this.includeTags, listProductFeedsItemFilters.includeTags) &&
+        Objects.equals(this.excludeTags, listProductFeedsItemFilters.excludeTags) &&
         Objects.equals(this.includeListingIds, listProductFeedsItemFilters.includeListingIds) &&
         Objects.equals(this.excludeListingIds, listProductFeedsItemFilters.excludeListingIds) &&
         Objects.equals(this.minPrice, listProductFeedsItemFilters.minPrice) &&
         Objects.equals(this.maxPrice, listProductFeedsItemFilters.maxPrice) &&
-        Objects.equals(this.includeOutOfStock, listProductFeedsItemFilters.includeOutOfStock);
+        Objects.equals(this.includeOutOfStock, listProductFeedsItemFilters.includeOutOfStock) &&
+        Objects.equals(this.minQuantity, listProductFeedsItemFilters.minQuantity) &&
+        Objects.equals(this.statuses, listProductFeedsItemFilters.statuses) &&
+        Objects.equals(this.conditions, listProductFeedsItemFilters.conditions) &&
+        Objects.equals(this.onPlatforms, listProductFeedsItemFilters.onPlatforms) &&
+        Objects.equals(this.notOnPlatforms, listProductFeedsItemFilters.notOnPlatforms) &&
+        Objects.equals(this.listedWithinDays, listProductFeedsItemFilters.listedWithinDays);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -353,7 +627,7 @@ public class ListProductFeedsItemFilters {
 
   @Override
   public int hashCode() {
-    return Objects.hash(includeCategories, excludeCategories, includeBrands, excludeBrands, includeListingIds, excludeListingIds, minPrice, maxPrice, includeOutOfStock);
+    return Objects.hash(includeCategories, excludeCategories, includeBrands, excludeBrands, includeTags, excludeTags, includeListingIds, excludeListingIds, minPrice, maxPrice, includeOutOfStock, minQuantity, statuses, conditions, onPlatforms, notOnPlatforms, listedWithinDays);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -371,11 +645,19 @@ public class ListProductFeedsItemFilters {
     sb.append("    excludeCategories: ").append(toIndentedString(excludeCategories)).append("\n");
     sb.append("    includeBrands: ").append(toIndentedString(includeBrands)).append("\n");
     sb.append("    excludeBrands: ").append(toIndentedString(excludeBrands)).append("\n");
+    sb.append("    includeTags: ").append(toIndentedString(includeTags)).append("\n");
+    sb.append("    excludeTags: ").append(toIndentedString(excludeTags)).append("\n");
     sb.append("    includeListingIds: ").append(toIndentedString(includeListingIds)).append("\n");
     sb.append("    excludeListingIds: ").append(toIndentedString(excludeListingIds)).append("\n");
     sb.append("    minPrice: ").append(toIndentedString(minPrice)).append("\n");
     sb.append("    maxPrice: ").append(toIndentedString(maxPrice)).append("\n");
     sb.append("    includeOutOfStock: ").append(toIndentedString(includeOutOfStock)).append("\n");
+    sb.append("    minQuantity: ").append(toIndentedString(minQuantity)).append("\n");
+    sb.append("    statuses: ").append(toIndentedString(statuses)).append("\n");
+    sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
+    sb.append("    onPlatforms: ").append(toIndentedString(onPlatforms)).append("\n");
+    sb.append("    notOnPlatforms: ").append(toIndentedString(notOnPlatforms)).append("\n");
+    sb.append("    listedWithinDays: ").append(toIndentedString(listedWithinDays)).append("\n");
     sb.append("}");
     return sb.toString();
   }

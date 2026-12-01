@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 <a name="listScanCaptures"></a>
 # **listScanCaptures**
-> ListScanCapturesResponse listScanCaptures(status, limit)
+> ListScanCapturesResponse listScanCaptures().status(status).limit(limit).execute();
 
 Your capture sessions and what they produced.
 
@@ -39,7 +39,10 @@ public class Example {
     String status = "status_example"; // String | Filter to one status.
     Integer limit = 25; // Integer | 
     try {
-      ListScanCapturesResponse result = apiInstance.listScanCaptures(status, limit);
+      ListScanCapturesResponse result = apiInstance.listScanCaptures()
+            .status(status)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ScanApi#listScanCaptures");
@@ -85,7 +88,7 @@ Name | Type | Description  | Notes
 
 <a name="listScanModels"></a>
 # **listScanModels**
-> ListScanModelsResponse listScanModels(variantIds, inventoryItemIds)
+> ListScanModelsResponse listScanModels().variantIds(variantIds).inventoryItemIds(inventoryItemIds).execute();
 
 Which items already have a 3D model.
 
@@ -114,7 +117,10 @@ public class Example {
     String variantIds = "variantIds_example"; // String | Comma-separated catalogue variant ids, max 200.
     String inventoryItemIds = "inventoryItemIds_example"; // String | Comma-separated inventory item ids, max 200.
     try {
-      ListScanModelsResponse result = apiInstance.listScanModels(variantIds, inventoryItemIds);
+      ListScanModelsResponse result = apiInstance.listScanModels()
+            .variantIds(variantIds)
+            .inventoryItemIds(inventoryItemIds)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ScanApi#listScanModels");

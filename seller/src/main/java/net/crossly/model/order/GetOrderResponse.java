@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,6 +29,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.crossly.model.order.GetOrderResponseAppShare;
+import net.crossly.model.order.GetOrderResponseBuyerAddress;
+import net.crossly.model.order.GetOrderResponseBuyerCompany;
 import net.crossly.model.order.GetOrderResponseLineItems;
 import net.crossly.model.order.GetOrderResponseTrackingHistory;
 import net.crossly.model.order.GetOrderResponseTrade;
@@ -38,7 +40,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetOrderResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetOrderResponse {
   public static final String SERIALIZED_NAME_APP_SHARE = "appShare";
   @SerializedName(SERIALIZED_NAME_APP_SHARE)
@@ -49,13 +51,13 @@ public class GetOrderResponse {
    */
   @JsonAdapter(CarrierTrackingEnum.Adapter.class)
   public enum CarrierTrackingEnum {
-    PLATFORM("platform"),
+    OFF("off"),
     
-    NONE("none"),
+    PLATFORM("platform"),
     
     CROSSLY("crossly"),
     
-    OFF("off"),
+    NONE("none"),
     
     CROSSLY_LABEL("crossly_label");
 
@@ -104,6 +106,14 @@ public class GetOrderResponse {
   public static final String SERIALIZED_NAME_TRADE = "trade";
   @SerializedName(SERIALIZED_NAME_TRADE)
   private GetOrderResponseTrade trade;
+
+  public static final String SERIALIZED_NAME_BUYER_COMPANY = "buyerCompany";
+  @SerializedName(SERIALIZED_NAME_BUYER_COMPANY)
+  private GetOrderResponseBuyerCompany buyerCompany;
+
+  public static final String SERIALIZED_NAME_BUYER_ADDRESS = "buyerAddress";
+  @SerializedName(SERIALIZED_NAME_BUYER_ADDRESS)
+  private GetOrderResponseBuyerAddress buyerAddress;
 
   public static final String SERIALIZED_NAME_SALE_PRICE = "salePrice";
   @SerializedName(SERIALIZED_NAME_SALE_PRICE)
@@ -169,9 +179,17 @@ public class GetOrderResponse {
   @SerializedName(SERIALIZED_NAME_NOTES)
   private String notes;
 
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
   public static final String SERIALIZED_NAME_SOURCE = "source";
   @SerializedName(SERIALIZED_NAME_SOURCE)
   private String source;
+
+  public static final String SERIALIZED_NAME_ASSIGNEE_MEMBER_ID = "assigneeMemberId";
+  @SerializedName(SERIALIZED_NAME_ASSIGNEE_MEMBER_ID)
+  private String assigneeMemberId;
 
   public static final String SERIALIZED_NAME_INVENTORY_ITEM_ID = "inventoryItemId";
   @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
@@ -185,10 +203,6 @@ public class GetOrderResponse {
   @SerializedName(SERIALIZED_NAME_PLATFORM_LISTING_ID)
   private String platformListingId;
 
-  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
-  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
-  private String storefrontId;
-
   public static final String SERIALIZED_NAME_HANDLING_TIME_DAYS = "handlingTimeDays";
   @SerializedName(SERIALIZED_NAME_HANDLING_TIME_DAYS)
   private BigDecimal handlingTimeDays;
@@ -196,6 +210,10 @@ public class GetOrderResponse {
   public static final String SERIALIZED_NAME_PLATFORM_ORDER_ID = "platformOrderId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_ORDER_ID)
   private String platformOrderId;
+
+  public static final String SERIALIZED_NAME_ORDER_NUMBER = "orderNumber";
+  @SerializedName(SERIALIZED_NAME_ORDER_NUMBER)
+  private String orderNumber;
 
   public static final String SERIALIZED_NAME_REPORTED_BY_APP_ID = "reportedByAppId";
   @SerializedName(SERIALIZED_NAME_REPORTED_BY_APP_ID)
@@ -353,6 +371,10 @@ public class GetOrderResponse {
   @SerializedName(SERIALIZED_NAME_LAST_CHAT_CHECK_AT)
   private OffsetDateTime lastChatCheckAt;
 
+  public static final String SERIALIZED_NAME_LAST_TRACKING_CHECK_AT = "lastTrackingCheckAt";
+  @SerializedName(SERIALIZED_NAME_LAST_TRACKING_CHECK_AT)
+  private OffsetDateTime lastTrackingCheckAt;
+
   public static final String SERIALIZED_NAME_IS_DISPUTED = "isDisputed";
   @SerializedName(SERIALIZED_NAME_IS_DISPUTED)
   private Boolean isDisputed;
@@ -506,6 +528,52 @@ public class GetOrderResponse {
 
   public void setTrade(GetOrderResponseTrade trade) {
     this.trade = trade;
+  }
+
+
+  public GetOrderResponse buyerCompany(GetOrderResponseBuyerCompany buyerCompany) {
+    
+    this.buyerCompany = buyerCompany;
+    return this;
+  }
+
+   /**
+   * Get buyerCompany
+   * @return buyerCompany
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetOrderResponseBuyerCompany getBuyerCompany() {
+    return buyerCompany;
+  }
+
+
+  public void setBuyerCompany(GetOrderResponseBuyerCompany buyerCompany) {
+    this.buyerCompany = buyerCompany;
+  }
+
+
+  public GetOrderResponse buyerAddress(GetOrderResponseBuyerAddress buyerAddress) {
+    
+    this.buyerAddress = buyerAddress;
+    return this;
+  }
+
+   /**
+   * Get buyerAddress
+   * @return buyerAddress
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetOrderResponseBuyerAddress getBuyerAddress() {
+    return buyerAddress;
+  }
+
+
+  public void setBuyerAddress(GetOrderResponseBuyerAddress buyerAddress) {
+    this.buyerAddress = buyerAddress;
   }
 
 
@@ -882,6 +950,29 @@ public class GetOrderResponse {
   }
 
 
+  public GetOrderResponse storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
   public GetOrderResponse source(String source) {
     
     this.source = source;
@@ -902,6 +993,29 @@ public class GetOrderResponse {
 
   public void setSource(String source) {
     this.source = source;
+  }
+
+
+  public GetOrderResponse assigneeMemberId(String assigneeMemberId) {
+    
+    this.assigneeMemberId = assigneeMemberId;
+    return this;
+  }
+
+   /**
+   * Get assigneeMemberId
+   * @return assigneeMemberId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAssigneeMemberId() {
+    return assigneeMemberId;
+  }
+
+
+  public void setAssigneeMemberId(String assigneeMemberId) {
+    this.assigneeMemberId = assigneeMemberId;
   }
 
 
@@ -974,29 +1088,6 @@ public class GetOrderResponse {
   }
 
 
-  public GetOrderResponse storefrontId(String storefrontId) {
-    
-    this.storefrontId = storefrontId;
-    return this;
-  }
-
-   /**
-   * Get storefrontId
-   * @return storefrontId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStorefrontId() {
-    return storefrontId;
-  }
-
-
-  public void setStorefrontId(String storefrontId) {
-    this.storefrontId = storefrontId;
-  }
-
-
   public GetOrderResponse handlingTimeDays(BigDecimal handlingTimeDays) {
     
     this.handlingTimeDays = handlingTimeDays;
@@ -1040,6 +1131,29 @@ public class GetOrderResponse {
 
   public void setPlatformOrderId(String platformOrderId) {
     this.platformOrderId = platformOrderId;
+  }
+
+
+  public GetOrderResponse orderNumber(String orderNumber) {
+    
+    this.orderNumber = orderNumber;
+    return this;
+  }
+
+   /**
+   * Get orderNumber
+   * @return orderNumber
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getOrderNumber() {
+    return orderNumber;
+  }
+
+
+  public void setOrderNumber(String orderNumber) {
+    this.orderNumber = orderNumber;
   }
 
 
@@ -1956,6 +2070,29 @@ public class GetOrderResponse {
   }
 
 
+  public GetOrderResponse lastTrackingCheckAt(OffsetDateTime lastTrackingCheckAt) {
+    
+    this.lastTrackingCheckAt = lastTrackingCheckAt;
+    return this;
+  }
+
+   /**
+   * Get lastTrackingCheckAt
+   * @return lastTrackingCheckAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getLastTrackingCheckAt() {
+    return lastTrackingCheckAt;
+  }
+
+
+  public void setLastTrackingCheckAt(OffsetDateTime lastTrackingCheckAt) {
+    this.lastTrackingCheckAt = lastTrackingCheckAt;
+  }
+
+
   public GetOrderResponse isDisputed(Boolean isDisputed) {
     
     this.isDisputed = isDisputed;
@@ -2456,6 +2593,8 @@ public class GetOrderResponse {
     return Objects.equals(this.appShare, getOrderResponse.appShare) &&
         Objects.equals(this.carrierTracking, getOrderResponse.carrierTracking) &&
         Objects.equals(this.trade, getOrderResponse.trade) &&
+        Objects.equals(this.buyerCompany, getOrderResponse.buyerCompany) &&
+        Objects.equals(this.buyerAddress, getOrderResponse.buyerAddress) &&
         Objects.equals(this.salePrice, getOrderResponse.salePrice) &&
         Objects.equals(this.platformFee, getOrderResponse.platformFee) &&
         Objects.equals(this.taxCollected, getOrderResponse.taxCollected) &&
@@ -2472,13 +2611,15 @@ public class GetOrderResponse {
         Objects.equals(this.platform, getOrderResponse.platform) &&
         Objects.equals(this.status, getOrderResponse.status) &&
         Objects.equals(this.notes, getOrderResponse.notes) &&
+        Objects.equals(this.storefrontId, getOrderResponse.storefrontId) &&
         Objects.equals(this.source, getOrderResponse.source) &&
+        Objects.equals(this.assigneeMemberId, getOrderResponse.assigneeMemberId) &&
         Objects.equals(this.inventoryItemId, getOrderResponse.inventoryItemId) &&
         Objects.equals(this.listingId, getOrderResponse.listingId) &&
         Objects.equals(this.platformListingId, getOrderResponse.platformListingId) &&
-        Objects.equals(this.storefrontId, getOrderResponse.storefrontId) &&
         Objects.equals(this.handlingTimeDays, getOrderResponse.handlingTimeDays) &&
         Objects.equals(this.platformOrderId, getOrderResponse.platformOrderId) &&
+        Objects.equals(this.orderNumber, getOrderResponse.orderNumber) &&
         Objects.equals(this.reportedByAppId, getOrderResponse.reportedByAppId) &&
         Objects.equals(this.buyerUsername, getOrderResponse.buyerUsername) &&
         Objects.equals(this.pickupPoint, getOrderResponse.pickupPoint) &&
@@ -2518,6 +2659,7 @@ public class GetOrderResponse {
         Objects.equals(this.oversoldBy, getOrderResponse.oversoldBy) &&
         Objects.equals(this.lastStatusCheckAt, getOrderResponse.lastStatusCheckAt) &&
         Objects.equals(this.lastChatCheckAt, getOrderResponse.lastChatCheckAt) &&
+        Objects.equals(this.lastTrackingCheckAt, getOrderResponse.lastTrackingCheckAt) &&
         Objects.equals(this.isDisputed, getOrderResponse.isDisputed) &&
         Objects.equals(this.disputeReason, getOrderResponse.disputeReason) &&
         Objects.equals(this.disputePlatformCaseId, getOrderResponse.disputePlatformCaseId) &&
@@ -2547,7 +2689,7 @@ public class GetOrderResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(appShare, carrierTracking, trade, salePrice, platformFee, taxCollected, shippingCharged, feeSource, detailsPending, sku, quantity, lineItems, id, createdAt, updatedAt, userId, platform, status, notes, source, inventoryItemId, listingId, platformListingId, storefrontId, handlingTimeDays, platformOrderId, reportedByAppId, buyerUsername, pickupPoint, consolidationId, dutiesCents, dutiesRefundedAt, salesChannel, channelLocationId, channel, invoiceId, buyerCompanyId, packagePresetId, carrier, service, trackingNumber, easypostShipmentId, easypostTrackerId, easypostRateId, shippingLabelUrl, labelPurchasedAt, shippedAt, estimatedDelivery, deliveredAt, carrierStatus, carrierStatusDetail, trackingHistory, deliveryLocation, deliverySignature, trackingSubmittedAt, trackingSubmitStatus, labelCost, costOfGoods, requestedCarrier, requestedService, shipByAt, shipByAlertedAt, oversoldBy, lastStatusCheckAt, lastChatCheckAt, isDisputed, disputeReason, disputePlatformCaseId, disputeResolvedAt, refundAmount, refundReason, refundPlatformId, refundedAt, cancelledAt, cancellationReason, arrivalConditionRequestedAt, arrivalConditionSubmittedAt, arrivalConditionDeclinedAt, deliveryPhotoUrl, deliveryPhotoSource, purchaseOrderRef, arrivalConditionPhotos, buyerEmail, fulfillmentMethod, platformConfirmedAt, deletedAt);
+    return Objects.hash(appShare, carrierTracking, trade, buyerCompany, buyerAddress, salePrice, platformFee, taxCollected, shippingCharged, feeSource, detailsPending, sku, quantity, lineItems, id, createdAt, updatedAt, userId, platform, status, notes, storefrontId, source, assigneeMemberId, inventoryItemId, listingId, platformListingId, handlingTimeDays, platformOrderId, orderNumber, reportedByAppId, buyerUsername, pickupPoint, consolidationId, dutiesCents, dutiesRefundedAt, salesChannel, channelLocationId, channel, invoiceId, buyerCompanyId, packagePresetId, carrier, service, trackingNumber, easypostShipmentId, easypostTrackerId, easypostRateId, shippingLabelUrl, labelPurchasedAt, shippedAt, estimatedDelivery, deliveredAt, carrierStatus, carrierStatusDetail, trackingHistory, deliveryLocation, deliverySignature, trackingSubmittedAt, trackingSubmitStatus, labelCost, costOfGoods, requestedCarrier, requestedService, shipByAt, shipByAlertedAt, oversoldBy, lastStatusCheckAt, lastChatCheckAt, lastTrackingCheckAt, isDisputed, disputeReason, disputePlatformCaseId, disputeResolvedAt, refundAmount, refundReason, refundPlatformId, refundedAt, cancelledAt, cancellationReason, arrivalConditionRequestedAt, arrivalConditionSubmittedAt, arrivalConditionDeclinedAt, deliveryPhotoUrl, deliveryPhotoSource, purchaseOrderRef, arrivalConditionPhotos, buyerEmail, fulfillmentMethod, platformConfirmedAt, deletedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2564,6 +2706,8 @@ public class GetOrderResponse {
     sb.append("    appShare: ").append(toIndentedString(appShare)).append("\n");
     sb.append("    carrierTracking: ").append(toIndentedString(carrierTracking)).append("\n");
     sb.append("    trade: ").append(toIndentedString(trade)).append("\n");
+    sb.append("    buyerCompany: ").append(toIndentedString(buyerCompany)).append("\n");
+    sb.append("    buyerAddress: ").append(toIndentedString(buyerAddress)).append("\n");
     sb.append("    salePrice: ").append(toIndentedString(salePrice)).append("\n");
     sb.append("    platformFee: ").append(toIndentedString(platformFee)).append("\n");
     sb.append("    taxCollected: ").append(toIndentedString(taxCollected)).append("\n");
@@ -2580,13 +2724,15 @@ public class GetOrderResponse {
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    assigneeMemberId: ").append(toIndentedString(assigneeMemberId)).append("\n");
     sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
     sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
-    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    handlingTimeDays: ").append(toIndentedString(handlingTimeDays)).append("\n");
     sb.append("    platformOrderId: ").append(toIndentedString(platformOrderId)).append("\n");
+    sb.append("    orderNumber: ").append(toIndentedString(orderNumber)).append("\n");
     sb.append("    reportedByAppId: ").append(toIndentedString(reportedByAppId)).append("\n");
     sb.append("    buyerUsername: ").append(toIndentedString(buyerUsername)).append("\n");
     sb.append("    pickupPoint: ").append(toIndentedString(pickupPoint)).append("\n");
@@ -2626,6 +2772,7 @@ public class GetOrderResponse {
     sb.append("    oversoldBy: ").append(toIndentedString(oversoldBy)).append("\n");
     sb.append("    lastStatusCheckAt: ").append(toIndentedString(lastStatusCheckAt)).append("\n");
     sb.append("    lastChatCheckAt: ").append(toIndentedString(lastChatCheckAt)).append("\n");
+    sb.append("    lastTrackingCheckAt: ").append(toIndentedString(lastTrackingCheckAt)).append("\n");
     sb.append("    isDisputed: ").append(toIndentedString(isDisputed)).append("\n");
     sb.append("    disputeReason: ").append(toIndentedString(disputeReason)).append("\n");
     sb.append("    disputePlatformCaseId: ").append(toIndentedString(disputePlatformCaseId)).append("\n");

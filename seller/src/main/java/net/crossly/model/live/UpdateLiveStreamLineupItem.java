@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * UpdateLiveStreamLineupItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateLiveStreamLineupItem {
   public static final String SERIALIZED_NAME_PLATFORM_LISTING_ID = "platformListingId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_LISTING_ID)
@@ -62,6 +62,10 @@ public class UpdateLiveStreamLineupItem {
   public static final String SERIALIZED_NAME_PINNED = "pinned";
   @SerializedName(SERIALIZED_NAME_PINNED)
   private Boolean pinned;
+
+  public static final String SERIALIZED_NAME_FROM_VAULT = "fromVault";
+  @SerializedName(SERIALIZED_NAME_FROM_VAULT)
+  private Boolean fromVault;
 
   public UpdateLiveStreamLineupItem() { 
   }
@@ -250,6 +254,29 @@ public class UpdateLiveStreamLineupItem {
   }
 
 
+  public UpdateLiveStreamLineupItem fromVault(Boolean fromVault) {
+    
+    this.fromVault = fromVault;
+    return this;
+  }
+
+   /**
+   * Get fromVault
+   * @return fromVault
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getFromVault() {
+    return fromVault;
+  }
+
+
+  public void setFromVault(Boolean fromVault) {
+    this.fromVault = fromVault;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -266,7 +293,8 @@ public class UpdateLiveStreamLineupItem {
         Objects.equals(this.priceCents, updateLiveStreamLineupItem.priceCents) &&
         Objects.equals(this.imageUrl, updateLiveStreamLineupItem.imageUrl) &&
         Objects.equals(this.available, updateLiveStreamLineupItem.available) &&
-        Objects.equals(this.pinned, updateLiveStreamLineupItem.pinned);
+        Objects.equals(this.pinned, updateLiveStreamLineupItem.pinned) &&
+        Objects.equals(this.fromVault, updateLiveStreamLineupItem.fromVault);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -275,7 +303,7 @@ public class UpdateLiveStreamLineupItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(platformListingId, position, slug, title, priceCents, imageUrl, available, pinned);
+    return Objects.hash(platformListingId, position, slug, title, priceCents, imageUrl, available, pinned, fromVault);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -297,6 +325,7 @@ public class UpdateLiveStreamLineupItem {
     sb.append("    imageUrl: ").append(toIndentedString(imageUrl)).append("\n");
     sb.append("    available: ").append(toIndentedString(available)).append("\n");
     sb.append("    pinned: ").append(toIndentedString(pinned)).append("\n");
+    sb.append("    fromVault: ").append(toIndentedString(fromVault)).append("\n");
     sb.append("}");
     return sb.toString();
   }

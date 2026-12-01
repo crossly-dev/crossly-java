@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,15 +27,25 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.policy.CreatePolicyReturnReceivedRequest;
 import net.crossly.model.policy.CreatePolicyReturnReceivedResponse;
+import net.crossly.model.returns.CreateReturnAcceptRequest;
 import net.crossly.model.returns.CreateReturnAcceptResponse;
 import net.crossly.model.returns.CreateReturnDeclineRequest;
+import net.crossly.model.returns.CreateReturnLabelRequest;
+import net.crossly.model.returns.CreateReturnLabelResponse;
+import net.crossly.model.returns.CreateReturnRequest;
 import net.crossly.model.common.Error;
+import net.crossly.model.returns.GetReturnBackToSellingResponse;
+import net.crossly.model.returns.GetReturnRefundQuoteResponse;
 import net.crossly.model.returns.GetReturnResponse;
 import net.crossly.model.policy.ListPolicyReturnsResponse;
 import net.crossly.model.returns.ListReturnsItem;
 import net.crossly.model.returns.ListReturnsResponse;
 import java.util.UUID;
+import net.crossly.model.order.UpdateOrderAssigneeByIdResponse;
+import net.crossly.model.order.UpdateOrderAssigneeResponse;
+import net.crossly.model.returns.UpdateReturnRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -80,25 +90,7 @@ public class ReturnsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createPolicyReturnReceived
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPolicyReturnReceivedCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPolicyReturnReceivedCall(String id, CreatePolicyReturnReceivedRequest createPolicyReturnReceivedRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -113,7 +105,7 @@ public class ReturnsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createPolicyReturnReceivedRequest;
 
         // create path and map variables
         String localVarPath = "/v1/policy-returns/{id}/received"
@@ -134,7 +126,7 @@ public class ReturnsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -146,7 +138,7 @@ public class ReturnsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createPolicyReturnReceivedValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPolicyReturnReceivedValidateBeforeCall(String id, CreatePolicyReturnReceivedRequest createPolicyReturnReceivedRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -154,89 +146,133 @@ public class ReturnsApi {
         }
         
 
-        okhttp3.Call localVarCall = createPolicyReturnReceivedCall(id, _callback);
+        okhttp3.Call localVarCall = createPolicyReturnReceivedCall(id, createPolicyReturnReceivedRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Mark a return received: refunds the buyer, less the restocking or try fee you keep.
-     * 
-     * @param id  (required)
-     * @return CreatePolicyReturnReceivedResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePolicyReturnReceivedResponse createPolicyReturnReceived(String id) throws ApiException {
-        ApiResponse<CreatePolicyReturnReceivedResponse> localVarResp = createPolicyReturnReceivedWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Mark a return received: refunds the buyer, less the restocking or try fee you keep.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatePolicyReturnReceivedResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePolicyReturnReceivedResponse> createPolicyReturnReceivedWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createPolicyReturnReceivedValidateBeforeCall(id, null);
+    private ApiResponse<CreatePolicyReturnReceivedResponse> createPolicyReturnReceivedWithHttpInfo(String id, CreatePolicyReturnReceivedRequest createPolicyReturnReceivedRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPolicyReturnReceivedValidateBeforeCall(id, createPolicyReturnReceivedRequest, null);
         Type localVarReturnType = new TypeToken<CreatePolicyReturnReceivedResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Mark a return received: refunds the buyer, less the restocking or try fee you keep. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPolicyReturnReceivedAsync(String id, final ApiCallback<CreatePolicyReturnReceivedResponse> _callback) throws ApiException {
+    private okhttp3.Call createPolicyReturnReceivedAsync(String id, CreatePolicyReturnReceivedRequest createPolicyReturnReceivedRequest, final ApiCallback<CreatePolicyReturnReceivedResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createPolicyReturnReceivedValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createPolicyReturnReceivedValidateBeforeCall(id, createPolicyReturnReceivedRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePolicyReturnReceivedResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePolicyReturnReceivedRequest {
+        private final String id;
+        private CreatePolicyReturnReceivedRequest createPolicyReturnReceivedRequest;
+
+        private APIcreatePolicyReturnReceivedRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createPolicyReturnReceivedRequest
+         * @param createPolicyReturnReceivedRequest  (optional)
+         * @return APIcreatePolicyReturnReceivedRequest
+         */
+        public APIcreatePolicyReturnReceivedRequest createPolicyReturnReceivedRequest(CreatePolicyReturnReceivedRequest createPolicyReturnReceivedRequest) {
+            this.createPolicyReturnReceivedRequest = createPolicyReturnReceivedRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createPolicyReturnReceived
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPolicyReturnReceivedCall(id, createPolicyReturnReceivedRequest, _callback);
+        }
+
+        /**
+         * Execute createPolicyReturnReceived request
+         * @return CreatePolicyReturnReceivedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePolicyReturnReceivedResponse execute() throws ApiException {
+            ApiResponse<CreatePolicyReturnReceivedResponse> localVarResp = createPolicyReturnReceivedWithHttpInfo(id, createPolicyReturnReceivedRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPolicyReturnReceived request with HTTP info returned
+         * @return ApiResponse&lt;CreatePolicyReturnReceivedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePolicyReturnReceivedResponse> executeWithHttpInfo() throws ApiException {
+            return createPolicyReturnReceivedWithHttpInfo(id, createPolicyReturnReceivedRequest);
+        }
+
+        /**
+         * Execute createPolicyReturnReceived request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePolicyReturnReceivedResponse> _callback) throws ApiException {
+            return createPolicyReturnReceivedAsync(id, createPolicyReturnReceivedRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createReturn
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Mark a return received: refunds the buyer, less the restocking or try fee you keep. &#x60;refundAs: \&quot;store_credit\&quot;&#x60; refunds it as store credit at your store (plus your return bonus) instead of to the card.
+     * 
+     * @param id  (required)
+     * @return APIcreatePolicyReturnReceivedRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -249,7 +285,10 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createReturnCall(final ApiCallback _callback) throws ApiException {
+    public APIcreatePolicyReturnReceivedRequest createPolicyReturnReceived(String id) {
+        return new APIcreatePolicyReturnReceivedRequest(id);
+    }
+    private okhttp3.Call createReturnCall(CreateReturnRequest createReturnRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -264,7 +303,7 @@ public class ReturnsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createReturnRequest;
 
         // create path and map variables
         String localVarPath = "/v1/returns";
@@ -284,7 +323,7 @@ public class ReturnsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -296,90 +335,130 @@ public class ReturnsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createReturnValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createReturnValidateBeforeCall(CreateReturnRequest createReturnRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createReturnRequest' is set
+        if (createReturnRequest == null) {
+            throw new ApiException("Missing the required parameter 'createReturnRequest' when calling createReturn(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createReturnCall(_callback);
+        okhttp3.Call localVarCall = createReturnCall(createReturnRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Open a return record on an order (rejects if another open return exists).
-     * 
-     * @return GetReturnResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetReturnResponse createReturn() throws ApiException {
-        ApiResponse<GetReturnResponse> localVarResp = createReturnWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Open a return record on an order (rejects if another open return exists).
-     * 
-     * @return ApiResponse&lt;GetReturnResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetReturnResponse> createReturnWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createReturnValidateBeforeCall(null);
+    private ApiResponse<GetReturnResponse> createReturnWithHttpInfo(CreateReturnRequest createReturnRequest) throws ApiException {
+        okhttp3.Call localVarCall = createReturnValidateBeforeCall(createReturnRequest, null);
         Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Open a return record on an order (rejects if another open return exists). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createReturnAsync(final ApiCallback<GetReturnResponse> _callback) throws ApiException {
+    private okhttp3.Call createReturnAsync(CreateReturnRequest createReturnRequest, final ApiCallback<GetReturnResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createReturnValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createReturnValidateBeforeCall(createReturnRequest, _callback);
         Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateReturnRequest {
+        private final CreateReturnRequest createReturnRequest;
+
+        private APIcreateReturnRequest(CreateReturnRequest createReturnRequest) {
+            this.createReturnRequest = createReturnRequest;
+        }
+
+        /**
+         * Build call for createReturn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createReturnCall(createReturnRequest, _callback);
+        }
+
+        /**
+         * Execute createReturn request
+         * @return GetReturnResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetReturnResponse execute() throws ApiException {
+            ApiResponse<GetReturnResponse> localVarResp = createReturnWithHttpInfo(createReturnRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createReturn request with HTTP info returned
+         * @return ApiResponse&lt;GetReturnResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetReturnResponse> executeWithHttpInfo() throws ApiException {
+            return createReturnWithHttpInfo(createReturnRequest);
+        }
+
+        /**
+         * Execute createReturn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetReturnResponse> _callback) throws ApiException {
+            return createReturnAsync(createReturnRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createReturnAccept
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Open a return record on an order (rejects if another open return exists).
+     * 
+     * @param createReturnRequest  (required)
+     * @return APIcreateReturnRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -392,7 +471,10 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createReturnAcceptCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateReturnRequest createReturn(CreateReturnRequest createReturnRequest) {
+        return new APIcreateReturnRequest(createReturnRequest);
+    }
+    private okhttp3.Call createReturnAcceptCall(UUID id, CreateReturnAcceptRequest createReturnAcceptRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -407,7 +489,7 @@ public class ReturnsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createReturnAcceptRequest;
 
         // create path and map variables
         String localVarPath = "/v1/returns/{id}/accept"
@@ -428,7 +510,7 @@ public class ReturnsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -440,7 +522,7 @@ public class ReturnsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createReturnAcceptValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createReturnAcceptValidateBeforeCall(UUID id, CreateReturnAcceptRequest createReturnAcceptRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -448,91 +530,133 @@ public class ReturnsApi {
         }
         
 
-        okhttp3.Call localVarCall = createReturnAcceptCall(id, _callback);
+        okhttp3.Call localVarCall = createReturnAcceptCall(id, createReturnAcceptRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
-     * 
-     * @param id  (required)
-     * @return CreateReturnAcceptResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateReturnAcceptResponse createReturnAccept(UUID id) throws ApiException {
-        ApiResponse<CreateReturnAcceptResponse> localVarResp = createReturnAcceptWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateReturnAcceptResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateReturnAcceptResponse> createReturnAcceptWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createReturnAcceptValidateBeforeCall(id, null);
+    private ApiResponse<CreateReturnAcceptResponse> createReturnAcceptWithHttpInfo(UUID id, CreateReturnAcceptRequest createReturnAcceptRequest) throws ApiException {
+        okhttp3.Call localVarCall = createReturnAcceptValidateBeforeCall(id, createReturnAcceptRequest, null);
         Type localVarReturnType = new TypeToken<CreateReturnAcceptResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createReturnAcceptAsync(UUID id, final ApiCallback<CreateReturnAcceptResponse> _callback) throws ApiException {
+    private okhttp3.Call createReturnAcceptAsync(UUID id, CreateReturnAcceptRequest createReturnAcceptRequest, final ApiCallback<CreateReturnAcceptResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createReturnAcceptValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createReturnAcceptValidateBeforeCall(id, createReturnAcceptRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateReturnAcceptResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateReturnAcceptRequest {
+        private final UUID id;
+        private CreateReturnAcceptRequest createReturnAcceptRequest;
+
+        private APIcreateReturnAcceptRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createReturnAcceptRequest
+         * @param createReturnAcceptRequest  (optional)
+         * @return APIcreateReturnAcceptRequest
+         */
+        public APIcreateReturnAcceptRequest createReturnAcceptRequest(CreateReturnAcceptRequest createReturnAcceptRequest) {
+            this.createReturnAcceptRequest = createReturnAcceptRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createReturnAccept
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createReturnAcceptCall(id, createReturnAcceptRequest, _callback);
+        }
+
+        /**
+         * Execute createReturnAccept request
+         * @return CreateReturnAcceptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateReturnAcceptResponse execute() throws ApiException {
+            ApiResponse<CreateReturnAcceptResponse> localVarResp = createReturnAcceptWithHttpInfo(id, createReturnAcceptRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createReturnAccept request with HTTP info returned
+         * @return ApiResponse&lt;CreateReturnAcceptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateReturnAcceptResponse> executeWithHttpInfo() throws ApiException {
+            return createReturnAcceptWithHttpInfo(id, createReturnAcceptRequest);
+        }
+
+        /**
+         * Execute createReturnAccept request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateReturnAcceptResponse> _callback) throws ApiException {
+            return createReturnAcceptAsync(id, createReturnAcceptRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createReturnDecline
+     * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
+     * 
      * @param id  (required)
-     * @param createReturnDeclineRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateReturnAcceptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -545,7 +669,10 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createReturnDeclineCall(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateReturnAcceptRequest createReturnAccept(UUID id) {
+        return new APIcreateReturnAcceptRequest(id);
+    }
+    private okhttp3.Call createReturnDeclineCall(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -611,88 +738,120 @@ public class ReturnsApi {
 
     }
 
-    /**
-     * Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued.
-     * 
-     * @param id  (required)
-     * @param createReturnDeclineRequest  (required)
-     * @return ListReturnsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListReturnsItem createReturnDecline(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest) throws ApiException {
-        ApiResponse<ListReturnsItem> localVarResp = createReturnDeclineWithHttpInfo(id, createReturnDeclineRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued.
-     * 
-     * @param id  (required)
-     * @param createReturnDeclineRequest  (required)
-     * @return ApiResponse&lt;ListReturnsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListReturnsItem> createReturnDeclineWithHttpInfo(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest) throws ApiException {
+    private ApiResponse<ListReturnsItem> createReturnDeclineWithHttpInfo(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest) throws ApiException {
         okhttp3.Call localVarCall = createReturnDeclineValidateBeforeCall(id, createReturnDeclineRequest, null);
         Type localVarReturnType = new TypeToken<ListReturnsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param createReturnDeclineRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createReturnDeclineAsync(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest, final ApiCallback<ListReturnsItem> _callback) throws ApiException {
+    private okhttp3.Call createReturnDeclineAsync(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest, final ApiCallback<ListReturnsItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createReturnDeclineValidateBeforeCall(id, createReturnDeclineRequest, _callback);
         Type localVarReturnType = new TypeToken<ListReturnsItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateReturnDeclineRequest {
+        private final UUID id;
+        private final CreateReturnDeclineRequest createReturnDeclineRequest;
+
+        private APIcreateReturnDeclineRequest(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest) {
+            this.id = id;
+            this.createReturnDeclineRequest = createReturnDeclineRequest;
+        }
+
+        /**
+         * Build call for createReturnDecline
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createReturnDeclineCall(id, createReturnDeclineRequest, _callback);
+        }
+
+        /**
+         * Execute createReturnDecline request
+         * @return ListReturnsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListReturnsItem execute() throws ApiException {
+            ApiResponse<ListReturnsItem> localVarResp = createReturnDeclineWithHttpInfo(id, createReturnDeclineRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createReturnDecline request with HTTP info returned
+         * @return ApiResponse&lt;ListReturnsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListReturnsItem> executeWithHttpInfo() throws ApiException {
+            return createReturnDeclineWithHttpInfo(id, createReturnDeclineRequest);
+        }
+
+        /**
+         * Execute createReturnDecline request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListReturnsItem> _callback) throws ApiException {
+            return createReturnDeclineAsync(id, createReturnDeclineRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getReturn
+     * Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createReturnDeclineRequest  (required)
+     * @return APIcreateReturnDeclineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -705,7 +864,395 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getReturnCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateReturnDeclineRequest createReturnDecline(UUID id, CreateReturnDeclineRequest createReturnDeclineRequest) {
+        return new APIcreateReturnDeclineRequest(id, createReturnDeclineRequest);
+    }
+    private okhttp3.Call createReturnLabelCall(UUID id, CreateReturnLabelRequest createReturnLabelRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createReturnLabelRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/returns/{id}/label"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createReturnLabelValidateBeforeCall(UUID id, CreateReturnLabelRequest createReturnLabelRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createReturnLabel(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createReturnLabelCall(id, createReturnLabelRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateReturnLabelResponse> createReturnLabelWithHttpInfo(UUID id, CreateReturnLabelRequest createReturnLabelRequest) throws ApiException {
+        okhttp3.Call localVarCall = createReturnLabelValidateBeforeCall(id, createReturnLabelRequest, null);
+        Type localVarReturnType = new TypeToken<CreateReturnLabelResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createReturnLabelAsync(UUID id, CreateReturnLabelRequest createReturnLabelRequest, final ApiCallback<CreateReturnLabelResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createReturnLabelValidateBeforeCall(id, createReturnLabelRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateReturnLabelResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateReturnLabelRequest {
+        private final UUID id;
+        private CreateReturnLabelRequest createReturnLabelRequest;
+
+        private APIcreateReturnLabelRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createReturnLabelRequest
+         * @param createReturnLabelRequest  (optional)
+         * @return APIcreateReturnLabelRequest
+         */
+        public APIcreateReturnLabelRequest createReturnLabelRequest(CreateReturnLabelRequest createReturnLabelRequest) {
+            this.createReturnLabelRequest = createReturnLabelRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createReturnLabel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createReturnLabelCall(id, createReturnLabelRequest, _callback);
+        }
+
+        /**
+         * Execute createReturnLabel request
+         * @return CreateReturnLabelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateReturnLabelResponse execute() throws ApiException {
+            ApiResponse<CreateReturnLabelResponse> localVarResp = createReturnLabelWithHttpInfo(id, createReturnLabelRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createReturnLabel request with HTTP info returned
+         * @return ApiResponse&lt;CreateReturnLabelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateReturnLabelResponse> executeWithHttpInfo() throws ApiException {
+            return createReturnLabelWithHttpInfo(id, createReturnLabelRequest);
+        }
+
+        /**
+         * Execute createReturnLabel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateReturnLabelResponse> _callback) throws ApiException {
+            return createReturnLabelAsync(id, createReturnLabelRequest, _callback);
+        }
+    }
+
+    /**
+     * Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+     * 
+     * @param id  (required)
+     * @return APIcreateReturnLabelRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateReturnLabelRequest createReturnLabel(UUID id) {
+        return new APIcreateReturnLabelRequest(id);
+    }
+    private okhttp3.Call createReturnLabelSendCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/returns/{id}/label/send"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createReturnLabelSendValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createReturnLabelSend(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createReturnLabelSendCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateReturnLabelResponse> createReturnLabelSendWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createReturnLabelSendValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<CreateReturnLabelResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createReturnLabelSendAsync(UUID id, final ApiCallback<CreateReturnLabelResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createReturnLabelSendValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<CreateReturnLabelResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateReturnLabelSendRequest {
+        private final UUID id;
+
+        private APIcreateReturnLabelSendRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createReturnLabelSend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createReturnLabelSendCall(id, _callback);
+        }
+
+        /**
+         * Execute createReturnLabelSend request
+         * @return CreateReturnLabelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateReturnLabelResponse execute() throws ApiException {
+            ApiResponse<CreateReturnLabelResponse> localVarResp = createReturnLabelSendWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createReturnLabelSend request with HTTP info returned
+         * @return ApiResponse&lt;CreateReturnLabelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateReturnLabelResponse> executeWithHttpInfo() throws ApiException {
+            return createReturnLabelSendWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createReturnLabelSend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateReturnLabelResponse> _callback) throws ApiException {
+            return createReturnLabelSendAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Send a return record&#39;s label link to the buyer through the order messages.
+     * 
+     * @param id  (required)
+     * @return APIcreateReturnLabelSendRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateReturnLabelSendRequest createReturnLabelSend(UUID id) {
+        return new APIcreateReturnLabelSendRequest(id);
+    }
+    private okhttp3.Call getReturnCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -766,84 +1313,117 @@ public class ReturnsApi {
 
     }
 
-    /**
-     * Get one return record.
-     * 
-     * @param id  (required)
-     * @return GetReturnResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetReturnResponse getReturn(UUID id) throws ApiException {
-        ApiResponse<GetReturnResponse> localVarResp = getReturnWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one return record.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetReturnResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetReturnResponse> getReturnWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetReturnResponse> getReturnWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getReturnValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one return record. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getReturnAsync(UUID id, final ApiCallback<GetReturnResponse> _callback) throws ApiException {
+    private okhttp3.Call getReturnAsync(UUID id, final ApiCallback<GetReturnResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getReturnValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetReturnRequest {
+        private final UUID id;
+
+        private APIgetReturnRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getReturn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getReturnCall(id, _callback);
+        }
+
+        /**
+         * Execute getReturn request
+         * @return GetReturnResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetReturnResponse execute() throws ApiException {
+            ApiResponse<GetReturnResponse> localVarResp = getReturnWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getReturn request with HTTP info returned
+         * @return ApiResponse&lt;GetReturnResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetReturnResponse> executeWithHttpInfo() throws ApiException {
+            return getReturnWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getReturn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetReturnResponse> _callback) throws ApiException {
+            return getReturnAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listPolicyReturns
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get one return record.
+     * 
+     * @param id  (required)
+     * @return APIgetReturnRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -856,7 +1436,384 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listPolicyReturnsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetReturnRequest getReturn(UUID id) {
+        return new APIgetReturnRequest(id);
+    }
+    private okhttp3.Call getReturnBackToSellingCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/returns/{id}/back-to-selling"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getReturnBackToSellingValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getReturnBackToSelling(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getReturnBackToSellingCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetReturnBackToSellingResponse> getReturnBackToSellingWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = getReturnBackToSellingValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetReturnBackToSellingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getReturnBackToSellingAsync(UUID id, final ApiCallback<GetReturnBackToSellingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getReturnBackToSellingValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetReturnBackToSellingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetReturnBackToSellingRequest {
+        private final UUID id;
+
+        private APIgetReturnBackToSellingRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getReturnBackToSelling
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getReturnBackToSellingCall(id, _callback);
+        }
+
+        /**
+         * Execute getReturnBackToSelling request
+         * @return GetReturnBackToSellingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetReturnBackToSellingResponse execute() throws ApiException {
+            ApiResponse<GetReturnBackToSellingResponse> localVarResp = getReturnBackToSellingWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getReturnBackToSelling request with HTTP info returned
+         * @return ApiResponse&lt;GetReturnBackToSellingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetReturnBackToSellingResponse> executeWithHttpInfo() throws ApiException {
+            return getReturnBackToSellingWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getReturnBackToSelling request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetReturnBackToSellingResponse> _callback) throws ApiException {
+            return getReturnBackToSellingAsync(id, _callback);
+        }
+    }
+
+    /**
+     * What an inspected or restocked return can do next (\&quot;Back to selling\&quot;): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth &gt;&#x3D; $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+     * 
+     * @param id  (required)
+     * @return APIgetReturnBackToSellingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetReturnBackToSellingRequest getReturnBackToSelling(UUID id) {
+        return new APIgetReturnBackToSellingRequest(id);
+    }
+    private okhttp3.Call getReturnRefundQuoteCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/returns/{id}/refund-quote"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getReturnRefundQuoteValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getReturnRefundQuote(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getReturnRefundQuoteCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetReturnRefundQuoteResponse> getReturnRefundQuoteWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = getReturnRefundQuoteValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetReturnRefundQuoteResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getReturnRefundQuoteAsync(UUID id, final ApiCallback<GetReturnRefundQuoteResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getReturnRefundQuoteValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetReturnRefundQuoteResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetReturnRefundQuoteRequest {
+        private final UUID id;
+
+        private APIgetReturnRefundQuoteRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getReturnRefundQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getReturnRefundQuoteCall(id, _callback);
+        }
+
+        /**
+         * Execute getReturnRefundQuote request
+         * @return GetReturnRefundQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetReturnRefundQuoteResponse execute() throws ApiException {
+            ApiResponse<GetReturnRefundQuoteResponse> localVarResp = getReturnRefundQuoteWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getReturnRefundQuote request with HTTP info returned
+         * @return ApiResponse&lt;GetReturnRefundQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetReturnRefundQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return getReturnRefundQuoteWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getReturnRefundQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetReturnRefundQuoteResponse> _callback) throws ApiException {
+            return getReturnRefundQuoteAsync(id, _callback);
+        }
+    }
+
+    /**
+     * What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+     * 
+     * @param id  (required)
+     * @return APIgetReturnRefundQuoteRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetReturnRefundQuoteRequest getReturnRefundQuote(UUID id) {
+        return new APIgetReturnRefundQuoteRequest(id);
+    }
+    private okhttp3.Call listPolicyReturnsCall(String orderId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -882,6 +1839,10 @@ public class ReturnsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (orderId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("orderId", orderId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -903,89 +1864,133 @@ public class ReturnsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listPolicyReturnsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listPolicyReturnsValidateBeforeCall(String orderId, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listPolicyReturnsCall(_callback);
+        okhttp3.Call localVarCall = listPolicyReturnsCall(orderId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
-     * 
-     * @return ListPolicyReturnsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListPolicyReturnsResponse listPolicyReturns() throws ApiException {
-        ApiResponse<ListPolicyReturnsResponse> localVarResp = listPolicyReturnsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
-     * 
-     * @return ApiResponse&lt;ListPolicyReturnsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListPolicyReturnsResponse> listPolicyReturnsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listPolicyReturnsValidateBeforeCall(null);
+    private ApiResponse<ListPolicyReturnsResponse> listPolicyReturnsWithHttpInfo(String orderId) throws ApiException {
+        okhttp3.Call localVarCall = listPolicyReturnsValidateBeforeCall(orderId, null);
         Type localVarReturnType = new TypeToken<ListPolicyReturnsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Returns Crossly buyers opened under your return policy or try at home; filter by orderId. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listPolicyReturnsAsync(final ApiCallback<ListPolicyReturnsResponse> _callback) throws ApiException {
+    private okhttp3.Call listPolicyReturnsAsync(String orderId, final ApiCallback<ListPolicyReturnsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listPolicyReturnsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listPolicyReturnsValidateBeforeCall(orderId, _callback);
         Type localVarReturnType = new TypeToken<ListPolicyReturnsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistPolicyReturnsRequest {
+        private String orderId;
+
+        private APIlistPolicyReturnsRequest() {
+        }
+
+        /**
+         * Set orderId
+         * @param orderId  (optional)
+         * @return APIlistPolicyReturnsRequest
+         */
+        public APIlistPolicyReturnsRequest orderId(String orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+
+        /**
+         * Build call for listPolicyReturns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPolicyReturnsCall(orderId, _callback);
+        }
+
+        /**
+         * Execute listPolicyReturns request
+         * @return ListPolicyReturnsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPolicyReturnsResponse execute() throws ApiException {
+            ApiResponse<ListPolicyReturnsResponse> localVarResp = listPolicyReturnsWithHttpInfo(orderId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPolicyReturns request with HTTP info returned
+         * @return ApiResponse&lt;ListPolicyReturnsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPolicyReturnsResponse> executeWithHttpInfo() throws ApiException {
+            return listPolicyReturnsWithHttpInfo(orderId);
+        }
+
+        /**
+         * Execute listPolicyReturns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPolicyReturnsResponse> _callback) throws ApiException {
+            return listPolicyReturnsAsync(orderId, _callback);
+        }
+    }
+
     /**
-     * Build call for listReturns
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
+     * 
+     * @return APIlistPolicyReturnsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -998,7 +2003,10 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listReturnsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistPolicyReturnsRequest listPolicyReturns() {
+        return new APIlistPolicyReturnsRequest();
+    }
+    private okhttp3.Call listReturnsCall(String status, String source, Integer page, Integer limit, String assignee, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1024,6 +2032,26 @@ public class ReturnsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (source != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("source", source));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (assignee != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("assignee", assignee));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1045,90 +2073,177 @@ public class ReturnsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listReturnsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listReturnsValidateBeforeCall(String status, String source, Integer page, Integer limit, String assignee, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listReturnsCall(_callback);
+        okhttp3.Call localVarCall = listReturnsCall(status, source, page, limit, assignee, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
-     * 
-     * @return ListReturnsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListReturnsResponse listReturns() throws ApiException {
-        ApiResponse<ListReturnsResponse> localVarResp = listReturnsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
-     * 
-     * @return ApiResponse&lt;ListReturnsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListReturnsResponse> listReturnsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listReturnsValidateBeforeCall(null);
+    private ApiResponse<ListReturnsResponse> listReturnsWithHttpInfo(String status, String source, Integer page, Integer limit, String assignee) throws ApiException {
+        okhttp3.Call localVarCall = listReturnsValidateBeforeCall(status, source, page, limit, assignee, null);
         Type localVarReturnType = new TypeToken<ListReturnsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listReturnsAsync(final ApiCallback<ListReturnsResponse> _callback) throws ApiException {
+    private okhttp3.Call listReturnsAsync(String status, String source, Integer page, Integer limit, String assignee, final ApiCallback<ListReturnsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listReturnsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listReturnsValidateBeforeCall(status, source, page, limit, assignee, _callback);
         Type localVarReturnType = new TypeToken<ListReturnsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistReturnsRequest {
+        private String status;
+        private String source;
+        private Integer page;
+        private Integer limit;
+        private String assignee;
+
+        private APIlistReturnsRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status &#39;open&#39; (requested … inspected), &#39;closed&#39; (restocked, damaged, resold, cancelled) or one exact status. (optional)
+         * @return APIlistReturnsRequest
+         */
+        public APIlistReturnsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set source
+         * @param source &#39;request&#39;: the open buyer return requests from the Crossly marketplace instead of your return records. (optional)
+         * @return APIlistReturnsRequest
+         */
+        public APIlistReturnsRequest source(String source) {
+            this.source = source;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional, default to 1)
+         * @return APIlistReturnsRequest
+         */
+        public APIlistReturnsRequest page(Integer page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit Page size, at most 100. (optional, default to 25)
+         * @return APIlistReturnsRequest
+         */
+        public APIlistReturnsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set assignee
+         * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+         * @return APIlistReturnsRequest
+         */
+        public APIlistReturnsRequest assignee(String assignee) {
+            this.assignee = assignee;
+            return this;
+        }
+
+        /**
+         * Build call for listReturns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listReturnsCall(status, source, page, limit, assignee, _callback);
+        }
+
+        /**
+         * Execute listReturns request
+         * @return ListReturnsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListReturnsResponse execute() throws ApiException {
+            ApiResponse<ListReturnsResponse> localVarResp = listReturnsWithHttpInfo(status, source, page, limit, assignee);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listReturns request with HTTP info returned
+         * @return ApiResponse&lt;ListReturnsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListReturnsResponse> executeWithHttpInfo() throws ApiException {
+            return listReturnsWithHttpInfo(status, source, page, limit, assignee);
+        }
+
+        /**
+         * Execute listReturns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListReturnsResponse> _callback) throws ApiException {
+            return listReturnsAsync(status, source, page, limit, assignee, _callback);
+        }
+    }
+
     /**
-     * Build call for updateReturn
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
+     * 
+     * @return APIlistReturnsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1141,7 +2256,205 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateReturnCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistReturnsRequest listReturns() {
+        return new APIlistReturnsRequest();
+    }
+    private okhttp3.Call updateReturnCall(UUID id, UpdateReturnRequest updateReturnRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateReturnRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/returns/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateReturnValidateBeforeCall(UUID id, UpdateReturnRequest updateReturnRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateReturn(Async)");
+        }
+        
+        // verify the required parameter 'updateReturnRequest' is set
+        if (updateReturnRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateReturnRequest' when calling updateReturn(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateReturnCall(id, updateReturnRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetReturnResponse> updateReturnWithHttpInfo(UUID id, UpdateReturnRequest updateReturnRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateReturnValidateBeforeCall(id, updateReturnRequest, null);
+        Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateReturnAsync(UUID id, UpdateReturnRequest updateReturnRequest, final ApiCallback<GetReturnResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateReturnValidateBeforeCall(id, updateReturnRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateReturnRequest {
+        private final UUID id;
+        private final UpdateReturnRequest updateReturnRequest;
+
+        private APIupdateReturnRequest(UUID id, UpdateReturnRequest updateReturnRequest) {
+            this.id = id;
+            this.updateReturnRequest = updateReturnRequest;
+        }
+
+        /**
+         * Build call for updateReturn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateReturnCall(id, updateReturnRequest, _callback);
+        }
+
+        /**
+         * Execute updateReturn request
+         * @return GetReturnResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetReturnResponse execute() throws ApiException {
+            ApiResponse<GetReturnResponse> localVarResp = updateReturnWithHttpInfo(id, updateReturnRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateReturn request with HTTP info returned
+         * @return ApiResponse&lt;GetReturnResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetReturnResponse> executeWithHttpInfo() throws ApiException {
+            return updateReturnWithHttpInfo(id, updateReturnRequest);
+        }
+
+        /**
+         * Execute updateReturn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetReturnResponse> _callback) throws ApiException {
+            return updateReturnAsync(id, updateReturnRequest, _callback);
+        }
+    }
+
+    /**
+     * Transition return status (received/inspected/restocked) and bump inventory on restock.
+     * 
+     * @param id  (required)
+     * @param updateReturnRequest  (required)
+     * @return APIupdateReturnRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateReturnRequest updateReturn(UUID id, UpdateReturnRequest updateReturnRequest) {
+        return new APIupdateReturnRequest(id, updateReturnRequest);
+    }
+    private okhttp3.Call updateReturnAssigneeCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1159,7 +2472,185 @@ public class ReturnsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/returns/{id}"
+        String localVarPath = "/v1/returns/assignee";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateReturnAssigneeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = updateReturnAssigneeCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateOrderAssigneeResponse> updateReturnAssigneeWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = updateReturnAssigneeValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<UpdateOrderAssigneeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateReturnAssigneeAsync(final ApiCallback<UpdateOrderAssigneeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateReturnAssigneeValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<UpdateOrderAssigneeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateReturnAssigneeRequest {
+
+        private APIupdateReturnAssigneeRequest() {
+        }
+
+        /**
+         * Build call for updateReturnAssignee
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateReturnAssigneeCall(_callback);
+        }
+
+        /**
+         * Execute updateReturnAssignee request
+         * @return UpdateOrderAssigneeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateOrderAssigneeResponse execute() throws ApiException {
+            ApiResponse<UpdateOrderAssigneeResponse> localVarResp = updateReturnAssigneeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateReturnAssignee request with HTTP info returned
+         * @return ApiResponse&lt;UpdateOrderAssigneeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateOrderAssigneeResponse> executeWithHttpInfo() throws ApiException {
+            return updateReturnAssigneeWithHttpInfo();
+        }
+
+        /**
+         * Execute updateReturnAssignee request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateOrderAssigneeResponse> _callback) throws ApiException {
+            return updateReturnAssigneeAsync(_callback);
+        }
+    }
+
+    /**
+     * Assign many returns to a teammate, round robin across several, or unassign them (null).
+     * 
+     * @return APIupdateReturnAssigneeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateReturnAssigneeRequest updateReturnAssignee() {
+        return new APIupdateReturnAssigneeRequest();
+    }
+    private okhttp3.Call updateReturnAssigneeByIdCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/returns/{id}/assignee"
             .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -1189,73 +2680,130 @@ public class ReturnsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateReturnValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateReturnAssigneeByIdValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
-            throw new ApiException("Missing the required parameter 'id' when calling updateReturn(Async)");
+            throw new ApiException("Missing the required parameter 'id' when calling updateReturnAssigneeById(Async)");
         }
         
 
-        okhttp3.Call localVarCall = updateReturnCall(id, _callback);
+        okhttp3.Call localVarCall = updateReturnAssigneeByIdCall(id, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Transition return status (received/inspected/restocked) and bump inventory on restock.
-     * 
-     * @param id  (required)
-     * @return GetReturnResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetReturnResponse updateReturn(UUID id) throws ApiException {
-        ApiResponse<GetReturnResponse> localVarResp = updateReturnWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Transition return status (received/inspected/restocked) and bump inventory on restock.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetReturnResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetReturnResponse> updateReturnWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateReturnValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
+    private ApiResponse<UpdateOrderAssigneeByIdResponse> updateReturnAssigneeByIdWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = updateReturnAssigneeByIdValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<UpdateOrderAssigneeByIdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateReturnAssigneeByIdAsync(String id, final ApiCallback<UpdateOrderAssigneeByIdResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateReturnAssigneeByIdValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<UpdateOrderAssigneeByIdResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateReturnAssigneeByIdRequest {
+        private final String id;
+
+        private APIupdateReturnAssigneeByIdRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for updateReturnAssigneeById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateReturnAssigneeByIdCall(id, _callback);
+        }
+
+        /**
+         * Execute updateReturnAssigneeById request
+         * @return UpdateOrderAssigneeByIdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateOrderAssigneeByIdResponse execute() throws ApiException {
+            ApiResponse<UpdateOrderAssigneeByIdResponse> localVarResp = updateReturnAssigneeByIdWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateReturnAssigneeById request with HTTP info returned
+         * @return ApiResponse&lt;UpdateOrderAssigneeByIdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateOrderAssigneeByIdResponse> executeWithHttpInfo() throws ApiException {
+            return updateReturnAssigneeByIdWithHttpInfo(id);
+        }
+
+        /**
+         * Execute updateReturnAssigneeById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateOrderAssigneeByIdResponse> _callback) throws ApiException {
+            return updateReturnAssigneeByIdAsync(id, _callback);
+        }
+    }
+
     /**
-     * Transition return status (received/inspected/restocked) and bump inventory on restock. (asynchronously)
+     * Assign one return to a teammate, or unassign it (null).
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateReturnAssigneeByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1268,11 +2816,7 @@ public class ReturnsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateReturnAsync(UUID id, final ApiCallback<GetReturnResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateReturnValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<GetReturnResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateReturnAssigneeByIdRequest updateReturnAssigneeById(String id) {
+        return new APIupdateReturnAssigneeByIdRequest(id);
     }
 }

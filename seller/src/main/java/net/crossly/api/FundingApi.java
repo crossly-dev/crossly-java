@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,23 +27,38 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.funding.CreateFundingApplyRequest;
 import net.crossly.model.funding.CreateFundingApplyResponse;
+import net.crossly.model.funding.CreateFundingDrawQuoteRequest;
 import net.crossly.model.funding.CreateFundingDrawQuoteResponse;
 import net.crossly.model.funding.CreateFundingDrawRejectResponse;
+import net.crossly.model.funding.CreateFundingDrawRequest;
 import net.crossly.model.funding.CreateFundingDrawResponse;
+import net.crossly.model.funding.CreateFundingDrawUseRequest;
 import net.crossly.model.funding.CreateFundingDrawUseResponse;
+import net.crossly.model.funding.CreateFundingInvoiceFileRequest;
 import net.crossly.model.funding.CreateFundingInvoiceFileResponse;
+import net.crossly.model.funding.CreateFundingPayCrosslyFeeRequest;
 import net.crossly.model.funding.CreateFundingPayCrosslyFeeResponse;
+import net.crossly.model.funding.CreateFundingPayShippingLabelRequest;
 import net.crossly.model.funding.CreateFundingPayShippingLabelResponse;
+import net.crossly.model.funding.CreateFundingPayVaultFeeRequest;
 import net.crossly.model.funding.CreateFundingPayVaultFeeResponse;
+import net.crossly.model.funding.CreateFundingPoolStakeRequest;
 import net.crossly.model.funding.CreateFundingPoolStakeResponse;
+import net.crossly.model.funding.CreateFundingPoolUnstakeRequest;
+import net.crossly.model.funding.CreateFundingRepayRequest;
 import net.crossly.model.funding.CreateFundingRepayResponse;
+import net.crossly.model.funding.CreateFundingWaitlistRequest;
+import net.crossly.model.funding.CreateFundingWaitlistResponse;
 import net.crossly.model.funding.DeleteFundingMemberResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.common.FundingPoolResponse;
 import net.crossly.model.funding.GetFundingControlResponse;
 import net.crossly.model.funding.GetFundingDrawInvoiceResponse;
 import net.crossly.model.funding.GetFundingDrawResponse;
+import net.crossly.model.funding.GetFundingInvoiceAdvanceEligibilityResponse;
 import net.crossly.model.funding.GetFundingLineResponse;
 import net.crossly.model.funding.GetFundingOfferResponse;
 import net.crossly.model.funding.GetFundingPoolResponse;
@@ -53,8 +68,12 @@ import net.crossly.model.funding.ListFundingApprovalsResponse;
 import net.crossly.model.funding.ListFundingDrawsResponse;
 import net.crossly.model.funding.ListFundingReceiptsResponse;
 import net.crossly.model.funding.ListFundingRepaymentsResponse;
+import net.crossly.model.common.NoteRequest;
+import net.crossly.model.funding.UpdateFundingAutorepayRequest;
 import net.crossly.model.funding.UpdateFundingAutorepayResponse;
+import net.crossly.model.funding.UpdateFundingControlRequest;
 import net.crossly.model.funding.UpdateFundingControlResponse;
+import net.crossly.model.funding.UpdateFundingMemberRequest;
 import net.crossly.model.funding.UpdateFundingMemberResponse;
 
 import java.lang.reflect.Type;
@@ -100,24 +119,7 @@ public class FundingApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createFundingApply
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingApplyCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingApplyCall(CreateFundingApplyRequest createFundingApplyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -132,7 +134,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingApplyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/apply";
@@ -152,7 +154,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -164,89 +166,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingApplyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingApplyValidateBeforeCall(CreateFundingApplyRequest createFundingApplyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingApplyRequest' is set
+        if (createFundingApplyRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingApplyRequest' when calling createFundingApply(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingApplyCall(_callback);
+        okhttp3.Call localVarCall = createFundingApplyCall(createFundingApplyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
-     * 
-     * @return CreateFundingApplyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingApplyResponse createFundingApply() throws ApiException {
-        ApiResponse<CreateFundingApplyResponse> localVarResp = createFundingApplyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
-     * 
-     * @return ApiResponse&lt;CreateFundingApplyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingApplyResponse> createFundingApplyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingApplyValidateBeforeCall(null);
+    private ApiResponse<CreateFundingApplyResponse> createFundingApplyWithHttpInfo(CreateFundingApplyRequest createFundingApplyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingApplyValidateBeforeCall(createFundingApplyRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingApplyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingApplyAsync(final ApiCallback<CreateFundingApplyResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingApplyAsync(CreateFundingApplyRequest createFundingApplyRequest, final ApiCallback<CreateFundingApplyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingApplyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingApplyValidateBeforeCall(createFundingApplyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingApplyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingApplyRequest {
+        private final CreateFundingApplyRequest createFundingApplyRequest;
+
+        private APIcreateFundingApplyRequest(CreateFundingApplyRequest createFundingApplyRequest) {
+            this.createFundingApplyRequest = createFundingApplyRequest;
+        }
+
+        /**
+         * Build call for createFundingApply
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingApplyCall(createFundingApplyRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingApply request
+         * @return CreateFundingApplyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingApplyResponse execute() throws ApiException {
+            ApiResponse<CreateFundingApplyResponse> localVarResp = createFundingApplyWithHttpInfo(createFundingApplyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingApply request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingApplyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingApplyResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingApplyWithHttpInfo(createFundingApplyRequest);
+        }
+
+        /**
+         * Execute createFundingApply request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingApplyResponse> _callback) throws ApiException {
+            return createFundingApplyAsync(createFundingApplyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingDraw
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
+     * 
+     * @param createFundingApplyRequest  (required)
+     * @return APIcreateFundingApplyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -259,7 +302,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingDrawCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingApplyRequest createFundingApply(CreateFundingApplyRequest createFundingApplyRequest) {
+        return new APIcreateFundingApplyRequest(createFundingApplyRequest);
+    }
+    private okhttp3.Call createFundingDrawCall(CreateFundingDrawRequest createFundingDrawRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -274,7 +320,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingDrawRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/draws";
@@ -294,7 +340,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -306,90 +352,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingDrawValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawValidateBeforeCall(CreateFundingDrawRequest createFundingDrawRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingDrawRequest' is set
+        if (createFundingDrawRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingDrawRequest' when calling createFundingDraw(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingDrawCall(_callback);
+        okhttp3.Call localVarCall = createFundingDrawCall(createFundingDrawRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
-     * 
-     * @return CreateFundingDrawResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingDrawResponse createFundingDraw() throws ApiException {
-        ApiResponse<CreateFundingDrawResponse> localVarResp = createFundingDrawWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
-     * 
-     * @return ApiResponse&lt;CreateFundingDrawResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingDrawResponse> createFundingDrawWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingDrawValidateBeforeCall(null);
+    private ApiResponse<CreateFundingDrawResponse> createFundingDrawWithHttpInfo(CreateFundingDrawRequest createFundingDrawRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingDrawValidateBeforeCall(createFundingDrawRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingDrawResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingDrawAsync(final ApiCallback<CreateFundingDrawResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawAsync(CreateFundingDrawRequest createFundingDrawRequest, final ApiCallback<CreateFundingDrawResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingDrawValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingDrawValidateBeforeCall(createFundingDrawRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingDrawResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingDrawRequest {
+        private final CreateFundingDrawRequest createFundingDrawRequest;
+
+        private APIcreateFundingDrawRequest(CreateFundingDrawRequest createFundingDrawRequest) {
+            this.createFundingDrawRequest = createFundingDrawRequest;
+        }
+
+        /**
+         * Build call for createFundingDraw
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingDrawCall(createFundingDrawRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingDraw request
+         * @return CreateFundingDrawResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingDrawResponse execute() throws ApiException {
+            ApiResponse<CreateFundingDrawResponse> localVarResp = createFundingDrawWithHttpInfo(createFundingDrawRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingDraw request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingDrawResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingDrawResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingDrawWithHttpInfo(createFundingDrawRequest);
+        }
+
+        /**
+         * Execute createFundingDraw request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingDrawResponse> _callback) throws ApiException {
+            return createFundingDrawAsync(createFundingDrawRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingDrawApprove
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
+     * 
+     * @param createFundingDrawRequest  (required)
+     * @return APIcreateFundingDrawRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -402,7 +488,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingDrawApproveCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingDrawRequest createFundingDraw(CreateFundingDrawRequest createFundingDrawRequest) {
+        return new APIcreateFundingDrawRequest(createFundingDrawRequest);
+    }
+    private okhttp3.Call createFundingDrawApproveCall(String id, NoteRequest noteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -417,7 +506,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = noteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/draws/{id}/approve"
@@ -438,7 +527,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -450,7 +539,7 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingDrawApproveValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawApproveValidateBeforeCall(String id, NoteRequest noteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -458,89 +547,133 @@ public class FundingApi {
         }
         
 
-        okhttp3.Call localVarCall = createFundingDrawApproveCall(id, _callback);
+        okhttp3.Call localVarCall = createFundingDrawApproveCall(id, noteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
-     * 
-     * @param id  (required)
-     * @return CreateFundingDrawRejectResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingDrawRejectResponse createFundingDrawApprove(String id) throws ApiException {
-        ApiResponse<CreateFundingDrawRejectResponse> localVarResp = createFundingDrawApproveWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateFundingDrawRejectResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingDrawRejectResponse> createFundingDrawApproveWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createFundingDrawApproveValidateBeforeCall(id, null);
+    private ApiResponse<CreateFundingDrawRejectResponse> createFundingDrawApproveWithHttpInfo(String id, NoteRequest noteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingDrawApproveValidateBeforeCall(id, noteRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingDrawRejectResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingDrawApproveAsync(String id, final ApiCallback<CreateFundingDrawRejectResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawApproveAsync(String id, NoteRequest noteRequest, final ApiCallback<CreateFundingDrawRejectResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingDrawApproveValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createFundingDrawApproveValidateBeforeCall(id, noteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingDrawRejectResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingDrawApproveRequest {
+        private final String id;
+        private NoteRequest noteRequest;
+
+        private APIcreateFundingDrawApproveRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set noteRequest
+         * @param noteRequest  (optional)
+         * @return APIcreateFundingDrawApproveRequest
+         */
+        public APIcreateFundingDrawApproveRequest noteRequest(NoteRequest noteRequest) {
+            this.noteRequest = noteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createFundingDrawApprove
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingDrawApproveCall(id, noteRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingDrawApprove request
+         * @return CreateFundingDrawRejectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingDrawRejectResponse execute() throws ApiException {
+            ApiResponse<CreateFundingDrawRejectResponse> localVarResp = createFundingDrawApproveWithHttpInfo(id, noteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingDrawApprove request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingDrawRejectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingDrawRejectResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingDrawApproveWithHttpInfo(id, noteRequest);
+        }
+
+        /**
+         * Execute createFundingDrawApprove request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingDrawRejectResponse> _callback) throws ApiException {
+            return createFundingDrawApproveAsync(id, noteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingDrawQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
+     * 
+     * @param id  (required)
+     * @return APIcreateFundingDrawApproveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -553,7 +686,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingDrawQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingDrawApproveRequest createFundingDrawApprove(String id) {
+        return new APIcreateFundingDrawApproveRequest(id);
+    }
+    private okhttp3.Call createFundingDrawQuoteCall(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -568,7 +704,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingDrawQuoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/draws/quote";
@@ -588,7 +724,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -600,90 +736,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingDrawQuoteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawQuoteValidateBeforeCall(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingDrawQuoteRequest' is set
+        if (createFundingDrawQuoteRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingDrawQuoteRequest' when calling createFundingDrawQuote(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingDrawQuoteCall(_callback);
+        okhttp3.Call localVarCall = createFundingDrawQuoteCall(createFundingDrawQuoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
-     * 
-     * @return CreateFundingDrawQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingDrawQuoteResponse createFundingDrawQuote() throws ApiException {
-        ApiResponse<CreateFundingDrawQuoteResponse> localVarResp = createFundingDrawQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
-     * 
-     * @return ApiResponse&lt;CreateFundingDrawQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingDrawQuoteResponse> createFundingDrawQuoteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingDrawQuoteValidateBeforeCall(null);
+    private ApiResponse<CreateFundingDrawQuoteResponse> createFundingDrawQuoteWithHttpInfo(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingDrawQuoteValidateBeforeCall(createFundingDrawQuoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingDrawQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingDrawQuoteAsync(final ApiCallback<CreateFundingDrawQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawQuoteAsync(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest, final ApiCallback<CreateFundingDrawQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingDrawQuoteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingDrawQuoteValidateBeforeCall(createFundingDrawQuoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingDrawQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingDrawQuoteRequest {
+        private final CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest;
+
+        private APIcreateFundingDrawQuoteRequest(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest) {
+            this.createFundingDrawQuoteRequest = createFundingDrawQuoteRequest;
+        }
+
+        /**
+         * Build call for createFundingDrawQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingDrawQuoteCall(createFundingDrawQuoteRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingDrawQuote request
+         * @return CreateFundingDrawQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingDrawQuoteResponse execute() throws ApiException {
+            ApiResponse<CreateFundingDrawQuoteResponse> localVarResp = createFundingDrawQuoteWithHttpInfo(createFundingDrawQuoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingDrawQuote request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingDrawQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingDrawQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingDrawQuoteWithHttpInfo(createFundingDrawQuoteRequest);
+        }
+
+        /**
+         * Execute createFundingDrawQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingDrawQuoteResponse> _callback) throws ApiException {
+            return createFundingDrawQuoteAsync(createFundingDrawQuoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingDrawReject
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
+     * 
+     * @param createFundingDrawQuoteRequest  (required)
+     * @return APIcreateFundingDrawQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -696,7 +872,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingDrawRejectCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingDrawQuoteRequest createFundingDrawQuote(CreateFundingDrawQuoteRequest createFundingDrawQuoteRequest) {
+        return new APIcreateFundingDrawQuoteRequest(createFundingDrawQuoteRequest);
+    }
+    private okhttp3.Call createFundingDrawRejectCall(String id, NoteRequest noteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -711,7 +890,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = noteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/draws/{id}/reject"
@@ -732,7 +911,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -744,7 +923,7 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingDrawRejectValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawRejectValidateBeforeCall(String id, NoteRequest noteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -752,89 +931,133 @@ public class FundingApi {
         }
         
 
-        okhttp3.Call localVarCall = createFundingDrawRejectCall(id, _callback);
+        okhttp3.Call localVarCall = createFundingDrawRejectCall(id, noteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Reject a held draw. Nothing was drawn, so nothing is owed.
-     * 
-     * @param id  (required)
-     * @return CreateFundingDrawRejectResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingDrawRejectResponse createFundingDrawReject(String id) throws ApiException {
-        ApiResponse<CreateFundingDrawRejectResponse> localVarResp = createFundingDrawRejectWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reject a held draw. Nothing was drawn, so nothing is owed.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateFundingDrawRejectResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingDrawRejectResponse> createFundingDrawRejectWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createFundingDrawRejectValidateBeforeCall(id, null);
+    private ApiResponse<CreateFundingDrawRejectResponse> createFundingDrawRejectWithHttpInfo(String id, NoteRequest noteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingDrawRejectValidateBeforeCall(id, noteRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingDrawRejectResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reject a held draw. Nothing was drawn, so nothing is owed. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingDrawRejectAsync(String id, final ApiCallback<CreateFundingDrawRejectResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawRejectAsync(String id, NoteRequest noteRequest, final ApiCallback<CreateFundingDrawRejectResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingDrawRejectValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createFundingDrawRejectValidateBeforeCall(id, noteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingDrawRejectResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingDrawRejectRequest {
+        private final String id;
+        private NoteRequest noteRequest;
+
+        private APIcreateFundingDrawRejectRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set noteRequest
+         * @param noteRequest  (optional)
+         * @return APIcreateFundingDrawRejectRequest
+         */
+        public APIcreateFundingDrawRejectRequest noteRequest(NoteRequest noteRequest) {
+            this.noteRequest = noteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createFundingDrawReject
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingDrawRejectCall(id, noteRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingDrawReject request
+         * @return CreateFundingDrawRejectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingDrawRejectResponse execute() throws ApiException {
+            ApiResponse<CreateFundingDrawRejectResponse> localVarResp = createFundingDrawRejectWithHttpInfo(id, noteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingDrawReject request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingDrawRejectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingDrawRejectResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingDrawRejectWithHttpInfo(id, noteRequest);
+        }
+
+        /**
+         * Execute createFundingDrawReject request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingDrawRejectResponse> _callback) throws ApiException {
+            return createFundingDrawRejectAsync(id, noteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingDrawUse
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Reject a held draw. Nothing was drawn, so nothing is owed.
+     * 
+     * @param id  (required)
+     * @return APIcreateFundingDrawRejectRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -847,7 +1070,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingDrawUseCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingDrawRejectRequest createFundingDrawReject(String id) {
+        return new APIcreateFundingDrawRejectRequest(id);
+    }
+    private okhttp3.Call createFundingDrawUseCall(CreateFundingDrawUseRequest createFundingDrawUseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -862,7 +1088,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingDrawUseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/draws/use";
@@ -882,7 +1108,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -894,89 +1120,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingDrawUseValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawUseValidateBeforeCall(CreateFundingDrawUseRequest createFundingDrawUseRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingDrawUseRequest' is set
+        if (createFundingDrawUseRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingDrawUseRequest' when calling createFundingDrawUse(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingDrawUseCall(_callback);
+        okhttp3.Call localVarCall = createFundingDrawUseCall(createFundingDrawUseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
-     * 
-     * @return CreateFundingDrawUseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingDrawUseResponse createFundingDrawUse() throws ApiException {
-        ApiResponse<CreateFundingDrawUseResponse> localVarResp = createFundingDrawUseWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
-     * 
-     * @return ApiResponse&lt;CreateFundingDrawUseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingDrawUseResponse> createFundingDrawUseWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingDrawUseValidateBeforeCall(null);
+    private ApiResponse<CreateFundingDrawUseResponse> createFundingDrawUseWithHttpInfo(CreateFundingDrawUseRequest createFundingDrawUseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingDrawUseValidateBeforeCall(createFundingDrawUseRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingDrawUseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingDrawUseAsync(final ApiCallback<CreateFundingDrawUseResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingDrawUseAsync(CreateFundingDrawUseRequest createFundingDrawUseRequest, final ApiCallback<CreateFundingDrawUseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingDrawUseValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingDrawUseValidateBeforeCall(createFundingDrawUseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingDrawUseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingDrawUseRequest {
+        private final CreateFundingDrawUseRequest createFundingDrawUseRequest;
+
+        private APIcreateFundingDrawUseRequest(CreateFundingDrawUseRequest createFundingDrawUseRequest) {
+            this.createFundingDrawUseRequest = createFundingDrawUseRequest;
+        }
+
+        /**
+         * Build call for createFundingDrawUse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingDrawUseCall(createFundingDrawUseRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingDrawUse request
+         * @return CreateFundingDrawUseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingDrawUseResponse execute() throws ApiException {
+            ApiResponse<CreateFundingDrawUseResponse> localVarResp = createFundingDrawUseWithHttpInfo(createFundingDrawUseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingDrawUse request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingDrawUseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingDrawUseResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingDrawUseWithHttpInfo(createFundingDrawUseRequest);
+        }
+
+        /**
+         * Execute createFundingDrawUse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingDrawUseResponse> _callback) throws ApiException {
+            return createFundingDrawUseAsync(createFundingDrawUseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingInvoiceFile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
+     * 
+     * @param createFundingDrawUseRequest  (required)
+     * @return APIcreateFundingDrawUseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -989,7 +1256,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingInvoiceFileCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingDrawUseRequest createFundingDrawUse(CreateFundingDrawUseRequest createFundingDrawUseRequest) {
+        return new APIcreateFundingDrawUseRequest(createFundingDrawUseRequest);
+    }
+    private okhttp3.Call createFundingInvoiceFileCall(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1004,7 +1274,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingInvoiceFileRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/invoice-files";
@@ -1024,7 +1294,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1036,89 +1306,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingInvoiceFileValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingInvoiceFileValidateBeforeCall(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingInvoiceFileRequest' is set
+        if (createFundingInvoiceFileRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingInvoiceFileRequest' when calling createFundingInvoiceFile(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingInvoiceFileCall(_callback);
+        okhttp3.Call localVarCall = createFundingInvoiceFileCall(createFundingInvoiceFileRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
-     * 
-     * @return CreateFundingInvoiceFileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingInvoiceFileResponse createFundingInvoiceFile() throws ApiException {
-        ApiResponse<CreateFundingInvoiceFileResponse> localVarResp = createFundingInvoiceFileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
-     * 
-     * @return ApiResponse&lt;CreateFundingInvoiceFileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingInvoiceFileResponse> createFundingInvoiceFileWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingInvoiceFileValidateBeforeCall(null);
+    private ApiResponse<CreateFundingInvoiceFileResponse> createFundingInvoiceFileWithHttpInfo(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingInvoiceFileValidateBeforeCall(createFundingInvoiceFileRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingInvoiceFileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingInvoiceFileAsync(final ApiCallback<CreateFundingInvoiceFileResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingInvoiceFileAsync(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest, final ApiCallback<CreateFundingInvoiceFileResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingInvoiceFileValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingInvoiceFileValidateBeforeCall(createFundingInvoiceFileRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingInvoiceFileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingInvoiceFileRequest {
+        private final CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest;
+
+        private APIcreateFundingInvoiceFileRequest(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest) {
+            this.createFundingInvoiceFileRequest = createFundingInvoiceFileRequest;
+        }
+
+        /**
+         * Build call for createFundingInvoiceFile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingInvoiceFileCall(createFundingInvoiceFileRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingInvoiceFile request
+         * @return CreateFundingInvoiceFileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingInvoiceFileResponse execute() throws ApiException {
+            ApiResponse<CreateFundingInvoiceFileResponse> localVarResp = createFundingInvoiceFileWithHttpInfo(createFundingInvoiceFileRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingInvoiceFile request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingInvoiceFileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingInvoiceFileResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingInvoiceFileWithHttpInfo(createFundingInvoiceFileRequest);
+        }
+
+        /**
+         * Execute createFundingInvoiceFile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingInvoiceFileResponse> _callback) throws ApiException {
+            return createFundingInvoiceFileAsync(createFundingInvoiceFileRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingPayCrosslyFee
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
+     * 
+     * @param createFundingInvoiceFileRequest  (required)
+     * @return APIcreateFundingInvoiceFileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1131,7 +1442,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingPayCrosslyFeeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingInvoiceFileRequest createFundingInvoiceFile(CreateFundingInvoiceFileRequest createFundingInvoiceFileRequest) {
+        return new APIcreateFundingInvoiceFileRequest(createFundingInvoiceFileRequest);
+    }
+    private okhttp3.Call createFundingPayCrosslyFeeCall(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1146,7 +1460,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingPayCrosslyFeeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/pay/crossly-fees";
@@ -1166,7 +1480,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1178,89 +1492,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingPayCrosslyFeeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingPayCrosslyFeeValidateBeforeCall(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingPayCrosslyFeeRequest' is set
+        if (createFundingPayCrosslyFeeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingPayCrosslyFeeRequest' when calling createFundingPayCrosslyFee(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingPayCrosslyFeeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPayCrosslyFeeCall(createFundingPayCrosslyFeeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
-     * 
-     * @return CreateFundingPayCrosslyFeeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingPayCrosslyFeeResponse createFundingPayCrosslyFee() throws ApiException {
-        ApiResponse<CreateFundingPayCrosslyFeeResponse> localVarResp = createFundingPayCrosslyFeeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
-     * 
-     * @return ApiResponse&lt;CreateFundingPayCrosslyFeeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingPayCrosslyFeeResponse> createFundingPayCrosslyFeeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingPayCrosslyFeeValidateBeforeCall(null);
+    private ApiResponse<CreateFundingPayCrosslyFeeResponse> createFundingPayCrosslyFeeWithHttpInfo(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingPayCrosslyFeeValidateBeforeCall(createFundingPayCrosslyFeeRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingPayCrosslyFeeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingPayCrosslyFeeAsync(final ApiCallback<CreateFundingPayCrosslyFeeResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingPayCrosslyFeeAsync(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest, final ApiCallback<CreateFundingPayCrosslyFeeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingPayCrosslyFeeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPayCrosslyFeeValidateBeforeCall(createFundingPayCrosslyFeeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingPayCrosslyFeeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingPayCrosslyFeeRequest {
+        private final CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest;
+
+        private APIcreateFundingPayCrosslyFeeRequest(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest) {
+            this.createFundingPayCrosslyFeeRequest = createFundingPayCrosslyFeeRequest;
+        }
+
+        /**
+         * Build call for createFundingPayCrosslyFee
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingPayCrosslyFeeCall(createFundingPayCrosslyFeeRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingPayCrosslyFee request
+         * @return CreateFundingPayCrosslyFeeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingPayCrosslyFeeResponse execute() throws ApiException {
+            ApiResponse<CreateFundingPayCrosslyFeeResponse> localVarResp = createFundingPayCrosslyFeeWithHttpInfo(createFundingPayCrosslyFeeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingPayCrosslyFee request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingPayCrosslyFeeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingPayCrosslyFeeResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingPayCrosslyFeeWithHttpInfo(createFundingPayCrosslyFeeRequest);
+        }
+
+        /**
+         * Execute createFundingPayCrosslyFee request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingPayCrosslyFeeResponse> _callback) throws ApiException {
+            return createFundingPayCrosslyFeeAsync(createFundingPayCrosslyFeeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingPayShippingLabel
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
+     * 
+     * @param createFundingPayCrosslyFeeRequest  (required)
+     * @return APIcreateFundingPayCrosslyFeeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1273,7 +1628,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingPayShippingLabelCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFee(CreateFundingPayCrosslyFeeRequest createFundingPayCrosslyFeeRequest) {
+        return new APIcreateFundingPayCrosslyFeeRequest(createFundingPayCrosslyFeeRequest);
+    }
+    private okhttp3.Call createFundingPayShippingLabelCall(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1288,7 +1646,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingPayShippingLabelRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/pay/shipping-labels";
@@ -1308,7 +1666,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1320,89 +1678,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingPayShippingLabelValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingPayShippingLabelValidateBeforeCall(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingPayShippingLabelRequest' is set
+        if (createFundingPayShippingLabelRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingPayShippingLabelRequest' when calling createFundingPayShippingLabel(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingPayShippingLabelCall(_callback);
+        okhttp3.Call localVarCall = createFundingPayShippingLabelCall(createFundingPayShippingLabelRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
-     * 
-     * @return CreateFundingPayShippingLabelResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingPayShippingLabelResponse createFundingPayShippingLabel() throws ApiException {
-        ApiResponse<CreateFundingPayShippingLabelResponse> localVarResp = createFundingPayShippingLabelWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
-     * 
-     * @return ApiResponse&lt;CreateFundingPayShippingLabelResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingPayShippingLabelResponse> createFundingPayShippingLabelWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingPayShippingLabelValidateBeforeCall(null);
+    private ApiResponse<CreateFundingPayShippingLabelResponse> createFundingPayShippingLabelWithHttpInfo(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingPayShippingLabelValidateBeforeCall(createFundingPayShippingLabelRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingPayShippingLabelResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingPayShippingLabelAsync(final ApiCallback<CreateFundingPayShippingLabelResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingPayShippingLabelAsync(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest, final ApiCallback<CreateFundingPayShippingLabelResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingPayShippingLabelValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPayShippingLabelValidateBeforeCall(createFundingPayShippingLabelRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingPayShippingLabelResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingPayShippingLabelRequest {
+        private final CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest;
+
+        private APIcreateFundingPayShippingLabelRequest(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest) {
+            this.createFundingPayShippingLabelRequest = createFundingPayShippingLabelRequest;
+        }
+
+        /**
+         * Build call for createFundingPayShippingLabel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingPayShippingLabelCall(createFundingPayShippingLabelRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingPayShippingLabel request
+         * @return CreateFundingPayShippingLabelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingPayShippingLabelResponse execute() throws ApiException {
+            ApiResponse<CreateFundingPayShippingLabelResponse> localVarResp = createFundingPayShippingLabelWithHttpInfo(createFundingPayShippingLabelRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingPayShippingLabel request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingPayShippingLabelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingPayShippingLabelResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingPayShippingLabelWithHttpInfo(createFundingPayShippingLabelRequest);
+        }
+
+        /**
+         * Execute createFundingPayShippingLabel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingPayShippingLabelResponse> _callback) throws ApiException {
+            return createFundingPayShippingLabelAsync(createFundingPayShippingLabelRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingPayVaultFee
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
+     * 
+     * @param createFundingPayShippingLabelRequest  (required)
+     * @return APIcreateFundingPayShippingLabelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1415,7 +1814,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingPayVaultFeeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingPayShippingLabelRequest createFundingPayShippingLabel(CreateFundingPayShippingLabelRequest createFundingPayShippingLabelRequest) {
+        return new APIcreateFundingPayShippingLabelRequest(createFundingPayShippingLabelRequest);
+    }
+    private okhttp3.Call createFundingPayVaultFeeCall(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1430,7 +1832,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingPayVaultFeeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/pay/vault-fees";
@@ -1450,7 +1852,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1462,89 +1864,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingPayVaultFeeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingPayVaultFeeValidateBeforeCall(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingPayVaultFeeRequest' is set
+        if (createFundingPayVaultFeeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingPayVaultFeeRequest' when calling createFundingPayVaultFee(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingPayVaultFeeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPayVaultFeeCall(createFundingPayVaultFeeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
-     * 
-     * @return CreateFundingPayVaultFeeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingPayVaultFeeResponse createFundingPayVaultFee() throws ApiException {
-        ApiResponse<CreateFundingPayVaultFeeResponse> localVarResp = createFundingPayVaultFeeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
-     * 
-     * @return ApiResponse&lt;CreateFundingPayVaultFeeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingPayVaultFeeResponse> createFundingPayVaultFeeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingPayVaultFeeValidateBeforeCall(null);
+    private ApiResponse<CreateFundingPayVaultFeeResponse> createFundingPayVaultFeeWithHttpInfo(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingPayVaultFeeValidateBeforeCall(createFundingPayVaultFeeRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingPayVaultFeeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingPayVaultFeeAsync(final ApiCallback<CreateFundingPayVaultFeeResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingPayVaultFeeAsync(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest, final ApiCallback<CreateFundingPayVaultFeeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingPayVaultFeeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPayVaultFeeValidateBeforeCall(createFundingPayVaultFeeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingPayVaultFeeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingPayVaultFeeRequest {
+        private final CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest;
+
+        private APIcreateFundingPayVaultFeeRequest(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest) {
+            this.createFundingPayVaultFeeRequest = createFundingPayVaultFeeRequest;
+        }
+
+        /**
+         * Build call for createFundingPayVaultFee
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingPayVaultFeeCall(createFundingPayVaultFeeRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingPayVaultFee request
+         * @return CreateFundingPayVaultFeeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingPayVaultFeeResponse execute() throws ApiException {
+            ApiResponse<CreateFundingPayVaultFeeResponse> localVarResp = createFundingPayVaultFeeWithHttpInfo(createFundingPayVaultFeeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingPayVaultFee request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingPayVaultFeeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingPayVaultFeeResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingPayVaultFeeWithHttpInfo(createFundingPayVaultFeeRequest);
+        }
+
+        /**
+         * Execute createFundingPayVaultFee request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingPayVaultFeeResponse> _callback) throws ApiException {
+            return createFundingPayVaultFeeAsync(createFundingPayVaultFeeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingPoolStake
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
+     * 
+     * @param createFundingPayVaultFeeRequest  (required)
+     * @return APIcreateFundingPayVaultFeeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1557,7 +2000,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingPoolStakeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingPayVaultFeeRequest createFundingPayVaultFee(CreateFundingPayVaultFeeRequest createFundingPayVaultFeeRequest) {
+        return new APIcreateFundingPayVaultFeeRequest(createFundingPayVaultFeeRequest);
+    }
+    private okhttp3.Call createFundingPoolStakeCall(CreateFundingPoolStakeRequest createFundingPoolStakeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1572,7 +2018,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingPoolStakeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/pool/stake";
@@ -1592,7 +2038,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1604,89 +2050,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingPoolStakeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingPoolStakeValidateBeforeCall(CreateFundingPoolStakeRequest createFundingPoolStakeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingPoolStakeRequest' is set
+        if (createFundingPoolStakeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingPoolStakeRequest' when calling createFundingPoolStake(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingPoolStakeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPoolStakeCall(createFundingPoolStakeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
-     * 
-     * @return CreateFundingPoolStakeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingPoolStakeResponse createFundingPoolStake() throws ApiException {
-        ApiResponse<CreateFundingPoolStakeResponse> localVarResp = createFundingPoolStakeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
-     * 
-     * @return ApiResponse&lt;CreateFundingPoolStakeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingPoolStakeResponse> createFundingPoolStakeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingPoolStakeValidateBeforeCall(null);
+    private ApiResponse<CreateFundingPoolStakeResponse> createFundingPoolStakeWithHttpInfo(CreateFundingPoolStakeRequest createFundingPoolStakeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingPoolStakeValidateBeforeCall(createFundingPoolStakeRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingPoolStakeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingPoolStakeAsync(final ApiCallback<CreateFundingPoolStakeResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingPoolStakeAsync(CreateFundingPoolStakeRequest createFundingPoolStakeRequest, final ApiCallback<CreateFundingPoolStakeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingPoolStakeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPoolStakeValidateBeforeCall(createFundingPoolStakeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingPoolStakeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingPoolStakeRequest {
+        private final CreateFundingPoolStakeRequest createFundingPoolStakeRequest;
+
+        private APIcreateFundingPoolStakeRequest(CreateFundingPoolStakeRequest createFundingPoolStakeRequest) {
+            this.createFundingPoolStakeRequest = createFundingPoolStakeRequest;
+        }
+
+        /**
+         * Build call for createFundingPoolStake
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingPoolStakeCall(createFundingPoolStakeRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingPoolStake request
+         * @return CreateFundingPoolStakeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingPoolStakeResponse execute() throws ApiException {
+            ApiResponse<CreateFundingPoolStakeResponse> localVarResp = createFundingPoolStakeWithHttpInfo(createFundingPoolStakeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingPoolStake request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingPoolStakeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingPoolStakeResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingPoolStakeWithHttpInfo(createFundingPoolStakeRequest);
+        }
+
+        /**
+         * Execute createFundingPoolStake request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingPoolStakeResponse> _callback) throws ApiException {
+            return createFundingPoolStakeAsync(createFundingPoolStakeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingPoolUnstake
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
+     * 
+     * @param createFundingPoolStakeRequest  (required)
+     * @return APIcreateFundingPoolStakeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1699,7 +2186,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingPoolUnstakeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingPoolStakeRequest createFundingPoolStake(CreateFundingPoolStakeRequest createFundingPoolStakeRequest) {
+        return new APIcreateFundingPoolStakeRequest(createFundingPoolStakeRequest);
+    }
+    private okhttp3.Call createFundingPoolUnstakeCall(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1714,7 +2204,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingPoolUnstakeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/pool/unstake";
@@ -1734,7 +2224,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1746,90 +2236,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingPoolUnstakeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingPoolUnstakeValidateBeforeCall(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingPoolUnstakeRequest' is set
+        if (createFundingPoolUnstakeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingPoolUnstakeRequest' when calling createFundingPoolUnstake(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingPoolUnstakeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPoolUnstakeCall(createFundingPoolUnstakeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Queue an unstake. Paid first-in first-out once your lockup has passed.
-     * 
-     * @return FundingPoolResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public FundingPoolResponse createFundingPoolUnstake() throws ApiException {
-        ApiResponse<FundingPoolResponse> localVarResp = createFundingPoolUnstakeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Queue an unstake. Paid first-in first-out once your lockup has passed.
-     * 
-     * @return ApiResponse&lt;FundingPoolResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<FundingPoolResponse> createFundingPoolUnstakeWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingPoolUnstakeValidateBeforeCall(null);
+    private ApiResponse<FundingPoolResponse> createFundingPoolUnstakeWithHttpInfo(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingPoolUnstakeValidateBeforeCall(createFundingPoolUnstakeRequest, null);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Queue an unstake. Paid first-in first-out once your lockup has passed. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingPoolUnstakeAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingPoolUnstakeAsync(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest, final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingPoolUnstakeValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingPoolUnstakeValidateBeforeCall(createFundingPoolUnstakeRequest, _callback);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingPoolUnstakeRequest {
+        private final CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest;
+
+        private APIcreateFundingPoolUnstakeRequest(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest) {
+            this.createFundingPoolUnstakeRequest = createFundingPoolUnstakeRequest;
+        }
+
+        /**
+         * Build call for createFundingPoolUnstake
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingPoolUnstakeCall(createFundingPoolUnstakeRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingPoolUnstake request
+         * @return FundingPoolResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public FundingPoolResponse execute() throws ApiException {
+            ApiResponse<FundingPoolResponse> localVarResp = createFundingPoolUnstakeWithHttpInfo(createFundingPoolUnstakeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingPoolUnstake request with HTTP info returned
+         * @return ApiResponse&lt;FundingPoolResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<FundingPoolResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingPoolUnstakeWithHttpInfo(createFundingPoolUnstakeRequest);
+        }
+
+        /**
+         * Execute createFundingPoolUnstake request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+            return createFundingPoolUnstakeAsync(createFundingPoolUnstakeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingPoolUnstakeCancel
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Queue an unstake. Paid first-in first-out once your lockup has passed.
+     * 
+     * @param createFundingPoolUnstakeRequest  (required)
+     * @return APIcreateFundingPoolUnstakeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1842,7 +2372,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingPoolUnstakeCancelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingPoolUnstakeRequest createFundingPoolUnstake(CreateFundingPoolUnstakeRequest createFundingPoolUnstakeRequest) {
+        return new APIcreateFundingPoolUnstakeRequest(createFundingPoolUnstakeRequest);
+    }
+    private okhttp3.Call createFundingPoolUnstakeCancelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1903,84 +2436,117 @@ public class FundingApi {
 
     }
 
-    /**
-     * Cancel a queued unstake that has not been paid yet.
-     * 
-     * @param id  (required)
-     * @return FundingPoolResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public FundingPoolResponse createFundingPoolUnstakeCancel(String id) throws ApiException {
-        ApiResponse<FundingPoolResponse> localVarResp = createFundingPoolUnstakeCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel a queued unstake that has not been paid yet.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;FundingPoolResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<FundingPoolResponse> createFundingPoolUnstakeCancelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<FundingPoolResponse> createFundingPoolUnstakeCancelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createFundingPoolUnstakeCancelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel a queued unstake that has not been paid yet. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingPoolUnstakeCancelAsync(String id, final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingPoolUnstakeCancelAsync(String id, final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createFundingPoolUnstakeCancelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingPoolUnstakeCancelRequest {
+        private final String id;
+
+        private APIcreateFundingPoolUnstakeCancelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createFundingPoolUnstakeCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingPoolUnstakeCancelCall(id, _callback);
+        }
+
+        /**
+         * Execute createFundingPoolUnstakeCancel request
+         * @return FundingPoolResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public FundingPoolResponse execute() throws ApiException {
+            ApiResponse<FundingPoolResponse> localVarResp = createFundingPoolUnstakeCancelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingPoolUnstakeCancel request with HTTP info returned
+         * @return ApiResponse&lt;FundingPoolResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<FundingPoolResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingPoolUnstakeCancelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createFundingPoolUnstakeCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+            return createFundingPoolUnstakeCancelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createFundingPoolWaitlist
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Cancel a queued unstake that has not been paid yet.
+     * 
+     * @param id  (required)
+     * @return APIcreateFundingPoolUnstakeCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1993,7 +2559,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingPoolWaitlistCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingPoolUnstakeCancelRequest createFundingPoolUnstakeCancel(String id) {
+        return new APIcreateFundingPoolUnstakeCancelRequest(id);
+    }
+    private okhttp3.Call createFundingPoolWaitlistCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2048,81 +2617,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Join the staker waitlist: told the moment staking into the funding pool opens.
-     * 
-     * @return FundingPoolResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public FundingPoolResponse createFundingPoolWaitlist() throws ApiException {
-        ApiResponse<FundingPoolResponse> localVarResp = createFundingPoolWaitlistWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Join the staker waitlist: told the moment staking into the funding pool opens.
-     * 
-     * @return ApiResponse&lt;FundingPoolResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<FundingPoolResponse> createFundingPoolWaitlistWithHttpInfo() throws ApiException {
+    private ApiResponse<FundingPoolResponse> createFundingPoolWaitlistWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createFundingPoolWaitlistValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Join the staker waitlist: told the moment staking into the funding pool opens. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingPoolWaitlistAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingPoolWaitlistAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createFundingPoolWaitlistValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingPoolWaitlistRequest {
+
+        private APIcreateFundingPoolWaitlistRequest() {
+        }
+
+        /**
+         * Build call for createFundingPoolWaitlist
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingPoolWaitlistCall(_callback);
+        }
+
+        /**
+         * Execute createFundingPoolWaitlist request
+         * @return FundingPoolResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public FundingPoolResponse execute() throws ApiException {
+            ApiResponse<FundingPoolResponse> localVarResp = createFundingPoolWaitlistWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingPoolWaitlist request with HTTP info returned
+         * @return ApiResponse&lt;FundingPoolResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<FundingPoolResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingPoolWaitlistWithHttpInfo();
+        }
+
+        /**
+         * Execute createFundingPoolWaitlist request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+            return createFundingPoolWaitlistAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createFundingRepay
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Join the staker waitlist: told the moment staking into the funding pool opens.
+     * 
+     * @return APIcreateFundingPoolWaitlistRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2135,7 +2737,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createFundingRepayCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingPoolWaitlistRequest createFundingPoolWaitlist() {
+        return new APIcreateFundingPoolWaitlistRequest();
+    }
+    private okhttp3.Call createFundingRepayCall(CreateFundingRepayRequest createFundingRepayRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2150,7 +2755,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createFundingRepayRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/repay";
@@ -2170,7 +2775,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2182,90 +2787,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createFundingRepayValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createFundingRepayValidateBeforeCall(CreateFundingRepayRequest createFundingRepayRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createFundingRepayRequest' is set
+        if (createFundingRepayRequest == null) {
+            throw new ApiException("Missing the required parameter 'createFundingRepayRequest' when calling createFundingRepay(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createFundingRepayCall(_callback);
+        okhttp3.Call localVarCall = createFundingRepayCall(createFundingRepayRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
-     * 
-     * @return CreateFundingRepayResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateFundingRepayResponse createFundingRepay() throws ApiException {
-        ApiResponse<CreateFundingRepayResponse> localVarResp = createFundingRepayWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
-     * 
-     * @return ApiResponse&lt;CreateFundingRepayResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateFundingRepayResponse> createFundingRepayWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createFundingRepayValidateBeforeCall(null);
+    private ApiResponse<CreateFundingRepayResponse> createFundingRepayWithHttpInfo(CreateFundingRepayRequest createFundingRepayRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingRepayValidateBeforeCall(createFundingRepayRequest, null);
         Type localVarReturnType = new TypeToken<CreateFundingRepayResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createFundingRepayAsync(final ApiCallback<CreateFundingRepayResponse> _callback) throws ApiException {
+    private okhttp3.Call createFundingRepayAsync(CreateFundingRepayRequest createFundingRepayRequest, final ApiCallback<CreateFundingRepayResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createFundingRepayValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createFundingRepayValidateBeforeCall(createFundingRepayRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateFundingRepayResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateFundingRepayRequest {
+        private final CreateFundingRepayRequest createFundingRepayRequest;
+
+        private APIcreateFundingRepayRequest(CreateFundingRepayRequest createFundingRepayRequest) {
+            this.createFundingRepayRequest = createFundingRepayRequest;
+        }
+
+        /**
+         * Build call for createFundingRepay
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingRepayCall(createFundingRepayRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingRepay request
+         * @return CreateFundingRepayResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingRepayResponse execute() throws ApiException {
+            ApiResponse<CreateFundingRepayResponse> localVarResp = createFundingRepayWithHttpInfo(createFundingRepayRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingRepay request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingRepayResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingRepayResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingRepayWithHttpInfo(createFundingRepayRequest);
+        }
+
+        /**
+         * Execute createFundingRepay request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingRepayResponse> _callback) throws ApiException {
+            return createFundingRepayAsync(createFundingRepayRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteFundingMember
-     * @param memberUserId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
+     * 
+     * @param createFundingRepayRequest  (required)
+     * @return APIcreateFundingRepayRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2278,7 +2923,199 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteFundingMemberCall(String memberUserId, final ApiCallback _callback) throws ApiException {
+    public APIcreateFundingRepayRequest createFundingRepay(CreateFundingRepayRequest createFundingRepayRequest) {
+        return new APIcreateFundingRepayRequest(createFundingRepayRequest);
+    }
+    private okhttp3.Call createFundingWaitlistCall(CreateFundingWaitlistRequest createFundingWaitlistRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createFundingWaitlistRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/funding/waitlist";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createFundingWaitlistValidateBeforeCall(CreateFundingWaitlistRequest createFundingWaitlistRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createFundingWaitlistCall(createFundingWaitlistRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateFundingWaitlistResponse> createFundingWaitlistWithHttpInfo(CreateFundingWaitlistRequest createFundingWaitlistRequest) throws ApiException {
+        okhttp3.Call localVarCall = createFundingWaitlistValidateBeforeCall(createFundingWaitlistRequest, null);
+        Type localVarReturnType = new TypeToken<CreateFundingWaitlistResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createFundingWaitlistAsync(CreateFundingWaitlistRequest createFundingWaitlistRequest, final ApiCallback<CreateFundingWaitlistResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createFundingWaitlistValidateBeforeCall(createFundingWaitlistRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateFundingWaitlistResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateFundingWaitlistRequest {
+        private CreateFundingWaitlistRequest createFundingWaitlistRequest;
+
+        private APIcreateFundingWaitlistRequest() {
+        }
+
+        /**
+         * Set createFundingWaitlistRequest
+         * @param createFundingWaitlistRequest  (optional)
+         * @return APIcreateFundingWaitlistRequest
+         */
+        public APIcreateFundingWaitlistRequest createFundingWaitlistRequest(CreateFundingWaitlistRequest createFundingWaitlistRequest) {
+            this.createFundingWaitlistRequest = createFundingWaitlistRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createFundingWaitlist
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createFundingWaitlistCall(createFundingWaitlistRequest, _callback);
+        }
+
+        /**
+         * Execute createFundingWaitlist request
+         * @return CreateFundingWaitlistResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateFundingWaitlistResponse execute() throws ApiException {
+            ApiResponse<CreateFundingWaitlistResponse> localVarResp = createFundingWaitlistWithHttpInfo(createFundingWaitlistRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createFundingWaitlist request with HTTP info returned
+         * @return ApiResponse&lt;CreateFundingWaitlistResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateFundingWaitlistResponse> executeWithHttpInfo() throws ApiException {
+            return createFundingWaitlistWithHttpInfo(createFundingWaitlistRequest);
+        }
+
+        /**
+         * Execute createFundingWaitlist request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateFundingWaitlistResponse> _callback) throws ApiException {
+            return createFundingWaitlistAsync(createFundingWaitlistRequest, _callback);
+        }
+    }
+
+    /**
+     * Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+     * 
+     * @return APIcreateFundingWaitlistRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateFundingWaitlistRequest createFundingWaitlist() {
+        return new APIcreateFundingWaitlistRequest();
+    }
+    private okhttp3.Call deleteFundingMemberCall(String memberUserId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2339,84 +3176,117 @@ public class FundingApi {
 
     }
 
-    /**
-     * Remove a team member’s funding limit: they can no longer draw.
-     * 
-     * @param memberUserId  (required)
-     * @return DeleteFundingMemberResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteFundingMemberResponse deleteFundingMember(String memberUserId) throws ApiException {
-        ApiResponse<DeleteFundingMemberResponse> localVarResp = deleteFundingMemberWithHttpInfo(memberUserId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove a team member’s funding limit: they can no longer draw.
-     * 
-     * @param memberUserId  (required)
-     * @return ApiResponse&lt;DeleteFundingMemberResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteFundingMemberResponse> deleteFundingMemberWithHttpInfo(String memberUserId) throws ApiException {
+    private ApiResponse<DeleteFundingMemberResponse> deleteFundingMemberWithHttpInfo(String memberUserId) throws ApiException {
         okhttp3.Call localVarCall = deleteFundingMemberValidateBeforeCall(memberUserId, null);
         Type localVarReturnType = new TypeToken<DeleteFundingMemberResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove a team member’s funding limit: they can no longer draw. (asynchronously)
-     * 
-     * @param memberUserId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteFundingMemberAsync(String memberUserId, final ApiCallback<DeleteFundingMemberResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteFundingMemberAsync(String memberUserId, final ApiCallback<DeleteFundingMemberResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteFundingMemberValidateBeforeCall(memberUserId, _callback);
         Type localVarReturnType = new TypeToken<DeleteFundingMemberResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteFundingMemberRequest {
+        private final String memberUserId;
+
+        private APIdeleteFundingMemberRequest(String memberUserId) {
+            this.memberUserId = memberUserId;
+        }
+
+        /**
+         * Build call for deleteFundingMember
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteFundingMemberCall(memberUserId, _callback);
+        }
+
+        /**
+         * Execute deleteFundingMember request
+         * @return DeleteFundingMemberResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteFundingMemberResponse execute() throws ApiException {
+            ApiResponse<DeleteFundingMemberResponse> localVarResp = deleteFundingMemberWithHttpInfo(memberUserId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteFundingMember request with HTTP info returned
+         * @return ApiResponse&lt;DeleteFundingMemberResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteFundingMemberResponse> executeWithHttpInfo() throws ApiException {
+            return deleteFundingMemberWithHttpInfo(memberUserId);
+        }
+
+        /**
+         * Execute deleteFundingMember request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteFundingMemberResponse> _callback) throws ApiException {
+            return deleteFundingMemberAsync(memberUserId, _callback);
+        }
+    }
+
     /**
-     * Build call for getFundingControl
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Remove a team member’s funding limit: they can no longer draw.
+     * 
+     * @param memberUserId  (required)
+     * @return APIdeleteFundingMemberRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2429,7 +3299,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingControlCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteFundingMemberRequest deleteFundingMember(String memberUserId) {
+        return new APIdeleteFundingMemberRequest(memberUserId);
+    }
+    private okhttp3.Call getFundingControlCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2484,82 +3357,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
-     * 
-     * @return GetFundingControlResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingControlResponse getFundingControl() throws ApiException {
-        ApiResponse<GetFundingControlResponse> localVarResp = getFundingControlWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
-     * 
-     * @return ApiResponse&lt;GetFundingControlResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingControlResponse> getFundingControlWithHttpInfo() throws ApiException {
+    private ApiResponse<GetFundingControlResponse> getFundingControlWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getFundingControlValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetFundingControlResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingControlAsync(final ApiCallback<GetFundingControlResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingControlAsync(final ApiCallback<GetFundingControlResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingControlValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetFundingControlResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingControlRequest {
+
+        private APIgetFundingControlRequest() {
+        }
+
+        /**
+         * Build call for getFundingControl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingControlCall(_callback);
+        }
+
+        /**
+         * Execute getFundingControl request
+         * @return GetFundingControlResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingControlResponse execute() throws ApiException {
+            ApiResponse<GetFundingControlResponse> localVarResp = getFundingControlWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingControl request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingControlResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingControlResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingControlWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingControl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingControlResponse> _callback) throws ApiException {
+            return getFundingControlAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getFundingDraw
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
+     * 
+     * @return APIgetFundingControlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2572,7 +3477,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingDrawCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetFundingControlRequest getFundingControl() {
+        return new APIgetFundingControlRequest();
+    }
+    private okhttp3.Call getFundingDrawCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2633,85 +3541,117 @@ public class FundingApi {
 
     }
 
-    /**
-     * One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
-     * 
-     * @param id  (required)
-     * @return GetFundingDrawResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingDrawResponse getFundingDraw(String id) throws ApiException {
-        ApiResponse<GetFundingDrawResponse> localVarResp = getFundingDrawWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetFundingDrawResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingDrawResponse> getFundingDrawWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetFundingDrawResponse> getFundingDrawWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getFundingDrawValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetFundingDrawResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingDrawAsync(String id, final ApiCallback<GetFundingDrawResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingDrawAsync(String id, final ApiCallback<GetFundingDrawResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingDrawValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetFundingDrawResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingDrawRequest {
+        private final String id;
+
+        private APIgetFundingDrawRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getFundingDraw
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingDrawCall(id, _callback);
+        }
+
+        /**
+         * Execute getFundingDraw request
+         * @return GetFundingDrawResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingDrawResponse execute() throws ApiException {
+            ApiResponse<GetFundingDrawResponse> localVarResp = getFundingDrawWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingDraw request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingDrawResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingDrawResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingDrawWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getFundingDraw request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingDrawResponse> _callback) throws ApiException {
+            return getFundingDrawAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getFundingDrawInvoice
+     * One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetFundingDrawRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2724,7 +3664,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingDrawInvoiceCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetFundingDrawRequest getFundingDraw(String id) {
+        return new APIgetFundingDrawRequest(id);
+    }
+    private okhttp3.Call getFundingDrawInvoiceCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2785,84 +3728,117 @@ public class FundingApi {
 
     }
 
-    /**
-     * A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file.
-     * 
-     * @param id  (required)
-     * @return GetFundingDrawInvoiceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingDrawInvoiceResponse getFundingDrawInvoice(String id) throws ApiException {
-        ApiResponse<GetFundingDrawInvoiceResponse> localVarResp = getFundingDrawInvoiceWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetFundingDrawInvoiceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingDrawInvoiceResponse> getFundingDrawInvoiceWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetFundingDrawInvoiceResponse> getFundingDrawInvoiceWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getFundingDrawInvoiceValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetFundingDrawInvoiceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingDrawInvoiceAsync(String id, final ApiCallback<GetFundingDrawInvoiceResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingDrawInvoiceAsync(String id, final ApiCallback<GetFundingDrawInvoiceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingDrawInvoiceValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetFundingDrawInvoiceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingDrawInvoiceRequest {
+        private final String id;
+
+        private APIgetFundingDrawInvoiceRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getFundingDrawInvoice
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingDrawInvoiceCall(id, _callback);
+        }
+
+        /**
+         * Execute getFundingDrawInvoice request
+         * @return GetFundingDrawInvoiceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingDrawInvoiceResponse execute() throws ApiException {
+            ApiResponse<GetFundingDrawInvoiceResponse> localVarResp = getFundingDrawInvoiceWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingDrawInvoice request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingDrawInvoiceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingDrawInvoiceResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingDrawInvoiceWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getFundingDrawInvoice request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingDrawInvoiceResponse> _callback) throws ApiException {
+            return getFundingDrawInvoiceAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getFundingLine
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file.
+     * 
+     * @param id  (required)
+     * @return APIgetFundingDrawInvoiceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2875,7 +3851,188 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingLineCall(final ApiCallback _callback) throws ApiException {
+    public APIgetFundingDrawInvoiceRequest getFundingDrawInvoice(String id) {
+        return new APIgetFundingDrawInvoiceRequest(id);
+    }
+    private okhttp3.Call getFundingInvoiceAdvanceEligibilityCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/funding/invoice-advance-eligibility";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getFundingInvoiceAdvanceEligibilityValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getFundingInvoiceAdvanceEligibilityCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetFundingInvoiceAdvanceEligibilityResponse> getFundingInvoiceAdvanceEligibilityWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getFundingInvoiceAdvanceEligibilityValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetFundingInvoiceAdvanceEligibilityResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getFundingInvoiceAdvanceEligibilityAsync(final ApiCallback<GetFundingInvoiceAdvanceEligibilityResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getFundingInvoiceAdvanceEligibilityValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetFundingInvoiceAdvanceEligibilityResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetFundingInvoiceAdvanceEligibilityRequest {
+
+        private APIgetFundingInvoiceAdvanceEligibilityRequest() {
+        }
+
+        /**
+         * Build call for getFundingInvoiceAdvanceEligibility
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingInvoiceAdvanceEligibilityCall(_callback);
+        }
+
+        /**
+         * Execute getFundingInvoiceAdvanceEligibility request
+         * @return GetFundingInvoiceAdvanceEligibilityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingInvoiceAdvanceEligibilityResponse execute() throws ApiException {
+            ApiResponse<GetFundingInvoiceAdvanceEligibilityResponse> localVarResp = getFundingInvoiceAdvanceEligibilityWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingInvoiceAdvanceEligibility request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingInvoiceAdvanceEligibilityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingInvoiceAdvanceEligibilityResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingInvoiceAdvanceEligibilityWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingInvoiceAdvanceEligibility request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingInvoiceAdvanceEligibilityResponse> _callback) throws ApiException {
+            return getFundingInvoiceAdvanceEligibilityAsync(_callback);
+        }
+    }
+
+    /**
+     * What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+     * 
+     * @return APIgetFundingInvoiceAdvanceEligibilityRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetFundingInvoiceAdvanceEligibilityRequest getFundingInvoiceAdvanceEligibility() {
+        return new APIgetFundingInvoiceAdvanceEligibilityRequest();
+    }
+    private okhttp3.Call getFundingLineCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2930,81 +4087,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
-     * 
-     * @return GetFundingLineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingLineResponse getFundingLine() throws ApiException {
-        ApiResponse<GetFundingLineResponse> localVarResp = getFundingLineWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
-     * 
-     * @return ApiResponse&lt;GetFundingLineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingLineResponse> getFundingLineWithHttpInfo() throws ApiException {
+    private ApiResponse<GetFundingLineResponse> getFundingLineWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getFundingLineValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetFundingLineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingLineAsync(final ApiCallback<GetFundingLineResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingLineAsync(final ApiCallback<GetFundingLineResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingLineValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetFundingLineResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingLineRequest {
+
+        private APIgetFundingLineRequest() {
+        }
+
+        /**
+         * Build call for getFundingLine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingLineCall(_callback);
+        }
+
+        /**
+         * Execute getFundingLine request
+         * @return GetFundingLineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingLineResponse execute() throws ApiException {
+            ApiResponse<GetFundingLineResponse> localVarResp = getFundingLineWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingLine request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingLineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingLineResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingLineWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingLine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingLineResponse> _callback) throws ApiException {
+            return getFundingLineAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getFundingOffer
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
+     * 
+     * @return APIgetFundingLineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3017,7 +4207,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingOfferCall(final ApiCallback _callback) throws ApiException {
+    public APIgetFundingLineRequest getFundingLine() {
+        return new APIgetFundingLineRequest();
+    }
+    private okhttp3.Call getFundingOfferCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3072,81 +4265,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line.
-     * 
-     * @return GetFundingOfferResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingOfferResponse getFundingOffer() throws ApiException {
-        ApiResponse<GetFundingOfferResponse> localVarResp = getFundingOfferWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line.
-     * 
-     * @return ApiResponse&lt;GetFundingOfferResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingOfferResponse> getFundingOfferWithHttpInfo() throws ApiException {
+    private ApiResponse<GetFundingOfferResponse> getFundingOfferWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getFundingOfferValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetFundingOfferResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingOfferAsync(final ApiCallback<GetFundingOfferResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingOfferAsync(final ApiCallback<GetFundingOfferResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingOfferValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetFundingOfferResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingOfferRequest {
+
+        private APIgetFundingOfferRequest() {
+        }
+
+        /**
+         * Build call for getFundingOffer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingOfferCall(_callback);
+        }
+
+        /**
+         * Execute getFundingOffer request
+         * @return GetFundingOfferResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingOfferResponse execute() throws ApiException {
+            ApiResponse<GetFundingOfferResponse> localVarResp = getFundingOfferWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingOffer request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingOfferResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingOfferResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingOfferWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingOffer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingOfferResponse> _callback) throws ApiException {
+            return getFundingOfferAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getFundingPool
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line.
+     * 
+     * @return APIgetFundingOfferRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3159,7 +4385,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingPoolCall(final ApiCallback _callback) throws ApiException {
+    public APIgetFundingOfferRequest getFundingOffer() {
+        return new APIgetFundingOfferRequest();
+    }
+    private okhttp3.Call getFundingPoolCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3214,81 +4443,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows.
-     * 
-     * @return GetFundingPoolResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingPoolResponse getFundingPool() throws ApiException {
-        ApiResponse<GetFundingPoolResponse> localVarResp = getFundingPoolWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows.
-     * 
-     * @return ApiResponse&lt;GetFundingPoolResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingPoolResponse> getFundingPoolWithHttpInfo() throws ApiException {
+    private ApiResponse<GetFundingPoolResponse> getFundingPoolWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getFundingPoolValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetFundingPoolResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingPoolAsync(final ApiCallback<GetFundingPoolResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingPoolAsync(final ApiCallback<GetFundingPoolResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingPoolValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetFundingPoolResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingPoolRequest {
+
+        private APIgetFundingPoolRequest() {
+        }
+
+        /**
+         * Build call for getFundingPool
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingPoolCall(_callback);
+        }
+
+        /**
+         * Execute getFundingPool request
+         * @return GetFundingPoolResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingPoolResponse execute() throws ApiException {
+            ApiResponse<GetFundingPoolResponse> localVarResp = getFundingPoolWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingPool request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingPoolResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingPoolResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingPoolWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingPool request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingPoolResponse> _callback) throws ApiException {
+            return getFundingPoolAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getFundingPoolStake
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows.
+     * 
+     * @return APIgetFundingPoolRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3301,7 +4563,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingPoolStakeCall(final ApiCallback _callback) throws ApiException {
+    public APIgetFundingPoolRequest getFundingPool() {
+        return new APIgetFundingPoolRequest();
+    }
+    private okhttp3.Call getFundingPoolStakeCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3356,81 +4621,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Your position in the funding pool, the trailing APY reading (never a promise), lockup, unstake queue, history and the risk disclosure.
-     * 
-     * @return FundingPoolResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public FundingPoolResponse getFundingPoolStake() throws ApiException {
-        ApiResponse<FundingPoolResponse> localVarResp = getFundingPoolStakeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your position in the funding pool, the trailing APY reading (never a promise), lockup, unstake queue, history and the risk disclosure.
-     * 
-     * @return ApiResponse&lt;FundingPoolResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<FundingPoolResponse> getFundingPoolStakeWithHttpInfo() throws ApiException {
+    private ApiResponse<FundingPoolResponse> getFundingPoolStakeWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getFundingPoolStakeValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your position in the funding pool, the trailing APY reading (never a promise), lockup, unstake queue, history and the risk disclosure. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingPoolStakeAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingPoolStakeAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingPoolStakeValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<FundingPoolResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingPoolStakeRequest {
+
+        private APIgetFundingPoolStakeRequest() {
+        }
+
+        /**
+         * Build call for getFundingPoolStake
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingPoolStakeCall(_callback);
+        }
+
+        /**
+         * Execute getFundingPoolStake request
+         * @return FundingPoolResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public FundingPoolResponse execute() throws ApiException {
+            ApiResponse<FundingPoolResponse> localVarResp = getFundingPoolStakeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingPoolStake request with HTTP info returned
+         * @return ApiResponse&lt;FundingPoolResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<FundingPoolResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingPoolStakeWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingPoolStake request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<FundingPoolResponse> _callback) throws ApiException {
+            return getFundingPoolStakeAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getFundingSpendable
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your position in the funding pool, the trailing APY reading (never a promise), lockup, unstake queue, history and the risk disclosure.
+     * 
+     * @return APIgetFundingPoolStakeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3443,7 +4741,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingSpendableCall(final ApiCallback _callback) throws ApiException {
+    public APIgetFundingPoolStakeRequest getFundingPoolStake() {
+        return new APIgetFundingPoolStakeRequest();
+    }
+    private okhttp3.Call getFundingSpendableCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3498,81 +4799,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * What your restricted funding CBX can pay right now, in cents, for each Crossly use (shipping labels, Crossly fees, ads, Vault fees). 0 &#x3D; none, or your spend controls refuse that use.
-     * 
-     * @return GetFundingSpendableResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingSpendableResponse getFundingSpendable() throws ApiException {
-        ApiResponse<GetFundingSpendableResponse> localVarResp = getFundingSpendableWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What your restricted funding CBX can pay right now, in cents, for each Crossly use (shipping labels, Crossly fees, ads, Vault fees). 0 &#x3D; none, or your spend controls refuse that use.
-     * 
-     * @return ApiResponse&lt;GetFundingSpendableResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingSpendableResponse> getFundingSpendableWithHttpInfo() throws ApiException {
+    private ApiResponse<GetFundingSpendableResponse> getFundingSpendableWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getFundingSpendableValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetFundingSpendableResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What your restricted funding CBX can pay right now, in cents, for each Crossly use (shipping labels, Crossly fees, ads, Vault fees). 0 &#x3D; none, or your spend controls refuse that use. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingSpendableAsync(final ApiCallback<GetFundingSpendableResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingSpendableAsync(final ApiCallback<GetFundingSpendableResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingSpendableValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetFundingSpendableResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingSpendableRequest {
+
+        private APIgetFundingSpendableRequest() {
+        }
+
+        /**
+         * Build call for getFundingSpendable
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingSpendableCall(_callback);
+        }
+
+        /**
+         * Execute getFundingSpendable request
+         * @return GetFundingSpendableResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingSpendableResponse execute() throws ApiException {
+            ApiResponse<GetFundingSpendableResponse> localVarResp = getFundingSpendableWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingSpendable request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingSpendableResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingSpendableResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingSpendableWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingSpendable request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingSpendableResponse> _callback) throws ApiException {
+            return getFundingSpendableAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getFundingStatement
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What your restricted funding CBX can pay right now, in cents, for each Crossly use (shipping labels, Crossly fees, ads, Vault fees). 0 &#x3D; none, or your spend controls refuse that use.
+     * 
+     * @return APIgetFundingSpendableRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3585,7 +4919,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getFundingStatementCall(final ApiCallback _callback) throws ApiException {
+    public APIgetFundingSpendableRequest getFundingSpendable() {
+        return new APIgetFundingSpendableRequest();
+    }
+    private okhttp3.Call getFundingStatementCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3640,81 +4977,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * A monthly statement (?month&#x3D;YYYY-MM, default the latest): opening balance, every draw, interest posting and payment, and the closing balance; plus the months available.
-     * 
-     * @return GetFundingStatementResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetFundingStatementResponse getFundingStatement() throws ApiException {
-        ApiResponse<GetFundingStatementResponse> localVarResp = getFundingStatementWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * A monthly statement (?month&#x3D;YYYY-MM, default the latest): opening balance, every draw, interest posting and payment, and the closing balance; plus the months available.
-     * 
-     * @return ApiResponse&lt;GetFundingStatementResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetFundingStatementResponse> getFundingStatementWithHttpInfo() throws ApiException {
+    private ApiResponse<GetFundingStatementResponse> getFundingStatementWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getFundingStatementValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetFundingStatementResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A monthly statement (?month&#x3D;YYYY-MM, default the latest): opening balance, every draw, interest posting and payment, and the closing balance; plus the months available. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getFundingStatementAsync(final ApiCallback<GetFundingStatementResponse> _callback) throws ApiException {
+    private okhttp3.Call getFundingStatementAsync(final ApiCallback<GetFundingStatementResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getFundingStatementValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetFundingStatementResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetFundingStatementRequest {
+
+        private APIgetFundingStatementRequest() {
+        }
+
+        /**
+         * Build call for getFundingStatement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getFundingStatementCall(_callback);
+        }
+
+        /**
+         * Execute getFundingStatement request
+         * @return GetFundingStatementResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetFundingStatementResponse execute() throws ApiException {
+            ApiResponse<GetFundingStatementResponse> localVarResp = getFundingStatementWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getFundingStatement request with HTTP info returned
+         * @return ApiResponse&lt;GetFundingStatementResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetFundingStatementResponse> executeWithHttpInfo() throws ApiException {
+            return getFundingStatementWithHttpInfo();
+        }
+
+        /**
+         * Execute getFundingStatement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetFundingStatementResponse> _callback) throws ApiException {
+            return getFundingStatementAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listFundingApprovals
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A monthly statement (?month&#x3D;YYYY-MM, default the latest): opening balance, every draw, interest posting and payment, and the closing balance; plus the months available.
+     * 
+     * @return APIgetFundingStatementRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3727,7 +5097,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listFundingApprovalsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetFundingStatementRequest getFundingStatement() {
+        return new APIgetFundingStatementRequest();
+    }
+    private okhttp3.Call listFundingApprovalsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3782,81 +5155,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Draws your spend controls hold for approval, with the approvals so far and how many are needed.
-     * 
-     * @return ListFundingApprovalsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFundingApprovalsResponse listFundingApprovals() throws ApiException {
-        ApiResponse<ListFundingApprovalsResponse> localVarResp = listFundingApprovalsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Draws your spend controls hold for approval, with the approvals so far and how many are needed.
-     * 
-     * @return ApiResponse&lt;ListFundingApprovalsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFundingApprovalsResponse> listFundingApprovalsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListFundingApprovalsResponse> listFundingApprovalsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listFundingApprovalsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListFundingApprovalsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Draws your spend controls hold for approval, with the approvals so far and how many are needed. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listFundingApprovalsAsync(final ApiCallback<ListFundingApprovalsResponse> _callback) throws ApiException {
+    private okhttp3.Call listFundingApprovalsAsync(final ApiCallback<ListFundingApprovalsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listFundingApprovalsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListFundingApprovalsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistFundingApprovalsRequest {
+
+        private APIlistFundingApprovalsRequest() {
+        }
+
+        /**
+         * Build call for listFundingApprovals
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listFundingApprovalsCall(_callback);
+        }
+
+        /**
+         * Execute listFundingApprovals request
+         * @return ListFundingApprovalsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFundingApprovalsResponse execute() throws ApiException {
+            ApiResponse<ListFundingApprovalsResponse> localVarResp = listFundingApprovalsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listFundingApprovals request with HTTP info returned
+         * @return ApiResponse&lt;ListFundingApprovalsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFundingApprovalsResponse> executeWithHttpInfo() throws ApiException {
+            return listFundingApprovalsWithHttpInfo();
+        }
+
+        /**
+         * Execute listFundingApprovals request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFundingApprovalsResponse> _callback) throws ApiException {
+            return listFundingApprovalsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listFundingDraws
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Draws your spend controls hold for approval, with the approvals so far and how many are needed.
+     * 
+     * @return APIlistFundingApprovalsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3869,7 +5275,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listFundingDrawsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistFundingApprovalsRequest listFundingApprovals() {
+        return new APIlistFundingApprovalsRequest();
+    }
+    private okhttp3.Call listFundingDrawsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3924,81 +5333,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Every draw on your line: what it paid for (a supplier order, or a Crossly checkout), its APR, estimated fee and due date.
-     * 
-     * @return ListFundingDrawsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFundingDrawsResponse listFundingDraws() throws ApiException {
-        ApiResponse<ListFundingDrawsResponse> localVarResp = listFundingDrawsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every draw on your line: what it paid for (a supplier order, or a Crossly checkout), its APR, estimated fee and due date.
-     * 
-     * @return ApiResponse&lt;ListFundingDrawsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFundingDrawsResponse> listFundingDrawsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListFundingDrawsResponse> listFundingDrawsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listFundingDrawsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListFundingDrawsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every draw on your line: what it paid for (a supplier order, or a Crossly checkout), its APR, estimated fee and due date. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listFundingDrawsAsync(final ApiCallback<ListFundingDrawsResponse> _callback) throws ApiException {
+    private okhttp3.Call listFundingDrawsAsync(final ApiCallback<ListFundingDrawsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listFundingDrawsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListFundingDrawsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistFundingDrawsRequest {
+
+        private APIlistFundingDrawsRequest() {
+        }
+
+        /**
+         * Build call for listFundingDraws
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listFundingDrawsCall(_callback);
+        }
+
+        /**
+         * Execute listFundingDraws request
+         * @return ListFundingDrawsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFundingDrawsResponse execute() throws ApiException {
+            ApiResponse<ListFundingDrawsResponse> localVarResp = listFundingDrawsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listFundingDraws request with HTTP info returned
+         * @return ApiResponse&lt;ListFundingDrawsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFundingDrawsResponse> executeWithHttpInfo() throws ApiException {
+            return listFundingDrawsWithHttpInfo();
+        }
+
+        /**
+         * Execute listFundingDraws request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFundingDrawsResponse> _callback) throws ApiException {
+            return listFundingDrawsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listFundingReceipts
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every draw on your line: what it paid for (a supplier order, or a Crossly checkout), its APR, estimated fee and due date.
+     * 
+     * @return APIlistFundingDrawsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4011,7 +5453,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listFundingReceiptsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistFundingDrawsRequest listFundingDraws() {
+        return new APIlistFundingDrawsRequest();
+    }
+    private okhttp3.Call listFundingReceiptsCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4037,6 +5482,10 @@ public class FundingApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -4058,89 +5507,133 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listFundingReceiptsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listFundingReceiptsValidateBeforeCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listFundingReceiptsCall(_callback);
+        okhttp3.Call localVarCall = listFundingReceiptsCall(limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
-     * 
-     * @return ListFundingReceiptsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFundingReceiptsResponse listFundingReceipts() throws ApiException {
-        ApiResponse<ListFundingReceiptsResponse> localVarResp = listFundingReceiptsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
-     * 
-     * @return ApiResponse&lt;ListFundingReceiptsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFundingReceiptsResponse> listFundingReceiptsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listFundingReceiptsValidateBeforeCall(null);
+    private ApiResponse<ListFundingReceiptsResponse> listFundingReceiptsWithHttpInfo(BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listFundingReceiptsValidateBeforeCall(limit, null);
         Type localVarReturnType = new TypeToken<ListFundingReceiptsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listFundingReceiptsAsync(final ApiCallback<ListFundingReceiptsResponse> _callback) throws ApiException {
+    private okhttp3.Call listFundingReceiptsAsync(BigDecimal limit, final ApiCallback<ListFundingReceiptsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listFundingReceiptsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listFundingReceiptsValidateBeforeCall(limit, _callback);
         Type localVarReturnType = new TypeToken<ListFundingReceiptsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistFundingReceiptsRequest {
+        private BigDecimal limit;
+
+        private APIlistFundingReceiptsRequest() {
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistFundingReceiptsRequest
+         */
+        public APIlistFundingReceiptsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listFundingReceipts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listFundingReceiptsCall(limit, _callback);
+        }
+
+        /**
+         * Execute listFundingReceipts request
+         * @return ListFundingReceiptsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFundingReceiptsResponse execute() throws ApiException {
+            ApiResponse<ListFundingReceiptsResponse> localVarResp = listFundingReceiptsWithHttpInfo(limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listFundingReceipts request with HTTP info returned
+         * @return ApiResponse&lt;ListFundingReceiptsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFundingReceiptsResponse> executeWithHttpInfo() throws ApiException {
+            return listFundingReceiptsWithHttpInfo(limit);
+        }
+
+        /**
+         * Execute listFundingReceipts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFundingReceiptsResponse> _callback) throws ApiException {
+            return listFundingReceiptsAsync(limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listFundingRepayments
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
+     * 
+     * @return APIlistFundingReceiptsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4153,7 +5646,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listFundingRepaymentsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistFundingReceiptsRequest listFundingReceipts() {
+        return new APIlistFundingReceiptsRequest();
+    }
+    private okhttp3.Call listFundingRepaymentsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4208,81 +5704,114 @@ public class FundingApi {
 
     }
 
-    /**
-     * Manual repayments (card / bank, or from your payout balance), newest first.
-     * 
-     * @return ListFundingRepaymentsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListFundingRepaymentsResponse listFundingRepayments() throws ApiException {
-        ApiResponse<ListFundingRepaymentsResponse> localVarResp = listFundingRepaymentsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Manual repayments (card / bank, or from your payout balance), newest first.
-     * 
-     * @return ApiResponse&lt;ListFundingRepaymentsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListFundingRepaymentsResponse> listFundingRepaymentsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListFundingRepaymentsResponse> listFundingRepaymentsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listFundingRepaymentsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListFundingRepaymentsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Manual repayments (card / bank, or from your payout balance), newest first. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listFundingRepaymentsAsync(final ApiCallback<ListFundingRepaymentsResponse> _callback) throws ApiException {
+    private okhttp3.Call listFundingRepaymentsAsync(final ApiCallback<ListFundingRepaymentsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listFundingRepaymentsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListFundingRepaymentsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistFundingRepaymentsRequest {
+
+        private APIlistFundingRepaymentsRequest() {
+        }
+
+        /**
+         * Build call for listFundingRepayments
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listFundingRepaymentsCall(_callback);
+        }
+
+        /**
+         * Execute listFundingRepayments request
+         * @return ListFundingRepaymentsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListFundingRepaymentsResponse execute() throws ApiException {
+            ApiResponse<ListFundingRepaymentsResponse> localVarResp = listFundingRepaymentsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listFundingRepayments request with HTTP info returned
+         * @return ApiResponse&lt;ListFundingRepaymentsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListFundingRepaymentsResponse> executeWithHttpInfo() throws ApiException {
+            return listFundingRepaymentsWithHttpInfo();
+        }
+
+        /**
+         * Execute listFundingRepayments request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListFundingRepaymentsResponse> _callback) throws ApiException {
+            return listFundingRepaymentsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateFundingAutorepay
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Manual repayments (card / bank, or from your payout balance), newest first.
+     * 
+     * @return APIlistFundingRepaymentsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4295,7 +5824,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateFundingAutorepayCall(final ApiCallback _callback) throws ApiException {
+    public APIlistFundingRepaymentsRequest listFundingRepayments() {
+        return new APIlistFundingRepaymentsRequest();
+    }
+    private okhttp3.Call updateFundingAutorepayCall(UpdateFundingAutorepayRequest updateFundingAutorepayRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4310,7 +5842,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateFundingAutorepayRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/autorepay";
@@ -4330,7 +5862,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4342,89 +5874,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateFundingAutorepayValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateFundingAutorepayValidateBeforeCall(UpdateFundingAutorepayRequest updateFundingAutorepayRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateFundingAutorepayRequest' is set
+        if (updateFundingAutorepayRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateFundingAutorepayRequest' when calling updateFundingAutorepay(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateFundingAutorepayCall(_callback);
+        okhttp3.Call localVarCall = updateFundingAutorepayCall(updateFundingAutorepayRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
-     * 
-     * @return UpdateFundingAutorepayResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateFundingAutorepayResponse updateFundingAutorepay() throws ApiException {
-        ApiResponse<UpdateFundingAutorepayResponse> localVarResp = updateFundingAutorepayWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
-     * 
-     * @return ApiResponse&lt;UpdateFundingAutorepayResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateFundingAutorepayResponse> updateFundingAutorepayWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateFundingAutorepayValidateBeforeCall(null);
+    private ApiResponse<UpdateFundingAutorepayResponse> updateFundingAutorepayWithHttpInfo(UpdateFundingAutorepayRequest updateFundingAutorepayRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateFundingAutorepayValidateBeforeCall(updateFundingAutorepayRequest, null);
         Type localVarReturnType = new TypeToken<UpdateFundingAutorepayResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateFundingAutorepayAsync(final ApiCallback<UpdateFundingAutorepayResponse> _callback) throws ApiException {
+    private okhttp3.Call updateFundingAutorepayAsync(UpdateFundingAutorepayRequest updateFundingAutorepayRequest, final ApiCallback<UpdateFundingAutorepayResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateFundingAutorepayValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateFundingAutorepayValidateBeforeCall(updateFundingAutorepayRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateFundingAutorepayResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateFundingAutorepayRequest {
+        private final UpdateFundingAutorepayRequest updateFundingAutorepayRequest;
+
+        private APIupdateFundingAutorepayRequest(UpdateFundingAutorepayRequest updateFundingAutorepayRequest) {
+            this.updateFundingAutorepayRequest = updateFundingAutorepayRequest;
+        }
+
+        /**
+         * Build call for updateFundingAutorepay
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateFundingAutorepayCall(updateFundingAutorepayRequest, _callback);
+        }
+
+        /**
+         * Execute updateFundingAutorepay request
+         * @return UpdateFundingAutorepayResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateFundingAutorepayResponse execute() throws ApiException {
+            ApiResponse<UpdateFundingAutorepayResponse> localVarResp = updateFundingAutorepayWithHttpInfo(updateFundingAutorepayRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateFundingAutorepay request with HTTP info returned
+         * @return ApiResponse&lt;UpdateFundingAutorepayResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateFundingAutorepayResponse> executeWithHttpInfo() throws ApiException {
+            return updateFundingAutorepayWithHttpInfo(updateFundingAutorepayRequest);
+        }
+
+        /**
+         * Execute updateFundingAutorepay request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateFundingAutorepayResponse> _callback) throws ApiException {
+            return updateFundingAutorepayAsync(updateFundingAutorepayRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateFundingControl
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
+     * 
+     * @param updateFundingAutorepayRequest  (required)
+     * @return APIupdateFundingAutorepayRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4437,7 +6010,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateFundingControlCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateFundingAutorepayRequest updateFundingAutorepay(UpdateFundingAutorepayRequest updateFundingAutorepayRequest) {
+        return new APIupdateFundingAutorepayRequest(updateFundingAutorepayRequest);
+    }
+    private okhttp3.Call updateFundingControlCall(UpdateFundingControlRequest updateFundingControlRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4452,7 +6028,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateFundingControlRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/controls";
@@ -4472,7 +6048,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4484,90 +6060,130 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateFundingControlValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateFundingControlValidateBeforeCall(UpdateFundingControlRequest updateFundingControlRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateFundingControlRequest' is set
+        if (updateFundingControlRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateFundingControlRequest' when calling updateFundingControl(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateFundingControlCall(_callback);
+        okhttp3.Call localVarCall = updateFundingControlCall(updateFundingControlRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
-     * 
-     * @return UpdateFundingControlResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateFundingControlResponse updateFundingControl() throws ApiException {
-        ApiResponse<UpdateFundingControlResponse> localVarResp = updateFundingControlWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
-     * 
-     * @return ApiResponse&lt;UpdateFundingControlResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateFundingControlResponse> updateFundingControlWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateFundingControlValidateBeforeCall(null);
+    private ApiResponse<UpdateFundingControlResponse> updateFundingControlWithHttpInfo(UpdateFundingControlRequest updateFundingControlRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateFundingControlValidateBeforeCall(updateFundingControlRequest, null);
         Type localVarReturnType = new TypeToken<UpdateFundingControlResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateFundingControlAsync(final ApiCallback<UpdateFundingControlResponse> _callback) throws ApiException {
+    private okhttp3.Call updateFundingControlAsync(UpdateFundingControlRequest updateFundingControlRequest, final ApiCallback<UpdateFundingControlResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateFundingControlValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateFundingControlValidateBeforeCall(updateFundingControlRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateFundingControlResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateFundingControlRequest {
+        private final UpdateFundingControlRequest updateFundingControlRequest;
+
+        private APIupdateFundingControlRequest(UpdateFundingControlRequest updateFundingControlRequest) {
+            this.updateFundingControlRequest = updateFundingControlRequest;
+        }
+
+        /**
+         * Build call for updateFundingControl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateFundingControlCall(updateFundingControlRequest, _callback);
+        }
+
+        /**
+         * Execute updateFundingControl request
+         * @return UpdateFundingControlResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateFundingControlResponse execute() throws ApiException {
+            ApiResponse<UpdateFundingControlResponse> localVarResp = updateFundingControlWithHttpInfo(updateFundingControlRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateFundingControl request with HTTP info returned
+         * @return ApiResponse&lt;UpdateFundingControlResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateFundingControlResponse> executeWithHttpInfo() throws ApiException {
+            return updateFundingControlWithHttpInfo(updateFundingControlRequest);
+        }
+
+        /**
+         * Execute updateFundingControl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateFundingControlResponse> _callback) throws ApiException {
+            return updateFundingControlAsync(updateFundingControlRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateFundingMember
-     * @param memberUserId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
+     * 
+     * @param updateFundingControlRequest  (required)
+     * @return APIupdateFundingControlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4580,7 +6196,10 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateFundingMemberCall(String memberUserId, final ApiCallback _callback) throws ApiException {
+    public APIupdateFundingControlRequest updateFundingControl(UpdateFundingControlRequest updateFundingControlRequest) {
+        return new APIupdateFundingControlRequest(updateFundingControlRequest);
+    }
+    private okhttp3.Call updateFundingMemberCall(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4595,7 +6214,7 @@ public class FundingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateFundingMemberRequest;
 
         // create path and map variables
         String localVarPath = "/v1/funding/members/{memberUserId}"
@@ -4616,7 +6235,7 @@ public class FundingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4628,73 +6247,138 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateFundingMemberValidateBeforeCall(String memberUserId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateFundingMemberValidateBeforeCall(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'memberUserId' is set
         if (memberUserId == null) {
             throw new ApiException("Missing the required parameter 'memberUserId' when calling updateFundingMember(Async)");
         }
         
+        // verify the required parameter 'updateFundingMemberRequest' is set
+        if (updateFundingMemberRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateFundingMemberRequest' when calling updateFundingMember(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateFundingMemberCall(memberUserId, _callback);
+        okhttp3.Call localVarCall = updateFundingMemberCall(memberUserId, updateFundingMemberRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set a team member’s funding limit (per draw or per month).
-     * 
-     * @param memberUserId  (required)
-     * @return UpdateFundingMemberResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateFundingMemberResponse updateFundingMember(String memberUserId) throws ApiException {
-        ApiResponse<UpdateFundingMemberResponse> localVarResp = updateFundingMemberWithHttpInfo(memberUserId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set a team member’s funding limit (per draw or per month).
-     * 
-     * @param memberUserId  (required)
-     * @return ApiResponse&lt;UpdateFundingMemberResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateFundingMemberResponse> updateFundingMemberWithHttpInfo(String memberUserId) throws ApiException {
-        okhttp3.Call localVarCall = updateFundingMemberValidateBeforeCall(memberUserId, null);
+    private ApiResponse<UpdateFundingMemberResponse> updateFundingMemberWithHttpInfo(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateFundingMemberValidateBeforeCall(memberUserId, updateFundingMemberRequest, null);
         Type localVarReturnType = new TypeToken<UpdateFundingMemberResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateFundingMemberAsync(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest, final ApiCallback<UpdateFundingMemberResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateFundingMemberValidateBeforeCall(memberUserId, updateFundingMemberRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateFundingMemberResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateFundingMemberRequest {
+        private final String memberUserId;
+        private final UpdateFundingMemberRequest updateFundingMemberRequest;
+
+        private APIupdateFundingMemberRequest(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest) {
+            this.memberUserId = memberUserId;
+            this.updateFundingMemberRequest = updateFundingMemberRequest;
+        }
+
+        /**
+         * Build call for updateFundingMember
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateFundingMemberCall(memberUserId, updateFundingMemberRequest, _callback);
+        }
+
+        /**
+         * Execute updateFundingMember request
+         * @return UpdateFundingMemberResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateFundingMemberResponse execute() throws ApiException {
+            ApiResponse<UpdateFundingMemberResponse> localVarResp = updateFundingMemberWithHttpInfo(memberUserId, updateFundingMemberRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateFundingMember request with HTTP info returned
+         * @return ApiResponse&lt;UpdateFundingMemberResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateFundingMemberResponse> executeWithHttpInfo() throws ApiException {
+            return updateFundingMemberWithHttpInfo(memberUserId, updateFundingMemberRequest);
+        }
+
+        /**
+         * Execute updateFundingMember request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateFundingMemberResponse> _callback) throws ApiException {
+            return updateFundingMemberAsync(memberUserId, updateFundingMemberRequest, _callback);
+        }
+    }
+
     /**
-     * Set a team member’s funding limit (per draw or per month). (asynchronously)
+     * Set a team member’s funding limit (per draw or per month).
      * 
      * @param memberUserId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateFundingMemberRequest  (required)
+     * @return APIupdateFundingMemberRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4707,11 +6391,7 @@ public class FundingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateFundingMemberAsync(String memberUserId, final ApiCallback<UpdateFundingMemberResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateFundingMemberValidateBeforeCall(memberUserId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateFundingMemberResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateFundingMemberRequest updateFundingMember(String memberUserId, UpdateFundingMemberRequest updateFundingMemberRequest) {
+        return new APIupdateFundingMemberRequest(memberUserId, updateFundingMemberRequest);
     }
 }

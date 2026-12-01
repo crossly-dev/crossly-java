@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerIdentify"></a>
 # **createBuyerIdentify**
-> CreateBuyerIdentifyResponse createBuyerIdentify()
+> CreateBuyerIdentifyResponse createBuyerIdentify(createBuyerIdentifyRequest).execute();
 
 Identify a held object and return a HUD-ready answer.
 
@@ -54,8 +54,10 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
+    CreateBuyerIdentifyRequest createBuyerIdentifyRequest = new CreateBuyerIdentifyRequest(); // CreateBuyerIdentifyRequest | 
     try {
-      CreateBuyerIdentifyResponse result = apiInstance.createBuyerIdentify();
+      CreateBuyerIdentifyResponse result = apiInstance.createBuyerIdentify(createBuyerIdentifyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#createBuyerIdentify");
@@ -69,7 +71,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerIdentifyRequest** | **CreateBuyerIdentifyRequest**|  |
 
 ### Return type
 
@@ -81,7 +86,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -97,7 +102,7 @@ This endpoint does not need any parameter.
 
 <a name="createBuyerLockon"></a>
 # **createBuyerLockon**
-> CreateBuyerLockonResponse createBuyerLockon()
+> CreateBuyerLockonResponse createBuyerLockon(createBuyerLockonRequest).execute();
 
 Lock on to an object the buyer is holding.
 
@@ -123,8 +128,10 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
+    CreateBuyerLockonRequest createBuyerLockonRequest = new CreateBuyerLockonRequest(); // CreateBuyerLockonRequest | 
     try {
-      CreateBuyerLockonResponse result = apiInstance.createBuyerLockon();
+      CreateBuyerLockonResponse result = apiInstance.createBuyerLockon(createBuyerLockonRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#createBuyerLockon");
@@ -138,7 +145,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerLockonRequest** | **CreateBuyerLockonRequest**|  |
 
 ### Return type
 
@@ -150,7 +160,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -166,7 +176,7 @@ This endpoint does not need any parameter.
 
 <a name="createBuyerLockonConfirm"></a>
 # **createBuyerLockonConfirm**
-> CreateBuyerLockonConfirmResponse createBuyerLockonConfirm(id)
+> CreateBuyerLockonConfirmResponse createBuyerLockonConfirm(id, createBuyerLockonConfirmRequest).execute();
 
 The buyer picked one of the candidates.
 
@@ -193,8 +203,10 @@ public class Example {
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest = new CreateBuyerLockonConfirmRequest(); // CreateBuyerLockonConfirmRequest | 
     try {
-      CreateBuyerLockonConfirmResponse result = apiInstance.createBuyerLockonConfirm(id);
+      CreateBuyerLockonConfirmResponse result = apiInstance.createBuyerLockonConfirm(id, createBuyerLockonConfirmRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#createBuyerLockonConfirm");
@@ -212,6 +224,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createBuyerLockonConfirmRequest** | **CreateBuyerLockonConfirmRequest**|  |
 
 ### Return type
 
@@ -223,7 +236,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -239,7 +252,7 @@ Name | Type | Description  | Notes
 
 <a name="createBuyerLockonObserve"></a>
 # **createBuyerLockonObserve**
-> CreateBuyerLockonConfirmResponse createBuyerLockonObserve(id)
+> CreateBuyerLockonConfirmResponse createBuyerLockonObserve(id).createBuyerLockonObserveRequest(createBuyerLockonObserveRequest).execute();
 
 Add what this frame revealed, and get the current best answer.
 
@@ -266,8 +279,11 @@ public class Example {
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest = new CreateBuyerLockonObserveRequest(); // CreateBuyerLockonObserveRequest | 
     try {
-      CreateBuyerLockonConfirmResponse result = apiInstance.createBuyerLockonObserve(id);
+      CreateBuyerLockonConfirmResponse result = apiInstance.createBuyerLockonObserve(id)
+            .createBuyerLockonObserveRequest(createBuyerLockonObserveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#createBuyerLockonObserve");
@@ -285,6 +301,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createBuyerLockonObserveRequest** | **CreateBuyerLockonObserveRequest**|  | [optional]
 
 ### Return type
 
@@ -296,7 +313,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -312,7 +329,7 @@ Name | Type | Description  | Notes
 
 <a name="createBuyerScan"></a>
 # **createBuyerScan**
-> CreateBuyerScanResponse createBuyerScan()
+> CreateBuyerScanResponse createBuyerScan(createBuyerScanRequest).execute();
 
 Identify a physical item and find the cheapest place to buy it.
 
@@ -338,8 +355,10 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
+    CreateBuyerScanRequest createBuyerScanRequest = new CreateBuyerScanRequest(); // CreateBuyerScanRequest | 
     try {
-      CreateBuyerScanResponse result = apiInstance.createBuyerScan();
+      CreateBuyerScanResponse result = apiInstance.createBuyerScan(createBuyerScanRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#createBuyerScan");
@@ -353,7 +372,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanRequest** | **CreateBuyerScanRequest**|  |
 
 ### Return type
 
@@ -365,7 +387,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -381,7 +403,7 @@ This endpoint does not need any parameter.
 
 <a name="createBuyerScanSession"></a>
 # **createBuyerScanSession**
-> CreateBuyerScanSessionResponse createBuyerScanSession()
+> CreateBuyerScanSessionResponse createBuyerScanSession().createBuyerScanSessionRequest(createBuyerScanSessionRequest).execute();
 
 Open a Live Shop session.
 
@@ -407,8 +429,11 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
+    CreateBuyerScanSessionRequest createBuyerScanSessionRequest = new CreateBuyerScanSessionRequest(); // CreateBuyerScanSessionRequest | 
     try {
-      CreateBuyerScanSessionResponse result = apiInstance.createBuyerScanSession();
+      CreateBuyerScanSessionResponse result = apiInstance.createBuyerScanSession()
+            .createBuyerScanSessionRequest(createBuyerScanSessionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#createBuyerScanSession");
@@ -422,7 +447,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanSessionRequest** | **CreateBuyerScanSessionRequest**|  | [optional]
 
 ### Return type
 
@@ -434,7 +462,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -450,7 +478,7 @@ This endpoint does not need any parameter.
 
 <a name="createBuyerScanSessionEnd"></a>
 # **createBuyerScanSessionEnd**
-> CreateBuyerScanSessionEndResponse createBuyerScanSessionEnd(id)
+> CreateBuyerScanSessionEndResponse createBuyerScanSessionEnd(id).execute();
 
 Close a Live Shop session.
 
@@ -476,7 +504,8 @@ public class Example {
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateBuyerScanSessionEndResponse result = apiInstance.createBuyerScanSessionEnd(id);
+      CreateBuyerScanSessionEndResponse result = apiInstance.createBuyerScanSessionEnd(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#createBuyerScanSessionEnd");
@@ -521,7 +550,7 @@ Name | Type | Description  | Notes
 
 <a name="getBuyerAnywhere"></a>
 # **getBuyerAnywhere**
-> GetBuyerAnywhereResponse getBuyerAnywhere()
+> GetBuyerAnywhereResponse getBuyerAnywhere(ns, value).pagePriceCents(pagePriceCents).currency(currency).execute();
 
 Cheapest source for an item — Crossly first, then other retailers.
 
@@ -547,8 +576,15 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
+    String ns = "discogs"; // String | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+    String value = "value_example"; // String | 
+    BigDecimal pagePriceCents = new BigDecimal(78); // BigDecimal | What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+    String currency = "currency_example"; // String | 
     try {
-      GetBuyerAnywhereResponse result = apiInstance.getBuyerAnywhere();
+      GetBuyerAnywhereResponse result = apiInstance.getBuyerAnywhere(ns, value)
+            .pagePriceCents(pagePriceCents)
+            .currency(currency)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerAnywhere");
@@ -562,7 +598,13 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ns** | **String**| An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. | [enum: discogs, tcgplayer, gtin, style_code, lego_set, asin]
+ **value** | **String**|  |
+ **pagePriceCents** | **BigDecimal**| What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. | [optional]
+ **currency** | **String**|  | [optional]
 
 ### Return type
 
@@ -590,7 +632,7 @@ This endpoint does not need any parameter.
 
 <a name="getBuyerCatalogFacet"></a>
 # **getBuyerCatalogFacet**
-> GetBuyerCatalogFacetResponse getBuyerCatalogFacet()
+> GetBuyerCatalogFacetResponse getBuyerCatalogFacet().execute();
 
 Brands, categories and conditions that currently have stock.
 
@@ -617,7 +659,8 @@ public class Example {
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     try {
-      GetBuyerCatalogFacetResponse result = apiInstance.getBuyerCatalogFacet();
+      GetBuyerCatalogFacetResponse result = apiInstance.getBuyerCatalogFacet()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerCatalogFacet");
@@ -659,7 +702,7 @@ This endpoint does not need any parameter.
 
 <a name="getBuyerCatalogFx"></a>
 # **getBuyerCatalogFx**
-> GetBuyerCatalogFxResponse getBuyerCatalogFx()
+> GetBuyerCatalogFxResponse getBuyerCatalogFx().execute();
 
 Display-only exchange rates (units per 1 USD).
 
@@ -686,7 +729,8 @@ public class Example {
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     try {
-      GetBuyerCatalogFxResponse result = apiInstance.getBuyerCatalogFx();
+      GetBuyerCatalogFxResponse result = apiInstance.getBuyerCatalogFx()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerCatalogFx");
@@ -728,7 +772,7 @@ This endpoint does not need any parameter.
 
 <a name="getBuyerCatalogListing"></a>
 # **getBuyerCatalogListing**
-> GetBuyerCatalogListingResponse getBuyerCatalogListing(slug)
+> GetBuyerCatalogListingResponse getBuyerCatalogListing(slug).execute();
 
 One listing, in full.
 
@@ -754,7 +798,8 @@ public class Example {
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetBuyerCatalogListingResponse result = apiInstance.getBuyerCatalogListing(slug);
+      GetBuyerCatalogListingResponse result = apiInstance.getBuyerCatalogListing(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerCatalogListing");
@@ -799,7 +844,7 @@ Name | Type | Description  | Notes
 
 <a name="getBuyerCatalogListingAvailability"></a>
 # **getBuyerCatalogListingAvailability**
-> GetBuyerCatalogListingAvailabilityResponse getBuyerCatalogListingAvailability(slug)
+> GetBuyerCatalogListingAvailabilityResponse getBuyerCatalogListingAvailability(slug).execute();
 
 Is it still buyable, and at what price.
 
@@ -827,7 +872,8 @@ public class Example {
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetBuyerCatalogListingAvailabilityResponse result = apiInstance.getBuyerCatalogListingAvailability(slug);
+      GetBuyerCatalogListingAvailabilityResponse result = apiInstance.getBuyerCatalogListingAvailability(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerCatalogListingAvailability");
@@ -872,7 +918,7 @@ Name | Type | Description  | Notes
 
 <a name="getBuyerCatalogListingShipping"></a>
 # **getBuyerCatalogListingShipping**
-> GetBuyerCatalogListingShippingResponse getBuyerCatalogListingShipping(slug, zip, state, country, quantity)
+> GetBuyerCatalogListingShippingResponse getBuyerCatalogListingShipping(slug).zip(zip).state(state).country(country).quantity(quantity).execute();
 
 Shipping services and prices to a destination.
 
@@ -904,7 +950,12 @@ public class Example {
     String country = "country_example"; // String | 
     Integer quantity = 56; // Integer | 
     try {
-      GetBuyerCatalogListingShippingResponse result = apiInstance.getBuyerCatalogListingShipping(slug, zip, state, country, quantity);
+      GetBuyerCatalogListingShippingResponse result = apiInstance.getBuyerCatalogListingShipping(slug)
+            .zip(zip)
+            .state(state)
+            .country(country)
+            .quantity(quantity)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerCatalogListingShipping");
@@ -953,7 +1004,7 @@ Name | Type | Description  | Notes
 
 <a name="getBuyerListingLandedCost"></a>
 # **getBuyerListingLandedCost**
-> GetBuyerListingLandedCostResponse getBuyerListingLandedCost(country, slug, postalCode, quantity)
+> GetBuyerListingLandedCostResponse getBuyerListingLandedCost(country, slug).postalCode(postalCode).quantity(quantity).execute();
 
 Import duties, taxes and fees to a country (landed cost).
 
@@ -984,7 +1035,10 @@ public class Example {
     String postalCode = "postalCode_example"; // String | 
     Integer quantity = 56; // Integer | 
     try {
-      GetBuyerListingLandedCostResponse result = apiInstance.getBuyerListingLandedCost(country, slug, postalCode, quantity);
+      GetBuyerListingLandedCostResponse result = apiInstance.getBuyerListingLandedCost(country, slug)
+            .postalCode(postalCode)
+            .quantity(quantity)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerListingLandedCost");
@@ -1032,7 +1086,7 @@ Name | Type | Description  | Notes
 
 <a name="getBuyerScanSession"></a>
 # **getBuyerScanSession**
-> GetBuyerScanSessionResponse getBuyerScanSession(id)
+> GetBuyerScanSessionResponse getBuyerScanSession(id).execute();
 
 One trip and everything it found.
 
@@ -1060,7 +1114,8 @@ public class Example {
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetBuyerScanSessionResponse result = apiInstance.getBuyerScanSession(id);
+      GetBuyerScanSessionResponse result = apiInstance.getBuyerScanSession(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#getBuyerScanSession");
@@ -1105,7 +1160,7 @@ Name | Type | Description  | Notes
 
 <a name="listBuyerCatalogBrowse"></a>
 # **listBuyerCatalogBrowse**
-> ListBuyerCatalogBrowseResponse listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit)
+> ListBuyerCatalogBrowseResponse listBuyerCatalogBrowse().q(q).format(format).returns(returns).sold(sold).size(size).color(color).shipsTo(shipsTo).sort(sort).minPriceCents(minPriceCents).maxPriceCents(maxPriceCents).page(page).limit(limit).brand(brand).condition(condition).category(category).subcategory(subcategory).freeShipping(freeShipping).localPickup(localPickup).deals(deals).state(state).zip(zip).execute();
 
 Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
 
@@ -1143,8 +1198,39 @@ public class Example {
     Integer maxPriceCents = 56; // Integer | Highest price, in cents.
     Integer page = 1; // Integer | 1-indexed page.
     Integer limit = 24; // Integer | Rows per page.
+    String brand = "brand_example"; // String | 
+    String condition = "condition_example"; // String | 
+    String category = "category_example"; // String | 
+    String subcategory = "subcategory_example"; // String | 
+    String freeShipping = "true"; // String | 
+    String localPickup = "true"; // String | 
+    String deals = "true"; // String | 
+    String state = "state_example"; // String | 
+    String zip = "zip_example"; // String | 
     try {
-      ListBuyerCatalogBrowseResponse result = apiInstance.listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit);
+      ListBuyerCatalogBrowseResponse result = apiInstance.listBuyerCatalogBrowse()
+            .q(q)
+            .format(format)
+            .returns(returns)
+            .sold(sold)
+            .size(size)
+            .color(color)
+            .shipsTo(shipsTo)
+            .sort(sort)
+            .minPriceCents(minPriceCents)
+            .maxPriceCents(maxPriceCents)
+            .page(page)
+            .limit(limit)
+            .brand(brand)
+            .condition(condition)
+            .category(category)
+            .subcategory(subcategory)
+            .freeShipping(freeShipping)
+            .localPickup(localPickup)
+            .deals(deals)
+            .state(state)
+            .zip(zip)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#listBuyerCatalogBrowse");
@@ -1173,6 +1259,15 @@ Name | Type | Description  | Notes
  **maxPriceCents** | **Integer**| Highest price, in cents. | [optional]
  **page** | **Integer**| 1-indexed page. | [optional] [default to 1]
  **limit** | **Integer**| Rows per page. | [optional] [default to 24]
+ **brand** | **String**|  | [optional]
+ **condition** | **String**|  | [optional]
+ **category** | **String**|  | [optional]
+ **subcategory** | **String**|  | [optional]
+ **freeShipping** | **String**|  | [optional] [enum: true, false]
+ **localPickup** | **String**|  | [optional] [enum: true, false]
+ **deals** | **String**|  | [optional] [enum: true, false]
+ **state** | **String**|  | [optional]
+ **zip** | **String**|  | [optional]
 
 ### Return type
 
@@ -1200,7 +1295,7 @@ Name | Type | Description  | Notes
 
 <a name="listBuyerCatalogListingSoldHistory"></a>
 # **listBuyerCatalogListingSoldHistory**
-> ListBuyerCatalogListingSoldHistoryResponse listBuyerCatalogListingSoldHistory(slug)
+> ListBuyerCatalogListingSoldHistoryResponse listBuyerCatalogListingSoldHistory(slug).execute();
 
 What THIS listing has sold for, newest first (last 50), with the median.
 
@@ -1228,7 +1323,8 @@ public class Example {
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     String slug = "slug_example"; // String | The listing slug.
     try {
-      ListBuyerCatalogListingSoldHistoryResponse result = apiInstance.listBuyerCatalogListingSoldHistory(slug);
+      ListBuyerCatalogListingSoldHistoryResponse result = apiInstance.listBuyerCatalogListingSoldHistory(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#listBuyerCatalogListingSoldHistory");
@@ -1273,7 +1369,7 @@ Name | Type | Description  | Notes
 
 <a name="listBuyerCatalogSearch"></a>
 # **listBuyerCatalogSearch**
-> ListBuyerCatalogSearchResponse listBuyerCatalogSearch()
+> ListBuyerCatalogSearchResponse listBuyerCatalogSearch().q(q).brand(brand).category(category).condition(condition).seller(seller).minPriceCents(minPriceCents).maxPriceCents(maxPriceCents).listedAfter(listedAfter).inStockOnly(inStockOnly).sort(sort).limit(limit).cursor(cursor).execute();
 
 Search the Crossly catalogue.
 
@@ -1299,8 +1395,33 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
+    String q = "q_example"; // String | 
+    String brand = "brand_example"; // String | 
+    String category = "category_example"; // String | 
+    String condition = "condition_example"; // String | 
+    String seller = "seller_example"; // String | 
+    BigDecimal minPriceCents = new BigDecimal(78); // BigDecimal | 
+    BigDecimal maxPriceCents = new BigDecimal(78); // BigDecimal | 
+    String listedAfter = "listedAfter_example"; // String | 
+    String inStockOnly = "true"; // String | 
+    String sort = "newest"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
+    String cursor = "cursor_example"; // String | 
     try {
-      ListBuyerCatalogSearchResponse result = apiInstance.listBuyerCatalogSearch();
+      ListBuyerCatalogSearchResponse result = apiInstance.listBuyerCatalogSearch()
+            .q(q)
+            .brand(brand)
+            .category(category)
+            .condition(condition)
+            .seller(seller)
+            .minPriceCents(minPriceCents)
+            .maxPriceCents(maxPriceCents)
+            .listedAfter(listedAfter)
+            .inStockOnly(inStockOnly)
+            .sort(sort)
+            .limit(limit)
+            .cursor(cursor)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#listBuyerCatalogSearch");
@@ -1314,7 +1435,21 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | [optional]
+ **brand** | **String**|  | [optional]
+ **category** | **String**|  | [optional]
+ **condition** | **String**|  | [optional]
+ **seller** | **String**|  | [optional]
+ **minPriceCents** | **BigDecimal**|  | [optional]
+ **maxPriceCents** | **BigDecimal**|  | [optional]
+ **listedAfter** | **String**|  | [optional]
+ **inStockOnly** | **String**|  | [optional] [enum: true, false]
+ **sort** | **String**|  | [optional] [enum: newest, price_low, price_high]
+ **limit** | **BigDecimal**|  | [optional]
+ **cursor** | **String**|  | [optional]
 
 ### Return type
 
@@ -1342,7 +1477,7 @@ This endpoint does not need any parameter.
 
 <a name="listBuyerCatalogSellers"></a>
 # **listBuyerCatalogSellers**
-> ListBuyerCatalogSellersResponse listBuyerCatalogSellers(q, limit)
+> ListBuyerCatalogSellersResponse listBuyerCatalogSellers(q).limit(limit).execute();
 
 Find a seller by shop handle or shop name.
 
@@ -1371,7 +1506,9 @@ public class Example {
     String q = "q_example"; // String | At least two characters of a handle or shop name.
     Integer limit = 12; // Integer | How many shops to return.
     try {
-      ListBuyerCatalogSellersResponse result = apiInstance.listBuyerCatalogSellers(q, limit);
+      ListBuyerCatalogSellersResponse result = apiInstance.listBuyerCatalogSellers(q)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#listBuyerCatalogSellers");
@@ -1417,7 +1554,7 @@ Name | Type | Description  | Notes
 
 <a name="listBuyerScanSessions"></a>
 # **listBuyerScanSessions**
-> ListBuyerScanSessionsResponse listBuyerScanSessions()
+> ListBuyerScanSessionsResponse listBuyerScanSessions().execute();
 
 Your scanning trips, newest first.
 
@@ -1442,7 +1579,8 @@ public class Example {
 
     BuyerCatalogApi apiInstance = new BuyerCatalogApi(defaultClient);
     try {
-      ListBuyerScanSessionsResponse result = apiInstance.listBuyerScanSessions();
+      ListBuyerScanSessionsResponse result = apiInstance.listBuyerScanSessions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerCatalogApi#listBuyerScanSessions");

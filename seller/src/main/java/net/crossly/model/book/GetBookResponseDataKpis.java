@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,45 +23,45 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import net.crossly.model.analytic.GetAnalyticOverviewResponseDataKpisNetSales;
+import net.crossly.model.analytic.GetAnalyticOfferResponseDataKpisOffers;
 
 /**
  * GetBookResponseDataKpis
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetBookResponseDataKpis {
   public static final String SERIALIZED_NAME_NET_SALES = "netSales";
   @SerializedName(SERIALIZED_NAME_NET_SALES)
-  private GetAnalyticOverviewResponseDataKpisNetSales netSales;
+  private GetAnalyticOfferResponseDataKpisOffers netSales;
 
   public static final String SERIALIZED_NAME_NET_PROFIT = "netProfit";
   @SerializedName(SERIALIZED_NAME_NET_PROFIT)
-  private GetAnalyticOverviewResponseDataKpisNetSales netProfit;
+  private GetAnalyticOfferResponseDataKpisOffers netProfit;
 
   public static final String SERIALIZED_NAME_MARGIN_RATE = "marginRate";
   @SerializedName(SERIALIZED_NAME_MARGIN_RATE)
-  private GetAnalyticOverviewResponseDataKpisNetSales marginRate;
+  private GetAnalyticOfferResponseDataKpisOffers marginRate;
 
   public static final String SERIALIZED_NAME_GROSS_SALES = "grossSales";
   @SerializedName(SERIALIZED_NAME_GROSS_SALES)
-  private GetAnalyticOverviewResponseDataKpisNetSales grossSales;
+  private GetAnalyticOfferResponseDataKpisOffers grossSales;
 
   public static final String SERIALIZED_NAME_REFUNDS = "refunds";
   @SerializedName(SERIALIZED_NAME_REFUNDS)
-  private GetAnalyticOverviewResponseDataKpisNetSales refunds;
+  private GetAnalyticOfferResponseDataKpisOffers refunds;
 
   public static final String SERIALIZED_NAME_GROSS_PROFIT = "grossProfit";
   @SerializedName(SERIALIZED_NAME_GROSS_PROFIT)
-  private GetAnalyticOverviewResponseDataKpisNetSales grossProfit;
+  private GetAnalyticOfferResponseDataKpisOffers grossProfit;
 
   public static final String SERIALIZED_NAME_SET_ASIDE = "setAside";
   @SerializedName(SERIALIZED_NAME_SET_ASIDE)
-  private GetAnalyticOverviewResponseDataKpisNetSales setAside;
+  private GetAnalyticOfferResponseDataKpisOffers setAside;
 
   public GetBookResponseDataKpis() { 
   }
 
-  public GetBookResponseDataKpis netSales(GetAnalyticOverviewResponseDataKpisNetSales netSales) {
+  public GetBookResponseDataKpis netSales(GetAnalyticOfferResponseDataKpisOffers netSales) {
     
     this.netSales = netSales;
     return this;
@@ -74,17 +74,17 @@ public class GetBookResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getNetSales() {
+  public GetAnalyticOfferResponseDataKpisOffers getNetSales() {
     return netSales;
   }
 
 
-  public void setNetSales(GetAnalyticOverviewResponseDataKpisNetSales netSales) {
+  public void setNetSales(GetAnalyticOfferResponseDataKpisOffers netSales) {
     this.netSales = netSales;
   }
 
 
-  public GetBookResponseDataKpis netProfit(GetAnalyticOverviewResponseDataKpisNetSales netProfit) {
+  public GetBookResponseDataKpis netProfit(GetAnalyticOfferResponseDataKpisOffers netProfit) {
     
     this.netProfit = netProfit;
     return this;
@@ -97,17 +97,17 @@ public class GetBookResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getNetProfit() {
+  public GetAnalyticOfferResponseDataKpisOffers getNetProfit() {
     return netProfit;
   }
 
 
-  public void setNetProfit(GetAnalyticOverviewResponseDataKpisNetSales netProfit) {
+  public void setNetProfit(GetAnalyticOfferResponseDataKpisOffers netProfit) {
     this.netProfit = netProfit;
   }
 
 
-  public GetBookResponseDataKpis marginRate(GetAnalyticOverviewResponseDataKpisNetSales marginRate) {
+  public GetBookResponseDataKpis marginRate(GetAnalyticOfferResponseDataKpisOffers marginRate) {
     
     this.marginRate = marginRate;
     return this;
@@ -120,17 +120,17 @@ public class GetBookResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getMarginRate() {
+  public GetAnalyticOfferResponseDataKpisOffers getMarginRate() {
     return marginRate;
   }
 
 
-  public void setMarginRate(GetAnalyticOverviewResponseDataKpisNetSales marginRate) {
+  public void setMarginRate(GetAnalyticOfferResponseDataKpisOffers marginRate) {
     this.marginRate = marginRate;
   }
 
 
-  public GetBookResponseDataKpis grossSales(GetAnalyticOverviewResponseDataKpisNetSales grossSales) {
+  public GetBookResponseDataKpis grossSales(GetAnalyticOfferResponseDataKpisOffers grossSales) {
     
     this.grossSales = grossSales;
     return this;
@@ -143,17 +143,17 @@ public class GetBookResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getGrossSales() {
+  public GetAnalyticOfferResponseDataKpisOffers getGrossSales() {
     return grossSales;
   }
 
 
-  public void setGrossSales(GetAnalyticOverviewResponseDataKpisNetSales grossSales) {
+  public void setGrossSales(GetAnalyticOfferResponseDataKpisOffers grossSales) {
     this.grossSales = grossSales;
   }
 
 
-  public GetBookResponseDataKpis refunds(GetAnalyticOverviewResponseDataKpisNetSales refunds) {
+  public GetBookResponseDataKpis refunds(GetAnalyticOfferResponseDataKpisOffers refunds) {
     
     this.refunds = refunds;
     return this;
@@ -166,17 +166,17 @@ public class GetBookResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getRefunds() {
+  public GetAnalyticOfferResponseDataKpisOffers getRefunds() {
     return refunds;
   }
 
 
-  public void setRefunds(GetAnalyticOverviewResponseDataKpisNetSales refunds) {
+  public void setRefunds(GetAnalyticOfferResponseDataKpisOffers refunds) {
     this.refunds = refunds;
   }
 
 
-  public GetBookResponseDataKpis grossProfit(GetAnalyticOverviewResponseDataKpisNetSales grossProfit) {
+  public GetBookResponseDataKpis grossProfit(GetAnalyticOfferResponseDataKpisOffers grossProfit) {
     
     this.grossProfit = grossProfit;
     return this;
@@ -189,17 +189,17 @@ public class GetBookResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getGrossProfit() {
+  public GetAnalyticOfferResponseDataKpisOffers getGrossProfit() {
     return grossProfit;
   }
 
 
-  public void setGrossProfit(GetAnalyticOverviewResponseDataKpisNetSales grossProfit) {
+  public void setGrossProfit(GetAnalyticOfferResponseDataKpisOffers grossProfit) {
     this.grossProfit = grossProfit;
   }
 
 
-  public GetBookResponseDataKpis setAside(GetAnalyticOverviewResponseDataKpisNetSales setAside) {
+  public GetBookResponseDataKpis setAside(GetAnalyticOfferResponseDataKpisOffers setAside) {
     
     this.setAside = setAside;
     return this;
@@ -212,12 +212,12 @@ public class GetBookResponseDataKpis {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetAnalyticOverviewResponseDataKpisNetSales getSetAside() {
+  public GetAnalyticOfferResponseDataKpisOffers getSetAside() {
     return setAside;
   }
 
 
-  public void setSetAside(GetAnalyticOverviewResponseDataKpisNetSales setAside) {
+  public void setSetAside(GetAnalyticOfferResponseDataKpisOffers setAside) {
     this.setAside = setAside;
   }
 

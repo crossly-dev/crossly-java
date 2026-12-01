@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 <a name="createTcgCreatorGame"></a>
 # **createTcgCreatorGame**
-> CreateTcgCreatorGameResponse createTcgCreatorGame()
+> CreateTcgCreatorGameResponse createTcgCreatorGame(createTcgCreatorGameRequest).execute();
 
 Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
 
@@ -44,8 +44,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
+    CreateTcgCreatorGameRequest createTcgCreatorGameRequest = new CreateTcgCreatorGameRequest(); // CreateTcgCreatorGameRequest | 
     try {
-      CreateTcgCreatorGameResponse result = apiInstance.createTcgCreatorGame();
+      CreateTcgCreatorGameResponse result = apiInstance.createTcgCreatorGame(createTcgCreatorGameRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#createTcgCreatorGame");
@@ -59,7 +61,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -71,7 +76,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -87,7 +92,7 @@ This endpoint does not need any parameter.
 
 <a name="createTcgCreatorGameCheck"></a>
 # **createTcgCreatorGameCheck**
-> CreateTcgCreatorGameCheckResponse createTcgCreatorGameCheck()
+> CreateTcgCreatorGameCheckResponse createTcgCreatorGameCheck(createTcgCreatorGameRequest).execute();
 
 Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
 
@@ -111,8 +116,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
+    CreateTcgCreatorGameRequest createTcgCreatorGameRequest = new CreateTcgCreatorGameRequest(); // CreateTcgCreatorGameRequest | 
     try {
-      CreateTcgCreatorGameCheckResponse result = apiInstance.createTcgCreatorGameCheck();
+      CreateTcgCreatorGameCheckResponse result = apiInstance.createTcgCreatorGameCheck(createTcgCreatorGameRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#createTcgCreatorGameCheck");
@@ -126,7 +133,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -138,7 +148,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -154,7 +164,7 @@ This endpoint does not need any parameter.
 
 <a name="createTcgCreatorGamePackOpen"></a>
 # **createTcgCreatorGamePackOpen**
-> CreateTcgCreatorGamePackOpenResponse createTcgCreatorGamePackOpen(id, packId)
+> CreateTcgCreatorGamePackOpenResponse createTcgCreatorGamePackOpen(id, packId).execute();
 
 Open a booster you hold: the game&#39;s rules pick the pulls, the pack is used up, and one COSM copy per card joins your collection (logged with its seed).
 
@@ -181,7 +191,8 @@ public class Example {
     String id = "id_example"; // String | 
     String packId = "packId_example"; // String | 
     try {
-      CreateTcgCreatorGamePackOpenResponse result = apiInstance.createTcgCreatorGamePackOpen(id, packId);
+      CreateTcgCreatorGamePackOpenResponse result = apiInstance.createTcgCreatorGamePackOpen(id, packId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#createTcgCreatorGamePackOpen");
@@ -227,7 +238,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgCreatorGameStarter"></a>
 # **createTcgCreatorGameStarter**
-> CreateTcgStarterResponse createTcgCreatorGameStarter(id)
+> CreateTcgStarterResponse createTcgCreatorGameStarter(id).createTcgCreatorGameStarterRequest(createTcgCreatorGameStarterRequest).execute();
 
 Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable).
 
@@ -252,8 +263,11 @@ public class Example {
 
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateTcgCreatorGameStarterRequest createTcgCreatorGameStarterRequest = new CreateTcgCreatorGameStarterRequest(); // CreateTcgCreatorGameStarterRequest | 
     try {
-      CreateTcgStarterResponse result = apiInstance.createTcgCreatorGameStarter(id);
+      CreateTcgStarterResponse result = apiInstance.createTcgCreatorGameStarter(id)
+            .createTcgCreatorGameStarterRequest(createTcgCreatorGameStarterRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#createTcgCreatorGameStarter");
@@ -271,6 +285,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createTcgCreatorGameStarterRequest** | **CreateTcgCreatorGameStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -282,7 +297,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -298,7 +313,7 @@ Name | Type | Description  | Notes
 
 <a name="createTcgCreatorGameVersionWithdraw"></a>
 # **createTcgCreatorGameVersionWithdraw**
-> createTcgCreatorGameVersionWithdraw(id, v)
+> createTcgCreatorGameVersionWithdraw(id, v).execute();
 
 Withdraw one of your versions that is still waiting for review.
 
@@ -325,7 +340,8 @@ public class Example {
     String id = "id_example"; // String | 
     String v = "v_example"; // String | 
     try {
-      apiInstance.createTcgCreatorGameVersionWithdraw(id, v);
+      apiInstance.createTcgCreatorGameVersionWithdraw(id, v)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#createTcgCreatorGameVersionWithdraw");
       System.err.println("Status code: " + e.getCode());
@@ -370,7 +386,7 @@ null (empty response body)
 
 <a name="getTcgCreatorGame"></a>
 # **getTcgCreatorGame**
-> GetTcgCreatorGameResponse getTcgCreatorGame(id)
+> GetTcgCreatorGameResponse getTcgCreatorGame(id).execute();
 
 One live creator card game: its set, every card (rules text, rarity, art URL, game data) and its COSM prices.
 
@@ -396,7 +412,8 @@ public class Example {
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetTcgCreatorGameResponse result = apiInstance.getTcgCreatorGame(id);
+      GetTcgCreatorGameResponse result = apiInstance.getTcgCreatorGame(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#getTcgCreatorGame");
@@ -441,7 +458,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgCreatorGameCollection"></a>
 # **getTcgCreatorGameCollection**
-> GetTcgCreatorGameCollectionResponse getTcgCreatorGameCollection(id)
+> GetTcgCreatorGameCollectionResponse getTcgCreatorGameCollection(id).execute();
 
 Your playable copies of a creator game: card id -&gt; copies (free starter plus every COSM copy you hold).
 
@@ -467,7 +484,8 @@ public class Example {
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetTcgCreatorGameCollectionResponse result = apiInstance.getTcgCreatorGameCollection(id);
+      GetTcgCreatorGameCollectionResponse result = apiInstance.getTcgCreatorGameCollection(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#getTcgCreatorGameCollection");
@@ -512,7 +530,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgCreatorGamePopularity"></a>
 # **getTcgCreatorGamePopularity**
-> GetTcgCreatorGamePopularityResponse getTcgCreatorGamePopularity(id)
+> GetTcgCreatorGamePopularityResponse getTcgCreatorGamePopularity(id).execute();
 
 The set&#39;s progress toward going on chain: distinct collectors, packs opened and resales against the bar; when it passes, every holder may mint their cards as NFTs.
 
@@ -538,7 +556,8 @@ public class Example {
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetTcgCreatorGamePopularityResponse result = apiInstance.getTcgCreatorGamePopularity(id);
+      GetTcgCreatorGamePopularityResponse result = apiInstance.getTcgCreatorGamePopularity(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#getTcgCreatorGamePopularity");
@@ -583,7 +602,7 @@ Name | Type | Description  | Notes
 
 <a name="getTcgCreatorGameShelf"></a>
 # **getTcgCreatorGameShelf**
-> GetTcgCreatorGameShelfResponse getTcgCreatorGameShelf(id)
+> GetTcgCreatorGameShelfResponse getTcgCreatorGameShelf(id).execute();
 
 The game&#39;s COSM shelf: the booster and every single, each with its COSM design id (buy via /api/v1/cosm/cosmetics/:id/buy), price, edition cap and copies issued.
 
@@ -609,7 +628,8 @@ public class Example {
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetTcgCreatorGameShelfResponse result = apiInstance.getTcgCreatorGameShelf(id);
+      GetTcgCreatorGameShelfResponse result = apiInstance.getTcgCreatorGameShelf(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#getTcgCreatorGameShelf");
@@ -654,7 +674,7 @@ Name | Type | Description  | Notes
 
 <a name="listTcgCreatorGamePacks"></a>
 # **listTcgCreatorGamePacks**
-> ListTcgCreatorGamePacksResponse listTcgCreatorGamePacks(id)
+> ListTcgCreatorGamePacksResponse listTcgCreatorGamePacks(id).execute();
 
 Your unopened boosters of a creator game.
 
@@ -680,7 +700,8 @@ public class Example {
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListTcgCreatorGamePacksResponse result = apiInstance.listTcgCreatorGamePacks(id);
+      ListTcgCreatorGamePacksResponse result = apiInstance.listTcgCreatorGamePacks(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#listTcgCreatorGamePacks");
@@ -725,7 +746,7 @@ Name | Type | Description  | Notes
 
 <a name="listTcgCreatorGames"></a>
 # **listTcgCreatorGames**
-> ListTcgCreatorGamesResponse listTcgCreatorGames()
+> ListTcgCreatorGamesResponse listTcgCreatorGames().execute();
 
 Live creator card games: name, set, description, typical match length, frame colours, thumbnail.
 
@@ -750,7 +771,8 @@ public class Example {
 
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     try {
-      ListTcgCreatorGamesResponse result = apiInstance.listTcgCreatorGames();
+      ListTcgCreatorGamesResponse result = apiInstance.listTcgCreatorGames()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#listTcgCreatorGames");
@@ -792,7 +814,7 @@ This endpoint does not need any parameter.
 
 <a name="listTcgCreatorMine"></a>
 # **listTcgCreatorMine**
-> ListTcgCreatorMineResponse listTcgCreatorMine()
+> ListTcgCreatorMineResponse listTcgCreatorMine().execute();
 
 Your creator card games and every version with its review state and note.
 
@@ -817,7 +839,8 @@ public class Example {
 
     TcgCreatorsApi apiInstance = new TcgCreatorsApi(defaultClient);
     try {
-      ListTcgCreatorMineResponse result = apiInstance.listTcgCreatorMine();
+      ListTcgCreatorMineResponse result = apiInstance.listTcgCreatorMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TcgCreatorsApi#listTcgCreatorMine");

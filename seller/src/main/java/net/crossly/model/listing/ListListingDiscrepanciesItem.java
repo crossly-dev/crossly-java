@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListListingDiscrepanciesItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListListingDiscrepanciesItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -60,10 +60,6 @@ public class ListListingDiscrepanciesItem {
   @SerializedName(SERIALIZED_NAME_MARKETPLACE_ID)
   private String marketplaceId;
 
-  public static final String SERIALIZED_NAME_LAST_ERROR = "lastError";
-  @SerializedName(SERIALIZED_NAME_LAST_ERROR)
-  private String lastError;
-
   public static final String SERIALIZED_NAME_SOURCE = "source";
   @SerializedName(SERIALIZED_NAME_SOURCE)
   private String source;
@@ -71,6 +67,10 @@ public class ListListingDiscrepanciesItem {
   public static final String SERIALIZED_NAME_LISTING_ID = "listingId";
   @SerializedName(SERIALIZED_NAME_LISTING_ID)
   private String listingId;
+
+  public static final String SERIALIZED_NAME_LAST_ERROR = "lastError";
+  @SerializedName(SERIALIZED_NAME_LAST_ERROR)
+  private String lastError;
 
   public static final String SERIALIZED_NAME_FIELD = "field";
   @SerializedName(SERIALIZED_NAME_FIELD)
@@ -264,29 +264,6 @@ public class ListListingDiscrepanciesItem {
   }
 
 
-  public ListListingDiscrepanciesItem lastError(String lastError) {
-    
-    this.lastError = lastError;
-    return this;
-  }
-
-   /**
-   * Get lastError
-   * @return lastError
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getLastError() {
-    return lastError;
-  }
-
-
-  public void setLastError(String lastError) {
-    this.lastError = lastError;
-  }
-
-
   public ListListingDiscrepanciesItem source(String source) {
     
     this.source = source;
@@ -330,6 +307,29 @@ public class ListListingDiscrepanciesItem {
 
   public void setListingId(String listingId) {
     this.listingId = listingId;
+  }
+
+
+  public ListListingDiscrepanciesItem lastError(String lastError) {
+    
+    this.lastError = lastError;
+    return this;
+  }
+
+   /**
+   * Get lastError
+   * @return lastError
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getLastError() {
+    return lastError;
+  }
+
+
+  public void setLastError(String lastError) {
+    this.lastError = lastError;
   }
 
 
@@ -510,9 +510,9 @@ public class ListListingDiscrepanciesItem {
         Objects.equals(this.platform, listListingDiscrepanciesItem.platform) &&
         Objects.equals(this.accountSlot, listListingDiscrepanciesItem.accountSlot) &&
         Objects.equals(this.marketplaceId, listListingDiscrepanciesItem.marketplaceId) &&
-        Objects.equals(this.lastError, listListingDiscrepanciesItem.lastError) &&
         Objects.equals(this.source, listListingDiscrepanciesItem.source) &&
         Objects.equals(this.listingId, listListingDiscrepanciesItem.listingId) &&
+        Objects.equals(this.lastError, listListingDiscrepanciesItem.lastError) &&
         Objects.equals(this.field, listListingDiscrepanciesItem.field) &&
         Objects.equals(this.ourValue, listListingDiscrepanciesItem.ourValue) &&
         Objects.equals(this.remoteValue, listListingDiscrepanciesItem.remoteValue) &&
@@ -528,7 +528,7 @@ public class ListListingDiscrepanciesItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, userId, platform, accountSlot, marketplaceId, lastError, source, listingId, field, ourValue, remoteValue, firstDetectedAt, lastDetectedAt, dismissedAt, dismissedRemoteValue);
+    return Objects.hash(id, createdAt, updatedAt, userId, platform, accountSlot, marketplaceId, source, listingId, lastError, field, ourValue, remoteValue, firstDetectedAt, lastDetectedAt, dismissedAt, dismissedRemoteValue);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -549,9 +549,9 @@ public class ListListingDiscrepanciesItem {
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    accountSlot: ").append(toIndentedString(accountSlot)).append("\n");
     sb.append("    marketplaceId: ").append(toIndentedString(marketplaceId)).append("\n");
-    sb.append("    lastError: ").append(toIndentedString(lastError)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
+    sb.append("    lastError: ").append(toIndentedString(lastError)).append("\n");
     sb.append("    field: ").append(toIndentedString(field)).append("\n");
     sb.append("    ourValue: ").append(toIndentedString(ourValue)).append("\n");
     sb.append("    remoteValue: ").append(toIndentedString(remoteValue)).append("\n");

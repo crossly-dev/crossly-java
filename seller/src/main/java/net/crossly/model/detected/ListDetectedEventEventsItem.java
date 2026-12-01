@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,7 +36,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListDetectedEventEventsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListDetectedEventEventsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -48,6 +48,8 @@ public class ListDetectedEventEventsItem {
   @JsonAdapter(StatusEnum.Adapter.class)
   public enum StatusEnum {
     CONFIRMED("confirmed"),
+    
+    DISMISSED("dismissed"),
     
     FAILED("failed"),
     
@@ -142,6 +144,22 @@ public class ListDetectedEventEventsItem {
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
   private String title;
+
+  public static final String SERIALIZED_NAME_LEGACY = "legacy";
+  @SerializedName(SERIALIZED_NAME_LEGACY)
+  private Boolean legacy;
+
+  public static final String SERIALIZED_NAME_DISMISSED_AT = "dismissedAt";
+  @SerializedName(SERIALIZED_NAME_DISMISSED_AT)
+  private String dismissedAt;
+
+  public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
+  @SerializedName(SERIALIZED_NAME_ORDER_ID)
+  private String orderId;
+
+  public static final String SERIALIZED_NAME_LISTING_ID = "listingId";
+  @SerializedName(SERIALIZED_NAME_LISTING_ID)
+  private String listingId;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -454,6 +472,98 @@ public class ListDetectedEventEventsItem {
   }
 
 
+  public ListDetectedEventEventsItem legacy(Boolean legacy) {
+    
+    this.legacy = legacy;
+    return this;
+  }
+
+   /**
+   * A legacy event_policy_decisions row shown in History (read-only, no actions).
+   * @return legacy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "A legacy event_policy_decisions row shown in History (read-only, no actions).")
+
+  public Boolean getLegacy() {
+    return legacy;
+  }
+
+
+  public void setLegacy(Boolean legacy) {
+    this.legacy = legacy;
+  }
+
+
+  public ListDetectedEventEventsItem dismissedAt(String dismissedAt) {
+    
+    this.dismissedAt = dismissedAt;
+    return this;
+  }
+
+   /**
+   * Dismiss on an ask (status dismissed).
+   * @return dismissedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Dismiss on an ask (status dismissed).")
+
+  public String getDismissedAt() {
+    return dismissedAt;
+  }
+
+
+  public void setDismissedAt(String dismissedAt) {
+    this.dismissedAt = dismissedAt;
+  }
+
+
+  public ListDetectedEventEventsItem orderId(String orderId) {
+    
+    this.orderId = orderId;
+    return this;
+  }
+
+   /**
+   * orders.id the event is about (1460).
+   * @return orderId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "orders.id the event is about (1460).")
+
+  public String getOrderId() {
+    return orderId;
+  }
+
+
+  public void setOrderId(String orderId) {
+    this.orderId = orderId;
+  }
+
+
+  public ListDetectedEventEventsItem listingId(String listingId) {
+    
+    this.listingId = listingId;
+    return this;
+  }
+
+   /**
+   * listings.id (the master listing, not the platform row) the event is about: the event page links to it.
+   * @return listingId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "listings.id (the master listing, not the platform row) the event is about: the event page links to it.")
+
+  public String getListingId() {
+    return listingId;
+  }
+
+
+  public void setListingId(String listingId) {
+    this.listingId = listingId;
+  }
+
+
   public ListDetectedEventEventsItem createdAt(String createdAt) {
     
     this.createdAt = createdAt;
@@ -498,6 +608,10 @@ public class ListDetectedEventEventsItem {
         Objects.equals(this.canUndo, listDetectedEventEventsItem.canUndo) &&
         Objects.equals(this.candidateTitles, listDetectedEventEventsItem.candidateTitles) &&
         Objects.equals(this.title, listDetectedEventEventsItem.title) &&
+        Objects.equals(this.legacy, listDetectedEventEventsItem.legacy) &&
+        Objects.equals(this.dismissedAt, listDetectedEventEventsItem.dismissedAt) &&
+        Objects.equals(this.orderId, listDetectedEventEventsItem.orderId) &&
+        Objects.equals(this.listingId, listDetectedEventEventsItem.listingId) &&
         Objects.equals(this.createdAt, listDetectedEventEventsItem.createdAt);
   }
 
@@ -507,7 +621,7 @@ public class ListDetectedEventEventsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, ruleId, ruleName, reports, guards, plan, actions, canConfirm, canUndo, candidateTitles, title, createdAt);
+    return Objects.hash(id, status, ruleId, ruleName, reports, guards, plan, actions, canConfirm, canUndo, candidateTitles, title, legacy, dismissedAt, orderId, listingId, createdAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -533,6 +647,10 @@ public class ListDetectedEventEventsItem {
     sb.append("    canUndo: ").append(toIndentedString(canUndo)).append("\n");
     sb.append("    candidateTitles: ").append(toIndentedString(candidateTitles)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    legacy: ").append(toIndentedString(legacy)).append("\n");
+    sb.append("    dismissedAt: ").append(toIndentedString(dismissedAt)).append("\n");
+    sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
+    sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("}");
     return sb.toString();

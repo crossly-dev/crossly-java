@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,14 +30,14 @@ import net.crossly.model.world.GetWorldPropertyRentalResponseDataPayments;
 import net.crossly.model.world.GetWorldPropertyRentalResponseDataPhoto;
 import net.crossly.model.world.GetWorldPropertyRentalResponseDataRender;
 import net.crossly.model.world.GetWorldPropertyRentalResponseDataTerms;
-import net.crossly.model.common.IdName2;
-import net.crossly.model.common.NameObject2;
+import net.crossly.model.common.IdName;
+import net.crossly.model.common.NameObject3;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetWorldPropertyRentalResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorldPropertyRentalResponseData {
   public static final String SERIALIZED_NAME_PAYMENTS = "payments";
   @SerializedName(SERIALIZED_NAME_PAYMENTS)
@@ -65,7 +65,7 @@ public class GetWorldPropertyRentalResponseData {
 
   public static final String SERIALIZED_NAME_STANDING = "standing";
   @SerializedName(SERIALIZED_NAME_STANDING)
-  private NameObject2 standing;
+  private NameObject3 standing;
 
   public static final String SERIALIZED_NAME_LEASE_ID = "leaseId";
   @SerializedName(SERIALIZED_NAME_LEASE_ID)
@@ -233,7 +233,7 @@ public class GetWorldPropertyRentalResponseData {
 
   public static final String SERIALIZED_NAME_SHOWROOM = "showroom";
   @SerializedName(SERIALIZED_NAME_SHOWROOM)
-  private IdName2 showroom;
+  private IdName showroom;
 
   public GetWorldPropertyRentalResponseData() { 
   }
@@ -381,7 +381,7 @@ public class GetWorldPropertyRentalResponseData {
   }
 
 
-  public GetWorldPropertyRentalResponseData standing(NameObject2 standing) {
+  public GetWorldPropertyRentalResponseData standing(NameObject3 standing) {
     
     this.standing = standing;
     return this;
@@ -394,12 +394,12 @@ public class GetWorldPropertyRentalResponseData {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public NameObject2 getStanding() {
+  public NameObject3 getStanding() {
     return standing;
   }
 
 
-  public void setStanding(NameObject2 standing) {
+  public void setStanding(NameObject3 standing) {
     this.standing = standing;
   }
 
@@ -795,7 +795,7 @@ public class GetWorldPropertyRentalResponseData {
   }
 
 
-  public GetWorldPropertyRentalResponseData showroom(IdName2 showroom) {
+  public GetWorldPropertyRentalResponseData showroom(IdName showroom) {
     
     this.showroom = showroom;
     return this;
@@ -808,12 +808,12 @@ public class GetWorldPropertyRentalResponseData {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public IdName2 getShowroom() {
+  public IdName getShowroom() {
     return showroom;
   }
 
 
-  public void setShowroom(IdName2 showroom) {
+  public void setShowroom(IdName showroom) {
     this.showroom = showroom;
   }
 

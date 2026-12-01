@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,15 +27,23 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.cosm.CreateCosmAttestationAnchorRequest;
 import net.crossly.model.cosm.CreateCosmAttestationAnchorResponse;
+import net.crossly.model.cosm.CreateCosmAuctionRequest;
 import net.crossly.model.cosm.CreateCosmAuctionResponse;
+import net.crossly.model.cosm.CreateCosmCosmeticBuyCbxRequest;
 import net.crossly.model.cosm.CreateCosmCosmeticBuyCbxResponse;
 import net.crossly.model.cosm.CreateCosmCosmeticBuyResponse;
 import net.crossly.model.cosm.CreateCosmCosmeticClaimResponse;
 import net.crossly.model.cosm.CreateCosmFusionResponse;
+import net.crossly.model.cosm.CreateCosmHandleRequest;
 import net.crossly.model.cosm.CreateCosmHandleResponse;
+import net.crossly.model.cosm.CreateCosmWithdrawalRequest;
 import net.crossly.model.cosm.CreateCosmWithdrawalResponse;
+import net.crossly.model.cosm.DeleteCosmHandleRequest;
 import net.crossly.model.cosm.DeleteCosmHandleResponse;
+import net.crossly.model.cosm.DeleteCosmPegRequest;
 import net.crossly.model.cosm.DeleteCosmPegResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.cosm.GetCosmAttestationProofResponse;
@@ -55,7 +63,10 @@ import net.crossly.model.cosm.ListCosmSupplyEpochsResponse;
 import net.crossly.model.cosm.ListCosmSupplyScheduleResponse;
 import net.crossly.model.cosm.ListCosmUnlocksResponse;
 import net.crossly.model.cosm.ListCosmWithdrawalsResponse;
+import net.crossly.model.common.SubjectIdRequest;
+import net.crossly.model.cosm.UpdateCosmCosmeticUnlockRequest;
 import net.crossly.model.cosm.UpdateCosmCosmeticUnlockResponse;
+import net.crossly.model.cosm.UpdateCosmPegRequest;
 import net.crossly.model.cosm.UpdateCosmPegResponse;
 
 import java.lang.reflect.Type;
@@ -101,25 +112,7 @@ public class CosmApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createCosmAttestationAnchor
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmAttestationAnchorCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmAttestationAnchorCall(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -134,7 +127,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCosmAttestationAnchorRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/attestations/{id}/anchor"
@@ -155,7 +148,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -167,97 +160,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmAttestationAnchorValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmAttestationAnchorValidateBeforeCall(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createCosmAttestationAnchor(Async)");
         }
         
+        // verify the required parameter 'createCosmAttestationAnchorRequest' is set
+        if (createCosmAttestationAnchorRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmAttestationAnchorRequest' when calling createCosmAttestationAnchor(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCosmAttestationAnchorCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmAttestationAnchorCall(id, createCosmAttestationAnchorRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Record a signature for a commitment anchored BY HAND.
-     * An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, &#x60;attestationMemo()&#x60; emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
-     * @param id  (required)
-     * @return CreateCosmAttestationAnchorResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmAttestationAnchorResponse createCosmAttestationAnchor(String id) throws ApiException {
-        ApiResponse<CreateCosmAttestationAnchorResponse> localVarResp = createCosmAttestationAnchorWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Record a signature for a commitment anchored BY HAND.
-     * An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, &#x60;attestationMemo()&#x60; emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCosmAttestationAnchorResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmAttestationAnchorResponse> createCosmAttestationAnchorWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createCosmAttestationAnchorValidateBeforeCall(id, null);
+    private ApiResponse<CreateCosmAttestationAnchorResponse> createCosmAttestationAnchorWithHttpInfo(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmAttestationAnchorValidateBeforeCall(id, createCosmAttestationAnchorRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmAttestationAnchorResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Record a signature for a commitment anchored BY HAND. (asynchronously)
-     * An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, &#x60;attestationMemo()&#x60; emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmAttestationAnchorAsync(String id, final ApiCallback<CreateCosmAttestationAnchorResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmAttestationAnchorAsync(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest, final ApiCallback<CreateCosmAttestationAnchorResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmAttestationAnchorValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmAttestationAnchorValidateBeforeCall(id, createCosmAttestationAnchorRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmAttestationAnchorResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmAttestationAnchorRequest {
+        private final String id;
+        private final CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest;
+
+        private APIcreateCosmAttestationAnchorRequest(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest) {
+            this.id = id;
+            this.createCosmAttestationAnchorRequest = createCosmAttestationAnchorRequest;
+        }
+
+        /**
+         * Build call for createCosmAttestationAnchor
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmAttestationAnchorCall(id, createCosmAttestationAnchorRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmAttestationAnchor request
+         * @return CreateCosmAttestationAnchorResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmAttestationAnchorResponse execute() throws ApiException {
+            ApiResponse<CreateCosmAttestationAnchorResponse> localVarResp = createCosmAttestationAnchorWithHttpInfo(id, createCosmAttestationAnchorRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmAttestationAnchor request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmAttestationAnchorResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmAttestationAnchorResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmAttestationAnchorWithHttpInfo(id, createCosmAttestationAnchorRequest);
+        }
+
+        /**
+         * Execute createCosmAttestationAnchor request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmAttestationAnchorResponse> _callback) throws ApiException {
+            return createCosmAttestationAnchorAsync(id, createCosmAttestationAnchorRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmAuction
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Record a signature for a commitment anchored BY HAND.
+     * An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, &#x60;attestationMemo()&#x60; emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
+     * @param id  (required)
+     * @param createCosmAttestationAnchorRequest  (required)
+     * @return APIcreateCosmAttestationAnchorRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -270,7 +304,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmAuctionCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmAttestationAnchorRequest createCosmAttestationAnchor(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest) {
+        return new APIcreateCosmAttestationAnchorRequest(id, createCosmAttestationAnchorRequest);
+    }
+    private okhttp3.Call createCosmAuctionCall(CreateCosmAuctionRequest createCosmAuctionRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -285,7 +322,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCosmAuctionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/auction";
@@ -305,7 +342,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -317,90 +354,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmAuctionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmAuctionValidateBeforeCall(CreateCosmAuctionRequest createCosmAuctionRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCosmAuctionRequest' is set
+        if (createCosmAuctionRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmAuctionRequest' when calling createCosmAuction(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCosmAuctionCall(_callback);
+        okhttp3.Call localVarCall = createCosmAuctionCall(createCosmAuctionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * List an owned cosmetic for COSM.
-     * Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. &#x60;askBaseUnits&#x60; is a STRING of base units and must exceed 1.
-     * @return CreateCosmAuctionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmAuctionResponse createCosmAuction() throws ApiException {
-        ApiResponse<CreateCosmAuctionResponse> localVarResp = createCosmAuctionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List an owned cosmetic for COSM.
-     * Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. &#x60;askBaseUnits&#x60; is a STRING of base units and must exceed 1.
-     * @return ApiResponse&lt;CreateCosmAuctionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmAuctionResponse> createCosmAuctionWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCosmAuctionValidateBeforeCall(null);
+    private ApiResponse<CreateCosmAuctionResponse> createCosmAuctionWithHttpInfo(CreateCosmAuctionRequest createCosmAuctionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmAuctionValidateBeforeCall(createCosmAuctionRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmAuctionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List an owned cosmetic for COSM. (asynchronously)
-     * Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. &#x60;askBaseUnits&#x60; is a STRING of base units and must exceed 1.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmAuctionAsync(final ApiCallback<CreateCosmAuctionResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmAuctionAsync(CreateCosmAuctionRequest createCosmAuctionRequest, final ApiCallback<CreateCosmAuctionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmAuctionValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCosmAuctionValidateBeforeCall(createCosmAuctionRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmAuctionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmAuctionRequest {
+        private final CreateCosmAuctionRequest createCosmAuctionRequest;
+
+        private APIcreateCosmAuctionRequest(CreateCosmAuctionRequest createCosmAuctionRequest) {
+            this.createCosmAuctionRequest = createCosmAuctionRequest;
+        }
+
+        /**
+         * Build call for createCosmAuction
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmAuctionCall(createCosmAuctionRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmAuction request
+         * @return CreateCosmAuctionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmAuctionResponse execute() throws ApiException {
+            ApiResponse<CreateCosmAuctionResponse> localVarResp = createCosmAuctionWithHttpInfo(createCosmAuctionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmAuction request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmAuctionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmAuctionResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmAuctionWithHttpInfo(createCosmAuctionRequest);
+        }
+
+        /**
+         * Execute createCosmAuction request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmAuctionResponse> _callback) throws ApiException {
+            return createCosmAuctionAsync(createCosmAuctionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmAuctionBuy
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List an owned cosmetic for COSM.
+     * Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. &#x60;askBaseUnits&#x60; is a STRING of base units and must exceed 1.
+     * @param createCosmAuctionRequest  (required)
+     * @return APIcreateCosmAuctionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -413,7 +490,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmAuctionBuyCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmAuctionRequest createCosmAuction(CreateCosmAuctionRequest createCosmAuctionRequest) {
+        return new APIcreateCosmAuctionRequest(createCosmAuctionRequest);
+    }
+    private okhttp3.Call createCosmAuctionBuyCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -428,7 +508,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = subjectIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/auction/{id}/buy"
@@ -449,7 +529,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -461,98 +541,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmAuctionBuyValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmAuctionBuyValidateBeforeCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createCosmAuctionBuy(Async)");
         }
         
+        // verify the required parameter 'subjectIdRequest' is set
+        if (subjectIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'subjectIdRequest' when calling createCosmAuctionBuy(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCosmAuctionBuyCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmAuctionBuyCall(id, subjectIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Buy an open listing.
-     * Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of &#x60;open&#x60; BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
-     * @param id  (required)
-     * @return CreateCosmFusionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmFusionResponse createCosmAuctionBuy(String id) throws ApiException {
-        ApiResponse<CreateCosmFusionResponse> localVarResp = createCosmAuctionBuyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Buy an open listing.
-     * Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of &#x60;open&#x60; BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCosmFusionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmFusionResponse> createCosmAuctionBuyWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createCosmAuctionBuyValidateBeforeCall(id, null);
+    private ApiResponse<CreateCosmFusionResponse> createCosmAuctionBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmAuctionBuyValidateBeforeCall(id, subjectIdRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmFusionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Buy an open listing. (asynchronously)
-     * Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of &#x60;open&#x60; BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmAuctionBuyAsync(String id, final ApiCallback<CreateCosmFusionResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmAuctionBuyAsync(String id, SubjectIdRequest subjectIdRequest, final ApiCallback<CreateCosmFusionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmAuctionBuyValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmAuctionBuyValidateBeforeCall(id, subjectIdRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmFusionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmAuctionBuyRequest {
+        private final String id;
+        private final SubjectIdRequest subjectIdRequest;
+
+        private APIcreateCosmAuctionBuyRequest(String id, SubjectIdRequest subjectIdRequest) {
+            this.id = id;
+            this.subjectIdRequest = subjectIdRequest;
+        }
+
+        /**
+         * Build call for createCosmAuctionBuy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmAuctionBuyCall(id, subjectIdRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmAuctionBuy request
+         * @return CreateCosmFusionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmFusionResponse execute() throws ApiException {
+            ApiResponse<CreateCosmFusionResponse> localVarResp = createCosmAuctionBuyWithHttpInfo(id, subjectIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmAuctionBuy request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmFusionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmFusionResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmAuctionBuyWithHttpInfo(id, subjectIdRequest);
+        }
+
+        /**
+         * Execute createCosmAuctionBuy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmFusionResponse> _callback) throws ApiException {
+            return createCosmAuctionBuyAsync(id, subjectIdRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmCosmeticBuy
+     * Buy an open listing.
+     * Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of &#x60;open&#x60; BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param subjectIdRequest  (required)
+     * @return APIcreateCosmAuctionBuyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -565,7 +685,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmCosmeticBuyCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmAuctionBuyRequest createCosmAuctionBuy(String id, SubjectIdRequest subjectIdRequest) {
+        return new APIcreateCosmAuctionBuyRequest(id, subjectIdRequest);
+    }
+    private okhttp3.Call createCosmCosmeticBuyCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -580,7 +703,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = subjectIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/cosmetics/{id}/buy"
@@ -601,7 +724,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -613,98 +736,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmCosmeticBuyValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmCosmeticBuyValidateBeforeCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createCosmCosmeticBuy(Async)");
         }
         
+        // verify the required parameter 'subjectIdRequest' is set
+        if (subjectIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'subjectIdRequest' when calling createCosmCosmeticBuy(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCosmCosmeticBuyCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmCosmeticBuyCall(id, subjectIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Buy an earned-tier cosmetic. The COSM is DESTROYED.
-     * Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
-     * @param id  (required)
-     * @return CreateCosmCosmeticBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmCosmeticBuyResponse createCosmCosmeticBuy(String id) throws ApiException {
-        ApiResponse<CreateCosmCosmeticBuyResponse> localVarResp = createCosmCosmeticBuyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Buy an earned-tier cosmetic. The COSM is DESTROYED.
-     * Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCosmCosmeticBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmCosmeticBuyResponse> createCosmCosmeticBuyWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createCosmCosmeticBuyValidateBeforeCall(id, null);
+    private ApiResponse<CreateCosmCosmeticBuyResponse> createCosmCosmeticBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmCosmeticBuyValidateBeforeCall(id, subjectIdRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmCosmeticBuyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Buy an earned-tier cosmetic. The COSM is DESTROYED. (asynchronously)
-     * Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmCosmeticBuyAsync(String id, final ApiCallback<CreateCosmCosmeticBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmCosmeticBuyAsync(String id, SubjectIdRequest subjectIdRequest, final ApiCallback<CreateCosmCosmeticBuyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmCosmeticBuyValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmCosmeticBuyValidateBeforeCall(id, subjectIdRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmCosmeticBuyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmCosmeticBuyRequest {
+        private final String id;
+        private final SubjectIdRequest subjectIdRequest;
+
+        private APIcreateCosmCosmeticBuyRequest(String id, SubjectIdRequest subjectIdRequest) {
+            this.id = id;
+            this.subjectIdRequest = subjectIdRequest;
+        }
+
+        /**
+         * Build call for createCosmCosmeticBuy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmCosmeticBuyCall(id, subjectIdRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmCosmeticBuy request
+         * @return CreateCosmCosmeticBuyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmCosmeticBuyResponse execute() throws ApiException {
+            ApiResponse<CreateCosmCosmeticBuyResponse> localVarResp = createCosmCosmeticBuyWithHttpInfo(id, subjectIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmCosmeticBuy request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmCosmeticBuyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmCosmeticBuyResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmCosmeticBuyWithHttpInfo(id, subjectIdRequest);
+        }
+
+        /**
+         * Execute createCosmCosmeticBuy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmCosmeticBuyResponse> _callback) throws ApiException {
+            return createCosmCosmeticBuyAsync(id, subjectIdRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmCosmeticBuyCbx
+     * Buy an earned-tier cosmetic. The COSM is DESTROYED.
+     * Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param subjectIdRequest  (required)
+     * @return APIcreateCosmCosmeticBuyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -717,7 +880,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmCosmeticBuyCbxCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmCosmeticBuyRequest createCosmCosmeticBuy(String id, SubjectIdRequest subjectIdRequest) {
+        return new APIcreateCosmCosmeticBuyRequest(id, subjectIdRequest);
+    }
+    private okhttp3.Call createCosmCosmeticBuyCbxCall(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -732,7 +898,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCosmCosmeticBuyCbxRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/cosmetics/{id}/buy-cbx"
@@ -753,7 +919,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -765,98 +931,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmCosmeticBuyCbxValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmCosmeticBuyCbxValidateBeforeCall(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createCosmCosmeticBuyCbx(Async)");
         }
         
+        // verify the required parameter 'createCosmCosmeticBuyCbxRequest' is set
+        if (createCosmCosmeticBuyCbxRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmCosmeticBuyCbxRequest' when calling createCosmCosmeticBuyCbx(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCosmCosmeticBuyCbxCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmCosmeticBuyCbxCall(id, createCosmCosmeticBuyCbxRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Buy a dollar-priced cosmetic, paying in CBX.
-     * The SKU&#39;s &#x60;priceCents&#x60; is paid from the subject&#39;s EARNED CBX at spot. &#x60;requestKey&#x60; (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
-     * @param id  (required)
-     * @return CreateCosmCosmeticBuyCbxResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmCosmeticBuyCbxResponse createCosmCosmeticBuyCbx(String id) throws ApiException {
-        ApiResponse<CreateCosmCosmeticBuyCbxResponse> localVarResp = createCosmCosmeticBuyCbxWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Buy a dollar-priced cosmetic, paying in CBX.
-     * The SKU&#39;s &#x60;priceCents&#x60; is paid from the subject&#39;s EARNED CBX at spot. &#x60;requestKey&#x60; (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCosmCosmeticBuyCbxResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmCosmeticBuyCbxResponse> createCosmCosmeticBuyCbxWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createCosmCosmeticBuyCbxValidateBeforeCall(id, null);
+    private ApiResponse<CreateCosmCosmeticBuyCbxResponse> createCosmCosmeticBuyCbxWithHttpInfo(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmCosmeticBuyCbxValidateBeforeCall(id, createCosmCosmeticBuyCbxRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmCosmeticBuyCbxResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Buy a dollar-priced cosmetic, paying in CBX. (asynchronously)
-     * The SKU&#39;s &#x60;priceCents&#x60; is paid from the subject&#39;s EARNED CBX at spot. &#x60;requestKey&#x60; (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmCosmeticBuyCbxAsync(String id, final ApiCallback<CreateCosmCosmeticBuyCbxResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmCosmeticBuyCbxAsync(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest, final ApiCallback<CreateCosmCosmeticBuyCbxResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmCosmeticBuyCbxValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmCosmeticBuyCbxValidateBeforeCall(id, createCosmCosmeticBuyCbxRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmCosmeticBuyCbxResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmCosmeticBuyCbxRequest {
+        private final String id;
+        private final CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest;
+
+        private APIcreateCosmCosmeticBuyCbxRequest(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest) {
+            this.id = id;
+            this.createCosmCosmeticBuyCbxRequest = createCosmCosmeticBuyCbxRequest;
+        }
+
+        /**
+         * Build call for createCosmCosmeticBuyCbx
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmCosmeticBuyCbxCall(id, createCosmCosmeticBuyCbxRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmCosmeticBuyCbx request
+         * @return CreateCosmCosmeticBuyCbxResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmCosmeticBuyCbxResponse execute() throws ApiException {
+            ApiResponse<CreateCosmCosmeticBuyCbxResponse> localVarResp = createCosmCosmeticBuyCbxWithHttpInfo(id, createCosmCosmeticBuyCbxRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmCosmeticBuyCbx request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmCosmeticBuyCbxResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmCosmeticBuyCbxResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmCosmeticBuyCbxWithHttpInfo(id, createCosmCosmeticBuyCbxRequest);
+        }
+
+        /**
+         * Execute createCosmCosmeticBuyCbx request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmCosmeticBuyCbxResponse> _callback) throws ApiException {
+            return createCosmCosmeticBuyCbxAsync(id, createCosmCosmeticBuyCbxRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmCosmeticClaim
+     * Buy a dollar-priced cosmetic, paying in CBX.
+     * The SKU&#39;s &#x60;priceCents&#x60; is paid from the subject&#39;s EARNED CBX at spot. &#x60;requestKey&#x60; (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createCosmCosmeticBuyCbxRequest  (required)
+     * @return APIcreateCosmCosmeticBuyCbxRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -869,7 +1075,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmCosmeticClaimCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbx(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest) {
+        return new APIcreateCosmCosmeticBuyCbxRequest(id, createCosmCosmeticBuyCbxRequest);
+    }
+    private okhttp3.Call createCosmCosmeticClaimCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -884,7 +1093,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = subjectIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/cosmetics/{id}/claim"
@@ -905,7 +1114,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -917,98 +1126,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmCosmeticClaimValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmCosmeticClaimValidateBeforeCall(String id, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createCosmCosmeticClaim(Async)");
         }
         
+        // verify the required parameter 'subjectIdRequest' is set
+        if (subjectIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'subjectIdRequest' when calling createCosmCosmeticClaim(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCosmCosmeticClaimCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmCosmeticClaimCall(id, subjectIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Claim a stake-exclusive cosmetic once tenure qualifies.
-     * Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns &#x60;granted: false&#x60; with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
-     * @param id  (required)
-     * @return CreateCosmCosmeticClaimResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmCosmeticClaimResponse createCosmCosmeticClaim(String id) throws ApiException {
-        ApiResponse<CreateCosmCosmeticClaimResponse> localVarResp = createCosmCosmeticClaimWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Claim a stake-exclusive cosmetic once tenure qualifies.
-     * Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns &#x60;granted: false&#x60; with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCosmCosmeticClaimResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmCosmeticClaimResponse> createCosmCosmeticClaimWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createCosmCosmeticClaimValidateBeforeCall(id, null);
+    private ApiResponse<CreateCosmCosmeticClaimResponse> createCosmCosmeticClaimWithHttpInfo(String id, SubjectIdRequest subjectIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmCosmeticClaimValidateBeforeCall(id, subjectIdRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmCosmeticClaimResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Claim a stake-exclusive cosmetic once tenure qualifies. (asynchronously)
-     * Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns &#x60;granted: false&#x60; with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmCosmeticClaimAsync(String id, final ApiCallback<CreateCosmCosmeticClaimResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmCosmeticClaimAsync(String id, SubjectIdRequest subjectIdRequest, final ApiCallback<CreateCosmCosmeticClaimResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmCosmeticClaimValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createCosmCosmeticClaimValidateBeforeCall(id, subjectIdRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmCosmeticClaimResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmCosmeticClaimRequest {
+        private final String id;
+        private final SubjectIdRequest subjectIdRequest;
+
+        private APIcreateCosmCosmeticClaimRequest(String id, SubjectIdRequest subjectIdRequest) {
+            this.id = id;
+            this.subjectIdRequest = subjectIdRequest;
+        }
+
+        /**
+         * Build call for createCosmCosmeticClaim
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmCosmeticClaimCall(id, subjectIdRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmCosmeticClaim request
+         * @return CreateCosmCosmeticClaimResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmCosmeticClaimResponse execute() throws ApiException {
+            ApiResponse<CreateCosmCosmeticClaimResponse> localVarResp = createCosmCosmeticClaimWithHttpInfo(id, subjectIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmCosmeticClaim request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmCosmeticClaimResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmCosmeticClaimResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmCosmeticClaimWithHttpInfo(id, subjectIdRequest);
+        }
+
+        /**
+         * Execute createCosmCosmeticClaim request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmCosmeticClaimResponse> _callback) throws ApiException {
+            return createCosmCosmeticClaimAsync(id, subjectIdRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmFusion
-     * @param recipeId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Claim a stake-exclusive cosmetic once tenure qualifies.
+     * Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns &#x60;granted: false&#x60; with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
+     * @param id  (required)
+     * @param subjectIdRequest  (required)
+     * @return APIcreateCosmCosmeticClaimRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1021,7 +1270,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmFusionCall(String recipeId, final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmCosmeticClaimRequest createCosmCosmeticClaim(String id, SubjectIdRequest subjectIdRequest) {
+        return new APIcreateCosmCosmeticClaimRequest(id, subjectIdRequest);
+    }
+    private okhttp3.Call createCosmFusionCall(String recipeId, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1036,7 +1288,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = subjectIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/fusion/{recipeId}"
@@ -1057,7 +1309,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1069,97 +1321,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmFusionValidateBeforeCall(String recipeId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmFusionValidateBeforeCall(String recipeId, SubjectIdRequest subjectIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'recipeId' is set
         if (recipeId == null) {
             throw new ApiException("Missing the required parameter 'recipeId' when calling createCosmFusion(Async)");
         }
         
+        // verify the required parameter 'subjectIdRequest' is set
+        if (subjectIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'subjectIdRequest' when calling createCosmFusion(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createCosmFusionCall(recipeId, _callback);
+        okhttp3.Call localVarCall = createCosmFusionCall(recipeId, subjectIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Fuse two cosmetics plus COSM into a rarer one.
-     * The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged &#x60;fusable&#x60;. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
-     * @param recipeId  (required)
-     * @return CreateCosmFusionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmFusionResponse createCosmFusion(String recipeId) throws ApiException {
-        ApiResponse<CreateCosmFusionResponse> localVarResp = createCosmFusionWithHttpInfo(recipeId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Fuse two cosmetics plus COSM into a rarer one.
-     * The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged &#x60;fusable&#x60;. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
-     * @param recipeId  (required)
-     * @return ApiResponse&lt;CreateCosmFusionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmFusionResponse> createCosmFusionWithHttpInfo(String recipeId) throws ApiException {
-        okhttp3.Call localVarCall = createCosmFusionValidateBeforeCall(recipeId, null);
+    private ApiResponse<CreateCosmFusionResponse> createCosmFusionWithHttpInfo(String recipeId, SubjectIdRequest subjectIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmFusionValidateBeforeCall(recipeId, subjectIdRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmFusionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Fuse two cosmetics plus COSM into a rarer one. (asynchronously)
-     * The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged &#x60;fusable&#x60;. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
-     * @param recipeId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmFusionAsync(String recipeId, final ApiCallback<CreateCosmFusionResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmFusionAsync(String recipeId, SubjectIdRequest subjectIdRequest, final ApiCallback<CreateCosmFusionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmFusionValidateBeforeCall(recipeId, _callback);
+        okhttp3.Call localVarCall = createCosmFusionValidateBeforeCall(recipeId, subjectIdRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmFusionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmFusionRequest {
+        private final String recipeId;
+        private final SubjectIdRequest subjectIdRequest;
+
+        private APIcreateCosmFusionRequest(String recipeId, SubjectIdRequest subjectIdRequest) {
+            this.recipeId = recipeId;
+            this.subjectIdRequest = subjectIdRequest;
+        }
+
+        /**
+         * Build call for createCosmFusion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmFusionCall(recipeId, subjectIdRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmFusion request
+         * @return CreateCosmFusionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmFusionResponse execute() throws ApiException {
+            ApiResponse<CreateCosmFusionResponse> localVarResp = createCosmFusionWithHttpInfo(recipeId, subjectIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmFusion request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmFusionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmFusionResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmFusionWithHttpInfo(recipeId, subjectIdRequest);
+        }
+
+        /**
+         * Execute createCosmFusion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmFusionResponse> _callback) throws ApiException {
+            return createCosmFusionAsync(recipeId, subjectIdRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmHandle
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Fuse two cosmetics plus COSM into a rarer one.
+     * The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged &#x60;fusable&#x60;. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
+     * @param recipeId  (required)
+     * @param subjectIdRequest  (required)
+     * @return APIcreateCosmFusionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1172,7 +1465,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmHandleCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmFusionRequest createCosmFusion(String recipeId, SubjectIdRequest subjectIdRequest) {
+        return new APIcreateCosmFusionRequest(recipeId, subjectIdRequest);
+    }
+    private okhttp3.Call createCosmHandleCall(CreateCosmHandleRequest createCosmHandleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1187,7 +1483,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCosmHandleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/handles";
@@ -1207,7 +1503,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1219,89 +1515,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmHandleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmHandleValidateBeforeCall(CreateCosmHandleRequest createCosmHandleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCosmHandleRequest' is set
+        if (createCosmHandleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmHandleRequest' when calling createCosmHandle(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCosmHandleCall(_callback);
+        okhttp3.Call localVarCall = createCosmHandleCall(createCosmHandleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Claim a vanity handle, burning COSM.
-     * One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
-     * @return CreateCosmHandleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmHandleResponse createCosmHandle() throws ApiException {
-        ApiResponse<CreateCosmHandleResponse> localVarResp = createCosmHandleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Claim a vanity handle, burning COSM.
-     * One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
-     * @return ApiResponse&lt;CreateCosmHandleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmHandleResponse> createCosmHandleWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCosmHandleValidateBeforeCall(null);
+    private ApiResponse<CreateCosmHandleResponse> createCosmHandleWithHttpInfo(CreateCosmHandleRequest createCosmHandleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmHandleValidateBeforeCall(createCosmHandleRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmHandleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Claim a vanity handle, burning COSM. (asynchronously)
-     * One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmHandleAsync(final ApiCallback<CreateCosmHandleResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmHandleAsync(CreateCosmHandleRequest createCosmHandleRequest, final ApiCallback<CreateCosmHandleResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmHandleValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCosmHandleValidateBeforeCall(createCosmHandleRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmHandleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmHandleRequest {
+        private final CreateCosmHandleRequest createCosmHandleRequest;
+
+        private APIcreateCosmHandleRequest(CreateCosmHandleRequest createCosmHandleRequest) {
+            this.createCosmHandleRequest = createCosmHandleRequest;
+        }
+
+        /**
+         * Build call for createCosmHandle
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmHandleCall(createCosmHandleRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmHandle request
+         * @return CreateCosmHandleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmHandleResponse execute() throws ApiException {
+            ApiResponse<CreateCosmHandleResponse> localVarResp = createCosmHandleWithHttpInfo(createCosmHandleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmHandle request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmHandleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmHandleResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmHandleWithHttpInfo(createCosmHandleRequest);
+        }
+
+        /**
+         * Execute createCosmHandle request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmHandleResponse> _callback) throws ApiException {
+            return createCosmHandleAsync(createCosmHandleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCosmWithdrawal
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Claim a vanity handle, burning COSM.
+     * One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
+     * @param createCosmHandleRequest  (required)
+     * @return APIcreateCosmHandleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1314,7 +1651,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCosmWithdrawalCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmHandleRequest createCosmHandle(CreateCosmHandleRequest createCosmHandleRequest) {
+        return new APIcreateCosmHandleRequest(createCosmHandleRequest);
+    }
+    private okhttp3.Call createCosmWithdrawalCall(CreateCosmWithdrawalRequest createCosmWithdrawalRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1329,7 +1669,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCosmWithdrawalRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/withdrawals";
@@ -1349,7 +1689,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1361,89 +1701,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCosmWithdrawalValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCosmWithdrawalValidateBeforeCall(CreateCosmWithdrawalRequest createCosmWithdrawalRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createCosmWithdrawalRequest' is set
+        if (createCosmWithdrawalRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCosmWithdrawalRequest' when calling createCosmWithdrawal(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createCosmWithdrawalCall(_callback);
+        okhttp3.Call localVarCall = createCosmWithdrawalCall(createCosmWithdrawalRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Request a withdrawal to your own proven wallet. REFUSES today.
-     * Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on &#x60;externalId&#x60;. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
-     * @return CreateCosmWithdrawalResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCosmWithdrawalResponse createCosmWithdrawal() throws ApiException {
-        ApiResponse<CreateCosmWithdrawalResponse> localVarResp = createCosmWithdrawalWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Request a withdrawal to your own proven wallet. REFUSES today.
-     * Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on &#x60;externalId&#x60;. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
-     * @return ApiResponse&lt;CreateCosmWithdrawalResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCosmWithdrawalResponse> createCosmWithdrawalWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCosmWithdrawalValidateBeforeCall(null);
+    private ApiResponse<CreateCosmWithdrawalResponse> createCosmWithdrawalWithHttpInfo(CreateCosmWithdrawalRequest createCosmWithdrawalRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCosmWithdrawalValidateBeforeCall(createCosmWithdrawalRequest, null);
         Type localVarReturnType = new TypeToken<CreateCosmWithdrawalResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Request a withdrawal to your own proven wallet. REFUSES today. (asynchronously)
-     * Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on &#x60;externalId&#x60;. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCosmWithdrawalAsync(final ApiCallback<CreateCosmWithdrawalResponse> _callback) throws ApiException {
+    private okhttp3.Call createCosmWithdrawalAsync(CreateCosmWithdrawalRequest createCosmWithdrawalRequest, final ApiCallback<CreateCosmWithdrawalResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCosmWithdrawalValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCosmWithdrawalValidateBeforeCall(createCosmWithdrawalRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCosmWithdrawalResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCosmWithdrawalRequest {
+        private final CreateCosmWithdrawalRequest createCosmWithdrawalRequest;
+
+        private APIcreateCosmWithdrawalRequest(CreateCosmWithdrawalRequest createCosmWithdrawalRequest) {
+            this.createCosmWithdrawalRequest = createCosmWithdrawalRequest;
+        }
+
+        /**
+         * Build call for createCosmWithdrawal
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCosmWithdrawalCall(createCosmWithdrawalRequest, _callback);
+        }
+
+        /**
+         * Execute createCosmWithdrawal request
+         * @return CreateCosmWithdrawalResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCosmWithdrawalResponse execute() throws ApiException {
+            ApiResponse<CreateCosmWithdrawalResponse> localVarResp = createCosmWithdrawalWithHttpInfo(createCosmWithdrawalRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCosmWithdrawal request with HTTP info returned
+         * @return ApiResponse&lt;CreateCosmWithdrawalResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCosmWithdrawalResponse> executeWithHttpInfo() throws ApiException {
+            return createCosmWithdrawalWithHttpInfo(createCosmWithdrawalRequest);
+        }
+
+        /**
+         * Execute createCosmWithdrawal request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCosmWithdrawalResponse> _callback) throws ApiException {
+            return createCosmWithdrawalAsync(createCosmWithdrawalRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteCosmHandle
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Request a withdrawal to your own proven wallet. REFUSES today.
+     * Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on &#x60;externalId&#x60;. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
+     * @param createCosmWithdrawalRequest  (required)
+     * @return APIcreateCosmWithdrawalRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1456,7 +1837,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteCosmHandleCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateCosmWithdrawalRequest createCosmWithdrawal(CreateCosmWithdrawalRequest createCosmWithdrawalRequest) {
+        return new APIcreateCosmWithdrawalRequest(createCosmWithdrawalRequest);
+    }
+    private okhttp3.Call deleteCosmHandleCall(DeleteCosmHandleRequest deleteCosmHandleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1471,7 +1855,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = deleteCosmHandleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/handles";
@@ -1491,7 +1875,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1503,90 +1887,133 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteCosmHandleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteCosmHandleValidateBeforeCall(DeleteCosmHandleRequest deleteCosmHandleRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = deleteCosmHandleCall(_callback);
+        okhttp3.Call localVarCall = deleteCosmHandleCall(deleteCosmHandleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Release a handle. NOTHING IS REFUNDED.
-     * The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns &#x60;released: false&#x60; when the subject held none.
-     * @return DeleteCosmHandleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteCosmHandleResponse deleteCosmHandle() throws ApiException {
-        ApiResponse<DeleteCosmHandleResponse> localVarResp = deleteCosmHandleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Release a handle. NOTHING IS REFUNDED.
-     * The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns &#x60;released: false&#x60; when the subject held none.
-     * @return ApiResponse&lt;DeleteCosmHandleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteCosmHandleResponse> deleteCosmHandleWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = deleteCosmHandleValidateBeforeCall(null);
+    private ApiResponse<DeleteCosmHandleResponse> deleteCosmHandleWithHttpInfo(DeleteCosmHandleRequest deleteCosmHandleRequest) throws ApiException {
+        okhttp3.Call localVarCall = deleteCosmHandleValidateBeforeCall(deleteCosmHandleRequest, null);
         Type localVarReturnType = new TypeToken<DeleteCosmHandleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Release a handle. NOTHING IS REFUNDED. (asynchronously)
-     * The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns &#x60;released: false&#x60; when the subject held none.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteCosmHandleAsync(final ApiCallback<DeleteCosmHandleResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteCosmHandleAsync(DeleteCosmHandleRequest deleteCosmHandleRequest, final ApiCallback<DeleteCosmHandleResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteCosmHandleValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = deleteCosmHandleValidateBeforeCall(deleteCosmHandleRequest, _callback);
         Type localVarReturnType = new TypeToken<DeleteCosmHandleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteCosmHandleRequest {
+        private DeleteCosmHandleRequest deleteCosmHandleRequest;
+
+        private APIdeleteCosmHandleRequest() {
+        }
+
+        /**
+         * Set deleteCosmHandleRequest
+         * @param deleteCosmHandleRequest  (optional)
+         * @return APIdeleteCosmHandleRequest
+         */
+        public APIdeleteCosmHandleRequest deleteCosmHandleRequest(DeleteCosmHandleRequest deleteCosmHandleRequest) {
+            this.deleteCosmHandleRequest = deleteCosmHandleRequest;
+            return this;
+        }
+
+        /**
+         * Build call for deleteCosmHandle
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteCosmHandleCall(deleteCosmHandleRequest, _callback);
+        }
+
+        /**
+         * Execute deleteCosmHandle request
+         * @return DeleteCosmHandleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteCosmHandleResponse execute() throws ApiException {
+            ApiResponse<DeleteCosmHandleResponse> localVarResp = deleteCosmHandleWithHttpInfo(deleteCosmHandleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteCosmHandle request with HTTP info returned
+         * @return ApiResponse&lt;DeleteCosmHandleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteCosmHandleResponse> executeWithHttpInfo() throws ApiException {
+            return deleteCosmHandleWithHttpInfo(deleteCosmHandleRequest);
+        }
+
+        /**
+         * Execute deleteCosmHandle request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteCosmHandleResponse> _callback) throws ApiException {
+            return deleteCosmHandleAsync(deleteCosmHandleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteCosmPeg
-     * @param listingId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Release a handle. NOTHING IS REFUNDED.
+     * The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns &#x60;released: false&#x60; when the subject held none.
+     * @return APIdeleteCosmHandleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1599,7 +2026,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteCosmPegCall(String listingId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteCosmHandleRequest deleteCosmHandle() {
+        return new APIdeleteCosmHandleRequest();
+    }
+    private okhttp3.Call deleteCosmPegCall(String listingId, DeleteCosmPegRequest deleteCosmPegRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1614,7 +2044,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = deleteCosmPegRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/pegs/{listingId}"
@@ -1635,7 +2065,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1647,7 +2077,7 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteCosmPegValidateBeforeCall(String listingId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteCosmPegValidateBeforeCall(String listingId, DeleteCosmPegRequest deleteCosmPegRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'listingId' is set
         if (listingId == null) {
@@ -1655,90 +2085,133 @@ public class CosmApi {
         }
         
 
-        okhttp3.Call localVarCall = deleteCosmPegCall(listingId, _callback);
+        okhttp3.Call localVarCall = deleteCosmPegCall(listingId, deleteCosmPegRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Stop repricing. The current ask stays where it is.
-     * Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
-     * @param listingId  (required)
-     * @return DeleteCosmPegResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteCosmPegResponse deleteCosmPeg(String listingId) throws ApiException {
-        ApiResponse<DeleteCosmPegResponse> localVarResp = deleteCosmPegWithHttpInfo(listingId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stop repricing. The current ask stays where it is.
-     * Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
-     * @param listingId  (required)
-     * @return ApiResponse&lt;DeleteCosmPegResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteCosmPegResponse> deleteCosmPegWithHttpInfo(String listingId) throws ApiException {
-        okhttp3.Call localVarCall = deleteCosmPegValidateBeforeCall(listingId, null);
+    private ApiResponse<DeleteCosmPegResponse> deleteCosmPegWithHttpInfo(String listingId, DeleteCosmPegRequest deleteCosmPegRequest) throws ApiException {
+        okhttp3.Call localVarCall = deleteCosmPegValidateBeforeCall(listingId, deleteCosmPegRequest, null);
         Type localVarReturnType = new TypeToken<DeleteCosmPegResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stop repricing. The current ask stays where it is. (asynchronously)
-     * Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
-     * @param listingId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteCosmPegAsync(String listingId, final ApiCallback<DeleteCosmPegResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteCosmPegAsync(String listingId, DeleteCosmPegRequest deleteCosmPegRequest, final ApiCallback<DeleteCosmPegResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteCosmPegValidateBeforeCall(listingId, _callback);
+        okhttp3.Call localVarCall = deleteCosmPegValidateBeforeCall(listingId, deleteCosmPegRequest, _callback);
         Type localVarReturnType = new TypeToken<DeleteCosmPegResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteCosmPegRequest {
+        private final String listingId;
+        private DeleteCosmPegRequest deleteCosmPegRequest;
+
+        private APIdeleteCosmPegRequest(String listingId) {
+            this.listingId = listingId;
+        }
+
+        /**
+         * Set deleteCosmPegRequest
+         * @param deleteCosmPegRequest  (optional)
+         * @return APIdeleteCosmPegRequest
+         */
+        public APIdeleteCosmPegRequest deleteCosmPegRequest(DeleteCosmPegRequest deleteCosmPegRequest) {
+            this.deleteCosmPegRequest = deleteCosmPegRequest;
+            return this;
+        }
+
+        /**
+         * Build call for deleteCosmPeg
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteCosmPegCall(listingId, deleteCosmPegRequest, _callback);
+        }
+
+        /**
+         * Execute deleteCosmPeg request
+         * @return DeleteCosmPegResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteCosmPegResponse execute() throws ApiException {
+            ApiResponse<DeleteCosmPegResponse> localVarResp = deleteCosmPegWithHttpInfo(listingId, deleteCosmPegRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteCosmPeg request with HTTP info returned
+         * @return ApiResponse&lt;DeleteCosmPegResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteCosmPegResponse> executeWithHttpInfo() throws ApiException {
+            return deleteCosmPegWithHttpInfo(listingId, deleteCosmPegRequest);
+        }
+
+        /**
+         * Execute deleteCosmPeg request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteCosmPegResponse> _callback) throws ApiException {
+            return deleteCosmPegAsync(listingId, deleteCosmPegRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmAttestationProof
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stop repricing. The current ask stays where it is.
+     * Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
+     * @param listingId  (required)
+     * @return APIdeleteCosmPegRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1751,7 +2224,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmAttestationProofCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteCosmPegRequest deleteCosmPeg(String listingId) {
+        return new APIdeleteCosmPegRequest(listingId);
+    }
+    private okhttp3.Call getCosmAttestationProofCall(String id, String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1778,6 +2254,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (subjectId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subjectId", subjectId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1799,97 +2279,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getCosmAttestationProofValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getCosmAttestationProofValidateBeforeCall(String id, String subjectId, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getCosmAttestationProof(Async)");
         }
         
+        // verify the required parameter 'subjectId' is set
+        if (subjectId == null) {
+            throw new ApiException("Missing the required parameter 'subjectId' when calling getCosmAttestationProof(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = getCosmAttestationProofCall(id, _callback);
+        okhttp3.Call localVarCall = getCosmAttestationProofCall(id, subjectId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A Merkle inclusion proof for one subject, against a published root.
-     * Returns &#x60;canonicalLeaf&#x60;, a &#x60;proof&#x60; of sibling hashes, and the &#x60;root&#x60;. VERIFY IT YOURSELF rather than trusting &#x60;verified&#x60;: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
-     * @param id  (required)
-     * @return GetCosmAttestationProofResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmAttestationProofResponse getCosmAttestationProof(String id) throws ApiException {
-        ApiResponse<GetCosmAttestationProofResponse> localVarResp = getCosmAttestationProofWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A Merkle inclusion proof for one subject, against a published root.
-     * Returns &#x60;canonicalLeaf&#x60;, a &#x60;proof&#x60; of sibling hashes, and the &#x60;root&#x60;. VERIFY IT YOURSELF rather than trusting &#x60;verified&#x60;: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
-     * @param id  (required)
-     * @return ApiResponse&lt;GetCosmAttestationProofResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmAttestationProofResponse> getCosmAttestationProofWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = getCosmAttestationProofValidateBeforeCall(id, null);
+    private ApiResponse<GetCosmAttestationProofResponse> getCosmAttestationProofWithHttpInfo(String id, String subjectId) throws ApiException {
+        okhttp3.Call localVarCall = getCosmAttestationProofValidateBeforeCall(id, subjectId, null);
         Type localVarReturnType = new TypeToken<GetCosmAttestationProofResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A Merkle inclusion proof for one subject, against a published root. (asynchronously)
-     * Returns &#x60;canonicalLeaf&#x60;, a &#x60;proof&#x60; of sibling hashes, and the &#x60;root&#x60;. VERIFY IT YOURSELF rather than trusting &#x60;verified&#x60;: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmAttestationProofAsync(String id, final ApiCallback<GetCosmAttestationProofResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmAttestationProofAsync(String id, String subjectId, final ApiCallback<GetCosmAttestationProofResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getCosmAttestationProofValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = getCosmAttestationProofValidateBeforeCall(id, subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCosmAttestationProofResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmAttestationProofRequest {
+        private final String id;
+        private final String subjectId;
+
+        private APIgetCosmAttestationProofRequest(String id, String subjectId) {
+            this.id = id;
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCosmAttestationProof
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmAttestationProofCall(id, subjectId, _callback);
+        }
+
+        /**
+         * Execute getCosmAttestationProof request
+         * @return GetCosmAttestationProofResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmAttestationProofResponse execute() throws ApiException {
+            ApiResponse<GetCosmAttestationProofResponse> localVarResp = getCosmAttestationProofWithHttpInfo(id, subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmAttestationProof request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmAttestationProofResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmAttestationProofResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmAttestationProofWithHttpInfo(id, subjectId);
+        }
+
+        /**
+         * Execute getCosmAttestationProof request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmAttestationProofResponse> _callback) throws ApiException {
+            return getCosmAttestationProofAsync(id, subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmAuctionQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A Merkle inclusion proof for one subject, against a published root.
+     * Returns &#x60;canonicalLeaf&#x60;, a &#x60;proof&#x60; of sibling hashes, and the &#x60;root&#x60;. VERIFY IT YOURSELF rather than trusting &#x60;verified&#x60;: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
+     * @param id  (required)
+     * @param subjectId  (required)
+     * @return APIgetCosmAttestationProofRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1902,7 +2423,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmAuctionQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCosmAttestationProofRequest getCosmAttestationProof(String id, String subjectId) {
+        return new APIgetCosmAttestationProofRequest(id, subjectId);
+    }
+    private okhttp3.Call getCosmAuctionQuoteCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1957,81 +2481,114 @@ public class CosmApi {
 
     }
 
-    /**
-     * What an auction listing would cost in fees.
-     * Quote before committing. The fee is 8% of the ask, rounded UP so a small listing can never pay nothing — a zero-fee listing would be a free transfer channel, which is the one thing the design forbids outright. The seller always nets something, and a database CHECK asserts the same bound.
-     * @return GetCosmAuctionQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmAuctionQuoteResponse getCosmAuctionQuote() throws ApiException {
-        ApiResponse<GetCosmAuctionQuoteResponse> localVarResp = getCosmAuctionQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What an auction listing would cost in fees.
-     * Quote before committing. The fee is 8% of the ask, rounded UP so a small listing can never pay nothing — a zero-fee listing would be a free transfer channel, which is the one thing the design forbids outright. The seller always nets something, and a database CHECK asserts the same bound.
-     * @return ApiResponse&lt;GetCosmAuctionQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmAuctionQuoteResponse> getCosmAuctionQuoteWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCosmAuctionQuoteResponse> getCosmAuctionQuoteWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCosmAuctionQuoteValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCosmAuctionQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What an auction listing would cost in fees. (asynchronously)
-     * Quote before committing. The fee is 8% of the ask, rounded UP so a small listing can never pay nothing — a zero-fee listing would be a free transfer channel, which is the one thing the design forbids outright. The seller always nets something, and a database CHECK asserts the same bound.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmAuctionQuoteAsync(final ApiCallback<GetCosmAuctionQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmAuctionQuoteAsync(final ApiCallback<GetCosmAuctionQuoteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCosmAuctionQuoteValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCosmAuctionQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmAuctionQuoteRequest {
+
+        private APIgetCosmAuctionQuoteRequest() {
+        }
+
+        /**
+         * Build call for getCosmAuctionQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmAuctionQuoteCall(_callback);
+        }
+
+        /**
+         * Execute getCosmAuctionQuote request
+         * @return GetCosmAuctionQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmAuctionQuoteResponse execute() throws ApiException {
+            ApiResponse<GetCosmAuctionQuoteResponse> localVarResp = getCosmAuctionQuoteWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmAuctionQuote request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmAuctionQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmAuctionQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmAuctionQuoteWithHttpInfo();
+        }
+
+        /**
+         * Execute getCosmAuctionQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmAuctionQuoteResponse> _callback) throws ApiException {
+            return getCosmAuctionQuoteAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getCosmBalance
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What an auction listing would cost in fees.
+     * Quote before committing. The fee is 8% of the ask, rounded UP so a small listing can never pay nothing — a zero-fee listing would be a free transfer channel, which is the one thing the design forbids outright. The seller always nets something, and a database CHECK asserts the same bound.
+     * @return APIgetCosmAuctionQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2044,7 +2601,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmBalanceCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCosmAuctionQuoteRequest getCosmAuctionQuote() {
+        return new APIgetCosmAuctionQuoteRequest();
+    }
+    private okhttp3.Call getCosmBalanceCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2070,6 +2630,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (subjectId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subjectId", subjectId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2091,89 +2655,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getCosmBalanceValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getCosmBalanceValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'subjectId' is set
+        if (subjectId == null) {
+            throw new ApiException("Missing the required parameter 'subjectId' when calling getCosmBalance(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getCosmBalanceCall(_callback);
+        okhttp3.Call localVarCall = getCosmBalanceCall(subjectId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A subject&#39;s COSM balance and the earn rate in force.
-     * Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. &#x60;taper&#x60; is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
-     * @return GetCosmBalanceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmBalanceResponse getCosmBalance() throws ApiException {
-        ApiResponse<GetCosmBalanceResponse> localVarResp = getCosmBalanceWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * A subject&#39;s COSM balance and the earn rate in force.
-     * Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. &#x60;taper&#x60; is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
-     * @return ApiResponse&lt;GetCosmBalanceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmBalanceResponse> getCosmBalanceWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getCosmBalanceValidateBeforeCall(null);
+    private ApiResponse<GetCosmBalanceResponse> getCosmBalanceWithHttpInfo(String subjectId) throws ApiException {
+        okhttp3.Call localVarCall = getCosmBalanceValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCosmBalanceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A subject&#39;s COSM balance and the earn rate in force. (asynchronously)
-     * Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. &#x60;taper&#x60; is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmBalanceAsync(final ApiCallback<GetCosmBalanceResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmBalanceAsync(String subjectId, final ApiCallback<GetCosmBalanceResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getCosmBalanceValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getCosmBalanceValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCosmBalanceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmBalanceRequest {
+        private final String subjectId;
+
+        private APIgetCosmBalanceRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCosmBalance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmBalanceCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCosmBalance request
+         * @return GetCosmBalanceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmBalanceResponse execute() throws ApiException {
+            ApiResponse<GetCosmBalanceResponse> localVarResp = getCosmBalanceWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmBalance request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmBalanceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmBalanceResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmBalanceWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCosmBalance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmBalanceResponse> _callback) throws ApiException {
+            return getCosmBalanceAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmEmployeeFeeQuote
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A subject&#39;s COSM balance and the earn rate in force.
+     * Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. &#x60;taper&#x60; is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
+     * @param subjectId  (required)
+     * @return APIgetCosmBalanceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2186,7 +2791,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmEmployeeFeeQuoteCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCosmBalanceRequest getCosmBalance(String subjectId) {
+        return new APIgetCosmBalanceRequest(subjectId);
+    }
+    private okhttp3.Call getCosmEmployeeFeeQuoteCall(BigDecimal totalCents, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2212,6 +2820,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (totalCents != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("totalCents", totalCents));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2233,90 +2845,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getCosmEmployeeFeeQuoteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getCosmEmployeeFeeQuoteValidateBeforeCall(BigDecimal totalCents, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'totalCents' is set
+        if (totalCents == null) {
+            throw new ApiException("Missing the required parameter 'totalCents' when calling getCosmEmployeeFeeQuote(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getCosmEmployeeFeeQuoteCall(_callback);
+        okhttp3.Call localVarCall = getCosmEmployeeFeeQuoteCall(totalCents, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What one shop-employee conversation will cost, in COSM.
-     * A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
-     * @return GetCosmEmployeeFeeQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmEmployeeFeeQuoteResponse getCosmEmployeeFeeQuote() throws ApiException {
-        ApiResponse<GetCosmEmployeeFeeQuoteResponse> localVarResp = getCosmEmployeeFeeQuoteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What one shop-employee conversation will cost, in COSM.
-     * A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
-     * @return ApiResponse&lt;GetCosmEmployeeFeeQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmEmployeeFeeQuoteResponse> getCosmEmployeeFeeQuoteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getCosmEmployeeFeeQuoteValidateBeforeCall(null);
+    private ApiResponse<GetCosmEmployeeFeeQuoteResponse> getCosmEmployeeFeeQuoteWithHttpInfo(BigDecimal totalCents) throws ApiException {
+        okhttp3.Call localVarCall = getCosmEmployeeFeeQuoteValidateBeforeCall(totalCents, null);
         Type localVarReturnType = new TypeToken<GetCosmEmployeeFeeQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What one shop-employee conversation will cost, in COSM. (asynchronously)
-     * A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmEmployeeFeeQuoteAsync(final ApiCallback<GetCosmEmployeeFeeQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmEmployeeFeeQuoteAsync(BigDecimal totalCents, final ApiCallback<GetCosmEmployeeFeeQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getCosmEmployeeFeeQuoteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getCosmEmployeeFeeQuoteValidateBeforeCall(totalCents, _callback);
         Type localVarReturnType = new TypeToken<GetCosmEmployeeFeeQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmEmployeeFeeQuoteRequest {
+        private final BigDecimal totalCents;
+
+        private APIgetCosmEmployeeFeeQuoteRequest(BigDecimal totalCents) {
+            this.totalCents = totalCents;
+        }
+
+        /**
+         * Build call for getCosmEmployeeFeeQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmEmployeeFeeQuoteCall(totalCents, _callback);
+        }
+
+        /**
+         * Execute getCosmEmployeeFeeQuote request
+         * @return GetCosmEmployeeFeeQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmEmployeeFeeQuoteResponse execute() throws ApiException {
+            ApiResponse<GetCosmEmployeeFeeQuoteResponse> localVarResp = getCosmEmployeeFeeQuoteWithHttpInfo(totalCents);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmEmployeeFeeQuote request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmEmployeeFeeQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmEmployeeFeeQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmEmployeeFeeQuoteWithHttpInfo(totalCents);
+        }
+
+        /**
+         * Execute getCosmEmployeeFeeQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmEmployeeFeeQuoteResponse> _callback) throws ApiException {
+            return getCosmEmployeeFeeQuoteAsync(totalCents, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmHandle
-     * @param handle  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What one shop-employee conversation will cost, in COSM.
+     * A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
+     * @param totalCents  (required)
+     * @return APIgetCosmEmployeeFeeQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2329,7 +2981,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmHandleCall(String handle, final ApiCallback _callback) throws ApiException {
+    public APIgetCosmEmployeeFeeQuoteRequest getCosmEmployeeFeeQuote(BigDecimal totalCents) {
+        return new APIgetCosmEmployeeFeeQuoteRequest(totalCents);
+    }
+    private okhttp3.Call getCosmHandleCall(String handle, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2390,84 +3045,117 @@ public class CosmApi {
 
     }
 
-    /**
-     * Is this handle available, and what does it cost?
-     * Reasons for unavailability: &#x60;invalid_shape&#x60;, &#x60;reserved&#x60;, &#x60;taken&#x60;. Handles are lowercased and constrained to a narrow character class, because anything that can be made to LOOK like another handle is an impersonation vector rather than an expressive option. Priced by length: short names are scarcer. Uniqueness is platform-wide, not per merchant — it is a URL namespace.
-     * @param handle  (required)
-     * @return GetCosmHandleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmHandleResponse getCosmHandle(String handle) throws ApiException {
-        ApiResponse<GetCosmHandleResponse> localVarResp = getCosmHandleWithHttpInfo(handle);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Is this handle available, and what does it cost?
-     * Reasons for unavailability: &#x60;invalid_shape&#x60;, &#x60;reserved&#x60;, &#x60;taken&#x60;. Handles are lowercased and constrained to a narrow character class, because anything that can be made to LOOK like another handle is an impersonation vector rather than an expressive option. Priced by length: short names are scarcer. Uniqueness is platform-wide, not per merchant — it is a URL namespace.
-     * @param handle  (required)
-     * @return ApiResponse&lt;GetCosmHandleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmHandleResponse> getCosmHandleWithHttpInfo(String handle) throws ApiException {
+    private ApiResponse<GetCosmHandleResponse> getCosmHandleWithHttpInfo(String handle) throws ApiException {
         okhttp3.Call localVarCall = getCosmHandleValidateBeforeCall(handle, null);
         Type localVarReturnType = new TypeToken<GetCosmHandleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Is this handle available, and what does it cost? (asynchronously)
-     * Reasons for unavailability: &#x60;invalid_shape&#x60;, &#x60;reserved&#x60;, &#x60;taken&#x60;. Handles are lowercased and constrained to a narrow character class, because anything that can be made to LOOK like another handle is an impersonation vector rather than an expressive option. Priced by length: short names are scarcer. Uniqueness is platform-wide, not per merchant — it is a URL namespace.
-     * @param handle  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmHandleAsync(String handle, final ApiCallback<GetCosmHandleResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmHandleAsync(String handle, final ApiCallback<GetCosmHandleResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCosmHandleValidateBeforeCall(handle, _callback);
         Type localVarReturnType = new TypeToken<GetCosmHandleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmHandleRequest {
+        private final String handle;
+
+        private APIgetCosmHandleRequest(String handle) {
+            this.handle = handle;
+        }
+
+        /**
+         * Build call for getCosmHandle
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmHandleCall(handle, _callback);
+        }
+
+        /**
+         * Execute getCosmHandle request
+         * @return GetCosmHandleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmHandleResponse execute() throws ApiException {
+            ApiResponse<GetCosmHandleResponse> localVarResp = getCosmHandleWithHttpInfo(handle);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmHandle request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmHandleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmHandleResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmHandleWithHttpInfo(handle);
+        }
+
+        /**
+         * Execute getCosmHandle request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmHandleResponse> _callback) throws ApiException {
+            return getCosmHandleAsync(handle, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmStakeTenure
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Is this handle available, and what does it cost?
+     * Reasons for unavailability: &#x60;invalid_shape&#x60;, &#x60;reserved&#x60;, &#x60;taken&#x60;. Handles are lowercased and constrained to a narrow character class, because anything that can be made to LOOK like another handle is an impersonation vector rather than an expressive option. Priced by length: short names are scarcer. Uniqueness is platform-wide, not per merchant — it is a URL namespace.
+     * @param handle  (required)
+     * @return APIgetCosmHandleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2480,7 +3168,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmStakeTenureCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCosmHandleRequest getCosmHandle(String handle) {
+        return new APIgetCosmHandleRequest(handle);
+    }
+    private okhttp3.Call getCosmStakeTenureCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2506,6 +3197,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (subjectId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subjectId", subjectId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2527,89 +3222,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getCosmStakeTenureValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getCosmStakeTenureValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'subjectId' is set
+        if (subjectId == null) {
+            throw new ApiException("Missing the required parameter 'subjectId' when calling getCosmStakeTenure(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getCosmStakeTenureCall(_callback);
+        okhttp3.Call localVarCall = getCosmStakeTenureCall(subjectId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * How long a subject has held a stake continuously, in days.
-     * The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
-     * @return GetCosmStakeTenureResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmStakeTenureResponse getCosmStakeTenure() throws ApiException {
-        ApiResponse<GetCosmStakeTenureResponse> localVarResp = getCosmStakeTenureWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * How long a subject has held a stake continuously, in days.
-     * The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
-     * @return ApiResponse&lt;GetCosmStakeTenureResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmStakeTenureResponse> getCosmStakeTenureWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getCosmStakeTenureValidateBeforeCall(null);
+    private ApiResponse<GetCosmStakeTenureResponse> getCosmStakeTenureWithHttpInfo(String subjectId) throws ApiException {
+        okhttp3.Call localVarCall = getCosmStakeTenureValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<GetCosmStakeTenureResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * How long a subject has held a stake continuously, in days. (asynchronously)
-     * The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmStakeTenureAsync(final ApiCallback<GetCosmStakeTenureResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmStakeTenureAsync(String subjectId, final ApiCallback<GetCosmStakeTenureResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getCosmStakeTenureValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getCosmStakeTenureValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<GetCosmStakeTenureResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmStakeTenureRequest {
+        private final String subjectId;
+
+        private APIgetCosmStakeTenureRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for getCosmStakeTenure
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmStakeTenureCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute getCosmStakeTenure request
+         * @return GetCosmStakeTenureResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmStakeTenureResponse execute() throws ApiException {
+            ApiResponse<GetCosmStakeTenureResponse> localVarResp = getCosmStakeTenureWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmStakeTenure request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmStakeTenureResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmStakeTenureResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmStakeTenureWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute getCosmStakeTenure request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmStakeTenureResponse> _callback) throws ApiException {
+            return getCosmStakeTenureAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for getCosmSupply
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * How long a subject has held a stake continuously, in days.
+     * The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
+     * @param subjectId  (required)
+     * @return APIgetCosmStakeTenureRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2622,7 +3358,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCosmSupplyCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCosmStakeTenureRequest getCosmStakeTenure(String subjectId) {
+        return new APIgetCosmStakeTenureRequest(subjectId);
+    }
+    private okhttp3.Call getCosmSupplyCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2677,81 +3416,114 @@ public class CosmApi {
 
     }
 
-    /**
-     * Total supply — minted, burned, circulating.
-     * The one question a holder of an emitted currency cannot answer for themselves. Every figure is derived from the ledger rather than a cached counter, so it cannot drift from the rows it summarises. &#x60;reconciles&#x60; is the check you can run against us: minted minus burned minus reversed must equal the sum of every balance, and the auction debit/credit pair must cancel exactly. False means a bug on our side, not stale data. Once COSM is transferable the on-chain &#x60;total_minted&#x60; emitted by &#x60;cosm-minter&#x60; is the authoritative figure and this becomes the convenient one.
-     * @return GetCosmSupplyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCosmSupplyResponse getCosmSupply() throws ApiException {
-        ApiResponse<GetCosmSupplyResponse> localVarResp = getCosmSupplyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Total supply — minted, burned, circulating.
-     * The one question a holder of an emitted currency cannot answer for themselves. Every figure is derived from the ledger rather than a cached counter, so it cannot drift from the rows it summarises. &#x60;reconciles&#x60; is the check you can run against us: minted minus burned minus reversed must equal the sum of every balance, and the auction debit/credit pair must cancel exactly. False means a bug on our side, not stale data. Once COSM is transferable the on-chain &#x60;total_minted&#x60; emitted by &#x60;cosm-minter&#x60; is the authoritative figure and this becomes the convenient one.
-     * @return ApiResponse&lt;GetCosmSupplyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCosmSupplyResponse> getCosmSupplyWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCosmSupplyResponse> getCosmSupplyWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCosmSupplyValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCosmSupplyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Total supply — minted, burned, circulating. (asynchronously)
-     * The one question a holder of an emitted currency cannot answer for themselves. Every figure is derived from the ledger rather than a cached counter, so it cannot drift from the rows it summarises. &#x60;reconciles&#x60; is the check you can run against us: minted minus burned minus reversed must equal the sum of every balance, and the auction debit/credit pair must cancel exactly. False means a bug on our side, not stale data. Once COSM is transferable the on-chain &#x60;total_minted&#x60; emitted by &#x60;cosm-minter&#x60; is the authoritative figure and this becomes the convenient one.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCosmSupplyAsync(final ApiCallback<GetCosmSupplyResponse> _callback) throws ApiException {
+    private okhttp3.Call getCosmSupplyAsync(final ApiCallback<GetCosmSupplyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCosmSupplyValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCosmSupplyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCosmSupplyRequest {
+
+        private APIgetCosmSupplyRequest() {
+        }
+
+        /**
+         * Build call for getCosmSupply
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCosmSupplyCall(_callback);
+        }
+
+        /**
+         * Execute getCosmSupply request
+         * @return GetCosmSupplyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCosmSupplyResponse execute() throws ApiException {
+            ApiResponse<GetCosmSupplyResponse> localVarResp = getCosmSupplyWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCosmSupply request with HTTP info returned
+         * @return ApiResponse&lt;GetCosmSupplyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCosmSupplyResponse> executeWithHttpInfo() throws ApiException {
+            return getCosmSupplyWithHttpInfo();
+        }
+
+        /**
+         * Execute getCosmSupply request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCosmSupplyResponse> _callback) throws ApiException {
+            return getCosmSupplyAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCosmAttestations
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Total supply — minted, burned, circulating.
+     * The one question a holder of an emitted currency cannot answer for themselves. Every figure is derived from the ledger rather than a cached counter, so it cannot drift from the rows it summarises. &#x60;reconciles&#x60; is the check you can run against us: minted minus burned minus reversed must equal the sum of every balance, and the auction debit/credit pair must cancel exactly. False means a bug on our side, not stale data. Once COSM is transferable the on-chain &#x60;total_minted&#x60; emitted by &#x60;cosm-minter&#x60; is the authoritative figure and this becomes the convenient one.
+     * @return APIgetCosmSupplyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2764,7 +3536,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmAttestationsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCosmSupplyRequest getCosmSupply() {
+        return new APIgetCosmSupplyRequest();
+    }
+    private okhttp3.Call listCosmAttestationsCall(String kind, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2790,6 +3565,14 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (kind != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("kind", kind));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2811,89 +3594,144 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCosmAttestationsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCosmAttestationsValidateBeforeCall(String kind, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listCosmAttestationsCall(_callback);
+        okhttp3.Call localVarCall = listCosmAttestationsCall(kind, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Published Merkle commitments. What you can check instead of trusting us.
-     * Two claims become verifiable here. &#x60;cosm_emission&#x60; commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. &#x60;cbx_liability&#x60; commits every balance, which is the half of proof-of-reserve usually hand-waved. READ &#x60;anchoredAt&#x60; BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. &#x60;totalBaseUnits&#x60; lets you check the sum without rebuilding the tree.
-     * @return ListCosmAttestationsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmAttestationsResponse listCosmAttestations() throws ApiException {
-        ApiResponse<ListCosmAttestationsResponse> localVarResp = listCosmAttestationsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Published Merkle commitments. What you can check instead of trusting us.
-     * Two claims become verifiable here. &#x60;cosm_emission&#x60; commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. &#x60;cbx_liability&#x60; commits every balance, which is the half of proof-of-reserve usually hand-waved. READ &#x60;anchoredAt&#x60; BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. &#x60;totalBaseUnits&#x60; lets you check the sum without rebuilding the tree.
-     * @return ApiResponse&lt;ListCosmAttestationsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmAttestationsResponse> listCosmAttestationsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCosmAttestationsValidateBeforeCall(null);
+    private ApiResponse<ListCosmAttestationsResponse> listCosmAttestationsWithHttpInfo(String kind, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listCosmAttestationsValidateBeforeCall(kind, limit, null);
         Type localVarReturnType = new TypeToken<ListCosmAttestationsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Published Merkle commitments. What you can check instead of trusting us. (asynchronously)
-     * Two claims become verifiable here. &#x60;cosm_emission&#x60; commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. &#x60;cbx_liability&#x60; commits every balance, which is the half of proof-of-reserve usually hand-waved. READ &#x60;anchoredAt&#x60; BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. &#x60;totalBaseUnits&#x60; lets you check the sum without rebuilding the tree.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmAttestationsAsync(final ApiCallback<ListCosmAttestationsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmAttestationsAsync(String kind, BigDecimal limit, final ApiCallback<ListCosmAttestationsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCosmAttestationsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCosmAttestationsValidateBeforeCall(kind, limit, _callback);
         Type localVarReturnType = new TypeToken<ListCosmAttestationsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmAttestationsRequest {
+        private String kind;
+        private BigDecimal limit;
+
+        private APIlistCosmAttestationsRequest() {
+        }
+
+        /**
+         * Set kind
+         * @param kind  (optional)
+         * @return APIlistCosmAttestationsRequest
+         */
+        public APIlistCosmAttestationsRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistCosmAttestationsRequest
+         */
+        public APIlistCosmAttestationsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listCosmAttestations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmAttestationsCall(kind, limit, _callback);
+        }
+
+        /**
+         * Execute listCosmAttestations request
+         * @return ListCosmAttestationsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmAttestationsResponse execute() throws ApiException {
+            ApiResponse<ListCosmAttestationsResponse> localVarResp = listCosmAttestationsWithHttpInfo(kind, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmAttestations request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmAttestationsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmAttestationsResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmAttestationsWithHttpInfo(kind, limit);
+        }
+
+        /**
+         * Execute listCosmAttestations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmAttestationsResponse> _callback) throws ApiException {
+            return listCosmAttestationsAsync(kind, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listCosmAuction
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Published Merkle commitments. What you can check instead of trusting us.
+     * Two claims become verifiable here. &#x60;cosm_emission&#x60; commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. &#x60;cbx_liability&#x60; commits every balance, which is the half of proof-of-reserve usually hand-waved. READ &#x60;anchoredAt&#x60; BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. &#x60;totalBaseUnits&#x60; lets you check the sum without rebuilding the tree.
+     * @return APIlistCosmAttestationsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2906,7 +3744,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmAuctionCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmAttestationsRequest listCosmAttestations() {
+        return new APIlistCosmAttestationsRequest();
+    }
+    private okhttp3.Call listCosmAuctionCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2932,6 +3773,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (cosmeticId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cosmeticId", cosmeticId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2953,89 +3798,133 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCosmAuctionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCosmAuctionValidateBeforeCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listCosmAuctionCall(_callback);
+        okhttp3.Call localVarCall = listCosmAuctionCall(cosmeticId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Open auction listings, priced in COSM.
-     * A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. &#x60;feeBaseUnits&#x60; was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
-     * @return ListCosmAuctionResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmAuctionResponse listCosmAuction() throws ApiException {
-        ApiResponse<ListCosmAuctionResponse> localVarResp = listCosmAuctionWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Open auction listings, priced in COSM.
-     * A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. &#x60;feeBaseUnits&#x60; was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
-     * @return ApiResponse&lt;ListCosmAuctionResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmAuctionResponse> listCosmAuctionWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCosmAuctionValidateBeforeCall(null);
+    private ApiResponse<ListCosmAuctionResponse> listCosmAuctionWithHttpInfo(String cosmeticId) throws ApiException {
+        okhttp3.Call localVarCall = listCosmAuctionValidateBeforeCall(cosmeticId, null);
         Type localVarReturnType = new TypeToken<ListCosmAuctionResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Open auction listings, priced in COSM. (asynchronously)
-     * A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. &#x60;feeBaseUnits&#x60; was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmAuctionAsync(final ApiCallback<ListCosmAuctionResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmAuctionAsync(String cosmeticId, final ApiCallback<ListCosmAuctionResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCosmAuctionValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCosmAuctionValidateBeforeCall(cosmeticId, _callback);
         Type localVarReturnType = new TypeToken<ListCosmAuctionResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmAuctionRequest {
+        private String cosmeticId;
+
+        private APIlistCosmAuctionRequest() {
+        }
+
+        /**
+         * Set cosmeticId
+         * @param cosmeticId  (optional)
+         * @return APIlistCosmAuctionRequest
+         */
+        public APIlistCosmAuctionRequest cosmeticId(String cosmeticId) {
+            this.cosmeticId = cosmeticId;
+            return this;
+        }
+
+        /**
+         * Build call for listCosmAuction
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmAuctionCall(cosmeticId, _callback);
+        }
+
+        /**
+         * Execute listCosmAuction request
+         * @return ListCosmAuctionResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmAuctionResponse execute() throws ApiException {
+            ApiResponse<ListCosmAuctionResponse> localVarResp = listCosmAuctionWithHttpInfo(cosmeticId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmAuction request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmAuctionResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmAuctionResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmAuctionWithHttpInfo(cosmeticId);
+        }
+
+        /**
+         * Execute listCosmAuction request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmAuctionResponse> _callback) throws ApiException {
+            return listCosmAuctionAsync(cosmeticId, _callback);
+        }
+    }
+
     /**
-     * Build call for listCosmCosmetics
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Open auction listings, priced in COSM.
+     * A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. &#x60;feeBaseUnits&#x60; was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
+     * @return APIlistCosmAuctionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3048,7 +3937,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmCosmeticsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmAuctionRequest listCosmAuction() {
+        return new APIlistCosmAuctionRequest();
+    }
+    private okhttp3.Call listCosmCosmeticsCall(String tier, String slot, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3074,6 +3966,14 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (tier != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tier", tier));
+        }
+
+        if (slot != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("slot", slot));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3095,89 +3995,144 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCosmCosmeticsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCosmCosmeticsValidateBeforeCall(String tier, String slot, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listCosmCosmeticsCall(_callback);
+        okhttp3.Call localVarCall = listCosmCosmeticsCall(tier, slot, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The cosmetics catalogue.
-     * Tiers are DISJOINT and no SKU carries two prices: &#x60;premium&#x60; is cash only, &#x60;earned&#x60; is COSM only, &#x60;stake_exclusive&#x60; cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. &#x60;priceCents&#x60; is set only on premium, &#x60;priceBaseUnits&#x60; only on earned.
-     * @return ListCosmCosmeticsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmCosmeticsResponse listCosmCosmetics() throws ApiException {
-        ApiResponse<ListCosmCosmeticsResponse> localVarResp = listCosmCosmeticsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The cosmetics catalogue.
-     * Tiers are DISJOINT and no SKU carries two prices: &#x60;premium&#x60; is cash only, &#x60;earned&#x60; is COSM only, &#x60;stake_exclusive&#x60; cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. &#x60;priceCents&#x60; is set only on premium, &#x60;priceBaseUnits&#x60; only on earned.
-     * @return ApiResponse&lt;ListCosmCosmeticsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmCosmeticsResponse> listCosmCosmeticsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCosmCosmeticsValidateBeforeCall(null);
+    private ApiResponse<ListCosmCosmeticsResponse> listCosmCosmeticsWithHttpInfo(String tier, String slot) throws ApiException {
+        okhttp3.Call localVarCall = listCosmCosmeticsValidateBeforeCall(tier, slot, null);
         Type localVarReturnType = new TypeToken<ListCosmCosmeticsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The cosmetics catalogue. (asynchronously)
-     * Tiers are DISJOINT and no SKU carries two prices: &#x60;premium&#x60; is cash only, &#x60;earned&#x60; is COSM only, &#x60;stake_exclusive&#x60; cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. &#x60;priceCents&#x60; is set only on premium, &#x60;priceBaseUnits&#x60; only on earned.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmCosmeticsAsync(final ApiCallback<ListCosmCosmeticsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmCosmeticsAsync(String tier, String slot, final ApiCallback<ListCosmCosmeticsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCosmCosmeticsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCosmCosmeticsValidateBeforeCall(tier, slot, _callback);
         Type localVarReturnType = new TypeToken<ListCosmCosmeticsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmCosmeticsRequest {
+        private String tier;
+        private String slot;
+
+        private APIlistCosmCosmeticsRequest() {
+        }
+
+        /**
+         * Set tier
+         * @param tier  (optional)
+         * @return APIlistCosmCosmeticsRequest
+         */
+        public APIlistCosmCosmeticsRequest tier(String tier) {
+            this.tier = tier;
+            return this;
+        }
+
+        /**
+         * Set slot
+         * @param slot  (optional)
+         * @return APIlistCosmCosmeticsRequest
+         */
+        public APIlistCosmCosmeticsRequest slot(String slot) {
+            this.slot = slot;
+            return this;
+        }
+
+        /**
+         * Build call for listCosmCosmetics
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmCosmeticsCall(tier, slot, _callback);
+        }
+
+        /**
+         * Execute listCosmCosmetics request
+         * @return ListCosmCosmeticsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmCosmeticsResponse execute() throws ApiException {
+            ApiResponse<ListCosmCosmeticsResponse> localVarResp = listCosmCosmeticsWithHttpInfo(tier, slot);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmCosmetics request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmCosmeticsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmCosmeticsResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmCosmeticsWithHttpInfo(tier, slot);
+        }
+
+        /**
+         * Execute listCosmCosmetics request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmCosmeticsResponse> _callback) throws ApiException {
+            return listCosmCosmeticsAsync(tier, slot, _callback);
+        }
+    }
+
     /**
-     * Build call for listCosmGoals
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The cosmetics catalogue.
+     * Tiers are DISJOINT and no SKU carries two prices: &#x60;premium&#x60; is cash only, &#x60;earned&#x60; is COSM only, &#x60;stake_exclusive&#x60; cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. &#x60;priceCents&#x60; is set only on premium, &#x60;priceBaseUnits&#x60; only on earned.
+     * @return APIlistCosmCosmeticsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3190,7 +4145,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmGoalsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmCosmeticsRequest listCosmCosmetics() {
+        return new APIlistCosmCosmeticsRequest();
+    }
+    private okhttp3.Call listCosmGoalsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3245,81 +4203,114 @@ public class CosmApi {
 
     }
 
-    /**
-     * Community burn goal progress.
-     * Aggregate burn crossing a threshold unlocks a cosmetic for everyone who contributed — scoped to contributors, because a goal that rewarded non-participants makes contributing irrational. Only burns inside the window count; a goal counting all history would complete the moment it was created. &#x60;progressBps&#x60; is capped at 10000: the total is snapshotted on completion so a bar never reads over 100%.
-     * @return ListCosmGoalsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmGoalsResponse listCosmGoals() throws ApiException {
-        ApiResponse<ListCosmGoalsResponse> localVarResp = listCosmGoalsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Community burn goal progress.
-     * Aggregate burn crossing a threshold unlocks a cosmetic for everyone who contributed — scoped to contributors, because a goal that rewarded non-participants makes contributing irrational. Only burns inside the window count; a goal counting all history would complete the moment it was created. &#x60;progressBps&#x60; is capped at 10000: the total is snapshotted on completion so a bar never reads over 100%.
-     * @return ApiResponse&lt;ListCosmGoalsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmGoalsResponse> listCosmGoalsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCosmGoalsResponse> listCosmGoalsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCosmGoalsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCosmGoalsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Community burn goal progress. (asynchronously)
-     * Aggregate burn crossing a threshold unlocks a cosmetic for everyone who contributed — scoped to contributors, because a goal that rewarded non-participants makes contributing irrational. Only burns inside the window count; a goal counting all history would complete the moment it was created. &#x60;progressBps&#x60; is capped at 10000: the total is snapshotted on completion so a bar never reads over 100%.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmGoalsAsync(final ApiCallback<ListCosmGoalsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmGoalsAsync(final ApiCallback<ListCosmGoalsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCosmGoalsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCosmGoalsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmGoalsRequest {
+
+        private APIlistCosmGoalsRequest() {
+        }
+
+        /**
+         * Build call for listCosmGoals
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmGoalsCall(_callback);
+        }
+
+        /**
+         * Execute listCosmGoals request
+         * @return ListCosmGoalsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmGoalsResponse execute() throws ApiException {
+            ApiResponse<ListCosmGoalsResponse> localVarResp = listCosmGoalsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmGoals request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmGoalsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmGoalsResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmGoalsWithHttpInfo();
+        }
+
+        /**
+         * Execute listCosmGoals request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmGoalsResponse> _callback) throws ApiException {
+            return listCosmGoalsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCosmInventory
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Community burn goal progress.
+     * Aggregate burn crossing a threshold unlocks a cosmetic for everyone who contributed — scoped to contributors, because a goal that rewarded non-participants makes contributing irrational. Only burns inside the window count; a goal counting all history would complete the moment it was created. &#x60;progressBps&#x60; is capped at 10000: the total is snapshotted on completion so a bar never reads over 100%.
+     * @return APIlistCosmGoalsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3332,7 +4323,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmInventoryCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmGoalsRequest listCosmGoals() {
+        return new APIlistCosmGoalsRequest();
+    }
+    private okhttp3.Call listCosmInventoryCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3358,6 +4352,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (subjectId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subjectId", subjectId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3379,89 +4377,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCosmInventoryValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCosmInventoryValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'subjectId' is set
+        if (subjectId == null) {
+            throw new ApiException("Missing the required parameter 'subjectId' when calling listCosmInventory(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = listCosmInventoryCall(_callback);
+        okhttp3.Call localVarCall = listCosmInventoryCall(subjectId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Cosmetics a subject holds.
-     * &#x60;bound&#x60; is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. &#x60;editionNumber&#x60; identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
-     * @return ListCosmInventoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmInventoryResponse listCosmInventory() throws ApiException {
-        ApiResponse<ListCosmInventoryResponse> localVarResp = listCosmInventoryWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cosmetics a subject holds.
-     * &#x60;bound&#x60; is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. &#x60;editionNumber&#x60; identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
-     * @return ApiResponse&lt;ListCosmInventoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmInventoryResponse> listCosmInventoryWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCosmInventoryValidateBeforeCall(null);
+    private ApiResponse<ListCosmInventoryResponse> listCosmInventoryWithHttpInfo(String subjectId) throws ApiException {
+        okhttp3.Call localVarCall = listCosmInventoryValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<ListCosmInventoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cosmetics a subject holds. (asynchronously)
-     * &#x60;bound&#x60; is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. &#x60;editionNumber&#x60; identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmInventoryAsync(final ApiCallback<ListCosmInventoryResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmInventoryAsync(String subjectId, final ApiCallback<ListCosmInventoryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCosmInventoryValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCosmInventoryValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<ListCosmInventoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmInventoryRequest {
+        private final String subjectId;
+
+        private APIlistCosmInventoryRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for listCosmInventory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmInventoryCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute listCosmInventory request
+         * @return ListCosmInventoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmInventoryResponse execute() throws ApiException {
+            ApiResponse<ListCosmInventoryResponse> localVarResp = listCosmInventoryWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmInventory request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmInventoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmInventoryResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmInventoryWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute listCosmInventory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmInventoryResponse> _callback) throws ApiException {
+            return listCosmInventoryAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for listCosmPegs
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Cosmetics a subject holds.
+     * &#x60;bound&#x60; is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. &#x60;editionNumber&#x60; identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
+     * @param subjectId  (required)
+     * @return APIlistCosmInventoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3474,7 +4513,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmPegsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmInventoryRequest listCosmInventory(String subjectId) {
+        return new APIlistCosmInventoryRequest(subjectId);
+    }
+    private okhttp3.Call listCosmPegsCall(String sellerUserId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3500,6 +4542,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (sellerUserId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sellerUserId", sellerUserId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3521,89 +4567,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCosmPegsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCosmPegsValidateBeforeCall(String sellerUserId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'sellerUserId' is set
+        if (sellerUserId == null) {
+            throw new ApiException("Missing the required parameter 'sellerUserId' when calling listCosmPegs(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = listCosmPegsCall(_callback);
+        okhttp3.Call localVarCall = listCosmPegsCall(sellerUserId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * CBX-pegged listings and why each last moved.
-     * A peg holds a CBX ask at a dollar target. &#x60;lastReason&#x60; says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
-     * @return ListCosmPegsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmPegsResponse listCosmPegs() throws ApiException {
-        ApiResponse<ListCosmPegsResponse> localVarResp = listCosmPegsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * CBX-pegged listings and why each last moved.
-     * A peg holds a CBX ask at a dollar target. &#x60;lastReason&#x60; says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
-     * @return ApiResponse&lt;ListCosmPegsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmPegsResponse> listCosmPegsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCosmPegsValidateBeforeCall(null);
+    private ApiResponse<ListCosmPegsResponse> listCosmPegsWithHttpInfo(String sellerUserId) throws ApiException {
+        okhttp3.Call localVarCall = listCosmPegsValidateBeforeCall(sellerUserId, null);
         Type localVarReturnType = new TypeToken<ListCosmPegsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * CBX-pegged listings and why each last moved. (asynchronously)
-     * A peg holds a CBX ask at a dollar target. &#x60;lastReason&#x60; says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmPegsAsync(final ApiCallback<ListCosmPegsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmPegsAsync(String sellerUserId, final ApiCallback<ListCosmPegsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCosmPegsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCosmPegsValidateBeforeCall(sellerUserId, _callback);
         Type localVarReturnType = new TypeToken<ListCosmPegsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmPegsRequest {
+        private final String sellerUserId;
+
+        private APIlistCosmPegsRequest(String sellerUserId) {
+            this.sellerUserId = sellerUserId;
+        }
+
+        /**
+         * Build call for listCosmPegs
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmPegsCall(sellerUserId, _callback);
+        }
+
+        /**
+         * Execute listCosmPegs request
+         * @return ListCosmPegsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmPegsResponse execute() throws ApiException {
+            ApiResponse<ListCosmPegsResponse> localVarResp = listCosmPegsWithHttpInfo(sellerUserId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmPegs request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmPegsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmPegsResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmPegsWithHttpInfo(sellerUserId);
+        }
+
+        /**
+         * Execute listCosmPegs request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmPegsResponse> _callback) throws ApiException {
+            return listCosmPegsAsync(sellerUserId, _callback);
+        }
+    }
+
     /**
-     * Build call for listCosmSupplyEpochs
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * CBX-pegged listings and why each last moved.
+     * A peg holds a CBX ask at a dollar target. &#x60;lastReason&#x60; says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
+     * @param sellerUserId  (required)
+     * @return APIlistCosmPegsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3616,7 +4703,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmSupplyEpochsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmPegsRequest listCosmPegs(String sellerUserId) {
+        return new APIlistCosmPegsRequest(sellerUserId);
+    }
+    private okhttp3.Call listCosmSupplyEpochsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3671,81 +4761,114 @@ public class CosmApi {
 
     }
 
-    /**
-     * Per-epoch emission against the backstop.
-     * &#x60;demanded&#x60; is what activity would have earned at full rate; &#x60;emitted&#x60; is what was actually credited. Both are reported because storing only the second would make a refusal indistinguishable from a quiet rate cut. &#x60;ceilingBound&#x60; should be rare — the governor is the emission rate itself, which is a share of transaction value, so the ceiling binding means an anomaly rather than a busy week.
-     * @return ListCosmSupplyEpochsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmSupplyEpochsResponse listCosmSupplyEpochs() throws ApiException {
-        ApiResponse<ListCosmSupplyEpochsResponse> localVarResp = listCosmSupplyEpochsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Per-epoch emission against the backstop.
-     * &#x60;demanded&#x60; is what activity would have earned at full rate; &#x60;emitted&#x60; is what was actually credited. Both are reported because storing only the second would make a refusal indistinguishable from a quiet rate cut. &#x60;ceilingBound&#x60; should be rare — the governor is the emission rate itself, which is a share of transaction value, so the ceiling binding means an anomaly rather than a busy week.
-     * @return ApiResponse&lt;ListCosmSupplyEpochsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmSupplyEpochsResponse> listCosmSupplyEpochsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCosmSupplyEpochsResponse> listCosmSupplyEpochsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCosmSupplyEpochsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCosmSupplyEpochsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Per-epoch emission against the backstop. (asynchronously)
-     * &#x60;demanded&#x60; is what activity would have earned at full rate; &#x60;emitted&#x60; is what was actually credited. Both are reported because storing only the second would make a refusal indistinguishable from a quiet rate cut. &#x60;ceilingBound&#x60; should be rare — the governor is the emission rate itself, which is a share of transaction value, so the ceiling binding means an anomaly rather than a busy week.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmSupplyEpochsAsync(final ApiCallback<ListCosmSupplyEpochsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmSupplyEpochsAsync(final ApiCallback<ListCosmSupplyEpochsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCosmSupplyEpochsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCosmSupplyEpochsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmSupplyEpochsRequest {
+
+        private APIlistCosmSupplyEpochsRequest() {
+        }
+
+        /**
+         * Build call for listCosmSupplyEpochs
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmSupplyEpochsCall(_callback);
+        }
+
+        /**
+         * Execute listCosmSupplyEpochs request
+         * @return ListCosmSupplyEpochsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmSupplyEpochsResponse execute() throws ApiException {
+            ApiResponse<ListCosmSupplyEpochsResponse> localVarResp = listCosmSupplyEpochsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmSupplyEpochs request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmSupplyEpochsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmSupplyEpochsResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmSupplyEpochsWithHttpInfo();
+        }
+
+        /**
+         * Execute listCosmSupplyEpochs request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmSupplyEpochsResponse> _callback) throws ApiException {
+            return listCosmSupplyEpochsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCosmSupplySchedule
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Per-epoch emission against the backstop.
+     * &#x60;demanded&#x60; is what activity would have earned at full rate; &#x60;emitted&#x60; is what was actually credited. Both are reported because storing only the second would make a refusal indistinguishable from a quiet rate cut. &#x60;ceilingBound&#x60; should be rare — the governor is the emission rate itself, which is a share of transaction value, so the ceiling binding means an anomaly rather than a busy week.
+     * @return APIlistCosmSupplyEpochsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3758,7 +4881,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmSupplyScheduleCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmSupplyEpochsRequest listCosmSupplyEpochs() {
+        return new APIlistCosmSupplyEpochsRequest();
+    }
+    private okhttp3.Call listCosmSupplyScheduleCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3813,81 +4939,114 @@ public class CosmApi {
 
     }
 
-    /**
-     * The published emission taper. Fixed years ahead.
-     * Indexed on CUMULATIVE MINTED, which is monotonic and which nothing anybody does can move backwards. Net circulating supply would be self-correcting against a healthy sink and would also be reflexive — burning to hold the taper back would become a strategy. A schedule nobody can game beats a clever loop. The final step is a floor, not zero: a terminating schedule is a loyalty programme with an expiry date, where the last cohort to join earns nothing.
-     * @return ListCosmSupplyScheduleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmSupplyScheduleResponse listCosmSupplySchedule() throws ApiException {
-        ApiResponse<ListCosmSupplyScheduleResponse> localVarResp = listCosmSupplyScheduleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The published emission taper. Fixed years ahead.
-     * Indexed on CUMULATIVE MINTED, which is monotonic and which nothing anybody does can move backwards. Net circulating supply would be self-correcting against a healthy sink and would also be reflexive — burning to hold the taper back would become a strategy. A schedule nobody can game beats a clever loop. The final step is a floor, not zero: a terminating schedule is a loyalty programme with an expiry date, where the last cohort to join earns nothing.
-     * @return ApiResponse&lt;ListCosmSupplyScheduleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmSupplyScheduleResponse> listCosmSupplyScheduleWithHttpInfo() throws ApiException {
+    private ApiResponse<ListCosmSupplyScheduleResponse> listCosmSupplyScheduleWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listCosmSupplyScheduleValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListCosmSupplyScheduleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The published emission taper. Fixed years ahead. (asynchronously)
-     * Indexed on CUMULATIVE MINTED, which is monotonic and which nothing anybody does can move backwards. Net circulating supply would be self-correcting against a healthy sink and would also be reflexive — burning to hold the taper back would become a strategy. A schedule nobody can game beats a clever loop. The final step is a floor, not zero: a terminating schedule is a loyalty programme with an expiry date, where the last cohort to join earns nothing.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmSupplyScheduleAsync(final ApiCallback<ListCosmSupplyScheduleResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmSupplyScheduleAsync(final ApiCallback<ListCosmSupplyScheduleResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listCosmSupplyScheduleValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListCosmSupplyScheduleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmSupplyScheduleRequest {
+
+        private APIlistCosmSupplyScheduleRequest() {
+        }
+
+        /**
+         * Build call for listCosmSupplySchedule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmSupplyScheduleCall(_callback);
+        }
+
+        /**
+         * Execute listCosmSupplySchedule request
+         * @return ListCosmSupplyScheduleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmSupplyScheduleResponse execute() throws ApiException {
+            ApiResponse<ListCosmSupplyScheduleResponse> localVarResp = listCosmSupplyScheduleWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmSupplySchedule request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmSupplyScheduleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmSupplyScheduleResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmSupplyScheduleWithHttpInfo();
+        }
+
+        /**
+         * Execute listCosmSupplySchedule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmSupplyScheduleResponse> _callback) throws ApiException {
+            return listCosmSupplyScheduleAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCosmUnlocks
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The published emission taper. Fixed years ahead.
+     * Indexed on CUMULATIVE MINTED, which is monotonic and which nothing anybody does can move backwards. Net circulating supply would be self-correcting against a healthy sink and would also be reflexive — burning to hold the taper back would become a strategy. A schedule nobody can game beats a clever loop. The final step is a floor, not zero: a terminating schedule is a loyalty programme with an expiry date, where the last cohort to join earns nothing.
+     * @return APIlistCosmSupplyScheduleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3900,7 +5059,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmUnlocksCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmSupplyScheduleRequest listCosmSupplySchedule() {
+        return new APIlistCosmSupplyScheduleRequest();
+    }
+    private okhttp3.Call listCosmUnlocksCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3926,6 +5088,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (subjectId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subjectId", subjectId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3947,89 +5113,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCosmUnlocksValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCosmUnlocksValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'subjectId' is set
+        if (subjectId == null) {
+            throw new ApiException("Missing the required parameter 'subjectId' when calling listCosmUnlocks(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = listCosmUnlocksCall(_callback);
+        okhttp3.Call localVarCall = listCosmUnlocksCall(subjectId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Which spatial cosmetic values this subject may apply.
-     * Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
-     * @return ListCosmUnlocksResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmUnlocksResponse listCosmUnlocks() throws ApiException {
-        ApiResponse<ListCosmUnlocksResponse> localVarResp = listCosmUnlocksWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Which spatial cosmetic values this subject may apply.
-     * Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
-     * @return ApiResponse&lt;ListCosmUnlocksResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmUnlocksResponse> listCosmUnlocksWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCosmUnlocksValidateBeforeCall(null);
+    private ApiResponse<ListCosmUnlocksResponse> listCosmUnlocksWithHttpInfo(String subjectId) throws ApiException {
+        okhttp3.Call localVarCall = listCosmUnlocksValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<ListCosmUnlocksResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Which spatial cosmetic values this subject may apply. (asynchronously)
-     * Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmUnlocksAsync(final ApiCallback<ListCosmUnlocksResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmUnlocksAsync(String subjectId, final ApiCallback<ListCosmUnlocksResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCosmUnlocksValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCosmUnlocksValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<ListCosmUnlocksResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmUnlocksRequest {
+        private final String subjectId;
+
+        private APIlistCosmUnlocksRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for listCosmUnlocks
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmUnlocksCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute listCosmUnlocks request
+         * @return ListCosmUnlocksResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmUnlocksResponse execute() throws ApiException {
+            ApiResponse<ListCosmUnlocksResponse> localVarResp = listCosmUnlocksWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmUnlocks request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmUnlocksResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmUnlocksResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmUnlocksWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute listCosmUnlocks request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmUnlocksResponse> _callback) throws ApiException {
+            return listCosmUnlocksAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for listCosmWithdrawals
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Which spatial cosmetic values this subject may apply.
+     * Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
+     * @param subjectId  (required)
+     * @return APIlistCosmUnlocksRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4042,7 +5249,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCosmWithdrawalsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistCosmUnlocksRequest listCosmUnlocks(String subjectId) {
+        return new APIlistCosmUnlocksRequest(subjectId);
+    }
+    private okhttp3.Call listCosmWithdrawalsCall(String subjectId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4068,6 +5278,10 @@ public class CosmApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (subjectId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("subjectId", subjectId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -4089,90 +5303,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCosmWithdrawalsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCosmWithdrawalsValidateBeforeCall(String subjectId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'subjectId' is set
+        if (subjectId == null) {
+            throw new ApiException("Missing the required parameter 'subjectId' when calling listCosmWithdrawals(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = listCosmWithdrawalsCall(_callback);
+        okhttp3.Call localVarCall = listCosmWithdrawalsCall(subjectId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Withdrawal history, and whether withdrawals are open at all.
-     * COSM does not leave the platform yet. &#x60;open&#x60; is false and &#x60;outstanding&#x60; lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
-     * @return ListCosmWithdrawalsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCosmWithdrawalsResponse listCosmWithdrawals() throws ApiException {
-        ApiResponse<ListCosmWithdrawalsResponse> localVarResp = listCosmWithdrawalsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Withdrawal history, and whether withdrawals are open at all.
-     * COSM does not leave the platform yet. &#x60;open&#x60; is false and &#x60;outstanding&#x60; lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
-     * @return ApiResponse&lt;ListCosmWithdrawalsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCosmWithdrawalsResponse> listCosmWithdrawalsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCosmWithdrawalsValidateBeforeCall(null);
+    private ApiResponse<ListCosmWithdrawalsResponse> listCosmWithdrawalsWithHttpInfo(String subjectId) throws ApiException {
+        okhttp3.Call localVarCall = listCosmWithdrawalsValidateBeforeCall(subjectId, null);
         Type localVarReturnType = new TypeToken<ListCosmWithdrawalsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Withdrawal history, and whether withdrawals are open at all. (asynchronously)
-     * COSM does not leave the platform yet. &#x60;open&#x60; is false and &#x60;outstanding&#x60; lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listCosmWithdrawalsAsync(final ApiCallback<ListCosmWithdrawalsResponse> _callback) throws ApiException {
+    private okhttp3.Call listCosmWithdrawalsAsync(String subjectId, final ApiCallback<ListCosmWithdrawalsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCosmWithdrawalsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listCosmWithdrawalsValidateBeforeCall(subjectId, _callback);
         Type localVarReturnType = new TypeToken<ListCosmWithdrawalsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistCosmWithdrawalsRequest {
+        private final String subjectId;
+
+        private APIlistCosmWithdrawalsRequest(String subjectId) {
+            this.subjectId = subjectId;
+        }
+
+        /**
+         * Build call for listCosmWithdrawals
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCosmWithdrawalsCall(subjectId, _callback);
+        }
+
+        /**
+         * Execute listCosmWithdrawals request
+         * @return ListCosmWithdrawalsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCosmWithdrawalsResponse execute() throws ApiException {
+            ApiResponse<ListCosmWithdrawalsResponse> localVarResp = listCosmWithdrawalsWithHttpInfo(subjectId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCosmWithdrawals request with HTTP info returned
+         * @return ApiResponse&lt;ListCosmWithdrawalsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCosmWithdrawalsResponse> executeWithHttpInfo() throws ApiException {
+            return listCosmWithdrawalsWithHttpInfo(subjectId);
+        }
+
+        /**
+         * Execute listCosmWithdrawals request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCosmWithdrawalsResponse> _callback) throws ApiException {
+            return listCosmWithdrawalsAsync(subjectId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateCosmCosmeticUnlock
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Withdrawal history, and whether withdrawals are open at all.
+     * COSM does not leave the platform yet. &#x60;open&#x60; is false and &#x60;outstanding&#x60; lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
+     * @param subjectId  (required)
+     * @return APIlistCosmWithdrawalsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4185,7 +5439,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCosmCosmeticUnlockCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistCosmWithdrawalsRequest listCosmWithdrawals(String subjectId) {
+        return new APIlistCosmWithdrawalsRequest(subjectId);
+    }
+    private okhttp3.Call updateCosmCosmeticUnlockCall(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4200,7 +5457,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateCosmCosmeticUnlockRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/cosmetics/{id}/unlock"
@@ -4221,7 +5478,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4233,97 +5490,138 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateCosmCosmeticUnlockValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateCosmCosmeticUnlockValidateBeforeCall(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateCosmCosmeticUnlock(Async)");
         }
         
+        // verify the required parameter 'updateCosmCosmeticUnlockRequest' is set
+        if (updateCosmCosmeticUnlockRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateCosmCosmeticUnlockRequest' when calling updateCosmCosmeticUnlock(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateCosmCosmeticUnlockCall(id, _callback);
+        okhttp3.Call localVarCall = updateCosmCosmeticUnlockCall(id, updateCosmCosmeticUnlockRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set (or clear) what a cosmetic unlocks spatially.
-     * A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
-     * @param id  (required)
-     * @return UpdateCosmCosmeticUnlockResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateCosmCosmeticUnlockResponse updateCosmCosmeticUnlock(String id) throws ApiException {
-        ApiResponse<UpdateCosmCosmeticUnlockResponse> localVarResp = updateCosmCosmeticUnlockWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set (or clear) what a cosmetic unlocks spatially.
-     * A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateCosmCosmeticUnlockResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateCosmCosmeticUnlockResponse> updateCosmCosmeticUnlockWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateCosmCosmeticUnlockValidateBeforeCall(id, null);
+    private ApiResponse<UpdateCosmCosmeticUnlockResponse> updateCosmCosmeticUnlockWithHttpInfo(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateCosmCosmeticUnlockValidateBeforeCall(id, updateCosmCosmeticUnlockRequest, null);
         Type localVarReturnType = new TypeToken<UpdateCosmCosmeticUnlockResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set (or clear) what a cosmetic unlocks spatially. (asynchronously)
-     * A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateCosmCosmeticUnlockAsync(String id, final ApiCallback<UpdateCosmCosmeticUnlockResponse> _callback) throws ApiException {
+    private okhttp3.Call updateCosmCosmeticUnlockAsync(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest, final ApiCallback<UpdateCosmCosmeticUnlockResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateCosmCosmeticUnlockValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateCosmCosmeticUnlockValidateBeforeCall(id, updateCosmCosmeticUnlockRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateCosmCosmeticUnlockResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateCosmCosmeticUnlockRequest {
+        private final String id;
+        private final UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest;
+
+        private APIupdateCosmCosmeticUnlockRequest(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest) {
+            this.id = id;
+            this.updateCosmCosmeticUnlockRequest = updateCosmCosmeticUnlockRequest;
+        }
+
+        /**
+         * Build call for updateCosmCosmeticUnlock
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateCosmCosmeticUnlockCall(id, updateCosmCosmeticUnlockRequest, _callback);
+        }
+
+        /**
+         * Execute updateCosmCosmeticUnlock request
+         * @return UpdateCosmCosmeticUnlockResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateCosmCosmeticUnlockResponse execute() throws ApiException {
+            ApiResponse<UpdateCosmCosmeticUnlockResponse> localVarResp = updateCosmCosmeticUnlockWithHttpInfo(id, updateCosmCosmeticUnlockRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateCosmCosmeticUnlock request with HTTP info returned
+         * @return ApiResponse&lt;UpdateCosmCosmeticUnlockResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateCosmCosmeticUnlockResponse> executeWithHttpInfo() throws ApiException {
+            return updateCosmCosmeticUnlockWithHttpInfo(id, updateCosmCosmeticUnlockRequest);
+        }
+
+        /**
+         * Execute updateCosmCosmeticUnlock request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateCosmCosmeticUnlockResponse> _callback) throws ApiException {
+            return updateCosmCosmeticUnlockAsync(id, updateCosmCosmeticUnlockRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateCosmPeg
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set (or clear) what a cosmetic unlocks spatially.
+     * A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
+     * @param id  (required)
+     * @param updateCosmCosmeticUnlockRequest  (required)
+     * @return APIupdateCosmCosmeticUnlockRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4336,7 +5634,10 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCosmPegCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlock(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest) {
+        return new APIupdateCosmCosmeticUnlockRequest(id, updateCosmCosmeticUnlockRequest);
+    }
+    private okhttp3.Call updateCosmPegCall(UpdateCosmPegRequest updateCosmPegRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4351,7 +5652,7 @@ public class CosmApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateCosmPegRequest;
 
         // create path and map variables
         String localVarPath = "/v1/cosm/pegs";
@@ -4371,7 +5672,7 @@ public class CosmApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4383,65 +5684,130 @@ public class CosmApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateCosmPegValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateCosmPegValidateBeforeCall(UpdateCosmPegRequest updateCosmPegRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateCosmPegRequest' is set
+        if (updateCosmPegRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateCosmPegRequest' when calling updateCosmPeg(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateCosmPegCall(_callback);
+        okhttp3.Call localVarCall = updateCosmPegCall(updateCosmPegRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set or update a CBX price peg. OFF unless you turn it on.
-     * Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: &#x60;maxChangeBps&#x60; stops one bad reading posting an absurd ask (it converges over cycles instead), &#x60;floorBaseUnits&#x60; and &#x60;ceilingBaseUnits&#x60; are YOUR limits so a sustained real move never posts a price you did not consider, and &#x60;minChangeBps&#x60; stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
-     * @return UpdateCosmPegResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateCosmPegResponse updateCosmPeg() throws ApiException {
-        ApiResponse<UpdateCosmPegResponse> localVarResp = updateCosmPegWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set or update a CBX price peg. OFF unless you turn it on.
-     * Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: &#x60;maxChangeBps&#x60; stops one bad reading posting an absurd ask (it converges over cycles instead), &#x60;floorBaseUnits&#x60; and &#x60;ceilingBaseUnits&#x60; are YOUR limits so a sustained real move never posts a price you did not consider, and &#x60;minChangeBps&#x60; stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
-     * @return ApiResponse&lt;UpdateCosmPegResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateCosmPegResponse> updateCosmPegWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateCosmPegValidateBeforeCall(null);
+    private ApiResponse<UpdateCosmPegResponse> updateCosmPegWithHttpInfo(UpdateCosmPegRequest updateCosmPegRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateCosmPegValidateBeforeCall(updateCosmPegRequest, null);
         Type localVarReturnType = new TypeToken<UpdateCosmPegResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateCosmPegAsync(UpdateCosmPegRequest updateCosmPegRequest, final ApiCallback<UpdateCosmPegResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateCosmPegValidateBeforeCall(updateCosmPegRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateCosmPegResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateCosmPegRequest {
+        private final UpdateCosmPegRequest updateCosmPegRequest;
+
+        private APIupdateCosmPegRequest(UpdateCosmPegRequest updateCosmPegRequest) {
+            this.updateCosmPegRequest = updateCosmPegRequest;
+        }
+
+        /**
+         * Build call for updateCosmPeg
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateCosmPegCall(updateCosmPegRequest, _callback);
+        }
+
+        /**
+         * Execute updateCosmPeg request
+         * @return UpdateCosmPegResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateCosmPegResponse execute() throws ApiException {
+            ApiResponse<UpdateCosmPegResponse> localVarResp = updateCosmPegWithHttpInfo(updateCosmPegRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateCosmPeg request with HTTP info returned
+         * @return ApiResponse&lt;UpdateCosmPegResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateCosmPegResponse> executeWithHttpInfo() throws ApiException {
+            return updateCosmPegWithHttpInfo(updateCosmPegRequest);
+        }
+
+        /**
+         * Execute updateCosmPeg request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateCosmPegResponse> _callback) throws ApiException {
+            return updateCosmPegAsync(updateCosmPegRequest, _callback);
+        }
+    }
+
     /**
-     * Set or update a CBX price peg. OFF unless you turn it on. (asynchronously)
+     * Set or update a CBX price peg. OFF unless you turn it on.
      * Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: &#x60;maxChangeBps&#x60; stops one bad reading posting an absurd ask (it converges over cycles instead), &#x60;floorBaseUnits&#x60; and &#x60;ceilingBaseUnits&#x60; are YOUR limits so a sustained real move never posts a price you did not consider, and &#x60;minChangeBps&#x60; stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateCosmPegRequest  (required)
+     * @return APIupdateCosmPegRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4454,11 +5820,7 @@ public class CosmApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCosmPegAsync(final ApiCallback<UpdateCosmPegResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateCosmPegValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<UpdateCosmPegResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateCosmPegRequest updateCosmPeg(UpdateCosmPegRequest updateCosmPegRequest) {
+        return new APIupdateCosmPegRequest(updateCosmPegRequest);
     }
 }

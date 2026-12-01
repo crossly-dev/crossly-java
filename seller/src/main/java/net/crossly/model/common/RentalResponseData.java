@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,14 +28,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.crossly.model.common.RentalResponseDataInspection;
+import net.crossly.model.common.ItemOk;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.threeten.bp.OffsetDateTime;
 
 /**
  * RentalResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class RentalResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -49,6 +49,10 @@ public class RentalResponseData {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
   public static final String SERIALIZED_NAME_DAYS = "days";
   @SerializedName(SERIALIZED_NAME_DAYS)
   private BigDecimal days;
@@ -56,10 +60,6 @@ public class RentalResponseData {
   public static final String SERIALIZED_NAME_PLATFORM_LISTING_ID = "platformListingId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_LISTING_ID)
   private String platformListingId;
-
-  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
-  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
-  private String storefrontId;
 
   public static final String SERIALIZED_NAME_SHIPPED_AT = "shippedAt";
   @SerializedName(SERIALIZED_NAME_SHIPPED_AT)
@@ -77,17 +77,33 @@ public class RentalResponseData {
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
   private String orderId;
 
-  public static final String SERIALIZED_NAME_INSPECTED_AT = "inspectedAt";
-  @SerializedName(SERIALIZED_NAME_INSPECTED_AT)
-  private OffsetDateTime inspectedAt;
-
-  public static final String SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID = "stripePaymentIntentId";
-  @SerializedName(SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID)
-  private String stripePaymentIntentId;
+  public static final String SERIALIZED_NAME_SHIPPING_CENTS = "shippingCents";
+  @SerializedName(SERIALIZED_NAME_SHIPPING_CENTS)
+  private BigDecimal shippingCents;
 
   public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
+
+  public static final String SERIALIZED_NAME_APPROVED_AT = "approvedAt";
+  @SerializedName(SERIALIZED_NAME_APPROVED_AT)
+  private OffsetDateTime approvedAt;
+
+  public static final String SERIALIZED_NAME_CLOSED_AT = "closedAt";
+  @SerializedName(SERIALIZED_NAME_CLOSED_AT)
+  private OffsetDateTime closedAt;
+
+  public static final String SERIALIZED_NAME_INSPECTED_AT = "inspectedAt";
+  @SerializedName(SERIALIZED_NAME_INSPECTED_AT)
+  private OffsetDateTime inspectedAt;
+
+  public static final String SERIALIZED_NAME_RETURN_LABEL_URL = "returnLabelUrl";
+  @SerializedName(SERIALIZED_NAME_RETURN_LABEL_URL)
+  private String returnLabelUrl;
+
+  public static final String SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID = "stripePaymentIntentId";
+  @SerializedName(SERIALIZED_NAME_STRIPE_PAYMENT_INTENT_ID)
+  private String stripePaymentIntentId;
 
   public static final String SERIALIZED_NAME_PAYOUT_ACCOUNT_ID = "payoutAccountId";
   @SerializedName(SERIALIZED_NAME_PAYOUT_ACCOUNT_ID)
@@ -96,22 +112,6 @@ public class RentalResponseData {
   public static final String SERIALIZED_NAME_CROSSLY_FEE_CENTS = "crosslyFeeCents";
   @SerializedName(SERIALIZED_NAME_CROSSLY_FEE_CENTS)
   private BigDecimal crosslyFeeCents;
-
-  public static final String SERIALIZED_NAME_SHIPPING_CENTS = "shippingCents";
-  @SerializedName(SERIALIZED_NAME_SHIPPING_CENTS)
-  private BigDecimal shippingCents;
-
-  public static final String SERIALIZED_NAME_RETURN_LABEL_URL = "returnLabelUrl";
-  @SerializedName(SERIALIZED_NAME_RETURN_LABEL_URL)
-  private String returnLabelUrl;
-
-  public static final String SERIALIZED_NAME_CLOSED_AT = "closedAt";
-  @SerializedName(SERIALIZED_NAME_CLOSED_AT)
-  private OffsetDateTime closedAt;
-
-  public static final String SERIALIZED_NAME_APPROVED_AT = "approvedAt";
-  @SerializedName(SERIALIZED_NAME_APPROVED_AT)
-  private OffsetDateTime approvedAt;
 
   public static final String SERIALIZED_NAME_TERMS = "terms";
   @SerializedName(SERIALIZED_NAME_TERMS)
@@ -247,7 +247,7 @@ public class RentalResponseData {
 
   public static final String SERIALIZED_NAME_INSPECTION = "inspection";
   @SerializedName(SERIALIZED_NAME_INSPECTION)
-  private List<RentalResponseDataInspection> inspection = new ArrayList<RentalResponseDataInspection>();
+  private List<ItemOk> inspection = new ArrayList<ItemOk>();
 
   public static final String SERIALIZED_NAME_BOUGHT_OUT_AT = "boughtOutAt";
   @SerializedName(SERIALIZED_NAME_BOUGHT_OUT_AT)
@@ -333,6 +333,29 @@ public class RentalResponseData {
   }
 
 
+  public RentalResponseData storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
   public RentalResponseData days(BigDecimal days) {
     
     this.days = days;
@@ -376,29 +399,6 @@ public class RentalResponseData {
 
   public void setPlatformListingId(String platformListingId) {
     this.platformListingId = platformListingId;
-  }
-
-
-  public RentalResponseData storefrontId(String storefrontId) {
-    
-    this.storefrontId = storefrontId;
-    return this;
-  }
-
-   /**
-   * Get storefrontId
-   * @return storefrontId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStorefrontId() {
-    return storefrontId;
-  }
-
-
-  public void setStorefrontId(String storefrontId) {
-    this.storefrontId = storefrontId;
   }
 
 
@@ -494,49 +494,26 @@ public class RentalResponseData {
   }
 
 
-  public RentalResponseData inspectedAt(OffsetDateTime inspectedAt) {
+  public RentalResponseData shippingCents(BigDecimal shippingCents) {
     
-    this.inspectedAt = inspectedAt;
+    this.shippingCents = shippingCents;
     return this;
   }
 
    /**
-   * Get inspectedAt
-   * @return inspectedAt
+   * Get shippingCents
+   * @return shippingCents
   **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
 
-  public OffsetDateTime getInspectedAt() {
-    return inspectedAt;
+  public BigDecimal getShippingCents() {
+    return shippingCents;
   }
 
 
-  public void setInspectedAt(OffsetDateTime inspectedAt) {
-    this.inspectedAt = inspectedAt;
-  }
-
-
-  public RentalResponseData stripePaymentIntentId(String stripePaymentIntentId) {
-    
-    this.stripePaymentIntentId = stripePaymentIntentId;
-    return this;
-  }
-
-   /**
-   * Get stripePaymentIntentId
-   * @return stripePaymentIntentId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStripePaymentIntentId() {
-    return stripePaymentIntentId;
-  }
-
-
-  public void setStripePaymentIntentId(String stripePaymentIntentId) {
-    this.stripePaymentIntentId = stripePaymentIntentId;
+  public void setShippingCents(BigDecimal shippingCents) {
+    this.shippingCents = shippingCents;
   }
 
 
@@ -560,6 +537,121 @@ public class RentalResponseData {
 
   public void setSellerUserId(String sellerUserId) {
     this.sellerUserId = sellerUserId;
+  }
+
+
+  public RentalResponseData approvedAt(OffsetDateTime approvedAt) {
+    
+    this.approvedAt = approvedAt;
+    return this;
+  }
+
+   /**
+   * Get approvedAt
+   * @return approvedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getApprovedAt() {
+    return approvedAt;
+  }
+
+
+  public void setApprovedAt(OffsetDateTime approvedAt) {
+    this.approvedAt = approvedAt;
+  }
+
+
+  public RentalResponseData closedAt(OffsetDateTime closedAt) {
+    
+    this.closedAt = closedAt;
+    return this;
+  }
+
+   /**
+   * Get closedAt
+   * @return closedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getClosedAt() {
+    return closedAt;
+  }
+
+
+  public void setClosedAt(OffsetDateTime closedAt) {
+    this.closedAt = closedAt;
+  }
+
+
+  public RentalResponseData inspectedAt(OffsetDateTime inspectedAt) {
+    
+    this.inspectedAt = inspectedAt;
+    return this;
+  }
+
+   /**
+   * Get inspectedAt
+   * @return inspectedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getInspectedAt() {
+    return inspectedAt;
+  }
+
+
+  public void setInspectedAt(OffsetDateTime inspectedAt) {
+    this.inspectedAt = inspectedAt;
+  }
+
+
+  public RentalResponseData returnLabelUrl(String returnLabelUrl) {
+    
+    this.returnLabelUrl = returnLabelUrl;
+    return this;
+  }
+
+   /**
+   * Get returnLabelUrl
+   * @return returnLabelUrl
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReturnLabelUrl() {
+    return returnLabelUrl;
+  }
+
+
+  public void setReturnLabelUrl(String returnLabelUrl) {
+    this.returnLabelUrl = returnLabelUrl;
+  }
+
+
+  public RentalResponseData stripePaymentIntentId(String stripePaymentIntentId) {
+    
+    this.stripePaymentIntentId = stripePaymentIntentId;
+    return this;
+  }
+
+   /**
+   * Get stripePaymentIntentId
+   * @return stripePaymentIntentId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStripePaymentIntentId() {
+    return stripePaymentIntentId;
+  }
+
+
+  public void setStripePaymentIntentId(String stripePaymentIntentId) {
+    this.stripePaymentIntentId = stripePaymentIntentId;
   }
 
 
@@ -606,98 +698,6 @@ public class RentalResponseData {
 
   public void setCrosslyFeeCents(BigDecimal crosslyFeeCents) {
     this.crosslyFeeCents = crosslyFeeCents;
-  }
-
-
-  public RentalResponseData shippingCents(BigDecimal shippingCents) {
-    
-    this.shippingCents = shippingCents;
-    return this;
-  }
-
-   /**
-   * Get shippingCents
-   * @return shippingCents
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal getShippingCents() {
-    return shippingCents;
-  }
-
-
-  public void setShippingCents(BigDecimal shippingCents) {
-    this.shippingCents = shippingCents;
-  }
-
-
-  public RentalResponseData returnLabelUrl(String returnLabelUrl) {
-    
-    this.returnLabelUrl = returnLabelUrl;
-    return this;
-  }
-
-   /**
-   * Get returnLabelUrl
-   * @return returnLabelUrl
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getReturnLabelUrl() {
-    return returnLabelUrl;
-  }
-
-
-  public void setReturnLabelUrl(String returnLabelUrl) {
-    this.returnLabelUrl = returnLabelUrl;
-  }
-
-
-  public RentalResponseData closedAt(OffsetDateTime closedAt) {
-    
-    this.closedAt = closedAt;
-    return this;
-  }
-
-   /**
-   * Get closedAt
-   * @return closedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getClosedAt() {
-    return closedAt;
-  }
-
-
-  public void setClosedAt(OffsetDateTime closedAt) {
-    this.closedAt = closedAt;
-  }
-
-
-  public RentalResponseData approvedAt(OffsetDateTime approvedAt) {
-    
-    this.approvedAt = approvedAt;
-    return this;
-  }
-
-   /**
-   * Get approvedAt
-   * @return approvedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getApprovedAt() {
-    return approvedAt;
-  }
-
-
-  public void setApprovedAt(OffsetDateTime approvedAt) {
-    this.approvedAt = approvedAt;
   }
 
 
@@ -1503,13 +1503,13 @@ public class RentalResponseData {
   }
 
 
-  public RentalResponseData inspection(List<RentalResponseDataInspection> inspection) {
+  public RentalResponseData inspection(List<ItemOk> inspection) {
     
     this.inspection = inspection;
     return this;
   }
 
-  public RentalResponseData addInspectionItem(RentalResponseDataInspection inspectionItem) {
+  public RentalResponseData addInspectionItem(ItemOk inspectionItem) {
     this.inspection.add(inspectionItem);
     return this;
   }
@@ -1521,12 +1521,12 @@ public class RentalResponseData {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<RentalResponseDataInspection> getInspection() {
+  public List<ItemOk> getInspection() {
     return inspection;
   }
 
 
-  public void setInspection(List<RentalResponseDataInspection> inspection) {
+  public void setInspection(List<ItemOk> inspection) {
     this.inspection = inspection;
   }
 
@@ -1612,22 +1612,22 @@ public class RentalResponseData {
     return Objects.equals(this.id, rentalResponseData.id) &&
         Objects.equals(this.createdAt, rentalResponseData.createdAt) &&
         Objects.equals(this.status, rentalResponseData.status) &&
+        Objects.equals(this.storefrontId, rentalResponseData.storefrontId) &&
         Objects.equals(this.days, rentalResponseData.days) &&
         Objects.equals(this.platformListingId, rentalResponseData.platformListingId) &&
-        Objects.equals(this.storefrontId, rentalResponseData.storefrontId) &&
         Objects.equals(this.shippedAt, rentalResponseData.shippedAt) &&
         Objects.equals(this.deliveredAt, rentalResponseData.deliveredAt) &&
         Objects.equals(this.cancelledAt, rentalResponseData.cancelledAt) &&
         Objects.equals(this.orderId, rentalResponseData.orderId) &&
-        Objects.equals(this.inspectedAt, rentalResponseData.inspectedAt) &&
-        Objects.equals(this.stripePaymentIntentId, rentalResponseData.stripePaymentIntentId) &&
+        Objects.equals(this.shippingCents, rentalResponseData.shippingCents) &&
         Objects.equals(this.sellerUserId, rentalResponseData.sellerUserId) &&
+        Objects.equals(this.approvedAt, rentalResponseData.approvedAt) &&
+        Objects.equals(this.closedAt, rentalResponseData.closedAt) &&
+        Objects.equals(this.inspectedAt, rentalResponseData.inspectedAt) &&
+        Objects.equals(this.returnLabelUrl, rentalResponseData.returnLabelUrl) &&
+        Objects.equals(this.stripePaymentIntentId, rentalResponseData.stripePaymentIntentId) &&
         Objects.equals(this.payoutAccountId, rentalResponseData.payoutAccountId) &&
         Objects.equals(this.crosslyFeeCents, rentalResponseData.crosslyFeeCents) &&
-        Objects.equals(this.shippingCents, rentalResponseData.shippingCents) &&
-        Objects.equals(this.returnLabelUrl, rentalResponseData.returnLabelUrl) &&
-        Objects.equals(this.closedAt, rentalResponseData.closedAt) &&
-        Objects.equals(this.approvedAt, rentalResponseData.approvedAt) &&
         Objects.equals(this.terms, rentalResponseData.terms) &&
         Objects.equals(this.depositCents, rentalResponseData.depositCents) &&
         Objects.equals(this.outboundLabelUrl, rentalResponseData.outboundLabelUrl) &&
@@ -1673,7 +1673,7 @@ public class RentalResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, status, days, platformListingId, storefrontId, shippedAt, deliveredAt, cancelledAt, orderId, inspectedAt, stripePaymentIntentId, sellerUserId, payoutAccountId, crosslyFeeCents, shippingCents, returnLabelUrl, closedAt, approvedAt, terms, depositCents, outboundLabelUrl, claimedAt, fulfilment, shipTo, renterUserId, startDate, endDate, rentCents, shipFrom, outboundTracking, returnTracking, returnedAt, claimCents, claimNote, claimPhotos, claimDisputed, depositRefundedCents, approvalDueAt, conditionPhotosOut, conditionPhotosIn, unitIndex, charges, damageWaiver, cleaningFeeCents, damageWaiverCents, lateFeeCents, rentRefundedCents, payoutTiming, payoutReleasedAt, returnShippedAt, conditionPhotosReturn, inspection, boughtOutAt, buyoutCents, notReturnedAt);
+    return Objects.hash(id, createdAt, status, storefrontId, days, platformListingId, shippedAt, deliveredAt, cancelledAt, orderId, shippingCents, sellerUserId, approvedAt, closedAt, inspectedAt, returnLabelUrl, stripePaymentIntentId, payoutAccountId, crosslyFeeCents, terms, depositCents, outboundLabelUrl, claimedAt, fulfilment, shipTo, renterUserId, startDate, endDate, rentCents, shipFrom, outboundTracking, returnTracking, returnedAt, claimCents, claimNote, claimPhotos, claimDisputed, depositRefundedCents, approvalDueAt, conditionPhotosOut, conditionPhotosIn, unitIndex, charges, damageWaiver, cleaningFeeCents, damageWaiverCents, lateFeeCents, rentRefundedCents, payoutTiming, payoutReleasedAt, returnShippedAt, conditionPhotosReturn, inspection, boughtOutAt, buyoutCents, notReturnedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1690,22 +1690,22 @@ public class RentalResponseData {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    days: ").append(toIndentedString(days)).append("\n");
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
-    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    shippedAt: ").append(toIndentedString(shippedAt)).append("\n");
     sb.append("    deliveredAt: ").append(toIndentedString(deliveredAt)).append("\n");
     sb.append("    cancelledAt: ").append(toIndentedString(cancelledAt)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
-    sb.append("    inspectedAt: ").append(toIndentedString(inspectedAt)).append("\n");
-    sb.append("    stripePaymentIntentId: ").append(toIndentedString(stripePaymentIntentId)).append("\n");
+    sb.append("    shippingCents: ").append(toIndentedString(shippingCents)).append("\n");
     sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    approvedAt: ").append(toIndentedString(approvedAt)).append("\n");
+    sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");
+    sb.append("    inspectedAt: ").append(toIndentedString(inspectedAt)).append("\n");
+    sb.append("    returnLabelUrl: ").append(toIndentedString(returnLabelUrl)).append("\n");
+    sb.append("    stripePaymentIntentId: ").append(toIndentedString(stripePaymentIntentId)).append("\n");
     sb.append("    payoutAccountId: ").append(toIndentedString(payoutAccountId)).append("\n");
     sb.append("    crosslyFeeCents: ").append(toIndentedString(crosslyFeeCents)).append("\n");
-    sb.append("    shippingCents: ").append(toIndentedString(shippingCents)).append("\n");
-    sb.append("    returnLabelUrl: ").append(toIndentedString(returnLabelUrl)).append("\n");
-    sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");
-    sb.append("    approvedAt: ").append(toIndentedString(approvedAt)).append("\n");
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
     sb.append("    depositCents: ").append(toIndentedString(depositCents)).append("\n");
     sb.append("    outboundLabelUrl: ").append(toIndentedString(outboundLabelUrl)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,12 +24,13 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
+import net.crossly.model.book.CreateBookExpenseResponseDataPossibleDuplicateOf;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateBookExpenseResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateBookExpenseResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -125,6 +126,22 @@ public class CreateBookExpenseResponseData {
   public static final String SERIALIZED_NAME_SOURCE = "source";
   @SerializedName(SERIALIZED_NAME_SOURCE)
   private String source;
+
+  public static final String SERIALIZED_NAME_SOURCE_REF = "sourceRef";
+  @SerializedName(SERIALIZED_NAME_SOURCE_REF)
+  private String sourceRef;
+
+  public static final String SERIALIZED_NAME_SOURCE_LABEL = "sourceLabel";
+  @SerializedName(SERIALIZED_NAME_SOURCE_LABEL)
+  private String sourceLabel;
+
+  public static final String SERIALIZED_NAME_CROSSLY = "crossly";
+  @SerializedName(SERIALIZED_NAME_CROSSLY)
+  private Boolean crossly;
+
+  public static final String SERIALIZED_NAME_POSSIBLE_DUPLICATE_OF = "possibleDuplicateOf";
+  @SerializedName(SERIALIZED_NAME_POSSIBLE_DUPLICATE_OF)
+  private CreateBookExpenseResponseDataPossibleDuplicateOf possibleDuplicateOf;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -421,6 +438,98 @@ public class CreateBookExpenseResponseData {
   }
 
 
+  public CreateBookExpenseResponseData sourceRef(String sourceRef) {
+    
+    this.sourceRef = sourceRef;
+    return this;
+  }
+
+   /**
+   * The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.
+   * @return sourceRef
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.")
+
+  public String getSourceRef() {
+    return sourceRef;
+  }
+
+
+  public void setSourceRef(String sourceRef) {
+    this.sourceRef = sourceRef;
+  }
+
+
+  public CreateBookExpenseResponseData sourceLabel(String sourceLabel) {
+    
+    this.sourceLabel = sourceLabel;
+    return this;
+  }
+
+   /**
+   * Where it came from in words (\&quot;Crossly ads\&quot;, \&quot;Entered by you\&quot;).
+   * @return sourceLabel
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Where it came from in words (\"Crossly ads\", \"Entered by you\").")
+
+  public String getSourceLabel() {
+    return sourceLabel;
+  }
+
+
+  public void setSourceLabel(String sourceLabel) {
+    this.sourceLabel = sourceLabel;
+  }
+
+
+  public CreateBookExpenseResponseData crossly(Boolean crossly) {
+    
+    this.crossly = crossly;
+    return this;
+  }
+
+   /**
+   * Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.
+   * @return crossly
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.")
+
+  public Boolean getCrossly() {
+    return crossly;
+  }
+
+
+  public void setCrossly(Boolean crossly) {
+    this.crossly = crossly;
+  }
+
+
+  public CreateBookExpenseResponseData possibleDuplicateOf(CreateBookExpenseResponseDataPossibleDuplicateOf possibleDuplicateOf) {
+    
+    this.possibleDuplicateOf = possibleDuplicateOf;
+    return this;
+  }
+
+   /**
+   * Get possibleDuplicateOf
+   * @return possibleDuplicateOf
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public CreateBookExpenseResponseDataPossibleDuplicateOf getPossibleDuplicateOf() {
+    return possibleDuplicateOf;
+  }
+
+
+  public void setPossibleDuplicateOf(CreateBookExpenseResponseDataPossibleDuplicateOf possibleDuplicateOf) {
+    this.possibleDuplicateOf = possibleDuplicateOf;
+  }
+
+
   public CreateBookExpenseResponseData createdAt(String createdAt) {
     
     this.createdAt = createdAt;
@@ -534,6 +643,10 @@ public class CreateBookExpenseResponseData {
         Objects.equals(this.recurring, createBookExpenseResponseData.recurring) &&
         Objects.equals(this.recurringUntil, createBookExpenseResponseData.recurringUntil) &&
         Objects.equals(this.source, createBookExpenseResponseData.source) &&
+        Objects.equals(this.sourceRef, createBookExpenseResponseData.sourceRef) &&
+        Objects.equals(this.sourceLabel, createBookExpenseResponseData.sourceLabel) &&
+        Objects.equals(this.crossly, createBookExpenseResponseData.crossly) &&
+        Objects.equals(this.possibleDuplicateOf, createBookExpenseResponseData.possibleDuplicateOf) &&
         Objects.equals(this.createdAt, createBookExpenseResponseData.createdAt) &&
         Objects.equals(this.updatedAt, createBookExpenseResponseData.updatedAt) &&
         Objects.equals(this.occurrences, createBookExpenseResponseData.occurrences) &&
@@ -546,7 +659,7 @@ public class CreateBookExpenseResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, date, amountCents, category, categoryLabel, scheduleCLine, vendor, description, receiptUrl, recurring, recurringUntil, source, createdAt, updatedAt, occurrences, amountInRangeCents);
+    return Objects.hash(id, date, amountCents, category, categoryLabel, scheduleCLine, vendor, description, receiptUrl, recurring, recurringUntil, source, sourceRef, sourceLabel, crossly, possibleDuplicateOf, createdAt, updatedAt, occurrences, amountInRangeCents);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -572,6 +685,10 @@ public class CreateBookExpenseResponseData {
     sb.append("    recurring: ").append(toIndentedString(recurring)).append("\n");
     sb.append("    recurringUntil: ").append(toIndentedString(recurringUntil)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    sourceRef: ").append(toIndentedString(sourceRef)).append("\n");
+    sb.append("    sourceLabel: ").append(toIndentedString(sourceLabel)).append("\n");
+    sb.append("    crossly: ").append(toIndentedString(crossly)).append("\n");
+    sb.append("    possibleDuplicateOf: ").append(toIndentedString(possibleDuplicateOf)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    occurrences: ").append(toIndentedString(occurrences)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,35 +27,62 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.ad.CreateAdOffsiteCampaignRequest;
 import net.crossly.model.ad.CreateAdOffsiteCampaignResponse;
 import net.crossly.model.ad.CreateAdOffsiteResumeResponse;
+import net.crossly.model.listing.CreateListingAdBulkAddRequest;
 import net.crossly.model.listing.CreateListingAdBulkAddResponse;
+import net.crossly.model.listing.CreateListingAdCampaignListingRequest;
 import net.crossly.model.listing.CreateListingAdCampaignListingResponse;
+import net.crossly.model.listing.CreateListingAdCampaignRequest;
 import net.crossly.model.listing.CreateListingAdCampaignResponse;
+import net.crossly.model.marketplace.CreateMarketplaceAdCampaignEnrolRequest;
+import net.crossly.model.marketplace.CreateMarketplaceAdCampaignEnrolResponse;
+import net.crossly.model.marketplace.CreateMarketplaceAdRuleRequest;
+import net.crossly.model.marketplace.CreateMarketplaceAdRuleRunRequest;
+import net.crossly.model.marketplace.CreateMarketplaceAdRuleRunResponse;
+import net.crossly.model.sponsored.CreateSponsoredAdBillingTopupLinkRequest;
 import net.crossly.model.sponsored.CreateSponsoredAdBillingTopupLinkResponse;
+import net.crossly.model.sponsored.CreateSponsoredAdBoostRemoveRequest;
 import net.crossly.model.sponsored.CreateSponsoredAdBoostRemoveResponse;
+import net.crossly.model.sponsored.CreateSponsoredAdCampaignRequest;
+import net.crossly.model.story.DeleteStoryResponse;
 import net.crossly.model.common.Error;
 import java.io.File;
 import net.crossly.model.ad.GetAdOffsiteEligibilityResponse;
 import net.crossly.model.ad.GetAdOffsiteReportResponse;
 import net.crossly.model.ad.GetAdOffsiteResponse;
 import net.crossly.model.listing.GetListingAdListingResponse;
+import net.crossly.model.marketplace.GetMarketplaceAdCampaignResponse;
 import net.crossly.model.sponsored.GetSponsoredAdBillingResponse;
 import net.crossly.model.sponsored.GetSponsoredAdBillingStatementResponse;
 import net.crossly.model.sponsored.GetSponsoredAdFundResponse;
 import net.crossly.model.sponsored.GetSponsoredAdReportResponse;
 import net.crossly.model.listing.ListListingAdCampaignsResponse;
 import net.crossly.model.listing.ListListingAdPlatformsResponse;
+import net.crossly.model.marketplace.ListMarketplaceAdCampaignCandidatesResponse;
+import net.crossly.model.marketplace.ListMarketplaceAdCampaignListingsResponse;
+import net.crossly.model.marketplace.ListMarketplaceAdRulesResponse;
+import net.crossly.model.marketplace.ListMarketplaceAdsResponse;
 import net.crossly.model.sponsored.ListSponsoredAdBillingHistoryResponse;
 import net.crossly.model.sponsored.ListSponsoredAdBillingStatementsResponse;
 import net.crossly.model.sponsored.ListSponsoredAdBoostsResponse;
 import net.crossly.model.sponsored.ListSponsoredAdCampaignsResponse;
 import net.crossly.model.sponsored.ListSponsoredAdListingsResponse;
+import net.crossly.model.common.MarketplaceAdRuleResponse;
 import net.crossly.model.common.SponsoredAdCampaignResponse;
 import net.crossly.model.common.SponsoredAdResponse;
+import net.crossly.model.ad.UpdateAdOffsiteRequest;
 import net.crossly.model.ad.UpdateAdOffsiteResponse;
+import net.crossly.model.listing.UpdateListingAdCampaignRequest;
+import net.crossly.model.listing.UpdateListingAdListingRateRequest;
 import net.crossly.model.listing.UpdateListingAdListingRateResponse;
+import net.crossly.model.marketplace.UpdateMarketplaceAdRuleRequest;
+import net.crossly.model.sponsored.UpdateSponsoredAdBillingAutoTopupRequest;
+import net.crossly.model.sponsored.UpdateSponsoredAdBoostRequest;
 import net.crossly.model.sponsored.UpdateSponsoredAdBoostResponse;
+import net.crossly.model.sponsored.UpdateSponsoredAdCampaignRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -100,24 +127,7 @@ public class AdsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createAdOffsiteCampaign
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAdOffsiteCampaignCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAdOffsiteCampaignCall(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -132,7 +142,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createAdOffsiteCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ads/offsite/campaigns";
@@ -152,7 +162,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -164,89 +174,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAdOffsiteCampaignValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createAdOffsiteCampaignValidateBeforeCall(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createAdOffsiteCampaignRequest' is set
+        if (createAdOffsiteCampaignRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAdOffsiteCampaignRequest' when calling createAdOffsiteCampaign(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createAdOffsiteCampaignCall(_callback);
+        okhttp3.Call localVarCall = createAdOffsiteCampaignCall(createAdOffsiteCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Launch an offsite campaign for an item.
-     * Creative is built from the structured fields you pass — title, condition as you recorded it, price, image. We generate no prose and invent no claims about condition or authenticity: an ad saying \&quot;mint\&quot; or \&quot;authenticated\&quot; when your listing says neither is a misrepresentation we authored and YOU would take the dispute for. Refuses with 403 when no ad network is wired, rather than returning a campaign that does not exist — a campaign row marked live with nothing behind it would read as spending your money when it is not.
-     * @return CreateAdOffsiteCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAdOffsiteCampaignResponse createAdOffsiteCampaign() throws ApiException {
-        ApiResponse<CreateAdOffsiteCampaignResponse> localVarResp = createAdOffsiteCampaignWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Launch an offsite campaign for an item.
-     * Creative is built from the structured fields you pass — title, condition as you recorded it, price, image. We generate no prose and invent no claims about condition or authenticity: an ad saying \&quot;mint\&quot; or \&quot;authenticated\&quot; when your listing says neither is a misrepresentation we authored and YOU would take the dispute for. Refuses with 403 when no ad network is wired, rather than returning a campaign that does not exist — a campaign row marked live with nothing behind it would read as spending your money when it is not.
-     * @return ApiResponse&lt;CreateAdOffsiteCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAdOffsiteCampaignResponse> createAdOffsiteCampaignWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createAdOffsiteCampaignValidateBeforeCall(null);
+    private ApiResponse<CreateAdOffsiteCampaignResponse> createAdOffsiteCampaignWithHttpInfo(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAdOffsiteCampaignValidateBeforeCall(createAdOffsiteCampaignRequest, null);
         Type localVarReturnType = new TypeToken<CreateAdOffsiteCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Launch an offsite campaign for an item. (asynchronously)
-     * Creative is built from the structured fields you pass — title, condition as you recorded it, price, image. We generate no prose and invent no claims about condition or authenticity: an ad saying \&quot;mint\&quot; or \&quot;authenticated\&quot; when your listing says neither is a misrepresentation we authored and YOU would take the dispute for. Refuses with 403 when no ad network is wired, rather than returning a campaign that does not exist — a campaign row marked live with nothing behind it would read as spending your money when it is not.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAdOffsiteCampaignAsync(final ApiCallback<CreateAdOffsiteCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createAdOffsiteCampaignAsync(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest, final ApiCallback<CreateAdOffsiteCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAdOffsiteCampaignValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createAdOffsiteCampaignValidateBeforeCall(createAdOffsiteCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateAdOffsiteCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAdOffsiteCampaignRequest {
+        private final CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest;
+
+        private APIcreateAdOffsiteCampaignRequest(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest) {
+            this.createAdOffsiteCampaignRequest = createAdOffsiteCampaignRequest;
+        }
+
+        /**
+         * Build call for createAdOffsiteCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAdOffsiteCampaignCall(createAdOffsiteCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute createAdOffsiteCampaign request
+         * @return CreateAdOffsiteCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAdOffsiteCampaignResponse execute() throws ApiException {
+            ApiResponse<CreateAdOffsiteCampaignResponse> localVarResp = createAdOffsiteCampaignWithHttpInfo(createAdOffsiteCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAdOffsiteCampaign request with HTTP info returned
+         * @return ApiResponse&lt;CreateAdOffsiteCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAdOffsiteCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createAdOffsiteCampaignWithHttpInfo(createAdOffsiteCampaignRequest);
+        }
+
+        /**
+         * Execute createAdOffsiteCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAdOffsiteCampaignResponse> _callback) throws ApiException {
+            return createAdOffsiteCampaignAsync(createAdOffsiteCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createAdOffsiteResume
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Launch an offsite campaign for an item.
+     * Creative is built from the structured fields you pass — title, condition as you recorded it, price, image. We generate no prose and invent no claims about condition or authenticity: an ad saying \&quot;mint\&quot; or \&quot;authenticated\&quot; when your listing says neither is a misrepresentation we authored and YOU would take the dispute for. Refuses with 403 when no ad network is wired, rather than returning a campaign that does not exist — a campaign row marked live with nothing behind it would read as spending your money when it is not.
+     * @param createAdOffsiteCampaignRequest  (required)
+     * @return APIcreateAdOffsiteCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -259,7 +310,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAdOffsiteResumeCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAdOffsiteCampaignRequest createAdOffsiteCampaign(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest) {
+        return new APIcreateAdOffsiteCampaignRequest(createAdOffsiteCampaignRequest);
+    }
+    private okhttp3.Call createAdOffsiteResumeCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -314,81 +368,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * Clear an auto-pause and resume offsite spend.
-     * Returns 409 when you are not actually paused. The pause reason is worth reading first — resuming without changing anything will usually just trip the floor again over the next window.
-     * @return CreateAdOffsiteResumeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateAdOffsiteResumeResponse createAdOffsiteResume() throws ApiException {
-        ApiResponse<CreateAdOffsiteResumeResponse> localVarResp = createAdOffsiteResumeWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Clear an auto-pause and resume offsite spend.
-     * Returns 409 when you are not actually paused. The pause reason is worth reading first — resuming without changing anything will usually just trip the floor again over the next window.
-     * @return ApiResponse&lt;CreateAdOffsiteResumeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateAdOffsiteResumeResponse> createAdOffsiteResumeWithHttpInfo() throws ApiException {
+    private ApiResponse<CreateAdOffsiteResumeResponse> createAdOffsiteResumeWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createAdOffsiteResumeValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreateAdOffsiteResumeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Clear an auto-pause and resume offsite spend. (asynchronously)
-     * Returns 409 when you are not actually paused. The pause reason is worth reading first — resuming without changing anything will usually just trip the floor again over the next window.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createAdOffsiteResumeAsync(final ApiCallback<CreateAdOffsiteResumeResponse> _callback) throws ApiException {
+    private okhttp3.Call createAdOffsiteResumeAsync(final ApiCallback<CreateAdOffsiteResumeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAdOffsiteResumeValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreateAdOffsiteResumeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateAdOffsiteResumeRequest {
+
+        private APIcreateAdOffsiteResumeRequest() {
+        }
+
+        /**
+         * Build call for createAdOffsiteResume
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createAdOffsiteResumeCall(_callback);
+        }
+
+        /**
+         * Execute createAdOffsiteResume request
+         * @return CreateAdOffsiteResumeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateAdOffsiteResumeResponse execute() throws ApiException {
+            ApiResponse<CreateAdOffsiteResumeResponse> localVarResp = createAdOffsiteResumeWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createAdOffsiteResume request with HTTP info returned
+         * @return ApiResponse&lt;CreateAdOffsiteResumeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateAdOffsiteResumeResponse> executeWithHttpInfo() throws ApiException {
+            return createAdOffsiteResumeWithHttpInfo();
+        }
+
+        /**
+         * Execute createAdOffsiteResume request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateAdOffsiteResumeResponse> _callback) throws ApiException {
+            return createAdOffsiteResumeAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createListingAdBulkAdd
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Clear an auto-pause and resume offsite spend.
+     * Returns 409 when you are not actually paused. The pause reason is worth reading first — resuming without changing anything will usually just trip the floor again over the next window.
+     * @return APIcreateAdOffsiteResumeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -401,7 +488,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingAdBulkAddCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateAdOffsiteResumeRequest createAdOffsiteResume() {
+        return new APIcreateAdOffsiteResumeRequest();
+    }
+    private okhttp3.Call createListingAdBulkAddCall(CreateListingAdBulkAddRequest createListingAdBulkAddRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -416,7 +506,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingAdBulkAddRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-ads/bulk-add";
@@ -436,7 +526,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -448,90 +538,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingAdBulkAddValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingAdBulkAddValidateBeforeCall(CreateListingAdBulkAddRequest createListingAdBulkAddRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createListingAdBulkAddRequest' is set
+        if (createListingAdBulkAddRequest == null) {
+            throw new ApiException("Missing the required parameter 'createListingAdBulkAddRequest' when calling createListingAdBulkAdd(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createListingAdBulkAddCall(_callback);
+        okhttp3.Call localVarCall = createListingAdBulkAddCall(createListingAdBulkAddRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
-     * 
-     * @return CreateListingAdBulkAddResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingAdBulkAddResponse createListingAdBulkAdd() throws ApiException {
-        ApiResponse<CreateListingAdBulkAddResponse> localVarResp = createListingAdBulkAddWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
-     * 
-     * @return ApiResponse&lt;CreateListingAdBulkAddResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingAdBulkAddResponse> createListingAdBulkAddWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createListingAdBulkAddValidateBeforeCall(null);
+    private ApiResponse<CreateListingAdBulkAddResponse> createListingAdBulkAddWithHttpInfo(CreateListingAdBulkAddRequest createListingAdBulkAddRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingAdBulkAddValidateBeforeCall(createListingAdBulkAddRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingAdBulkAddResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingAdBulkAddAsync(final ApiCallback<CreateListingAdBulkAddResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingAdBulkAddAsync(CreateListingAdBulkAddRequest createListingAdBulkAddRequest, final ApiCallback<CreateListingAdBulkAddResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingAdBulkAddValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createListingAdBulkAddValidateBeforeCall(createListingAdBulkAddRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingAdBulkAddResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingAdBulkAddRequest {
+        private final CreateListingAdBulkAddRequest createListingAdBulkAddRequest;
+
+        private APIcreateListingAdBulkAddRequest(CreateListingAdBulkAddRequest createListingAdBulkAddRequest) {
+            this.createListingAdBulkAddRequest = createListingAdBulkAddRequest;
+        }
+
+        /**
+         * Build call for createListingAdBulkAdd
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingAdBulkAddCall(createListingAdBulkAddRequest, _callback);
+        }
+
+        /**
+         * Execute createListingAdBulkAdd request
+         * @return CreateListingAdBulkAddResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingAdBulkAddResponse execute() throws ApiException {
+            ApiResponse<CreateListingAdBulkAddResponse> localVarResp = createListingAdBulkAddWithHttpInfo(createListingAdBulkAddRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingAdBulkAdd request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingAdBulkAddResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingAdBulkAddResponse> executeWithHttpInfo() throws ApiException {
+            return createListingAdBulkAddWithHttpInfo(createListingAdBulkAddRequest);
+        }
+
+        /**
+         * Execute createListingAdBulkAdd request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingAdBulkAddResponse> _callback) throws ApiException {
+            return createListingAdBulkAddAsync(createListingAdBulkAddRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingAdCampaign
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
+     * 
+     * @param createListingAdBulkAddRequest  (required)
+     * @return APIcreateListingAdBulkAddRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -544,7 +674,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingAdCampaignCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingAdBulkAddRequest createListingAdBulkAdd(CreateListingAdBulkAddRequest createListingAdBulkAddRequest) {
+        return new APIcreateListingAdBulkAddRequest(createListingAdBulkAddRequest);
+    }
+    private okhttp3.Call createListingAdCampaignCall(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -559,7 +692,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingAdCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-ads/{platform}/campaigns"
@@ -580,7 +713,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -592,99 +725,138 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingAdCampaignValidateBeforeCall(String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingAdCampaignValidateBeforeCall(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
             throw new ApiException("Missing the required parameter 'platform' when calling createListingAdCampaign(Async)");
         }
         
+        // verify the required parameter 'createListingAdCampaignRequest' is set
+        if (createListingAdCampaignRequest == null) {
+            throw new ApiException("Missing the required parameter 'createListingAdCampaignRequest' when calling createListingAdCampaign(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createListingAdCampaignCall(platform, _callback);
+        okhttp3.Call localVarCall = createListingAdCampaignCall(platform, createListingAdCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
-     * 
-     * @param platform  (required)
-     * @return CreateListingAdCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingAdCampaignResponse createListingAdCampaign(String platform) throws ApiException {
-        ApiResponse<CreateListingAdCampaignResponse> localVarResp = createListingAdCampaignWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreateListingAdCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingAdCampaignResponse> createListingAdCampaignWithHttpInfo(String platform) throws ApiException {
-        okhttp3.Call localVarCall = createListingAdCampaignValidateBeforeCall(platform, null);
+    private ApiResponse<CreateListingAdCampaignResponse> createListingAdCampaignWithHttpInfo(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingAdCampaignValidateBeforeCall(platform, createListingAdCampaignRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingAdCampaignAsync(String platform, final ApiCallback<CreateListingAdCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingAdCampaignAsync(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest, final ApiCallback<CreateListingAdCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingAdCampaignValidateBeforeCall(platform, _callback);
+        okhttp3.Call localVarCall = createListingAdCampaignValidateBeforeCall(platform, createListingAdCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingAdCampaignRequest {
+        private final String platform;
+        private final CreateListingAdCampaignRequest createListingAdCampaignRequest;
+
+        private APIcreateListingAdCampaignRequest(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest) {
+            this.platform = platform;
+            this.createListingAdCampaignRequest = createListingAdCampaignRequest;
+        }
+
+        /**
+         * Build call for createListingAdCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingAdCampaignCall(platform, createListingAdCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute createListingAdCampaign request
+         * @return CreateListingAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingAdCampaignResponse execute() throws ApiException {
+            ApiResponse<CreateListingAdCampaignResponse> localVarResp = createListingAdCampaignWithHttpInfo(platform, createListingAdCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingAdCampaign request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createListingAdCampaignWithHttpInfo(platform, createListingAdCampaignRequest);
+        }
+
+        /**
+         * Execute createListingAdCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingAdCampaignResponse> _callback) throws ApiException {
+            return createListingAdCampaignAsync(platform, createListingAdCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingAdCampaignListing
+     * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
+     * 
      * @param platform  (required)
-     * @param campaignId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createListingAdCampaignRequest  (required)
+     * @return APIcreateListingAdCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -697,7 +869,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingAdCampaignListingCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingAdCampaignRequest createListingAdCampaign(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest) {
+        return new APIcreateListingAdCampaignRequest(platform, createListingAdCampaignRequest);
+    }
+    private okhttp3.Call createListingAdCampaignListingCall(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -712,7 +887,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createListingAdCampaignListingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-ads/{platform}/campaigns/{campaignId}/listings"
@@ -734,7 +909,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -746,7 +921,7 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingAdCampaignListingValidateBeforeCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingAdCampaignListingValidateBeforeCall(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -758,95 +933,134 @@ public class AdsApi {
             throw new ApiException("Missing the required parameter 'campaignId' when calling createListingAdCampaignListing(Async)");
         }
         
+        // verify the required parameter 'createListingAdCampaignListingRequest' is set
+        if (createListingAdCampaignListingRequest == null) {
+            throw new ApiException("Missing the required parameter 'createListingAdCampaignListingRequest' when calling createListingAdCampaignListing(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createListingAdCampaignListingCall(platform, campaignId, _callback);
+        okhttp3.Call localVarCall = createListingAdCampaignListingCall(platform, campaignId, createListingAdCampaignListingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @return CreateListingAdCampaignListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingAdCampaignListingResponse createListingAdCampaignListing(String platform, String campaignId) throws ApiException {
-        ApiResponse<CreateListingAdCampaignListingResponse> localVarResp = createListingAdCampaignListingWithHttpInfo(platform, campaignId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @return ApiResponse&lt;CreateListingAdCampaignListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingAdCampaignListingResponse> createListingAdCampaignListingWithHttpInfo(String platform, String campaignId) throws ApiException {
-        okhttp3.Call localVarCall = createListingAdCampaignListingValidateBeforeCall(platform, campaignId, null);
+    private ApiResponse<CreateListingAdCampaignListingResponse> createListingAdCampaignListingWithHttpInfo(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingAdCampaignListingValidateBeforeCall(platform, campaignId, createListingAdCampaignListingRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingAdCampaignListingAsync(String platform, String campaignId, final ApiCallback<CreateListingAdCampaignListingResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingAdCampaignListingAsync(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest, final ApiCallback<CreateListingAdCampaignListingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingAdCampaignListingValidateBeforeCall(platform, campaignId, _callback);
+        okhttp3.Call localVarCall = createListingAdCampaignListingValidateBeforeCall(platform, campaignId, createListingAdCampaignListingRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingAdCampaignListingRequest {
+        private final String platform;
+        private final String campaignId;
+        private final CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest;
+
+        private APIcreateListingAdCampaignListingRequest(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest) {
+            this.platform = platform;
+            this.campaignId = campaignId;
+            this.createListingAdCampaignListingRequest = createListingAdCampaignListingRequest;
+        }
+
+        /**
+         * Build call for createListingAdCampaignListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingAdCampaignListingCall(platform, campaignId, createListingAdCampaignListingRequest, _callback);
+        }
+
+        /**
+         * Execute createListingAdCampaignListing request
+         * @return CreateListingAdCampaignListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingAdCampaignListingResponse execute() throws ApiException {
+            ApiResponse<CreateListingAdCampaignListingResponse> localVarResp = createListingAdCampaignListingWithHttpInfo(platform, campaignId, createListingAdCampaignListingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingAdCampaignListing request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingAdCampaignListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingAdCampaignListingResponse> executeWithHttpInfo() throws ApiException {
+            return createListingAdCampaignListingWithHttpInfo(platform, campaignId, createListingAdCampaignListingRequest);
+        }
+
+        /**
+         * Execute createListingAdCampaignListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingAdCampaignListingResponse> _callback) throws ApiException {
+            return createListingAdCampaignListingAsync(platform, campaignId, createListingAdCampaignListingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createListingAdCampaignListingRemove
+     * Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
+     * 
      * @param platform  (required)
      * @param campaignId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createListingAdCampaignListingRequest  (required)
+     * @return APIcreateListingAdCampaignListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -859,7 +1073,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createListingAdCampaignListingRemoveCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
+    public APIcreateListingAdCampaignListingRequest createListingAdCampaignListing(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest) {
+        return new APIcreateListingAdCampaignListingRequest(platform, campaignId, createListingAdCampaignListingRequest);
+    }
+    private okhttp3.Call createListingAdCampaignListingRemoveCall(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -874,7 +1091,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSponsoredAdBoostRemoveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove"
@@ -896,7 +1113,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -908,7 +1125,7 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createListingAdCampaignListingRemoveValidateBeforeCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createListingAdCampaignListingRemoveValidateBeforeCall(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -920,93 +1137,134 @@ public class AdsApi {
             throw new ApiException("Missing the required parameter 'campaignId' when calling createListingAdCampaignListingRemove(Async)");
         }
         
+        // verify the required parameter 'createSponsoredAdBoostRemoveRequest' is set
+        if (createSponsoredAdBoostRemoveRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSponsoredAdBoostRemoveRequest' when calling createListingAdCampaignListingRemove(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createListingAdCampaignListingRemoveCall(platform, campaignId, _callback);
+        okhttp3.Call localVarCall = createListingAdCampaignListingRemoveCall(platform, campaignId, createSponsoredAdBoostRemoveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Stop promoting listings in a marketplace campaign. One result per listing.
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @return CreateListingAdCampaignListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingAdCampaignListingResponse createListingAdCampaignListingRemove(String platform, String campaignId) throws ApiException {
-        ApiResponse<CreateListingAdCampaignListingResponse> localVarResp = createListingAdCampaignListingRemoveWithHttpInfo(platform, campaignId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stop promoting listings in a marketplace campaign. One result per listing.
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @return ApiResponse&lt;CreateListingAdCampaignListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingAdCampaignListingResponse> createListingAdCampaignListingRemoveWithHttpInfo(String platform, String campaignId) throws ApiException {
-        okhttp3.Call localVarCall = createListingAdCampaignListingRemoveValidateBeforeCall(platform, campaignId, null);
+    private ApiResponse<CreateListingAdCampaignListingResponse> createListingAdCampaignListingRemoveWithHttpInfo(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createListingAdCampaignListingRemoveValidateBeforeCall(platform, campaignId, createSponsoredAdBoostRemoveRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stop promoting listings in a marketplace campaign. One result per listing. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createListingAdCampaignListingRemoveAsync(String platform, String campaignId, final ApiCallback<CreateListingAdCampaignListingResponse> _callback) throws ApiException {
+    private okhttp3.Call createListingAdCampaignListingRemoveAsync(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback<CreateListingAdCampaignListingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createListingAdCampaignListingRemoveValidateBeforeCall(platform, campaignId, _callback);
+        okhttp3.Call localVarCall = createListingAdCampaignListingRemoveValidateBeforeCall(platform, campaignId, createSponsoredAdBoostRemoveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateListingAdCampaignListingRemoveRequest {
+        private final String platform;
+        private final String campaignId;
+        private final CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest;
+
+        private APIcreateListingAdCampaignListingRemoveRequest(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) {
+            this.platform = platform;
+            this.campaignId = campaignId;
+            this.createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest;
+        }
+
+        /**
+         * Build call for createListingAdCampaignListingRemove
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createListingAdCampaignListingRemoveCall(platform, campaignId, createSponsoredAdBoostRemoveRequest, _callback);
+        }
+
+        /**
+         * Execute createListingAdCampaignListingRemove request
+         * @return CreateListingAdCampaignListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingAdCampaignListingResponse execute() throws ApiException {
+            ApiResponse<CreateListingAdCampaignListingResponse> localVarResp = createListingAdCampaignListingRemoveWithHttpInfo(platform, campaignId, createSponsoredAdBoostRemoveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createListingAdCampaignListingRemove request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingAdCampaignListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingAdCampaignListingResponse> executeWithHttpInfo() throws ApiException {
+            return createListingAdCampaignListingRemoveWithHttpInfo(platform, campaignId, createSponsoredAdBoostRemoveRequest);
+        }
+
+        /**
+         * Execute createListingAdCampaignListingRemove request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingAdCampaignListingResponse> _callback) throws ApiException {
+            return createListingAdCampaignListingRemoveAsync(platform, campaignId, createSponsoredAdBoostRemoveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSponsoredAdBillingTopupLink
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stop promoting listings in a marketplace campaign. One result per listing.
+     * 
+     * @param platform  (required)
+     * @param campaignId  (required)
+     * @param createSponsoredAdBoostRemoveRequest  (required)
+     * @return APIcreateListingAdCampaignListingRemoveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1019,7 +1277,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSponsoredAdBillingTopupLinkCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateListingAdCampaignListingRemoveRequest createListingAdCampaignListingRemove(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) {
+        return new APIcreateListingAdCampaignListingRemoveRequest(platform, campaignId, createSponsoredAdBoostRemoveRequest);
+    }
+    private okhttp3.Call createMarketplaceAdCampaignEnrolCall(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1034,7 +1295,595 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMarketplaceAdCampaignEnrolRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol"
+            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()))
+            .replaceAll("\\{" + "campaignId" + "\\}", localVarApiClient.escapeString(campaignId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMarketplaceAdCampaignEnrolValidateBeforeCall(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling createMarketplaceAdCampaignEnrol(Async)");
+        }
+        
+        // verify the required parameter 'campaignId' is set
+        if (campaignId == null) {
+            throw new ApiException("Missing the required parameter 'campaignId' when calling createMarketplaceAdCampaignEnrol(Async)");
+        }
+        
+        // verify the required parameter 'createMarketplaceAdCampaignEnrolRequest' is set
+        if (createMarketplaceAdCampaignEnrolRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMarketplaceAdCampaignEnrolRequest' when calling createMarketplaceAdCampaignEnrol(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createMarketplaceAdCampaignEnrolCall(platform, campaignId, createMarketplaceAdCampaignEnrolRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateMarketplaceAdCampaignEnrolResponse> createMarketplaceAdCampaignEnrolWithHttpInfo(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMarketplaceAdCampaignEnrolValidateBeforeCall(platform, campaignId, createMarketplaceAdCampaignEnrolRequest, null);
+        Type localVarReturnType = new TypeToken<CreateMarketplaceAdCampaignEnrolResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createMarketplaceAdCampaignEnrolAsync(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest, final ApiCallback<CreateMarketplaceAdCampaignEnrolResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMarketplaceAdCampaignEnrolValidateBeforeCall(platform, campaignId, createMarketplaceAdCampaignEnrolRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateMarketplaceAdCampaignEnrolResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateMarketplaceAdCampaignEnrolRequest {
+        private final String platform;
+        private final String campaignId;
+        private final CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest;
+
+        private APIcreateMarketplaceAdCampaignEnrolRequest(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest) {
+            this.platform = platform;
+            this.campaignId = campaignId;
+            this.createMarketplaceAdCampaignEnrolRequest = createMarketplaceAdCampaignEnrolRequest;
+        }
+
+        /**
+         * Build call for createMarketplaceAdCampaignEnrol
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMarketplaceAdCampaignEnrolCall(platform, campaignId, createMarketplaceAdCampaignEnrolRequest, _callback);
+        }
+
+        /**
+         * Execute createMarketplaceAdCampaignEnrol request
+         * @return CreateMarketplaceAdCampaignEnrolResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMarketplaceAdCampaignEnrolResponse execute() throws ApiException {
+            ApiResponse<CreateMarketplaceAdCampaignEnrolResponse> localVarResp = createMarketplaceAdCampaignEnrolWithHttpInfo(platform, campaignId, createMarketplaceAdCampaignEnrolRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMarketplaceAdCampaignEnrol request with HTTP info returned
+         * @return ApiResponse&lt;CreateMarketplaceAdCampaignEnrolResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMarketplaceAdCampaignEnrolResponse> executeWithHttpInfo() throws ApiException {
+            return createMarketplaceAdCampaignEnrolWithHttpInfo(platform, campaignId, createMarketplaceAdCampaignEnrolRequest);
+        }
+
+        /**
+         * Execute createMarketplaceAdCampaignEnrol request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMarketplaceAdCampaignEnrolResponse> _callback) throws ApiException {
+            return createMarketplaceAdCampaignEnrolAsync(platform, campaignId, createMarketplaceAdCampaignEnrolRequest, _callback);
+        }
+    }
+
+    /**
+     * Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+     * 
+     * @param platform  (required)
+     * @param campaignId  (required)
+     * @param createMarketplaceAdCampaignEnrolRequest  (required)
+     * @return APIcreateMarketplaceAdCampaignEnrolRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrol(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest) {
+        return new APIcreateMarketplaceAdCampaignEnrolRequest(platform, campaignId, createMarketplaceAdCampaignEnrolRequest);
+    }
+    private okhttp3.Call createMarketplaceAdRuleCall(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createMarketplaceAdRuleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/rules";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMarketplaceAdRuleValidateBeforeCall(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createMarketplaceAdRuleRequest' is set
+        if (createMarketplaceAdRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMarketplaceAdRuleRequest' when calling createMarketplaceAdRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createMarketplaceAdRuleCall(createMarketplaceAdRuleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<MarketplaceAdRuleResponse> createMarketplaceAdRuleWithHttpInfo(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMarketplaceAdRuleValidateBeforeCall(createMarketplaceAdRuleRequest, null);
+        Type localVarReturnType = new TypeToken<MarketplaceAdRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createMarketplaceAdRuleAsync(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest, final ApiCallback<MarketplaceAdRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMarketplaceAdRuleValidateBeforeCall(createMarketplaceAdRuleRequest, _callback);
+        Type localVarReturnType = new TypeToken<MarketplaceAdRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateMarketplaceAdRuleRequest {
+        private final CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest;
+
+        private APIcreateMarketplaceAdRuleRequest(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest) {
+            this.createMarketplaceAdRuleRequest = createMarketplaceAdRuleRequest;
+        }
+
+        /**
+         * Build call for createMarketplaceAdRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMarketplaceAdRuleCall(createMarketplaceAdRuleRequest, _callback);
+        }
+
+        /**
+         * Execute createMarketplaceAdRule request
+         * @return MarketplaceAdRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public MarketplaceAdRuleResponse execute() throws ApiException {
+            ApiResponse<MarketplaceAdRuleResponse> localVarResp = createMarketplaceAdRuleWithHttpInfo(createMarketplaceAdRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMarketplaceAdRule request with HTTP info returned
+         * @return ApiResponse&lt;MarketplaceAdRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<MarketplaceAdRuleResponse> executeWithHttpInfo() throws ApiException {
+            return createMarketplaceAdRuleWithHttpInfo(createMarketplaceAdRuleRequest);
+        }
+
+        /**
+         * Execute createMarketplaceAdRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<MarketplaceAdRuleResponse> _callback) throws ApiException {
+            return createMarketplaceAdRuleAsync(createMarketplaceAdRuleRequest, _callback);
+        }
+    }
+
+    /**
+     * Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+     * 
+     * @param createMarketplaceAdRuleRequest  (required)
+     * @return APIcreateMarketplaceAdRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateMarketplaceAdRuleRequest createMarketplaceAdRule(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest) {
+        return new APIcreateMarketplaceAdRuleRequest(createMarketplaceAdRuleRequest);
+    }
+    private okhttp3.Call createMarketplaceAdRuleRunCall(String id, CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createMarketplaceAdRuleRunRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/rules/{id}/run"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMarketplaceAdRuleRunValidateBeforeCall(String id, CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createMarketplaceAdRuleRun(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createMarketplaceAdRuleRunCall(id, createMarketplaceAdRuleRunRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateMarketplaceAdRuleRunResponse> createMarketplaceAdRuleRunWithHttpInfo(String id, CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMarketplaceAdRuleRunValidateBeforeCall(id, createMarketplaceAdRuleRunRequest, null);
+        Type localVarReturnType = new TypeToken<CreateMarketplaceAdRuleRunResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createMarketplaceAdRuleRunAsync(String id, CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest, final ApiCallback<CreateMarketplaceAdRuleRunResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMarketplaceAdRuleRunValidateBeforeCall(id, createMarketplaceAdRuleRunRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateMarketplaceAdRuleRunResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateMarketplaceAdRuleRunRequest {
+        private final String id;
+        private CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest;
+
+        private APIcreateMarketplaceAdRuleRunRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createMarketplaceAdRuleRunRequest
+         * @param createMarketplaceAdRuleRunRequest  (optional)
+         * @return APIcreateMarketplaceAdRuleRunRequest
+         */
+        public APIcreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest(CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest) {
+            this.createMarketplaceAdRuleRunRequest = createMarketplaceAdRuleRunRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createMarketplaceAdRuleRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMarketplaceAdRuleRunCall(id, createMarketplaceAdRuleRunRequest, _callback);
+        }
+
+        /**
+         * Execute createMarketplaceAdRuleRun request
+         * @return CreateMarketplaceAdRuleRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMarketplaceAdRuleRunResponse execute() throws ApiException {
+            ApiResponse<CreateMarketplaceAdRuleRunResponse> localVarResp = createMarketplaceAdRuleRunWithHttpInfo(id, createMarketplaceAdRuleRunRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMarketplaceAdRuleRun request with HTTP info returned
+         * @return ApiResponse&lt;CreateMarketplaceAdRuleRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMarketplaceAdRuleRunResponse> executeWithHttpInfo() throws ApiException {
+            return createMarketplaceAdRuleRunWithHttpInfo(id, createMarketplaceAdRuleRunRequest);
+        }
+
+        /**
+         * Execute createMarketplaceAdRuleRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMarketplaceAdRuleRunResponse> _callback) throws ApiException {
+            return createMarketplaceAdRuleRunAsync(id, createMarketplaceAdRuleRunRequest, _callback);
+        }
+    }
+
+    /**
+     * Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
+     * 
+     * @param id  (required)
+     * @return APIcreateMarketplaceAdRuleRunRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRun(String id) {
+        return new APIcreateMarketplaceAdRuleRunRequest(id);
+    }
+    private okhttp3.Call createSponsoredAdBillingTopupLinkCall(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createSponsoredAdBillingTopupLinkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sponsored-ads/billing/topup-link";
@@ -1054,7 +1903,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1066,89 +1915,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSponsoredAdBillingTopupLinkValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdBillingTopupLinkValidateBeforeCall(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSponsoredAdBillingTopupLinkRequest' is set
+        if (createSponsoredAdBillingTopupLinkRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSponsoredAdBillingTopupLinkRequest' when calling createSponsoredAdBillingTopupLink(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSponsoredAdBillingTopupLinkCall(_callback);
+        okhttp3.Call localVarCall = createSponsoredAdBillingTopupLinkCall(createSponsoredAdBillingTopupLinkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
-     * 
-     * @return CreateSponsoredAdBillingTopupLinkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSponsoredAdBillingTopupLinkResponse createSponsoredAdBillingTopupLink() throws ApiException {
-        ApiResponse<CreateSponsoredAdBillingTopupLinkResponse> localVarResp = createSponsoredAdBillingTopupLinkWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
-     * 
-     * @return ApiResponse&lt;CreateSponsoredAdBillingTopupLinkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSponsoredAdBillingTopupLinkResponse> createSponsoredAdBillingTopupLinkWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSponsoredAdBillingTopupLinkValidateBeforeCall(null);
+    private ApiResponse<CreateSponsoredAdBillingTopupLinkResponse> createSponsoredAdBillingTopupLinkWithHttpInfo(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSponsoredAdBillingTopupLinkValidateBeforeCall(createSponsoredAdBillingTopupLinkRequest, null);
         Type localVarReturnType = new TypeToken<CreateSponsoredAdBillingTopupLinkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSponsoredAdBillingTopupLinkAsync(final ApiCallback<CreateSponsoredAdBillingTopupLinkResponse> _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdBillingTopupLinkAsync(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest, final ApiCallback<CreateSponsoredAdBillingTopupLinkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSponsoredAdBillingTopupLinkValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSponsoredAdBillingTopupLinkValidateBeforeCall(createSponsoredAdBillingTopupLinkRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSponsoredAdBillingTopupLinkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSponsoredAdBillingTopupLinkRequest {
+        private final CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest;
+
+        private APIcreateSponsoredAdBillingTopupLinkRequest(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest) {
+            this.createSponsoredAdBillingTopupLinkRequest = createSponsoredAdBillingTopupLinkRequest;
+        }
+
+        /**
+         * Build call for createSponsoredAdBillingTopupLink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSponsoredAdBillingTopupLinkCall(createSponsoredAdBillingTopupLinkRequest, _callback);
+        }
+
+        /**
+         * Execute createSponsoredAdBillingTopupLink request
+         * @return CreateSponsoredAdBillingTopupLinkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSponsoredAdBillingTopupLinkResponse execute() throws ApiException {
+            ApiResponse<CreateSponsoredAdBillingTopupLinkResponse> localVarResp = createSponsoredAdBillingTopupLinkWithHttpInfo(createSponsoredAdBillingTopupLinkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSponsoredAdBillingTopupLink request with HTTP info returned
+         * @return ApiResponse&lt;CreateSponsoredAdBillingTopupLinkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSponsoredAdBillingTopupLinkResponse> executeWithHttpInfo() throws ApiException {
+            return createSponsoredAdBillingTopupLinkWithHttpInfo(createSponsoredAdBillingTopupLinkRequest);
+        }
+
+        /**
+         * Execute createSponsoredAdBillingTopupLink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSponsoredAdBillingTopupLinkResponse> _callback) throws ApiException {
+            return createSponsoredAdBillingTopupLinkAsync(createSponsoredAdBillingTopupLinkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSponsoredAdBoostRemove
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
+     * 
+     * @param createSponsoredAdBillingTopupLinkRequest  (required)
+     * @return APIcreateSponsoredAdBillingTopupLinkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1161,7 +2051,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSponsoredAdBoostRemoveCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLink(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest) {
+        return new APIcreateSponsoredAdBillingTopupLinkRequest(createSponsoredAdBillingTopupLinkRequest);
+    }
+    private okhttp3.Call createSponsoredAdBoostRemoveCall(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1176,7 +2069,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSponsoredAdBoostRemoveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sponsored-ads/boosts/remove";
@@ -1196,7 +2089,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1208,89 +2101,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSponsoredAdBoostRemoveValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdBoostRemoveValidateBeforeCall(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSponsoredAdBoostRemoveRequest' is set
+        if (createSponsoredAdBoostRemoveRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSponsoredAdBoostRemoveRequest' when calling createSponsoredAdBoostRemove(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSponsoredAdBoostRemoveCall(_callback);
+        okhttp3.Call localVarCall = createSponsoredAdBoostRemoveCall(createSponsoredAdBoostRemoveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Stop boosting listings in bulk.
-     * 
-     * @return CreateSponsoredAdBoostRemoveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSponsoredAdBoostRemoveResponse createSponsoredAdBoostRemove() throws ApiException {
-        ApiResponse<CreateSponsoredAdBoostRemoveResponse> localVarResp = createSponsoredAdBoostRemoveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stop boosting listings in bulk.
-     * 
-     * @return ApiResponse&lt;CreateSponsoredAdBoostRemoveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSponsoredAdBoostRemoveResponse> createSponsoredAdBoostRemoveWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSponsoredAdBoostRemoveValidateBeforeCall(null);
+    private ApiResponse<CreateSponsoredAdBoostRemoveResponse> createSponsoredAdBoostRemoveWithHttpInfo(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSponsoredAdBoostRemoveValidateBeforeCall(createSponsoredAdBoostRemoveRequest, null);
         Type localVarReturnType = new TypeToken<CreateSponsoredAdBoostRemoveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stop boosting listings in bulk. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSponsoredAdBoostRemoveAsync(final ApiCallback<CreateSponsoredAdBoostRemoveResponse> _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdBoostRemoveAsync(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback<CreateSponsoredAdBoostRemoveResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSponsoredAdBoostRemoveValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSponsoredAdBoostRemoveValidateBeforeCall(createSponsoredAdBoostRemoveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateSponsoredAdBoostRemoveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSponsoredAdBoostRemoveRequest {
+        private final CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest;
+
+        private APIcreateSponsoredAdBoostRemoveRequest(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) {
+            this.createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest;
+        }
+
+        /**
+         * Build call for createSponsoredAdBoostRemove
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSponsoredAdBoostRemoveCall(createSponsoredAdBoostRemoveRequest, _callback);
+        }
+
+        /**
+         * Execute createSponsoredAdBoostRemove request
+         * @return CreateSponsoredAdBoostRemoveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSponsoredAdBoostRemoveResponse execute() throws ApiException {
+            ApiResponse<CreateSponsoredAdBoostRemoveResponse> localVarResp = createSponsoredAdBoostRemoveWithHttpInfo(createSponsoredAdBoostRemoveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSponsoredAdBoostRemove request with HTTP info returned
+         * @return ApiResponse&lt;CreateSponsoredAdBoostRemoveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSponsoredAdBoostRemoveResponse> executeWithHttpInfo() throws ApiException {
+            return createSponsoredAdBoostRemoveWithHttpInfo(createSponsoredAdBoostRemoveRequest);
+        }
+
+        /**
+         * Execute createSponsoredAdBoostRemove request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSponsoredAdBoostRemoveResponse> _callback) throws ApiException {
+            return createSponsoredAdBoostRemoveAsync(createSponsoredAdBoostRemoveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSponsoredAdCampaign
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stop boosting listings in bulk.
+     * 
+     * @param createSponsoredAdBoostRemoveRequest  (required)
+     * @return APIcreateSponsoredAdBoostRemoveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1303,7 +2237,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSponsoredAdCampaignCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemove(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) {
+        return new APIcreateSponsoredAdBoostRemoveRequest(createSponsoredAdBoostRemoveRequest);
+    }
+    private okhttp3.Call createSponsoredAdCampaignCall(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1318,7 +2255,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSponsoredAdCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sponsored-ads/campaigns";
@@ -1338,7 +2275,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1350,90 +2287,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSponsoredAdCampaignValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdCampaignValidateBeforeCall(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createSponsoredAdCampaignRequest' is set
+        if (createSponsoredAdCampaignRequest == null) {
+            throw new ApiException("Missing the required parameter 'createSponsoredAdCampaignRequest' when calling createSponsoredAdCampaign(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createSponsoredAdCampaignCall(_callback);
+        okhttp3.Call localVarCall = createSponsoredAdCampaignCall(createSponsoredAdCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
-     * 
-     * @return SponsoredAdCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdCampaignResponse createSponsoredAdCampaign() throws ApiException {
-        ApiResponse<SponsoredAdCampaignResponse> localVarResp = createSponsoredAdCampaignWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
-     * 
-     * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdCampaignResponse> createSponsoredAdCampaignWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createSponsoredAdCampaignValidateBeforeCall(null);
+    private ApiResponse<SponsoredAdCampaignResponse> createSponsoredAdCampaignWithHttpInfo(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSponsoredAdCampaignValidateBeforeCall(createSponsoredAdCampaignRequest, null);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSponsoredAdCampaignAsync(final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdCampaignAsync(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSponsoredAdCampaignValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createSponsoredAdCampaignValidateBeforeCall(createSponsoredAdCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSponsoredAdCampaignRequest {
+        private final CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest;
+
+        private APIcreateSponsoredAdCampaignRequest(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest) {
+            this.createSponsoredAdCampaignRequest = createSponsoredAdCampaignRequest;
+        }
+
+        /**
+         * Build call for createSponsoredAdCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSponsoredAdCampaignCall(createSponsoredAdCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute createSponsoredAdCampaign request
+         * @return SponsoredAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdCampaignResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdCampaignResponse> localVarResp = createSponsoredAdCampaignWithHttpInfo(createSponsoredAdCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSponsoredAdCampaign request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createSponsoredAdCampaignWithHttpInfo(createSponsoredAdCampaignRequest);
+        }
+
+        /**
+         * Execute createSponsoredAdCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+            return createSponsoredAdCampaignAsync(createSponsoredAdCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createSponsoredAdCampaignDuplicate
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
+     * 
+     * @param createSponsoredAdCampaignRequest  (required)
+     * @return APIcreateSponsoredAdCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1446,7 +2423,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSponsoredAdCampaignDuplicateCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateSponsoredAdCampaignRequest createSponsoredAdCampaign(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest) {
+        return new APIcreateSponsoredAdCampaignRequest(createSponsoredAdCampaignRequest);
+    }
+    private okhttp3.Call createSponsoredAdCampaignDuplicateCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1507,85 +2487,117 @@ public class AdsApi {
 
     }
 
-    /**
-     * Copy a campaign (settings, listings, keywords) as a new draft.
-     * 
-     * @param id  (required)
-     * @return SponsoredAdCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdCampaignResponse createSponsoredAdCampaignDuplicate(String id) throws ApiException {
-        ApiResponse<SponsoredAdCampaignResponse> localVarResp = createSponsoredAdCampaignDuplicateWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Copy a campaign (settings, listings, keywords) as a new draft.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdCampaignResponse> createSponsoredAdCampaignDuplicateWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<SponsoredAdCampaignResponse> createSponsoredAdCampaignDuplicateWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createSponsoredAdCampaignDuplicateValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Copy a campaign (settings, listings, keywords) as a new draft. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSponsoredAdCampaignDuplicateAsync(String id, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdCampaignDuplicateAsync(String id, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSponsoredAdCampaignDuplicateValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSponsoredAdCampaignDuplicateRequest {
+        private final String id;
+
+        private APIcreateSponsoredAdCampaignDuplicateRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createSponsoredAdCampaignDuplicate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSponsoredAdCampaignDuplicateCall(id, _callback);
+        }
+
+        /**
+         * Execute createSponsoredAdCampaignDuplicate request
+         * @return SponsoredAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdCampaignResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdCampaignResponse> localVarResp = createSponsoredAdCampaignDuplicateWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSponsoredAdCampaignDuplicate request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createSponsoredAdCampaignDuplicateWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createSponsoredAdCampaignDuplicate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+            return createSponsoredAdCampaignDuplicateAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createSponsoredAdCampaignStatus
+     * Copy a campaign (settings, listings, keywords) as a new draft.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateSponsoredAdCampaignDuplicateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1598,7 +2610,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSponsoredAdCampaignStatusCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateSponsoredAdCampaignDuplicateRequest createSponsoredAdCampaignDuplicate(String id) {
+        return new APIcreateSponsoredAdCampaignDuplicateRequest(id);
+    }
+    private okhttp3.Call createSponsoredAdCampaignStatusCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1659,84 +2674,117 @@ public class AdsApi {
 
     }
 
-    /**
-     * Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
-     * 
-     * @param id  (required)
-     * @return SponsoredAdCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdCampaignResponse createSponsoredAdCampaignStatus(String id) throws ApiException {
-        ApiResponse<SponsoredAdCampaignResponse> localVarResp = createSponsoredAdCampaignStatusWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdCampaignResponse> createSponsoredAdCampaignStatusWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<SponsoredAdCampaignResponse> createSponsoredAdCampaignStatusWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createSponsoredAdCampaignStatusValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSponsoredAdCampaignStatusAsync(String id, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createSponsoredAdCampaignStatusAsync(String id, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSponsoredAdCampaignStatusValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSponsoredAdCampaignStatusRequest {
+        private final String id;
+
+        private APIcreateSponsoredAdCampaignStatusRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createSponsoredAdCampaignStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSponsoredAdCampaignStatusCall(id, _callback);
+        }
+
+        /**
+         * Execute createSponsoredAdCampaignStatus request
+         * @return SponsoredAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdCampaignResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdCampaignResponse> localVarResp = createSponsoredAdCampaignStatusWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSponsoredAdCampaignStatus request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createSponsoredAdCampaignStatusWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createSponsoredAdCampaignStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+            return createSponsoredAdCampaignStatusAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getAdOffsite
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
+     * 
+     * @param id  (required)
+     * @return APIcreateSponsoredAdCampaignStatusRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1749,7 +2797,197 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAdOffsiteCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateSponsoredAdCampaignStatusRequest createSponsoredAdCampaignStatus(String id) {
+        return new APIcreateSponsoredAdCampaignStatusRequest(id);
+    }
+    private okhttp3.Call deleteMarketplaceAdRuleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteMarketplaceAdRuleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteMarketplaceAdRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteMarketplaceAdRuleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteStoryResponse> deleteMarketplaceAdRuleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = deleteMarketplaceAdRuleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteMarketplaceAdRuleAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteMarketplaceAdRuleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteMarketplaceAdRuleRequest {
+        private final String id;
+
+        private APIdeleteMarketplaceAdRuleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteMarketplaceAdRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteMarketplaceAdRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteMarketplaceAdRule request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteMarketplaceAdRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteMarketplaceAdRule request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteMarketplaceAdRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteMarketplaceAdRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteMarketplaceAdRuleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+     * 
+     * @param id  (required)
+     * @return APIdeleteMarketplaceAdRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteMarketplaceAdRuleRequest deleteMarketplaceAdRule(String id) {
+        return new APIdeleteMarketplaceAdRuleRequest(id);
+    }
+    private okhttp3.Call getAdOffsiteCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1804,81 +3042,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * Your offsite-ads opt-in and its terms.
-     * Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. &#x60;minReturnBps&#x60; is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
-     * @return GetAdOffsiteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAdOffsiteResponse getAdOffsite() throws ApiException {
-        ApiResponse<GetAdOffsiteResponse> localVarResp = getAdOffsiteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your offsite-ads opt-in and its terms.
-     * Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. &#x60;minReturnBps&#x60; is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
-     * @return ApiResponse&lt;GetAdOffsiteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAdOffsiteResponse> getAdOffsiteWithHttpInfo() throws ApiException {
+    private ApiResponse<GetAdOffsiteResponse> getAdOffsiteWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getAdOffsiteValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetAdOffsiteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your offsite-ads opt-in and its terms. (asynchronously)
-     * Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. &#x60;minReturnBps&#x60; is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAdOffsiteAsync(final ApiCallback<GetAdOffsiteResponse> _callback) throws ApiException {
+    private okhttp3.Call getAdOffsiteAsync(final ApiCallback<GetAdOffsiteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAdOffsiteValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetAdOffsiteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAdOffsiteRequest {
+
+        private APIgetAdOffsiteRequest() {
+        }
+
+        /**
+         * Build call for getAdOffsite
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAdOffsiteCall(_callback);
+        }
+
+        /**
+         * Execute getAdOffsite request
+         * @return GetAdOffsiteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAdOffsiteResponse execute() throws ApiException {
+            ApiResponse<GetAdOffsiteResponse> localVarResp = getAdOffsiteWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAdOffsite request with HTTP info returned
+         * @return ApiResponse&lt;GetAdOffsiteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAdOffsiteResponse> executeWithHttpInfo() throws ApiException {
+            return getAdOffsiteWithHttpInfo();
+        }
+
+        /**
+         * Execute getAdOffsite request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAdOffsiteResponse> _callback) throws ApiException {
+            return getAdOffsiteAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getAdOffsiteEligibility
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your offsite-ads opt-in and its terms.
+     * Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. &#x60;minReturnBps&#x60; is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
+     * @return APIgetAdOffsiteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1891,7 +3162,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAdOffsiteEligibilityCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAdOffsiteRequest getAdOffsite() {
+        return new APIgetAdOffsiteRequest();
+    }
+    private okhttp3.Call getAdOffsiteEligibilityCall(String network, String category, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1917,6 +3191,14 @@ public class AdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (network != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("network", network));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1938,89 +3220,138 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAdOffsiteEligibilityValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAdOffsiteEligibilityValidateBeforeCall(String network, String category, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'network' is set
+        if (network == null) {
+            throw new ApiException("Missing the required parameter 'network' when calling getAdOffsiteEligibility(Async)");
+        }
+        
+        // verify the required parameter 'category' is set
+        if (category == null) {
+            throw new ApiException("Missing the required parameter 'category' when calling getAdOffsiteEligibility(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getAdOffsiteEligibilityCall(_callback);
+        okhttp3.Call localVarCall = getAdOffsiteEligibilityCall(network, category, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Whether an item can run offsite, and why not.
-     * Reasons: &#x60;not_opted_in&#x60;, &#x60;auto_paused&#x60;, &#x60;network_not_allowed&#x60;, &#x60;category_not_allowlisted&#x60;, &#x60;no_adapter&#x60;, &#x60;no_budget&#x60;. The category check is an ALLOWLIST, so an unclassified category is not eligible. That is not bureaucracy: ad networks suspend the ACCOUNT over a prohibited item, and the account is one shared resource across every merchant using this — so one listing could take offsite ads away from all of them. A blocklist would fail open on the first category nobody thought of.
-     * @return GetAdOffsiteEligibilityResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAdOffsiteEligibilityResponse getAdOffsiteEligibility() throws ApiException {
-        ApiResponse<GetAdOffsiteEligibilityResponse> localVarResp = getAdOffsiteEligibilityWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Whether an item can run offsite, and why not.
-     * Reasons: &#x60;not_opted_in&#x60;, &#x60;auto_paused&#x60;, &#x60;network_not_allowed&#x60;, &#x60;category_not_allowlisted&#x60;, &#x60;no_adapter&#x60;, &#x60;no_budget&#x60;. The category check is an ALLOWLIST, so an unclassified category is not eligible. That is not bureaucracy: ad networks suspend the ACCOUNT over a prohibited item, and the account is one shared resource across every merchant using this — so one listing could take offsite ads away from all of them. A blocklist would fail open on the first category nobody thought of.
-     * @return ApiResponse&lt;GetAdOffsiteEligibilityResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAdOffsiteEligibilityResponse> getAdOffsiteEligibilityWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getAdOffsiteEligibilityValidateBeforeCall(null);
+    private ApiResponse<GetAdOffsiteEligibilityResponse> getAdOffsiteEligibilityWithHttpInfo(String network, String category) throws ApiException {
+        okhttp3.Call localVarCall = getAdOffsiteEligibilityValidateBeforeCall(network, category, null);
         Type localVarReturnType = new TypeToken<GetAdOffsiteEligibilityResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Whether an item can run offsite, and why not. (asynchronously)
-     * Reasons: &#x60;not_opted_in&#x60;, &#x60;auto_paused&#x60;, &#x60;network_not_allowed&#x60;, &#x60;category_not_allowlisted&#x60;, &#x60;no_adapter&#x60;, &#x60;no_budget&#x60;. The category check is an ALLOWLIST, so an unclassified category is not eligible. That is not bureaucracy: ad networks suspend the ACCOUNT over a prohibited item, and the account is one shared resource across every merchant using this — so one listing could take offsite ads away from all of them. A blocklist would fail open on the first category nobody thought of.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAdOffsiteEligibilityAsync(final ApiCallback<GetAdOffsiteEligibilityResponse> _callback) throws ApiException {
+    private okhttp3.Call getAdOffsiteEligibilityAsync(String network, String category, final ApiCallback<GetAdOffsiteEligibilityResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAdOffsiteEligibilityValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getAdOffsiteEligibilityValidateBeforeCall(network, category, _callback);
         Type localVarReturnType = new TypeToken<GetAdOffsiteEligibilityResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAdOffsiteEligibilityRequest {
+        private final String network;
+        private final String category;
+
+        private APIgetAdOffsiteEligibilityRequest(String network, String category) {
+            this.network = network;
+            this.category = category;
+        }
+
+        /**
+         * Build call for getAdOffsiteEligibility
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAdOffsiteEligibilityCall(network, category, _callback);
+        }
+
+        /**
+         * Execute getAdOffsiteEligibility request
+         * @return GetAdOffsiteEligibilityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAdOffsiteEligibilityResponse execute() throws ApiException {
+            ApiResponse<GetAdOffsiteEligibilityResponse> localVarResp = getAdOffsiteEligibilityWithHttpInfo(network, category);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAdOffsiteEligibility request with HTTP info returned
+         * @return ApiResponse&lt;GetAdOffsiteEligibilityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAdOffsiteEligibilityResponse> executeWithHttpInfo() throws ApiException {
+            return getAdOffsiteEligibilityWithHttpInfo(network, category);
+        }
+
+        /**
+         * Execute getAdOffsiteEligibility request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAdOffsiteEligibilityResponse> _callback) throws ApiException {
+            return getAdOffsiteEligibilityAsync(network, category, _callback);
+        }
+    }
+
     /**
-     * Build call for getAdOffsiteReport
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Whether an item can run offsite, and why not.
+     * Reasons: &#x60;not_opted_in&#x60;, &#x60;auto_paused&#x60;, &#x60;network_not_allowed&#x60;, &#x60;category_not_allowlisted&#x60;, &#x60;no_adapter&#x60;, &#x60;no_budget&#x60;. The category check is an ALLOWLIST, so an unclassified category is not eligible. That is not bureaucracy: ad networks suspend the ACCOUNT over a prohibited item, and the account is one shared resource across every merchant using this — so one listing could take offsite ads away from all of them. A blocklist would fail open on the first category nobody thought of.
+     * @param network  (required)
+     * @param category  (required)
+     * @return APIgetAdOffsiteEligibilityRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2033,7 +3364,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAdOffsiteReportCall(final ApiCallback _callback) throws ApiException {
+    public APIgetAdOffsiteEligibilityRequest getAdOffsiteEligibility(String network, String category) {
+        return new APIgetAdOffsiteEligibilityRequest(network, category);
+    }
+    private okhttp3.Call getAdOffsiteReportCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2088,82 +3422,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * What your offsite budget bought — including the misses.
-     * Spend, impressions and clicks are reported whether or not anything converted. A report showing only conversions is a report nobody can audit, and this is a feature where you handed over discretion over your money. &#x60;mediaCostCents&#x60; versus &#x60;managementFeeCents&#x60; answers \&quot;how much of my budget reached the auction\&quot; — the two are recorded separately so the answer survives. &#x60;spilloverConversions&#x60; is sales your ads produced on OTHER sellers&#39; items. Reported so you can see whether offsite traffic is reaching buyers who want your item — a high spillover rate is the signal to turn it off. &#x60;returnBps&#x60; is attributed revenue as bps of spend; compare it with your &#x60;minReturnBps&#x60; floor.
-     * @return GetAdOffsiteReportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetAdOffsiteReportResponse getAdOffsiteReport() throws ApiException {
-        ApiResponse<GetAdOffsiteReportResponse> localVarResp = getAdOffsiteReportWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What your offsite budget bought — including the misses.
-     * Spend, impressions and clicks are reported whether or not anything converted. A report showing only conversions is a report nobody can audit, and this is a feature where you handed over discretion over your money. &#x60;mediaCostCents&#x60; versus &#x60;managementFeeCents&#x60; answers \&quot;how much of my budget reached the auction\&quot; — the two are recorded separately so the answer survives. &#x60;spilloverConversions&#x60; is sales your ads produced on OTHER sellers&#39; items. Reported so you can see whether offsite traffic is reaching buyers who want your item — a high spillover rate is the signal to turn it off. &#x60;returnBps&#x60; is attributed revenue as bps of spend; compare it with your &#x60;minReturnBps&#x60; floor.
-     * @return ApiResponse&lt;GetAdOffsiteReportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetAdOffsiteReportResponse> getAdOffsiteReportWithHttpInfo() throws ApiException {
+    private ApiResponse<GetAdOffsiteReportResponse> getAdOffsiteReportWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getAdOffsiteReportValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetAdOffsiteReportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What your offsite budget bought — including the misses. (asynchronously)
-     * Spend, impressions and clicks are reported whether or not anything converted. A report showing only conversions is a report nobody can audit, and this is a feature where you handed over discretion over your money. &#x60;mediaCostCents&#x60; versus &#x60;managementFeeCents&#x60; answers \&quot;how much of my budget reached the auction\&quot; — the two are recorded separately so the answer survives. &#x60;spilloverConversions&#x60; is sales your ads produced on OTHER sellers&#39; items. Reported so you can see whether offsite traffic is reaching buyers who want your item — a high spillover rate is the signal to turn it off. &#x60;returnBps&#x60; is attributed revenue as bps of spend; compare it with your &#x60;minReturnBps&#x60; floor.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getAdOffsiteReportAsync(final ApiCallback<GetAdOffsiteReportResponse> _callback) throws ApiException {
+    private okhttp3.Call getAdOffsiteReportAsync(final ApiCallback<GetAdOffsiteReportResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAdOffsiteReportValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetAdOffsiteReportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetAdOffsiteReportRequest {
+
+        private APIgetAdOffsiteReportRequest() {
+        }
+
+        /**
+         * Build call for getAdOffsiteReport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAdOffsiteReportCall(_callback);
+        }
+
+        /**
+         * Execute getAdOffsiteReport request
+         * @return GetAdOffsiteReportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetAdOffsiteReportResponse execute() throws ApiException {
+            ApiResponse<GetAdOffsiteReportResponse> localVarResp = getAdOffsiteReportWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAdOffsiteReport request with HTTP info returned
+         * @return ApiResponse&lt;GetAdOffsiteReportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetAdOffsiteReportResponse> executeWithHttpInfo() throws ApiException {
+            return getAdOffsiteReportWithHttpInfo();
+        }
+
+        /**
+         * Execute getAdOffsiteReport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetAdOffsiteReportResponse> _callback) throws ApiException {
+            return getAdOffsiteReportAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getListingAdListing
-     * @param listingId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What your offsite budget bought — including the misses.
+     * Spend, impressions and clicks are reported whether or not anything converted. A report showing only conversions is a report nobody can audit, and this is a feature where you handed over discretion over your money. &#x60;mediaCostCents&#x60; versus &#x60;managementFeeCents&#x60; answers \&quot;how much of my budget reached the auction\&quot; — the two are recorded separately so the answer survives. &#x60;spilloverConversions&#x60; is sales your ads produced on OTHER sellers&#39; items. Reported so you can see whether offsite traffic is reaching buyers who want your item — a high spillover rate is the signal to turn it off. &#x60;returnBps&#x60; is attributed revenue as bps of spend; compare it with your &#x60;minReturnBps&#x60; floor.
+     * @return APIgetAdOffsiteReportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2176,7 +3542,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getListingAdListingCall(String listingId, final ApiCallback _callback) throws ApiException {
+    public APIgetAdOffsiteReportRequest getAdOffsiteReport() {
+        return new APIgetAdOffsiteReportRequest();
+    }
+    private okhttp3.Call getListingAdListingCall(String listingId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2237,84 +3606,117 @@ public class AdsApi {
 
     }
 
-    /**
-     * Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
-     * 
-     * @param listingId  (required)
-     * @return GetListingAdListingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetListingAdListingResponse getListingAdListing(String listingId) throws ApiException {
-        ApiResponse<GetListingAdListingResponse> localVarResp = getListingAdListingWithHttpInfo(listingId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
-     * 
-     * @param listingId  (required)
-     * @return ApiResponse&lt;GetListingAdListingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetListingAdListingResponse> getListingAdListingWithHttpInfo(String listingId) throws ApiException {
+    private ApiResponse<GetListingAdListingResponse> getListingAdListingWithHttpInfo(String listingId) throws ApiException {
         okhttp3.Call localVarCall = getListingAdListingValidateBeforeCall(listingId, null);
         Type localVarReturnType = new TypeToken<GetListingAdListingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync. (asynchronously)
-     * 
-     * @param listingId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getListingAdListingAsync(String listingId, final ApiCallback<GetListingAdListingResponse> _callback) throws ApiException {
+    private okhttp3.Call getListingAdListingAsync(String listingId, final ApiCallback<GetListingAdListingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getListingAdListingValidateBeforeCall(listingId, _callback);
         Type localVarReturnType = new TypeToken<GetListingAdListingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetListingAdListingRequest {
+        private final String listingId;
+
+        private APIgetListingAdListingRequest(String listingId) {
+            this.listingId = listingId;
+        }
+
+        /**
+         * Build call for getListingAdListing
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getListingAdListingCall(listingId, _callback);
+        }
+
+        /**
+         * Execute getListingAdListing request
+         * @return GetListingAdListingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetListingAdListingResponse execute() throws ApiException {
+            ApiResponse<GetListingAdListingResponse> localVarResp = getListingAdListingWithHttpInfo(listingId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getListingAdListing request with HTTP info returned
+         * @return ApiResponse&lt;GetListingAdListingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetListingAdListingResponse> executeWithHttpInfo() throws ApiException {
+            return getListingAdListingWithHttpInfo(listingId);
+        }
+
+        /**
+         * Execute getListingAdListing request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetListingAdListingResponse> _callback) throws ApiException {
+            return getListingAdListingAsync(listingId, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdBilling
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
+     * 
+     * @param listingId  (required)
+     * @return APIgetListingAdListingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2327,7 +3729,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdBillingCall(final ApiCallback _callback) throws ApiException {
+    public APIgetListingAdListingRequest getListingAdListing(String listingId) {
+        return new APIgetListingAdListingRequest(listingId);
+    }
+    private okhttp3.Call getMarketplaceAdCampaignCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2345,7 +3750,9 @@ public class AdsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/sponsored-ads/billing";
+        String localVarPath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}"
+            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()))
+            .replaceAll("\\{" + "campaignId" + "\\}", localVarApiClient.escapeString(campaignId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2374,41 +3781,138 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getSponsoredAdBillingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getMarketplaceAdCampaignValidateBeforeCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling getMarketplaceAdCampaign(Async)");
+        }
+        
+        // verify the required parameter 'campaignId' is set
+        if (campaignId == null) {
+            throw new ApiException("Missing the required parameter 'campaignId' when calling getMarketplaceAdCampaign(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getSponsoredAdBillingCall(_callback);
+        okhttp3.Call localVarCall = getMarketplaceAdCampaignCall(platform, campaignId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
-     * 
-     * @return GetSponsoredAdBillingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSponsoredAdBillingResponse getSponsoredAdBilling() throws ApiException {
-        ApiResponse<GetSponsoredAdBillingResponse> localVarResp = getSponsoredAdBillingWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<GetMarketplaceAdCampaignResponse> getMarketplaceAdCampaignWithHttpInfo(String platform, String campaignId) throws ApiException {
+        okhttp3.Call localVarCall = getMarketplaceAdCampaignValidateBeforeCall(platform, campaignId, null);
+        Type localVarReturnType = new TypeToken<GetMarketplaceAdCampaignResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getMarketplaceAdCampaignAsync(String platform, String campaignId, final ApiCallback<GetMarketplaceAdCampaignResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getMarketplaceAdCampaignValidateBeforeCall(platform, campaignId, _callback);
+        Type localVarReturnType = new TypeToken<GetMarketplaceAdCampaignResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetMarketplaceAdCampaignRequest {
+        private final String platform;
+        private final String campaignId;
+
+        private APIgetMarketplaceAdCampaignRequest(String platform, String campaignId) {
+            this.platform = platform;
+            this.campaignId = campaignId;
+        }
+
+        /**
+         * Build call for getMarketplaceAdCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMarketplaceAdCampaignCall(platform, campaignId, _callback);
+        }
+
+        /**
+         * Execute getMarketplaceAdCampaign request
+         * @return GetMarketplaceAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMarketplaceAdCampaignResponse execute() throws ApiException {
+            ApiResponse<GetMarketplaceAdCampaignResponse> localVarResp = getMarketplaceAdCampaignWithHttpInfo(platform, campaignId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMarketplaceAdCampaign request with HTTP info returned
+         * @return ApiResponse&lt;GetMarketplaceAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMarketplaceAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return getMarketplaceAdCampaignWithHttpInfo(platform, campaignId);
+        }
+
+        /**
+         * Execute getMarketplaceAdCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMarketplaceAdCampaignResponse> _callback) throws ApiException {
+            return getMarketplaceAdCampaignAsync(platform, campaignId, _callback);
+        }
     }
 
     /**
-     * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
+     * One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
      * 
-     * @return ApiResponse&lt;GetSponsoredAdBillingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @param platform  (required)
+     * @param campaignId  (required)
+     * @return APIgetMarketplaceAdCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2421,43 +3925,374 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<GetSponsoredAdBillingResponse> getSponsoredAdBillingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getSponsoredAdBillingValidateBeforeCall(null);
+    public APIgetMarketplaceAdCampaignRequest getMarketplaceAdCampaign(String platform, String campaignId) {
+        return new APIgetMarketplaceAdCampaignRequest(platform, campaignId);
+    }
+    private okhttp3.Call getMarketplaceAdRuleCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getMarketplaceAdRuleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getMarketplaceAdRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getMarketplaceAdRuleCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<MarketplaceAdRuleResponse> getMarketplaceAdRuleWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = getMarketplaceAdRuleValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<MarketplaceAdRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getMarketplaceAdRuleAsync(String id, final ApiCallback<MarketplaceAdRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getMarketplaceAdRuleValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<MarketplaceAdRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetMarketplaceAdRuleRequest {
+        private final String id;
+
+        private APIgetMarketplaceAdRuleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getMarketplaceAdRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMarketplaceAdRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute getMarketplaceAdRule request
+         * @return MarketplaceAdRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public MarketplaceAdRuleResponse execute() throws ApiException {
+            ApiResponse<MarketplaceAdRuleResponse> localVarResp = getMarketplaceAdRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMarketplaceAdRule request with HTTP info returned
+         * @return ApiResponse&lt;MarketplaceAdRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<MarketplaceAdRuleResponse> executeWithHttpInfo() throws ApiException {
+            return getMarketplaceAdRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getMarketplaceAdRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<MarketplaceAdRuleResponse> _callback) throws ApiException {
+            return getMarketplaceAdRuleAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One auto-enrol rule.
+     * 
+     * @param id  (required)
+     * @return APIgetMarketplaceAdRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetMarketplaceAdRuleRequest getMarketplaceAdRule(String id) {
+        return new APIgetMarketplaceAdRuleRequest(id);
+    }
+    private okhttp3.Call getSponsoredAdBillingCall(Boolean refresh, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/sponsored-ads/billing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (refresh != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("refresh", refresh));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSponsoredAdBillingValidateBeforeCall(Boolean refresh, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getSponsoredAdBillingCall(refresh, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetSponsoredAdBillingResponse> getSponsoredAdBillingWithHttpInfo(Boolean refresh) throws ApiException {
+        okhttp3.Call localVarCall = getSponsoredAdBillingValidateBeforeCall(refresh, null);
         Type localVarReturnType = new TypeToken<GetSponsoredAdBillingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdBillingAsync(final ApiCallback<GetSponsoredAdBillingResponse> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdBillingAsync(Boolean refresh, final ApiCallback<GetSponsoredAdBillingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getSponsoredAdBillingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getSponsoredAdBillingValidateBeforeCall(refresh, _callback);
         Type localVarReturnType = new TypeToken<GetSponsoredAdBillingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdBillingRequest {
+        private Boolean refresh;
+
+        private APIgetSponsoredAdBillingRequest() {
+        }
+
+        /**
+         * Set refresh
+         * @param refresh  (optional)
+         * @return APIgetSponsoredAdBillingRequest
+         */
+        public APIgetSponsoredAdBillingRequest refresh(Boolean refresh) {
+            this.refresh = refresh;
+            return this;
+        }
+
+        /**
+         * Build call for getSponsoredAdBilling
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdBillingCall(refresh, _callback);
+        }
+
+        /**
+         * Execute getSponsoredAdBilling request
+         * @return GetSponsoredAdBillingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSponsoredAdBillingResponse execute() throws ApiException {
+            ApiResponse<GetSponsoredAdBillingResponse> localVarResp = getSponsoredAdBillingWithHttpInfo(refresh);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdBilling request with HTTP info returned
+         * @return ApiResponse&lt;GetSponsoredAdBillingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSponsoredAdBillingResponse> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdBillingWithHttpInfo(refresh);
+        }
+
+        /**
+         * Execute getSponsoredAdBilling request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSponsoredAdBillingResponse> _callback) throws ApiException {
+            return getSponsoredAdBillingAsync(refresh, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdBillingStatement
-     * @param month  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
+     * 
+     * @return APIgetSponsoredAdBillingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2470,7 +4305,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdBillingStatementCall(String month, final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdBillingRequest getSponsoredAdBilling() {
+        return new APIgetSponsoredAdBillingRequest();
+    }
+    private okhttp3.Call getSponsoredAdBillingStatementCall(String month, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2531,89 +4369,121 @@ public class AdsApi {
 
     }
 
-    /**
-     * One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
-     * 
-     * @param month  (required)
-     * @return GetSponsoredAdBillingStatementResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSponsoredAdBillingStatementResponse getSponsoredAdBillingStatement(String month) throws ApiException {
-        ApiResponse<GetSponsoredAdBillingStatementResponse> localVarResp = getSponsoredAdBillingStatementWithHttpInfo(month);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
-     * 
-     * @param month  (required)
-     * @return ApiResponse&lt;GetSponsoredAdBillingStatementResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetSponsoredAdBillingStatementResponse> getSponsoredAdBillingStatementWithHttpInfo(String month) throws ApiException {
+    private ApiResponse<GetSponsoredAdBillingStatementResponse> getSponsoredAdBillingStatementWithHttpInfo(String month) throws ApiException {
         okhttp3.Call localVarCall = getSponsoredAdBillingStatementValidateBeforeCall(month, null);
         Type localVarReturnType = new TypeToken<GetSponsoredAdBillingStatementResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees. (asynchronously)
-     * 
-     * @param month  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdBillingStatementAsync(String month, final ApiCallback<GetSponsoredAdBillingStatementResponse> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdBillingStatementAsync(String month, final ApiCallback<GetSponsoredAdBillingStatementResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSponsoredAdBillingStatementValidateBeforeCall(month, _callback);
         Type localVarReturnType = new TypeToken<GetSponsoredAdBillingStatementResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdBillingStatementRequest {
+        private final String month;
+
+        private APIgetSponsoredAdBillingStatementRequest(String month) {
+            this.month = month;
+        }
+
+        /**
+         * Build call for getSponsoredAdBillingStatement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdBillingStatementCall(month, _callback);
+        }
+
+        /**
+         * Execute getSponsoredAdBillingStatement request
+         * @return GetSponsoredAdBillingStatementResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSponsoredAdBillingStatementResponse execute() throws ApiException {
+            ApiResponse<GetSponsoredAdBillingStatementResponse> localVarResp = getSponsoredAdBillingStatementWithHttpInfo(month);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdBillingStatement request with HTTP info returned
+         * @return ApiResponse&lt;GetSponsoredAdBillingStatementResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSponsoredAdBillingStatementResponse> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdBillingStatementWithHttpInfo(month);
+        }
+
+        /**
+         * Execute getSponsoredAdBillingStatement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSponsoredAdBillingStatementResponse> _callback) throws ApiException {
+            return getSponsoredAdBillingStatementAsync(month, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdBillingStatementPdf
+     * One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
+     * 
      * @param month  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetSponsoredAdBillingStatementRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -2622,7 +4492,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdBillingStatementPdfCall(String month, final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdBillingStatementRequest getSponsoredAdBillingStatement(String month) {
+        return new APIgetSponsoredAdBillingStatementRequest(month);
+    }
+    private okhttp3.Call getSponsoredAdBillingStatementPdfCall(String month, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2683,85 +4556,117 @@ public class AdsApi {
 
     }
 
-    /**
-     * One month&#39;s ads statement as a PDF.
-     * 
-     * @param month  (required)
-     * @return File
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public File getSponsoredAdBillingStatementPdf(String month) throws ApiException {
-        ApiResponse<File> localVarResp = getSponsoredAdBillingStatementPdfWithHttpInfo(month);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One month&#39;s ads statement as a PDF.
-     * 
-     * @param month  (required)
-     * @return ApiResponse&lt;File&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<File> getSponsoredAdBillingStatementPdfWithHttpInfo(String month) throws ApiException {
+    private ApiResponse<File> getSponsoredAdBillingStatementPdfWithHttpInfo(String month) throws ApiException {
         okhttp3.Call localVarCall = getSponsoredAdBillingStatementPdfValidateBeforeCall(month, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One month&#39;s ads statement as a PDF. (asynchronously)
-     * 
-     * @param month  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdBillingStatementPdfAsync(String month, final ApiCallback<File> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdBillingStatementPdfAsync(String month, final ApiCallback<File> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSponsoredAdBillingStatementPdfValidateBeforeCall(month, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdBillingStatementPdfRequest {
+        private final String month;
+
+        private APIgetSponsoredAdBillingStatementPdfRequest(String month) {
+            this.month = month;
+        }
+
+        /**
+         * Build call for getSponsoredAdBillingStatementPdf
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdBillingStatementPdfCall(month, _callback);
+        }
+
+        /**
+         * Execute getSponsoredAdBillingStatementPdf request
+         * @return File
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public File execute() throws ApiException {
+            ApiResponse<File> localVarResp = getSponsoredAdBillingStatementPdfWithHttpInfo(month);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdBillingStatementPdf request with HTTP info returned
+         * @return ApiResponse&lt;File&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<File> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdBillingStatementPdfWithHttpInfo(month);
+        }
+
+        /**
+         * Execute getSponsoredAdBillingStatementPdf request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<File> _callback) throws ApiException {
+            return getSponsoredAdBillingStatementPdfAsync(month, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdBillingTopupReceipt
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One month&#39;s ads statement as a PDF.
+     * 
+     * @param month  (required)
+     * @return APIgetSponsoredAdBillingStatementPdfRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2774,7 +4679,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdBillingTopupReceiptCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdBillingStatementPdfRequest getSponsoredAdBillingStatementPdf(String month) {
+        return new APIgetSponsoredAdBillingStatementPdfRequest(month);
+    }
+    private okhttp3.Call getSponsoredAdBillingTopupReceiptCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2835,89 +4743,121 @@ public class AdsApi {
 
     }
 
-    /**
-     * One ad balance top-up&#39;s receipt as a PDF (each top-up in the billing history carries its id and receipt number).
-     * 
-     * @param id  (required)
-     * @return File
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public File getSponsoredAdBillingTopupReceipt(String id) throws ApiException {
-        ApiResponse<File> localVarResp = getSponsoredAdBillingTopupReceiptWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One ad balance top-up&#39;s receipt as a PDF (each top-up in the billing history carries its id and receipt number).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;File&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<File> getSponsoredAdBillingTopupReceiptWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<File> getSponsoredAdBillingTopupReceiptWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getSponsoredAdBillingTopupReceiptValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One ad balance top-up&#39;s receipt as a PDF (each top-up in the billing history carries its id and receipt number). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdBillingTopupReceiptAsync(String id, final ApiCallback<File> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdBillingTopupReceiptAsync(String id, final ApiCallback<File> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSponsoredAdBillingTopupReceiptValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdBillingTopupReceiptRequest {
+        private final String id;
+
+        private APIgetSponsoredAdBillingTopupReceiptRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getSponsoredAdBillingTopupReceipt
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdBillingTopupReceiptCall(id, _callback);
+        }
+
+        /**
+         * Execute getSponsoredAdBillingTopupReceipt request
+         * @return File
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public File execute() throws ApiException {
+            ApiResponse<File> localVarResp = getSponsoredAdBillingTopupReceiptWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdBillingTopupReceipt request with HTTP info returned
+         * @return ApiResponse&lt;File&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<File> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdBillingTopupReceiptWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getSponsoredAdBillingTopupReceipt request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<File> _callback) throws ApiException {
+            return getSponsoredAdBillingTopupReceiptAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdCampaign
+     * One ad balance top-up&#39;s receipt as a PDF (each top-up in the billing history carries its id and receipt number).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetSponsoredAdBillingTopupReceiptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> A PDF document. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -2926,7 +4866,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdCampaignCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdBillingTopupReceiptRequest getSponsoredAdBillingTopupReceipt(String id) {
+        return new APIgetSponsoredAdBillingTopupReceiptRequest(id);
+    }
+    private okhttp3.Call getSponsoredAdCampaignCall(String id, String from, String to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2953,6 +4896,14 @@ public class AdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2974,7 +4925,7 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getSponsoredAdCampaignValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdCampaignValidateBeforeCall(String id, String from, String to, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -2982,89 +4933,144 @@ public class AdsApi {
         }
         
 
-        okhttp3.Call localVarCall = getSponsoredAdCampaignCall(id, _callback);
+        okhttp3.Call localVarCall = getSponsoredAdCampaignCall(id, from, to, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
-     * 
-     * @param id  (required)
-     * @return SponsoredAdCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdCampaignResponse getSponsoredAdCampaign(String id) throws ApiException {
-        ApiResponse<SponsoredAdCampaignResponse> localVarResp = getSponsoredAdCampaignWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdCampaignResponse> getSponsoredAdCampaignWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = getSponsoredAdCampaignValidateBeforeCall(id, null);
+    private ApiResponse<SponsoredAdCampaignResponse> getSponsoredAdCampaignWithHttpInfo(String id, String from, String to) throws ApiException {
+        okhttp3.Call localVarCall = getSponsoredAdCampaignValidateBeforeCall(id, from, to, null);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdCampaignAsync(String id, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdCampaignAsync(String id, String from, String to, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getSponsoredAdCampaignValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = getSponsoredAdCampaignValidateBeforeCall(id, from, to, _callback);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdCampaignRequest {
+        private final String id;
+        private String from;
+        private String to;
+
+        private APIgetSponsoredAdCampaignRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIgetSponsoredAdCampaignRequest
+         */
+        public APIgetSponsoredAdCampaignRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIgetSponsoredAdCampaignRequest
+         */
+        public APIgetSponsoredAdCampaignRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for getSponsoredAdCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdCampaignCall(id, from, to, _callback);
+        }
+
+        /**
+         * Execute getSponsoredAdCampaign request
+         * @return SponsoredAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdCampaignResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdCampaignResponse> localVarResp = getSponsoredAdCampaignWithHttpInfo(id, from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdCampaign request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdCampaignWithHttpInfo(id, from, to);
+        }
+
+        /**
+         * Execute getSponsoredAdCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+            return getSponsoredAdCampaignAsync(id, from, to, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdFund
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
+     * 
+     * @param id  (required)
+     * @return APIgetSponsoredAdCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3077,7 +5083,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdFundCall(final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdCampaignRequest getSponsoredAdCampaign(String id) {
+        return new APIgetSponsoredAdCampaignRequest(id);
+    }
+    private okhttp3.Call getSponsoredAdFundCall(Boolean refresh, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3103,6 +5112,10 @@ public class AdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (refresh != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("refresh", refresh));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3124,89 +5137,133 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getSponsoredAdFundValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdFundValidateBeforeCall(Boolean refresh, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getSponsoredAdFundCall(_callback);
+        okhttp3.Call localVarCall = getSponsoredAdFundCall(refresh, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
-     * 
-     * @return GetSponsoredAdFundResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSponsoredAdFundResponse getSponsoredAdFund() throws ApiException {
-        ApiResponse<GetSponsoredAdFundResponse> localVarResp = getSponsoredAdFundWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
-     * 
-     * @return ApiResponse&lt;GetSponsoredAdFundResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetSponsoredAdFundResponse> getSponsoredAdFundWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getSponsoredAdFundValidateBeforeCall(null);
+    private ApiResponse<GetSponsoredAdFundResponse> getSponsoredAdFundWithHttpInfo(Boolean refresh) throws ApiException {
+        okhttp3.Call localVarCall = getSponsoredAdFundValidateBeforeCall(refresh, null);
         Type localVarReturnType = new TypeToken<GetSponsoredAdFundResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdFundAsync(final ApiCallback<GetSponsoredAdFundResponse> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdFundAsync(Boolean refresh, final ApiCallback<GetSponsoredAdFundResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getSponsoredAdFundValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getSponsoredAdFundValidateBeforeCall(refresh, _callback);
         Type localVarReturnType = new TypeToken<GetSponsoredAdFundResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdFundRequest {
+        private Boolean refresh;
+
+        private APIgetSponsoredAdFundRequest() {
+        }
+
+        /**
+         * Set refresh
+         * @param refresh  (optional)
+         * @return APIgetSponsoredAdFundRequest
+         */
+        public APIgetSponsoredAdFundRequest refresh(Boolean refresh) {
+            this.refresh = refresh;
+            return this;
+        }
+
+        /**
+         * Build call for getSponsoredAdFund
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdFundCall(refresh, _callback);
+        }
+
+        /**
+         * Execute getSponsoredAdFund request
+         * @return GetSponsoredAdFundResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSponsoredAdFundResponse execute() throws ApiException {
+            ApiResponse<GetSponsoredAdFundResponse> localVarResp = getSponsoredAdFundWithHttpInfo(refresh);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdFund request with HTTP info returned
+         * @return ApiResponse&lt;GetSponsoredAdFundResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSponsoredAdFundResponse> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdFundWithHttpInfo(refresh);
+        }
+
+        /**
+         * Execute getSponsoredAdFund request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSponsoredAdFundResponse> _callback) throws ApiException {
+            return getSponsoredAdFundAsync(refresh, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdReport
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
+     * 
+     * @return APIgetSponsoredAdFundRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3219,7 +5276,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdReportCall(final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdFundRequest getSponsoredAdFund() {
+        return new APIgetSponsoredAdFundRequest();
+    }
+    private okhttp3.Call getSponsoredAdReportCall(String from, String to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3245,6 +5305,14 @@ public class AdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3266,89 +5334,144 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getSponsoredAdReportValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdReportValidateBeforeCall(String from, String to, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getSponsoredAdReportCall(_callback);
+        okhttp3.Call localVarCall = getSponsoredAdReportCall(from, to, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
-     * 
-     * @return GetSponsoredAdReportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSponsoredAdReportResponse getSponsoredAdReport() throws ApiException {
-        ApiResponse<GetSponsoredAdReportResponse> localVarResp = getSponsoredAdReportWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
-     * 
-     * @return ApiResponse&lt;GetSponsoredAdReportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetSponsoredAdReportResponse> getSponsoredAdReportWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getSponsoredAdReportValidateBeforeCall(null);
+    private ApiResponse<GetSponsoredAdReportResponse> getSponsoredAdReportWithHttpInfo(String from, String to) throws ApiException {
+        okhttp3.Call localVarCall = getSponsoredAdReportValidateBeforeCall(from, to, null);
         Type localVarReturnType = new TypeToken<GetSponsoredAdReportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdReportAsync(final ApiCallback<GetSponsoredAdReportResponse> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdReportAsync(String from, String to, final ApiCallback<GetSponsoredAdReportResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getSponsoredAdReportValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getSponsoredAdReportValidateBeforeCall(from, to, _callback);
         Type localVarReturnType = new TypeToken<GetSponsoredAdReportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdReportRequest {
+        private String from;
+        private String to;
+
+        private APIgetSponsoredAdReportRequest() {
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIgetSponsoredAdReportRequest
+         */
+        public APIgetSponsoredAdReportRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIgetSponsoredAdReportRequest
+         */
+        public APIgetSponsoredAdReportRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for getSponsoredAdReport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdReportCall(from, to, _callback);
+        }
+
+        /**
+         * Execute getSponsoredAdReport request
+         * @return GetSponsoredAdReportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSponsoredAdReportResponse execute() throws ApiException {
+            ApiResponse<GetSponsoredAdReportResponse> localVarResp = getSponsoredAdReportWithHttpInfo(from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdReport request with HTTP info returned
+         * @return ApiResponse&lt;GetSponsoredAdReportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSponsoredAdReportResponse> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdReportWithHttpInfo(from, to);
+        }
+
+        /**
+         * Execute getSponsoredAdReport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSponsoredAdReportResponse> _callback) throws ApiException {
+            return getSponsoredAdReportAsync(from, to, _callback);
+        }
+    }
+
     /**
-     * Build call for getSponsoredAdSetting
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
+     * 
+     * @return APIgetSponsoredAdReportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3361,7 +5484,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSponsoredAdSettingCall(final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdReportRequest getSponsoredAdReport() {
+        return new APIgetSponsoredAdReportRequest();
+    }
+    private okhttp3.Call getSponsoredAdSettingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3416,82 +5542,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
-     * 
-     * @return SponsoredAdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdResponse getSponsoredAdSetting() throws ApiException {
-        ApiResponse<SponsoredAdResponse> localVarResp = getSponsoredAdSettingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
-     * 
-     * @return ApiResponse&lt;SponsoredAdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdResponse> getSponsoredAdSettingWithHttpInfo() throws ApiException {
+    private ApiResponse<SponsoredAdResponse> getSponsoredAdSettingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getSponsoredAdSettingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<SponsoredAdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSponsoredAdSettingAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
+    private okhttp3.Call getSponsoredAdSettingAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSponsoredAdSettingValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<SponsoredAdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSponsoredAdSettingRequest {
+
+        private APIgetSponsoredAdSettingRequest() {
+        }
+
+        /**
+         * Build call for getSponsoredAdSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSponsoredAdSettingCall(_callback);
+        }
+
+        /**
+         * Execute getSponsoredAdSetting request
+         * @return SponsoredAdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdResponse> localVarResp = getSponsoredAdSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSponsoredAdSetting request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdResponse> executeWithHttpInfo() throws ApiException {
+            return getSponsoredAdSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getSponsoredAdSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
+            return getSponsoredAdSettingAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listListingAdCampaigns
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
+     * 
+     * @return APIgetSponsoredAdSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3504,7 +5662,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listListingAdCampaignsCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIgetSponsoredAdSettingRequest getSponsoredAdSetting() {
+        return new APIgetSponsoredAdSettingRequest();
+    }
+    private okhttp3.Call listListingAdCampaignsCall(String platform, String refresh, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3531,6 +5692,10 @@ public class AdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (refresh != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("refresh", refresh));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3552,7 +5717,7 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listListingAdCampaignsValidateBeforeCall(String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listListingAdCampaignsValidateBeforeCall(String platform, String refresh, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -3560,89 +5725,133 @@ public class AdsApi {
         }
         
 
-        okhttp3.Call localVarCall = listListingAdCampaignsCall(platform, _callback);
+        okhttp3.Call localVarCall = listListingAdCampaignsCall(platform, refresh, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
-     * 
-     * @param platform  (required)
-     * @return ListListingAdCampaignsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListListingAdCampaignsResponse listListingAdCampaigns(String platform) throws ApiException {
-        ApiResponse<ListListingAdCampaignsResponse> localVarResp = listListingAdCampaignsWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;ListListingAdCampaignsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListListingAdCampaignsResponse> listListingAdCampaignsWithHttpInfo(String platform) throws ApiException {
-        okhttp3.Call localVarCall = listListingAdCampaignsValidateBeforeCall(platform, null);
+    private ApiResponse<ListListingAdCampaignsResponse> listListingAdCampaignsWithHttpInfo(String platform, String refresh) throws ApiException {
+        okhttp3.Call localVarCall = listListingAdCampaignsValidateBeforeCall(platform, refresh, null);
         Type localVarReturnType = new TypeToken<ListListingAdCampaignsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now). (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listListingAdCampaignsAsync(String platform, final ApiCallback<ListListingAdCampaignsResponse> _callback) throws ApiException {
+    private okhttp3.Call listListingAdCampaignsAsync(String platform, String refresh, final ApiCallback<ListListingAdCampaignsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listListingAdCampaignsValidateBeforeCall(platform, _callback);
+        okhttp3.Call localVarCall = listListingAdCampaignsValidateBeforeCall(platform, refresh, _callback);
         Type localVarReturnType = new TypeToken<ListListingAdCampaignsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistListingAdCampaignsRequest {
+        private final String platform;
+        private String refresh;
+
+        private APIlistListingAdCampaignsRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set refresh
+         * @param refresh  (optional)
+         * @return APIlistListingAdCampaignsRequest
+         */
+        public APIlistListingAdCampaignsRequest refresh(String refresh) {
+            this.refresh = refresh;
+            return this;
+        }
+
+        /**
+         * Build call for listListingAdCampaigns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listListingAdCampaignsCall(platform, refresh, _callback);
+        }
+
+        /**
+         * Execute listListingAdCampaigns request
+         * @return ListListingAdCampaignsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListListingAdCampaignsResponse execute() throws ApiException {
+            ApiResponse<ListListingAdCampaignsResponse> localVarResp = listListingAdCampaignsWithHttpInfo(platform, refresh);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listListingAdCampaigns request with HTTP info returned
+         * @return ApiResponse&lt;ListListingAdCampaignsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListListingAdCampaignsResponse> executeWithHttpInfo() throws ApiException {
+            return listListingAdCampaignsWithHttpInfo(platform, refresh);
+        }
+
+        /**
+         * Execute listListingAdCampaigns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListListingAdCampaignsResponse> _callback) throws ApiException {
+            return listListingAdCampaignsAsync(platform, refresh, _callback);
+        }
+    }
+
     /**
-     * Build call for listListingAdPlatforms
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
+     * 
+     * @param platform  (required)
+     * @return APIlistListingAdCampaignsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3655,7 +5864,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listListingAdPlatformsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistListingAdCampaignsRequest listListingAdCampaigns(String platform) {
+        return new APIlistListingAdCampaignsRequest(platform);
+    }
+    private okhttp3.Call listListingAdPlatformsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3710,81 +5922,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
-     * 
-     * @return ListListingAdPlatformsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListListingAdPlatformsResponse listListingAdPlatforms() throws ApiException {
-        ApiResponse<ListListingAdPlatformsResponse> localVarResp = listListingAdPlatformsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
-     * 
-     * @return ApiResponse&lt;ListListingAdPlatformsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListListingAdPlatformsResponse> listListingAdPlatformsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListListingAdPlatformsResponse> listListingAdPlatformsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listListingAdPlatformsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListListingAdPlatformsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listListingAdPlatformsAsync(final ApiCallback<ListListingAdPlatformsResponse> _callback) throws ApiException {
+    private okhttp3.Call listListingAdPlatformsAsync(final ApiCallback<ListListingAdPlatformsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listListingAdPlatformsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListListingAdPlatformsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistListingAdPlatformsRequest {
+
+        private APIlistListingAdPlatformsRequest() {
+        }
+
+        /**
+         * Build call for listListingAdPlatforms
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listListingAdPlatformsCall(_callback);
+        }
+
+        /**
+         * Execute listListingAdPlatforms request
+         * @return ListListingAdPlatformsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListListingAdPlatformsResponse execute() throws ApiException {
+            ApiResponse<ListListingAdPlatformsResponse> localVarResp = listListingAdPlatformsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listListingAdPlatforms request with HTTP info returned
+         * @return ApiResponse&lt;ListListingAdPlatformsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListListingAdPlatformsResponse> executeWithHttpInfo() throws ApiException {
+            return listListingAdPlatformsWithHttpInfo();
+        }
+
+        /**
+         * Execute listListingAdPlatforms request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListListingAdPlatformsResponse> _callback) throws ApiException {
+            return listListingAdPlatformsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listSponsoredAdBillingHistory
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
+     * 
+     * @return APIlistListingAdPlatformsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3797,7 +6042,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSponsoredAdBillingHistoryCall(final ApiCallback _callback) throws ApiException {
+    public APIlistListingAdPlatformsRequest listListingAdPlatforms() {
+        return new APIlistListingAdPlatformsRequest();
+    }
+    private okhttp3.Call listMarketplaceAdCampaignCandidatesCall(String platform, String campaignId, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3815,7 +6063,504 @@ public class AdsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/sponsored-ads/billing/history";
+        String localVarPath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates"
+            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()))
+            .replaceAll("\\{" + "campaignId" + "\\}", localVarApiClient.escapeString(campaignId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listMarketplaceAdCampaignCandidatesValidateBeforeCall(String platform, String campaignId, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling listMarketplaceAdCampaignCandidates(Async)");
+        }
+        
+        // verify the required parameter 'campaignId' is set
+        if (campaignId == null) {
+            throw new ApiException("Missing the required parameter 'campaignId' when calling listMarketplaceAdCampaignCandidates(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = listMarketplaceAdCampaignCandidatesCall(platform, campaignId, q, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListMarketplaceAdCampaignCandidatesResponse> listMarketplaceAdCampaignCandidatesWithHttpInfo(String platform, String campaignId, String q, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listMarketplaceAdCampaignCandidatesValidateBeforeCall(platform, campaignId, q, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdCampaignCandidatesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listMarketplaceAdCampaignCandidatesAsync(String platform, String campaignId, String q, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListMarketplaceAdCampaignCandidatesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listMarketplaceAdCampaignCandidatesValidateBeforeCall(platform, campaignId, q, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdCampaignCandidatesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistMarketplaceAdCampaignCandidatesRequest {
+        private final String platform;
+        private final String campaignId;
+        private String q;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistMarketplaceAdCampaignCandidatesRequest(String platform, String campaignId) {
+            this.platform = platform;
+            this.campaignId = campaignId;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistMarketplaceAdCampaignCandidatesRequest
+         */
+        public APIlistMarketplaceAdCampaignCandidatesRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistMarketplaceAdCampaignCandidatesRequest
+         */
+        public APIlistMarketplaceAdCampaignCandidatesRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistMarketplaceAdCampaignCandidatesRequest
+         */
+        public APIlistMarketplaceAdCampaignCandidatesRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listMarketplaceAdCampaignCandidates
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketplaceAdCampaignCandidatesCall(platform, campaignId, q, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listMarketplaceAdCampaignCandidates request
+         * @return ListMarketplaceAdCampaignCandidatesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketplaceAdCampaignCandidatesResponse execute() throws ApiException {
+            ApiResponse<ListMarketplaceAdCampaignCandidatesResponse> localVarResp = listMarketplaceAdCampaignCandidatesWithHttpInfo(platform, campaignId, q, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketplaceAdCampaignCandidates request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketplaceAdCampaignCandidatesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketplaceAdCampaignCandidatesResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketplaceAdCampaignCandidatesWithHttpInfo(platform, campaignId, q, page, pageSize);
+        }
+
+        /**
+         * Execute listMarketplaceAdCampaignCandidates request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketplaceAdCampaignCandidatesResponse> _callback) throws ApiException {
+            return listMarketplaceAdCampaignCandidatesAsync(platform, campaignId, q, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+     * 
+     * @param platform  (required)
+     * @param campaignId  (required)
+     * @return APIlistMarketplaceAdCampaignCandidatesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistMarketplaceAdCampaignCandidatesRequest listMarketplaceAdCampaignCandidates(String platform, String campaignId) {
+        return new APIlistMarketplaceAdCampaignCandidatesRequest(platform, campaignId);
+    }
+    private okhttp3.Call listMarketplaceAdCampaignListingsCall(String platform, String campaignId, String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings"
+            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()))
+            .replaceAll("\\{" + "campaignId" + "\\}", localVarApiClient.escapeString(campaignId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listMarketplaceAdCampaignListingsValidateBeforeCall(String platform, String campaignId, String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling listMarketplaceAdCampaignListings(Async)");
+        }
+        
+        // verify the required parameter 'campaignId' is set
+        if (campaignId == null) {
+            throw new ApiException("Missing the required parameter 'campaignId' when calling listMarketplaceAdCampaignListings(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = listMarketplaceAdCampaignListingsCall(platform, campaignId, q, status, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListMarketplaceAdCampaignListingsResponse> listMarketplaceAdCampaignListingsWithHttpInfo(String platform, String campaignId, String q, String status, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listMarketplaceAdCampaignListingsValidateBeforeCall(platform, campaignId, q, status, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdCampaignListingsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listMarketplaceAdCampaignListingsAsync(String platform, String campaignId, String q, String status, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListMarketplaceAdCampaignListingsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listMarketplaceAdCampaignListingsValidateBeforeCall(platform, campaignId, q, status, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdCampaignListingsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistMarketplaceAdCampaignListingsRequest {
+        private final String platform;
+        private final String campaignId;
+        private String q;
+        private String status;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistMarketplaceAdCampaignListingsRequest(String platform, String campaignId) {
+            this.platform = platform;
+            this.campaignId = campaignId;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistMarketplaceAdCampaignListingsRequest
+         */
+        public APIlistMarketplaceAdCampaignListingsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistMarketplaceAdCampaignListingsRequest
+         */
+        public APIlistMarketplaceAdCampaignListingsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistMarketplaceAdCampaignListingsRequest
+         */
+        public APIlistMarketplaceAdCampaignListingsRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistMarketplaceAdCampaignListingsRequest
+         */
+        public APIlistMarketplaceAdCampaignListingsRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listMarketplaceAdCampaignListings
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketplaceAdCampaignListingsCall(platform, campaignId, q, status, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listMarketplaceAdCampaignListings request
+         * @return ListMarketplaceAdCampaignListingsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketplaceAdCampaignListingsResponse execute() throws ApiException {
+            ApiResponse<ListMarketplaceAdCampaignListingsResponse> localVarResp = listMarketplaceAdCampaignListingsWithHttpInfo(platform, campaignId, q, status, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketplaceAdCampaignListings request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketplaceAdCampaignListingsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketplaceAdCampaignListingsResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketplaceAdCampaignListingsWithHttpInfo(platform, campaignId, q, status, page, pageSize);
+        }
+
+        /**
+         * Execute listMarketplaceAdCampaignListings request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketplaceAdCampaignListingsResponse> _callback) throws ApiException {
+            return listMarketplaceAdCampaignListingsAsync(platform, campaignId, q, status, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+     * 
+     * @param platform  (required)
+     * @param campaignId  (required)
+     * @return APIlistMarketplaceAdCampaignListingsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistMarketplaceAdCampaignListingsRequest listMarketplaceAdCampaignListings(String platform, String campaignId) {
+        return new APIlistMarketplaceAdCampaignListingsRequest(platform, campaignId);
+    }
+    private okhttp3.Call listMarketplaceAdRulesCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/rules";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -3844,41 +6589,122 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listSponsoredAdBillingHistoryValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listMarketplaceAdRulesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listSponsoredAdBillingHistoryCall(_callback);
+        okhttp3.Call localVarCall = listMarketplaceAdRulesCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
-     * 
-     * @return ListSponsoredAdBillingHistoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSponsoredAdBillingHistoryResponse listSponsoredAdBillingHistory() throws ApiException {
-        ApiResponse<ListSponsoredAdBillingHistoryResponse> localVarResp = listSponsoredAdBillingHistoryWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<ListMarketplaceAdRulesResponse> listMarketplaceAdRulesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listMarketplaceAdRulesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdRulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listMarketplaceAdRulesAsync(final ApiCallback<ListMarketplaceAdRulesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listMarketplaceAdRulesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdRulesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistMarketplaceAdRulesRequest {
+
+        private APIlistMarketplaceAdRulesRequest() {
+        }
+
+        /**
+         * Build call for listMarketplaceAdRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketplaceAdRulesCall(_callback);
+        }
+
+        /**
+         * Execute listMarketplaceAdRules request
+         * @return ListMarketplaceAdRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketplaceAdRulesResponse execute() throws ApiException {
+            ApiResponse<ListMarketplaceAdRulesResponse> localVarResp = listMarketplaceAdRulesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketplaceAdRules request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketplaceAdRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketplaceAdRulesResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketplaceAdRulesWithHttpInfo();
+        }
+
+        /**
+         * Execute listMarketplaceAdRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketplaceAdRulesResponse> _callback) throws ApiException {
+            return listMarketplaceAdRulesAsync(_callback);
+        }
     }
 
     /**
-     * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
+     * The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
      * 
-     * @return ApiResponse&lt;ListSponsoredAdBillingHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @return APIlistMarketplaceAdRulesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3891,42 +6717,515 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ListSponsoredAdBillingHistoryResponse> listSponsoredAdBillingHistoryWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listSponsoredAdBillingHistoryValidateBeforeCall(null);
+    public APIlistMarketplaceAdRulesRequest listMarketplaceAdRules() {
+        return new APIlistMarketplaceAdRulesRequest();
+    }
+    private okhttp3.Call listMarketplaceAdsCall(String q, String platform, String status, String sort, BigDecimal days, String refresh, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (platform != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platform", platform));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (days != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("days", days));
+        }
+
+        if (refresh != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("refresh", refresh));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (pageSize != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageSize", pageSize));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listMarketplaceAdsValidateBeforeCall(String q, String platform, String status, String sort, BigDecimal days, String refresh, BigDecimal page, BigDecimal pageSize, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listMarketplaceAdsCall(q, platform, status, sort, days, refresh, page, pageSize, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListMarketplaceAdsResponse> listMarketplaceAdsWithHttpInfo(String q, String platform, String status, String sort, BigDecimal days, String refresh, BigDecimal page, BigDecimal pageSize) throws ApiException {
+        okhttp3.Call localVarCall = listMarketplaceAdsValidateBeforeCall(q, platform, status, sort, days, refresh, page, pageSize, null);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listMarketplaceAdsAsync(String q, String platform, String status, String sort, BigDecimal days, String refresh, BigDecimal page, BigDecimal pageSize, final ApiCallback<ListMarketplaceAdsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listMarketplaceAdsValidateBeforeCall(q, platform, status, sort, days, refresh, page, pageSize, _callback);
+        Type localVarReturnType = new TypeToken<ListMarketplaceAdsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistMarketplaceAdsRequest {
+        private String q;
+        private String platform;
+        private String status;
+        private String sort;
+        private BigDecimal days;
+        private String refresh;
+        private BigDecimal page;
+        private BigDecimal pageSize;
+
+        private APIlistMarketplaceAdsRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort  (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set days
+         * @param days Attribution window for sales while promoted, in days. (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest days(BigDecimal days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Set refresh
+         * @param refresh  (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest refresh(String refresh) {
+            this.refresh = refresh;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set pageSize
+         * @param pageSize  (optional)
+         * @return APIlistMarketplaceAdsRequest
+         */
+        public APIlistMarketplaceAdsRequest pageSize(BigDecimal pageSize) {
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * Build call for listMarketplaceAds
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarketplaceAdsCall(q, platform, status, sort, days, refresh, page, pageSize, _callback);
+        }
+
+        /**
+         * Execute listMarketplaceAds request
+         * @return ListMarketplaceAdsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMarketplaceAdsResponse execute() throws ApiException {
+            ApiResponse<ListMarketplaceAdsResponse> localVarResp = listMarketplaceAdsWithHttpInfo(q, platform, status, sort, days, refresh, page, pageSize);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarketplaceAds request with HTTP info returned
+         * @return ApiResponse&lt;ListMarketplaceAdsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMarketplaceAdsResponse> executeWithHttpInfo() throws ApiException {
+            return listMarketplaceAdsWithHttpInfo(q, platform, status, sort, days, refresh, page, pageSize);
+        }
+
+        /**
+         * Execute listMarketplaceAds request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMarketplaceAdsResponse> _callback) throws ApiException {
+            return listMarketplaceAdsAsync(q, platform, status, sort, days, refresh, page, pageSize, _callback);
+        }
+    }
+
+    /**
+     * Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+     * 
+     * @return APIlistMarketplaceAdsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistMarketplaceAdsRequest listMarketplaceAds() {
+        return new APIlistMarketplaceAdsRequest();
+    }
+    private okhttp3.Call listSponsoredAdBillingHistoryCall(String kind, String before, BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/sponsored-ads/billing/history";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (kind != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("kind", kind));
+        }
+
+        if (before != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("before", before));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listSponsoredAdBillingHistoryValidateBeforeCall(String kind, String before, BigDecimal limit, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listSponsoredAdBillingHistoryCall(kind, before, limit, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListSponsoredAdBillingHistoryResponse> listSponsoredAdBillingHistoryWithHttpInfo(String kind, String before, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listSponsoredAdBillingHistoryValidateBeforeCall(kind, before, limit, null);
         Type localVarReturnType = new TypeToken<ListSponsoredAdBillingHistoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSponsoredAdBillingHistoryAsync(final ApiCallback<ListSponsoredAdBillingHistoryResponse> _callback) throws ApiException {
+    private okhttp3.Call listSponsoredAdBillingHistoryAsync(String kind, String before, BigDecimal limit, final ApiCallback<ListSponsoredAdBillingHistoryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listSponsoredAdBillingHistoryValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listSponsoredAdBillingHistoryValidateBeforeCall(kind, before, limit, _callback);
         Type localVarReturnType = new TypeToken<ListSponsoredAdBillingHistoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSponsoredAdBillingHistoryRequest {
+        private String kind;
+        private String before;
+        private BigDecimal limit;
+
+        private APIlistSponsoredAdBillingHistoryRequest() {
+        }
+
+        /**
+         * Set kind
+         * @param kind  (optional)
+         * @return APIlistSponsoredAdBillingHistoryRequest
+         */
+        public APIlistSponsoredAdBillingHistoryRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Set before
+         * @param before  (optional)
+         * @return APIlistSponsoredAdBillingHistoryRequest
+         */
+        public APIlistSponsoredAdBillingHistoryRequest before(String before) {
+            this.before = before;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistSponsoredAdBillingHistoryRequest
+         */
+        public APIlistSponsoredAdBillingHistoryRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listSponsoredAdBillingHistory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSponsoredAdBillingHistoryCall(kind, before, limit, _callback);
+        }
+
+        /**
+         * Execute listSponsoredAdBillingHistory request
+         * @return ListSponsoredAdBillingHistoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSponsoredAdBillingHistoryResponse execute() throws ApiException {
+            ApiResponse<ListSponsoredAdBillingHistoryResponse> localVarResp = listSponsoredAdBillingHistoryWithHttpInfo(kind, before, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSponsoredAdBillingHistory request with HTTP info returned
+         * @return ApiResponse&lt;ListSponsoredAdBillingHistoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSponsoredAdBillingHistoryResponse> executeWithHttpInfo() throws ApiException {
+            return listSponsoredAdBillingHistoryWithHttpInfo(kind, before, limit);
+        }
+
+        /**
+         * Execute listSponsoredAdBillingHistory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSponsoredAdBillingHistoryResponse> _callback) throws ApiException {
+            return listSponsoredAdBillingHistoryAsync(kind, before, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listSponsoredAdBillingStatements
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
+     * 
+     * @return APIlistSponsoredAdBillingHistoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3939,7 +7238,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSponsoredAdBillingStatementsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistSponsoredAdBillingHistoryRequest listSponsoredAdBillingHistory() {
+        return new APIlistSponsoredAdBillingHistoryRequest();
+    }
+    private okhttp3.Call listSponsoredAdBillingStatementsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3994,81 +7296,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * Months (YYYY-MM) with any ad billing activity, newest first.
-     * 
-     * @return ListSponsoredAdBillingStatementsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSponsoredAdBillingStatementsResponse listSponsoredAdBillingStatements() throws ApiException {
-        ApiResponse<ListSponsoredAdBillingStatementsResponse> localVarResp = listSponsoredAdBillingStatementsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Months (YYYY-MM) with any ad billing activity, newest first.
-     * 
-     * @return ApiResponse&lt;ListSponsoredAdBillingStatementsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSponsoredAdBillingStatementsResponse> listSponsoredAdBillingStatementsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListSponsoredAdBillingStatementsResponse> listSponsoredAdBillingStatementsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listSponsoredAdBillingStatementsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListSponsoredAdBillingStatementsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Months (YYYY-MM) with any ad billing activity, newest first. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSponsoredAdBillingStatementsAsync(final ApiCallback<ListSponsoredAdBillingStatementsResponse> _callback) throws ApiException {
+    private okhttp3.Call listSponsoredAdBillingStatementsAsync(final ApiCallback<ListSponsoredAdBillingStatementsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listSponsoredAdBillingStatementsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListSponsoredAdBillingStatementsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSponsoredAdBillingStatementsRequest {
+
+        private APIlistSponsoredAdBillingStatementsRequest() {
+        }
+
+        /**
+         * Build call for listSponsoredAdBillingStatements
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSponsoredAdBillingStatementsCall(_callback);
+        }
+
+        /**
+         * Execute listSponsoredAdBillingStatements request
+         * @return ListSponsoredAdBillingStatementsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSponsoredAdBillingStatementsResponse execute() throws ApiException {
+            ApiResponse<ListSponsoredAdBillingStatementsResponse> localVarResp = listSponsoredAdBillingStatementsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSponsoredAdBillingStatements request with HTTP info returned
+         * @return ApiResponse&lt;ListSponsoredAdBillingStatementsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSponsoredAdBillingStatementsResponse> executeWithHttpInfo() throws ApiException {
+            return listSponsoredAdBillingStatementsWithHttpInfo();
+        }
+
+        /**
+         * Execute listSponsoredAdBillingStatements request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSponsoredAdBillingStatementsResponse> _callback) throws ApiException {
+            return listSponsoredAdBillingStatementsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listSponsoredAdBoosts
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Months (YYYY-MM) with any ad billing activity, newest first.
+     * 
+     * @return APIlistSponsoredAdBillingStatementsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4081,7 +7416,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSponsoredAdBoostsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistSponsoredAdBillingStatementsRequest listSponsoredAdBillingStatements() {
+        return new APIlistSponsoredAdBillingStatementsRequest();
+    }
+    private okhttp3.Call listSponsoredAdBoostsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4136,81 +7474,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
-     * 
-     * @return ListSponsoredAdBoostsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSponsoredAdBoostsResponse listSponsoredAdBoosts() throws ApiException {
-        ApiResponse<ListSponsoredAdBoostsResponse> localVarResp = listSponsoredAdBoostsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
-     * 
-     * @return ApiResponse&lt;ListSponsoredAdBoostsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSponsoredAdBoostsResponse> listSponsoredAdBoostsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListSponsoredAdBoostsResponse> listSponsoredAdBoostsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listSponsoredAdBoostsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListSponsoredAdBoostsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSponsoredAdBoostsAsync(final ApiCallback<ListSponsoredAdBoostsResponse> _callback) throws ApiException {
+    private okhttp3.Call listSponsoredAdBoostsAsync(final ApiCallback<ListSponsoredAdBoostsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listSponsoredAdBoostsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListSponsoredAdBoostsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSponsoredAdBoostsRequest {
+
+        private APIlistSponsoredAdBoostsRequest() {
+        }
+
+        /**
+         * Build call for listSponsoredAdBoosts
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSponsoredAdBoostsCall(_callback);
+        }
+
+        /**
+         * Execute listSponsoredAdBoosts request
+         * @return ListSponsoredAdBoostsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSponsoredAdBoostsResponse execute() throws ApiException {
+            ApiResponse<ListSponsoredAdBoostsResponse> localVarResp = listSponsoredAdBoostsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSponsoredAdBoosts request with HTTP info returned
+         * @return ApiResponse&lt;ListSponsoredAdBoostsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSponsoredAdBoostsResponse> executeWithHttpInfo() throws ApiException {
+            return listSponsoredAdBoostsWithHttpInfo();
+        }
+
+        /**
+         * Execute listSponsoredAdBoosts request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSponsoredAdBoostsResponse> _callback) throws ApiException {
+            return listSponsoredAdBoostsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listSponsoredAdCampaigns
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
+     * 
+     * @return APIlistSponsoredAdBoostsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4223,7 +7594,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSponsoredAdCampaignsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistSponsoredAdBoostsRequest listSponsoredAdBoosts() {
+        return new APIlistSponsoredAdBoostsRequest();
+    }
+    private okhttp3.Call listSponsoredAdCampaignsCall(String from, String to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4249,6 +7623,14 @@ public class AdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -4270,89 +7652,144 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listSponsoredAdCampaignsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listSponsoredAdCampaignsValidateBeforeCall(String from, String to, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listSponsoredAdCampaignsCall(_callback);
+        okhttp3.Call localVarCall = listSponsoredAdCampaignsCall(from, to, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
-     * 
-     * @return ListSponsoredAdCampaignsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSponsoredAdCampaignsResponse listSponsoredAdCampaigns() throws ApiException {
-        ApiResponse<ListSponsoredAdCampaignsResponse> localVarResp = listSponsoredAdCampaignsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
-     * 
-     * @return ApiResponse&lt;ListSponsoredAdCampaignsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSponsoredAdCampaignsResponse> listSponsoredAdCampaignsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listSponsoredAdCampaignsValidateBeforeCall(null);
+    private ApiResponse<ListSponsoredAdCampaignsResponse> listSponsoredAdCampaignsWithHttpInfo(String from, String to) throws ApiException {
+        okhttp3.Call localVarCall = listSponsoredAdCampaignsValidateBeforeCall(from, to, null);
         Type localVarReturnType = new TypeToken<ListSponsoredAdCampaignsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSponsoredAdCampaignsAsync(final ApiCallback<ListSponsoredAdCampaignsResponse> _callback) throws ApiException {
+    private okhttp3.Call listSponsoredAdCampaignsAsync(String from, String to, final ApiCallback<ListSponsoredAdCampaignsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listSponsoredAdCampaignsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listSponsoredAdCampaignsValidateBeforeCall(from, to, _callback);
         Type localVarReturnType = new TypeToken<ListSponsoredAdCampaignsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSponsoredAdCampaignsRequest {
+        private String from;
+        private String to;
+
+        private APIlistSponsoredAdCampaignsRequest() {
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistSponsoredAdCampaignsRequest
+         */
+        public APIlistSponsoredAdCampaignsRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistSponsoredAdCampaignsRequest
+         */
+        public APIlistSponsoredAdCampaignsRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for listSponsoredAdCampaigns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSponsoredAdCampaignsCall(from, to, _callback);
+        }
+
+        /**
+         * Execute listSponsoredAdCampaigns request
+         * @return ListSponsoredAdCampaignsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSponsoredAdCampaignsResponse execute() throws ApiException {
+            ApiResponse<ListSponsoredAdCampaignsResponse> localVarResp = listSponsoredAdCampaignsWithHttpInfo(from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSponsoredAdCampaigns request with HTTP info returned
+         * @return ApiResponse&lt;ListSponsoredAdCampaignsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSponsoredAdCampaignsResponse> executeWithHttpInfo() throws ApiException {
+            return listSponsoredAdCampaignsWithHttpInfo(from, to);
+        }
+
+        /**
+         * Execute listSponsoredAdCampaigns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSponsoredAdCampaignsResponse> _callback) throws ApiException {
+            return listSponsoredAdCampaignsAsync(from, to, _callback);
+        }
+    }
+
     /**
-     * Build call for listSponsoredAdListings
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
+     * 
+     * @return APIlistSponsoredAdCampaignsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4365,7 +7802,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSponsoredAdListingsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistSponsoredAdCampaignsRequest listSponsoredAdCampaigns() {
+        return new APIlistSponsoredAdCampaignsRequest();
+    }
+    private okhttp3.Call listSponsoredAdListingsCall(String from, String to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4391,6 +7831,14 @@ public class AdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -4412,89 +7860,144 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listSponsoredAdListingsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listSponsoredAdListingsValidateBeforeCall(String from, String to, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listSponsoredAdListingsCall(_callback);
+        okhttp3.Call localVarCall = listSponsoredAdListingsCall(from, to, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
-     * 
-     * @return ListSponsoredAdListingsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSponsoredAdListingsResponse listSponsoredAdListings() throws ApiException {
-        ApiResponse<ListSponsoredAdListingsResponse> localVarResp = listSponsoredAdListingsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
-     * 
-     * @return ApiResponse&lt;ListSponsoredAdListingsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSponsoredAdListingsResponse> listSponsoredAdListingsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listSponsoredAdListingsValidateBeforeCall(null);
+    private ApiResponse<ListSponsoredAdListingsResponse> listSponsoredAdListingsWithHttpInfo(String from, String to) throws ApiException {
+        okhttp3.Call localVarCall = listSponsoredAdListingsValidateBeforeCall(from, to, null);
         Type localVarReturnType = new TypeToken<ListSponsoredAdListingsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSponsoredAdListingsAsync(final ApiCallback<ListSponsoredAdListingsResponse> _callback) throws ApiException {
+    private okhttp3.Call listSponsoredAdListingsAsync(String from, String to, final ApiCallback<ListSponsoredAdListingsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listSponsoredAdListingsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listSponsoredAdListingsValidateBeforeCall(from, to, _callback);
         Type localVarReturnType = new TypeToken<ListSponsoredAdListingsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSponsoredAdListingsRequest {
+        private String from;
+        private String to;
+
+        private APIlistSponsoredAdListingsRequest() {
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistSponsoredAdListingsRequest
+         */
+        public APIlistSponsoredAdListingsRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistSponsoredAdListingsRequest
+         */
+        public APIlistSponsoredAdListingsRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Build call for listSponsoredAdListings
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSponsoredAdListingsCall(from, to, _callback);
+        }
+
+        /**
+         * Execute listSponsoredAdListings request
+         * @return ListSponsoredAdListingsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSponsoredAdListingsResponse execute() throws ApiException {
+            ApiResponse<ListSponsoredAdListingsResponse> localVarResp = listSponsoredAdListingsWithHttpInfo(from, to);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSponsoredAdListings request with HTTP info returned
+         * @return ApiResponse&lt;ListSponsoredAdListingsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSponsoredAdListingsResponse> executeWithHttpInfo() throws ApiException {
+            return listSponsoredAdListingsWithHttpInfo(from, to);
+        }
+
+        /**
+         * Execute listSponsoredAdListings request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSponsoredAdListingsResponse> _callback) throws ApiException {
+            return listSponsoredAdListingsAsync(from, to, _callback);
+        }
+    }
+
     /**
-     * Build call for updateAdOffsite
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
+     * 
+     * @return APIlistSponsoredAdListingsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4507,7 +8010,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAdOffsiteCall(final ApiCallback _callback) throws ApiException {
+    public APIlistSponsoredAdListingsRequest listSponsoredAdListings() {
+        return new APIlistSponsoredAdListingsRequest();
+    }
+    private okhttp3.Call updateAdOffsiteCall(UpdateAdOffsiteRequest updateAdOffsiteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4522,7 +8028,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateAdOffsiteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/ads/offsite";
@@ -4542,7 +8048,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4554,91 +8060,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateAdOffsiteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateAdOffsiteValidateBeforeCall(UpdateAdOffsiteRequest updateAdOffsiteRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateAdOffsiteRequest' is set
+        if (updateAdOffsiteRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateAdOffsiteRequest' when calling updateAdOffsite(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateAdOffsiteCall(_callback);
+        okhttp3.Call localVarCall = updateAdOffsiteCall(updateAdOffsiteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Turn offsite ads on or off. Yours alone to set.
-     * The toggle. Nothing else in the system sets &#x60;enabled&#x60; — no onboarding default, no bulk enable, no admin override. &#x60;maxOffsiteShareBps&#x60; caps how much of your budget may leave the platform, so opting in does not mean discovering the whole thing went to Google. &#x60;minReturnBps&#x60; sets the floor below which offsite spend auto-pauses: 20000 means we must return $2 of attributed revenue per $1 spent over the window. Toggling either way clears any existing auto-pause, so turning it back on later does not inherit a pause from months ago. When one of your ads brings a buyer who purchases somebody ELSE&#39;s item, that is reported to you as spillover so you can judge whether offsite traffic is reaching buyers who want YOUR item, and switch it off if not. It is not credited back — you bought clicks, which is how every ad market works.
-     * @return UpdateAdOffsiteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateAdOffsiteResponse updateAdOffsite() throws ApiException {
-        ApiResponse<UpdateAdOffsiteResponse> localVarResp = updateAdOffsiteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn offsite ads on or off. Yours alone to set.
-     * The toggle. Nothing else in the system sets &#x60;enabled&#x60; — no onboarding default, no bulk enable, no admin override. &#x60;maxOffsiteShareBps&#x60; caps how much of your budget may leave the platform, so opting in does not mean discovering the whole thing went to Google. &#x60;minReturnBps&#x60; sets the floor below which offsite spend auto-pauses: 20000 means we must return $2 of attributed revenue per $1 spent over the window. Toggling either way clears any existing auto-pause, so turning it back on later does not inherit a pause from months ago. When one of your ads brings a buyer who purchases somebody ELSE&#39;s item, that is reported to you as spillover so you can judge whether offsite traffic is reaching buyers who want YOUR item, and switch it off if not. It is not credited back — you bought clicks, which is how every ad market works.
-     * @return ApiResponse&lt;UpdateAdOffsiteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateAdOffsiteResponse> updateAdOffsiteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateAdOffsiteValidateBeforeCall(null);
+    private ApiResponse<UpdateAdOffsiteResponse> updateAdOffsiteWithHttpInfo(UpdateAdOffsiteRequest updateAdOffsiteRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAdOffsiteValidateBeforeCall(updateAdOffsiteRequest, null);
         Type localVarReturnType = new TypeToken<UpdateAdOffsiteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Turn offsite ads on or off. Yours alone to set. (asynchronously)
-     * The toggle. Nothing else in the system sets &#x60;enabled&#x60; — no onboarding default, no bulk enable, no admin override. &#x60;maxOffsiteShareBps&#x60; caps how much of your budget may leave the platform, so opting in does not mean discovering the whole thing went to Google. &#x60;minReturnBps&#x60; sets the floor below which offsite spend auto-pauses: 20000 means we must return $2 of attributed revenue per $1 spent over the window. Toggling either way clears any existing auto-pause, so turning it back on later does not inherit a pause from months ago. When one of your ads brings a buyer who purchases somebody ELSE&#39;s item, that is reported to you as spillover so you can judge whether offsite traffic is reaching buyers who want YOUR item, and switch it off if not. It is not credited back — you bought clicks, which is how every ad market works.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateAdOffsiteAsync(final ApiCallback<UpdateAdOffsiteResponse> _callback) throws ApiException {
+    private okhttp3.Call updateAdOffsiteAsync(UpdateAdOffsiteRequest updateAdOffsiteRequest, final ApiCallback<UpdateAdOffsiteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateAdOffsiteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateAdOffsiteValidateBeforeCall(updateAdOffsiteRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateAdOffsiteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateAdOffsiteRequest {
+        private final UpdateAdOffsiteRequest updateAdOffsiteRequest;
+
+        private APIupdateAdOffsiteRequest(UpdateAdOffsiteRequest updateAdOffsiteRequest) {
+            this.updateAdOffsiteRequest = updateAdOffsiteRequest;
+        }
+
+        /**
+         * Build call for updateAdOffsite
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateAdOffsiteCall(updateAdOffsiteRequest, _callback);
+        }
+
+        /**
+         * Execute updateAdOffsite request
+         * @return UpdateAdOffsiteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateAdOffsiteResponse execute() throws ApiException {
+            ApiResponse<UpdateAdOffsiteResponse> localVarResp = updateAdOffsiteWithHttpInfo(updateAdOffsiteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateAdOffsite request with HTTP info returned
+         * @return ApiResponse&lt;UpdateAdOffsiteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateAdOffsiteResponse> executeWithHttpInfo() throws ApiException {
+            return updateAdOffsiteWithHttpInfo(updateAdOffsiteRequest);
+        }
+
+        /**
+         * Execute updateAdOffsite request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateAdOffsiteResponse> _callback) throws ApiException {
+            return updateAdOffsiteAsync(updateAdOffsiteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateListingAdCampaign
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Turn offsite ads on or off. Yours alone to set.
+     * The toggle. Nothing else in the system sets &#x60;enabled&#x60; — no onboarding default, no bulk enable, no admin override. &#x60;maxOffsiteShareBps&#x60; caps how much of your budget may leave the platform, so opting in does not mean discovering the whole thing went to Google. &#x60;minReturnBps&#x60; sets the floor below which offsite spend auto-pauses: 20000 means we must return $2 of attributed revenue per $1 spent over the window. Toggling either way clears any existing auto-pause, so turning it back on later does not inherit a pause from months ago. When one of your ads brings a buyer who purchases somebody ELSE&#39;s item, that is reported to you as spillover so you can judge whether offsite traffic is reaching buyers who want YOUR item, and switch it off if not. It is not credited back — you bought clicks, which is how every ad market works.
+     * @param updateAdOffsiteRequest  (required)
+     * @return APIupdateAdOffsiteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4651,7 +8196,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateListingAdCampaignCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
+    public APIupdateAdOffsiteRequest updateAdOffsite(UpdateAdOffsiteRequest updateAdOffsiteRequest) {
+        return new APIupdateAdOffsiteRequest(updateAdOffsiteRequest);
+    }
+    private okhttp3.Call updateListingAdCampaignCall(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4666,7 +8214,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateListingAdCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-ads/{platform}/campaigns/{campaignId}"
@@ -4688,7 +8236,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4700,7 +8248,7 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateListingAdCampaignValidateBeforeCall(String platform, String campaignId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateListingAdCampaignValidateBeforeCall(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -4712,95 +8260,134 @@ public class AdsApi {
             throw new ApiException("Missing the required parameter 'campaignId' when calling updateListingAdCampaign(Async)");
         }
         
+        // verify the required parameter 'updateListingAdCampaignRequest' is set
+        if (updateListingAdCampaignRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateListingAdCampaignRequest' when calling updateListingAdCampaign(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateListingAdCampaignCall(platform, campaignId, _callback);
+        okhttp3.Call localVarCall = updateListingAdCampaignCall(platform, campaignId, updateListingAdCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @return CreateListingAdCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateListingAdCampaignResponse updateListingAdCampaign(String platform, String campaignId) throws ApiException {
-        ApiResponse<CreateListingAdCampaignResponse> localVarResp = updateListingAdCampaignWithHttpInfo(platform, campaignId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @return ApiResponse&lt;CreateListingAdCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateListingAdCampaignResponse> updateListingAdCampaignWithHttpInfo(String platform, String campaignId) throws ApiException {
-        okhttp3.Call localVarCall = updateListingAdCampaignValidateBeforeCall(platform, campaignId, null);
+    private ApiResponse<CreateListingAdCampaignResponse> updateListingAdCampaignWithHttpInfo(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateListingAdCampaignValidateBeforeCall(platform, campaignId, updateListingAdCampaignRequest, null);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param campaignId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateListingAdCampaignAsync(String platform, String campaignId, final ApiCallback<CreateListingAdCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call updateListingAdCampaignAsync(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest, final ApiCallback<CreateListingAdCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateListingAdCampaignValidateBeforeCall(platform, campaignId, _callback);
+        okhttp3.Call localVarCall = updateListingAdCampaignValidateBeforeCall(platform, campaignId, updateListingAdCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateListingAdCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateListingAdCampaignRequest {
+        private final String platform;
+        private final String campaignId;
+        private final UpdateListingAdCampaignRequest updateListingAdCampaignRequest;
+
+        private APIupdateListingAdCampaignRequest(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest) {
+            this.platform = platform;
+            this.campaignId = campaignId;
+            this.updateListingAdCampaignRequest = updateListingAdCampaignRequest;
+        }
+
+        /**
+         * Build call for updateListingAdCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateListingAdCampaignCall(platform, campaignId, updateListingAdCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute updateListingAdCampaign request
+         * @return CreateListingAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateListingAdCampaignResponse execute() throws ApiException {
+            ApiResponse<CreateListingAdCampaignResponse> localVarResp = updateListingAdCampaignWithHttpInfo(platform, campaignId, updateListingAdCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateListingAdCampaign request with HTTP info returned
+         * @return ApiResponse&lt;CreateListingAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateListingAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return updateListingAdCampaignWithHttpInfo(platform, campaignId, updateListingAdCampaignRequest);
+        }
+
+        /**
+         * Execute updateListingAdCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateListingAdCampaignResponse> _callback) throws ApiException {
+            return updateListingAdCampaignAsync(platform, campaignId, updateListingAdCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateListingAdListingRate
+     * Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
+     * 
      * @param platform  (required)
-     * @param platformListingId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param campaignId  (required)
+     * @param updateListingAdCampaignRequest  (required)
+     * @return APIupdateListingAdCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4813,7 +8400,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateListingAdListingRateCall(String platform, String platformListingId, final ApiCallback _callback) throws ApiException {
+    public APIupdateListingAdCampaignRequest updateListingAdCampaign(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest) {
+        return new APIupdateListingAdCampaignRequest(platform, campaignId, updateListingAdCampaignRequest);
+    }
+    private okhttp3.Call updateListingAdListingRateCall(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4828,7 +8418,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateListingAdListingRateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/listing-ads/{platform}/listings/{platformListingId}/rate"
@@ -4850,7 +8440,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -4862,7 +8452,7 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateListingAdListingRateValidateBeforeCall(String platform, String platformListingId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateListingAdListingRateValidateBeforeCall(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -4874,93 +8464,134 @@ public class AdsApi {
             throw new ApiException("Missing the required parameter 'platformListingId' when calling updateListingAdListingRate(Async)");
         }
         
+        // verify the required parameter 'updateListingAdListingRateRequest' is set
+        if (updateListingAdListingRateRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateListingAdListingRateRequest' when calling updateListingAdListingRate(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateListingAdListingRateCall(platform, platformListingId, _callback);
+        okhttp3.Call localVarCall = updateListingAdListingRateCall(platform, platformListingId, updateListingAdListingRateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in.
-     * 
-     * @param platform  (required)
-     * @param platformListingId  (required)
-     * @return UpdateListingAdListingRateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateListingAdListingRateResponse updateListingAdListingRate(String platform, String platformListingId) throws ApiException {
-        ApiResponse<UpdateListingAdListingRateResponse> localVarResp = updateListingAdListingRateWithHttpInfo(platform, platformListingId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in.
-     * 
-     * @param platform  (required)
-     * @param platformListingId  (required)
-     * @return ApiResponse&lt;UpdateListingAdListingRateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateListingAdListingRateResponse> updateListingAdListingRateWithHttpInfo(String platform, String platformListingId) throws ApiException {
-        okhttp3.Call localVarCall = updateListingAdListingRateValidateBeforeCall(platform, platformListingId, null);
+    private ApiResponse<UpdateListingAdListingRateResponse> updateListingAdListingRateWithHttpInfo(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateListingAdListingRateValidateBeforeCall(platform, platformListingId, updateListingAdListingRateRequest, null);
         Type localVarReturnType = new TypeToken<UpdateListingAdListingRateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param platformListingId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateListingAdListingRateAsync(String platform, String platformListingId, final ApiCallback<UpdateListingAdListingRateResponse> _callback) throws ApiException {
+    private okhttp3.Call updateListingAdListingRateAsync(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest, final ApiCallback<UpdateListingAdListingRateResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateListingAdListingRateValidateBeforeCall(platform, platformListingId, _callback);
+        okhttp3.Call localVarCall = updateListingAdListingRateValidateBeforeCall(platform, platformListingId, updateListingAdListingRateRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateListingAdListingRateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateListingAdListingRateRequest {
+        private final String platform;
+        private final String platformListingId;
+        private final UpdateListingAdListingRateRequest updateListingAdListingRateRequest;
+
+        private APIupdateListingAdListingRateRequest(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest) {
+            this.platform = platform;
+            this.platformListingId = platformListingId;
+            this.updateListingAdListingRateRequest = updateListingAdListingRateRequest;
+        }
+
+        /**
+         * Build call for updateListingAdListingRate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateListingAdListingRateCall(platform, platformListingId, updateListingAdListingRateRequest, _callback);
+        }
+
+        /**
+         * Execute updateListingAdListingRate request
+         * @return UpdateListingAdListingRateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateListingAdListingRateResponse execute() throws ApiException {
+            ApiResponse<UpdateListingAdListingRateResponse> localVarResp = updateListingAdListingRateWithHttpInfo(platform, platformListingId, updateListingAdListingRateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateListingAdListingRate request with HTTP info returned
+         * @return ApiResponse&lt;UpdateListingAdListingRateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateListingAdListingRateResponse> executeWithHttpInfo() throws ApiException {
+            return updateListingAdListingRateWithHttpInfo(platform, platformListingId, updateListingAdListingRateRequest);
+        }
+
+        /**
+         * Execute updateListingAdListingRate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateListingAdListingRateResponse> _callback) throws ApiException {
+            return updateListingAdListingRateAsync(platform, platformListingId, updateListingAdListingRateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateSponsoredAdBillingAutoTopup
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in.
+     * 
+     * @param platform  (required)
+     * @param platformListingId  (required)
+     * @param updateListingAdListingRateRequest  (required)
+     * @return APIupdateListingAdListingRateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4973,7 +8604,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSponsoredAdBillingAutoTopupCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateListingAdListingRateRequest updateListingAdListingRate(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest) {
+        return new APIupdateListingAdListingRateRequest(platform, platformListingId, updateListingAdListingRateRequest);
+    }
+    private okhttp3.Call updateMarketplaceAdRuleCall(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4988,7 +8622,202 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateMarketplaceAdRuleRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/marketplace-ads/rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateMarketplaceAdRuleValidateBeforeCall(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateMarketplaceAdRule(Async)");
+        }
+        
+        // verify the required parameter 'updateMarketplaceAdRuleRequest' is set
+        if (updateMarketplaceAdRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateMarketplaceAdRuleRequest' when calling updateMarketplaceAdRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateMarketplaceAdRuleCall(id, updateMarketplaceAdRuleRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<MarketplaceAdRuleResponse> updateMarketplaceAdRuleWithHttpInfo(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateMarketplaceAdRuleValidateBeforeCall(id, updateMarketplaceAdRuleRequest, null);
+        Type localVarReturnType = new TypeToken<MarketplaceAdRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateMarketplaceAdRuleAsync(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest, final ApiCallback<MarketplaceAdRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateMarketplaceAdRuleValidateBeforeCall(id, updateMarketplaceAdRuleRequest, _callback);
+        Type localVarReturnType = new TypeToken<MarketplaceAdRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateMarketplaceAdRuleRequest {
+        private final String id;
+        private final UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest;
+
+        private APIupdateMarketplaceAdRuleRequest(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest) {
+            this.id = id;
+            this.updateMarketplaceAdRuleRequest = updateMarketplaceAdRuleRequest;
+        }
+
+        /**
+         * Build call for updateMarketplaceAdRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateMarketplaceAdRuleCall(id, updateMarketplaceAdRuleRequest, _callback);
+        }
+
+        /**
+         * Execute updateMarketplaceAdRule request
+         * @return MarketplaceAdRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public MarketplaceAdRuleResponse execute() throws ApiException {
+            ApiResponse<MarketplaceAdRuleResponse> localVarResp = updateMarketplaceAdRuleWithHttpInfo(id, updateMarketplaceAdRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateMarketplaceAdRule request with HTTP info returned
+         * @return ApiResponse&lt;MarketplaceAdRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<MarketplaceAdRuleResponse> executeWithHttpInfo() throws ApiException {
+            return updateMarketplaceAdRuleWithHttpInfo(id, updateMarketplaceAdRuleRequest);
+        }
+
+        /**
+         * Execute updateMarketplaceAdRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<MarketplaceAdRuleResponse> _callback) throws ApiException {
+            return updateMarketplaceAdRuleAsync(id, updateMarketplaceAdRuleRequest, _callback);
+        }
+    }
+
+    /**
+     * Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+     * 
+     * @param id  (required)
+     * @param updateMarketplaceAdRuleRequest  (required)
+     * @return APIupdateMarketplaceAdRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateMarketplaceAdRuleRequest updateMarketplaceAdRule(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest) {
+        return new APIupdateMarketplaceAdRuleRequest(id, updateMarketplaceAdRuleRequest);
+    }
+    private okhttp3.Call updateSponsoredAdBillingAutoTopupCall(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateSponsoredAdBillingAutoTopupRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sponsored-ads/billing/auto-topup";
@@ -5008,7 +8837,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5020,89 +8849,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateSponsoredAdBillingAutoTopupValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateSponsoredAdBillingAutoTopupValidateBeforeCall(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateSponsoredAdBillingAutoTopupRequest' is set
+        if (updateSponsoredAdBillingAutoTopupRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateSponsoredAdBillingAutoTopupRequest' when calling updateSponsoredAdBillingAutoTopup(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateSponsoredAdBillingAutoTopupCall(_callback);
+        okhttp3.Call localVarCall = updateSponsoredAdBillingAutoTopupCall(updateSponsoredAdBillingAutoTopupRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
-     * 
-     * @return SponsoredAdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdResponse updateSponsoredAdBillingAutoTopup() throws ApiException {
-        ApiResponse<SponsoredAdResponse> localVarResp = updateSponsoredAdBillingAutoTopupWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
-     * 
-     * @return ApiResponse&lt;SponsoredAdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdResponse> updateSponsoredAdBillingAutoTopupWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateSponsoredAdBillingAutoTopupValidateBeforeCall(null);
+    private ApiResponse<SponsoredAdResponse> updateSponsoredAdBillingAutoTopupWithHttpInfo(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateSponsoredAdBillingAutoTopupValidateBeforeCall(updateSponsoredAdBillingAutoTopupRequest, null);
         Type localVarReturnType = new TypeToken<SponsoredAdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateSponsoredAdBillingAutoTopupAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
+    private okhttp3.Call updateSponsoredAdBillingAutoTopupAsync(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest, final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateSponsoredAdBillingAutoTopupValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateSponsoredAdBillingAutoTopupValidateBeforeCall(updateSponsoredAdBillingAutoTopupRequest, _callback);
         Type localVarReturnType = new TypeToken<SponsoredAdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateSponsoredAdBillingAutoTopupRequest {
+        private final UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest;
+
+        private APIupdateSponsoredAdBillingAutoTopupRequest(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest) {
+            this.updateSponsoredAdBillingAutoTopupRequest = updateSponsoredAdBillingAutoTopupRequest;
+        }
+
+        /**
+         * Build call for updateSponsoredAdBillingAutoTopup
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateSponsoredAdBillingAutoTopupCall(updateSponsoredAdBillingAutoTopupRequest, _callback);
+        }
+
+        /**
+         * Execute updateSponsoredAdBillingAutoTopup request
+         * @return SponsoredAdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdResponse> localVarResp = updateSponsoredAdBillingAutoTopupWithHttpInfo(updateSponsoredAdBillingAutoTopupRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateSponsoredAdBillingAutoTopup request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdResponse> executeWithHttpInfo() throws ApiException {
+            return updateSponsoredAdBillingAutoTopupWithHttpInfo(updateSponsoredAdBillingAutoTopupRequest);
+        }
+
+        /**
+         * Execute updateSponsoredAdBillingAutoTopup request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
+            return updateSponsoredAdBillingAutoTopupAsync(updateSponsoredAdBillingAutoTopupRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateSponsoredAdBoost
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
+     * 
+     * @param updateSponsoredAdBillingAutoTopupRequest  (required)
+     * @return APIupdateSponsoredAdBillingAutoTopupRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5115,7 +8985,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSponsoredAdBoostCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopup(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest) {
+        return new APIupdateSponsoredAdBillingAutoTopupRequest(updateSponsoredAdBillingAutoTopupRequest);
+    }
+    private okhttp3.Call updateSponsoredAdBoostCall(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5130,7 +9003,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateSponsoredAdBoostRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sponsored-ads/boosts";
@@ -5150,7 +9023,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5162,90 +9035,130 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateSponsoredAdBoostValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateSponsoredAdBoostValidateBeforeCall(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateSponsoredAdBoostRequest' is set
+        if (updateSponsoredAdBoostRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateSponsoredAdBoostRequest' when calling updateSponsoredAdBoost(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateSponsoredAdBoostCall(_callback);
+        okhttp3.Call localVarCall = updateSponsoredAdBoostCall(updateSponsoredAdBoostRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
-     * 
-     * @return UpdateSponsoredAdBoostResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateSponsoredAdBoostResponse updateSponsoredAdBoost() throws ApiException {
-        ApiResponse<UpdateSponsoredAdBoostResponse> localVarResp = updateSponsoredAdBoostWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
-     * 
-     * @return ApiResponse&lt;UpdateSponsoredAdBoostResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateSponsoredAdBoostResponse> updateSponsoredAdBoostWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateSponsoredAdBoostValidateBeforeCall(null);
+    private ApiResponse<UpdateSponsoredAdBoostResponse> updateSponsoredAdBoostWithHttpInfo(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateSponsoredAdBoostValidateBeforeCall(updateSponsoredAdBoostRequest, null);
         Type localVarReturnType = new TypeToken<UpdateSponsoredAdBoostResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateSponsoredAdBoostAsync(final ApiCallback<UpdateSponsoredAdBoostResponse> _callback) throws ApiException {
+    private okhttp3.Call updateSponsoredAdBoostAsync(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest, final ApiCallback<UpdateSponsoredAdBoostResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateSponsoredAdBoostValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateSponsoredAdBoostValidateBeforeCall(updateSponsoredAdBoostRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateSponsoredAdBoostResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateSponsoredAdBoostRequest {
+        private final UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest;
+
+        private APIupdateSponsoredAdBoostRequest(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest) {
+            this.updateSponsoredAdBoostRequest = updateSponsoredAdBoostRequest;
+        }
+
+        /**
+         * Build call for updateSponsoredAdBoost
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateSponsoredAdBoostCall(updateSponsoredAdBoostRequest, _callback);
+        }
+
+        /**
+         * Execute updateSponsoredAdBoost request
+         * @return UpdateSponsoredAdBoostResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateSponsoredAdBoostResponse execute() throws ApiException {
+            ApiResponse<UpdateSponsoredAdBoostResponse> localVarResp = updateSponsoredAdBoostWithHttpInfo(updateSponsoredAdBoostRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateSponsoredAdBoost request with HTTP info returned
+         * @return ApiResponse&lt;UpdateSponsoredAdBoostResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateSponsoredAdBoostResponse> executeWithHttpInfo() throws ApiException {
+            return updateSponsoredAdBoostWithHttpInfo(updateSponsoredAdBoostRequest);
+        }
+
+        /**
+         * Execute updateSponsoredAdBoost request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateSponsoredAdBoostResponse> _callback) throws ApiException {
+            return updateSponsoredAdBoostAsync(updateSponsoredAdBoostRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateSponsoredAdCampaign
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
+     * 
+     * @param updateSponsoredAdBoostRequest  (required)
+     * @return APIupdateSponsoredAdBoostRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5258,7 +9171,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSponsoredAdCampaignCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateSponsoredAdBoostRequest updateSponsoredAdBoost(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest) {
+        return new APIupdateSponsoredAdBoostRequest(updateSponsoredAdBoostRequest);
+    }
+    private okhttp3.Call updateSponsoredAdCampaignCall(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5273,7 +9189,7 @@ public class AdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateSponsoredAdCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/sponsored-ads/campaigns/{id}"
@@ -5294,7 +9210,7 @@ public class AdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -5306,97 +9222,138 @@ public class AdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateSponsoredAdCampaignValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateSponsoredAdCampaignValidateBeforeCall(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateSponsoredAdCampaign(Async)");
         }
         
+        // verify the required parameter 'updateSponsoredAdCampaignRequest' is set
+        if (updateSponsoredAdCampaignRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateSponsoredAdCampaignRequest' when calling updateSponsoredAdCampaign(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateSponsoredAdCampaignCall(id, _callback);
+        okhttp3.Call localVarCall = updateSponsoredAdCampaignCall(id, updateSponsoredAdCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
-     * 
-     * @param id  (required)
-     * @return SponsoredAdCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdCampaignResponse updateSponsoredAdCampaign(String id) throws ApiException {
-        ApiResponse<SponsoredAdCampaignResponse> localVarResp = updateSponsoredAdCampaignWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdCampaignResponse> updateSponsoredAdCampaignWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateSponsoredAdCampaignValidateBeforeCall(id, null);
+    private ApiResponse<SponsoredAdCampaignResponse> updateSponsoredAdCampaignWithHttpInfo(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateSponsoredAdCampaignValidateBeforeCall(id, updateSponsoredAdCampaignRequest, null);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateSponsoredAdCampaignAsync(String id, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call updateSponsoredAdCampaignAsync(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest, final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateSponsoredAdCampaignValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateSponsoredAdCampaignValidateBeforeCall(id, updateSponsoredAdCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<SponsoredAdCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateSponsoredAdCampaignRequest {
+        private final String id;
+        private final UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest;
+
+        private APIupdateSponsoredAdCampaignRequest(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest) {
+            this.id = id;
+            this.updateSponsoredAdCampaignRequest = updateSponsoredAdCampaignRequest;
+        }
+
+        /**
+         * Build call for updateSponsoredAdCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateSponsoredAdCampaignCall(id, updateSponsoredAdCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute updateSponsoredAdCampaign request
+         * @return SponsoredAdCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdCampaignResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdCampaignResponse> localVarResp = updateSponsoredAdCampaignWithHttpInfo(id, updateSponsoredAdCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateSponsoredAdCampaign request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return updateSponsoredAdCampaignWithHttpInfo(id, updateSponsoredAdCampaignRequest);
+        }
+
+        /**
+         * Execute updateSponsoredAdCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdCampaignResponse> _callback) throws ApiException {
+            return updateSponsoredAdCampaignAsync(id, updateSponsoredAdCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateSponsoredAdSetting
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
+     * 
+     * @param id  (required)
+     * @param updateSponsoredAdCampaignRequest  (required)
+     * @return APIupdateSponsoredAdCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5409,7 +9366,10 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSponsoredAdSettingCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateSponsoredAdCampaignRequest updateSponsoredAdCampaign(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest) {
+        return new APIupdateSponsoredAdCampaignRequest(id, updateSponsoredAdCampaignRequest);
+    }
+    private okhttp3.Call updateSponsoredAdSettingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5464,57 +9424,114 @@ public class AdsApi {
 
     }
 
-    /**
-     * Change ads quick settings: adsPaused (pause / resume every ad), accountDailyCapCents (null &#x3D; no cap), defaultBidStrategy (auto | manual) for new campaigns, autoTopup {enabled, thresholdCents?, amountCents?}, railPreference (cash_first | cbx_first, both rails live only).
-     * 
-     * @return SponsoredAdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public SponsoredAdResponse updateSponsoredAdSetting() throws ApiException {
-        ApiResponse<SponsoredAdResponse> localVarResp = updateSponsoredAdSettingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change ads quick settings: adsPaused (pause / resume every ad), accountDailyCapCents (null &#x3D; no cap), defaultBidStrategy (auto | manual) for new campaigns, autoTopup {enabled, thresholdCents?, amountCents?}, railPreference (cash_first | cbx_first, both rails live only).
-     * 
-     * @return ApiResponse&lt;SponsoredAdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SponsoredAdResponse> updateSponsoredAdSettingWithHttpInfo() throws ApiException {
+    private ApiResponse<SponsoredAdResponse> updateSponsoredAdSettingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = updateSponsoredAdSettingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<SponsoredAdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateSponsoredAdSettingAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateSponsoredAdSettingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<SponsoredAdResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateSponsoredAdSettingRequest {
+
+        private APIupdateSponsoredAdSettingRequest() {
+        }
+
+        /**
+         * Build call for updateSponsoredAdSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateSponsoredAdSettingCall(_callback);
+        }
+
+        /**
+         * Execute updateSponsoredAdSetting request
+         * @return SponsoredAdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public SponsoredAdResponse execute() throws ApiException {
+            ApiResponse<SponsoredAdResponse> localVarResp = updateSponsoredAdSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateSponsoredAdSetting request with HTTP info returned
+         * @return ApiResponse&lt;SponsoredAdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SponsoredAdResponse> executeWithHttpInfo() throws ApiException {
+            return updateSponsoredAdSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute updateSponsoredAdSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
+            return updateSponsoredAdSettingAsync(_callback);
+        }
+    }
+
     /**
-     * Change ads quick settings: adsPaused (pause / resume every ad), accountDailyCapCents (null &#x3D; no cap), defaultBidStrategy (auto | manual) for new campaigns, autoTopup {enabled, thresholdCents?, amountCents?}, railPreference (cash_first | cbx_first, both rails live only). (asynchronously)
+     * Change ads quick settings: adsPaused (pause / resume every ad), accountDailyCapCents (null &#x3D; no cap), defaultBidStrategy (auto | manual) for new campaigns, autoTopup {enabled, thresholdCents?, amountCents?}, railPreference (cash_first | cbx_first, both rails live only).
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateSponsoredAdSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5527,11 +9544,7 @@ public class AdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSponsoredAdSettingAsync(final ApiCallback<SponsoredAdResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateSponsoredAdSettingValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<SponsoredAdResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateSponsoredAdSettingRequest updateSponsoredAdSetting() {
+        return new APIupdateSponsoredAdSettingRequest();
     }
 }

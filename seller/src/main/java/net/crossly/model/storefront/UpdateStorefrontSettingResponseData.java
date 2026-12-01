@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -37,7 +37,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * UpdateStorefrontSettingResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateStorefrontSettingResponseData {
   public static final String SERIALIZED_NAME_STORE_POLICIES = "storePolicies";
   @SerializedName(SERIALIZED_NAME_STORE_POLICIES)
@@ -83,13 +83,13 @@ public class UpdateStorefrontSettingResponseData {
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   private OffsetDateTime updatedAt;
 
-  public static final String SERIALIZED_NAME_PUBLISHED = "published";
-  @SerializedName(SERIALIZED_NAME_PUBLISHED)
-  private Boolean published;
-
   public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
   private String storefrontId;
+
+  public static final String SERIALIZED_NAME_PUBLISHED = "published";
+  @SerializedName(SERIALIZED_NAME_PUBLISHED)
+  private Boolean published;
 
   public static final String SERIALIZED_NAME_PUBLISHED_AT = "publishedAt";
   @SerializedName(SERIALIZED_NAME_PUBLISHED_AT)
@@ -111,21 +111,9 @@ public class UpdateStorefrontSettingResponseData {
   @SerializedName(SERIALIZED_NAME_BUNDLE_DISCOUNT_BPS)
   private BigDecimal bundleDiscountBps;
 
-  public static final String SERIALIZED_NAME_RETURN_PRESET_ID = "returnPresetId";
-  @SerializedName(SERIALIZED_NAME_RETURN_PRESET_ID)
-  private String returnPresetId;
-
-  public static final String SERIALIZED_NAME_SHIPPING_PRESET_ID = "shippingPresetId";
-  @SerializedName(SERIALIZED_NAME_SHIPPING_PRESET_ID)
-  private String shippingPresetId;
-
-  public static final String SERIALIZED_NAME_PAYMENT_PRESET_ID = "paymentPresetId";
-  @SerializedName(SERIALIZED_NAME_PAYMENT_PRESET_ID)
-  private String paymentPresetId;
-
-  public static final String SERIALIZED_NAME_CUSTOM_DOMAIN = "customDomain";
-  @SerializedName(SERIALIZED_NAME_CUSTOM_DOMAIN)
-  private String customDomain;
+  public static final String SERIALIZED_NAME_SHIP_FROM_ZIP = "shipFromZip";
+  @SerializedName(SERIALIZED_NAME_SHIP_FROM_ZIP)
+  private String shipFromZip;
 
   public static final String SERIALIZED_NAME_FEATURED_LISTING_IDS = "featuredListingIds";
   @SerializedName(SERIALIZED_NAME_FEATURED_LISTING_IDS)
@@ -139,10 +127,6 @@ public class UpdateStorefrontSettingResponseData {
   @SerializedName(SERIALIZED_NAME_SHIP_FROM_STATE)
   private String shipFromState;
 
-  public static final String SERIALIZED_NAME_SHIP_FROM_ZIP = "shipFromZip";
-  @SerializedName(SERIALIZED_NAME_SHIP_FROM_ZIP)
-  private String shipFromZip;
-
   public static final String SERIALIZED_NAME_SHIP_FROM_COUNTRY = "shipFromCountry";
   @SerializedName(SERIALIZED_NAME_SHIP_FROM_COUNTRY)
   private String shipFromCountry;
@@ -150,6 +134,10 @@ public class UpdateStorefrontSettingResponseData {
   public static final String SERIALIZED_NAME_ACCEPTS_CUSTOM_ORDERS = "acceptsCustomOrders";
   @SerializedName(SERIALIZED_NAME_ACCEPTS_CUSTOM_ORDERS)
   private Boolean acceptsCustomOrders;
+
+  public static final String SERIALIZED_NAME_CUSTOM_DOMAIN = "customDomain";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_DOMAIN)
+  private String customDomain;
 
   public static final String SERIALIZED_NAME_CUSTOM_DOMAIN_VERIFIED_AT = "customDomainVerifiedAt";
   @SerializedName(SERIALIZED_NAME_CUSTOM_DOMAIN_VERIFIED_AT)
@@ -214,6 +202,18 @@ public class UpdateStorefrontSettingResponseData {
   public static final String SERIALIZED_NAME_MATCH_OWN_PRICES = "matchOwnPrices";
   @SerializedName(SERIALIZED_NAME_MATCH_OWN_PRICES)
   private Boolean matchOwnPrices;
+
+  public static final String SERIALIZED_NAME_SHIPPING_PRESET_ID = "shippingPresetId";
+  @SerializedName(SERIALIZED_NAME_SHIPPING_PRESET_ID)
+  private String shippingPresetId;
+
+  public static final String SERIALIZED_NAME_RETURN_PRESET_ID = "returnPresetId";
+  @SerializedName(SERIALIZED_NAME_RETURN_PRESET_ID)
+  private String returnPresetId;
+
+  public static final String SERIALIZED_NAME_PAYMENT_PRESET_ID = "paymentPresetId";
+  @SerializedName(SERIALIZED_NAME_PAYMENT_PRESET_ID)
+  private String paymentPresetId;
 
   public static final String SERIALIZED_NAME_SITE_PUBLISHED_AT = "sitePublishedAt";
   @SerializedName(SERIALIZED_NAME_SITE_PUBLISHED_AT)
@@ -580,29 +580,6 @@ public class UpdateStorefrontSettingResponseData {
   }
 
 
-  public UpdateStorefrontSettingResponseData published(Boolean published) {
-    
-    this.published = published;
-    return this;
-  }
-
-   /**
-   * Get published
-   * @return published
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getPublished() {
-    return published;
-  }
-
-
-  public void setPublished(Boolean published) {
-    this.published = published;
-  }
-
-
   public UpdateStorefrontSettingResponseData storefrontId(String storefrontId) {
     
     this.storefrontId = storefrontId;
@@ -623,6 +600,29 @@ public class UpdateStorefrontSettingResponseData {
 
   public void setStorefrontId(String storefrontId) {
     this.storefrontId = storefrontId;
+  }
+
+
+  public UpdateStorefrontSettingResponseData published(Boolean published) {
+    
+    this.published = published;
+    return this;
+  }
+
+   /**
+   * Get published
+   * @return published
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getPublished() {
+    return published;
+  }
+
+
+  public void setPublished(Boolean published) {
+    this.published = published;
   }
 
 
@@ -741,95 +741,26 @@ public class UpdateStorefrontSettingResponseData {
   }
 
 
-  public UpdateStorefrontSettingResponseData returnPresetId(String returnPresetId) {
+  public UpdateStorefrontSettingResponseData shipFromZip(String shipFromZip) {
     
-    this.returnPresetId = returnPresetId;
+    this.shipFromZip = shipFromZip;
     return this;
   }
 
    /**
-   * Get returnPresetId
-   * @return returnPresetId
+   * Get shipFromZip
+   * @return shipFromZip
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public String getReturnPresetId() {
-    return returnPresetId;
+  public String getShipFromZip() {
+    return shipFromZip;
   }
 
 
-  public void setReturnPresetId(String returnPresetId) {
-    this.returnPresetId = returnPresetId;
-  }
-
-
-  public UpdateStorefrontSettingResponseData shippingPresetId(String shippingPresetId) {
-    
-    this.shippingPresetId = shippingPresetId;
-    return this;
-  }
-
-   /**
-   * Get shippingPresetId
-   * @return shippingPresetId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getShippingPresetId() {
-    return shippingPresetId;
-  }
-
-
-  public void setShippingPresetId(String shippingPresetId) {
-    this.shippingPresetId = shippingPresetId;
-  }
-
-
-  public UpdateStorefrontSettingResponseData paymentPresetId(String paymentPresetId) {
-    
-    this.paymentPresetId = paymentPresetId;
-    return this;
-  }
-
-   /**
-   * Get paymentPresetId
-   * @return paymentPresetId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getPaymentPresetId() {
-    return paymentPresetId;
-  }
-
-
-  public void setPaymentPresetId(String paymentPresetId) {
-    this.paymentPresetId = paymentPresetId;
-  }
-
-
-  public UpdateStorefrontSettingResponseData customDomain(String customDomain) {
-    
-    this.customDomain = customDomain;
-    return this;
-  }
-
-   /**
-   * Get customDomain
-   * @return customDomain
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getCustomDomain() {
-    return customDomain;
-  }
-
-
-  public void setCustomDomain(String customDomain) {
-    this.customDomain = customDomain;
+  public void setShipFromZip(String shipFromZip) {
+    this.shipFromZip = shipFromZip;
   }
 
 
@@ -910,29 +841,6 @@ public class UpdateStorefrontSettingResponseData {
   }
 
 
-  public UpdateStorefrontSettingResponseData shipFromZip(String shipFromZip) {
-    
-    this.shipFromZip = shipFromZip;
-    return this;
-  }
-
-   /**
-   * Get shipFromZip
-   * @return shipFromZip
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getShipFromZip() {
-    return shipFromZip;
-  }
-
-
-  public void setShipFromZip(String shipFromZip) {
-    this.shipFromZip = shipFromZip;
-  }
-
-
   public UpdateStorefrontSettingResponseData shipFromCountry(String shipFromCountry) {
     
     this.shipFromCountry = shipFromCountry;
@@ -976,6 +884,29 @@ public class UpdateStorefrontSettingResponseData {
 
   public void setAcceptsCustomOrders(Boolean acceptsCustomOrders) {
     this.acceptsCustomOrders = acceptsCustomOrders;
+  }
+
+
+  public UpdateStorefrontSettingResponseData customDomain(String customDomain) {
+    
+    this.customDomain = customDomain;
+    return this;
+  }
+
+   /**
+   * Get customDomain
+   * @return customDomain
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getCustomDomain() {
+    return customDomain;
+  }
+
+
+  public void setCustomDomain(String customDomain) {
+    this.customDomain = customDomain;
   }
 
 
@@ -1347,6 +1278,75 @@ public class UpdateStorefrontSettingResponseData {
   }
 
 
+  public UpdateStorefrontSettingResponseData shippingPresetId(String shippingPresetId) {
+    
+    this.shippingPresetId = shippingPresetId;
+    return this;
+  }
+
+   /**
+   * Get shippingPresetId
+   * @return shippingPresetId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getShippingPresetId() {
+    return shippingPresetId;
+  }
+
+
+  public void setShippingPresetId(String shippingPresetId) {
+    this.shippingPresetId = shippingPresetId;
+  }
+
+
+  public UpdateStorefrontSettingResponseData returnPresetId(String returnPresetId) {
+    
+    this.returnPresetId = returnPresetId;
+    return this;
+  }
+
+   /**
+   * Get returnPresetId
+   * @return returnPresetId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReturnPresetId() {
+    return returnPresetId;
+  }
+
+
+  public void setReturnPresetId(String returnPresetId) {
+    this.returnPresetId = returnPresetId;
+  }
+
+
+  public UpdateStorefrontSettingResponseData paymentPresetId(String paymentPresetId) {
+    
+    this.paymentPresetId = paymentPresetId;
+    return this;
+  }
+
+   /**
+   * Get paymentPresetId
+   * @return paymentPresetId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getPaymentPresetId() {
+    return paymentPresetId;
+  }
+
+
+  public void setPaymentPresetId(String paymentPresetId) {
+    this.paymentPresetId = paymentPresetId;
+  }
+
+
   public UpdateStorefrontSettingResponseData sitePublishedAt(OffsetDateTime sitePublishedAt) {
     
     this.sitePublishedAt = sitePublishedAt;
@@ -1625,23 +1625,20 @@ public class UpdateStorefrontSettingResponseData {
         Objects.equals(this.arrivalConditionWindowHours, updateStorefrontSettingResponseData.arrivalConditionWindowHours) &&
         Objects.equals(this.theme, updateStorefrontSettingResponseData.theme) &&
         Objects.equals(this.updatedAt, updateStorefrontSettingResponseData.updatedAt) &&
-        Objects.equals(this.published, updateStorefrontSettingResponseData.published) &&
         Objects.equals(this.storefrontId, updateStorefrontSettingResponseData.storefrontId) &&
+        Objects.equals(this.published, updateStorefrontSettingResponseData.published) &&
         Objects.equals(this.publishedAt, updateStorefrontSettingResponseData.publishedAt) &&
         Objects.equals(this.bio, updateStorefrontSettingResponseData.bio) &&
         Objects.equals(this.tagline, updateStorefrontSettingResponseData.tagline) &&
         Objects.equals(this.bannerImageUrl, updateStorefrontSettingResponseData.bannerImageUrl) &&
         Objects.equals(this.bundleDiscountBps, updateStorefrontSettingResponseData.bundleDiscountBps) &&
-        Objects.equals(this.returnPresetId, updateStorefrontSettingResponseData.returnPresetId) &&
-        Objects.equals(this.shippingPresetId, updateStorefrontSettingResponseData.shippingPresetId) &&
-        Objects.equals(this.paymentPresetId, updateStorefrontSettingResponseData.paymentPresetId) &&
-        Objects.equals(this.customDomain, updateStorefrontSettingResponseData.customDomain) &&
+        Objects.equals(this.shipFromZip, updateStorefrontSettingResponseData.shipFromZip) &&
         Objects.equals(this.featuredListingIds, updateStorefrontSettingResponseData.featuredListingIds) &&
         Objects.equals(this.shipFromCity, updateStorefrontSettingResponseData.shipFromCity) &&
         Objects.equals(this.shipFromState, updateStorefrontSettingResponseData.shipFromState) &&
-        Objects.equals(this.shipFromZip, updateStorefrontSettingResponseData.shipFromZip) &&
         Objects.equals(this.shipFromCountry, updateStorefrontSettingResponseData.shipFromCountry) &&
         Objects.equals(this.acceptsCustomOrders, updateStorefrontSettingResponseData.acceptsCustomOrders) &&
+        Objects.equals(this.customDomain, updateStorefrontSettingResponseData.customDomain) &&
         Objects.equals(this.customDomainVerifiedAt, updateStorefrontSettingResponseData.customDomainVerifiedAt) &&
         Objects.equals(this.logoImageUrl, updateStorefrontSettingResponseData.logoImageUrl) &&
         Objects.equals(this.seoTitle, updateStorefrontSettingResponseData.seoTitle) &&
@@ -1658,6 +1655,9 @@ public class UpdateStorefrontSettingResponseData {
         Objects.equals(this.shipFromAddressId, updateStorefrontSettingResponseData.shipFromAddressId) &&
         Objects.equals(this.returnAddressId, updateStorefrontSettingResponseData.returnAddressId) &&
         Objects.equals(this.matchOwnPrices, updateStorefrontSettingResponseData.matchOwnPrices) &&
+        Objects.equals(this.shippingPresetId, updateStorefrontSettingResponseData.shippingPresetId) &&
+        Objects.equals(this.returnPresetId, updateStorefrontSettingResponseData.returnPresetId) &&
+        Objects.equals(this.paymentPresetId, updateStorefrontSettingResponseData.paymentPresetId) &&
         Objects.equals(this.sitePublishedAt, updateStorefrontSettingResponseData.sitePublishedAt) &&
         Objects.equals(this.siteDraftUpdatedAt, updateStorefrontSettingResponseData.siteDraftUpdatedAt) &&
         Objects.equals(this.siteEnabled, updateStorefrontSettingResponseData.siteEnabled) &&
@@ -1677,7 +1677,7 @@ public class UpdateStorefrontSettingResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(storePolicies, offersFreeShipping, freeShippingThresholdCents, offersLocalPickup, localCourierEnabled, acceptsLayaway, sellerProtections, requestArrivalCondition, arrivalConditionWindowHours, theme, updatedAt, published, storefrontId, publishedAt, bio, tagline, bannerImageUrl, bundleDiscountBps, returnPresetId, shippingPresetId, paymentPresetId, customDomain, featuredListingIds, shipFromCity, shipFromState, shipFromZip, shipFromCountry, acceptsCustomOrders, customDomainVerifiedAt, logoImageUrl, seoTitle, seoDescription, autoShareHours, lastSharedAt, returnName, returnStreet1, returnStreet2, returnCity, returnState, returnZip, returnCountry, shipFromAddressId, returnAddressId, matchOwnPrices, sitePublishedAt, siteDraftUpdatedAt, siteEnabled, brandingDefaults, tradeSitePublishedAt, tradeSiteDraftUpdatedAt, tradeSiteEnabled, tradeSiteGating, policySummary, policySource, usesOwnPolicy);
+    return Objects.hash(storePolicies, offersFreeShipping, freeShippingThresholdCents, offersLocalPickup, localCourierEnabled, acceptsLayaway, sellerProtections, requestArrivalCondition, arrivalConditionWindowHours, theme, updatedAt, storefrontId, published, publishedAt, bio, tagline, bannerImageUrl, bundleDiscountBps, shipFromZip, featuredListingIds, shipFromCity, shipFromState, shipFromCountry, acceptsCustomOrders, customDomain, customDomainVerifiedAt, logoImageUrl, seoTitle, seoDescription, autoShareHours, lastSharedAt, returnName, returnStreet1, returnStreet2, returnCity, returnState, returnZip, returnCountry, shipFromAddressId, returnAddressId, matchOwnPrices, shippingPresetId, returnPresetId, paymentPresetId, sitePublishedAt, siteDraftUpdatedAt, siteEnabled, brandingDefaults, tradeSitePublishedAt, tradeSiteDraftUpdatedAt, tradeSiteEnabled, tradeSiteGating, policySummary, policySource, usesOwnPolicy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1702,23 +1702,20 @@ public class UpdateStorefrontSettingResponseData {
     sb.append("    arrivalConditionWindowHours: ").append(toIndentedString(arrivalConditionWindowHours)).append("\n");
     sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
-    sb.append("    published: ").append(toIndentedString(published)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    published: ").append(toIndentedString(published)).append("\n");
     sb.append("    publishedAt: ").append(toIndentedString(publishedAt)).append("\n");
     sb.append("    bio: ").append(toIndentedString(bio)).append("\n");
     sb.append("    tagline: ").append(toIndentedString(tagline)).append("\n");
     sb.append("    bannerImageUrl: ").append(toIndentedString(bannerImageUrl)).append("\n");
     sb.append("    bundleDiscountBps: ").append(toIndentedString(bundleDiscountBps)).append("\n");
-    sb.append("    returnPresetId: ").append(toIndentedString(returnPresetId)).append("\n");
-    sb.append("    shippingPresetId: ").append(toIndentedString(shippingPresetId)).append("\n");
-    sb.append("    paymentPresetId: ").append(toIndentedString(paymentPresetId)).append("\n");
-    sb.append("    customDomain: ").append(toIndentedString(customDomain)).append("\n");
+    sb.append("    shipFromZip: ").append(toIndentedString(shipFromZip)).append("\n");
     sb.append("    featuredListingIds: ").append(toIndentedString(featuredListingIds)).append("\n");
     sb.append("    shipFromCity: ").append(toIndentedString(shipFromCity)).append("\n");
     sb.append("    shipFromState: ").append(toIndentedString(shipFromState)).append("\n");
-    sb.append("    shipFromZip: ").append(toIndentedString(shipFromZip)).append("\n");
     sb.append("    shipFromCountry: ").append(toIndentedString(shipFromCountry)).append("\n");
     sb.append("    acceptsCustomOrders: ").append(toIndentedString(acceptsCustomOrders)).append("\n");
+    sb.append("    customDomain: ").append(toIndentedString(customDomain)).append("\n");
     sb.append("    customDomainVerifiedAt: ").append(toIndentedString(customDomainVerifiedAt)).append("\n");
     sb.append("    logoImageUrl: ").append(toIndentedString(logoImageUrl)).append("\n");
     sb.append("    seoTitle: ").append(toIndentedString(seoTitle)).append("\n");
@@ -1735,6 +1732,9 @@ public class UpdateStorefrontSettingResponseData {
     sb.append("    shipFromAddressId: ").append(toIndentedString(shipFromAddressId)).append("\n");
     sb.append("    returnAddressId: ").append(toIndentedString(returnAddressId)).append("\n");
     sb.append("    matchOwnPrices: ").append(toIndentedString(matchOwnPrices)).append("\n");
+    sb.append("    shippingPresetId: ").append(toIndentedString(shippingPresetId)).append("\n");
+    sb.append("    returnPresetId: ").append(toIndentedString(returnPresetId)).append("\n");
+    sb.append("    paymentPresetId: ").append(toIndentedString(paymentPresetId)).append("\n");
     sb.append("    sitePublishedAt: ").append(toIndentedString(sitePublishedAt)).append("\n");
     sb.append("    siteDraftUpdatedAt: ").append(toIndentedString(siteDraftUpdatedAt)).append("\n");
     sb.append("    siteEnabled: ").append(toIndentedString(siteEnabled)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,7 +33,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListVaultMarketOptionComboRfqItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListVaultMarketOptionComboRfqItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -52,11 +52,11 @@ public class ListVaultMarketOptionComboRfqItem {
    */
   @JsonAdapter(StatusEnum.Adapter.class)
   public enum StatusEnum {
+    EXPIRED("expired"),
+    
     CANCELLED("cancelled"),
     
     OPEN("open"),
-    
-    EXPIRED("expired"),
     
     FILLED("filled");
 
@@ -102,13 +102,13 @@ public class ListVaultMarketOptionComboRfqItem {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private StatusEnum status;
 
-  public static final String SERIALIZED_NAME_STRATEGY = "strategy";
-  @SerializedName(SERIALIZED_NAME_STRATEGY)
-  private String strategy;
-
   public static final String SERIALIZED_NAME_CLOSED_AT = "closedAt";
   @SerializedName(SERIALIZED_NAME_CLOSED_AT)
   private OffsetDateTime closedAt;
+
+  public static final String SERIALIZED_NAME_SERIES_ID = "seriesId";
+  @SerializedName(SERIALIZED_NAME_SERIES_ID)
+  private String seriesId;
 
   public static final String SERIALIZED_NAME_HOLDER_ACCOUNT_ID = "holderAccountId";
   @SerializedName(SERIALIZED_NAME_HOLDER_ACCOUNT_ID)
@@ -165,9 +165,9 @@ public class ListVaultMarketOptionComboRfqItem {
   @SerializedName(SERIALIZED_NAME_SIDE)
   private SideEnum side;
 
-  public static final String SERIALIZED_NAME_SERIES_ID = "seriesId";
-  @SerializedName(SERIALIZED_NAME_SERIES_ID)
-  private String seriesId;
+  public static final String SERIALIZED_NAME_STRATEGY = "strategy";
+  @SerializedName(SERIALIZED_NAME_STRATEGY)
+  private String strategy;
 
   public static final String SERIALIZED_NAME_COMBO_KEY = "comboKey";
   @SerializedName(SERIALIZED_NAME_COMBO_KEY)
@@ -288,29 +288,6 @@ public class ListVaultMarketOptionComboRfqItem {
   }
 
 
-  public ListVaultMarketOptionComboRfqItem strategy(String strategy) {
-    
-    this.strategy = strategy;
-    return this;
-  }
-
-   /**
-   * Get strategy
-   * @return strategy
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getStrategy() {
-    return strategy;
-  }
-
-
-  public void setStrategy(String strategy) {
-    this.strategy = strategy;
-  }
-
-
   public ListVaultMarketOptionComboRfqItem closedAt(OffsetDateTime closedAt) {
     
     this.closedAt = closedAt;
@@ -331,6 +308,29 @@ public class ListVaultMarketOptionComboRfqItem {
 
   public void setClosedAt(OffsetDateTime closedAt) {
     this.closedAt = closedAt;
+  }
+
+
+  public ListVaultMarketOptionComboRfqItem seriesId(String seriesId) {
+    
+    this.seriesId = seriesId;
+    return this;
+  }
+
+   /**
+   * Get seriesId
+   * @return seriesId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSeriesId() {
+    return seriesId;
+  }
+
+
+  public void setSeriesId(String seriesId) {
+    this.seriesId = seriesId;
   }
 
 
@@ -380,26 +380,26 @@ public class ListVaultMarketOptionComboRfqItem {
   }
 
 
-  public ListVaultMarketOptionComboRfqItem seriesId(String seriesId) {
+  public ListVaultMarketOptionComboRfqItem strategy(String strategy) {
     
-    this.seriesId = seriesId;
+    this.strategy = strategy;
     return this;
   }
 
    /**
-   * Get seriesId
-   * @return seriesId
+   * Get strategy
+   * @return strategy
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getSeriesId() {
-    return seriesId;
+  public String getStrategy() {
+    return strategy;
   }
 
 
-  public void setSeriesId(String seriesId) {
-    this.seriesId = seriesId;
+  public void setStrategy(String strategy) {
+    this.strategy = strategy;
   }
 
 
@@ -559,11 +559,11 @@ public class ListVaultMarketOptionComboRfqItem {
         Objects.equals(this.createdAt, listVaultMarketOptionComboRfqItem.createdAt) &&
         Objects.equals(this.expiresAt, listVaultMarketOptionComboRfqItem.expiresAt) &&
         Objects.equals(this.status, listVaultMarketOptionComboRfqItem.status) &&
-        Objects.equals(this.strategy, listVaultMarketOptionComboRfqItem.strategy) &&
         Objects.equals(this.closedAt, listVaultMarketOptionComboRfqItem.closedAt) &&
+        Objects.equals(this.seriesId, listVaultMarketOptionComboRfqItem.seriesId) &&
         Objects.equals(this.holderAccountId, listVaultMarketOptionComboRfqItem.holderAccountId) &&
         Objects.equals(this.side, listVaultMarketOptionComboRfqItem.side) &&
-        Objects.equals(this.seriesId, listVaultMarketOptionComboRfqItem.seriesId) &&
+        Objects.equals(this.strategy, listVaultMarketOptionComboRfqItem.strategy) &&
         Objects.equals(this.comboKey, listVaultMarketOptionComboRfqItem.comboKey) &&
         Objects.equals(this.legs, listVaultMarketOptionComboRfqItem.legs) &&
         Objects.equals(this.qtyMilli, listVaultMarketOptionComboRfqItem.qtyMilli) &&
@@ -578,7 +578,7 @@ public class ListVaultMarketOptionComboRfqItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, expiresAt, status, strategy, closedAt, holderAccountId, side, seriesId, comboKey, legs, qtyMilli, limitCents, requesterUserId, comboFillId);
+    return Objects.hash(id, createdAt, expiresAt, status, closedAt, seriesId, holderAccountId, side, strategy, comboKey, legs, qtyMilli, limitCents, requesterUserId, comboFillId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -596,11 +596,11 @@ public class ListVaultMarketOptionComboRfqItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    strategy: ").append(toIndentedString(strategy)).append("\n");
     sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");
+    sb.append("    seriesId: ").append(toIndentedString(seriesId)).append("\n");
     sb.append("    holderAccountId: ").append(toIndentedString(holderAccountId)).append("\n");
     sb.append("    side: ").append(toIndentedString(side)).append("\n");
-    sb.append("    seriesId: ").append(toIndentedString(seriesId)).append("\n");
+    sb.append("    strategy: ").append(toIndentedString(strategy)).append("\n");
     sb.append("    comboKey: ").append(toIndentedString(comboKey)).append("\n");
     sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
     sb.append("    qtyMilli: ").append(toIndentedString(qtyMilli)).append("\n");

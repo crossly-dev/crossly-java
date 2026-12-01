@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 <a name="createTradeBlockEvolutionClaim"></a>
 # **createTradeBlockEvolutionClaim**
-> CreateTradeBlockEvolutionClaimResponse createTradeBlockEvolutionClaim(id)
+> CreateTradeBlockEvolutionClaimResponse createTradeBlockEvolutionClaim(id).execute();
 
 Burn COSM and mint the evolved (or set-master) NFT for one of your unlocks.
 
@@ -44,7 +44,8 @@ public class Example {
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateTradeBlockEvolutionClaimResponse result = apiInstance.createTradeBlockEvolutionClaim(id);
+      CreateTradeBlockEvolutionClaimResponse result = apiInstance.createTradeBlockEvolutionClaim(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#createTradeBlockEvolutionClaim");
@@ -89,7 +90,7 @@ Name | Type | Description  | Notes
 
 <a name="createTradeBlockEvolutionRecipe"></a>
 # **createTradeBlockEvolutionRecipe**
-> CreateTradeBlockEvolutionRecipeResponse createTradeBlockEvolutionRecipe()
+> CreateTradeBlockEvolutionRecipeResponse createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest).execute();
 
 Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
 
@@ -113,8 +114,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
+    CreateTradeBlockEvolutionRecipeRequest createTradeBlockEvolutionRecipeRequest = new CreateTradeBlockEvolutionRecipeRequest(); // CreateTradeBlockEvolutionRecipeRequest | 
     try {
-      CreateTradeBlockEvolutionRecipeResponse result = apiInstance.createTradeBlockEvolutionRecipe();
+      CreateTradeBlockEvolutionRecipeResponse result = apiInstance.createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#createTradeBlockEvolutionRecipe");
@@ -128,7 +131,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockEvolutionRecipeRequest** | **CreateTradeBlockEvolutionRecipeRequest**|  |
 
 ### Return type
 
@@ -140,7 +146,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -156,7 +162,7 @@ This endpoint does not need any parameter.
 
 <a name="createTradeBlockOfferRespond"></a>
 # **createTradeBlockOfferRespond**
-> CreateTradeBlockOfferRespondResponse createTradeBlockOfferRespond(id)
+> CreateTradeBlockOfferRespondResponse createTradeBlockOfferRespond(id, createTradeBlockOfferRespondRequest).execute();
 
 Accept, decline, counter, or withdraw a Trade Block offer.
 
@@ -181,8 +187,10 @@ public class Example {
 
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateTradeBlockOfferRespondRequest createTradeBlockOfferRespondRequest = new CreateTradeBlockOfferRespondRequest(); // CreateTradeBlockOfferRespondRequest | 
     try {
-      CreateTradeBlockOfferRespondResponse result = apiInstance.createTradeBlockOfferRespond(id);
+      CreateTradeBlockOfferRespondResponse result = apiInstance.createTradeBlockOfferRespond(id, createTradeBlockOfferRespondRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#createTradeBlockOfferRespond");
@@ -200,6 +208,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createTradeBlockOfferRespondRequest** | **CreateTradeBlockOfferRespondRequest**|  |
 
 ### Return type
 
@@ -211,7 +220,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -227,7 +236,7 @@ Name | Type | Description  | Notes
 
 <a name="createTradeBlockPostClose"></a>
 # **createTradeBlockPostClose**
-> OkResponse createTradeBlockPostClose(id)
+> OkResponse createTradeBlockPostClose(id).execute();
 
 Close one of your posts so it stops taking offers.
 
@@ -253,7 +262,8 @@ public class Example {
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      OkResponse result = apiInstance.createTradeBlockPostClose(id);
+      OkResponse result = apiInstance.createTradeBlockPostClose(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#createTradeBlockPostClose");
@@ -298,7 +308,7 @@ Name | Type | Description  | Notes
 
 <a name="createTradeBlockPostOffer"></a>
 # **createTradeBlockPostOffer**
-> IdResponse createTradeBlockPostOffer(id)
+> IdResponse createTradeBlockPostOffer(id, createTradeBlockPostOfferRequest).execute();
 
 Respond to a post with a concrete swap: items on each side (0..N), optional cash.
 
@@ -323,8 +333,10 @@ public class Example {
 
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateTradeBlockPostOfferRequest createTradeBlockPostOfferRequest = new CreateTradeBlockPostOfferRequest(); // CreateTradeBlockPostOfferRequest | 
     try {
-      IdResponse result = apiInstance.createTradeBlockPostOffer(id);
+      IdResponse result = apiInstance.createTradeBlockPostOffer(id, createTradeBlockPostOfferRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#createTradeBlockPostOffer");
@@ -342,6 +354,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createTradeBlockPostOfferRequest** | **CreateTradeBlockPostOfferRequest**|  |
 
 ### Return type
 
@@ -353,7 +366,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -369,7 +382,7 @@ Name | Type | Description  | Notes
 
 <a name="createTradeBlockSetRecipe"></a>
 # **createTradeBlockSetRecipe**
-> CreateTradeBlockSetRecipeResponse createTradeBlockSetRecipe()
+> CreateTradeBlockSetRecipeResponse createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest).execute();
 
 Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
 
@@ -393,8 +406,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
+    CreateTradeBlockSetRecipeRequest createTradeBlockSetRecipeRequest = new CreateTradeBlockSetRecipeRequest(); // CreateTradeBlockSetRecipeRequest | 
     try {
-      CreateTradeBlockSetRecipeResponse result = apiInstance.createTradeBlockSetRecipe();
+      CreateTradeBlockSetRecipeResponse result = apiInstance.createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#createTradeBlockSetRecipe");
@@ -408,7 +423,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockSetRecipeRequest** | **CreateTradeBlockSetRecipeRequest**|  |
 
 ### Return type
 
@@ -420,7 +438,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -436,7 +454,7 @@ This endpoint does not need any parameter.
 
 <a name="getTradeBlockEvolution"></a>
 # **getTradeBlockEvolution**
-> GetTradeBlockEvolutionResponse getTradeBlockEvolution()
+> GetTradeBlockEvolutionResponse getTradeBlockEvolution().execute();
 
 List your Trade Evolution unlocks — completed swaps that unlocked an evolved or set-master NFT you can mint by burning COSM.
 
@@ -461,7 +479,8 @@ public class Example {
 
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
     try {
-      GetTradeBlockEvolutionResponse result = apiInstance.getTradeBlockEvolution();
+      GetTradeBlockEvolutionResponse result = apiInstance.getTradeBlockEvolution()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#getTradeBlockEvolution");
@@ -503,7 +522,7 @@ This endpoint does not need any parameter.
 
 <a name="getTradeBlockPost"></a>
 # **getTradeBlockPost**
-> GetTradeBlockPostResponse getTradeBlockPost(kind, categorySlug, brand, model, q, limit, offset)
+> GetTradeBlockPostResponse getTradeBlockPost().kind(kind).categorySlug(categorySlug).brand(brand).model(model).q(q).limit(limit).offset(offset).execute();
 
 Browse open Trade Block posts (wants + offers) on the Crossly Market.
 
@@ -535,7 +554,15 @@ public class Example {
     Integer limit = 40; // Integer | 
     Integer offset = 0; // Integer | 
     try {
-      GetTradeBlockPostResponse result = apiInstance.getTradeBlockPost(kind, categorySlug, brand, model, q, limit, offset);
+      GetTradeBlockPostResponse result = apiInstance.getTradeBlockPost()
+            .kind(kind)
+            .categorySlug(categorySlug)
+            .brand(brand)
+            .model(model)
+            .q(q)
+            .limit(limit)
+            .offset(offset)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#getTradeBlockPost");
@@ -586,7 +613,7 @@ Name | Type | Description  | Notes
 
 <a name="getTradeBlockPostById"></a>
 # **getTradeBlockPostById**
-> GetTradeBlockPostByIdResponse getTradeBlockPostById(id)
+> GetTradeBlockPostByIdResponse getTradeBlockPostById(id).execute();
 
 Get one Trade Block post with its items and open-offer count.
 
@@ -612,7 +639,8 @@ public class Example {
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetTradeBlockPostByIdResponse result = apiInstance.getTradeBlockPostById(id);
+      GetTradeBlockPostByIdResponse result = apiInstance.getTradeBlockPostById(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#getTradeBlockPostById");
@@ -657,7 +685,7 @@ Name | Type | Description  | Notes
 
 <a name="getTradeBlockTrade"></a>
 # **getTradeBlockTrade**
-> GetTradeBlockTradeResponse getTradeBlockTrade()
+> GetTradeBlockTradeResponse getTradeBlockTrade().execute();
 
 List the trades you are a party to, newest first.
 
@@ -682,7 +710,8 @@ public class Example {
 
     TradeBlockApi apiInstance = new TradeBlockApi(defaultClient);
     try {
-      GetTradeBlockTradeResponse result = apiInstance.getTradeBlockTrade();
+      GetTradeBlockTradeResponse result = apiInstance.getTradeBlockTrade()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeBlockApi#getTradeBlockTrade");

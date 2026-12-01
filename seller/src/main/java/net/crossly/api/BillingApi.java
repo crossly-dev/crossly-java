@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,8 +30,12 @@ import java.io.IOException;
 import net.crossly.model.billing.CreateBillingUpgradeRequest;
 import net.crossly.model.billing.CreateBillingUpgradeResponse;
 import net.crossly.model.common.Error;
+import net.crossly.model.billing.GetBillingUsagePolicyResponse;
+import net.crossly.model.billing.GetBillingUsageResponse;
 import net.crossly.model.billing.ListBillingAppAllowancesResponse;
+import net.crossly.model.billing.ListBillingInvoicesResponse;
 import net.crossly.model.billing.ListBillingPlansResponse;
+import net.crossly.model.billing.UpdateBillingUsagePolicyRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -76,25 +80,7 @@ public class BillingApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createBillingUpgrade
-     * @param createBillingUpgradeRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBillingUpgradeCall(CreateBillingUpgradeRequest createBillingUpgradeRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBillingUpgradeCall(CreateBillingUpgradeRequest createBillingUpgradeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -154,84 +140,117 @@ public class BillingApi {
 
     }
 
-    /**
-     * Start an upgrade to a higher plan.
-     * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.
-     * @param createBillingUpgradeRequest  (required)
-     * @return CreateBillingUpgradeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBillingUpgradeResponse createBillingUpgrade(CreateBillingUpgradeRequest createBillingUpgradeRequest) throws ApiException {
-        ApiResponse<CreateBillingUpgradeResponse> localVarResp = createBillingUpgradeWithHttpInfo(createBillingUpgradeRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start an upgrade to a higher plan.
-     * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.
-     * @param createBillingUpgradeRequest  (required)
-     * @return ApiResponse&lt;CreateBillingUpgradeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBillingUpgradeResponse> createBillingUpgradeWithHttpInfo(CreateBillingUpgradeRequest createBillingUpgradeRequest) throws ApiException {
+    private ApiResponse<CreateBillingUpgradeResponse> createBillingUpgradeWithHttpInfo(CreateBillingUpgradeRequest createBillingUpgradeRequest) throws ApiException {
         okhttp3.Call localVarCall = createBillingUpgradeValidateBeforeCall(createBillingUpgradeRequest, null);
         Type localVarReturnType = new TypeToken<CreateBillingUpgradeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start an upgrade to a higher plan. (asynchronously)
-     * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.
-     * @param createBillingUpgradeRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBillingUpgradeAsync(CreateBillingUpgradeRequest createBillingUpgradeRequest, final ApiCallback<CreateBillingUpgradeResponse> _callback) throws ApiException {
+    private okhttp3.Call createBillingUpgradeAsync(CreateBillingUpgradeRequest createBillingUpgradeRequest, final ApiCallback<CreateBillingUpgradeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createBillingUpgradeValidateBeforeCall(createBillingUpgradeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBillingUpgradeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBillingUpgradeRequest {
+        private final CreateBillingUpgradeRequest createBillingUpgradeRequest;
+
+        private APIcreateBillingUpgradeRequest(CreateBillingUpgradeRequest createBillingUpgradeRequest) {
+            this.createBillingUpgradeRequest = createBillingUpgradeRequest;
+        }
+
+        /**
+         * Build call for createBillingUpgrade
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBillingUpgradeCall(createBillingUpgradeRequest, _callback);
+        }
+
+        /**
+         * Execute createBillingUpgrade request
+         * @return CreateBillingUpgradeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBillingUpgradeResponse execute() throws ApiException {
+            ApiResponse<CreateBillingUpgradeResponse> localVarResp = createBillingUpgradeWithHttpInfo(createBillingUpgradeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBillingUpgrade request with HTTP info returned
+         * @return ApiResponse&lt;CreateBillingUpgradeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBillingUpgradeResponse> executeWithHttpInfo() throws ApiException {
+            return createBillingUpgradeWithHttpInfo(createBillingUpgradeRequest);
+        }
+
+        /**
+         * Execute createBillingUpgrade request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBillingUpgradeResponse> _callback) throws ApiException {
+            return createBillingUpgradeAsync(createBillingUpgradeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for listBillingAppAllowances
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Start an upgrade of a store&#39;s plan.
+     * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner. Every store has its own plan: the store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). A store already on a plan answers 409 (change it in Billing); a store sharing a grandfathered plan can pass &#x60;separate: true&#x60; to take its own.
+     * @param createBillingUpgradeRequest  (required)
+     * @return APIcreateBillingUpgradeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -244,7 +263,366 @@ public class BillingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBillingAppAllowancesCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateBillingUpgradeRequest createBillingUpgrade(CreateBillingUpgradeRequest createBillingUpgradeRequest) {
+        return new APIcreateBillingUpgradeRequest(createBillingUpgradeRequest);
+    }
+    private okhttp3.Call getBillingUsageCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/billing/usage";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getBillingUsageValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getBillingUsageCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetBillingUsageResponse> getBillingUsageWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getBillingUsageValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetBillingUsageResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getBillingUsageAsync(final ApiCallback<GetBillingUsageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getBillingUsageValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetBillingUsageResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetBillingUsageRequest {
+
+        private APIgetBillingUsageRequest() {
+        }
+
+        /**
+         * Build call for getBillingUsage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBillingUsageCall(_callback);
+        }
+
+        /**
+         * Execute getBillingUsage request
+         * @return GetBillingUsageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBillingUsageResponse execute() throws ApiException {
+            ApiResponse<GetBillingUsageResponse> localVarResp = getBillingUsageWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBillingUsage request with HTTP info returned
+         * @return ApiResponse&lt;GetBillingUsageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBillingUsageResponse> executeWithHttpInfo() throws ApiException {
+            return getBillingUsageWithHttpInfo();
+        }
+
+        /**
+         * Execute getBillingUsage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBillingUsageResponse> _callback) throws ApiException {
+            return getBillingUsageAsync(_callback);
+        }
+    }
+
+    /**
+     * A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
+     * The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). &#x60;pooled&#x60; is true when one plan covers several stores and its limits are shared by them; &#x60;used&#x60; is then the sum across those stores. A null &#x60;limit&#x60; means no cap. &#x60;upgradeTier&#x60; is the cheapest plan that raises a limit; &#x60;resetsAt&#x60; is when a monthly count starts again (null for a standing count). A teammate&#39;s token needs a billing grant on that store.
+     * @return APIgetBillingUsageRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetBillingUsageRequest getBillingUsage() {
+        return new APIgetBillingUsageRequest();
+    }
+    private okhttp3.Call getBillingUsagePolicyCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/billing/usage-policy";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getBillingUsagePolicyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getBillingUsagePolicyCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetBillingUsagePolicyResponse> getBillingUsagePolicyWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getBillingUsagePolicyValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetBillingUsagePolicyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getBillingUsagePolicyAsync(final ApiCallback<GetBillingUsagePolicyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getBillingUsagePolicyValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetBillingUsagePolicyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetBillingUsagePolicyRequest {
+
+        private APIgetBillingUsagePolicyRequest() {
+        }
+
+        /**
+         * Build call for getBillingUsagePolicy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBillingUsagePolicyCall(_callback);
+        }
+
+        /**
+         * Execute getBillingUsagePolicy request
+         * @return GetBillingUsagePolicyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBillingUsagePolicyResponse execute() throws ApiException {
+            ApiResponse<GetBillingUsagePolicyResponse> localVarResp = getBillingUsagePolicyWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBillingUsagePolicy request with HTTP info returned
+         * @return ApiResponse&lt;GetBillingUsagePolicyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBillingUsagePolicyResponse> executeWithHttpInfo() throws ApiException {
+            return getBillingUsagePolicyWithHttpInfo();
+        }
+
+        /**
+         * Execute getBillingUsagePolicy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBillingUsagePolicyResponse> _callback) throws ApiException {
+            return getBillingUsagePolicyAsync(_callback);
+        }
+    }
+
+    /**
+     * A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+     * &#x60;atLimit&#x60; is &#x60;notify&#x60; (tell me only, the default) or &#x60;pause_low_priority&#x60; (workflows tagged &#x60;low-priority&#x60; wait until the monthly count resets or the limit goes up). &#x60;pausedUntil&#x60; is set while they are held, with the limit that caused it in &#x60;pausedBy&#x60;. The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store).
+     * @return APIgetBillingUsagePolicyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetBillingUsagePolicyRequest getBillingUsagePolicy() {
+        return new APIgetBillingUsagePolicyRequest();
+    }
+    private okhttp3.Call listBillingAppAllowancesCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -299,81 +677,114 @@ public class BillingApi {
 
     }
 
-    /**
-     * Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
-     * Staff can let an OAuth app list above a seller&#39;s plan, counted apart from the plan&#39;s itemsPerMonth and only on the allowance&#39;s platforms. &#x60;label&#x60; is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
-     * @return ListBillingAppAllowancesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBillingAppAllowancesResponse listBillingAppAllowances() throws ApiException {
-        ApiResponse<ListBillingAppAllowancesResponse> localVarResp = listBillingAppAllowancesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
-     * Staff can let an OAuth app list above a seller&#39;s plan, counted apart from the plan&#39;s itemsPerMonth and only on the allowance&#39;s platforms. &#x60;label&#x60; is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
-     * @return ApiResponse&lt;ListBillingAppAllowancesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBillingAppAllowancesResponse> listBillingAppAllowancesWithHttpInfo() throws ApiException {
+    private ApiResponse<ListBillingAppAllowancesResponse> listBillingAppAllowancesWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listBillingAppAllowancesValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListBillingAppAllowancesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your listing allowances through OAuth apps (used of limit, per app, with its platform scope). (asynchronously)
-     * Staff can let an OAuth app list above a seller&#39;s plan, counted apart from the plan&#39;s itemsPerMonth and only on the allowance&#39;s platforms. &#x60;label&#x60; is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBillingAppAllowancesAsync(final ApiCallback<ListBillingAppAllowancesResponse> _callback) throws ApiException {
+    private okhttp3.Call listBillingAppAllowancesAsync(final ApiCallback<ListBillingAppAllowancesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listBillingAppAllowancesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListBillingAppAllowancesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBillingAppAllowancesRequest {
+
+        private APIlistBillingAppAllowancesRequest() {
+        }
+
+        /**
+         * Build call for listBillingAppAllowances
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBillingAppAllowancesCall(_callback);
+        }
+
+        /**
+         * Execute listBillingAppAllowances request
+         * @return ListBillingAppAllowancesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBillingAppAllowancesResponse execute() throws ApiException {
+            ApiResponse<ListBillingAppAllowancesResponse> localVarResp = listBillingAppAllowancesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBillingAppAllowances request with HTTP info returned
+         * @return ApiResponse&lt;ListBillingAppAllowancesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBillingAppAllowancesResponse> executeWithHttpInfo() throws ApiException {
+            return listBillingAppAllowancesWithHttpInfo();
+        }
+
+        /**
+         * Execute listBillingAppAllowances request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBillingAppAllowancesResponse> _callback) throws ApiException {
+            return listBillingAppAllowancesAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listBillingPlans
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
+     * Staff can let an OAuth app list above a seller&#39;s plan, counted apart from the plan&#39;s itemsPerMonth and only on the allowance&#39;s platforms. &#x60;label&#x60; is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
+     * @return APIlistBillingAppAllowancesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -386,7 +797,308 @@ public class BillingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBillingPlansCall(final ApiCallback _callback) throws ApiException {
+    public APIlistBillingAppAllowancesRequest listBillingAppAllowances() {
+        return new APIlistBillingAppAllowancesRequest();
+    }
+    private okhttp3.Call listBillingInvoicesCall(String cursor, String status, String from, String to, Integer min, Integer max, String q, Integer limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/billing/invoices";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
+        if (min != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("min", min));
+        }
+
+        if (max != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("max", max));
+        }
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listBillingInvoicesValidateBeforeCall(String cursor, String status, String from, String to, Integer min, Integer max, String q, Integer limit, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listBillingInvoicesCall(cursor, status, from, to, min, max, q, limit, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListBillingInvoicesResponse> listBillingInvoicesWithHttpInfo(String cursor, String status, String from, String to, Integer min, Integer max, String q, Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = listBillingInvoicesValidateBeforeCall(cursor, status, from, to, min, max, q, limit, null);
+        Type localVarReturnType = new TypeToken<ListBillingInvoicesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listBillingInvoicesAsync(String cursor, String status, String from, String to, Integer min, Integer max, String q, Integer limit, final ApiCallback<ListBillingInvoicesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBillingInvoicesValidateBeforeCall(cursor, status, from, to, min, max, q, limit, _callback);
+        Type localVarReturnType = new TypeToken<ListBillingInvoicesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBillingInvoicesRequest {
+        private String cursor;
+        private String status;
+        private String from;
+        private String to;
+        private Integer min;
+        private Integer max;
+        private String q;
+        private Integer limit;
+
+        private APIlistBillingInvoicesRequest() {
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set min
+         * @param min  (optional)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest min(Integer min) {
+            this.min = min;
+            return this;
+        }
+
+        /**
+         * Set max
+         * @param max  (optional)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest max(Integer max) {
+            this.max = max;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 25)
+         * @return APIlistBillingInvoicesRequest
+         */
+        public APIlistBillingInvoicesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listBillingInvoices
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBillingInvoicesCall(cursor, status, from, to, min, max, q, limit, _callback);
+        }
+
+        /**
+         * Execute listBillingInvoices request
+         * @return ListBillingInvoicesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBillingInvoicesResponse execute() throws ApiException {
+            ApiResponse<ListBillingInvoicesResponse> localVarResp = listBillingInvoicesWithHttpInfo(cursor, status, from, to, min, max, q, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBillingInvoices request with HTTP info returned
+         * @return ApiResponse&lt;ListBillingInvoicesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBillingInvoicesResponse> executeWithHttpInfo() throws ApiException {
+            return listBillingInvoicesWithHttpInfo(cursor, status, from, to, min, max, q, limit);
+        }
+
+        /**
+         * Execute listBillingInvoices request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBillingInvoicesResponse> _callback) throws ApiException {
+            return listBillingInvoicesAsync(cursor, status, from, to, min, max, q, limit, _callback);
+        }
+    }
+
+    /**
+     * List a store&#39;s plan invoices, newest first, with search and filters.
+     * The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). Filters: &#x60;status&#x60;, &#x60;from&#x60;/&#x60;to&#x60; (YYYY-MM-DD, inclusive, UTC), &#x60;min&#x60;/&#x60;max&#x60; (amount in cents), &#x60;q&#x60; (part of the invoice number). Paged by &#x60;cursor&#x60;: pass &#x60;pagination.nextCursor&#x60; (also in &#x60;meta.nextCursor&#x60;) of the previous page; null means the last page. Amounts are cents in &#x60;currency&#x60;.
+     * @return APIlistBillingInvoicesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistBillingInvoicesRequest listBillingInvoices() {
+        return new APIlistBillingInvoicesRequest();
+    }
+    private okhttp3.Call listBillingPlansCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -441,57 +1153,114 @@ public class BillingApi {
 
     }
 
-    /**
-     * List the plans with their prices, limits and features.
-     * Prices are the Stripe Prices checkout charges (whole USD). A null limit means no cap.
-     * @return ListBillingPlansResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBillingPlansResponse listBillingPlans() throws ApiException {
-        ApiResponse<ListBillingPlansResponse> localVarResp = listBillingPlansWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the plans with their prices, limits and features.
-     * Prices are the Stripe Prices checkout charges (whole USD). A null limit means no cap.
-     * @return ApiResponse&lt;ListBillingPlansResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBillingPlansResponse> listBillingPlansWithHttpInfo() throws ApiException {
+    private ApiResponse<ListBillingPlansResponse> listBillingPlansWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listBillingPlansValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListBillingPlansResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listBillingPlansAsync(final ApiCallback<ListBillingPlansResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBillingPlansValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListBillingPlansResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBillingPlansRequest {
+
+        private APIlistBillingPlansRequest() {
+        }
+
+        /**
+         * Build call for listBillingPlans
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBillingPlansCall(_callback);
+        }
+
+        /**
+         * Execute listBillingPlans request
+         * @return ListBillingPlansResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBillingPlansResponse execute() throws ApiException {
+            ApiResponse<ListBillingPlansResponse> localVarResp = listBillingPlansWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBillingPlans request with HTTP info returned
+         * @return ApiResponse&lt;ListBillingPlansResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBillingPlansResponse> executeWithHttpInfo() throws ApiException {
+            return listBillingPlansWithHttpInfo();
+        }
+
+        /**
+         * Execute listBillingPlans request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBillingPlansResponse> _callback) throws ApiException {
+            return listBillingPlansAsync(_callback);
+        }
+    }
+
     /**
-     * List the plans with their prices, limits and features. (asynchronously)
+     * List the plans with their prices, limits and features.
      * Prices are the Stripe Prices checkout charges (whole USD). A null limit means no cap.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistBillingPlansRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -504,11 +1273,193 @@ public class BillingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBillingPlansAsync(final ApiCallback<ListBillingPlansResponse> _callback) throws ApiException {
+    public APIlistBillingPlansRequest listBillingPlans() {
+        return new APIlistBillingPlansRequest();
+    }
+    private okhttp3.Call updateBillingUsagePolicyCall(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = listBillingPlansValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListBillingPlansResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateBillingUsagePolicyRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/billing/usage-policy";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateBillingUsagePolicyValidateBeforeCall(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateBillingUsagePolicyRequest' is set
+        if (updateBillingUsagePolicyRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBillingUsagePolicyRequest' when calling updateBillingUsagePolicy(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateBillingUsagePolicyCall(updateBillingUsagePolicyRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetBillingUsagePolicyResponse> updateBillingUsagePolicyWithHttpInfo(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBillingUsagePolicyValidateBeforeCall(updateBillingUsagePolicyRequest, null);
+        Type localVarReturnType = new TypeToken<GetBillingUsagePolicyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateBillingUsagePolicyAsync(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest, final ApiCallback<GetBillingUsagePolicyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateBillingUsagePolicyValidateBeforeCall(updateBillingUsagePolicyRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetBillingUsagePolicyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateBillingUsagePolicyRequest {
+        private final UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest;
+
+        private APIupdateBillingUsagePolicyRequest(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest) {
+            this.updateBillingUsagePolicyRequest = updateBillingUsagePolicyRequest;
+        }
+
+        /**
+         * Build call for updateBillingUsagePolicy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBillingUsagePolicyCall(updateBillingUsagePolicyRequest, _callback);
+        }
+
+        /**
+         * Execute updateBillingUsagePolicy request
+         * @return GetBillingUsagePolicyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBillingUsagePolicyResponse execute() throws ApiException {
+            ApiResponse<GetBillingUsagePolicyResponse> localVarResp = updateBillingUsagePolicyWithHttpInfo(updateBillingUsagePolicyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBillingUsagePolicy request with HTTP info returned
+         * @return ApiResponse&lt;GetBillingUsagePolicyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBillingUsagePolicyResponse> executeWithHttpInfo() throws ApiException {
+            return updateBillingUsagePolicyWithHttpInfo(updateBillingUsagePolicyRequest);
+        }
+
+        /**
+         * Execute updateBillingUsagePolicy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBillingUsagePolicyResponse> _callback) throws ApiException {
+            return updateBillingUsagePolicyAsync(updateBillingUsagePolicyRequest, _callback);
+        }
+    }
+
+    /**
+     * Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+     * &#x60;notify&#x60; tells the seller only (75%, 90% and 100% notices and the &#x60;billing.usage_threshold&#x60; event); &#x60;pause_low_priority&#x60; also holds workflows tagged &#x60;low-priority&#x60; until the count resets on the 1st or the limit goes up. Switching to &#x60;notify&#x60; releases a hold at once. The store is &#x60;X-Storefront-Id&#x60;.
+     * @param updateBillingUsagePolicyRequest  (required)
+     * @return APIupdateBillingUsagePolicyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateBillingUsagePolicyRequest updateBillingUsagePolicy(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest) {
+        return new APIupdateBillingUsagePolicyRequest(updateBillingUsagePolicyRequest);
     }
 }

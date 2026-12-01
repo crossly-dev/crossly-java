@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,13 +23,14 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.math.BigDecimal;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.threeten.bp.OffsetDateTime;
 
 /**
  * GetReturnResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetReturnResponse {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -51,6 +52,10 @@ public class GetReturnResponse {
   @SerializedName(SERIALIZED_NAME_NOTES)
   private String notes;
 
+  public static final String SERIALIZED_NAME_ASSIGNEE_MEMBER_ID = "assigneeMemberId";
+  @SerializedName(SERIALIZED_NAME_ASSIGNEE_MEMBER_ID)
+  private String assigneeMemberId;
+
   public static final String SERIALIZED_NAME_REFUND_AMOUNT = "refundAmount";
   @SerializedName(SERIALIZED_NAME_REFUND_AMOUNT)
   private String refundAmount;
@@ -59,13 +64,13 @@ public class GetReturnResponse {
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
   private String orderId;
 
-  public static final String SERIALIZED_NAME_REASON = "reason";
-  @SerializedName(SERIALIZED_NAME_REASON)
-  private String reason;
-
   public static final String SERIALIZED_NAME_RECEIVED_AT = "receivedAt";
   @SerializedName(SERIALIZED_NAME_RECEIVED_AT)
   private OffsetDateTime receivedAt;
+
+  public static final String SERIALIZED_NAME_REASON = "reason";
+  @SerializedName(SERIALIZED_NAME_REASON)
+  private String reason;
 
   public static final String SERIALIZED_NAME_RESTOCKED_TO_INVENTORY_ITEM_ID = "restockedToInventoryItemId";
   @SerializedName(SERIALIZED_NAME_RESTOCKED_TO_INVENTORY_ITEM_ID)
@@ -98,6 +103,46 @@ public class GetReturnResponse {
   public static final String SERIALIZED_NAME_DISPUTE_CASE_ID = "disputeCaseId";
   @SerializedName(SERIALIZED_NAME_DISPUTE_CASE_ID)
   private String disputeCaseId;
+
+  public static final String SERIALIZED_NAME_REASON_CODE = "reasonCode";
+  @SerializedName(SERIALIZED_NAME_REASON_CODE)
+  private String reasonCode;
+
+  public static final String SERIALIZED_NAME_RESTOCKING_FEE_CENTS = "restockingFeeCents";
+  @SerializedName(SERIALIZED_NAME_RESTOCKING_FEE_CENTS)
+  private BigDecimal restockingFeeCents;
+
+  public static final String SERIALIZED_NAME_REFUND_ON_RECEIPT = "refundOnReceipt";
+  @SerializedName(SERIALIZED_NAME_REFUND_ON_RECEIPT)
+  private Boolean refundOnReceipt;
+
+  public static final String SERIALIZED_NAME_REFUND_ISSUED_AT = "refundIssuedAt";
+  @SerializedName(SERIALIZED_NAME_REFUND_ISSUED_AT)
+  private OffsetDateTime refundIssuedAt;
+
+  public static final String SERIALIZED_NAME_RETURN_LABEL_ID = "returnLabelId";
+  @SerializedName(SERIALIZED_NAME_RETURN_LABEL_ID)
+  private String returnLabelId;
+
+  public static final String SERIALIZED_NAME_RETURN_LABEL_URL = "returnLabelUrl";
+  @SerializedName(SERIALIZED_NAME_RETURN_LABEL_URL)
+  private String returnLabelUrl;
+
+  public static final String SERIALIZED_NAME_RETURN_TRACKING_NUMBER = "returnTrackingNumber";
+  @SerializedName(SERIALIZED_NAME_RETURN_TRACKING_NUMBER)
+  private String returnTrackingNumber;
+
+  public static final String SERIALIZED_NAME_RETURN_CARRIER = "returnCarrier";
+  @SerializedName(SERIALIZED_NAME_RETURN_CARRIER)
+  private String returnCarrier;
+
+  public static final String SERIALIZED_NAME_RETURN_LABEL_COST_CENTS = "returnLabelCostCents";
+  @SerializedName(SERIALIZED_NAME_RETURN_LABEL_COST_CENTS)
+  private BigDecimal returnLabelCostCents;
+
+  public static final String SERIALIZED_NAME_RETURN_LABEL_PURCHASED_AT = "returnLabelPurchasedAt";
+  @SerializedName(SERIALIZED_NAME_RETURN_LABEL_PURCHASED_AT)
+  private OffsetDateTime returnLabelPurchasedAt;
 
   public GetReturnResponse() { 
   }
@@ -217,6 +262,29 @@ public class GetReturnResponse {
   }
 
 
+  public GetReturnResponse assigneeMemberId(String assigneeMemberId) {
+    
+    this.assigneeMemberId = assigneeMemberId;
+    return this;
+  }
+
+   /**
+   * Get assigneeMemberId
+   * @return assigneeMemberId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAssigneeMemberId() {
+    return assigneeMemberId;
+  }
+
+
+  public void setAssigneeMemberId(String assigneeMemberId) {
+    this.assigneeMemberId = assigneeMemberId;
+  }
+
+
   public GetReturnResponse refundAmount(String refundAmount) {
     
     this.refundAmount = refundAmount;
@@ -263,29 +331,6 @@ public class GetReturnResponse {
   }
 
 
-  public GetReturnResponse reason(String reason) {
-    
-    this.reason = reason;
-    return this;
-  }
-
-   /**
-   * Get reason
-   * @return reason
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getReason() {
-    return reason;
-  }
-
-
-  public void setReason(String reason) {
-    this.reason = reason;
-  }
-
-
   public GetReturnResponse receivedAt(OffsetDateTime receivedAt) {
     
     this.receivedAt = receivedAt;
@@ -306,6 +351,29 @@ public class GetReturnResponse {
 
   public void setReceivedAt(OffsetDateTime receivedAt) {
     this.receivedAt = receivedAt;
+  }
+
+
+  public GetReturnResponse reason(String reason) {
+    
+    this.reason = reason;
+    return this;
+  }
+
+   /**
+   * Get reason
+   * @return reason
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReason() {
+    return reason;
+  }
+
+
+  public void setReason(String reason) {
+    this.reason = reason;
   }
 
 
@@ -493,6 +561,236 @@ public class GetReturnResponse {
   }
 
 
+  public GetReturnResponse reasonCode(String reasonCode) {
+    
+    this.reasonCode = reasonCode;
+    return this;
+  }
+
+   /**
+   * Get reasonCode
+   * @return reasonCode
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReasonCode() {
+    return reasonCode;
+  }
+
+
+  public void setReasonCode(String reasonCode) {
+    this.reasonCode = reasonCode;
+  }
+
+
+  public GetReturnResponse restockingFeeCents(BigDecimal restockingFeeCents) {
+    
+    this.restockingFeeCents = restockingFeeCents;
+    return this;
+  }
+
+   /**
+   * Get restockingFeeCents
+   * @return restockingFeeCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getRestockingFeeCents() {
+    return restockingFeeCents;
+  }
+
+
+  public void setRestockingFeeCents(BigDecimal restockingFeeCents) {
+    this.restockingFeeCents = restockingFeeCents;
+  }
+
+
+  public GetReturnResponse refundOnReceipt(Boolean refundOnReceipt) {
+    
+    this.refundOnReceipt = refundOnReceipt;
+    return this;
+  }
+
+   /**
+   * Get refundOnReceipt
+   * @return refundOnReceipt
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getRefundOnReceipt() {
+    return refundOnReceipt;
+  }
+
+
+  public void setRefundOnReceipt(Boolean refundOnReceipt) {
+    this.refundOnReceipt = refundOnReceipt;
+  }
+
+
+  public GetReturnResponse refundIssuedAt(OffsetDateTime refundIssuedAt) {
+    
+    this.refundIssuedAt = refundIssuedAt;
+    return this;
+  }
+
+   /**
+   * Get refundIssuedAt
+   * @return refundIssuedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getRefundIssuedAt() {
+    return refundIssuedAt;
+  }
+
+
+  public void setRefundIssuedAt(OffsetDateTime refundIssuedAt) {
+    this.refundIssuedAt = refundIssuedAt;
+  }
+
+
+  public GetReturnResponse returnLabelId(String returnLabelId) {
+    
+    this.returnLabelId = returnLabelId;
+    return this;
+  }
+
+   /**
+   * Get returnLabelId
+   * @return returnLabelId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReturnLabelId() {
+    return returnLabelId;
+  }
+
+
+  public void setReturnLabelId(String returnLabelId) {
+    this.returnLabelId = returnLabelId;
+  }
+
+
+  public GetReturnResponse returnLabelUrl(String returnLabelUrl) {
+    
+    this.returnLabelUrl = returnLabelUrl;
+    return this;
+  }
+
+   /**
+   * Get returnLabelUrl
+   * @return returnLabelUrl
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReturnLabelUrl() {
+    return returnLabelUrl;
+  }
+
+
+  public void setReturnLabelUrl(String returnLabelUrl) {
+    this.returnLabelUrl = returnLabelUrl;
+  }
+
+
+  public GetReturnResponse returnTrackingNumber(String returnTrackingNumber) {
+    
+    this.returnTrackingNumber = returnTrackingNumber;
+    return this;
+  }
+
+   /**
+   * Get returnTrackingNumber
+   * @return returnTrackingNumber
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReturnTrackingNumber() {
+    return returnTrackingNumber;
+  }
+
+
+  public void setReturnTrackingNumber(String returnTrackingNumber) {
+    this.returnTrackingNumber = returnTrackingNumber;
+  }
+
+
+  public GetReturnResponse returnCarrier(String returnCarrier) {
+    
+    this.returnCarrier = returnCarrier;
+    return this;
+  }
+
+   /**
+   * Get returnCarrier
+   * @return returnCarrier
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReturnCarrier() {
+    return returnCarrier;
+  }
+
+
+  public void setReturnCarrier(String returnCarrier) {
+    this.returnCarrier = returnCarrier;
+  }
+
+
+  public GetReturnResponse returnLabelCostCents(BigDecimal returnLabelCostCents) {
+    
+    this.returnLabelCostCents = returnLabelCostCents;
+    return this;
+  }
+
+   /**
+   * Get returnLabelCostCents
+   * @return returnLabelCostCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getReturnLabelCostCents() {
+    return returnLabelCostCents;
+  }
+
+
+  public void setReturnLabelCostCents(BigDecimal returnLabelCostCents) {
+    this.returnLabelCostCents = returnLabelCostCents;
+  }
+
+
+  public GetReturnResponse returnLabelPurchasedAt(OffsetDateTime returnLabelPurchasedAt) {
+    
+    this.returnLabelPurchasedAt = returnLabelPurchasedAt;
+    return this;
+  }
+
+   /**
+   * Get returnLabelPurchasedAt
+   * @return returnLabelPurchasedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getReturnLabelPurchasedAt() {
+    return returnLabelPurchasedAt;
+  }
+
+
+  public void setReturnLabelPurchasedAt(OffsetDateTime returnLabelPurchasedAt) {
+    this.returnLabelPurchasedAt = returnLabelPurchasedAt;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -507,10 +805,11 @@ public class GetReturnResponse {
         Objects.equals(this.userId, getReturnResponse.userId) &&
         Objects.equals(this.status, getReturnResponse.status) &&
         Objects.equals(this.notes, getReturnResponse.notes) &&
+        Objects.equals(this.assigneeMemberId, getReturnResponse.assigneeMemberId) &&
         Objects.equals(this.refundAmount, getReturnResponse.refundAmount) &&
         Objects.equals(this.orderId, getReturnResponse.orderId) &&
-        Objects.equals(this.reason, getReturnResponse.reason) &&
         Objects.equals(this.receivedAt, getReturnResponse.receivedAt) &&
+        Objects.equals(this.reason, getReturnResponse.reason) &&
         Objects.equals(this.restockedToInventoryItemId, getReturnResponse.restockedToInventoryItemId) &&
         Objects.equals(this.requestedAt, getReturnResponse.requestedAt) &&
         Objects.equals(this.inspectedAt, getReturnResponse.inspectedAt) &&
@@ -518,7 +817,17 @@ public class GetReturnResponse {
         Objects.equals(this.inspectedIdentifier, getReturnResponse.inspectedIdentifier) &&
         Objects.equals(this.identityCheck, getReturnResponse.identityCheck) &&
         Objects.equals(this.restockedAt, getReturnResponse.restockedAt) &&
-        Objects.equals(this.disputeCaseId, getReturnResponse.disputeCaseId);
+        Objects.equals(this.disputeCaseId, getReturnResponse.disputeCaseId) &&
+        Objects.equals(this.reasonCode, getReturnResponse.reasonCode) &&
+        Objects.equals(this.restockingFeeCents, getReturnResponse.restockingFeeCents) &&
+        Objects.equals(this.refundOnReceipt, getReturnResponse.refundOnReceipt) &&
+        Objects.equals(this.refundIssuedAt, getReturnResponse.refundIssuedAt) &&
+        Objects.equals(this.returnLabelId, getReturnResponse.returnLabelId) &&
+        Objects.equals(this.returnLabelUrl, getReturnResponse.returnLabelUrl) &&
+        Objects.equals(this.returnTrackingNumber, getReturnResponse.returnTrackingNumber) &&
+        Objects.equals(this.returnCarrier, getReturnResponse.returnCarrier) &&
+        Objects.equals(this.returnLabelCostCents, getReturnResponse.returnLabelCostCents) &&
+        Objects.equals(this.returnLabelPurchasedAt, getReturnResponse.returnLabelPurchasedAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -527,7 +836,7 @@ public class GetReturnResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, status, notes, refundAmount, orderId, reason, receivedAt, restockedToInventoryItemId, requestedAt, inspectedAt, inspectedUnitId, inspectedIdentifier, identityCheck, restockedAt, disputeCaseId);
+    return Objects.hash(id, createdAt, userId, status, notes, assigneeMemberId, refundAmount, orderId, receivedAt, reason, restockedToInventoryItemId, requestedAt, inspectedAt, inspectedUnitId, inspectedIdentifier, identityCheck, restockedAt, disputeCaseId, reasonCode, restockingFeeCents, refundOnReceipt, refundIssuedAt, returnLabelId, returnLabelUrl, returnTrackingNumber, returnCarrier, returnLabelCostCents, returnLabelPurchasedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -546,10 +855,11 @@ public class GetReturnResponse {
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
+    sb.append("    assigneeMemberId: ").append(toIndentedString(assigneeMemberId)).append("\n");
     sb.append("    refundAmount: ").append(toIndentedString(refundAmount)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
-    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    receivedAt: ").append(toIndentedString(receivedAt)).append("\n");
+    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    restockedToInventoryItemId: ").append(toIndentedString(restockedToInventoryItemId)).append("\n");
     sb.append("    requestedAt: ").append(toIndentedString(requestedAt)).append("\n");
     sb.append("    inspectedAt: ").append(toIndentedString(inspectedAt)).append("\n");
@@ -558,6 +868,16 @@ public class GetReturnResponse {
     sb.append("    identityCheck: ").append(toIndentedString(identityCheck)).append("\n");
     sb.append("    restockedAt: ").append(toIndentedString(restockedAt)).append("\n");
     sb.append("    disputeCaseId: ").append(toIndentedString(disputeCaseId)).append("\n");
+    sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
+    sb.append("    restockingFeeCents: ").append(toIndentedString(restockingFeeCents)).append("\n");
+    sb.append("    refundOnReceipt: ").append(toIndentedString(refundOnReceipt)).append("\n");
+    sb.append("    refundIssuedAt: ").append(toIndentedString(refundIssuedAt)).append("\n");
+    sb.append("    returnLabelId: ").append(toIndentedString(returnLabelId)).append("\n");
+    sb.append("    returnLabelUrl: ").append(toIndentedString(returnLabelUrl)).append("\n");
+    sb.append("    returnTrackingNumber: ").append(toIndentedString(returnTrackingNumber)).append("\n");
+    sb.append("    returnCarrier: ").append(toIndentedString(returnCarrier)).append("\n");
+    sb.append("    returnLabelCostCents: ").append(toIndentedString(returnLabelCostCents)).append("\n");
+    sb.append("    returnLabelPurchasedAt: ").append(toIndentedString(returnLabelPurchasedAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }

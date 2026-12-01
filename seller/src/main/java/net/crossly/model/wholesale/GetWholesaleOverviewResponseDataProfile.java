@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,7 +36,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetWholesaleOverviewResponseDataProfile
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWholesaleOverviewResponseDataProfile {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -62,13 +62,13 @@ public class GetWholesaleOverviewResponseDataProfile {
   @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
   private String sellerUserId;
 
-  public static final String SERIALIZED_NAME_MIN_ORDER_CENTS = "minOrderCents";
-  @SerializedName(SERIALIZED_NAME_MIN_ORDER_CENTS)
-  private BigDecimal minOrderCents;
-
   public static final String SERIALIZED_NAME_CONTACT_EMAIL = "contactEmail";
   @SerializedName(SERIALIZED_NAME_CONTACT_EMAIL)
   private String contactEmail;
+
+  public static final String SERIALIZED_NAME_MIN_ORDER_CENTS = "minOrderCents";
+  @SerializedName(SERIALIZED_NAME_MIN_ORDER_CENTS)
+  private BigDecimal minOrderCents;
 
   public static final String SERIALIZED_NAME_TAGLINE = "tagline";
   @SerializedName(SERIALIZED_NAME_TAGLINE)
@@ -86,13 +86,13 @@ public class GetWholesaleOverviewResponseDataProfile {
   @SerializedName(SERIALIZED_NAME_RETURN_POLICY)
   private String returnPolicy;
 
-  public static final String SERIALIZED_NAME_RETURN_PRESET_ID = "returnPresetId";
-  @SerializedName(SERIALIZED_NAME_RETURN_PRESET_ID)
-  private String returnPresetId;
-
   public static final String SERIALIZED_NAME_SHIPPING_PRESET_ID = "shippingPresetId";
   @SerializedName(SERIALIZED_NAME_SHIPPING_PRESET_ID)
   private String shippingPresetId;
+
+  public static final String SERIALIZED_NAME_RETURN_PRESET_ID = "returnPresetId";
+  @SerializedName(SERIALIZED_NAME_RETURN_PRESET_ID)
+  private String returnPresetId;
 
   public static final String SERIALIZED_NAME_PAYMENT_PRESET_ID = "paymentPresetId";
   @SerializedName(SERIALIZED_NAME_PAYMENT_PRESET_ID)
@@ -339,29 +339,6 @@ public class GetWholesaleOverviewResponseDataProfile {
   }
 
 
-  public GetWholesaleOverviewResponseDataProfile minOrderCents(BigDecimal minOrderCents) {
-    
-    this.minOrderCents = minOrderCents;
-    return this;
-  }
-
-   /**
-   * Get minOrderCents
-   * @return minOrderCents
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public BigDecimal getMinOrderCents() {
-    return minOrderCents;
-  }
-
-
-  public void setMinOrderCents(BigDecimal minOrderCents) {
-    this.minOrderCents = minOrderCents;
-  }
-
-
   public GetWholesaleOverviewResponseDataProfile contactEmail(String contactEmail) {
     
     this.contactEmail = contactEmail;
@@ -382,6 +359,29 @@ public class GetWholesaleOverviewResponseDataProfile {
 
   public void setContactEmail(String contactEmail) {
     this.contactEmail = contactEmail;
+  }
+
+
+  public GetWholesaleOverviewResponseDataProfile minOrderCents(BigDecimal minOrderCents) {
+    
+    this.minOrderCents = minOrderCents;
+    return this;
+  }
+
+   /**
+   * Get minOrderCents
+   * @return minOrderCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getMinOrderCents() {
+    return minOrderCents;
+  }
+
+
+  public void setMinOrderCents(BigDecimal minOrderCents) {
+    this.minOrderCents = minOrderCents;
   }
 
 
@@ -477,29 +477,6 @@ public class GetWholesaleOverviewResponseDataProfile {
   }
 
 
-  public GetWholesaleOverviewResponseDataProfile returnPresetId(String returnPresetId) {
-    
-    this.returnPresetId = returnPresetId;
-    return this;
-  }
-
-   /**
-   * Get returnPresetId
-   * @return returnPresetId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getReturnPresetId() {
-    return returnPresetId;
-  }
-
-
-  public void setReturnPresetId(String returnPresetId) {
-    this.returnPresetId = returnPresetId;
-  }
-
-
   public GetWholesaleOverviewResponseDataProfile shippingPresetId(String shippingPresetId) {
     
     this.shippingPresetId = shippingPresetId;
@@ -520,6 +497,29 @@ public class GetWholesaleOverviewResponseDataProfile {
 
   public void setShippingPresetId(String shippingPresetId) {
     this.shippingPresetId = shippingPresetId;
+  }
+
+
+  public GetWholesaleOverviewResponseDataProfile returnPresetId(String returnPresetId) {
+    
+    this.returnPresetId = returnPresetId;
+    return this;
+  }
+
+   /**
+   * Get returnPresetId
+   * @return returnPresetId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReturnPresetId() {
+    return returnPresetId;
+  }
+
+
+  public void setReturnPresetId(String returnPresetId) {
+    this.returnPresetId = returnPresetId;
   }
 
 
@@ -1151,14 +1151,14 @@ public class GetWholesaleOverviewResponseDataProfile {
         Objects.equals(this.storefrontId, getWholesaleOverviewResponseDataProfile.storefrontId) &&
         Objects.equals(this.minOrderQuantity, getWholesaleOverviewResponseDataProfile.minOrderQuantity) &&
         Objects.equals(this.sellerUserId, getWholesaleOverviewResponseDataProfile.sellerUserId) &&
-        Objects.equals(this.minOrderCents, getWholesaleOverviewResponseDataProfile.minOrderCents) &&
         Objects.equals(this.contactEmail, getWholesaleOverviewResponseDataProfile.contactEmail) &&
+        Objects.equals(this.minOrderCents, getWholesaleOverviewResponseDataProfile.minOrderCents) &&
         Objects.equals(this.tagline, getWholesaleOverviewResponseDataProfile.tagline) &&
         Objects.equals(this.logoUrl, getWholesaleOverviewResponseDataProfile.logoUrl) &&
         Objects.equals(this.bannerUrl, getWholesaleOverviewResponseDataProfile.bannerUrl) &&
         Objects.equals(this.returnPolicy, getWholesaleOverviewResponseDataProfile.returnPolicy) &&
-        Objects.equals(this.returnPresetId, getWholesaleOverviewResponseDataProfile.returnPresetId) &&
         Objects.equals(this.shippingPresetId, getWholesaleOverviewResponseDataProfile.shippingPresetId) &&
+        Objects.equals(this.returnPresetId, getWholesaleOverviewResponseDataProfile.returnPresetId) &&
         Objects.equals(this.paymentPresetId, getWholesaleOverviewResponseDataProfile.paymentPresetId) &&
         Objects.equals(this.requiresBusinessVerification, getWholesaleOverviewResponseDataProfile.requiresBusinessVerification) &&
         Objects.equals(this.directoryCategories, getWholesaleOverviewResponseDataProfile.directoryCategories) &&
@@ -1193,7 +1193,7 @@ public class GetWholesaleOverviewResponseDataProfile {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, storefrontId, minOrderQuantity, sellerUserId, minOrderCents, contactEmail, tagline, logoUrl, bannerUrl, returnPolicy, returnPresetId, shippingPresetId, paymentPresetId, requiresBusinessVerification, directoryCategories, shipsFromRegion, directoryBlurb, casePack, leadTimeDays, priceVisibility, maxPerOrder, backorder, companyName, shipsFrom, paymentTermsOffered, directoryListed, invoicingEnabled, invoiceSettings, brandsCarried, yearFounded, minFirstOrderCents, minReorderCents, buyerRequirements, tradeRewardsBps, acceptsFunding, saved, legacyStoreless, invoiceSettingsResolved);
+    return Objects.hash(id, createdAt, updatedAt, storefrontId, minOrderQuantity, sellerUserId, contactEmail, minOrderCents, tagline, logoUrl, bannerUrl, returnPolicy, shippingPresetId, returnPresetId, paymentPresetId, requiresBusinessVerification, directoryCategories, shipsFromRegion, directoryBlurb, casePack, leadTimeDays, priceVisibility, maxPerOrder, backorder, companyName, shipsFrom, paymentTermsOffered, directoryListed, invoicingEnabled, invoiceSettings, brandsCarried, yearFounded, minFirstOrderCents, minReorderCents, buyerRequirements, tradeRewardsBps, acceptsFunding, saved, legacyStoreless, invoiceSettingsResolved);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1213,14 +1213,14 @@ public class GetWholesaleOverviewResponseDataProfile {
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    minOrderQuantity: ").append(toIndentedString(minOrderQuantity)).append("\n");
     sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
-    sb.append("    minOrderCents: ").append(toIndentedString(minOrderCents)).append("\n");
     sb.append("    contactEmail: ").append(toIndentedString(contactEmail)).append("\n");
+    sb.append("    minOrderCents: ").append(toIndentedString(minOrderCents)).append("\n");
     sb.append("    tagline: ").append(toIndentedString(tagline)).append("\n");
     sb.append("    logoUrl: ").append(toIndentedString(logoUrl)).append("\n");
     sb.append("    bannerUrl: ").append(toIndentedString(bannerUrl)).append("\n");
     sb.append("    returnPolicy: ").append(toIndentedString(returnPolicy)).append("\n");
-    sb.append("    returnPresetId: ").append(toIndentedString(returnPresetId)).append("\n");
     sb.append("    shippingPresetId: ").append(toIndentedString(shippingPresetId)).append("\n");
+    sb.append("    returnPresetId: ").append(toIndentedString(returnPresetId)).append("\n");
     sb.append("    paymentPresetId: ").append(toIndentedString(paymentPresetId)).append("\n");
     sb.append("    requiresBusinessVerification: ").append(toIndentedString(requiresBusinessVerification)).append("\n");
     sb.append("    directoryCategories: ").append(toIndentedString(directoryCategories)).append("\n");

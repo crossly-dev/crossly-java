@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 <a name="getBrand"></a>
 # **getBrand**
-> GetBrandResponse getBrand()
+> GetBrandResponse getBrand().execute();
 
 Search the Crossly brand index. Returns up to 50 matches.
 
@@ -44,7 +44,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetBrandResponse result = apiInstance.getBrand();
+      GetBrandResponse result = apiInstance.getBrand()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getBrand");
@@ -86,7 +87,7 @@ This endpoint does not need any parameter.
 
 <a name="getCategory"></a>
 # **getCategory**
-> GetCategoryResponse getCategory()
+> GetCategoryResponse getCategory().execute();
 
 List Crossly&#39;s canonical category tree.
 
@@ -111,7 +112,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetCategoryResponse result = apiInstance.getCategory();
+      GetCategoryResponse result = apiInstance.getCategory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getCategory");
@@ -153,7 +155,7 @@ This endpoint does not need any parameter.
 
 <a name="getDepartment"></a>
 # **getDepartment**
-> GetDepartmentResponse getDepartment()
+> GetDepartmentResponse getDepartment().execute();
 
 Search the eBay-sourced \&quot;Department\&quot; item-specific values.
 
@@ -178,7 +180,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetDepartmentResponse result = apiInstance.getDepartment();
+      GetDepartmentResponse result = apiInstance.getDepartment()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getDepartment");
@@ -220,7 +223,7 @@ This endpoint does not need any parameter.
 
 <a name="getGender"></a>
 # **getGender**
-> GetGenderResponse getGender()
+> GetGenderResponse getGender().execute();
 
 Search the eBay-sourced \&quot;Gender\&quot; item-specific values.
 
@@ -245,7 +248,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetGenderResponse result = apiInstance.getGender();
+      GetGenderResponse result = apiInstance.getGender()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getGender");
@@ -287,7 +291,7 @@ This endpoint does not need any parameter.
 
 <a name="getPattern"></a>
 # **getPattern**
-> GetPatternResponse getPattern()
+> GetPatternResponse getPattern().execute();
 
 Search the eBay-sourced \&quot;Pattern\&quot; item-specific values.
 
@@ -312,7 +316,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetPatternResponse result = apiInstance.getPattern();
+      GetPatternResponse result = apiInstance.getPattern()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getPattern");
@@ -354,7 +359,7 @@ This endpoint does not need any parameter.
 
 <a name="getReferencePostal"></a>
 # **getReferencePostal**
-> GetReferencePostalResponse getReferencePostal(country, code)
+> GetReferencePostalResponse getReferencePostal(country, code).execute();
 
 Look up a postal code: canonical shape, state and US metro areas.
 
@@ -383,7 +388,8 @@ public class Example {
     String country = "country_example"; // String | 
     String code = "code_example"; // String | 
     try {
-      GetReferencePostalResponse result = apiInstance.getReferencePostal(country, code);
+      GetReferencePostalResponse result = apiInstance.getReferencePostal(country, code)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getReferencePostal");
@@ -429,7 +435,7 @@ Name | Type | Description  | Notes
 
 <a name="getSizeSystem"></a>
 # **getSizeSystem**
-> GetSizeSystemResponse getSizeSystem()
+> GetSizeSystemResponse getSizeSystem().execute();
 
 Search the Poshmark + Vestiaire size-system union (US/UK/EU/AU/FR/KR).
 
@@ -454,7 +460,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetSizeSystemResponse result = apiInstance.getSizeSystem();
+      GetSizeSystemResponse result = apiInstance.getSizeSystem()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getSizeSystem");
@@ -496,7 +503,7 @@ This endpoint does not need any parameter.
 
 <a name="getStyle"></a>
 # **getStyle**
-> GetStyleResponse getStyle()
+> GetStyleResponse getStyle().execute();
 
 Search the eBay-sourced \&quot;Style\&quot; item-specific values.
 
@@ -521,7 +528,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetStyleResponse result = apiInstance.getStyle();
+      GetStyleResponse result = apiInstance.getStyle()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getStyle");
@@ -563,7 +571,7 @@ This endpoint does not need any parameter.
 
 <a name="getType"></a>
 # **getType**
-> GetTypeResponse getType()
+> GetTypeResponse getType().execute();
 
 Search the eBay-sourced \&quot;Type\&quot; item-specific values.
 
@@ -588,7 +596,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      GetTypeResponse result = apiInstance.getType();
+      GetTypeResponse result = apiInstance.getType()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#getType");
@@ -630,7 +639,7 @@ This endpoint does not need any parameter.
 
 <a name="listReferenceCountries"></a>
 # **listReferenceCountries**
-> ListReferenceCountriesResponse listReferenceCountries()
+> ListReferenceCountriesResponse listReferenceCountries().execute();
 
 Every country with its delivery-address rules.
 
@@ -657,7 +666,8 @@ public class Example {
 
     ReferenceApi apiInstance = new ReferenceApi(defaultClient);
     try {
-      ListReferenceCountriesResponse result = apiInstance.listReferenceCountries();
+      ListReferenceCountriesResponse result = apiInstance.listReferenceCountries()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#listReferenceCountries");
@@ -699,7 +709,7 @@ This endpoint does not need any parameter.
 
 <a name="listReferenceMetros"></a>
 # **listReferenceMetros**
-> ListReferenceMetrosResponse listReferenceMetros(q, limit)
+> ListReferenceMetrosResponse listReferenceMetros(q).limit(limit).execute();
 
 Search US metro areas (CSA / CBSA) for location rules.
 
@@ -728,7 +738,9 @@ public class Example {
     String q = "q_example"; // String | 
     Integer limit = 20; // Integer | 
     try {
-      ListReferenceMetrosResponse result = apiInstance.listReferenceMetros(q, limit);
+      ListReferenceMetrosResponse result = apiInstance.listReferenceMetros(q)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ReferenceApi#listReferenceMetros");

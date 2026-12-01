@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,8 +27,12 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.bulk.CreateBulkBatchIdentifyRequest;
 import net.crossly.model.bulk.CreateBulkBatchIdentifyResponse;
+import net.crossly.model.bulk.CreateBulkBatchItemBulkRequest;
+import net.crossly.model.bulk.CreateBulkBatchItemRequest;
 import net.crossly.model.bulk.CreateBulkBatchItemResponse;
+import net.crossly.model.bulk.CreateBulkBatchPublishRequest;
 import net.crossly.model.bulk.CreateBulkBatchPublishResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.bulk.GetBulkBatchResponse;
@@ -36,6 +40,8 @@ import net.crossly.model.bulk.ListBulkBatchesItem;
 import net.crossly.model.bulk.ListBulkBatchesResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
+import net.crossly.model.bulk.UpdateBulkBatchItemRequest;
+import net.crossly.model.bulk.UpdateBulkBatchRequest;
 import net.crossly.model.common.UpdatedResponse;
 
 import java.lang.reflect.Type;
@@ -81,24 +87,7 @@ public class BulkBatchesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createBulkBatch
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBulkBatchCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -153,82 +142,114 @@ public class BulkBatchesApi {
 
     }
 
-    /**
-     * Open an empty capture batch for a preset.
-     * 
-     * @return ListBulkBatchesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBulkBatchesItem createBulkBatch() throws ApiException {
-        ApiResponse<ListBulkBatchesItem> localVarResp = createBulkBatchWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Open an empty capture batch for a preset.
-     * 
-     * @return ApiResponse&lt;ListBulkBatchesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBulkBatchesItem> createBulkBatchWithHttpInfo() throws ApiException {
+    private ApiResponse<ListBulkBatchesItem> createBulkBatchWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createBulkBatchValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListBulkBatchesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Open an empty capture batch for a preset. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBulkBatchAsync(final ApiCallback<ListBulkBatchesItem> _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchAsync(final ApiCallback<ListBulkBatchesItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createBulkBatchValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListBulkBatchesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBulkBatchRequest {
+
+        private APIcreateBulkBatchRequest() {
+        }
+
+        /**
+         * Build call for createBulkBatch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBulkBatchCall(_callback);
+        }
+
+        /**
+         * Execute createBulkBatch request
+         * @return ListBulkBatchesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBulkBatchesItem execute() throws ApiException {
+            ApiResponse<ListBulkBatchesItem> localVarResp = createBulkBatchWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBulkBatch request with HTTP info returned
+         * @return ApiResponse&lt;ListBulkBatchesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBulkBatchesItem> executeWithHttpInfo() throws ApiException {
+            return createBulkBatchWithHttpInfo();
+        }
+
+        /**
+         * Execute createBulkBatch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBulkBatchesItem> _callback) throws ApiException {
+            return createBulkBatchAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for createBulkBatchIdentify
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Open an empty capture batch for a preset.
+     * 
+     * @return APIcreateBulkBatchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -241,7 +262,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBulkBatchIdentifyCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBulkBatchRequest createBulkBatch() {
+        return new APIcreateBulkBatchRequest();
+    }
+    private okhttp3.Call createBulkBatchIdentifyCall(UUID id, CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -256,7 +280,7 @@ public class BulkBatchesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBulkBatchIdentifyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/bulk-batches/{id}/identify"
@@ -277,7 +301,7 @@ public class BulkBatchesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -289,7 +313,7 @@ public class BulkBatchesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBulkBatchIdentifyValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchIdentifyValidateBeforeCall(UUID id, CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -297,90 +321,133 @@ public class BulkBatchesApi {
         }
         
 
-        okhttp3.Call localVarCall = createBulkBatchIdentifyCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchIdentifyCall(id, createBulkBatchIdentifyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
-     * 
-     * @param id  (required)
-     * @return CreateBulkBatchIdentifyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBulkBatchIdentifyResponse createBulkBatchIdentify(UUID id) throws ApiException {
-        ApiResponse<CreateBulkBatchIdentifyResponse> localVarResp = createBulkBatchIdentifyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBulkBatchIdentifyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBulkBatchIdentifyResponse> createBulkBatchIdentifyWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBulkBatchIdentifyValidateBeforeCall(id, null);
+    private ApiResponse<CreateBulkBatchIdentifyResponse> createBulkBatchIdentifyWithHttpInfo(UUID id, CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBulkBatchIdentifyValidateBeforeCall(id, createBulkBatchIdentifyRequest, null);
         Type localVarReturnType = new TypeToken<CreateBulkBatchIdentifyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBulkBatchIdentifyAsync(UUID id, final ApiCallback<CreateBulkBatchIdentifyResponse> _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchIdentifyAsync(UUID id, CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest, final ApiCallback<CreateBulkBatchIdentifyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBulkBatchIdentifyValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchIdentifyValidateBeforeCall(id, createBulkBatchIdentifyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBulkBatchIdentifyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBulkBatchIdentifyRequest {
+        private final UUID id;
+        private CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest;
+
+        private APIcreateBulkBatchIdentifyRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createBulkBatchIdentifyRequest
+         * @param createBulkBatchIdentifyRequest  (optional)
+         * @return APIcreateBulkBatchIdentifyRequest
+         */
+        public APIcreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest(CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest) {
+            this.createBulkBatchIdentifyRequest = createBulkBatchIdentifyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createBulkBatchIdentify
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBulkBatchIdentifyCall(id, createBulkBatchIdentifyRequest, _callback);
+        }
+
+        /**
+         * Execute createBulkBatchIdentify request
+         * @return CreateBulkBatchIdentifyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBulkBatchIdentifyResponse execute() throws ApiException {
+            ApiResponse<CreateBulkBatchIdentifyResponse> localVarResp = createBulkBatchIdentifyWithHttpInfo(id, createBulkBatchIdentifyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBulkBatchIdentify request with HTTP info returned
+         * @return ApiResponse&lt;CreateBulkBatchIdentifyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBulkBatchIdentifyResponse> executeWithHttpInfo() throws ApiException {
+            return createBulkBatchIdentifyWithHttpInfo(id, createBulkBatchIdentifyRequest);
+        }
+
+        /**
+         * Execute createBulkBatchIdentify request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBulkBatchIdentifyResponse> _callback) throws ApiException {
+            return createBulkBatchIdentifyAsync(id, createBulkBatchIdentifyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBulkBatchItem
+     * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateBulkBatchIdentifyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -393,7 +460,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBulkBatchItemCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBulkBatchIdentifyRequest createBulkBatchIdentify(UUID id) {
+        return new APIcreateBulkBatchIdentifyRequest(id);
+    }
+    private okhttp3.Call createBulkBatchItemCall(UUID id, CreateBulkBatchItemRequest createBulkBatchItemRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -408,7 +478,7 @@ public class BulkBatchesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBulkBatchItemRequest;
 
         // create path and map variables
         String localVarPath = "/v1/bulk-batches/{id}/items"
@@ -429,7 +499,7 @@ public class BulkBatchesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -441,98 +511,138 @@ public class BulkBatchesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBulkBatchItemValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchItemValidateBeforeCall(UUID id, CreateBulkBatchItemRequest createBulkBatchItemRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBulkBatchItem(Async)");
         }
         
+        // verify the required parameter 'createBulkBatchItemRequest' is set
+        if (createBulkBatchItemRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBulkBatchItemRequest' when calling createBulkBatchItem(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBulkBatchItemCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchItemCall(id, createBulkBatchItemRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Append one item (every photo of it, primary first).
-     * 
-     * @param id  (required)
-     * @return CreateBulkBatchItemResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBulkBatchItemResponse createBulkBatchItem(UUID id) throws ApiException {
-        ApiResponse<CreateBulkBatchItemResponse> localVarResp = createBulkBatchItemWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Append one item (every photo of it, primary first).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBulkBatchItemResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBulkBatchItemResponse> createBulkBatchItemWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBulkBatchItemValidateBeforeCall(id, null);
+    private ApiResponse<CreateBulkBatchItemResponse> createBulkBatchItemWithHttpInfo(UUID id, CreateBulkBatchItemRequest createBulkBatchItemRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBulkBatchItemValidateBeforeCall(id, createBulkBatchItemRequest, null);
         Type localVarReturnType = new TypeToken<CreateBulkBatchItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Append one item (every photo of it, primary first). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBulkBatchItemAsync(UUID id, final ApiCallback<CreateBulkBatchItemResponse> _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchItemAsync(UUID id, CreateBulkBatchItemRequest createBulkBatchItemRequest, final ApiCallback<CreateBulkBatchItemResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBulkBatchItemValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchItemValidateBeforeCall(id, createBulkBatchItemRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBulkBatchItemResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBulkBatchItemRequest {
+        private final UUID id;
+        private final CreateBulkBatchItemRequest createBulkBatchItemRequest;
+
+        private APIcreateBulkBatchItemRequest(UUID id, CreateBulkBatchItemRequest createBulkBatchItemRequest) {
+            this.id = id;
+            this.createBulkBatchItemRequest = createBulkBatchItemRequest;
+        }
+
+        /**
+         * Build call for createBulkBatchItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBulkBatchItemCall(id, createBulkBatchItemRequest, _callback);
+        }
+
+        /**
+         * Execute createBulkBatchItem request
+         * @return CreateBulkBatchItemResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBulkBatchItemResponse execute() throws ApiException {
+            ApiResponse<CreateBulkBatchItemResponse> localVarResp = createBulkBatchItemWithHttpInfo(id, createBulkBatchItemRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBulkBatchItem request with HTTP info returned
+         * @return ApiResponse&lt;CreateBulkBatchItemResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBulkBatchItemResponse> executeWithHttpInfo() throws ApiException {
+            return createBulkBatchItemWithHttpInfo(id, createBulkBatchItemRequest);
+        }
+
+        /**
+         * Execute createBulkBatchItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBulkBatchItemResponse> _callback) throws ApiException {
+            return createBulkBatchItemAsync(id, createBulkBatchItemRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBulkBatchItemBulk
+     * Append one item (every photo of it, primary first).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBulkBatchItemRequest  (required)
+     * @return APIcreateBulkBatchItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -545,7 +655,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBulkBatchItemBulkCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBulkBatchItemRequest createBulkBatchItem(UUID id, CreateBulkBatchItemRequest createBulkBatchItemRequest) {
+        return new APIcreateBulkBatchItemRequest(id, createBulkBatchItemRequest);
+    }
+    private okhttp3.Call createBulkBatchItemBulkCall(UUID id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -560,7 +673,7 @@ public class BulkBatchesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBulkBatchItemBulkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/bulk-batches/{id}/items/bulk"
@@ -581,7 +694,7 @@ public class BulkBatchesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -593,98 +706,138 @@ public class BulkBatchesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBulkBatchItemBulkValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchItemBulkValidateBeforeCall(UUID id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBulkBatchItemBulk(Async)");
         }
         
+        // verify the required parameter 'createBulkBatchItemBulkRequest' is set
+        if (createBulkBatchItemBulkRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBulkBatchItemBulkRequest' when calling createBulkBatchItemBulk(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBulkBatchItemBulkCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchItemBulkCall(id, createBulkBatchItemBulkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set price/quantity/condition/status on many items.
-     * 
-     * @param id  (required)
-     * @return UpdatedResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdatedResponse createBulkBatchItemBulk(UUID id) throws ApiException {
-        ApiResponse<UpdatedResponse> localVarResp = createBulkBatchItemBulkWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set price/quantity/condition/status on many items.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdatedResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdatedResponse> createBulkBatchItemBulkWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBulkBatchItemBulkValidateBeforeCall(id, null);
+    private ApiResponse<UpdatedResponse> createBulkBatchItemBulkWithHttpInfo(UUID id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBulkBatchItemBulkValidateBeforeCall(id, createBulkBatchItemBulkRequest, null);
         Type localVarReturnType = new TypeToken<UpdatedResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set price/quantity/condition/status on many items. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBulkBatchItemBulkAsync(UUID id, final ApiCallback<UpdatedResponse> _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchItemBulkAsync(UUID id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest, final ApiCallback<UpdatedResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBulkBatchItemBulkValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchItemBulkValidateBeforeCall(id, createBulkBatchItemBulkRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdatedResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBulkBatchItemBulkRequest {
+        private final UUID id;
+        private final CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest;
+
+        private APIcreateBulkBatchItemBulkRequest(UUID id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest) {
+            this.id = id;
+            this.createBulkBatchItemBulkRequest = createBulkBatchItemBulkRequest;
+        }
+
+        /**
+         * Build call for createBulkBatchItemBulk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBulkBatchItemBulkCall(id, createBulkBatchItemBulkRequest, _callback);
+        }
+
+        /**
+         * Execute createBulkBatchItemBulk request
+         * @return UpdatedResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdatedResponse execute() throws ApiException {
+            ApiResponse<UpdatedResponse> localVarResp = createBulkBatchItemBulkWithHttpInfo(id, createBulkBatchItemBulkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBulkBatchItemBulk request with HTTP info returned
+         * @return ApiResponse&lt;UpdatedResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdatedResponse> executeWithHttpInfo() throws ApiException {
+            return createBulkBatchItemBulkWithHttpInfo(id, createBulkBatchItemBulkRequest);
+        }
+
+        /**
+         * Execute createBulkBatchItemBulk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdatedResponse> _callback) throws ApiException {
+            return createBulkBatchItemBulkAsync(id, createBulkBatchItemBulkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBulkBatchPublish
+     * Set price/quantity/condition/status on many items.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBulkBatchItemBulkRequest  (required)
+     * @return APIcreateBulkBatchItemBulkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -697,7 +850,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBulkBatchPublishCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBulkBatchItemBulkRequest createBulkBatchItemBulk(UUID id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest) {
+        return new APIcreateBulkBatchItemBulkRequest(id, createBulkBatchItemBulkRequest);
+    }
+    private okhttp3.Call createBulkBatchPublishCall(UUID id, CreateBulkBatchPublishRequest createBulkBatchPublishRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -712,7 +868,7 @@ public class BulkBatchesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBulkBatchPublishRequest;
 
         // create path and map variables
         String localVarPath = "/v1/bulk-batches/{id}/publish"
@@ -733,7 +889,7 @@ public class BulkBatchesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -745,7 +901,7 @@ public class BulkBatchesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBulkBatchPublishValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchPublishValidateBeforeCall(UUID id, CreateBulkBatchPublishRequest createBulkBatchPublishRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -753,90 +909,133 @@ public class BulkBatchesApi {
         }
         
 
-        okhttp3.Call localVarCall = createBulkBatchPublishCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchPublishCall(id, createBulkBatchPublishRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
-     * 
-     * @param id  (required)
-     * @return CreateBulkBatchPublishResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBulkBatchPublishResponse createBulkBatchPublish(UUID id) throws ApiException {
-        ApiResponse<CreateBulkBatchPublishResponse> localVarResp = createBulkBatchPublishWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBulkBatchPublishResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBulkBatchPublishResponse> createBulkBatchPublishWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBulkBatchPublishValidateBeforeCall(id, null);
+    private ApiResponse<CreateBulkBatchPublishResponse> createBulkBatchPublishWithHttpInfo(UUID id, CreateBulkBatchPublishRequest createBulkBatchPublishRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBulkBatchPublishValidateBeforeCall(id, createBulkBatchPublishRequest, null);
         Type localVarReturnType = new TypeToken<CreateBulkBatchPublishResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBulkBatchPublishAsync(UUID id, final ApiCallback<CreateBulkBatchPublishResponse> _callback) throws ApiException {
+    private okhttp3.Call createBulkBatchPublishAsync(UUID id, CreateBulkBatchPublishRequest createBulkBatchPublishRequest, final ApiCallback<CreateBulkBatchPublishResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBulkBatchPublishValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBulkBatchPublishValidateBeforeCall(id, createBulkBatchPublishRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBulkBatchPublishResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBulkBatchPublishRequest {
+        private final UUID id;
+        private CreateBulkBatchPublishRequest createBulkBatchPublishRequest;
+
+        private APIcreateBulkBatchPublishRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createBulkBatchPublishRequest
+         * @param createBulkBatchPublishRequest  (optional)
+         * @return APIcreateBulkBatchPublishRequest
+         */
+        public APIcreateBulkBatchPublishRequest createBulkBatchPublishRequest(CreateBulkBatchPublishRequest createBulkBatchPublishRequest) {
+            this.createBulkBatchPublishRequest = createBulkBatchPublishRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createBulkBatchPublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBulkBatchPublishCall(id, createBulkBatchPublishRequest, _callback);
+        }
+
+        /**
+         * Execute createBulkBatchPublish request
+         * @return CreateBulkBatchPublishResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBulkBatchPublishResponse execute() throws ApiException {
+            ApiResponse<CreateBulkBatchPublishResponse> localVarResp = createBulkBatchPublishWithHttpInfo(id, createBulkBatchPublishRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBulkBatchPublish request with HTTP info returned
+         * @return ApiResponse&lt;CreateBulkBatchPublishResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBulkBatchPublishResponse> executeWithHttpInfo() throws ApiException {
+            return createBulkBatchPublishWithHttpInfo(id, createBulkBatchPublishRequest);
+        }
+
+        /**
+         * Execute createBulkBatchPublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBulkBatchPublishResponse> _callback) throws ApiException {
+            return createBulkBatchPublishAsync(id, createBulkBatchPublishRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteBulkBatch
+     * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateBulkBatchPublishRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -849,7 +1048,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteBulkBatchCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBulkBatchPublishRequest createBulkBatchPublish(UUID id) {
+        return new APIcreateBulkBatchPublishRequest(id);
+    }
+    private okhttp3.Call deleteBulkBatchCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -910,85 +1112,117 @@ public class BulkBatchesApi {
 
     }
 
-    /**
-     * Discard a batch (listings it produced stay).
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteBulkBatch(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteBulkBatchWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Discard a batch (listings it produced stay).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteBulkBatchWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteBulkBatchWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteBulkBatchValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Discard a batch (listings it produced stay). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteBulkBatchAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteBulkBatchAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteBulkBatchValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteBulkBatchRequest {
+        private final UUID id;
+
+        private APIdeleteBulkBatchRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteBulkBatch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteBulkBatchCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteBulkBatch request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteBulkBatchWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteBulkBatch request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteBulkBatchWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteBulkBatch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteBulkBatchAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteBulkBatchItem
+     * Discard a batch (listings it produced stay).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteBulkBatchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1001,7 +1235,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteBulkBatchItemCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteBulkBatchRequest deleteBulkBatch(UUID id) {
+        return new APIdeleteBulkBatchRequest(id);
+    }
+    private okhttp3.Call deleteBulkBatchItemCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1062,85 +1299,117 @@ public class BulkBatchesApi {
 
     }
 
-    /**
-     * Remove one unpublished item.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deleteBulkBatchItem(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deleteBulkBatchItemWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove one unpublished item.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deleteBulkBatchItemWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deleteBulkBatchItemWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteBulkBatchItemValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove one unpublished item. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteBulkBatchItemAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteBulkBatchItemAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteBulkBatchItemValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteBulkBatchItemRequest {
+        private final UUID id;
+
+        private APIdeleteBulkBatchItemRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteBulkBatchItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteBulkBatchItemCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteBulkBatchItem request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deleteBulkBatchItemWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteBulkBatchItem request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deleteBulkBatchItemWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteBulkBatchItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deleteBulkBatchItemAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getBulkBatch
+     * Remove one unpublished item.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteBulkBatchItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1153,7 +1422,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBulkBatchCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteBulkBatchItemRequest deleteBulkBatchItem(UUID id) {
+        return new APIdeleteBulkBatchItemRequest(id);
+    }
+    private okhttp3.Call getBulkBatchCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1214,85 +1486,117 @@ public class BulkBatchesApi {
 
     }
 
-    /**
-     * Get one bulk batch with its items (capture order) and matched catalog rows.
-     * 
-     * @param id  (required)
-     * @return GetBulkBatchResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBulkBatchResponse getBulkBatch(UUID id) throws ApiException {
-        ApiResponse<GetBulkBatchResponse> localVarResp = getBulkBatchWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get one bulk batch with its items (capture order) and matched catalog rows.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetBulkBatchResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBulkBatchResponse> getBulkBatchWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetBulkBatchResponse> getBulkBatchWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getBulkBatchValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetBulkBatchResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get one bulk batch with its items (capture order) and matched catalog rows. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBulkBatchAsync(UUID id, final ApiCallback<GetBulkBatchResponse> _callback) throws ApiException {
+    private okhttp3.Call getBulkBatchAsync(UUID id, final ApiCallback<GetBulkBatchResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBulkBatchValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetBulkBatchResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBulkBatchRequest {
+        private final UUID id;
+
+        private APIgetBulkBatchRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getBulkBatch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBulkBatchCall(id, _callback);
+        }
+
+        /**
+         * Execute getBulkBatch request
+         * @return GetBulkBatchResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBulkBatchResponse execute() throws ApiException {
+            ApiResponse<GetBulkBatchResponse> localVarResp = getBulkBatchWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBulkBatch request with HTTP info returned
+         * @return ApiResponse&lt;GetBulkBatchResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBulkBatchResponse> executeWithHttpInfo() throws ApiException {
+            return getBulkBatchWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getBulkBatch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBulkBatchResponse> _callback) throws ApiException {
+            return getBulkBatchAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listBulkBatches
-     * @param limit  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get one bulk batch with its items (capture order) and matched catalog rows.
+     * 
+     * @param id  (required)
+     * @return APIgetBulkBatchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1305,7 +1609,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBulkBatchesCall(Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIgetBulkBatchRequest getBulkBatch(UUID id) {
+        return new APIgetBulkBatchRequest(id);
+    }
+    private okhttp3.Call listBulkBatchesCall(Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1364,85 +1671,125 @@ public class BulkBatchesApi {
 
     }
 
-    /**
-     * List recent bulk list batches, newest first.
-     * 
-     * @param limit  (optional)
-     * @return ListBulkBatchesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBulkBatchesResponse listBulkBatches(Integer limit) throws ApiException {
-        ApiResponse<ListBulkBatchesResponse> localVarResp = listBulkBatchesWithHttpInfo(limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List recent bulk list batches, newest first.
-     * 
-     * @param limit  (optional)
-     * @return ApiResponse&lt;ListBulkBatchesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBulkBatchesResponse> listBulkBatchesWithHttpInfo(Integer limit) throws ApiException {
+    private ApiResponse<ListBulkBatchesResponse> listBulkBatchesWithHttpInfo(Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listBulkBatchesValidateBeforeCall(limit, null);
         Type localVarReturnType = new TypeToken<ListBulkBatchesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List recent bulk list batches, newest first. (asynchronously)
-     * 
-     * @param limit  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBulkBatchesAsync(Integer limit, final ApiCallback<ListBulkBatchesResponse> _callback) throws ApiException {
+    private okhttp3.Call listBulkBatchesAsync(Integer limit, final ApiCallback<ListBulkBatchesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listBulkBatchesValidateBeforeCall(limit, _callback);
         Type localVarReturnType = new TypeToken<ListBulkBatchesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBulkBatchesRequest {
+        private Integer limit;
+
+        private APIlistBulkBatchesRequest() {
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistBulkBatchesRequest
+         */
+        public APIlistBulkBatchesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listBulkBatches
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBulkBatchesCall(limit, _callback);
+        }
+
+        /**
+         * Execute listBulkBatches request
+         * @return ListBulkBatchesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBulkBatchesResponse execute() throws ApiException {
+            ApiResponse<ListBulkBatchesResponse> localVarResp = listBulkBatchesWithHttpInfo(limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBulkBatches request with HTTP info returned
+         * @return ApiResponse&lt;ListBulkBatchesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBulkBatchesResponse> executeWithHttpInfo() throws ApiException {
+            return listBulkBatchesWithHttpInfo(limit);
+        }
+
+        /**
+         * Execute listBulkBatches request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBulkBatchesResponse> _callback) throws ApiException {
+            return listBulkBatchesAsync(limit, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBulkBatch
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List recent bulk list batches, newest first.
+     * 
+     * @return APIlistBulkBatchesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1455,7 +1802,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBulkBatchCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistBulkBatchesRequest listBulkBatches() {
+        return new APIlistBulkBatchesRequest();
+    }
+    private okhttp3.Call updateBulkBatchCall(UUID id, UpdateBulkBatchRequest updateBulkBatchRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1470,7 +1820,7 @@ public class BulkBatchesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBulkBatchRequest;
 
         // create path and map variables
         String localVarPath = "/v1/bulk-batches/{id}"
@@ -1491,7 +1841,7 @@ public class BulkBatchesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1503,98 +1853,138 @@ public class BulkBatchesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBulkBatchValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBulkBatchValidateBeforeCall(UUID id, UpdateBulkBatchRequest updateBulkBatchRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateBulkBatch(Async)");
         }
         
+        // verify the required parameter 'updateBulkBatchRequest' is set
+        if (updateBulkBatchRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBulkBatchRequest' when calling updateBulkBatch(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateBulkBatchCall(id, _callback);
+        okhttp3.Call localVarCall = updateBulkBatchCall(id, updateBulkBatchRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
-     * 
-     * @param id  (required)
-     * @return ListBulkBatchesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBulkBatchesItem updateBulkBatch(UUID id) throws ApiException {
-        ApiResponse<ListBulkBatchesItem> localVarResp = updateBulkBatchWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListBulkBatchesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBulkBatchesItem> updateBulkBatchWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateBulkBatchValidateBeforeCall(id, null);
+    private ApiResponse<ListBulkBatchesItem> updateBulkBatchWithHttpInfo(UUID id, UpdateBulkBatchRequest updateBulkBatchRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBulkBatchValidateBeforeCall(id, updateBulkBatchRequest, null);
         Type localVarReturnType = new TypeToken<ListBulkBatchesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change batch settings, or set stage \&quot;identify\&quot; when capture is done. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateBulkBatchAsync(UUID id, final ApiCallback<ListBulkBatchesItem> _callback) throws ApiException {
+    private okhttp3.Call updateBulkBatchAsync(UUID id, UpdateBulkBatchRequest updateBulkBatchRequest, final ApiCallback<ListBulkBatchesItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateBulkBatchValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateBulkBatchValidateBeforeCall(id, updateBulkBatchRequest, _callback);
         Type localVarReturnType = new TypeToken<ListBulkBatchesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateBulkBatchRequest {
+        private final UUID id;
+        private final UpdateBulkBatchRequest updateBulkBatchRequest;
+
+        private APIupdateBulkBatchRequest(UUID id, UpdateBulkBatchRequest updateBulkBatchRequest) {
+            this.id = id;
+            this.updateBulkBatchRequest = updateBulkBatchRequest;
+        }
+
+        /**
+         * Build call for updateBulkBatch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBulkBatchCall(id, updateBulkBatchRequest, _callback);
+        }
+
+        /**
+         * Execute updateBulkBatch request
+         * @return ListBulkBatchesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBulkBatchesItem execute() throws ApiException {
+            ApiResponse<ListBulkBatchesItem> localVarResp = updateBulkBatchWithHttpInfo(id, updateBulkBatchRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBulkBatch request with HTTP info returned
+         * @return ApiResponse&lt;ListBulkBatchesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBulkBatchesItem> executeWithHttpInfo() throws ApiException {
+            return updateBulkBatchWithHttpInfo(id, updateBulkBatchRequest);
+        }
+
+        /**
+         * Execute updateBulkBatch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBulkBatchesItem> _callback) throws ApiException {
+            return updateBulkBatchAsync(id, updateBulkBatchRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBulkBatchItem
+     * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param updateBulkBatchRequest  (required)
+     * @return APIupdateBulkBatchRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1607,7 +1997,10 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBulkBatchItemCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIupdateBulkBatchRequest updateBulkBatch(UUID id, UpdateBulkBatchRequest updateBulkBatchRequest) {
+        return new APIupdateBulkBatchRequest(id, updateBulkBatchRequest);
+    }
+    private okhttp3.Call updateBulkBatchItemCall(UUID id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1622,7 +2015,7 @@ public class BulkBatchesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBulkBatchItemRequest;
 
         // create path and map variables
         String localVarPath = "/v1/bulk-batches/items/{id}"
@@ -1643,7 +2036,7 @@ public class BulkBatchesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1655,73 +2048,138 @@ public class BulkBatchesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBulkBatchItemValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBulkBatchItemValidateBeforeCall(UUID id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateBulkBatchItem(Async)");
         }
         
+        // verify the required parameter 'updateBulkBatchItemRequest' is set
+        if (updateBulkBatchItemRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBulkBatchItemRequest' when calling updateBulkBatchItem(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateBulkBatchItemCall(id, _callback);
+        okhttp3.Call localVarCall = updateBulkBatchItemCall(id, updateBulkBatchItemRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Correct one item (match, title, price, photos…).
-     * 
-     * @param id  (required)
-     * @return CreateBulkBatchItemResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBulkBatchItemResponse updateBulkBatchItem(UUID id) throws ApiException {
-        ApiResponse<CreateBulkBatchItemResponse> localVarResp = updateBulkBatchItemWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Correct one item (match, title, price, photos…).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBulkBatchItemResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBulkBatchItemResponse> updateBulkBatchItemWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateBulkBatchItemValidateBeforeCall(id, null);
+    private ApiResponse<CreateBulkBatchItemResponse> updateBulkBatchItemWithHttpInfo(UUID id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBulkBatchItemValidateBeforeCall(id, updateBulkBatchItemRequest, null);
         Type localVarReturnType = new TypeToken<CreateBulkBatchItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateBulkBatchItemAsync(UUID id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest, final ApiCallback<CreateBulkBatchItemResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateBulkBatchItemValidateBeforeCall(id, updateBulkBatchItemRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateBulkBatchItemResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateBulkBatchItemRequest {
+        private final UUID id;
+        private final UpdateBulkBatchItemRequest updateBulkBatchItemRequest;
+
+        private APIupdateBulkBatchItemRequest(UUID id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest) {
+            this.id = id;
+            this.updateBulkBatchItemRequest = updateBulkBatchItemRequest;
+        }
+
+        /**
+         * Build call for updateBulkBatchItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBulkBatchItemCall(id, updateBulkBatchItemRequest, _callback);
+        }
+
+        /**
+         * Execute updateBulkBatchItem request
+         * @return CreateBulkBatchItemResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBulkBatchItemResponse execute() throws ApiException {
+            ApiResponse<CreateBulkBatchItemResponse> localVarResp = updateBulkBatchItemWithHttpInfo(id, updateBulkBatchItemRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBulkBatchItem request with HTTP info returned
+         * @return ApiResponse&lt;CreateBulkBatchItemResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBulkBatchItemResponse> executeWithHttpInfo() throws ApiException {
+            return updateBulkBatchItemWithHttpInfo(id, updateBulkBatchItemRequest);
+        }
+
+        /**
+         * Execute updateBulkBatchItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBulkBatchItemResponse> _callback) throws ApiException {
+            return updateBulkBatchItemAsync(id, updateBulkBatchItemRequest, _callback);
+        }
+    }
+
     /**
-     * Correct one item (match, title, price, photos…). (asynchronously)
+     * Correct one item (match, title, price, photos…).
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateBulkBatchItemRequest  (required)
+     * @return APIupdateBulkBatchItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1734,11 +2192,7 @@ public class BulkBatchesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBulkBatchItemAsync(UUID id, final ApiCallback<CreateBulkBatchItemResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateBulkBatchItemValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateBulkBatchItemResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateBulkBatchItemRequest updateBulkBatchItem(UUID id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest) {
+        return new APIupdateBulkBatchItemRequest(id, updateBulkBatchItemRequest);
     }
 }

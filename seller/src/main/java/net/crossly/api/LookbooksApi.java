@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,10 +27,16 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
 import net.crossly.model.lookbook.CreateLookbookCampaignPreviewResponse;
+import net.crossly.model.lookbook.CreateLookbookCampaignRequest;
+import net.crossly.model.lookbook.CreateLookbookRequest;
 import net.crossly.model.lookbook.CreateLookbookResponse;
+import net.crossly.model.lookbook.CreateLookbookShareLinkRequest;
 import net.crossly.model.lookbook.CreateLookbookShareLinkResponse;
+import net.crossly.model.print.CreatePrintMailJobConfirmRequest;
 import net.crossly.model.print.CreatePrintMailJobConfirmResponse;
+import net.crossly.model.print.CreatePrintMailJobRequest;
 import net.crossly.model.print.CreatePrintMailJobResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.lookbook.GetLookbookDesignResponse;
@@ -40,6 +46,10 @@ import net.crossly.model.lookbook.ListLookbookCampaignsResponse;
 import net.crossly.model.lookbook.ListLookbooksResponse;
 import net.crossly.model.print.ListPrintMailJobsResponse;
 import net.crossly.model.common.LookbookCampaignResponse;
+import java.util.UUID;
+import net.crossly.model.email.UpdateEmailProviderUsRequest;
+import net.crossly.model.email.UpdateEmailProviderUsResponse;
+import net.crossly.model.lookbook.UpdateLookbookDesignRequest;
 import net.crossly.model.lookbook.UpdateLookbookDesignResponse;
 
 import java.lang.reflect.Type;
@@ -85,24 +95,7 @@ public class LookbooksApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createLookbook
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createLookbookCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createLookbookCall(CreateLookbookRequest createLookbookRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -117,7 +110,7 @@ public class LookbooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createLookbookRequest;
 
         // create path and map variables
         String localVarPath = "/v1/lookbooks";
@@ -137,7 +130,7 @@ public class LookbooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -149,89 +142,133 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createLookbookValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createLookbookValidateBeforeCall(CreateLookbookRequest createLookbookRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createLookbookCall(_callback);
+        okhttp3.Call localVarCall = createLookbookCall(createLookbookRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
-     * 
-     * @return CreateLookbookResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateLookbookResponse createLookbook() throws ApiException {
-        ApiResponse<CreateLookbookResponse> localVarResp = createLookbookWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
-     * 
-     * @return ApiResponse&lt;CreateLookbookResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateLookbookResponse> createLookbookWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createLookbookValidateBeforeCall(null);
+    private ApiResponse<CreateLookbookResponse> createLookbookWithHttpInfo(CreateLookbookRequest createLookbookRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLookbookValidateBeforeCall(createLookbookRequest, null);
         Type localVarReturnType = new TypeToken<CreateLookbookResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createLookbookAsync(final ApiCallback<CreateLookbookResponse> _callback) throws ApiException {
+    private okhttp3.Call createLookbookAsync(CreateLookbookRequest createLookbookRequest, final ApiCallback<CreateLookbookResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createLookbookValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createLookbookValidateBeforeCall(createLookbookRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateLookbookResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateLookbookRequest {
+        private CreateLookbookRequest createLookbookRequest;
+
+        private APIcreateLookbookRequest() {
+        }
+
+        /**
+         * Set createLookbookRequest
+         * @param createLookbookRequest  (optional)
+         * @return APIcreateLookbookRequest
+         */
+        public APIcreateLookbookRequest createLookbookRequest(CreateLookbookRequest createLookbookRequest) {
+            this.createLookbookRequest = createLookbookRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createLookbook
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createLookbookCall(createLookbookRequest, _callback);
+        }
+
+        /**
+         * Execute createLookbook request
+         * @return CreateLookbookResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateLookbookResponse execute() throws ApiException {
+            ApiResponse<CreateLookbookResponse> localVarResp = createLookbookWithHttpInfo(createLookbookRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createLookbook request with HTTP info returned
+         * @return ApiResponse&lt;CreateLookbookResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateLookbookResponse> executeWithHttpInfo() throws ApiException {
+            return createLookbookWithHttpInfo(createLookbookRequest);
+        }
+
+        /**
+         * Execute createLookbook request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateLookbookResponse> _callback) throws ApiException {
+            return createLookbookAsync(createLookbookRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createLookbookCampaign
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
+     * 
+     * @return APIcreateLookbookRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -244,7 +281,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLookbookCampaignCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateLookbookRequest createLookbook() {
+        return new APIcreateLookbookRequest();
+    }
+    private okhttp3.Call createLookbookCampaignCall(CreateLookbookCampaignRequest createLookbookCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -259,7 +299,7 @@ public class LookbooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createLookbookCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/lookbook-campaigns";
@@ -279,7 +319,7 @@ public class LookbooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -291,90 +331,133 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createLookbookCampaignValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createLookbookCampaignValidateBeforeCall(CreateLookbookCampaignRequest createLookbookCampaignRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createLookbookCampaignCall(_callback);
+        okhttp3.Call localVarCall = createLookbookCampaignCall(createLookbookCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
-     * 
-     * @return LookbookCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public LookbookCampaignResponse createLookbookCampaign() throws ApiException {
-        ApiResponse<LookbookCampaignResponse> localVarResp = createLookbookCampaignWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
-     * 
-     * @return ApiResponse&lt;LookbookCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<LookbookCampaignResponse> createLookbookCampaignWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createLookbookCampaignValidateBeforeCall(null);
+    private ApiResponse<LookbookCampaignResponse> createLookbookCampaignWithHttpInfo(CreateLookbookCampaignRequest createLookbookCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLookbookCampaignValidateBeforeCall(createLookbookCampaignRequest, null);
         Type localVarReturnType = new TypeToken<LookbookCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createLookbookCampaignAsync(final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createLookbookCampaignAsync(CreateLookbookCampaignRequest createLookbookCampaignRequest, final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createLookbookCampaignValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createLookbookCampaignValidateBeforeCall(createLookbookCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<LookbookCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateLookbookCampaignRequest {
+        private CreateLookbookCampaignRequest createLookbookCampaignRequest;
+
+        private APIcreateLookbookCampaignRequest() {
+        }
+
+        /**
+         * Set createLookbookCampaignRequest
+         * @param createLookbookCampaignRequest  (optional)
+         * @return APIcreateLookbookCampaignRequest
+         */
+        public APIcreateLookbookCampaignRequest createLookbookCampaignRequest(CreateLookbookCampaignRequest createLookbookCampaignRequest) {
+            this.createLookbookCampaignRequest = createLookbookCampaignRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createLookbookCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createLookbookCampaignCall(createLookbookCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute createLookbookCampaign request
+         * @return LookbookCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public LookbookCampaignResponse execute() throws ApiException {
+            ApiResponse<LookbookCampaignResponse> localVarResp = createLookbookCampaignWithHttpInfo(createLookbookCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createLookbookCampaign request with HTTP info returned
+         * @return ApiResponse&lt;LookbookCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<LookbookCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createLookbookCampaignWithHttpInfo(createLookbookCampaignRequest);
+        }
+
+        /**
+         * Execute createLookbookCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
+            return createLookbookCampaignAsync(createLookbookCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createLookbookCampaignCancel
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
+     * 
+     * @return APIcreateLookbookCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -387,7 +470,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLookbookCampaignCancelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateLookbookCampaignRequest createLookbookCampaign() {
+        return new APIcreateLookbookCampaignRequest();
+    }
+    private okhttp3.Call createLookbookCampaignCancelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -448,84 +534,117 @@ public class LookbooksApi {
 
     }
 
-    /**
-     * Cancel a scheduled campaign or stop one that is sending (emails already sent stay sent).
-     * 
-     * @param id  (required)
-     * @return LookbookCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public LookbookCampaignResponse createLookbookCampaignCancel(String id) throws ApiException {
-        ApiResponse<LookbookCampaignResponse> localVarResp = createLookbookCampaignCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel a scheduled campaign or stop one that is sending (emails already sent stay sent).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;LookbookCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<LookbookCampaignResponse> createLookbookCampaignCancelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<LookbookCampaignResponse> createLookbookCampaignCancelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createLookbookCampaignCancelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<LookbookCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel a scheduled campaign or stop one that is sending (emails already sent stay sent). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createLookbookCampaignCancelAsync(String id, final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call createLookbookCampaignCancelAsync(String id, final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createLookbookCampaignCancelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<LookbookCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateLookbookCampaignCancelRequest {
+        private final String id;
+
+        private APIcreateLookbookCampaignCancelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createLookbookCampaignCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createLookbookCampaignCancelCall(id, _callback);
+        }
+
+        /**
+         * Execute createLookbookCampaignCancel request
+         * @return LookbookCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public LookbookCampaignResponse execute() throws ApiException {
+            ApiResponse<LookbookCampaignResponse> localVarResp = createLookbookCampaignCancelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createLookbookCampaignCancel request with HTTP info returned
+         * @return ApiResponse&lt;LookbookCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<LookbookCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return createLookbookCampaignCancelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createLookbookCampaignCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
+            return createLookbookCampaignCancelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createLookbookCampaignPreview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Cancel a scheduled campaign or stop one that is sending (emails already sent stay sent).
+     * 
+     * @param id  (required)
+     * @return APIcreateLookbookCampaignCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -538,7 +657,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLookbookCampaignPreviewCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateLookbookCampaignCancelRequest createLookbookCampaignCancel(String id) {
+        return new APIcreateLookbookCampaignCancelRequest(id);
+    }
+    private okhttp3.Call createLookbookCampaignPreviewCall(CreateLookbookCampaignRequest createLookbookCampaignRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -553,7 +675,7 @@ public class LookbooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createLookbookCampaignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/lookbook-campaigns/preview";
@@ -573,7 +695,7 @@ public class LookbooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -585,90 +707,133 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createLookbookCampaignPreviewValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createLookbookCampaignPreviewValidateBeforeCall(CreateLookbookCampaignRequest createLookbookCampaignRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createLookbookCampaignPreviewCall(_callback);
+        okhttp3.Call localVarCall = createLookbookCampaignPreviewCall(createLookbookCampaignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
-     * 
-     * @return CreateLookbookCampaignPreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateLookbookCampaignPreviewResponse createLookbookCampaignPreview() throws ApiException {
-        ApiResponse<CreateLookbookCampaignPreviewResponse> localVarResp = createLookbookCampaignPreviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
-     * 
-     * @return ApiResponse&lt;CreateLookbookCampaignPreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateLookbookCampaignPreviewResponse> createLookbookCampaignPreviewWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createLookbookCampaignPreviewValidateBeforeCall(null);
+    private ApiResponse<CreateLookbookCampaignPreviewResponse> createLookbookCampaignPreviewWithHttpInfo(CreateLookbookCampaignRequest createLookbookCampaignRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLookbookCampaignPreviewValidateBeforeCall(createLookbookCampaignRequest, null);
         Type localVarReturnType = new TypeToken<CreateLookbookCampaignPreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createLookbookCampaignPreviewAsync(final ApiCallback<CreateLookbookCampaignPreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createLookbookCampaignPreviewAsync(CreateLookbookCampaignRequest createLookbookCampaignRequest, final ApiCallback<CreateLookbookCampaignPreviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createLookbookCampaignPreviewValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createLookbookCampaignPreviewValidateBeforeCall(createLookbookCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateLookbookCampaignPreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateLookbookCampaignPreviewRequest {
+        private CreateLookbookCampaignRequest createLookbookCampaignRequest;
+
+        private APIcreateLookbookCampaignPreviewRequest() {
+        }
+
+        /**
+         * Set createLookbookCampaignRequest
+         * @param createLookbookCampaignRequest  (optional)
+         * @return APIcreateLookbookCampaignPreviewRequest
+         */
+        public APIcreateLookbookCampaignPreviewRequest createLookbookCampaignRequest(CreateLookbookCampaignRequest createLookbookCampaignRequest) {
+            this.createLookbookCampaignRequest = createLookbookCampaignRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createLookbookCampaignPreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createLookbookCampaignPreviewCall(createLookbookCampaignRequest, _callback);
+        }
+
+        /**
+         * Execute createLookbookCampaignPreview request
+         * @return CreateLookbookCampaignPreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateLookbookCampaignPreviewResponse execute() throws ApiException {
+            ApiResponse<CreateLookbookCampaignPreviewResponse> localVarResp = createLookbookCampaignPreviewWithHttpInfo(createLookbookCampaignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createLookbookCampaignPreview request with HTTP info returned
+         * @return ApiResponse&lt;CreateLookbookCampaignPreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateLookbookCampaignPreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createLookbookCampaignPreviewWithHttpInfo(createLookbookCampaignRequest);
+        }
+
+        /**
+         * Execute createLookbookCampaignPreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateLookbookCampaignPreviewResponse> _callback) throws ApiException {
+            return createLookbookCampaignPreviewAsync(createLookbookCampaignRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createLookbookShareLink
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
+     * 
+     * @return APIcreateLookbookCampaignPreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -681,7 +846,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLookbookShareLinkCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateLookbookCampaignPreviewRequest createLookbookCampaignPreview() {
+        return new APIcreateLookbookCampaignPreviewRequest();
+    }
+    private okhttp3.Call createLookbookShareLinkCall(String id, CreateLookbookShareLinkRequest createLookbookShareLinkRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -696,7 +864,7 @@ public class LookbooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createLookbookShareLinkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/lookbooks/{id}/share-links"
@@ -717,7 +885,7 @@ public class LookbooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -729,7 +897,7 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createLookbookShareLinkValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createLookbookShareLinkValidateBeforeCall(String id, CreateLookbookShareLinkRequest createLookbookShareLinkRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -737,89 +905,133 @@ public class LookbooksApi {
         }
         
 
-        okhttp3.Call localVarCall = createLookbookShareLinkCall(id, _callback);
+        okhttp3.Call localVarCall = createLookbookShareLinkCall(id, createLookbookShareLinkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
-     * 
-     * @param id  (required)
-     * @return CreateLookbookShareLinkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateLookbookShareLinkResponse createLookbookShareLink(String id) throws ApiException {
-        ApiResponse<CreateLookbookShareLinkResponse> localVarResp = createLookbookShareLinkWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateLookbookShareLinkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateLookbookShareLinkResponse> createLookbookShareLinkWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createLookbookShareLinkValidateBeforeCall(id, null);
+    private ApiResponse<CreateLookbookShareLinkResponse> createLookbookShareLinkWithHttpInfo(String id, CreateLookbookShareLinkRequest createLookbookShareLinkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLookbookShareLinkValidateBeforeCall(id, createLookbookShareLinkRequest, null);
         Type localVarReturnType = new TypeToken<CreateLookbookShareLinkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createLookbookShareLinkAsync(String id, final ApiCallback<CreateLookbookShareLinkResponse> _callback) throws ApiException {
+    private okhttp3.Call createLookbookShareLinkAsync(String id, CreateLookbookShareLinkRequest createLookbookShareLinkRequest, final ApiCallback<CreateLookbookShareLinkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createLookbookShareLinkValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createLookbookShareLinkValidateBeforeCall(id, createLookbookShareLinkRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateLookbookShareLinkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateLookbookShareLinkRequest {
+        private final String id;
+        private CreateLookbookShareLinkRequest createLookbookShareLinkRequest;
+
+        private APIcreateLookbookShareLinkRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createLookbookShareLinkRequest
+         * @param createLookbookShareLinkRequest  (optional)
+         * @return APIcreateLookbookShareLinkRequest
+         */
+        public APIcreateLookbookShareLinkRequest createLookbookShareLinkRequest(CreateLookbookShareLinkRequest createLookbookShareLinkRequest) {
+            this.createLookbookShareLinkRequest = createLookbookShareLinkRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createLookbookShareLink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createLookbookShareLinkCall(id, createLookbookShareLinkRequest, _callback);
+        }
+
+        /**
+         * Execute createLookbookShareLink request
+         * @return CreateLookbookShareLinkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateLookbookShareLinkResponse execute() throws ApiException {
+            ApiResponse<CreateLookbookShareLinkResponse> localVarResp = createLookbookShareLinkWithHttpInfo(id, createLookbookShareLinkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createLookbookShareLink request with HTTP info returned
+         * @return ApiResponse&lt;CreateLookbookShareLinkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateLookbookShareLinkResponse> executeWithHttpInfo() throws ApiException {
+            return createLookbookShareLinkWithHttpInfo(id, createLookbookShareLinkRequest);
+        }
+
+        /**
+         * Execute createLookbookShareLink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateLookbookShareLinkResponse> _callback) throws ApiException {
+            return createLookbookShareLinkAsync(id, createLookbookShareLinkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createPrintMailJob
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
+     * 
+     * @param id  (required)
+     * @return APIcreateLookbookShareLinkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -832,7 +1044,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPrintMailJobCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateLookbookShareLinkRequest createLookbookShareLink(String id) {
+        return new APIcreateLookbookShareLinkRequest(id);
+    }
+    private okhttp3.Call createPrintMailJobCall(CreatePrintMailJobRequest createPrintMailJobRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -847,7 +1062,7 @@ public class LookbooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createPrintMailJobRequest;
 
         // create path and map variables
         String localVarPath = "/v1/print-mail/jobs";
@@ -867,7 +1082,7 @@ public class LookbooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -879,90 +1094,133 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createPrintMailJobValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPrintMailJobValidateBeforeCall(CreatePrintMailJobRequest createPrintMailJobRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createPrintMailJobCall(_callback);
+        okhttp3.Call localVarCall = createPrintMailJobCall(createPrintMailJobRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
-     * 
-     * @return CreatePrintMailJobResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePrintMailJobResponse createPrintMailJob() throws ApiException {
-        ApiResponse<CreatePrintMailJobResponse> localVarResp = createPrintMailJobWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
-     * 
-     * @return ApiResponse&lt;CreatePrintMailJobResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePrintMailJobResponse> createPrintMailJobWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createPrintMailJobValidateBeforeCall(null);
+    private ApiResponse<CreatePrintMailJobResponse> createPrintMailJobWithHttpInfo(CreatePrintMailJobRequest createPrintMailJobRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPrintMailJobValidateBeforeCall(createPrintMailJobRequest, null);
         Type localVarReturnType = new TypeToken<CreatePrintMailJobResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPrintMailJobAsync(final ApiCallback<CreatePrintMailJobResponse> _callback) throws ApiException {
+    private okhttp3.Call createPrintMailJobAsync(CreatePrintMailJobRequest createPrintMailJobRequest, final ApiCallback<CreatePrintMailJobResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createPrintMailJobValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createPrintMailJobValidateBeforeCall(createPrintMailJobRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePrintMailJobResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePrintMailJobRequest {
+        private CreatePrintMailJobRequest createPrintMailJobRequest;
+
+        private APIcreatePrintMailJobRequest() {
+        }
+
+        /**
+         * Set createPrintMailJobRequest
+         * @param createPrintMailJobRequest  (optional)
+         * @return APIcreatePrintMailJobRequest
+         */
+        public APIcreatePrintMailJobRequest createPrintMailJobRequest(CreatePrintMailJobRequest createPrintMailJobRequest) {
+            this.createPrintMailJobRequest = createPrintMailJobRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createPrintMailJob
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPrintMailJobCall(createPrintMailJobRequest, _callback);
+        }
+
+        /**
+         * Execute createPrintMailJob request
+         * @return CreatePrintMailJobResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePrintMailJobResponse execute() throws ApiException {
+            ApiResponse<CreatePrintMailJobResponse> localVarResp = createPrintMailJobWithHttpInfo(createPrintMailJobRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPrintMailJob request with HTTP info returned
+         * @return ApiResponse&lt;CreatePrintMailJobResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePrintMailJobResponse> executeWithHttpInfo() throws ApiException {
+            return createPrintMailJobWithHttpInfo(createPrintMailJobRequest);
+        }
+
+        /**
+         * Execute createPrintMailJob request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePrintMailJobResponse> _callback) throws ApiException {
+            return createPrintMailJobAsync(createPrintMailJobRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createPrintMailJobConfirm
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
+     * 
+     * @return APIcreatePrintMailJobRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -975,7 +1233,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPrintMailJobConfirmCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreatePrintMailJobRequest createPrintMailJob() {
+        return new APIcreatePrintMailJobRequest();
+    }
+    private okhttp3.Call createPrintMailJobConfirmCall(String id, CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -990,7 +1251,7 @@ public class LookbooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createPrintMailJobConfirmRequest;
 
         // create path and map variables
         String localVarPath = "/v1/print-mail/jobs/{id}/confirm"
@@ -1011,7 +1272,7 @@ public class LookbooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1023,7 +1284,7 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createPrintMailJobConfirmValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPrintMailJobConfirmValidateBeforeCall(String id, CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1031,90 +1292,133 @@ public class LookbooksApi {
         }
         
 
-        okhttp3.Call localVarCall = createPrintMailJobConfirmCall(id, _callback);
+        okhttp3.Call localVarCall = createPrintMailJobConfirmCall(id, createPrintMailJobConfirmRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
-     * 
-     * @param id  (required)
-     * @return CreatePrintMailJobConfirmResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePrintMailJobConfirmResponse createPrintMailJobConfirm(String id) throws ApiException {
-        ApiResponse<CreatePrintMailJobConfirmResponse> localVarResp = createPrintMailJobConfirmWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreatePrintMailJobConfirmResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePrintMailJobConfirmResponse> createPrintMailJobConfirmWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createPrintMailJobConfirmValidateBeforeCall(id, null);
+    private ApiResponse<CreatePrintMailJobConfirmResponse> createPrintMailJobConfirmWithHttpInfo(String id, CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest) throws ApiException {
+        okhttp3.Call localVarCall = createPrintMailJobConfirmValidateBeforeCall(id, createPrintMailJobConfirmRequest, null);
         Type localVarReturnType = new TypeToken<CreatePrintMailJobConfirmResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPrintMailJobConfirmAsync(String id, final ApiCallback<CreatePrintMailJobConfirmResponse> _callback) throws ApiException {
+    private okhttp3.Call createPrintMailJobConfirmAsync(String id, CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest, final ApiCallback<CreatePrintMailJobConfirmResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createPrintMailJobConfirmValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createPrintMailJobConfirmValidateBeforeCall(id, createPrintMailJobConfirmRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePrintMailJobConfirmResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePrintMailJobConfirmRequest {
+        private final String id;
+        private CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest;
+
+        private APIcreatePrintMailJobConfirmRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createPrintMailJobConfirmRequest
+         * @param createPrintMailJobConfirmRequest  (optional)
+         * @return APIcreatePrintMailJobConfirmRequest
+         */
+        public APIcreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest(CreatePrintMailJobConfirmRequest createPrintMailJobConfirmRequest) {
+            this.createPrintMailJobConfirmRequest = createPrintMailJobConfirmRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createPrintMailJobConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPrintMailJobConfirmCall(id, createPrintMailJobConfirmRequest, _callback);
+        }
+
+        /**
+         * Execute createPrintMailJobConfirm request
+         * @return CreatePrintMailJobConfirmResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePrintMailJobConfirmResponse execute() throws ApiException {
+            ApiResponse<CreatePrintMailJobConfirmResponse> localVarResp = createPrintMailJobConfirmWithHttpInfo(id, createPrintMailJobConfirmRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPrintMailJobConfirm request with HTTP info returned
+         * @return ApiResponse&lt;CreatePrintMailJobConfirmResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePrintMailJobConfirmResponse> executeWithHttpInfo() throws ApiException {
+            return createPrintMailJobConfirmWithHttpInfo(id, createPrintMailJobConfirmRequest);
+        }
+
+        /**
+         * Execute createPrintMailJobConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePrintMailJobConfirmResponse> _callback) throws ApiException {
+            return createPrintMailJobConfirmAsync(id, createPrintMailJobConfirmRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getLookbookCampaign
+     * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreatePrintMailJobConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1127,7 +1431,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getLookbookCampaignCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreatePrintMailJobConfirmRequest createPrintMailJobConfirm(String id) {
+        return new APIcreatePrintMailJobConfirmRequest(id);
+    }
+    private okhttp3.Call getLookbookCampaignCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1188,85 +1495,117 @@ public class LookbooksApi {
 
     }
 
-    /**
-     * One lookbook campaign and its counts.
-     * 
-     * @param id  (required)
-     * @return LookbookCampaignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public LookbookCampaignResponse getLookbookCampaign(String id) throws ApiException {
-        ApiResponse<LookbookCampaignResponse> localVarResp = getLookbookCampaignWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One lookbook campaign and its counts.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;LookbookCampaignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<LookbookCampaignResponse> getLookbookCampaignWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<LookbookCampaignResponse> getLookbookCampaignWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getLookbookCampaignValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<LookbookCampaignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One lookbook campaign and its counts. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getLookbookCampaignAsync(String id, final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
+    private okhttp3.Call getLookbookCampaignAsync(String id, final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getLookbookCampaignValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<LookbookCampaignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetLookbookCampaignRequest {
+        private final String id;
+
+        private APIgetLookbookCampaignRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getLookbookCampaign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getLookbookCampaignCall(id, _callback);
+        }
+
+        /**
+         * Execute getLookbookCampaign request
+         * @return LookbookCampaignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public LookbookCampaignResponse execute() throws ApiException {
+            ApiResponse<LookbookCampaignResponse> localVarResp = getLookbookCampaignWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getLookbookCampaign request with HTTP info returned
+         * @return ApiResponse&lt;LookbookCampaignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<LookbookCampaignResponse> executeWithHttpInfo() throws ApiException {
+            return getLookbookCampaignWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getLookbookCampaign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<LookbookCampaignResponse> _callback) throws ApiException {
+            return getLookbookCampaignAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getLookbookDesign
+     * One lookbook campaign and its counts.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetLookbookCampaignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1279,7 +1618,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getLookbookDesignCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetLookbookCampaignRequest getLookbookCampaign(String id) {
+        return new APIgetLookbookCampaignRequest(id);
+    }
+    private okhttp3.Call getLookbookDesignCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1340,84 +1682,117 @@ public class LookbooksApi {
 
     }
 
-    /**
-     * A lookbook design document (pages of text, photo, listing, shape and sticker elements) with live listing title/price/photo, your brand kit and rendered page images.
-     * 
-     * @param id  (required)
-     * @return GetLookbookDesignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetLookbookDesignResponse getLookbookDesign(String id) throws ApiException {
-        ApiResponse<GetLookbookDesignResponse> localVarResp = getLookbookDesignWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A lookbook design document (pages of text, photo, listing, shape and sticker elements) with live listing title/price/photo, your brand kit and rendered page images.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetLookbookDesignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetLookbookDesignResponse> getLookbookDesignWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetLookbookDesignResponse> getLookbookDesignWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getLookbookDesignValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetLookbookDesignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A lookbook design document (pages of text, photo, listing, shape and sticker elements) with live listing title/price/photo, your brand kit and rendered page images. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getLookbookDesignAsync(String id, final ApiCallback<GetLookbookDesignResponse> _callback) throws ApiException {
+    private okhttp3.Call getLookbookDesignAsync(String id, final ApiCallback<GetLookbookDesignResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getLookbookDesignValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetLookbookDesignResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetLookbookDesignRequest {
+        private final String id;
+
+        private APIgetLookbookDesignRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getLookbookDesign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getLookbookDesignCall(id, _callback);
+        }
+
+        /**
+         * Execute getLookbookDesign request
+         * @return GetLookbookDesignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetLookbookDesignResponse execute() throws ApiException {
+            ApiResponse<GetLookbookDesignResponse> localVarResp = getLookbookDesignWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getLookbookDesign request with HTTP info returned
+         * @return ApiResponse&lt;GetLookbookDesignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetLookbookDesignResponse> executeWithHttpInfo() throws ApiException {
+            return getLookbookDesignWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getLookbookDesign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetLookbookDesignResponse> _callback) throws ApiException {
+            return getLookbookDesignAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listEmailProviders
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A lookbook design document (pages of text, photo, listing, shape and sticker elements) with live listing title/price/photo, your brand kit and rendered page images.
+     * 
+     * @param id  (required)
+     * @return APIgetLookbookDesignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1430,7 +1805,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listEmailProvidersCall(final ApiCallback _callback) throws ApiException {
+    public APIgetLookbookDesignRequest getLookbookDesign(String id) {
+        return new APIgetLookbookDesignRequest(id);
+    }
+    private okhttp3.Call listEmailProvidersCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1485,82 +1863,114 @@ public class LookbooksApi {
 
     }
 
-    /**
-     * Your BYOK email providers (SMTP, Mailgun, SendGrid, SES, Resend, Postmark, Brevo, Mailjet, SparkPost, MailerSend, Mandrill, Plunk and more): label, from address, default, last test. Secrets are never returned.
-     * 
-     * @return ListEmailProvidersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListEmailProvidersResponse listEmailProviders() throws ApiException {
-        ApiResponse<ListEmailProvidersResponse> localVarResp = listEmailProvidersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your BYOK email providers (SMTP, Mailgun, SendGrid, SES, Resend, Postmark, Brevo, Mailjet, SparkPost, MailerSend, Mandrill, Plunk and more): label, from address, default, last test. Secrets are never returned.
-     * 
-     * @return ApiResponse&lt;ListEmailProvidersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListEmailProvidersResponse> listEmailProvidersWithHttpInfo() throws ApiException {
+    private ApiResponse<ListEmailProvidersResponse> listEmailProvidersWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listEmailProvidersValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListEmailProvidersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your BYOK email providers (SMTP, Mailgun, SendGrid, SES, Resend, Postmark, Brevo, Mailjet, SparkPost, MailerSend, Mandrill, Plunk and more): label, from address, default, last test. Secrets are never returned. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listEmailProvidersAsync(final ApiCallback<ListEmailProvidersResponse> _callback) throws ApiException {
+    private okhttp3.Call listEmailProvidersAsync(final ApiCallback<ListEmailProvidersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listEmailProvidersValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListEmailProvidersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistEmailProvidersRequest {
+
+        private APIlistEmailProvidersRequest() {
+        }
+
+        /**
+         * Build call for listEmailProviders
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listEmailProvidersCall(_callback);
+        }
+
+        /**
+         * Execute listEmailProviders request
+         * @return ListEmailProvidersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListEmailProvidersResponse execute() throws ApiException {
+            ApiResponse<ListEmailProvidersResponse> localVarResp = listEmailProvidersWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listEmailProviders request with HTTP info returned
+         * @return ApiResponse&lt;ListEmailProvidersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListEmailProvidersResponse> executeWithHttpInfo() throws ApiException {
+            return listEmailProvidersWithHttpInfo();
+        }
+
+        /**
+         * Execute listEmailProviders request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListEmailProvidersResponse> _callback) throws ApiException {
+            return listEmailProvidersAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listLookbookCampaignRecipients
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your BYOK email providers (SMTP, Mailgun, SendGrid, SES, Resend, Postmark, Brevo, Mailjet, SparkPost, MailerSend, Mandrill, Plunk and more): label, from address, default, last test. Secrets are never returned.
+     * 
+     * @return APIlistEmailProvidersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1573,7 +1983,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listLookbookCampaignRecipientsCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistEmailProvidersRequest listEmailProviders() {
+        return new APIlistEmailProvidersRequest();
+    }
+    private okhttp3.Call listLookbookCampaignRecipientsCall(String id, BigDecimal page, BigDecimal limit, String status, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1600,6 +2013,18 @@ public class LookbooksApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1621,7 +2046,7 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listLookbookCampaignRecipientsValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listLookbookCampaignRecipientsValidateBeforeCall(String id, BigDecimal page, BigDecimal limit, String status, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1629,89 +2054,155 @@ public class LookbooksApi {
         }
         
 
-        okhttp3.Call localVarCall = listLookbookCampaignRecipientsCall(id, _callback);
+        okhttp3.Call localVarCall = listLookbookCampaignRecipientsCall(id, page, limit, status, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
-     * 
-     * @param id  (required)
-     * @return ListLookbookCampaignRecipientsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListLookbookCampaignRecipientsResponse listLookbookCampaignRecipients(String id) throws ApiException {
-        ApiResponse<ListLookbookCampaignRecipientsResponse> localVarResp = listLookbookCampaignRecipientsWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListLookbookCampaignRecipientsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListLookbookCampaignRecipientsResponse> listLookbookCampaignRecipientsWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = listLookbookCampaignRecipientsValidateBeforeCall(id, null);
+    private ApiResponse<ListLookbookCampaignRecipientsResponse> listLookbookCampaignRecipientsWithHttpInfo(String id, BigDecimal page, BigDecimal limit, String status) throws ApiException {
+        okhttp3.Call localVarCall = listLookbookCampaignRecipientsValidateBeforeCall(id, page, limit, status, null);
         Type localVarReturnType = new TypeToken<ListLookbookCampaignRecipientsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listLookbookCampaignRecipientsAsync(String id, final ApiCallback<ListLookbookCampaignRecipientsResponse> _callback) throws ApiException {
+    private okhttp3.Call listLookbookCampaignRecipientsAsync(String id, BigDecimal page, BigDecimal limit, String status, final ApiCallback<ListLookbookCampaignRecipientsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listLookbookCampaignRecipientsValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = listLookbookCampaignRecipientsValidateBeforeCall(id, page, limit, status, _callback);
         Type localVarReturnType = new TypeToken<ListLookbookCampaignRecipientsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistLookbookCampaignRecipientsRequest {
+        private final String id;
+        private BigDecimal page;
+        private BigDecimal limit;
+        private String status;
+
+        private APIlistLookbookCampaignRecipientsRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set page
+         * @param page  (optional)
+         * @return APIlistLookbookCampaignRecipientsRequest
+         */
+        public APIlistLookbookCampaignRecipientsRequest page(BigDecimal page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistLookbookCampaignRecipientsRequest
+         */
+        public APIlistLookbookCampaignRecipientsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistLookbookCampaignRecipientsRequest
+         */
+        public APIlistLookbookCampaignRecipientsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Build call for listLookbookCampaignRecipients
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listLookbookCampaignRecipientsCall(id, page, limit, status, _callback);
+        }
+
+        /**
+         * Execute listLookbookCampaignRecipients request
+         * @return ListLookbookCampaignRecipientsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListLookbookCampaignRecipientsResponse execute() throws ApiException {
+            ApiResponse<ListLookbookCampaignRecipientsResponse> localVarResp = listLookbookCampaignRecipientsWithHttpInfo(id, page, limit, status);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listLookbookCampaignRecipients request with HTTP info returned
+         * @return ApiResponse&lt;ListLookbookCampaignRecipientsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListLookbookCampaignRecipientsResponse> executeWithHttpInfo() throws ApiException {
+            return listLookbookCampaignRecipientsWithHttpInfo(id, page, limit, status);
+        }
+
+        /**
+         * Execute listLookbookCampaignRecipients request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListLookbookCampaignRecipientsResponse> _callback) throws ApiException {
+            return listLookbookCampaignRecipientsAsync(id, page, limit, status, _callback);
+        }
+    }
+
     /**
-     * Build call for listLookbookCampaigns
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
+     * 
+     * @param id  (required)
+     * @return APIlistLookbookCampaignRecipientsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1724,7 +2215,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listLookbookCampaignsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistLookbookCampaignRecipientsRequest listLookbookCampaignRecipients(String id) {
+        return new APIlistLookbookCampaignRecipientsRequest(id);
+    }
+    private okhttp3.Call listLookbookCampaignsCall(String collectionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1750,6 +2244,10 @@ public class LookbooksApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (collectionId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("collectionId", collectionId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1771,89 +2269,133 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listLookbookCampaignsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listLookbookCampaignsValidateBeforeCall(String collectionId, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listLookbookCampaignsCall(_callback);
+        okhttp3.Call localVarCall = listLookbookCampaignsCall(collectionId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
-     * 
-     * @return ListLookbookCampaignsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListLookbookCampaignsResponse listLookbookCampaigns() throws ApiException {
-        ApiResponse<ListLookbookCampaignsResponse> localVarResp = listLookbookCampaignsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
-     * 
-     * @return ApiResponse&lt;ListLookbookCampaignsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListLookbookCampaignsResponse> listLookbookCampaignsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listLookbookCampaignsValidateBeforeCall(null);
+    private ApiResponse<ListLookbookCampaignsResponse> listLookbookCampaignsWithHttpInfo(String collectionId) throws ApiException {
+        okhttp3.Call localVarCall = listLookbookCampaignsValidateBeforeCall(collectionId, null);
         Type localVarReturnType = new TypeToken<ListLookbookCampaignsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listLookbookCampaignsAsync(final ApiCallback<ListLookbookCampaignsResponse> _callback) throws ApiException {
+    private okhttp3.Call listLookbookCampaignsAsync(String collectionId, final ApiCallback<ListLookbookCampaignsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listLookbookCampaignsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listLookbookCampaignsValidateBeforeCall(collectionId, _callback);
         Type localVarReturnType = new TypeToken<ListLookbookCampaignsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistLookbookCampaignsRequest {
+        private String collectionId;
+
+        private APIlistLookbookCampaignsRequest() {
+        }
+
+        /**
+         * Set collectionId
+         * @param collectionId  (optional)
+         * @return APIlistLookbookCampaignsRequest
+         */
+        public APIlistLookbookCampaignsRequest collectionId(String collectionId) {
+            this.collectionId = collectionId;
+            return this;
+        }
+
+        /**
+         * Build call for listLookbookCampaigns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listLookbookCampaignsCall(collectionId, _callback);
+        }
+
+        /**
+         * Execute listLookbookCampaigns request
+         * @return ListLookbookCampaignsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListLookbookCampaignsResponse execute() throws ApiException {
+            ApiResponse<ListLookbookCampaignsResponse> localVarResp = listLookbookCampaignsWithHttpInfo(collectionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listLookbookCampaigns request with HTTP info returned
+         * @return ApiResponse&lt;ListLookbookCampaignsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListLookbookCampaignsResponse> executeWithHttpInfo() throws ApiException {
+            return listLookbookCampaignsWithHttpInfo(collectionId);
+        }
+
+        /**
+         * Execute listLookbookCampaigns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListLookbookCampaignsResponse> _callback) throws ApiException {
+            return listLookbookCampaignsAsync(collectionId, _callback);
+        }
+    }
+
     /**
-     * Build call for listLookbooks
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
+     * 
+     * @return APIlistLookbookCampaignsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1866,7 +2408,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listLookbooksCall(final ApiCallback _callback) throws ApiException {
+    public APIlistLookbookCampaignsRequest listLookbookCampaigns() {
+        return new APIlistLookbookCampaignsRequest();
+    }
+    private okhttp3.Call listLookbooksCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1921,81 +2466,114 @@ public class LookbooksApi {
 
     }
 
-    /**
-     * Your lookbooks: id, slug, title, published, current design version and item count.
-     * 
-     * @return ListLookbooksResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListLookbooksResponse listLookbooks() throws ApiException {
-        ApiResponse<ListLookbooksResponse> localVarResp = listLookbooksWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your lookbooks: id, slug, title, published, current design version and item count.
-     * 
-     * @return ApiResponse&lt;ListLookbooksResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListLookbooksResponse> listLookbooksWithHttpInfo() throws ApiException {
+    private ApiResponse<ListLookbooksResponse> listLookbooksWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listLookbooksValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListLookbooksResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your lookbooks: id, slug, title, published, current design version and item count. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listLookbooksAsync(final ApiCallback<ListLookbooksResponse> _callback) throws ApiException {
+    private okhttp3.Call listLookbooksAsync(final ApiCallback<ListLookbooksResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listLookbooksValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListLookbooksResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistLookbooksRequest {
+
+        private APIlistLookbooksRequest() {
+        }
+
+        /**
+         * Build call for listLookbooks
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listLookbooksCall(_callback);
+        }
+
+        /**
+         * Execute listLookbooks request
+         * @return ListLookbooksResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListLookbooksResponse execute() throws ApiException {
+            ApiResponse<ListLookbooksResponse> localVarResp = listLookbooksWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listLookbooks request with HTTP info returned
+         * @return ApiResponse&lt;ListLookbooksResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListLookbooksResponse> executeWithHttpInfo() throws ApiException {
+            return listLookbooksWithHttpInfo();
+        }
+
+        /**
+         * Execute listLookbooks request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListLookbooksResponse> _callback) throws ApiException {
+            return listLookbooksAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listPrintMailJobs
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your lookbooks: id, slug, title, published, current design version and item count.
+     * 
+     * @return APIlistLookbooksRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2008,7 +2586,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listPrintMailJobsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistLookbooksRequest listLookbooks() {
+        return new APIlistLookbooksRequest();
+    }
+    private okhttp3.Call listPrintMailJobsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2063,82 +2644,114 @@ public class LookbooksApi {
 
     }
 
-    /**
-     * Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
-     * 
-     * @return ListPrintMailJobsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListPrintMailJobsResponse listPrintMailJobs() throws ApiException {
-        ApiResponse<ListPrintMailJobsResponse> localVarResp = listPrintMailJobsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
-     * 
-     * @return ApiResponse&lt;ListPrintMailJobsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListPrintMailJobsResponse> listPrintMailJobsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListPrintMailJobsResponse> listPrintMailJobsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listPrintMailJobsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListPrintMailJobsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listPrintMailJobsAsync(final ApiCallback<ListPrintMailJobsResponse> _callback) throws ApiException {
+    private okhttp3.Call listPrintMailJobsAsync(final ApiCallback<ListPrintMailJobsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listPrintMailJobsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListPrintMailJobsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistPrintMailJobsRequest {
+
+        private APIlistPrintMailJobsRequest() {
+        }
+
+        /**
+         * Build call for listPrintMailJobs
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPrintMailJobsCall(_callback);
+        }
+
+        /**
+         * Execute listPrintMailJobs request
+         * @return ListPrintMailJobsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPrintMailJobsResponse execute() throws ApiException {
+            ApiResponse<ListPrintMailJobsResponse> localVarResp = listPrintMailJobsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPrintMailJobs request with HTTP info returned
+         * @return ApiResponse&lt;ListPrintMailJobsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPrintMailJobsResponse> executeWithHttpInfo() throws ApiException {
+            return listPrintMailJobsWithHttpInfo();
+        }
+
+        /**
+         * Execute listPrintMailJobs request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPrintMailJobsResponse> _callback) throws ApiException {
+            return listPrintMailJobsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateLookbookDesign
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
+     * 
+     * @return APIlistPrintMailJobsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2151,7 +2764,10 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateLookbookDesignCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistPrintMailJobsRequest listPrintMailJobs() {
+        return new APIlistPrintMailJobsRequest();
+    }
+    private okhttp3.Call updateEmailProviderUsCall(UUID id, UpdateEmailProviderUsRequest updateEmailProviderUsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2166,7 +2782,205 @@ public class LookbooksApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateEmailProviderUsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/email-providers/{id}/uses"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateEmailProviderUsValidateBeforeCall(UUID id, UpdateEmailProviderUsRequest updateEmailProviderUsRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling updateEmailProviderUs(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateEmailProviderUsCall(id, updateEmailProviderUsRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateEmailProviderUsResponse> updateEmailProviderUsWithHttpInfo(UUID id, UpdateEmailProviderUsRequest updateEmailProviderUsRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateEmailProviderUsValidateBeforeCall(id, updateEmailProviderUsRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateEmailProviderUsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateEmailProviderUsAsync(UUID id, UpdateEmailProviderUsRequest updateEmailProviderUsRequest, final ApiCallback<UpdateEmailProviderUsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateEmailProviderUsValidateBeforeCall(id, updateEmailProviderUsRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateEmailProviderUsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateEmailProviderUsRequest {
+        private final UUID id;
+        private UpdateEmailProviderUsRequest updateEmailProviderUsRequest;
+
+        private APIupdateEmailProviderUsRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateEmailProviderUsRequest
+         * @param updateEmailProviderUsRequest  (optional)
+         * @return APIupdateEmailProviderUsRequest
+         */
+        public APIupdateEmailProviderUsRequest updateEmailProviderUsRequest(UpdateEmailProviderUsRequest updateEmailProviderUsRequest) {
+            this.updateEmailProviderUsRequest = updateEmailProviderUsRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateEmailProviderUs
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateEmailProviderUsCall(id, updateEmailProviderUsRequest, _callback);
+        }
+
+        /**
+         * Execute updateEmailProviderUs request
+         * @return UpdateEmailProviderUsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateEmailProviderUsResponse execute() throws ApiException {
+            ApiResponse<UpdateEmailProviderUsResponse> localVarResp = updateEmailProviderUsWithHttpInfo(id, updateEmailProviderUsRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateEmailProviderUs request with HTTP info returned
+         * @return ApiResponse&lt;UpdateEmailProviderUsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateEmailProviderUsResponse> executeWithHttpInfo() throws ApiException {
+            return updateEmailProviderUsWithHttpInfo(id, updateEmailProviderUsRequest);
+        }
+
+        /**
+         * Execute updateEmailProviderUs request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateEmailProviderUsResponse> _callback) throws ApiException {
+            return updateEmailProviderUsAsync(id, updateEmailProviderUsRequest, _callback);
+        }
+    }
+
+    /**
+     * Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+     * 
+     * @param id  (required)
+     * @return APIupdateEmailProviderUsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateEmailProviderUsRequest updateEmailProviderUs(UUID id) {
+        return new APIupdateEmailProviderUsRequest(id);
+    }
+    private okhttp3.Call updateLookbookDesignCall(String id, UpdateLookbookDesignRequest updateLookbookDesignRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateLookbookDesignRequest;
 
         // create path and map variables
         String localVarPath = "/v1/lookbooks/{id}/design"
@@ -2187,7 +3001,7 @@ public class LookbooksApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2199,7 +3013,7 @@ public class LookbooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateLookbookDesignValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateLookbookDesignValidateBeforeCall(String id, UpdateLookbookDesignRequest updateLookbookDesignRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -2207,65 +3021,133 @@ public class LookbooksApi {
         }
         
 
-        okhttp3.Call localVarCall = updateLookbookDesignCall(id, _callback);
+        okhttp3.Call localVarCall = updateLookbookDesignCall(id, updateLookbookDesignRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
-     * 
-     * @param id  (required)
-     * @return UpdateLookbookDesignResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateLookbookDesignResponse updateLookbookDesign(String id) throws ApiException {
-        ApiResponse<UpdateLookbookDesignResponse> localVarResp = updateLookbookDesignWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateLookbookDesignResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateLookbookDesignResponse> updateLookbookDesignWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateLookbookDesignValidateBeforeCall(id, null);
+    private ApiResponse<UpdateLookbookDesignResponse> updateLookbookDesignWithHttpInfo(String id, UpdateLookbookDesignRequest updateLookbookDesignRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateLookbookDesignValidateBeforeCall(id, updateLookbookDesignRequest, null);
         Type localVarReturnType = new TypeToken<UpdateLookbookDesignResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateLookbookDesignAsync(String id, UpdateLookbookDesignRequest updateLookbookDesignRequest, final ApiCallback<UpdateLookbookDesignResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateLookbookDesignValidateBeforeCall(id, updateLookbookDesignRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateLookbookDesignResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateLookbookDesignRequest {
+        private final String id;
+        private UpdateLookbookDesignRequest updateLookbookDesignRequest;
+
+        private APIupdateLookbookDesignRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateLookbookDesignRequest
+         * @param updateLookbookDesignRequest  (optional)
+         * @return APIupdateLookbookDesignRequest
+         */
+        public APIupdateLookbookDesignRequest updateLookbookDesignRequest(UpdateLookbookDesignRequest updateLookbookDesignRequest) {
+            this.updateLookbookDesignRequest = updateLookbookDesignRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateLookbookDesign
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateLookbookDesignCall(id, updateLookbookDesignRequest, _callback);
+        }
+
+        /**
+         * Execute updateLookbookDesign request
+         * @return UpdateLookbookDesignResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateLookbookDesignResponse execute() throws ApiException {
+            ApiResponse<UpdateLookbookDesignResponse> localVarResp = updateLookbookDesignWithHttpInfo(id, updateLookbookDesignRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateLookbookDesign request with HTTP info returned
+         * @return ApiResponse&lt;UpdateLookbookDesignResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateLookbookDesignResponse> executeWithHttpInfo() throws ApiException {
+            return updateLookbookDesignWithHttpInfo(id, updateLookbookDesignRequest);
+        }
+
+        /**
+         * Execute updateLookbookDesign request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateLookbookDesignResponse> _callback) throws ApiException {
+            return updateLookbookDesignAsync(id, updateLookbookDesignRequest, _callback);
+        }
+    }
+
     /**
-     * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save. (asynchronously)
+     * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateLookbookDesignRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2278,11 +3160,7 @@ public class LookbooksApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateLookbookDesignAsync(String id, final ApiCallback<UpdateLookbookDesignResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateLookbookDesignValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UpdateLookbookDesignResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateLookbookDesignRequest updateLookbookDesign(String id) {
+        return new APIupdateLookbookDesignRequest(id);
     }
 }

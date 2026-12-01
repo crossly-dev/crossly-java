@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createBreak"></a>
 # **createBreak**
-> CreateBreakResponse createBreak()
+> CreateBreakResponse createBreak(createBreakRequest).execute();
 
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
 
@@ -39,8 +39,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     BreaksApi apiInstance = new BreaksApi(defaultClient);
+    CreateBreakRequest createBreakRequest = new CreateBreakRequest(); // CreateBreakRequest | 
     try {
-      CreateBreakResponse result = apiInstance.createBreak();
+      CreateBreakResponse result = apiInstance.createBreak(createBreakRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BreaksApi#createBreak");
@@ -54,7 +56,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBreakRequest** | **CreateBreakRequest**|  |
 
 ### Return type
 
@@ -66,7 +71,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -82,7 +87,7 @@ This endpoint does not need any parameter.
 
 <a name="createBreakCancel"></a>
 # **createBreakCancel**
-> UpdateGroupBuyResponse createBreakCancel(id)
+> DeleteLiveClipResponse createBreakCancel(id).execute();
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
@@ -108,7 +113,8 @@ public class Example {
     BreaksApi apiInstance = new BreaksApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.createBreakCancel(id);
+      DeleteLiveClipResponse result = apiInstance.createBreakCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BreaksApi#createBreakCancel");
@@ -129,7 +135,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -153,7 +159,7 @@ Name | Type | Description  | Notes
 
 <a name="createBreakDraw"></a>
 # **createBreakDraw**
-> CreateBreakDrawResponse createBreakDraw(id)
+> CreateBreakDrawResponse createBreakDraw(id).execute();
 
 Draw a sold-out random break: assigns spots from the committed seed and reveals it.
 
@@ -179,7 +185,8 @@ public class Example {
     BreaksApi apiInstance = new BreaksApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateBreakDrawResponse result = apiInstance.createBreakDraw(id);
+      CreateBreakDrawResponse result = apiInstance.createBreakDraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BreaksApi#createBreakDraw");
@@ -224,7 +231,7 @@ Name | Type | Description  | Notes
 
 <a name="createBreakOpened"></a>
 # **createBreakOpened**
-> UpdateGroupBuyResponse createBreakOpened(id)
+> DeleteLiveClipResponse createBreakOpened(id).execute();
 
 Mark the product opened on stream.
 
@@ -250,7 +257,8 @@ public class Example {
     BreaksApi apiInstance = new BreaksApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.createBreakOpened(id);
+      DeleteLiveClipResponse result = apiInstance.createBreakOpened(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BreaksApi#createBreakOpened");
@@ -271,7 +279,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -295,7 +303,7 @@ Name | Type | Description  | Notes
 
 <a name="createBreakSpotHit"></a>
 # **createBreakSpotHit**
-> UpdateGroupBuyResponse createBreakSpotHit(id, spotId)
+> DeleteLiveClipResponse createBreakSpotHit(id, spotId, createBreakSpotHitRequest).execute();
 
 Record what a spot pulled.
 
@@ -321,8 +329,10 @@ public class Example {
     BreaksApi apiInstance = new BreaksApi(defaultClient);
     String id = "id_example"; // String | 
     String spotId = "spotId_example"; // String | 
+    CreateBreakSpotHitRequest createBreakSpotHitRequest = new CreateBreakSpotHitRequest(); // CreateBreakSpotHitRequest | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.createBreakSpotHit(id, spotId);
+      DeleteLiveClipResponse result = apiInstance.createBreakSpotHit(id, spotId, createBreakSpotHitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BreaksApi#createBreakSpotHit");
@@ -341,10 +351,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **spotId** | **String**|  |
+ **createBreakSpotHitRequest** | **CreateBreakSpotHitRequest**|  |
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -352,7 +363,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -368,7 +379,7 @@ Name | Type | Description  | Notes
 
 <a name="getBreak"></a>
 # **getBreak**
-> GetBreakResponse getBreak(id)
+> GetBreakResponse getBreak(id).execute();
 
 A break’s board with every spot, its buyer and its hits.
 
@@ -394,7 +405,8 @@ public class Example {
     BreaksApi apiInstance = new BreaksApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetBreakResponse result = apiInstance.getBreak(id);
+      GetBreakResponse result = apiInstance.getBreak(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BreaksApi#getBreak");
@@ -439,7 +451,7 @@ Name | Type | Description  | Notes
 
 <a name="listBreaks"></a>
 # **listBreaks**
-> ListBreaksResponse listBreaks()
+> ListBreaksResponse listBreaks().execute();
 
 Your card breaks, newest first.
 
@@ -464,7 +476,8 @@ public class Example {
 
     BreaksApi apiInstance = new BreaksApi(defaultClient);
     try {
-      ListBreaksResponse result = apiInstance.listBreaks();
+      ListBreaksResponse result = apiInstance.listBreaks()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BreaksApi#listBreaks");

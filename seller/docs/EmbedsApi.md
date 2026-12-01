@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="createEmbedKey"></a>
 # **createEmbedKey**
-> CreateEmbedKeyResponse createEmbedKey(createEmbedKeyRequest)
+> CreateEmbedKeyResponse createEmbedKey(createEmbedKeyRequest).execute();
 
 Mint a publishable key for a site.
 
@@ -37,7 +37,8 @@ public class Example {
     EmbedsApi apiInstance = new EmbedsApi(defaultClient);
     CreateEmbedKeyRequest createEmbedKeyRequest = new CreateEmbedKeyRequest(); // CreateEmbedKeyRequest | 
     try {
-      CreateEmbedKeyResponse result = apiInstance.createEmbedKey(createEmbedKeyRequest);
+      CreateEmbedKeyResponse result = apiInstance.createEmbedKey(createEmbedKeyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling EmbedsApi#createEmbedKey");
@@ -82,7 +83,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteEmbedKey"></a>
 # **deleteEmbedKey**
-> deleteEmbedKey(id)
+> deleteEmbedKey(id).execute();
 
 Revoke a publishable key.
 
@@ -110,7 +111,8 @@ public class Example {
     EmbedsApi apiInstance = new EmbedsApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      apiInstance.deleteEmbedKey(id);
+      apiInstance.deleteEmbedKey(id)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling EmbedsApi#deleteEmbedKey");
       System.err.println("Status code: " + e.getCode());
@@ -154,7 +156,7 @@ null (empty response body)
 
 <a name="listEmbedKeys"></a>
 # **listEmbedKeys**
-> ListEmbedKeysResponse listEmbedKeys()
+> ListEmbedKeysResponse listEmbedKeys().execute();
 
 Your publishable keys.
 
@@ -181,7 +183,8 @@ public class Example {
 
     EmbedsApi apiInstance = new EmbedsApi(defaultClient);
     try {
-      ListEmbedKeysResponse result = apiInstance.listEmbedKeys();
+      ListEmbedKeysResponse result = apiInstance.listEmbedKeys()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling EmbedsApi#listEmbedKeys");

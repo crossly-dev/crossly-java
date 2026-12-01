@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * CreateBillingUpgradeRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateBillingUpgradeRequest {
   /**
    * Gets or Sets tier
@@ -135,6 +135,10 @@ public class CreateBillingUpgradeRequest {
   @SerializedName(SERIALIZED_NAME_INTERVAL)
   private IntervalEnum interval = IntervalEnum.MONTHLY;
 
+  public static final String SERIALIZED_NAME_SEPARATE = "separate";
+  @SerializedName(SERIALIZED_NAME_SEPARATE)
+  private Boolean separate = false;
+
   public CreateBillingUpgradeRequest() { 
   }
 
@@ -184,6 +188,29 @@ public class CreateBillingUpgradeRequest {
   }
 
 
+  public CreateBillingUpgradeRequest separate(Boolean separate) {
+    
+    this.separate = separate;
+    return this;
+  }
+
+   /**
+   * Get separate
+   * @return separate
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public Boolean getSeparate() {
+    return separate;
+  }
+
+
+  public void setSeparate(Boolean separate) {
+    this.separate = separate;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -194,12 +221,13 @@ public class CreateBillingUpgradeRequest {
     }
     CreateBillingUpgradeRequest createBillingUpgradeRequest = (CreateBillingUpgradeRequest) o;
     return Objects.equals(this.tier, createBillingUpgradeRequest.tier) &&
-        Objects.equals(this.interval, createBillingUpgradeRequest.interval);
+        Objects.equals(this.interval, createBillingUpgradeRequest.interval) &&
+        Objects.equals(this.separate, createBillingUpgradeRequest.separate);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tier, interval);
+    return Objects.hash(tier, interval, separate);
   }
 
   @Override
@@ -208,6 +236,7 @@ public class CreateBillingUpgradeRequest {
     sb.append("class CreateBillingUpgradeRequest {\n");
     sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
     sb.append("    interval: ").append(toIndentedString(interval)).append("\n");
+    sb.append("    separate: ").append(toIndentedString(separate)).append("\n");
     sb.append("}");
     return sb.toString();
   }

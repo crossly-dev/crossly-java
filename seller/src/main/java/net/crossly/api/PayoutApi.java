@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
 import net.crossly.model.payout.CreatePayoutConnectOnboardRequest;
 import net.crossly.model.payout.CreatePayoutConnectOnboardResponse;
 import net.crossly.model.payout.CreatePayoutIdentityLinkResponse;
@@ -85,25 +86,7 @@ public class PayoutApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createPayoutConnectOnboard
-     * @param createPayoutConnectOnboardRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPayoutConnectOnboardCall(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPayoutConnectOnboardCall(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -163,85 +146,117 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Start or resume payout-account onboarding; returns a Stripe-hosted URL.
-     * country (ISO 3166-1 alpha-2) defaults to the storefront ship-from country, then US. Fixed once the account exists. Nothing is set up until a person completes the link.
-     * @param createPayoutConnectOnboardRequest  (required)
-     * @return CreatePayoutConnectOnboardResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePayoutConnectOnboardResponse createPayoutConnectOnboard(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) throws ApiException {
-        ApiResponse<CreatePayoutConnectOnboardResponse> localVarResp = createPayoutConnectOnboardWithHttpInfo(createPayoutConnectOnboardRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start or resume payout-account onboarding; returns a Stripe-hosted URL.
-     * country (ISO 3166-1 alpha-2) defaults to the storefront ship-from country, then US. Fixed once the account exists. Nothing is set up until a person completes the link.
-     * @param createPayoutConnectOnboardRequest  (required)
-     * @return ApiResponse&lt;CreatePayoutConnectOnboardResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePayoutConnectOnboardResponse> createPayoutConnectOnboardWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) throws ApiException {
+    private ApiResponse<CreatePayoutConnectOnboardResponse> createPayoutConnectOnboardWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) throws ApiException {
         okhttp3.Call localVarCall = createPayoutConnectOnboardValidateBeforeCall(createPayoutConnectOnboardRequest, null);
         Type localVarReturnType = new TypeToken<CreatePayoutConnectOnboardResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start or resume payout-account onboarding; returns a Stripe-hosted URL. (asynchronously)
-     * country (ISO 3166-1 alpha-2) defaults to the storefront ship-from country, then US. Fixed once the account exists. Nothing is set up until a person completes the link.
-     * @param createPayoutConnectOnboardRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPayoutConnectOnboardAsync(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback<CreatePayoutConnectOnboardResponse> _callback) throws ApiException {
+    private okhttp3.Call createPayoutConnectOnboardAsync(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback<CreatePayoutConnectOnboardResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createPayoutConnectOnboardValidateBeforeCall(createPayoutConnectOnboardRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePayoutConnectOnboardResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePayoutConnectOnboardRequest {
+        private final CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest;
+
+        private APIcreatePayoutConnectOnboardRequest(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) {
+            this.createPayoutConnectOnboardRequest = createPayoutConnectOnboardRequest;
+        }
+
+        /**
+         * Build call for createPayoutConnectOnboard
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPayoutConnectOnboardCall(createPayoutConnectOnboardRequest, _callback);
+        }
+
+        /**
+         * Execute createPayoutConnectOnboard request
+         * @return CreatePayoutConnectOnboardResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePayoutConnectOnboardResponse execute() throws ApiException {
+            ApiResponse<CreatePayoutConnectOnboardResponse> localVarResp = createPayoutConnectOnboardWithHttpInfo(createPayoutConnectOnboardRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPayoutConnectOnboard request with HTTP info returned
+         * @return ApiResponse&lt;CreatePayoutConnectOnboardResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePayoutConnectOnboardResponse> executeWithHttpInfo() throws ApiException {
+            return createPayoutConnectOnboardWithHttpInfo(createPayoutConnectOnboardRequest);
+        }
+
+        /**
+         * Execute createPayoutConnectOnboard request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePayoutConnectOnboardResponse> _callback) throws ApiException {
+            return createPayoutConnectOnboardAsync(createPayoutConnectOnboardRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createPayoutIdentityLink
+     * Start or resume payout-account onboarding; returns a Stripe-hosted URL.
+     * country (ISO 3166-1 alpha-2) defaults to the storefront ship-from country, then US. Fixed once the account exists. Nothing is set up until a person completes the link.
      * @param createPayoutConnectOnboardRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreatePayoutConnectOnboardRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -254,7 +269,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPayoutIdentityLinkCall(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreatePayoutConnectOnboardRequest createPayoutConnectOnboard(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) {
+        return new APIcreatePayoutConnectOnboardRequest(createPayoutConnectOnboardRequest);
+    }
+    private okhttp3.Call createPayoutIdentityLinkCall(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -314,85 +332,117 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Continue with Stripe: a one-time Stripe-hosted link that collects what Stripe needs.
-     * Creates the payout account first when there is none (country: ISO alpha-2, default the ship-from country). type is account_onboarding (Stripe shows only what is outstanding) or account_update. The link expires in minutes; ask for a new one rather than storing it. Nothing changes until a person completes it.
-     * @param createPayoutConnectOnboardRequest  (required)
-     * @return CreatePayoutIdentityLinkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePayoutIdentityLinkResponse createPayoutIdentityLink(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) throws ApiException {
-        ApiResponse<CreatePayoutIdentityLinkResponse> localVarResp = createPayoutIdentityLinkWithHttpInfo(createPayoutConnectOnboardRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Continue with Stripe: a one-time Stripe-hosted link that collects what Stripe needs.
-     * Creates the payout account first when there is none (country: ISO alpha-2, default the ship-from country). type is account_onboarding (Stripe shows only what is outstanding) or account_update. The link expires in minutes; ask for a new one rather than storing it. Nothing changes until a person completes it.
-     * @param createPayoutConnectOnboardRequest  (required)
-     * @return ApiResponse&lt;CreatePayoutIdentityLinkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePayoutIdentityLinkResponse> createPayoutIdentityLinkWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) throws ApiException {
+    private ApiResponse<CreatePayoutIdentityLinkResponse> createPayoutIdentityLinkWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) throws ApiException {
         okhttp3.Call localVarCall = createPayoutIdentityLinkValidateBeforeCall(createPayoutConnectOnboardRequest, null);
         Type localVarReturnType = new TypeToken<CreatePayoutIdentityLinkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Continue with Stripe: a one-time Stripe-hosted link that collects what Stripe needs. (asynchronously)
-     * Creates the payout account first when there is none (country: ISO alpha-2, default the ship-from country). type is account_onboarding (Stripe shows only what is outstanding) or account_update. The link expires in minutes; ask for a new one rather than storing it. Nothing changes until a person completes it.
-     * @param createPayoutConnectOnboardRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPayoutIdentityLinkAsync(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback<CreatePayoutIdentityLinkResponse> _callback) throws ApiException {
+    private okhttp3.Call createPayoutIdentityLinkAsync(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, final ApiCallback<CreatePayoutIdentityLinkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createPayoutIdentityLinkValidateBeforeCall(createPayoutConnectOnboardRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePayoutIdentityLinkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePayoutIdentityLinkRequest {
+        private final CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest;
+
+        private APIcreatePayoutIdentityLinkRequest(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) {
+            this.createPayoutConnectOnboardRequest = createPayoutConnectOnboardRequest;
+        }
+
+        /**
+         * Build call for createPayoutIdentityLink
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPayoutIdentityLinkCall(createPayoutConnectOnboardRequest, _callback);
+        }
+
+        /**
+         * Execute createPayoutIdentityLink request
+         * @return CreatePayoutIdentityLinkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePayoutIdentityLinkResponse execute() throws ApiException {
+            ApiResponse<CreatePayoutIdentityLinkResponse> localVarResp = createPayoutIdentityLinkWithHttpInfo(createPayoutConnectOnboardRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPayoutIdentityLink request with HTTP info returned
+         * @return ApiResponse&lt;CreatePayoutIdentityLinkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePayoutIdentityLinkResponse> executeWithHttpInfo() throws ApiException {
+            return createPayoutIdentityLinkWithHttpInfo(createPayoutConnectOnboardRequest);
+        }
+
+        /**
+         * Execute createPayoutIdentityLink request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePayoutIdentityLinkResponse> _callback) throws ApiException {
+            return createPayoutIdentityLinkAsync(createPayoutConnectOnboardRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createPayoutPayout
-     * @param createPayoutPayoutRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Continue with Stripe: a one-time Stripe-hosted link that collects what Stripe needs.
+     * Creates the payout account first when there is none (country: ISO alpha-2, default the ship-from country). type is account_onboarding (Stripe shows only what is outstanding) or account_update. The link expires in minutes; ask for a new one rather than storing it. Nothing changes until a person completes it.
+     * @param createPayoutConnectOnboardRequest  (required)
+     * @return APIcreatePayoutIdentityLinkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -405,7 +455,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createPayoutPayoutCall(CreatePayoutPayoutRequest createPayoutPayoutRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreatePayoutIdentityLinkRequest createPayoutIdentityLink(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest) {
+        return new APIcreatePayoutIdentityLinkRequest(createPayoutConnectOnboardRequest);
+    }
+    private okhttp3.Call createPayoutPayoutCall(CreatePayoutPayoutRequest createPayoutPayoutRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -465,84 +518,117 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Pay out now: instant (fee, minutes, to an eligible card/bank) or standard (free, manual schedule only).
-     * amountCents defaults to everything eligible. Pass idempotencyKey so a retry is the same payout. Returns { payout, feeCents }. 409 when the account cannot be paid or instant is unavailable.
-     * @param createPayoutPayoutRequest  (required)
-     * @return CreatePayoutPayoutResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePayoutPayoutResponse createPayoutPayout(CreatePayoutPayoutRequest createPayoutPayoutRequest) throws ApiException {
-        ApiResponse<CreatePayoutPayoutResponse> localVarResp = createPayoutPayoutWithHttpInfo(createPayoutPayoutRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pay out now: instant (fee, minutes, to an eligible card/bank) or standard (free, manual schedule only).
-     * amountCents defaults to everything eligible. Pass idempotencyKey so a retry is the same payout. Returns { payout, feeCents }. 409 when the account cannot be paid or instant is unavailable.
-     * @param createPayoutPayoutRequest  (required)
-     * @return ApiResponse&lt;CreatePayoutPayoutResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePayoutPayoutResponse> createPayoutPayoutWithHttpInfo(CreatePayoutPayoutRequest createPayoutPayoutRequest) throws ApiException {
+    private ApiResponse<CreatePayoutPayoutResponse> createPayoutPayoutWithHttpInfo(CreatePayoutPayoutRequest createPayoutPayoutRequest) throws ApiException {
         okhttp3.Call localVarCall = createPayoutPayoutValidateBeforeCall(createPayoutPayoutRequest, null);
         Type localVarReturnType = new TypeToken<CreatePayoutPayoutResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Pay out now: instant (fee, minutes, to an eligible card/bank) or standard (free, manual schedule only). (asynchronously)
-     * amountCents defaults to everything eligible. Pass idempotencyKey so a retry is the same payout. Returns { payout, feeCents }. 409 when the account cannot be paid or instant is unavailable.
-     * @param createPayoutPayoutRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPayoutPayoutAsync(CreatePayoutPayoutRequest createPayoutPayoutRequest, final ApiCallback<CreatePayoutPayoutResponse> _callback) throws ApiException {
+    private okhttp3.Call createPayoutPayoutAsync(CreatePayoutPayoutRequest createPayoutPayoutRequest, final ApiCallback<CreatePayoutPayoutResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createPayoutPayoutValidateBeforeCall(createPayoutPayoutRequest, _callback);
         Type localVarReturnType = new TypeToken<CreatePayoutPayoutResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePayoutPayoutRequest {
+        private final CreatePayoutPayoutRequest createPayoutPayoutRequest;
+
+        private APIcreatePayoutPayoutRequest(CreatePayoutPayoutRequest createPayoutPayoutRequest) {
+            this.createPayoutPayoutRequest = createPayoutPayoutRequest;
+        }
+
+        /**
+         * Build call for createPayoutPayout
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPayoutPayoutCall(createPayoutPayoutRequest, _callback);
+        }
+
+        /**
+         * Execute createPayoutPayout request
+         * @return CreatePayoutPayoutResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePayoutPayoutResponse execute() throws ApiException {
+            ApiResponse<CreatePayoutPayoutResponse> localVarResp = createPayoutPayoutWithHttpInfo(createPayoutPayoutRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPayoutPayout request with HTTP info returned
+         * @return ApiResponse&lt;CreatePayoutPayoutResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePayoutPayoutResponse> executeWithHttpInfo() throws ApiException {
+            return createPayoutPayoutWithHttpInfo(createPayoutPayoutRequest);
+        }
+
+        /**
+         * Execute createPayoutPayout request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePayoutPayoutResponse> _callback) throws ApiException {
+            return createPayoutPayoutAsync(createPayoutPayoutRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getPayoutConnect
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Pay out now: instant (fee, minutes, to an eligible card/bank) or standard (free, manual schedule only).
+     * amountCents defaults to everything eligible. Pass idempotencyKey so a retry is the same payout. Returns { payout, feeCents }. 409 when the account cannot be paid or instant is unavailable.
+     * @param createPayoutPayoutRequest  (required)
+     * @return APIcreatePayoutPayoutRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -555,7 +641,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPayoutConnectCall(final ApiCallback _callback) throws ApiException {
+    public APIcreatePayoutPayoutRequest createPayoutPayout(CreatePayoutPayoutRequest createPayoutPayoutRequest) {
+        return new APIcreatePayoutPayoutRequest(createPayoutPayoutRequest);
+    }
+    private okhttp3.Call getPayoutConnectCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -610,81 +699,114 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Your Stripe payout account: status, country, agreement and payout currency.
-     * status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account&#39;s country yet.
-     * @return GetPayoutConnectResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPayoutConnectResponse getPayoutConnect() throws ApiException {
-        ApiResponse<GetPayoutConnectResponse> localVarResp = getPayoutConnectWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your Stripe payout account: status, country, agreement and payout currency.
-     * status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account&#39;s country yet.
-     * @return ApiResponse&lt;GetPayoutConnectResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPayoutConnectResponse> getPayoutConnectWithHttpInfo() throws ApiException {
+    private ApiResponse<GetPayoutConnectResponse> getPayoutConnectWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getPayoutConnectValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetPayoutConnectResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your Stripe payout account: status, country, agreement and payout currency. (asynchronously)
-     * status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account&#39;s country yet.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPayoutConnectAsync(final ApiCallback<GetPayoutConnectResponse> _callback) throws ApiException {
+    private okhttp3.Call getPayoutConnectAsync(final ApiCallback<GetPayoutConnectResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPayoutConnectValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetPayoutConnectResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPayoutConnectRequest {
+
+        private APIgetPayoutConnectRequest() {
+        }
+
+        /**
+         * Build call for getPayoutConnect
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPayoutConnectCall(_callback);
+        }
+
+        /**
+         * Execute getPayoutConnect request
+         * @return GetPayoutConnectResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPayoutConnectResponse execute() throws ApiException {
+            ApiResponse<GetPayoutConnectResponse> localVarResp = getPayoutConnectWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPayoutConnect request with HTTP info returned
+         * @return ApiResponse&lt;GetPayoutConnectResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPayoutConnectResponse> executeWithHttpInfo() throws ApiException {
+            return getPayoutConnectWithHttpInfo();
+        }
+
+        /**
+         * Execute getPayoutConnect request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPayoutConnectResponse> _callback) throws ApiException {
+            return getPayoutConnectAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getPayoutEstimate
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your Stripe payout account: status, country, agreement and payout currency.
+     * status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account&#39;s country yet.
+     * @return APIgetPayoutConnectRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -697,7 +819,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPayoutEstimateCall(final ApiCallback _callback) throws ApiException {
+    public APIgetPayoutConnectRequest getPayoutConnect() {
+        return new APIgetPayoutConnectRequest();
+    }
+    private okhttp3.Call getPayoutEstimateCall(String platform, BigDecimal priceCents, BigDecimal shippingCents, String shippingPaidBy, BigDecimal weightOz, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -723,6 +848,26 @@ public class PayoutApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (platform != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platform", platform));
+        }
+
+        if (priceCents != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("priceCents", priceCents));
+        }
+
+        if (shippingCents != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("shippingCents", shippingCents));
+        }
+
+        if (shippingPaidBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("shippingPaidBy", shippingPaidBy));
+        }
+
+        if (weightOz != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("weightOz", weightOz));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -744,89 +889,171 @@ public class PayoutApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getPayoutEstimateValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getPayoutEstimateValidateBeforeCall(String platform, BigDecimal priceCents, BigDecimal shippingCents, String shippingPaidBy, BigDecimal weightOz, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling getPayoutEstimate(Async)");
+        }
+        
+        // verify the required parameter 'priceCents' is set
+        if (priceCents == null) {
+            throw new ApiException("Missing the required parameter 'priceCents' when calling getPayoutEstimate(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = getPayoutEstimateCall(_callback);
+        okhttp3.Call localVarCall = getPayoutEstimateCall(platform, priceCents, shippingCents, shippingPaidBy, weightOz, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What one platform nets at a given price, after fees and shipping.
-     * 
-     * @return GetPayoutEstimateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPayoutEstimateResponse getPayoutEstimate() throws ApiException {
-        ApiResponse<GetPayoutEstimateResponse> localVarResp = getPayoutEstimateWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What one platform nets at a given price, after fees and shipping.
-     * 
-     * @return ApiResponse&lt;GetPayoutEstimateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPayoutEstimateResponse> getPayoutEstimateWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getPayoutEstimateValidateBeforeCall(null);
+    private ApiResponse<GetPayoutEstimateResponse> getPayoutEstimateWithHttpInfo(String platform, BigDecimal priceCents, BigDecimal shippingCents, String shippingPaidBy, BigDecimal weightOz) throws ApiException {
+        okhttp3.Call localVarCall = getPayoutEstimateValidateBeforeCall(platform, priceCents, shippingCents, shippingPaidBy, weightOz, null);
         Type localVarReturnType = new TypeToken<GetPayoutEstimateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What one platform nets at a given price, after fees and shipping. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPayoutEstimateAsync(final ApiCallback<GetPayoutEstimateResponse> _callback) throws ApiException {
+    private okhttp3.Call getPayoutEstimateAsync(String platform, BigDecimal priceCents, BigDecimal shippingCents, String shippingPaidBy, BigDecimal weightOz, final ApiCallback<GetPayoutEstimateResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getPayoutEstimateValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getPayoutEstimateValidateBeforeCall(platform, priceCents, shippingCents, shippingPaidBy, weightOz, _callback);
         Type localVarReturnType = new TypeToken<GetPayoutEstimateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPayoutEstimateRequest {
+        private final String platform;
+        private final BigDecimal priceCents;
+        private BigDecimal shippingCents;
+        private String shippingPaidBy;
+        private BigDecimal weightOz;
+
+        private APIgetPayoutEstimateRequest(String platform, BigDecimal priceCents) {
+            this.platform = platform;
+            this.priceCents = priceCents;
+        }
+
+        /**
+         * Set shippingCents
+         * @param shippingCents Shipping charged or paid, in cents. (optional)
+         * @return APIgetPayoutEstimateRequest
+         */
+        public APIgetPayoutEstimateRequest shippingCents(BigDecimal shippingCents) {
+            this.shippingCents = shippingCents;
+            return this;
+        }
+
+        /**
+         * Set shippingPaidBy
+         * @param shippingPaidBy  (optional)
+         * @return APIgetPayoutEstimateRequest
+         */
+        public APIgetPayoutEstimateRequest shippingPaidBy(String shippingPaidBy) {
+            this.shippingPaidBy = shippingPaidBy;
+            return this;
+        }
+
+        /**
+         * Set weightOz
+         * @param weightOz Package weight in ounces, for platforms whose label cost depends on it. (optional)
+         * @return APIgetPayoutEstimateRequest
+         */
+        public APIgetPayoutEstimateRequest weightOz(BigDecimal weightOz) {
+            this.weightOz = weightOz;
+            return this;
+        }
+
+        /**
+         * Build call for getPayoutEstimate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPayoutEstimateCall(platform, priceCents, shippingCents, shippingPaidBy, weightOz, _callback);
+        }
+
+        /**
+         * Execute getPayoutEstimate request
+         * @return GetPayoutEstimateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPayoutEstimateResponse execute() throws ApiException {
+            ApiResponse<GetPayoutEstimateResponse> localVarResp = getPayoutEstimateWithHttpInfo(platform, priceCents, shippingCents, shippingPaidBy, weightOz);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPayoutEstimate request with HTTP info returned
+         * @return ApiResponse&lt;GetPayoutEstimateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPayoutEstimateResponse> executeWithHttpInfo() throws ApiException {
+            return getPayoutEstimateWithHttpInfo(platform, priceCents, shippingCents, shippingPaidBy, weightOz);
+        }
+
+        /**
+         * Execute getPayoutEstimate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPayoutEstimateResponse> _callback) throws ApiException {
+            return getPayoutEstimateAsync(platform, priceCents, shippingCents, shippingPaidBy, weightOz, _callback);
+        }
+    }
+
     /**
-     * Build call for getPayoutGrossForNet
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What one platform nets at a given price, after fees and shipping.
+     * 
+     * @param platform The platform id (e.g. ebay, poshmark). (required)
+     * @param priceCents The sale price, in cents. (required)
+     * @return APIgetPayoutEstimateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -839,7 +1066,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPayoutGrossForNetCall(final ApiCallback _callback) throws ApiException {
+    public APIgetPayoutEstimateRequest getPayoutEstimate(String platform, BigDecimal priceCents) {
+        return new APIgetPayoutEstimateRequest(platform, priceCents);
+    }
+    private okhttp3.Call getPayoutGrossForNetCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -894,82 +1124,114 @@ public class PayoutApi {
 
     }
 
-    /**
-     * The gross price needed to clear a target net on one platform.
-     * 
-     * @return GetPayoutGrossForNetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPayoutGrossForNetResponse getPayoutGrossForNet() throws ApiException {
-        ApiResponse<GetPayoutGrossForNetResponse> localVarResp = getPayoutGrossForNetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The gross price needed to clear a target net on one platform.
-     * 
-     * @return ApiResponse&lt;GetPayoutGrossForNetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPayoutGrossForNetResponse> getPayoutGrossForNetWithHttpInfo() throws ApiException {
+    private ApiResponse<GetPayoutGrossForNetResponse> getPayoutGrossForNetWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getPayoutGrossForNetValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetPayoutGrossForNetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The gross price needed to clear a target net on one platform. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPayoutGrossForNetAsync(final ApiCallback<GetPayoutGrossForNetResponse> _callback) throws ApiException {
+    private okhttp3.Call getPayoutGrossForNetAsync(final ApiCallback<GetPayoutGrossForNetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPayoutGrossForNetValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetPayoutGrossForNetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPayoutGrossForNetRequest {
+
+        private APIgetPayoutGrossForNetRequest() {
+        }
+
+        /**
+         * Build call for getPayoutGrossForNet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPayoutGrossForNetCall(_callback);
+        }
+
+        /**
+         * Execute getPayoutGrossForNet request
+         * @return GetPayoutGrossForNetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPayoutGrossForNetResponse execute() throws ApiException {
+            ApiResponse<GetPayoutGrossForNetResponse> localVarResp = getPayoutGrossForNetWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPayoutGrossForNet request with HTTP info returned
+         * @return ApiResponse&lt;GetPayoutGrossForNetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPayoutGrossForNetResponse> executeWithHttpInfo() throws ApiException {
+            return getPayoutGrossForNetWithHttpInfo();
+        }
+
+        /**
+         * Execute getPayoutGrossForNet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPayoutGrossForNetResponse> _callback) throws ApiException {
+            return getPayoutGrossForNetAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getPayoutIdentity
-     * @param fresh  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The gross price needed to clear a target net on one platform.
+     * 
+     * @return APIgetPayoutGrossForNetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -982,7 +1244,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPayoutIdentityCall(String fresh, final ApiCallback _callback) throws ApiException {
+    public APIgetPayoutGrossForNetRequest getPayoutGrossForNet() {
+        return new APIgetPayoutGrossForNetRequest();
+    }
+    private okhttp3.Call getPayoutIdentityCall(String fresh, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1041,84 +1306,125 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Stripe&#39;s verification of your payout account: status and what Stripe still needs, in plain words.
-     * status is not_started, pending (Stripe is checking), action_required (dueNow lists what to add), verified (payouts on) or restricted (disabledReasonText says why). dueNow / dueLater / inReview are Stripe&#39;s requirement keys as plain-words lines ({ keys, label }); errors carry Stripe&#39;s reason. Cached up to 60 s; fresh&#x3D;1 re-reads Stripe. Payouts are gated on payoutsEnabled only.
-     * @param fresh  (optional)
-     * @return GetPayoutIdentityResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPayoutIdentityResponse getPayoutIdentity(String fresh) throws ApiException {
-        ApiResponse<GetPayoutIdentityResponse> localVarResp = getPayoutIdentityWithHttpInfo(fresh);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Stripe&#39;s verification of your payout account: status and what Stripe still needs, in plain words.
-     * status is not_started, pending (Stripe is checking), action_required (dueNow lists what to add), verified (payouts on) or restricted (disabledReasonText says why). dueNow / dueLater / inReview are Stripe&#39;s requirement keys as plain-words lines ({ keys, label }); errors carry Stripe&#39;s reason. Cached up to 60 s; fresh&#x3D;1 re-reads Stripe. Payouts are gated on payoutsEnabled only.
-     * @param fresh  (optional)
-     * @return ApiResponse&lt;GetPayoutIdentityResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPayoutIdentityResponse> getPayoutIdentityWithHttpInfo(String fresh) throws ApiException {
+    private ApiResponse<GetPayoutIdentityResponse> getPayoutIdentityWithHttpInfo(String fresh) throws ApiException {
         okhttp3.Call localVarCall = getPayoutIdentityValidateBeforeCall(fresh, null);
         Type localVarReturnType = new TypeToken<GetPayoutIdentityResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Stripe&#39;s verification of your payout account: status and what Stripe still needs, in plain words. (asynchronously)
-     * status is not_started, pending (Stripe is checking), action_required (dueNow lists what to add), verified (payouts on) or restricted (disabledReasonText says why). dueNow / dueLater / inReview are Stripe&#39;s requirement keys as plain-words lines ({ keys, label }); errors carry Stripe&#39;s reason. Cached up to 60 s; fresh&#x3D;1 re-reads Stripe. Payouts are gated on payoutsEnabled only.
-     * @param fresh  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPayoutIdentityAsync(String fresh, final ApiCallback<GetPayoutIdentityResponse> _callback) throws ApiException {
+    private okhttp3.Call getPayoutIdentityAsync(String fresh, final ApiCallback<GetPayoutIdentityResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPayoutIdentityValidateBeforeCall(fresh, _callback);
         Type localVarReturnType = new TypeToken<GetPayoutIdentityResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPayoutIdentityRequest {
+        private String fresh;
+
+        private APIgetPayoutIdentityRequest() {
+        }
+
+        /**
+         * Set fresh
+         * @param fresh  (optional)
+         * @return APIgetPayoutIdentityRequest
+         */
+        public APIgetPayoutIdentityRequest fresh(String fresh) {
+            this.fresh = fresh;
+            return this;
+        }
+
+        /**
+         * Build call for getPayoutIdentity
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPayoutIdentityCall(fresh, _callback);
+        }
+
+        /**
+         * Execute getPayoutIdentity request
+         * @return GetPayoutIdentityResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPayoutIdentityResponse execute() throws ApiException {
+            ApiResponse<GetPayoutIdentityResponse> localVarResp = getPayoutIdentityWithHttpInfo(fresh);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPayoutIdentity request with HTTP info returned
+         * @return ApiResponse&lt;GetPayoutIdentityResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPayoutIdentityResponse> executeWithHttpInfo() throws ApiException {
+            return getPayoutIdentityWithHttpInfo(fresh);
+        }
+
+        /**
+         * Execute getPayoutIdentity request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPayoutIdentityResponse> _callback) throws ApiException {
+            return getPayoutIdentityAsync(fresh, _callback);
+        }
+    }
+
     /**
-     * Build call for getPayoutWallet
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Stripe&#39;s verification of your payout account: status and what Stripe still needs, in plain words.
+     * status is not_started, pending (Stripe is checking), action_required (dueNow lists what to add), verified (payouts on) or restricted (disabledReasonText says why). dueNow / dueLater / inReview are Stripe&#39;s requirement keys as plain-words lines ({ keys, label }); errors carry Stripe&#39;s reason. Cached up to 60 s; fresh&#x3D;1 re-reads Stripe. Payouts are gated on payoutsEnabled only.
+     * @return APIgetPayoutIdentityRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1131,7 +1437,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPayoutWalletCall(final ApiCallback _callback) throws ApiException {
+    public APIgetPayoutIdentityRequest getPayoutIdentity() {
+        return new APIgetPayoutIdentityRequest();
+    }
+    private okhttp3.Call getPayoutWalletCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1186,81 +1495,114 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions.
-     * connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
-     * @return GetPayoutWalletResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetPayoutWalletResponse getPayoutWallet() throws ApiException {
-        ApiResponse<GetPayoutWalletResponse> localVarResp = getPayoutWalletWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions.
-     * connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
-     * @return ApiResponse&lt;GetPayoutWalletResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetPayoutWalletResponse> getPayoutWalletWithHttpInfo() throws ApiException {
+    private ApiResponse<GetPayoutWalletResponse> getPayoutWalletWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getPayoutWalletValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetPayoutWalletResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions. (asynchronously)
-     * connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getPayoutWalletAsync(final ApiCallback<GetPayoutWalletResponse> _callback) throws ApiException {
+    private okhttp3.Call getPayoutWalletAsync(final ApiCallback<GetPayoutWalletResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPayoutWalletValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetPayoutWalletResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetPayoutWalletRequest {
+
+        private APIgetPayoutWalletRequest() {
+        }
+
+        /**
+         * Build call for getPayoutWallet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPayoutWalletCall(_callback);
+        }
+
+        /**
+         * Execute getPayoutWallet request
+         * @return GetPayoutWalletResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetPayoutWalletResponse execute() throws ApiException {
+            ApiResponse<GetPayoutWalletResponse> localVarResp = getPayoutWalletWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPayoutWallet request with HTTP info returned
+         * @return ApiResponse&lt;GetPayoutWalletResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetPayoutWalletResponse> executeWithHttpInfo() throws ApiException {
+            return getPayoutWalletWithHttpInfo();
+        }
+
+        /**
+         * Execute getPayoutWallet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetPayoutWalletResponse> _callback) throws ApiException {
+            return getPayoutWalletAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listPayoutCompare
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions.
+     * connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
+     * @return APIgetPayoutWalletRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1273,7 +1615,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listPayoutCompareCall(final ApiCallback _callback) throws ApiException {
+    public APIgetPayoutWalletRequest getPayoutWallet() {
+        return new APIgetPayoutWalletRequest();
+    }
+    private okhttp3.Call listPayoutCompareCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1328,82 +1673,114 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Rank platforms by what they net at a given price. Defaults to connected ones.
-     * 
-     * @return ListPayoutCompareResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListPayoutCompareResponse listPayoutCompare() throws ApiException {
-        ApiResponse<ListPayoutCompareResponse> localVarResp = listPayoutCompareWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rank platforms by what they net at a given price. Defaults to connected ones.
-     * 
-     * @return ApiResponse&lt;ListPayoutCompareResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListPayoutCompareResponse> listPayoutCompareWithHttpInfo() throws ApiException {
+    private ApiResponse<ListPayoutCompareResponse> listPayoutCompareWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listPayoutCompareValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListPayoutCompareResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Rank platforms by what they net at a given price. Defaults to connected ones. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listPayoutCompareAsync(final ApiCallback<ListPayoutCompareResponse> _callback) throws ApiException {
+    private okhttp3.Call listPayoutCompareAsync(final ApiCallback<ListPayoutCompareResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listPayoutCompareValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListPayoutCompareResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistPayoutCompareRequest {
+
+        private APIlistPayoutCompareRequest() {
+        }
+
+        /**
+         * Build call for listPayoutCompare
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPayoutCompareCall(_callback);
+        }
+
+        /**
+         * Execute listPayoutCompare request
+         * @return ListPayoutCompareResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPayoutCompareResponse execute() throws ApiException {
+            ApiResponse<ListPayoutCompareResponse> localVarResp = listPayoutCompareWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPayoutCompare request with HTTP info returned
+         * @return ApiResponse&lt;ListPayoutCompareResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPayoutCompareResponse> executeWithHttpInfo() throws ApiException {
+            return listPayoutCompareWithHttpInfo();
+        }
+
+        /**
+         * Execute listPayoutCompare request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPayoutCompareResponse> _callback) throws ApiException {
+            return listPayoutCompareAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updatePayoutSchedule
-     * @param updatePayoutScheduleRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Rank platforms by what they net at a given price. Defaults to connected ones.
+     * 
+     * @return APIlistPayoutCompareRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1416,7 +1793,10 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePayoutScheduleCall(UpdatePayoutScheduleRequest updatePayoutScheduleRequest, final ApiCallback _callback) throws ApiException {
+    public APIlistPayoutCompareRequest listPayoutCompare() {
+        return new APIlistPayoutCompareRequest();
+    }
+    private okhttp3.Call updatePayoutScheduleCall(UpdatePayoutScheduleRequest updatePayoutScheduleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1476,60 +1856,117 @@ public class PayoutApi {
 
     }
 
-    /**
-     * Change the automatic payout schedule.
-     * 
-     * @param updatePayoutScheduleRequest  (required)
-     * @return UpdatePayoutScheduleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdatePayoutScheduleResponse updatePayoutSchedule(UpdatePayoutScheduleRequest updatePayoutScheduleRequest) throws ApiException {
-        ApiResponse<UpdatePayoutScheduleResponse> localVarResp = updatePayoutScheduleWithHttpInfo(updatePayoutScheduleRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change the automatic payout schedule.
-     * 
-     * @param updatePayoutScheduleRequest  (required)
-     * @return ApiResponse&lt;UpdatePayoutScheduleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdatePayoutScheduleResponse> updatePayoutScheduleWithHttpInfo(UpdatePayoutScheduleRequest updatePayoutScheduleRequest) throws ApiException {
+    private ApiResponse<UpdatePayoutScheduleResponse> updatePayoutScheduleWithHttpInfo(UpdatePayoutScheduleRequest updatePayoutScheduleRequest) throws ApiException {
         okhttp3.Call localVarCall = updatePayoutScheduleValidateBeforeCall(updatePayoutScheduleRequest, null);
         Type localVarReturnType = new TypeToken<UpdatePayoutScheduleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updatePayoutScheduleAsync(UpdatePayoutScheduleRequest updatePayoutScheduleRequest, final ApiCallback<UpdatePayoutScheduleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePayoutScheduleValidateBeforeCall(updatePayoutScheduleRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdatePayoutScheduleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdatePayoutScheduleRequest {
+        private final UpdatePayoutScheduleRequest updatePayoutScheduleRequest;
+
+        private APIupdatePayoutScheduleRequest(UpdatePayoutScheduleRequest updatePayoutScheduleRequest) {
+            this.updatePayoutScheduleRequest = updatePayoutScheduleRequest;
+        }
+
+        /**
+         * Build call for updatePayoutSchedule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePayoutScheduleCall(updatePayoutScheduleRequest, _callback);
+        }
+
+        /**
+         * Execute updatePayoutSchedule request
+         * @return UpdatePayoutScheduleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdatePayoutScheduleResponse execute() throws ApiException {
+            ApiResponse<UpdatePayoutScheduleResponse> localVarResp = updatePayoutScheduleWithHttpInfo(updatePayoutScheduleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePayoutSchedule request with HTTP info returned
+         * @return ApiResponse&lt;UpdatePayoutScheduleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdatePayoutScheduleResponse> executeWithHttpInfo() throws ApiException {
+            return updatePayoutScheduleWithHttpInfo(updatePayoutScheduleRequest);
+        }
+
+        /**
+         * Execute updatePayoutSchedule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdatePayoutScheduleResponse> _callback) throws ApiException {
+            return updatePayoutScheduleAsync(updatePayoutScheduleRequest, _callback);
+        }
+    }
+
     /**
-     * Change the automatic payout schedule. (asynchronously)
+     * Change the automatic payout schedule.
      * 
      * @param updatePayoutScheduleRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdatePayoutScheduleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1542,11 +1979,7 @@ public class PayoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePayoutScheduleAsync(UpdatePayoutScheduleRequest updatePayoutScheduleRequest, final ApiCallback<UpdatePayoutScheduleResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updatePayoutScheduleValidateBeforeCall(updatePayoutScheduleRequest, _callback);
-        Type localVarReturnType = new TypeToken<UpdatePayoutScheduleResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdatePayoutScheduleRequest updatePayoutSchedule(UpdatePayoutScheduleRequest updatePayoutScheduleRequest) {
+        return new APIupdatePayoutScheduleRequest(updatePayoutScheduleRequest);
     }
 }

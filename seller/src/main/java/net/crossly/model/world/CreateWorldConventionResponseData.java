@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateWorldConventionResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWorldConventionResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -105,13 +105,13 @@ public class CreateWorldConventionResponseData {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private StatusEnum status;
 
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  private String title;
-
   public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
   private String storefrontId;
+
+  public static final String SERIALIZED_NAME_TITLE = "title";
+  @SerializedName(SERIALIZED_NAME_TITLE)
+  private String title;
 
   public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
   @SerializedName(SERIALIZED_NAME_ENDS_AT)
@@ -354,29 +354,6 @@ public class CreateWorldConventionResponseData {
   }
 
 
-  public CreateWorldConventionResponseData title(String title) {
-    
-    this.title = title;
-    return this;
-  }
-
-   /**
-   * Get title
-   * @return title
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getTitle() {
-    return title;
-  }
-
-
-  public void setTitle(String title) {
-    this.title = title;
-  }
-
-
   public CreateWorldConventionResponseData storefrontId(String storefrontId) {
     
     this.storefrontId = storefrontId;
@@ -397,6 +374,29 @@ public class CreateWorldConventionResponseData {
 
   public void setStorefrontId(String storefrontId) {
     this.storefrontId = storefrontId;
+  }
+
+
+  public CreateWorldConventionResponseData title(String title) {
+    
+    this.title = title;
+    return this;
+  }
+
+   /**
+   * Get title
+   * @return title
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getTitle() {
+    return title;
+  }
+
+
+  public void setTitle(String title) {
+    this.title = title;
   }
 
 
@@ -828,8 +828,8 @@ public class CreateWorldConventionResponseData {
         Objects.equals(this.updatedAt, createWorldConventionResponseData.updatedAt) &&
         Objects.equals(this.description, createWorldConventionResponseData.description) &&
         Objects.equals(this.status, createWorldConventionResponseData.status) &&
-        Objects.equals(this.title, createWorldConventionResponseData.title) &&
         Objects.equals(this.storefrontId, createWorldConventionResponseData.storefrontId) &&
+        Objects.equals(this.title, createWorldConventionResponseData.title) &&
         Objects.equals(this.endsAt, createWorldConventionResponseData.endsAt) &&
         Objects.equals(this.startsAt, createWorldConventionResponseData.startsAt) &&
         Objects.equals(this.timezone, createWorldConventionResponseData.timezone) &&
@@ -856,7 +856,7 @@ public class CreateWorldConventionResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, description, status, title, storefrontId, endsAt, startsAt, timezone, categorySlug, theme, sellerEventId, sceneId, hostUserId, entryModel, entryFeeCents, revenueShareBps, tableCount, venueBookingId, opensHour, closesHour, floorPlanVersion, bookingMode, walkIns);
+    return Objects.hash(id, createdAt, updatedAt, description, status, storefrontId, title, endsAt, startsAt, timezone, categorySlug, theme, sellerEventId, sceneId, hostUserId, entryModel, entryFeeCents, revenueShareBps, tableCount, venueBookingId, opensHour, closesHour, floorPlanVersion, bookingMode, walkIns);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -875,8 +875,8 @@ public class CreateWorldConventionResponseData {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
     sb.append("    startsAt: ").append(toIndentedString(startsAt)).append("\n");
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,15 +29,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.crossly.model.bulk.CreateBulkBatchItemResponseGrading;
-import net.crossly.model.magic.CreateMagicScanSynthesizeResponsePayloadCategory;
-import net.crossly.model.magic.CreateMagicScanSynthesizeResponsePayloadDimensions;
 import net.crossly.model.magic.CreateMagicScanSynthesizeResponsePayloadSectionApplicability;
+import net.crossly.model.me.CreateMeTemplateRequestCategoryPath;
+import net.crossly.model.me.CreateMeTemplateRequestDimensions;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * CreateMagicScanSynthesizeResponsePayload
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateMagicScanSynthesizeResponsePayload {
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
@@ -60,9 +60,9 @@ public class CreateMagicScanSynthesizeResponsePayload {
     
     GOOD("good"),
     
-    FAIR("fair"),
-    
     LIKE_NEW("like_new"),
+    
+    FAIR("fair"),
     
     POOR("poor"),
     
@@ -136,7 +136,7 @@ public class CreateMagicScanSynthesizeResponsePayload {
 
   public static final String SERIALIZED_NAME_DIMENSIONS = "dimensions";
   @SerializedName(SERIALIZED_NAME_DIMENSIONS)
-  private CreateMagicScanSynthesizeResponsePayloadDimensions dimensions;
+  private CreateMeTemplateRequestDimensions dimensions;
 
   public static final String SERIALIZED_NAME_PRICE_CENTS = "priceCents";
   @SerializedName(SERIALIZED_NAME_PRICE_CENTS)
@@ -180,7 +180,7 @@ public class CreateMagicScanSynthesizeResponsePayload {
 
   public static final String SERIALIZED_NAME_CHOSEN_DIMENSIONS = "chosenDimensions";
   @SerializedName(SERIALIZED_NAME_CHOSEN_DIMENSIONS)
-  private CreateMagicScanSynthesizeResponsePayloadDimensions chosenDimensions;
+  private CreateMeTemplateRequestDimensions chosenDimensions;
 
   public static final String SERIALIZED_NAME_IMAGE_URLS = "imageUrls";
   @SerializedName(SERIALIZED_NAME_IMAGE_URLS)
@@ -188,7 +188,7 @@ public class CreateMagicScanSynthesizeResponsePayload {
 
   public static final String SERIALIZED_NAME_CATEGORY = "category";
   @SerializedName(SERIALIZED_NAME_CATEGORY)
-  private CreateMagicScanSynthesizeResponsePayloadCategory category;
+  private CreateMeTemplateRequestCategoryPath category;
 
   public static final String SERIALIZED_NAME_DEPARTMENT = "department";
   @SerializedName(SERIALIZED_NAME_DEPARTMENT)
@@ -581,7 +581,7 @@ public class CreateMagicScanSynthesizeResponsePayload {
   }
 
 
-  public CreateMagicScanSynthesizeResponsePayload dimensions(CreateMagicScanSynthesizeResponsePayloadDimensions dimensions) {
+  public CreateMagicScanSynthesizeResponsePayload dimensions(CreateMeTemplateRequestDimensions dimensions) {
     
     this.dimensions = dimensions;
     return this;
@@ -594,12 +594,12 @@ public class CreateMagicScanSynthesizeResponsePayload {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public CreateMagicScanSynthesizeResponsePayloadDimensions getDimensions() {
+  public CreateMeTemplateRequestDimensions getDimensions() {
     return dimensions;
   }
 
 
-  public void setDimensions(CreateMagicScanSynthesizeResponsePayloadDimensions dimensions) {
+  public void setDimensions(CreateMeTemplateRequestDimensions dimensions) {
     this.dimensions = dimensions;
   }
 
@@ -834,7 +834,7 @@ public class CreateMagicScanSynthesizeResponsePayload {
   }
 
 
-  public CreateMagicScanSynthesizeResponsePayload chosenDimensions(CreateMagicScanSynthesizeResponsePayloadDimensions chosenDimensions) {
+  public CreateMagicScanSynthesizeResponsePayload chosenDimensions(CreateMeTemplateRequestDimensions chosenDimensions) {
     
     this.chosenDimensions = chosenDimensions;
     return this;
@@ -847,12 +847,12 @@ public class CreateMagicScanSynthesizeResponsePayload {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public CreateMagicScanSynthesizeResponsePayloadDimensions getChosenDimensions() {
+  public CreateMeTemplateRequestDimensions getChosenDimensions() {
     return chosenDimensions;
   }
 
 
-  public void setChosenDimensions(CreateMagicScanSynthesizeResponsePayloadDimensions chosenDimensions) {
+  public void setChosenDimensions(CreateMeTemplateRequestDimensions chosenDimensions) {
     this.chosenDimensions = chosenDimensions;
   }
 
@@ -888,7 +888,7 @@ public class CreateMagicScanSynthesizeResponsePayload {
   }
 
 
-  public CreateMagicScanSynthesizeResponsePayload category(CreateMagicScanSynthesizeResponsePayloadCategory category) {
+  public CreateMagicScanSynthesizeResponsePayload category(CreateMeTemplateRequestCategoryPath category) {
     
     this.category = category;
     return this;
@@ -901,12 +901,12 @@ public class CreateMagicScanSynthesizeResponsePayload {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public CreateMagicScanSynthesizeResponsePayloadCategory getCategory() {
+  public CreateMeTemplateRequestCategoryPath getCategory() {
     return category;
   }
 
 
-  public void setCategory(CreateMagicScanSynthesizeResponsePayloadCategory category) {
+  public void setCategory(CreateMeTemplateRequestCategoryPath category) {
     this.category = category;
   }
 

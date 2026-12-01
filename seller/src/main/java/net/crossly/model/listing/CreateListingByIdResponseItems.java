@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,7 +34,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateListingByIdResponseItems
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateListingByIdResponseItems {
   public static final String SERIALIZED_NAME_EFFECTIVE_TITLE = "effectiveTitle";
   @SerializedName(SERIALIZED_NAME_EFFECTIVE_TITLE)
@@ -361,6 +361,10 @@ public class CreateListingByIdResponseItems {
   @SerializedName(SERIALIZED_NAME_DUPLICATE_OF_LISTING_ID)
   private String duplicateOfListingId;
 
+  public static final String SERIALIZED_NAME_DUPLICATED_FROM_ID = "duplicatedFromId";
+  @SerializedName(SERIALIZED_NAME_DUPLICATED_FROM_ID)
+  private String duplicatedFromId;
+
   public static final String SERIALIZED_NAME_CLIENT_DRAFT_ID = "clientDraftId";
   @SerializedName(SERIALIZED_NAME_CLIENT_DRAFT_ID)
   private String clientDraftId;
@@ -376,6 +380,26 @@ public class CreateListingByIdResponseItems {
   public static final String SERIALIZED_NAME_QUOTA_BUCKET = "quotaBucket";
   @SerializedName(SERIALIZED_NAME_QUOTA_BUCKET)
   private String quotaBucket;
+
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
+  public static final String SERIALIZED_NAME_ASSIGNEE_MEMBER_ID = "assigneeMemberId";
+  @SerializedName(SERIALIZED_NAME_ASSIGNEE_MEMBER_ID)
+  private String assigneeMemberId;
+
+  public static final String SERIALIZED_NAME_FIRST_LISTED_AT = "firstListedAt";
+  @SerializedName(SERIALIZED_NAME_FIRST_LISTED_AT)
+  private OffsetDateTime firstListedAt;
+
+  public static final String SERIALIZED_NAME_LAST_PRICE_CHANGE_AT = "lastPriceChangeAt";
+  @SerializedName(SERIALIZED_NAME_LAST_PRICE_CHANGE_AT)
+  private OffsetDateTime lastPriceChangeAt;
+
+  public static final String SERIALIZED_NAME_QUALITY_SCORE = "qualityScore";
+  @SerializedName(SERIALIZED_NAME_QUALITY_SCORE)
+  private BigDecimal qualityScore;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -2061,6 +2085,29 @@ public class CreateListingByIdResponseItems {
   }
 
 
+  public CreateListingByIdResponseItems duplicatedFromId(String duplicatedFromId) {
+    
+    this.duplicatedFromId = duplicatedFromId;
+    return this;
+  }
+
+   /**
+   * The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK&#39;d: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.
+   * @return duplicatedFromId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.")
+
+  public String getDuplicatedFromId() {
+    return duplicatedFromId;
+  }
+
+
+  public void setDuplicatedFromId(String duplicatedFromId) {
+    this.duplicatedFromId = duplicatedFromId;
+  }
+
+
   public CreateListingByIdResponseItems clientDraftId(String clientDraftId) {
     
     this.clientDraftId = clientDraftId;
@@ -2150,6 +2197,121 @@ public class CreateListingByIdResponseItems {
 
   public void setQuotaBucket(String quotaBucket) {
     this.quotaBucket = quotaBucket;
+  }
+
+
+  public CreateListingByIdResponseItems storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection&#39;s home store or the default store. NULL &#x3D; not stamped yet, which belongs to the owner&#39;s DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
+  public CreateListingByIdResponseItems assigneeMemberId(String assigneeMemberId) {
+    
+    this.assigneeMemberId = assigneeMemberId;
+    return this;
+  }
+
+   /**
+   * The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL &#x3D; unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+   * @return assigneeMemberId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.")
+
+  public String getAssigneeMemberId() {
+    return assigneeMemberId;
+  }
+
+
+  public void setAssigneeMemberId(String assigneeMemberId) {
+    this.assigneeMemberId = assigneeMemberId;
+  }
+
+
+  public CreateListingByIdResponseItems firstListedAt(OffsetDateTime firstListedAt) {
+    
+    this.firstListedAt = firstListedAt;
+    return this;
+  }
+
+   /**
+   * When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it &#39;active&#39;, never cleared (a relist keeps the age). NULL &#x3D; never listed. Days listed (GET /listings sortBy&#x3D;days_listed, listedDaysMin/Max, the stale badge) counts from here.
+   * @return firstListedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.")
+
+  public OffsetDateTime getFirstListedAt() {
+    return firstListedAt;
+  }
+
+
+  public void setFirstListedAt(OffsetDateTime firstListedAt) {
+    this.firstListedAt = firstListedAt;
+  }
+
+
+  public CreateListingByIdResponseItems lastPriceChangeAt(OffsetDateTime lastPriceChangeAt) {
+    
+    this.lastPriceChangeAt = lastPriceChangeAt;
+    return this;
+  }
+
+   /**
+   * When &#x60;price&#x60; last changed (1696, same trigger). NULL &#x3D; never changed: readers fall back to firstListedAt.
+   * @return lastPriceChangeAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt.")
+
+  public OffsetDateTime getLastPriceChangeAt() {
+    return lastPriceChangeAt;
+  }
+
+
+  public void setLastPriceChangeAt(OffsetDateTime lastPriceChangeAt) {
+    this.lastPriceChangeAt = lastPriceChangeAt;
+  }
+
+
+  public CreateListingByIdResponseItems qualityScore(BigDecimal qualityScore) {
+    
+    this.qualityScore = qualityScore;
+    return this;
+  }
+
+   /**
+   * scoreListing() stored (1696) so the health sort is an ORDER BY. NULL &#x3D; not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.
+   * @return qualityScore
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.")
+
+  public BigDecimal getQualityScore() {
+    return qualityScore;
+  }
+
+
+  public void setQualityScore(BigDecimal qualityScore) {
+    this.qualityScore = qualityScore;
   }
 
 
@@ -2277,10 +2439,16 @@ public class CreateListingByIdResponseItems {
         Objects.equals(this.ebayAttributesEnrichedAt, createListingByIdResponseItems.ebayAttributesEnrichedAt) &&
         Objects.equals(this.source, createListingByIdResponseItems.source) &&
         Objects.equals(this.duplicateOfListingId, createListingByIdResponseItems.duplicateOfListingId) &&
+        Objects.equals(this.duplicatedFromId, createListingByIdResponseItems.duplicatedFromId) &&
         Objects.equals(this.clientDraftId, createListingByIdResponseItems.clientDraftId) &&
         Objects.equals(this.attributedOauthAppId, createListingByIdResponseItems.attributedOauthAppId) &&
         Objects.equals(this.attributedGrantId, createListingByIdResponseItems.attributedGrantId) &&
         Objects.equals(this.quotaBucket, createListingByIdResponseItems.quotaBucket) &&
+        Objects.equals(this.storefrontId, createListingByIdResponseItems.storefrontId) &&
+        Objects.equals(this.assigneeMemberId, createListingByIdResponseItems.assigneeMemberId) &&
+        Objects.equals(this.firstListedAt, createListingByIdResponseItems.firstListedAt) &&
+        Objects.equals(this.lastPriceChangeAt, createListingByIdResponseItems.lastPriceChangeAt) &&
+        Objects.equals(this.qualityScore, createListingByIdResponseItems.qualityScore) &&
         Objects.equals(this.createdAt, createListingByIdResponseItems.createdAt) &&
         Objects.equals(this.updatedAt, createListingByIdResponseItems.updatedAt);
   }
@@ -2291,7 +2459,7 @@ public class CreateListingByIdResponseItems {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectiveTitle, effectivePrice, effectiveDescription, effectiveImages, effectiveBrand, effectiveCondition, effectiveSize, effectiveSku, effectiveColor, effectiveTags, platformListings, inventoryItemId, id, userId, name, title, description, descriptionHtml, price, currency, images, videoUrl, aiMediaUrls, aiMediaDeclared, aiMediaDetectedUrls, status, condition, gradeKey, grading, brand, size, material, style, pattern, department, gender, itemType, sizeSystem, color, tags, sku, isDigital, quantity, quantityAvailable, weightLb, weightOz, dimensionLIn, dimensionWIn, dimensionHIn, publishAt, scheduledPlatforms, parentListingId, groupKind, isBundle, automationAssignedRuleIds, automationBlockedRuleIds, automationAssignedChainIds, automationBlockedChainIds, workflowBlockedIds, workflowAssignedIds, hsCode, countryOfOrigin, priceFloorCents, floorIsNet, delistedAt, soldAt, ebayAttributesEnrichedAt, source, duplicateOfListingId, clientDraftId, attributedOauthAppId, attributedGrantId, quotaBucket, createdAt, updatedAt);
+    return Objects.hash(effectiveTitle, effectivePrice, effectiveDescription, effectiveImages, effectiveBrand, effectiveCondition, effectiveSize, effectiveSku, effectiveColor, effectiveTags, platformListings, inventoryItemId, id, userId, name, title, description, descriptionHtml, price, currency, images, videoUrl, aiMediaUrls, aiMediaDeclared, aiMediaDetectedUrls, status, condition, gradeKey, grading, brand, size, material, style, pattern, department, gender, itemType, sizeSystem, color, tags, sku, isDigital, quantity, quantityAvailable, weightLb, weightOz, dimensionLIn, dimensionWIn, dimensionHIn, publishAt, scheduledPlatforms, parentListingId, groupKind, isBundle, automationAssignedRuleIds, automationBlockedRuleIds, automationAssignedChainIds, automationBlockedChainIds, workflowBlockedIds, workflowAssignedIds, hsCode, countryOfOrigin, priceFloorCents, floorIsNet, delistedAt, soldAt, ebayAttributesEnrichedAt, source, duplicateOfListingId, duplicatedFromId, clientDraftId, attributedOauthAppId, attributedGrantId, quotaBucket, storefrontId, assigneeMemberId, firstListedAt, lastPriceChangeAt, qualityScore, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2374,10 +2542,16 @@ public class CreateListingByIdResponseItems {
     sb.append("    ebayAttributesEnrichedAt: ").append(toIndentedString(ebayAttributesEnrichedAt)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    duplicateOfListingId: ").append(toIndentedString(duplicateOfListingId)).append("\n");
+    sb.append("    duplicatedFromId: ").append(toIndentedString(duplicatedFromId)).append("\n");
     sb.append("    clientDraftId: ").append(toIndentedString(clientDraftId)).append("\n");
     sb.append("    attributedOauthAppId: ").append(toIndentedString(attributedOauthAppId)).append("\n");
     sb.append("    attributedGrantId: ").append(toIndentedString(attributedGrantId)).append("\n");
     sb.append("    quotaBucket: ").append(toIndentedString(quotaBucket)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
+    sb.append("    assigneeMemberId: ").append(toIndentedString(assigneeMemberId)).append("\n");
+    sb.append("    firstListedAt: ").append(toIndentedString(firstListedAt)).append("\n");
+    sb.append("    lastPriceChangeAt: ").append(toIndentedString(lastPriceChangeAt)).append("\n");
+    sb.append("    qualityScore: ").append(toIndentedString(qualityScore)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("}");

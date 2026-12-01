@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,24 +25,24 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.automatic.ListAutomaticDiscountsItemAppliesTo;
+import net.crossly.model.discount.CreateDiscountCodeRequestRulesFixedPriceSet;
+import net.crossly.model.discount.CreateDiscountCodeRequestRulesSpendTiers;
 import net.crossly.model.automatic.ListAutomaticDiscountsItemExclusions;
 import net.crossly.model.automatic.ListAutomaticDiscountsItemStacking;
 import net.crossly.model.discount.ListDiscountCodesItemRulesBxgy;
 import net.crossly.model.discount.ListDiscountCodesItemRulesChannelsItem;
 import net.crossly.model.discount.ListDiscountCodesItemRulesDisplay;
-import net.crossly.model.discount.ListDiscountCodesItemRulesFixedPriceSet;
 import net.crossly.model.discount.ListDiscountCodesItemRulesLimits;
 import net.crossly.model.discount.ListDiscountCodesItemRulesRequirements;
 import net.crossly.model.discount.ListDiscountCodesItemRulesSchedule;
-import net.crossly.model.discount.ListDiscountCodesItemRulesSpendTiers;
 import net.crossly.model.discount.ListDiscountCodesItemRulesValue;
+import net.crossly.model.promo.ListPromoRulesItemConditionsEligible;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListDiscountCodesItemRules
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListDiscountCodesItemRules {
   public static final String SERIALIZED_NAME_VALUE = "value";
   @SerializedName(SERIALIZED_NAME_VALUE)
@@ -54,11 +54,11 @@ public class ListDiscountCodesItemRules {
 
   public static final String SERIALIZED_NAME_SPEND_TIERS = "spendTiers";
   @SerializedName(SERIALIZED_NAME_SPEND_TIERS)
-  private List<ListDiscountCodesItemRulesSpendTiers> spendTiers = new ArrayList<ListDiscountCodesItemRulesSpendTiers>();
+  private List<CreateDiscountCodeRequestRulesSpendTiers> spendTiers = new ArrayList<CreateDiscountCodeRequestRulesSpendTiers>();
 
   public static final String SERIALIZED_NAME_FIXED_PRICE_SET = "fixedPriceSet";
   @SerializedName(SERIALIZED_NAME_FIXED_PRICE_SET)
-  private ListDiscountCodesItemRulesFixedPriceSet fixedPriceSet;
+  private CreateDiscountCodeRequestRulesFixedPriceSet fixedPriceSet;
 
   public static final String SERIALIZED_NAME_REQUIREMENTS = "requirements";
   @SerializedName(SERIALIZED_NAME_REQUIREMENTS)
@@ -66,7 +66,7 @@ public class ListDiscountCodesItemRules {
 
   public static final String SERIALIZED_NAME_APPLIES_TO = "appliesTo";
   @SerializedName(SERIALIZED_NAME_APPLIES_TO)
-  private ListAutomaticDiscountsItemAppliesTo appliesTo;
+  private ListPromoRulesItemConditionsEligible appliesTo;
 
   public static final String SERIALIZED_NAME_EXCLUSIONS = "exclusions";
   @SerializedName(SERIALIZED_NAME_EXCLUSIONS)
@@ -194,13 +194,13 @@ public class ListDiscountCodesItemRules {
   }
 
 
-  public ListDiscountCodesItemRules spendTiers(List<ListDiscountCodesItemRulesSpendTiers> spendTiers) {
+  public ListDiscountCodesItemRules spendTiers(List<CreateDiscountCodeRequestRulesSpendTiers> spendTiers) {
     
     this.spendTiers = spendTiers;
     return this;
   }
 
-  public ListDiscountCodesItemRules addSpendTiersItem(ListDiscountCodesItemRulesSpendTiers spendTiersItem) {
+  public ListDiscountCodesItemRules addSpendTiersItem(CreateDiscountCodeRequestRulesSpendTiers spendTiersItem) {
     this.spendTiers.add(spendTiersItem);
     return this;
   }
@@ -212,17 +212,17 @@ public class ListDiscountCodesItemRules {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<ListDiscountCodesItemRulesSpendTiers> getSpendTiers() {
+  public List<CreateDiscountCodeRequestRulesSpendTiers> getSpendTiers() {
     return spendTiers;
   }
 
 
-  public void setSpendTiers(List<ListDiscountCodesItemRulesSpendTiers> spendTiers) {
+  public void setSpendTiers(List<CreateDiscountCodeRequestRulesSpendTiers> spendTiers) {
     this.spendTiers = spendTiers;
   }
 
 
-  public ListDiscountCodesItemRules fixedPriceSet(ListDiscountCodesItemRulesFixedPriceSet fixedPriceSet) {
+  public ListDiscountCodesItemRules fixedPriceSet(CreateDiscountCodeRequestRulesFixedPriceSet fixedPriceSet) {
     
     this.fixedPriceSet = fixedPriceSet;
     return this;
@@ -235,12 +235,12 @@ public class ListDiscountCodesItemRules {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public ListDiscountCodesItemRulesFixedPriceSet getFixedPriceSet() {
+  public CreateDiscountCodeRequestRulesFixedPriceSet getFixedPriceSet() {
     return fixedPriceSet;
   }
 
 
-  public void setFixedPriceSet(ListDiscountCodesItemRulesFixedPriceSet fixedPriceSet) {
+  public void setFixedPriceSet(CreateDiscountCodeRequestRulesFixedPriceSet fixedPriceSet) {
     this.fixedPriceSet = fixedPriceSet;
   }
 
@@ -268,7 +268,7 @@ public class ListDiscountCodesItemRules {
   }
 
 
-  public ListDiscountCodesItemRules appliesTo(ListAutomaticDiscountsItemAppliesTo appliesTo) {
+  public ListDiscountCodesItemRules appliesTo(ListPromoRulesItemConditionsEligible appliesTo) {
     
     this.appliesTo = appliesTo;
     return this;
@@ -281,12 +281,12 @@ public class ListDiscountCodesItemRules {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public ListAutomaticDiscountsItemAppliesTo getAppliesTo() {
+  public ListPromoRulesItemConditionsEligible getAppliesTo() {
     return appliesTo;
   }
 
 
-  public void setAppliesTo(ListAutomaticDiscountsItemAppliesTo appliesTo) {
+  public void setAppliesTo(ListPromoRulesItemConditionsEligible appliesTo) {
     this.appliesTo = appliesTo;
   }
 

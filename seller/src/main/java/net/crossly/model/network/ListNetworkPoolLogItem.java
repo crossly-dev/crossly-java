@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListNetworkPoolLogItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListNetworkPoolLogItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -43,13 +43,13 @@ public class ListNetworkPoolLogItem {
   @SerializedName(SERIALIZED_NAME_ACTION_TYPE)
   private String actionType;
 
-  public static final String SERIALIZED_NAME_TARGET_USER_ID = "targetUserId";
-  @SerializedName(SERIALIZED_NAME_TARGET_USER_ID)
-  private String targetUserId;
-
   public static final String SERIALIZED_NAME_RULE_ID = "ruleId";
   @SerializedName(SERIALIZED_NAME_RULE_ID)
   private String ruleId;
+
+  public static final String SERIALIZED_NAME_TARGET_USER_ID = "targetUserId";
+  @SerializedName(SERIALIZED_NAME_TARGET_USER_ID)
+  private String targetUserId;
 
   public static final String SERIALIZED_NAME_ENGAGER_USER_ID = "engagerUserId";
   @SerializedName(SERIALIZED_NAME_ENGAGER_USER_ID)
@@ -139,29 +139,6 @@ public class ListNetworkPoolLogItem {
   }
 
 
-  public ListNetworkPoolLogItem targetUserId(String targetUserId) {
-    
-    this.targetUserId = targetUserId;
-    return this;
-  }
-
-   /**
-   * Get targetUserId
-   * @return targetUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getTargetUserId() {
-    return targetUserId;
-  }
-
-
-  public void setTargetUserId(String targetUserId) {
-    this.targetUserId = targetUserId;
-  }
-
-
   public ListNetworkPoolLogItem ruleId(String ruleId) {
     
     this.ruleId = ruleId;
@@ -182,6 +159,29 @@ public class ListNetworkPoolLogItem {
 
   public void setRuleId(String ruleId) {
     this.ruleId = ruleId;
+  }
+
+
+  public ListNetworkPoolLogItem targetUserId(String targetUserId) {
+    
+    this.targetUserId = targetUserId;
+    return this;
+  }
+
+   /**
+   * Get targetUserId
+   * @return targetUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getTargetUserId() {
+    return targetUserId;
+  }
+
+
+  public void setTargetUserId(String targetUserId) {
+    this.targetUserId = targetUserId;
   }
 
 
@@ -289,8 +289,8 @@ public class ListNetworkPoolLogItem {
     return Objects.equals(this.id, listNetworkPoolLogItem.id) &&
         Objects.equals(this.platform, listNetworkPoolLogItem.platform) &&
         Objects.equals(this.actionType, listNetworkPoolLogItem.actionType) &&
-        Objects.equals(this.targetUserId, listNetworkPoolLogItem.targetUserId) &&
         Objects.equals(this.ruleId, listNetworkPoolLogItem.ruleId) &&
+        Objects.equals(this.targetUserId, listNetworkPoolLogItem.targetUserId) &&
         Objects.equals(this.engagerUserId, listNetworkPoolLogItem.engagerUserId) &&
         Objects.equals(this.targetListingId, listNetworkPoolLogItem.targetListingId) &&
         Objects.equals(this.targetPlatformListingId, listNetworkPoolLogItem.targetPlatformListingId) &&
@@ -303,7 +303,7 @@ public class ListNetworkPoolLogItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, platform, actionType, targetUserId, ruleId, engagerUserId, targetListingId, targetPlatformListingId, performedAt);
+    return Objects.hash(id, platform, actionType, ruleId, targetUserId, engagerUserId, targetListingId, targetPlatformListingId, performedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -320,8 +320,8 @@ public class ListNetworkPoolLogItem {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    actionType: ").append(toIndentedString(actionType)).append("\n");
-    sb.append("    targetUserId: ").append(toIndentedString(targetUserId)).append("\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
+    sb.append("    targetUserId: ").append(toIndentedString(targetUserId)).append("\n");
     sb.append("    engagerUserId: ").append(toIndentedString(engagerUserId)).append("\n");
     sb.append("    targetListingId: ").append(toIndentedString(targetListingId)).append("\n");
     sb.append("    targetPlatformListingId: ").append(toIndentedString(targetPlatformListingId)).append("\n");

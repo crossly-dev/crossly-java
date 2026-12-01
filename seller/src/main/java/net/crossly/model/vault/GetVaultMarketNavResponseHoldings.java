@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,16 +25,16 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.math.BigDecimal;
 import net.crossly.model.vault.GetVaultMarketNavResponseHoldingsAdministratorMark;
-import net.crossly.model.vault.GetVaultMarketNavResponseHoldingsAsc820;
 import net.crossly.model.vault.GetVaultMarketNavResponseHoldingsBid;
 import net.crossly.model.vault.GetVaultMarketNavResponseHoldingsLiquidation;
 import net.crossly.model.vault.GetVaultMarketNavResponseHoldingsMark;
+import net.crossly.model.common.ReasonRequest;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetVaultMarketNavResponseHoldings
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetVaultMarketNavResponseHoldings {
   public static final String SERIALIZED_NAME_BOOK_KEY = "bookKey";
   @SerializedName(SERIALIZED_NAME_BOOK_KEY)
@@ -78,7 +78,7 @@ public class GetVaultMarketNavResponseHoldings {
 
   public static final String SERIALIZED_NAME_ASC820 = "asc820";
   @SerializedName(SERIALIZED_NAME_ASC820)
-  private GetVaultMarketNavResponseHoldingsAsc820 asc820;
+  private ReasonRequest asc820;
 
   public static final String SERIALIZED_NAME_MARK_VALUE_CENTS = "markValueCents";
   @SerializedName(SERIALIZED_NAME_MARK_VALUE_CENTS)
@@ -329,7 +329,7 @@ public class GetVaultMarketNavResponseHoldings {
   }
 
 
-  public GetVaultMarketNavResponseHoldings asc820(GetVaultMarketNavResponseHoldingsAsc820 asc820) {
+  public GetVaultMarketNavResponseHoldings asc820(ReasonRequest asc820) {
     
     this.asc820 = asc820;
     return this;
@@ -342,12 +342,12 @@ public class GetVaultMarketNavResponseHoldings {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketNavResponseHoldingsAsc820 getAsc820() {
+  public ReasonRequest getAsc820() {
     return asc820;
   }
 
 
-  public void setAsc820(GetVaultMarketNavResponseHoldingsAsc820 asc820) {
+  public void setAsc820(ReasonRequest asc820) {
     this.asc820 = asc820;
   }
 

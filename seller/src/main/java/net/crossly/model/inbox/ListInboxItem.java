@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListInboxItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListInboxItem {
   public static final String SERIALIZED_NAME_CAN_SEND_OFFER = "canSendOffer";
   @SerializedName(SERIALIZED_NAME_CAN_SEND_OFFER)
@@ -86,6 +86,10 @@ public class ListInboxItem {
   @SerializedName(SERIALIZED_NAME_BUYER_USERNAME)
   private String buyerUsername;
 
+  public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
+  @SerializedName(SERIALIZED_NAME_ORDER_ID)
+  private String orderId;
+
   public static final String SERIALIZED_NAME_PLATFORM_CONVERSATION_ID = "platformConversationId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_CONVERSATION_ID)
   private String platformConversationId;
@@ -137,6 +141,18 @@ public class ListInboxItem {
   public static final String SERIALIZED_NAME_IS_STARRED = "isStarred";
   @SerializedName(SERIALIZED_NAME_IS_STARRED)
   private Boolean isStarred;
+
+  public static final String SERIALIZED_NAME_ASSIGNEE_USER_ID = "assigneeUserId";
+  @SerializedName(SERIALIZED_NAME_ASSIGNEE_USER_ID)
+  private String assigneeUserId;
+
+  public static final String SERIALIZED_NAME_SNOOZED_UNTIL = "snoozedUntil";
+  @SerializedName(SERIALIZED_NAME_SNOOZED_UNTIL)
+  private OffsetDateTime snoozedUntil;
+
+  public static final String SERIALIZED_NAME_FIRST_UNANSWERED_AT = "firstUnansweredAt";
+  @SerializedName(SERIALIZED_NAME_FIRST_UNANSWERED_AT)
+  private OffsetDateTime firstUnansweredAt;
 
   public ListInboxItem() { 
   }
@@ -445,6 +461,29 @@ public class ListInboxItem {
   }
 
 
+  public ListInboxItem orderId(String orderId) {
+    
+    this.orderId = orderId;
+    return this;
+  }
+
+   /**
+   * Get orderId
+   * @return orderId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getOrderId() {
+    return orderId;
+  }
+
+
+  public void setOrderId(String orderId) {
+    this.orderId = orderId;
+  }
+
+
   public ListInboxItem platformConversationId(String platformConversationId) {
     
     this.platformConversationId = platformConversationId;
@@ -744,6 +783,75 @@ public class ListInboxItem {
   }
 
 
+  public ListInboxItem assigneeUserId(String assigneeUserId) {
+    
+    this.assigneeUserId = assigneeUserId;
+    return this;
+  }
+
+   /**
+   * Get assigneeUserId
+   * @return assigneeUserId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getAssigneeUserId() {
+    return assigneeUserId;
+  }
+
+
+  public void setAssigneeUserId(String assigneeUserId) {
+    this.assigneeUserId = assigneeUserId;
+  }
+
+
+  public ListInboxItem snoozedUntil(OffsetDateTime snoozedUntil) {
+    
+    this.snoozedUntil = snoozedUntil;
+    return this;
+  }
+
+   /**
+   * Get snoozedUntil
+   * @return snoozedUntil
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getSnoozedUntil() {
+    return snoozedUntil;
+  }
+
+
+  public void setSnoozedUntil(OffsetDateTime snoozedUntil) {
+    this.snoozedUntil = snoozedUntil;
+  }
+
+
+  public ListInboxItem firstUnansweredAt(OffsetDateTime firstUnansweredAt) {
+    
+    this.firstUnansweredAt = firstUnansweredAt;
+    return this;
+  }
+
+   /**
+   * Get firstUnansweredAt
+   * @return firstUnansweredAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getFirstUnansweredAt() {
+    return firstUnansweredAt;
+  }
+
+
+  public void setFirstUnansweredAt(OffsetDateTime firstUnansweredAt) {
+    this.firstUnansweredAt = firstUnansweredAt;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -766,6 +874,7 @@ public class ListInboxItem {
         Objects.equals(this.listingId, listInboxItem.listingId) &&
         Objects.equals(this.platformListingId, listInboxItem.platformListingId) &&
         Objects.equals(this.buyerUsername, listInboxItem.buyerUsername) &&
+        Objects.equals(this.orderId, listInboxItem.orderId) &&
         Objects.equals(this.platformConversationId, listInboxItem.platformConversationId) &&
         Objects.equals(this.buyerPlatformId, listInboxItem.buyerPlatformId) &&
         Objects.equals(this.buyerAvatarUrl, listInboxItem.buyerAvatarUrl) &&
@@ -778,7 +887,10 @@ public class ListInboxItem {
         Objects.equals(this.platformConversationUrl, listInboxItem.platformConversationUrl) &&
         Objects.equals(this.lastMessageAt, listInboxItem.lastMessageAt) &&
         Objects.equals(this.supersededAt, listInboxItem.supersededAt) &&
-        Objects.equals(this.isStarred, listInboxItem.isStarred);
+        Objects.equals(this.isStarred, listInboxItem.isStarred) &&
+        Objects.equals(this.assigneeUserId, listInboxItem.assigneeUserId) &&
+        Objects.equals(this.snoozedUntil, listInboxItem.snoozedUntil) &&
+        Objects.equals(this.firstUnansweredAt, listInboxItem.firstUnansweredAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -787,7 +899,7 @@ public class ListInboxItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(canSendOffer, id, createdAt, userId, platform, accountSlot, status, source, labels, inventoryItemId, listingId, platformListingId, buyerUsername, platformConversationId, buyerPlatformId, buyerAvatarUrl, subject, isRead, isHidden, hasOffer, offerAmount, offerStatus, platformConversationUrl, lastMessageAt, supersededAt, isStarred);
+    return Objects.hash(canSendOffer, id, createdAt, userId, platform, accountSlot, status, source, labels, inventoryItemId, listingId, platformListingId, buyerUsername, orderId, platformConversationId, buyerPlatformId, buyerAvatarUrl, subject, isRead, isHidden, hasOffer, offerAmount, offerStatus, platformConversationUrl, lastMessageAt, supersededAt, isStarred, assigneeUserId, snoozedUntil, firstUnansweredAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -814,6 +926,7 @@ public class ListInboxItem {
     sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
     sb.append("    buyerUsername: ").append(toIndentedString(buyerUsername)).append("\n");
+    sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
     sb.append("    platformConversationId: ").append(toIndentedString(platformConversationId)).append("\n");
     sb.append("    buyerPlatformId: ").append(toIndentedString(buyerPlatformId)).append("\n");
     sb.append("    buyerAvatarUrl: ").append(toIndentedString(buyerAvatarUrl)).append("\n");
@@ -827,6 +940,9 @@ public class ListInboxItem {
     sb.append("    lastMessageAt: ").append(toIndentedString(lastMessageAt)).append("\n");
     sb.append("    supersededAt: ").append(toIndentedString(supersededAt)).append("\n");
     sb.append("    isStarred: ").append(toIndentedString(isStarred)).append("\n");
+    sb.append("    assigneeUserId: ").append(toIndentedString(assigneeUserId)).append("\n");
+    sb.append("    snoozedUntil: ").append(toIndentedString(snoozedUntil)).append("\n");
+    sb.append("    firstUnansweredAt: ").append(toIndentedString(firstUnansweredAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }

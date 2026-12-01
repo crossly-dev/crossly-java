@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,7 +34,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateWeb3OrderResponseOrder
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWeb3OrderResponseOrder {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -57,11 +57,11 @@ public class CreateWeb3OrderResponseOrder {
    */
   @JsonAdapter(StatusEnum.Adapter.class)
   public enum StatusEnum {
+    EXPIRED("expired"),
+    
     CANCELLED("cancelled"),
     
     OPEN("open"),
-    
-    EXPIRED("expired"),
     
     FILLED("filled"),
     
@@ -109,25 +109,9 @@ public class CreateWeb3OrderResponseOrder {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private StatusEnum status;
 
-  public static final String SERIALIZED_NAME_QUANTITY = "quantity";
-  @SerializedName(SERIALIZED_NAME_QUANTITY)
-  private BigDecimal quantity;
-
-  public static final String SERIALIZED_NAME_INVENTORY_ITEM_ID = "inventoryItemId";
-  @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
-  private String inventoryItemId;
-
   public static final String SERIALIZED_NAME_CURRENCY = "currency";
   @SerializedName(SERIALIZED_NAME_CURRENCY)
   private String currency;
-
-  public static final String SERIALIZED_NAME_BUNDLE = "bundle";
-  @SerializedName(SERIALIZED_NAME_BUNDLE)
-  private List<CreateWeb3OrderResponseOrderBundle> bundle = null;
-
-  public static final String SERIALIZED_NAME_LAST_CHECKED_AT = "lastCheckedAt";
-  @SerializedName(SERIALIZED_NAME_LAST_CHECKED_AT)
-  private OffsetDateTime lastCheckedAt;
 
   public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
@@ -138,11 +122,11 @@ public class CreateWeb3OrderResponseOrder {
    */
   @JsonAdapter(KindEnum.Adapter.class)
   public enum KindEnum {
+    LISTING("listing"),
+    
     BUNDLE("bundle"),
     
     OFFER("offer"),
-    
-    LISTING("listing"),
     
     PRIVATE_LISTING("private_listing"),
     
@@ -191,6 +175,22 @@ public class CreateWeb3OrderResponseOrder {
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   private KindEnum kind;
+
+  public static final String SERIALIZED_NAME_QUANTITY = "quantity";
+  @SerializedName(SERIALIZED_NAME_QUANTITY)
+  private BigDecimal quantity;
+
+  public static final String SERIALIZED_NAME_INVENTORY_ITEM_ID = "inventoryItemId";
+  @SerializedName(SERIALIZED_NAME_INVENTORY_ITEM_ID)
+  private String inventoryItemId;
+
+  public static final String SERIALIZED_NAME_BUNDLE = "bundle";
+  @SerializedName(SERIALIZED_NAME_BUNDLE)
+  private List<CreateWeb3OrderResponseOrderBundle> bundle = null;
+
+  public static final String SERIALIZED_NAME_LAST_CHECKED_AT = "lastCheckedAt";
+  @SerializedName(SERIALIZED_NAME_LAST_CHECKED_AT)
+  private OffsetDateTime lastCheckedAt;
 
   public static final String SERIALIZED_NAME_MARKETPLACE = "marketplace";
   @SerializedName(SERIALIZED_NAME_MARKETPLACE)
@@ -398,6 +398,75 @@ public class CreateWeb3OrderResponseOrder {
   }
 
 
+  public CreateWeb3OrderResponseOrder currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * Get currency
+   * @return currency
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
+  public CreateWeb3OrderResponseOrder storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
+  public CreateWeb3OrderResponseOrder kind(KindEnum kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public KindEnum getKind() {
+    return kind;
+  }
+
+
+  public void setKind(KindEnum kind) {
+    this.kind = kind;
+  }
+
+
   public CreateWeb3OrderResponseOrder quantity(BigDecimal quantity) {
     
     this.quantity = quantity;
@@ -441,29 +510,6 @@ public class CreateWeb3OrderResponseOrder {
 
   public void setInventoryItemId(String inventoryItemId) {
     this.inventoryItemId = inventoryItemId;
-  }
-
-
-  public CreateWeb3OrderResponseOrder currency(String currency) {
-    
-    this.currency = currency;
-    return this;
-  }
-
-   /**
-   * Get currency
-   * @return currency
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getCurrency() {
-    return currency;
-  }
-
-
-  public void setCurrency(String currency) {
-    this.currency = currency;
   }
 
 
@@ -518,52 +564,6 @@ public class CreateWeb3OrderResponseOrder {
 
   public void setLastCheckedAt(OffsetDateTime lastCheckedAt) {
     this.lastCheckedAt = lastCheckedAt;
-  }
-
-
-  public CreateWeb3OrderResponseOrder storefrontId(String storefrontId) {
-    
-    this.storefrontId = storefrontId;
-    return this;
-  }
-
-   /**
-   * Get storefrontId
-   * @return storefrontId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStorefrontId() {
-    return storefrontId;
-  }
-
-
-  public void setStorefrontId(String storefrontId) {
-    this.storefrontId = storefrontId;
-  }
-
-
-  public CreateWeb3OrderResponseOrder kind(KindEnum kind) {
-    
-    this.kind = kind;
-    return this;
-  }
-
-   /**
-   * Get kind
-   * @return kind
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public KindEnum getKind() {
-    return kind;
-  }
-
-
-  public void setKind(KindEnum kind) {
-    this.kind = kind;
   }
 
 
@@ -1087,13 +1087,13 @@ public class CreateWeb3OrderResponseOrder {
         Objects.equals(this.updatedAt, createWeb3OrderResponseOrder.updatedAt) &&
         Objects.equals(this.userId, createWeb3OrderResponseOrder.userId) &&
         Objects.equals(this.status, createWeb3OrderResponseOrder.status) &&
-        Objects.equals(this.quantity, createWeb3OrderResponseOrder.quantity) &&
-        Objects.equals(this.inventoryItemId, createWeb3OrderResponseOrder.inventoryItemId) &&
         Objects.equals(this.currency, createWeb3OrderResponseOrder.currency) &&
-        Objects.equals(this.bundle, createWeb3OrderResponseOrder.bundle) &&
-        Objects.equals(this.lastCheckedAt, createWeb3OrderResponseOrder.lastCheckedAt) &&
         Objects.equals(this.storefrontId, createWeb3OrderResponseOrder.storefrontId) &&
         Objects.equals(this.kind, createWeb3OrderResponseOrder.kind) &&
+        Objects.equals(this.quantity, createWeb3OrderResponseOrder.quantity) &&
+        Objects.equals(this.inventoryItemId, createWeb3OrderResponseOrder.inventoryItemId) &&
+        Objects.equals(this.bundle, createWeb3OrderResponseOrder.bundle) &&
+        Objects.equals(this.lastCheckedAt, createWeb3OrderResponseOrder.lastCheckedAt) &&
         Objects.equals(this.marketplace, createWeb3OrderResponseOrder.marketplace) &&
         Objects.equals(this.tokenId, createWeb3OrderResponseOrder.tokenId) &&
         Objects.equals(this.externalUrl, createWeb3OrderResponseOrder.externalUrl) &&
@@ -1124,7 +1124,7 @@ public class CreateWeb3OrderResponseOrder {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, userId, status, quantity, inventoryItemId, currency, bundle, lastCheckedAt, storefrontId, kind, marketplace, tokenId, externalUrl, chain, contract, orderHash, walletId, maker, priceWei, endPriceWei, startTime, endTime, signature, statusReason, itemName, itemImage, collectionName, taker, filledTx, filledAt, criteria, reservedFor);
+    return Objects.hash(id, createdAt, updatedAt, userId, status, currency, storefrontId, kind, quantity, inventoryItemId, bundle, lastCheckedAt, marketplace, tokenId, externalUrl, chain, contract, orderHash, walletId, maker, priceWei, endPriceWei, startTime, endTime, signature, statusReason, itemName, itemImage, collectionName, taker, filledTx, filledAt, criteria, reservedFor);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1143,13 +1143,13 @@ public class CreateWeb3OrderResponseOrder {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
-    sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
-    sb.append("    bundle: ").append(toIndentedString(bundle)).append("\n");
-    sb.append("    lastCheckedAt: ").append(toIndentedString(lastCheckedAt)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
+    sb.append("    inventoryItemId: ").append(toIndentedString(inventoryItemId)).append("\n");
+    sb.append("    bundle: ").append(toIndentedString(bundle)).append("\n");
+    sb.append("    lastCheckedAt: ").append(toIndentedString(lastCheckedAt)).append("\n");
     sb.append("    marketplace: ").append(toIndentedString(marketplace)).append("\n");
     sb.append("    tokenId: ").append(toIndentedString(tokenId)).append("\n");
     sb.append("    externalUrl: ").append(toIndentedString(externalUrl)).append("\n");

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,16 +26,16 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import net.crossly.model.automation.CreateAutomationRuleImportResponseErrors;
-import net.crossly.model.common.IdName;
+import net.crossly.model.integration.ListIntegrationQuickbookTaxCodesItem;
 
 /**
  * CreateAutomationRuleImportResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateAutomationRuleImportResponse {
   public static final String SERIALIZED_NAME_CREATED = "created";
   @SerializedName(SERIALIZED_NAME_CREATED)
-  private List<IdName> created = new ArrayList<IdName>();
+  private List<ListIntegrationQuickbookTaxCodesItem> created = new ArrayList<ListIntegrationQuickbookTaxCodesItem>();
 
   public static final String SERIALIZED_NAME_ERRORS = "errors";
   @SerializedName(SERIALIZED_NAME_ERRORS)
@@ -44,13 +44,13 @@ public class CreateAutomationRuleImportResponse {
   public CreateAutomationRuleImportResponse() { 
   }
 
-  public CreateAutomationRuleImportResponse created(List<IdName> created) {
+  public CreateAutomationRuleImportResponse created(List<ListIntegrationQuickbookTaxCodesItem> created) {
     
     this.created = created;
     return this;
   }
 
-  public CreateAutomationRuleImportResponse addCreatedItem(IdName createdItem) {
+  public CreateAutomationRuleImportResponse addCreatedItem(ListIntegrationQuickbookTaxCodesItem createdItem) {
     this.created.add(createdItem);
     return this;
   }
@@ -62,12 +62,12 @@ public class CreateAutomationRuleImportResponse {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<IdName> getCreated() {
+  public List<ListIntegrationQuickbookTaxCodesItem> getCreated() {
     return created;
   }
 
 
-  public void setCreated(List<IdName> created) {
+  public void setCreated(List<ListIntegrationQuickbookTaxCodesItem> created) {
     this.created = created;
   }
 

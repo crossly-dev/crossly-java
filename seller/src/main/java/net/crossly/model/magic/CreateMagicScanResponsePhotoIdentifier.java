@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import net.crossly.model.magic.CreateMagicScanResponsePhotoIdentifierIdentifier;
  * A checksummed identifier established from the photo itself, or null.  ── WHY THIS OUTRANKS EVERYTHING ELSE IN THIS RESULT ───────────── The rest of a scan is RESEMBLANCE: eBay image search and CLIP ranking find listings that look like the seller&#39;s photo, which is the right tool when nothing better exists and is strictly worse than knowing what the thing IS. A GTIN read off a barcode, or matched against a retailer&#39;s own product shot, resolves to catalogue data, real comps and a price history for THAT product rather than for products that photograph like it.  Null far more often than not, and deliberately so — see &#x60;identify-from-photo.ts&#x60; for why the floors are set where they are. A wrong identifier silently attaches a seller&#39;s listing to another product&#39;s identity, which is worse than no identifier at all.
  */
 @ApiModel(description = "A checksummed identifier established from the photo itself, or null.  ── WHY THIS OUTRANKS EVERYTHING ELSE IN THIS RESULT ───────────── The rest of a scan is RESEMBLANCE: eBay image search and CLIP ranking find listings that look like the seller's photo, which is the right tool when nothing better exists and is strictly worse than knowing what the thing IS. A GTIN read off a barcode, or matched against a retailer's own product shot, resolves to catalogue data, real comps and a price history for THAT product rather than for products that photograph like it.  Null far more often than not, and deliberately so — see `identify-from-photo.ts` for why the floors are set where they are. A wrong identifier silently attaches a seller's listing to another product's identity, which is worse than no identifier at all.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateMagicScanResponsePhotoIdentifier {
   public static final String SERIALIZED_NAME_IDENTIFIER = "identifier";
   @SerializedName(SERIALIZED_NAME_IDENTIFIER)

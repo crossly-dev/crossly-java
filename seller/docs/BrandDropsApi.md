@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createBrandDrop"></a>
 # **createBrandDrop**
-> BrandDropResponse createBrandDrop()
+> BrandDropResponse createBrandDrop(createBrandDropRequest).execute();
 
 Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
 
@@ -39,8 +39,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     BrandDropsApi apiInstance = new BrandDropsApi(defaultClient);
+    CreateBrandDropRequest createBrandDropRequest = new CreateBrandDropRequest(); // CreateBrandDropRequest | 
     try {
-      BrandDropResponse result = apiInstance.createBrandDrop();
+      BrandDropResponse result = apiInstance.createBrandDrop(createBrandDropRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BrandDropsApi#createBrandDrop");
@@ -54,7 +56,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBrandDropRequest** | **CreateBrandDropRequest**|  |
 
 ### Return type
 
@@ -66,7 +71,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -82,7 +87,7 @@ This endpoint does not need any parameter.
 
 <a name="getBrandDrop"></a>
 # **getBrandDrop**
-> BrandDropResponse getBrandDrop(id)
+> BrandDropResponse getBrandDrop(id).execute();
 
 One of your brand drops, with its status and any note from Crossly’s review.
 
@@ -108,7 +113,8 @@ public class Example {
     BrandDropsApi apiInstance = new BrandDropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      BrandDropResponse result = apiInstance.getBrandDrop(id);
+      BrandDropResponse result = apiInstance.getBrandDrop(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BrandDropsApi#getBrandDrop");
@@ -153,7 +159,7 @@ Name | Type | Description  | Notes
 
 <a name="getBrandDropPartner"></a>
 # **getBrandDropPartner**
-> GetBrandDropPartnerResponse getBrandDropPartner()
+> GetBrandDropPartnerResponse getBrandDropPartner().execute();
 
 Your drop-partner terms (fee, promotion tier, monthly allowance, whether you may schedule without review) and how many drops you have created this month. partner is null when you are not an approved partner — apply at crossly.net/drops/apply.
 
@@ -178,7 +184,8 @@ public class Example {
 
     BrandDropsApi apiInstance = new BrandDropsApi(defaultClient);
     try {
-      GetBrandDropPartnerResponse result = apiInstance.getBrandDropPartner();
+      GetBrandDropPartnerResponse result = apiInstance.getBrandDropPartner()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BrandDropsApi#getBrandDropPartner");
@@ -220,7 +227,7 @@ This endpoint does not need any parameter.
 
 <a name="listBrandDropListings"></a>
 # **listBrandDropListings**
-> ListBrandDropListingsResponse listBrandDropListings(id)
+> ListBrandDropListingsResponse listBrandDropListings(id).execute();
 
 The listings a brand drop releases when it goes live.
 
@@ -246,7 +253,8 @@ public class Example {
     BrandDropsApi apiInstance = new BrandDropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListBrandDropListingsResponse result = apiInstance.listBrandDropListings(id);
+      ListBrandDropListingsResponse result = apiInstance.listBrandDropListings(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BrandDropsApi#listBrandDropListings");
@@ -291,7 +299,7 @@ Name | Type | Description  | Notes
 
 <a name="listBrandDrops"></a>
 # **listBrandDrops**
-> ListBrandDropsResponse listBrandDrops()
+> ListBrandDropsResponse listBrandDrops().status(status).limit(limit).execute();
 
 Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
 
@@ -315,8 +323,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     BrandDropsApi apiInstance = new BrandDropsApi(defaultClient);
+    String status = "draft"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListBrandDropsResponse result = apiInstance.listBrandDrops();
+      ListBrandDropsResponse result = apiInstance.listBrandDrops()
+            .status(status)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BrandDropsApi#listBrandDrops");
@@ -330,7 +343,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **String**|  | [optional] [enum: draft, live, cancelled, scheduled, ended, sold_out, pending_review]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -358,7 +375,7 @@ This endpoint does not need any parameter.
 
 <a name="updateBrandDrop"></a>
 # **updateBrandDrop**
-> BrandDropResponse updateBrandDrop(id)
+> BrandDropResponse updateBrandDrop(id).updateBrandDropRequest(updateBrandDropRequest).execute();
 
 Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
 
@@ -383,8 +400,11 @@ public class Example {
 
     BrandDropsApi apiInstance = new BrandDropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateBrandDropRequest updateBrandDropRequest = new UpdateBrandDropRequest(); // UpdateBrandDropRequest | 
     try {
-      BrandDropResponse result = apiInstance.updateBrandDrop(id);
+      BrandDropResponse result = apiInstance.updateBrandDrop(id)
+            .updateBrandDropRequest(updateBrandDropRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BrandDropsApi#updateBrandDrop");
@@ -402,6 +422,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateBrandDropRequest** | **UpdateBrandDropRequest**|  | [optional]
 
 ### Return type
 
@@ -413,7 +434,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -429,7 +450,7 @@ Name | Type | Description  | Notes
 
 <a name="updateBrandDropListing"></a>
 # **updateBrandDropListing**
-> ListBrandDropListingsResponse updateBrandDropListing(id)
+> ListBrandDropListingsResponse updateBrandDropListing(id, updateBrandDropListingRequest).execute();
 
 Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
 
@@ -454,8 +475,10 @@ public class Example {
 
     BrandDropsApi apiInstance = new BrandDropsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateBrandDropListingRequest updateBrandDropListingRequest = new UpdateBrandDropListingRequest(); // UpdateBrandDropListingRequest | 
     try {
-      ListBrandDropListingsResponse result = apiInstance.updateBrandDropListing(id);
+      ListBrandDropListingsResponse result = apiInstance.updateBrandDropListing(id, updateBrandDropListingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BrandDropsApi#updateBrandDropListing");
@@ -473,6 +496,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  |
 
 ### Return type
 
@@ -484,7 +508,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

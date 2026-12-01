@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -41,7 +41,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetAnalyticOverviewResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAnalyticOverviewResponseData {
   public static final String SERIALIZED_NAME_PERIOD = "period";
   @SerializedName(SERIALIZED_NAME_PERIOD)
@@ -62,6 +62,10 @@ public class GetAnalyticOverviewResponseData {
   public static final String SERIALIZED_NAME_FEES_CENTS = "feesCents";
   @SerializedName(SERIALIZED_NAME_FEES_CENTS)
   private BigDecimal feesCents;
+
+  public static final String SERIALIZED_NAME_CANCELLED_COUNT = "cancelledCount";
+  @SerializedName(SERIALIZED_NAME_CANCELLED_COUNT)
+  private BigDecimal cancelledCount;
 
   public static final String SERIALIZED_NAME_TOP_CATEGORIES = "topCategories";
   @SerializedName(SERIALIZED_NAME_TOP_CATEGORIES)
@@ -211,6 +215,29 @@ public class GetAnalyticOverviewResponseData {
 
   public void setFeesCents(BigDecimal feesCents) {
     this.feesCents = feesCents;
+  }
+
+
+  public GetAnalyticOverviewResponseData cancelledCount(BigDecimal cancelledCount) {
+    
+    this.cancelledCount = cancelledCount;
+    return this;
+  }
+
+   /**
+   * Sales cancelled in the period: with kpis.unitsSold, the cancel rate&#39;s inputs (cancelled / (sold + cancelled)).
+   * @return cancelledCount
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "Sales cancelled in the period: with kpis.unitsSold, the cancel rate's inputs (cancelled / (sold + cancelled)).")
+
+  public BigDecimal getCancelledCount() {
+    return cancelledCount;
+  }
+
+
+  public void setCancelledCount(BigDecimal cancelledCount) {
+    this.cancelledCount = cancelledCount;
   }
 
 
@@ -417,6 +444,7 @@ public class GetAnalyticOverviewResponseData {
         Objects.equals(this.series, getAnalyticOverviewResponseData.series) &&
         Objects.equals(this.byPlatform, getAnalyticOverviewResponseData.byPlatform) &&
         Objects.equals(this.feesCents, getAnalyticOverviewResponseData.feesCents) &&
+        Objects.equals(this.cancelledCount, getAnalyticOverviewResponseData.cancelledCount) &&
         Objects.equals(this.topCategories, getAnalyticOverviewResponseData.topCategories) &&
         Objects.equals(this.topBrands, getAnalyticOverviewResponseData.topBrands) &&
         Objects.equals(this.topItems, getAnalyticOverviewResponseData.topItems) &&
@@ -432,7 +460,7 @@ public class GetAnalyticOverviewResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(period, kpis, series, byPlatform, feesCents, topCategories, topBrands, topItems, byStore, sellThrough, health, insights);
+    return Objects.hash(period, kpis, series, byPlatform, feesCents, cancelledCount, topCategories, topBrands, topItems, byStore, sellThrough, health, insights);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -451,6 +479,7 @@ public class GetAnalyticOverviewResponseData {
     sb.append("    series: ").append(toIndentedString(series)).append("\n");
     sb.append("    byPlatform: ").append(toIndentedString(byPlatform)).append("\n");
     sb.append("    feesCents: ").append(toIndentedString(feesCents)).append("\n");
+    sb.append("    cancelledCount: ").append(toIndentedString(cancelledCount)).append("\n");
     sb.append("    topCategories: ").append(toIndentedString(topCategories)).append("\n");
     sb.append("    topBrands: ").append(toIndentedString(topBrands)).append("\n");
     sb.append("    topItems: ").append(toIndentedString(topItems)).append("\n");

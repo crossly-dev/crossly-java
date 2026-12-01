@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,12 +23,21 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.crossly.model.product.ListProductFeedsItemSettingsImages;
+import net.crossly.model.product.ListProductFeedsItemSettingsRefresh;
+import net.crossly.model.product.ListProductFeedsItemSettingsShipping;
+import net.crossly.model.product.ListProductFeedsItemSettingsUtm;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListProductFeedsItemSettings
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListProductFeedsItemSettings {
   public static final String SERIALIZED_NAME_FALLBACK_BRAND = "fallbackBrand";
   @SerializedName(SERIALIZED_NAME_FALLBACK_BRAND)
@@ -37,6 +46,50 @@ public class ListProductFeedsItemSettings {
   public static final String SERIALIZED_NAME_ID_PREFIX = "idPrefix";
   @SerializedName(SERIALIZED_NAME_ID_PREFIX)
   private String idPrefix;
+
+  public static final String SERIALIZED_NAME_FIELD_MAP = "fieldMap";
+  @SerializedName(SERIALIZED_NAME_FIELD_MAP)
+  private Map<String, Object> fieldMap = null;
+
+  public static final String SERIALIZED_NAME_DEFAULT_GOOGLE_CATEGORY = "defaultGoogleCategory";
+  @SerializedName(SERIALIZED_NAME_DEFAULT_GOOGLE_CATEGORY)
+  private String defaultGoogleCategory;
+
+  public static final String SERIALIZED_NAME_COLUMNS = "columns";
+  @SerializedName(SERIALIZED_NAME_COLUMNS)
+  private List<String> columns = null;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private String currency;
+
+  public static final String SERIALIZED_NAME_TARGET_COUNTRY = "targetCountry";
+  @SerializedName(SERIALIZED_NAME_TARGET_COUNTRY)
+  private String targetCountry;
+
+  public static final String SERIALIZED_NAME_LANGUAGE = "language";
+  @SerializedName(SERIALIZED_NAME_LANGUAGE)
+  private String language;
+
+  public static final String SERIALIZED_NAME_SHIPPING = "shipping";
+  @SerializedName(SERIALIZED_NAME_SHIPPING)
+  private List<ListProductFeedsItemSettingsShipping> shipping = null;
+
+  public static final String SERIALIZED_NAME_IMAGES = "images";
+  @SerializedName(SERIALIZED_NAME_IMAGES)
+  private ListProductFeedsItemSettingsImages images;
+
+  public static final String SERIALIZED_NAME_UTM = "utm";
+  @SerializedName(SERIALIZED_NAME_UTM)
+  private ListProductFeedsItemSettingsUtm utm;
+
+  public static final String SERIALIZED_NAME_REFRESH = "refresh";
+  @SerializedName(SERIALIZED_NAME_REFRESH)
+  private ListProductFeedsItemSettingsRefresh refresh;
+
+  public static final String SERIALIZED_NAME_ROTATION_GRACE_HOURS = "rotationGraceHours";
+  @SerializedName(SERIALIZED_NAME_ROTATION_GRACE_HOURS)
+  private BigDecimal rotationGraceHours;
 
   public ListProductFeedsItemSettings() { 
   }
@@ -87,6 +140,283 @@ public class ListProductFeedsItemSettings {
   }
 
 
+  public ListProductFeedsItemSettings fieldMap(Map<String, Object> fieldMap) {
+    
+    this.fieldMap = fieldMap;
+    return this;
+  }
+
+  public ListProductFeedsItemSettings putFieldMapItem(String key, Object fieldMapItem) {
+    if (this.fieldMap == null) {
+      this.fieldMap = new HashMap<String, Object>();
+    }
+    this.fieldMap.put(key, fieldMapItem);
+    return this;
+  }
+
+   /**
+   * Per output column: where its value comes from (absent column &#x3D; Crossly&#39;s own mapping).
+   * @return fieldMap
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Per output column: where its value comes from (absent column = Crossly's own mapping).")
+
+  public Map<String, Object> getFieldMap() {
+    return fieldMap;
+  }
+
+
+  public void setFieldMap(Map<String, Object> fieldMap) {
+    this.fieldMap = fieldMap;
+  }
+
+
+  public ListProductFeedsItemSettings defaultGoogleCategory(String defaultGoogleCategory) {
+    
+    this.defaultGoogleCategory = defaultGoogleCategory;
+    return this;
+  }
+
+   /**
+   * Google product category id sent when none can be derived from the listing&#39;s category.
+   * @return defaultGoogleCategory
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Google product category id sent when none can be derived from the listing's category.")
+
+  public String getDefaultGoogleCategory() {
+    return defaultGoogleCategory;
+  }
+
+
+  public void setDefaultGoogleCategory(String defaultGoogleCategory) {
+    this.defaultGoogleCategory = defaultGoogleCategory;
+  }
+
+
+  public ListProductFeedsItemSettings columns(List<String> columns) {
+    
+    this.columns = columns;
+    return this;
+  }
+
+  public ListProductFeedsItemSettings addColumnsItem(String columnsItem) {
+    if (this.columns == null) {
+      this.columns = new ArrayList<String>();
+    }
+    this.columns.add(columnsItem);
+    return this;
+  }
+
+   /**
+   * Generic CSV / JSON / RSS feeds: which columns, in order (absent &#x3D; all).
+   * @return columns
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Generic CSV / JSON / RSS feeds: which columns, in order (absent = all).")
+
+  public List<String> getColumns() {
+    return columns;
+  }
+
+
+  public void setColumns(List<String> columns) {
+    this.columns = columns;
+  }
+
+
+  public ListProductFeedsItemSettings currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * ISO 4217 currency the prices are sent in (converted at the daily rate). Absent &#x3D; USD, no conversion.
+   * @return currency
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "ISO 4217 currency the prices are sent in (converted at the daily rate). Absent = USD, no conversion.")
+
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
+  public ListProductFeedsItemSettings targetCountry(String targetCountry) {
+    
+    this.targetCountry = targetCountry;
+    return this;
+  }
+
+   /**
+   * ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it).
+   * @return targetCountry
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it).")
+
+  public String getTargetCountry() {
+    return targetCountry;
+  }
+
+
+  public void setTargetCountry(String targetCountry) {
+    this.targetCountry = targetCountry;
+  }
+
+
+  public ListProductFeedsItemSettings language(String language) {
+    
+    this.language = language;
+    return this;
+  }
+
+   /**
+   * BCP 47 language of the content (\&quot;en\&quot;, \&quot;en-GB\&quot;); generic RSS/Atom/JSON carry it.
+   * @return language
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "BCP 47 language of the content (\"en\", \"en-GB\"); generic RSS/Atom/JSON carry it.")
+
+  public String getLanguage() {
+    return language;
+  }
+
+
+  public void setLanguage(String language) {
+    this.language = language;
+  }
+
+
+  public ListProductFeedsItemSettings shipping(List<ListProductFeedsItemSettingsShipping> shipping) {
+    
+    this.shipping = shipping;
+    return this;
+  }
+
+  public ListProductFeedsItemSettings addShippingItem(ListProductFeedsItemSettingsShipping shippingItem) {
+    if (this.shipping == null) {
+      this.shipping = new ArrayList<ListProductFeedsItemSettingsShipping>();
+    }
+    this.shipping.add(shippingItem);
+    return this;
+  }
+
+   /**
+   * Flat shipping rates to state per item.
+   * @return shipping
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Flat shipping rates to state per item.")
+
+  public List<ListProductFeedsItemSettingsShipping> getShipping() {
+    return shipping;
+  }
+
+
+  public void setShipping(List<ListProductFeedsItemSettingsShipping> shipping) {
+    this.shipping = shipping;
+  }
+
+
+  public ListProductFeedsItemSettings images(ListProductFeedsItemSettingsImages images) {
+    
+    this.images = images;
+    return this;
+  }
+
+   /**
+   * Get images
+   * @return images
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public ListProductFeedsItemSettingsImages getImages() {
+    return images;
+  }
+
+
+  public void setImages(ListProductFeedsItemSettingsImages images) {
+    this.images = images;
+  }
+
+
+  public ListProductFeedsItemSettings utm(ListProductFeedsItemSettingsUtm utm) {
+    
+    this.utm = utm;
+    return this;
+  }
+
+   /**
+   * Get utm
+   * @return utm
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public ListProductFeedsItemSettingsUtm getUtm() {
+    return utm;
+  }
+
+
+  public void setUtm(ListProductFeedsItemSettingsUtm utm) {
+    this.utm = utm;
+  }
+
+
+  public ListProductFeedsItemSettings refresh(ListProductFeedsItemSettingsRefresh refresh) {
+    
+    this.refresh = refresh;
+    return this;
+  }
+
+   /**
+   * Get refresh
+   * @return refresh
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public ListProductFeedsItemSettingsRefresh getRefresh() {
+    return refresh;
+  }
+
+
+  public void setRefresh(ListProductFeedsItemSettingsRefresh refresh) {
+    this.refresh = refresh;
+  }
+
+
+  public ListProductFeedsItemSettings rotationGraceHours(BigDecimal rotationGraceHours) {
+    
+    this.rotationGraceHours = rotationGraceHours;
+    return this;
+  }
+
+   /**
+   * Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 &#x3D; dead at once).
+   * @return rotationGraceHours
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 = dead at once).")
+
+  public BigDecimal getRotationGraceHours() {
+    return rotationGraceHours;
+  }
+
+
+  public void setRotationGraceHours(BigDecimal rotationGraceHours) {
+    this.rotationGraceHours = rotationGraceHours;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -97,7 +427,18 @@ public class ListProductFeedsItemSettings {
     }
     ListProductFeedsItemSettings listProductFeedsItemSettings = (ListProductFeedsItemSettings) o;
     return Objects.equals(this.fallbackBrand, listProductFeedsItemSettings.fallbackBrand) &&
-        Objects.equals(this.idPrefix, listProductFeedsItemSettings.idPrefix);
+        Objects.equals(this.idPrefix, listProductFeedsItemSettings.idPrefix) &&
+        Objects.equals(this.fieldMap, listProductFeedsItemSettings.fieldMap) &&
+        Objects.equals(this.defaultGoogleCategory, listProductFeedsItemSettings.defaultGoogleCategory) &&
+        Objects.equals(this.columns, listProductFeedsItemSettings.columns) &&
+        Objects.equals(this.currency, listProductFeedsItemSettings.currency) &&
+        Objects.equals(this.targetCountry, listProductFeedsItemSettings.targetCountry) &&
+        Objects.equals(this.language, listProductFeedsItemSettings.language) &&
+        Objects.equals(this.shipping, listProductFeedsItemSettings.shipping) &&
+        Objects.equals(this.images, listProductFeedsItemSettings.images) &&
+        Objects.equals(this.utm, listProductFeedsItemSettings.utm) &&
+        Objects.equals(this.refresh, listProductFeedsItemSettings.refresh) &&
+        Objects.equals(this.rotationGraceHours, listProductFeedsItemSettings.rotationGraceHours);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -106,7 +447,7 @@ public class ListProductFeedsItemSettings {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fallbackBrand, idPrefix);
+    return Objects.hash(fallbackBrand, idPrefix, fieldMap, defaultGoogleCategory, columns, currency, targetCountry, language, shipping, images, utm, refresh, rotationGraceHours);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -122,6 +463,17 @@ public class ListProductFeedsItemSettings {
     sb.append("class ListProductFeedsItemSettings {\n");
     sb.append("    fallbackBrand: ").append(toIndentedString(fallbackBrand)).append("\n");
     sb.append("    idPrefix: ").append(toIndentedString(idPrefix)).append("\n");
+    sb.append("    fieldMap: ").append(toIndentedString(fieldMap)).append("\n");
+    sb.append("    defaultGoogleCategory: ").append(toIndentedString(defaultGoogleCategory)).append("\n");
+    sb.append("    columns: ").append(toIndentedString(columns)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    targetCountry: ").append(toIndentedString(targetCountry)).append("\n");
+    sb.append("    language: ").append(toIndentedString(language)).append("\n");
+    sb.append("    shipping: ").append(toIndentedString(shipping)).append("\n");
+    sb.append("    images: ").append(toIndentedString(images)).append("\n");
+    sb.append("    utm: ").append(toIndentedString(utm)).append("\n");
+    sb.append("    refresh: ").append(toIndentedString(refresh)).append("\n");
+    sb.append("    rotationGraceHours: ").append(toIndentedString(rotationGraceHours)).append("\n");
     sb.append("}");
     return sb.toString();
   }

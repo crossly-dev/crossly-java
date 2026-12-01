@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * GetWorldAvatarBasicResponseDataWornSlot
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorldAvatarBasicResponseDataWornSlot {
   /**
    * Gets or Sets top
@@ -87,6 +87,65 @@ public class GetWorldAvatarBasicResponseDataWornSlot {
   public static final String SERIALIZED_NAME_TOP = "top";
   @SerializedName(SERIALIZED_NAME_TOP)
   private TopEnum top;
+
+  /**
+   * Gets or Sets bottom
+   */
+  @JsonAdapter(BottomEnum.Adapter.class)
+  public enum BottomEnum {
+    HEAD("avatar_head"),
+    
+    BODY("avatar_body"),
+    
+    OUTER("avatar_outer"),
+    
+    LEGS("avatar_legs"),
+    
+    FEET("avatar_feet"),
+    
+    BACK("avatar_back");
+
+    private String value;
+
+    BottomEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static BottomEnum fromValue(String value) {
+      for (BottomEnum b : BottomEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<BottomEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final BottomEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public BottomEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return BottomEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_BOTTOM = "bottom";
+  @SerializedName(SERIALIZED_NAME_BOTTOM)
+  private BottomEnum bottom;
 
   /**
    * Gets or Sets shoes
@@ -207,65 +266,6 @@ public class GetWorldAvatarBasicResponseDataWornSlot {
   private OuterEnum outer;
 
   /**
-   * Gets or Sets bottom
-   */
-  @JsonAdapter(BottomEnum.Adapter.class)
-  public enum BottomEnum {
-    HEAD("avatar_head"),
-    
-    BODY("avatar_body"),
-    
-    OUTER("avatar_outer"),
-    
-    LEGS("avatar_legs"),
-    
-    FEET("avatar_feet"),
-    
-    BACK("avatar_back");
-
-    private String value;
-
-    BottomEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static BottomEnum fromValue(String value) {
-      for (BottomEnum b : BottomEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<BottomEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final BottomEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public BottomEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return BottomEnum.fromValue(value);
-      }
-    }
-  }
-
-  public static final String SERIALIZED_NAME_BOTTOM = "bottom";
-  @SerializedName(SERIALIZED_NAME_BOTTOM)
-  private BottomEnum bottom;
-
-  /**
    * Gets or Sets hat
    */
   @JsonAdapter(HatEnum.Adapter.class)
@@ -350,6 +350,29 @@ public class GetWorldAvatarBasicResponseDataWornSlot {
   }
 
 
+  public GetWorldAvatarBasicResponseDataWornSlot bottom(BottomEnum bottom) {
+    
+    this.bottom = bottom;
+    return this;
+  }
+
+   /**
+   * Get bottom
+   * @return bottom
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BottomEnum getBottom() {
+    return bottom;
+  }
+
+
+  public void setBottom(BottomEnum bottom) {
+    this.bottom = bottom;
+  }
+
+
   public GetWorldAvatarBasicResponseDataWornSlot shoes(ShoesEnum shoes) {
     
     this.shoes = shoes;
@@ -396,29 +419,6 @@ public class GetWorldAvatarBasicResponseDataWornSlot {
   }
 
 
-  public GetWorldAvatarBasicResponseDataWornSlot bottom(BottomEnum bottom) {
-    
-    this.bottom = bottom;
-    return this;
-  }
-
-   /**
-   * Get bottom
-   * @return bottom
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BottomEnum getBottom() {
-    return bottom;
-  }
-
-
-  public void setBottom(BottomEnum bottom) {
-    this.bottom = bottom;
-  }
-
-
   public GetWorldAvatarBasicResponseDataWornSlot hat(HatEnum hat) {
     
     this.hat = hat;
@@ -452,15 +452,15 @@ public class GetWorldAvatarBasicResponseDataWornSlot {
     }
     GetWorldAvatarBasicResponseDataWornSlot getWorldAvatarBasicResponseDataWornSlot = (GetWorldAvatarBasicResponseDataWornSlot) o;
     return Objects.equals(this.top, getWorldAvatarBasicResponseDataWornSlot.top) &&
+        Objects.equals(this.bottom, getWorldAvatarBasicResponseDataWornSlot.bottom) &&
         Objects.equals(this.shoes, getWorldAvatarBasicResponseDataWornSlot.shoes) &&
         Objects.equals(this.outer, getWorldAvatarBasicResponseDataWornSlot.outer) &&
-        Objects.equals(this.bottom, getWorldAvatarBasicResponseDataWornSlot.bottom) &&
         Objects.equals(this.hat, getWorldAvatarBasicResponseDataWornSlot.hat);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(top, shoes, outer, bottom, hat);
+    return Objects.hash(top, bottom, shoes, outer, hat);
   }
 
   @Override
@@ -468,9 +468,9 @@ public class GetWorldAvatarBasicResponseDataWornSlot {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetWorldAvatarBasicResponseDataWornSlot {\n");
     sb.append("    top: ").append(toIndentedString(top)).append("\n");
+    sb.append("    bottom: ").append(toIndentedString(bottom)).append("\n");
     sb.append("    shoes: ").append(toIndentedString(shoes)).append("\n");
     sb.append("    outer: ").append(toIndentedString(outer)).append("\n");
-    sb.append("    bottom: ").append(toIndentedString(bottom)).append("\n");
     sb.append("    hat: ").append(toIndentedString(hat)).append("\n");
     sb.append("}");
     return sb.toString();

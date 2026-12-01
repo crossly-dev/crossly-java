@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,12 +30,16 @@ import java.io.IOException;
 import net.crossly.model.breaks.CreateBreakResponse;
 import net.crossly.model.group.CreateGroupBuyCancelResponse;
 import net.crossly.model.group.CreateGroupBuyCloseResponse;
+import net.crossly.model.group.CreateGroupBuyExtendRequest;
 import net.crossly.model.group.CreateGroupBuyExtendResponse;
+import net.crossly.model.group.CreateGroupBuyMessageRequest;
 import net.crossly.model.group.CreateGroupBuyMessageResponse;
+import net.crossly.model.group.CreateGroupBuyRequest;
+import net.crossly.model.live.DeleteLiveClipResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.group.GetGroupBuyResponse;
 import net.crossly.model.group.ListGroupBuysResponse;
-import net.crossly.model.group.UpdateGroupBuyResponse;
+import net.crossly.model.group.UpdateGroupBuyRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -80,24 +84,7 @@ public class GroupBuysApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createGroupBuy
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGroupBuyCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyCall(CreateGroupBuyRequest createGroupBuyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -112,7 +99,7 @@ public class GroupBuysApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGroupBuyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/group-buys";
@@ -132,7 +119,7 @@ public class GroupBuysApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -144,90 +131,130 @@ public class GroupBuysApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createGroupBuyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyValidateBeforeCall(CreateGroupBuyRequest createGroupBuyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createGroupBuyRequest' is set
+        if (createGroupBuyRequest == null) {
+            throw new ApiException("Missing the required parameter 'createGroupBuyRequest' when calling createGroupBuy(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createGroupBuyCall(_callback);
+        okhttp3.Call localVarCall = createGroupBuyCall(createGroupBuyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
-     * 
-     * @return CreateBreakResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBreakResponse createGroupBuy() throws ApiException {
-        ApiResponse<CreateBreakResponse> localVarResp = createGroupBuyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
-     * 
-     * @return ApiResponse&lt;CreateBreakResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBreakResponse> createGroupBuyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createGroupBuyValidateBeforeCall(null);
+    private ApiResponse<CreateBreakResponse> createGroupBuyWithHttpInfo(CreateGroupBuyRequest createGroupBuyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGroupBuyValidateBeforeCall(createGroupBuyRequest, null);
         Type localVarReturnType = new TypeToken<CreateBreakResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGroupBuyAsync(final ApiCallback<CreateBreakResponse> _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyAsync(CreateGroupBuyRequest createGroupBuyRequest, final ApiCallback<CreateBreakResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createGroupBuyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createGroupBuyValidateBeforeCall(createGroupBuyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBreakResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGroupBuyRequest {
+        private final CreateGroupBuyRequest createGroupBuyRequest;
+
+        private APIcreateGroupBuyRequest(CreateGroupBuyRequest createGroupBuyRequest) {
+            this.createGroupBuyRequest = createGroupBuyRequest;
+        }
+
+        /**
+         * Build call for createGroupBuy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGroupBuyCall(createGroupBuyRequest, _callback);
+        }
+
+        /**
+         * Execute createGroupBuy request
+         * @return CreateBreakResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBreakResponse execute() throws ApiException {
+            ApiResponse<CreateBreakResponse> localVarResp = createGroupBuyWithHttpInfo(createGroupBuyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGroupBuy request with HTTP info returned
+         * @return ApiResponse&lt;CreateBreakResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBreakResponse> executeWithHttpInfo() throws ApiException {
+            return createGroupBuyWithHttpInfo(createGroupBuyRequest);
+        }
+
+        /**
+         * Execute createGroupBuy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBreakResponse> _callback) throws ApiException {
+            return createGroupBuyAsync(createGroupBuyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createGroupBuyCancel
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
+     * 
+     * @param createGroupBuyRequest  (required)
+     * @return APIcreateGroupBuyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -240,7 +267,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGroupBuyCancelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateGroupBuyRequest createGroupBuy(CreateGroupBuyRequest createGroupBuyRequest) {
+        return new APIcreateGroupBuyRequest(createGroupBuyRequest);
+    }
+    private okhttp3.Call createGroupBuyCancelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -301,85 +331,117 @@ public class GroupBuysApi {
 
     }
 
-    /**
-     * Cancel a group buy: every hold is released and every charge refunded.
-     * 
-     * @param id  (required)
-     * @return CreateGroupBuyCancelResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateGroupBuyCancelResponse createGroupBuyCancel(String id) throws ApiException {
-        ApiResponse<CreateGroupBuyCancelResponse> localVarResp = createGroupBuyCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel a group buy: every hold is released and every charge refunded.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateGroupBuyCancelResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateGroupBuyCancelResponse> createGroupBuyCancelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateGroupBuyCancelResponse> createGroupBuyCancelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createGroupBuyCancelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateGroupBuyCancelResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel a group buy: every hold is released and every charge refunded. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGroupBuyCancelAsync(String id, final ApiCallback<CreateGroupBuyCancelResponse> _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyCancelAsync(String id, final ApiCallback<CreateGroupBuyCancelResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createGroupBuyCancelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateGroupBuyCancelResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGroupBuyCancelRequest {
+        private final String id;
+
+        private APIcreateGroupBuyCancelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createGroupBuyCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGroupBuyCancelCall(id, _callback);
+        }
+
+        /**
+         * Execute createGroupBuyCancel request
+         * @return CreateGroupBuyCancelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateGroupBuyCancelResponse execute() throws ApiException {
+            ApiResponse<CreateGroupBuyCancelResponse> localVarResp = createGroupBuyCancelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGroupBuyCancel request with HTTP info returned
+         * @return ApiResponse&lt;CreateGroupBuyCancelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateGroupBuyCancelResponse> executeWithHttpInfo() throws ApiException {
+            return createGroupBuyCancelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createGroupBuyCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateGroupBuyCancelResponse> _callback) throws ApiException {
+            return createGroupBuyCancelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createGroupBuyClose
+     * Cancel a group buy: every hold is released and every charge refunded.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateGroupBuyCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -392,7 +454,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGroupBuyCloseCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateGroupBuyCancelRequest createGroupBuyCancel(String id) {
+        return new APIcreateGroupBuyCancelRequest(id);
+    }
+    private okhttp3.Call createGroupBuyCloseCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -453,85 +518,117 @@ public class GroupBuysApi {
 
     }
 
-    /**
-     * Close a group buy now: every buyer pays the price reached (the minimum and goal-miss policy still apply).
-     * 
-     * @param id  (required)
-     * @return CreateGroupBuyCloseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateGroupBuyCloseResponse createGroupBuyClose(String id) throws ApiException {
-        ApiResponse<CreateGroupBuyCloseResponse> localVarResp = createGroupBuyCloseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Close a group buy now: every buyer pays the price reached (the minimum and goal-miss policy still apply).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateGroupBuyCloseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateGroupBuyCloseResponse> createGroupBuyCloseWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateGroupBuyCloseResponse> createGroupBuyCloseWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createGroupBuyCloseValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateGroupBuyCloseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Close a group buy now: every buyer pays the price reached (the minimum and goal-miss policy still apply). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGroupBuyCloseAsync(String id, final ApiCallback<CreateGroupBuyCloseResponse> _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyCloseAsync(String id, final ApiCallback<CreateGroupBuyCloseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createGroupBuyCloseValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateGroupBuyCloseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGroupBuyCloseRequest {
+        private final String id;
+
+        private APIcreateGroupBuyCloseRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createGroupBuyClose
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGroupBuyCloseCall(id, _callback);
+        }
+
+        /**
+         * Execute createGroupBuyClose request
+         * @return CreateGroupBuyCloseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateGroupBuyCloseResponse execute() throws ApiException {
+            ApiResponse<CreateGroupBuyCloseResponse> localVarResp = createGroupBuyCloseWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGroupBuyClose request with HTTP info returned
+         * @return ApiResponse&lt;CreateGroupBuyCloseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateGroupBuyCloseResponse> executeWithHttpInfo() throws ApiException {
+            return createGroupBuyCloseWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createGroupBuyClose request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateGroupBuyCloseResponse> _callback) throws ApiException {
+            return createGroupBuyCloseAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createGroupBuyExtend
+     * Close a group buy now: every buyer pays the price reached (the minimum and goal-miss policy still apply).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateGroupBuyCloseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -544,7 +641,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGroupBuyExtendCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateGroupBuyCloseRequest createGroupBuyClose(String id) {
+        return new APIcreateGroupBuyCloseRequest(id);
+    }
+    private okhttp3.Call createGroupBuyExtendCall(String id, CreateGroupBuyExtendRequest createGroupBuyExtendRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -559,7 +659,7 @@ public class GroupBuysApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGroupBuyExtendRequest;
 
         // create path and map variables
         String localVarPath = "/v1/group-buys/{id}/extend"
@@ -580,7 +680,7 @@ public class GroupBuysApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -592,7 +692,7 @@ public class GroupBuysApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createGroupBuyExtendValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyExtendValidateBeforeCall(String id, CreateGroupBuyExtendRequest createGroupBuyExtendRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -600,90 +700,133 @@ public class GroupBuysApi {
         }
         
 
-        okhttp3.Call localVarCall = createGroupBuyExtendCall(id, _callback);
+        okhttp3.Call localVarCall = createGroupBuyExtendCall(id, createGroupBuyExtendRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
-     * 
-     * @param id  (required)
-     * @return CreateGroupBuyExtendResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateGroupBuyExtendResponse createGroupBuyExtend(String id) throws ApiException {
-        ApiResponse<CreateGroupBuyExtendResponse> localVarResp = createGroupBuyExtendWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateGroupBuyExtendResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateGroupBuyExtendResponse> createGroupBuyExtendWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createGroupBuyExtendValidateBeforeCall(id, null);
+    private ApiResponse<CreateGroupBuyExtendResponse> createGroupBuyExtendWithHttpInfo(String id, CreateGroupBuyExtendRequest createGroupBuyExtendRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGroupBuyExtendValidateBeforeCall(id, createGroupBuyExtendRequest, null);
         Type localVarReturnType = new TypeToken<CreateGroupBuyExtendResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGroupBuyExtendAsync(String id, final ApiCallback<CreateGroupBuyExtendResponse> _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyExtendAsync(String id, CreateGroupBuyExtendRequest createGroupBuyExtendRequest, final ApiCallback<CreateGroupBuyExtendResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createGroupBuyExtendValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createGroupBuyExtendValidateBeforeCall(id, createGroupBuyExtendRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateGroupBuyExtendResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGroupBuyExtendRequest {
+        private final String id;
+        private CreateGroupBuyExtendRequest createGroupBuyExtendRequest;
+
+        private APIcreateGroupBuyExtendRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createGroupBuyExtendRequest
+         * @param createGroupBuyExtendRequest  (optional)
+         * @return APIcreateGroupBuyExtendRequest
+         */
+        public APIcreateGroupBuyExtendRequest createGroupBuyExtendRequest(CreateGroupBuyExtendRequest createGroupBuyExtendRequest) {
+            this.createGroupBuyExtendRequest = createGroupBuyExtendRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createGroupBuyExtend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGroupBuyExtendCall(id, createGroupBuyExtendRequest, _callback);
+        }
+
+        /**
+         * Execute createGroupBuyExtend request
+         * @return CreateGroupBuyExtendResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateGroupBuyExtendResponse execute() throws ApiException {
+            ApiResponse<CreateGroupBuyExtendResponse> localVarResp = createGroupBuyExtendWithHttpInfo(id, createGroupBuyExtendRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGroupBuyExtend request with HTTP info returned
+         * @return ApiResponse&lt;CreateGroupBuyExtendResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateGroupBuyExtendResponse> executeWithHttpInfo() throws ApiException {
+            return createGroupBuyExtendWithHttpInfo(id, createGroupBuyExtendRequest);
+        }
+
+        /**
+         * Execute createGroupBuyExtend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateGroupBuyExtendResponse> _callback) throws ApiException {
+            return createGroupBuyExtendAsync(id, createGroupBuyExtendRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createGroupBuyMessage
+     * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateGroupBuyExtendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -696,7 +839,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGroupBuyMessageCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateGroupBuyExtendRequest createGroupBuyExtend(String id) {
+        return new APIcreateGroupBuyExtendRequest(id);
+    }
+    private okhttp3.Call createGroupBuyMessageCall(String id, CreateGroupBuyMessageRequest createGroupBuyMessageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -711,7 +857,7 @@ public class GroupBuysApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGroupBuyMessageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/group-buys/{id}/message"
@@ -732,7 +878,7 @@ public class GroupBuysApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -744,7 +890,7 @@ public class GroupBuysApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createGroupBuyMessageValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyMessageValidateBeforeCall(String id, CreateGroupBuyMessageRequest createGroupBuyMessageRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -752,90 +898,133 @@ public class GroupBuysApi {
         }
         
 
-        okhttp3.Call localVarCall = createGroupBuyMessageCall(id, _callback);
+        okhttp3.Call localVarCall = createGroupBuyMessageCall(id, createGroupBuyMessageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Send a notification to every buyer committed to the group buy.
-     * 
-     * @param id  (required)
-     * @return CreateGroupBuyMessageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateGroupBuyMessageResponse createGroupBuyMessage(String id) throws ApiException {
-        ApiResponse<CreateGroupBuyMessageResponse> localVarResp = createGroupBuyMessageWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send a notification to every buyer committed to the group buy.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateGroupBuyMessageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateGroupBuyMessageResponse> createGroupBuyMessageWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createGroupBuyMessageValidateBeforeCall(id, null);
+    private ApiResponse<CreateGroupBuyMessageResponse> createGroupBuyMessageWithHttpInfo(String id, CreateGroupBuyMessageRequest createGroupBuyMessageRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGroupBuyMessageValidateBeforeCall(id, createGroupBuyMessageRequest, null);
         Type localVarReturnType = new TypeToken<CreateGroupBuyMessageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send a notification to every buyer committed to the group buy. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGroupBuyMessageAsync(String id, final ApiCallback<CreateGroupBuyMessageResponse> _callback) throws ApiException {
+    private okhttp3.Call createGroupBuyMessageAsync(String id, CreateGroupBuyMessageRequest createGroupBuyMessageRequest, final ApiCallback<CreateGroupBuyMessageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createGroupBuyMessageValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createGroupBuyMessageValidateBeforeCall(id, createGroupBuyMessageRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateGroupBuyMessageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGroupBuyMessageRequest {
+        private final String id;
+        private CreateGroupBuyMessageRequest createGroupBuyMessageRequest;
+
+        private APIcreateGroupBuyMessageRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createGroupBuyMessageRequest
+         * @param createGroupBuyMessageRequest  (optional)
+         * @return APIcreateGroupBuyMessageRequest
+         */
+        public APIcreateGroupBuyMessageRequest createGroupBuyMessageRequest(CreateGroupBuyMessageRequest createGroupBuyMessageRequest) {
+            this.createGroupBuyMessageRequest = createGroupBuyMessageRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createGroupBuyMessage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGroupBuyMessageCall(id, createGroupBuyMessageRequest, _callback);
+        }
+
+        /**
+         * Execute createGroupBuyMessage request
+         * @return CreateGroupBuyMessageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateGroupBuyMessageResponse execute() throws ApiException {
+            ApiResponse<CreateGroupBuyMessageResponse> localVarResp = createGroupBuyMessageWithHttpInfo(id, createGroupBuyMessageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGroupBuyMessage request with HTTP info returned
+         * @return ApiResponse&lt;CreateGroupBuyMessageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateGroupBuyMessageResponse> executeWithHttpInfo() throws ApiException {
+            return createGroupBuyMessageWithHttpInfo(id, createGroupBuyMessageRequest);
+        }
+
+        /**
+         * Execute createGroupBuyMessage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateGroupBuyMessageResponse> _callback) throws ApiException {
+            return createGroupBuyMessageAsync(id, createGroupBuyMessageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getGroupBuy
+     * Send a notification to every buyer committed to the group buy.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateGroupBuyMessageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -848,7 +1037,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getGroupBuyCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateGroupBuyMessageRequest createGroupBuyMessage(String id) {
+        return new APIcreateGroupBuyMessageRequest(id);
+    }
+    private okhttp3.Call getGroupBuyCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -909,85 +1101,117 @@ public class GroupBuysApi {
 
     }
 
-    /**
-     * One group buy: progress towards each tier, committed buyers (masked), time left, revenue at the current tier and the activity feed.
-     * 
-     * @param id  (required)
-     * @return GetGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetGroupBuyResponse getGroupBuy(String id) throws ApiException {
-        ApiResponse<GetGroupBuyResponse> localVarResp = getGroupBuyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One group buy: progress towards each tier, committed buyers (masked), time left, revenue at the current tier and the activity feed.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetGroupBuyResponse> getGroupBuyWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetGroupBuyResponse> getGroupBuyWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getGroupBuyValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetGroupBuyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One group buy: progress towards each tier, committed buyers (masked), time left, revenue at the current tier and the activity feed. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getGroupBuyAsync(String id, final ApiCallback<GetGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call getGroupBuyAsync(String id, final ApiCallback<GetGroupBuyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getGroupBuyValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetGroupBuyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetGroupBuyRequest {
+        private final String id;
+
+        private APIgetGroupBuyRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getGroupBuy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getGroupBuyCall(id, _callback);
+        }
+
+        /**
+         * Execute getGroupBuy request
+         * @return GetGroupBuyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetGroupBuyResponse execute() throws ApiException {
+            ApiResponse<GetGroupBuyResponse> localVarResp = getGroupBuyWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getGroupBuy request with HTTP info returned
+         * @return ApiResponse&lt;GetGroupBuyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetGroupBuyResponse> executeWithHttpInfo() throws ApiException {
+            return getGroupBuyWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getGroupBuy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetGroupBuyResponse> _callback) throws ApiException {
+            return getGroupBuyAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getGroupBuyParticipantsCsv
+     * One group buy: progress towards each tier, committed buyers (masked), time left, revenue at the current tier and the activity feed.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetGroupBuyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1000,7 +1224,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getGroupBuyParticipantsCsvCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetGroupBuyRequest getGroupBuy(String id) {
+        return new APIgetGroupBuyRequest(id);
+    }
+    private okhttp3.Call getGroupBuyParticipantsCsvCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1061,84 +1288,117 @@ public class GroupBuysApi {
 
     }
 
-    /**
-     * Every participant of a group buy as CSV: quantity, status, amounts and ship-to.
-     * 
-     * @param id  (required)
-     * @return String
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public String getGroupBuyParticipantsCsv(String id) throws ApiException {
-        ApiResponse<String> localVarResp = getGroupBuyParticipantsCsvWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every participant of a group buy as CSV: quantity, status, amounts and ship-to.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;String&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<String> getGroupBuyParticipantsCsvWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<String> getGroupBuyParticipantsCsvWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getGroupBuyParticipantsCsvValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every participant of a group buy as CSV: quantity, status, amounts and ship-to. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getGroupBuyParticipantsCsvAsync(String id, final ApiCallback<String> _callback) throws ApiException {
+    private okhttp3.Call getGroupBuyParticipantsCsvAsync(String id, final ApiCallback<String> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getGroupBuyParticipantsCsvValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetGroupBuyParticipantsCsvRequest {
+        private final String id;
+
+        private APIgetGroupBuyParticipantsCsvRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getGroupBuyParticipantsCsv
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getGroupBuyParticipantsCsvCall(id, _callback);
+        }
+
+        /**
+         * Execute getGroupBuyParticipantsCsv request
+         * @return String
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public String execute() throws ApiException {
+            ApiResponse<String> localVarResp = getGroupBuyParticipantsCsvWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getGroupBuyParticipantsCsv request with HTTP info returned
+         * @return ApiResponse&lt;String&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<String> executeWithHttpInfo() throws ApiException {
+            return getGroupBuyParticipantsCsvWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getGroupBuyParticipantsCsv request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<String> _callback) throws ApiException {
+            return getGroupBuyParticipantsCsvAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listGroupBuys
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every participant of a group buy as CSV: quantity, status, amounts and ship-to.
+     * 
+     * @param id  (required)
+     * @return APIgetGroupBuyParticipantsCsvRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1151,7 +1411,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listGroupBuysCall(final ApiCallback _callback) throws ApiException {
+    public APIgetGroupBuyParticipantsCsvRequest getGroupBuyParticipantsCsv(String id) {
+        return new APIgetGroupBuyParticipantsCsvRequest(id);
+    }
+    private okhttp3.Call listGroupBuysCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1206,82 +1469,114 @@ public class GroupBuysApi {
 
     }
 
-    /**
-     * Your group buys, open ones first: tiers, buyers joined, the price reached and when it ends.
-     * 
-     * @return ListGroupBuysResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListGroupBuysResponse listGroupBuys() throws ApiException {
-        ApiResponse<ListGroupBuysResponse> localVarResp = listGroupBuysWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your group buys, open ones first: tiers, buyers joined, the price reached and when it ends.
-     * 
-     * @return ApiResponse&lt;ListGroupBuysResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListGroupBuysResponse> listGroupBuysWithHttpInfo() throws ApiException {
+    private ApiResponse<ListGroupBuysResponse> listGroupBuysWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listGroupBuysValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListGroupBuysResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your group buys, open ones first: tiers, buyers joined, the price reached and when it ends. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listGroupBuysAsync(final ApiCallback<ListGroupBuysResponse> _callback) throws ApiException {
+    private okhttp3.Call listGroupBuysAsync(final ApiCallback<ListGroupBuysResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listGroupBuysValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListGroupBuysResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistGroupBuysRequest {
+
+        private APIlistGroupBuysRequest() {
+        }
+
+        /**
+         * Build call for listGroupBuys
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listGroupBuysCall(_callback);
+        }
+
+        /**
+         * Execute listGroupBuys request
+         * @return ListGroupBuysResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListGroupBuysResponse execute() throws ApiException {
+            ApiResponse<ListGroupBuysResponse> localVarResp = listGroupBuysWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listGroupBuys request with HTTP info returned
+         * @return ApiResponse&lt;ListGroupBuysResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListGroupBuysResponse> executeWithHttpInfo() throws ApiException {
+            return listGroupBuysWithHttpInfo();
+        }
+
+        /**
+         * Execute listGroupBuys request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListGroupBuysResponse> _callback) throws ApiException {
+            return listGroupBuysAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateGroupBuy
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your group buys, open ones first: tiers, buyers joined, the price reached and when it ends.
+     * 
+     * @return APIlistGroupBuysRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1294,7 +1589,10 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateGroupBuyCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistGroupBuysRequest listGroupBuys() {
+        return new APIlistGroupBuysRequest();
+    }
+    private okhttp3.Call updateGroupBuyCall(String id, UpdateGroupBuyRequest updateGroupBuyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1309,7 +1607,7 @@ public class GroupBuysApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateGroupBuyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/group-buys/{id}"
@@ -1330,7 +1628,7 @@ public class GroupBuysApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1342,7 +1640,7 @@ public class GroupBuysApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateGroupBuyValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateGroupBuyValidateBeforeCall(String id, UpdateGroupBuyRequest updateGroupBuyRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1350,65 +1648,133 @@ public class GroupBuysApi {
         }
         
 
-        okhttp3.Call localVarCall = updateGroupBuyCall(id, _callback);
+        okhttp3.Call localVarCall = updateGroupBuyCall(id, updateGroupBuyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
-     * 
-     * @param id  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse updateGroupBuy(String id) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = updateGroupBuyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> updateGroupBuyWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateGroupBuyValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+    private ApiResponse<DeleteLiveClipResponse> updateGroupBuyWithHttpInfo(String id, UpdateGroupBuyRequest updateGroupBuyRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateGroupBuyValidateBeforeCall(id, updateGroupBuyRequest, null);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateGroupBuyAsync(String id, UpdateGroupBuyRequest updateGroupBuyRequest, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateGroupBuyValidateBeforeCall(id, updateGroupBuyRequest, _callback);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateGroupBuyRequest {
+        private final String id;
+        private UpdateGroupBuyRequest updateGroupBuyRequest;
+
+        private APIupdateGroupBuyRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateGroupBuyRequest
+         * @param updateGroupBuyRequest  (optional)
+         * @return APIupdateGroupBuyRequest
+         */
+        public APIupdateGroupBuyRequest updateGroupBuyRequest(UpdateGroupBuyRequest updateGroupBuyRequest) {
+            this.updateGroupBuyRequest = updateGroupBuyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateGroupBuy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateGroupBuyCall(id, updateGroupBuyRequest, _callback);
+        }
+
+        /**
+         * Execute updateGroupBuy request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = updateGroupBuyWithHttpInfo(id, updateGroupBuyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateGroupBuy request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return updateGroupBuyWithHttpInfo(id, updateGroupBuyRequest);
+        }
+
+        /**
+         * Execute updateGroupBuy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return updateGroupBuyAsync(id, updateGroupBuyRequest, _callback);
+        }
+    }
+
     /**
-     * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits. (asynchronously)
+     * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateGroupBuyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1421,11 +1787,7 @@ public class GroupBuysApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateGroupBuyAsync(String id, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateGroupBuyValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateGroupBuyRequest updateGroupBuy(String id) {
+        return new APIupdateGroupBuyRequest(id);
     }
 }

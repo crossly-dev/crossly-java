@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 <a name="createPayoutConnectOnboard"></a>
 # **createPayoutConnectOnboard**
-> CreatePayoutConnectOnboardResponse createPayoutConnectOnboard(createPayoutConnectOnboardRequest)
+> CreatePayoutConnectOnboardResponse createPayoutConnectOnboard(createPayoutConnectOnboardRequest).execute();
 
 Start or resume payout-account onboarding; returns a Stripe-hosted URL.
 
@@ -46,7 +46,8 @@ public class Example {
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest = new CreatePayoutConnectOnboardRequest(); // CreatePayoutConnectOnboardRequest | 
     try {
-      CreatePayoutConnectOnboardResponse result = apiInstance.createPayoutConnectOnboard(createPayoutConnectOnboardRequest);
+      CreatePayoutConnectOnboardResponse result = apiInstance.createPayoutConnectOnboard(createPayoutConnectOnboardRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#createPayoutConnectOnboard");
@@ -91,7 +92,7 @@ Name | Type | Description  | Notes
 
 <a name="createPayoutIdentityLink"></a>
 # **createPayoutIdentityLink**
-> CreatePayoutIdentityLinkResponse createPayoutIdentityLink(createPayoutConnectOnboardRequest)
+> CreatePayoutIdentityLinkResponse createPayoutIdentityLink(createPayoutConnectOnboardRequest).execute();
 
 Continue with Stripe: a one-time Stripe-hosted link that collects what Stripe needs.
 
@@ -119,7 +120,8 @@ public class Example {
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest = new CreatePayoutConnectOnboardRequest(); // CreatePayoutConnectOnboardRequest | 
     try {
-      CreatePayoutIdentityLinkResponse result = apiInstance.createPayoutIdentityLink(createPayoutConnectOnboardRequest);
+      CreatePayoutIdentityLinkResponse result = apiInstance.createPayoutIdentityLink(createPayoutConnectOnboardRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#createPayoutIdentityLink");
@@ -164,7 +166,7 @@ Name | Type | Description  | Notes
 
 <a name="createPayoutPayout"></a>
 # **createPayoutPayout**
-> CreatePayoutPayoutResponse createPayoutPayout(createPayoutPayoutRequest)
+> CreatePayoutPayoutResponse createPayoutPayout(createPayoutPayoutRequest).execute();
 
 Pay out now: instant (fee, minutes, to an eligible card/bank) or standard (free, manual schedule only).
 
@@ -192,7 +194,8 @@ public class Example {
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     CreatePayoutPayoutRequest createPayoutPayoutRequest = new CreatePayoutPayoutRequest(); // CreatePayoutPayoutRequest | 
     try {
-      CreatePayoutPayoutResponse result = apiInstance.createPayoutPayout(createPayoutPayoutRequest);
+      CreatePayoutPayoutResponse result = apiInstance.createPayoutPayout(createPayoutPayoutRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#createPayoutPayout");
@@ -237,7 +240,7 @@ Name | Type | Description  | Notes
 
 <a name="getPayoutConnect"></a>
 # **getPayoutConnect**
-> GetPayoutConnectResponse getPayoutConnect()
+> GetPayoutConnectResponse getPayoutConnect().execute();
 
 Your Stripe payout account: status, country, agreement and payout currency.
 
@@ -264,7 +267,8 @@ public class Example {
 
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     try {
-      GetPayoutConnectResponse result = apiInstance.getPayoutConnect();
+      GetPayoutConnectResponse result = apiInstance.getPayoutConnect()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#getPayoutConnect");
@@ -306,7 +310,7 @@ This endpoint does not need any parameter.
 
 <a name="getPayoutEstimate"></a>
 # **getPayoutEstimate**
-> GetPayoutEstimateResponse getPayoutEstimate()
+> GetPayoutEstimateResponse getPayoutEstimate(platform, priceCents).shippingCents(shippingCents).shippingPaidBy(shippingPaidBy).weightOz(weightOz).execute();
 
 What one platform nets at a given price, after fees and shipping.
 
@@ -330,8 +334,17 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     PayoutApi apiInstance = new PayoutApi(defaultClient);
+    String platform = "platform_example"; // String | The platform id (e.g. ebay, poshmark).
+    BigDecimal priceCents = new BigDecimal(78); // BigDecimal | The sale price, in cents.
+    BigDecimal shippingCents = new BigDecimal(78); // BigDecimal | Shipping charged or paid, in cents.
+    String shippingPaidBy = "buyer"; // String | 
+    BigDecimal weightOz = new BigDecimal(78); // BigDecimal | Package weight in ounces, for platforms whose label cost depends on it.
     try {
-      GetPayoutEstimateResponse result = apiInstance.getPayoutEstimate();
+      GetPayoutEstimateResponse result = apiInstance.getPayoutEstimate(platform, priceCents)
+            .shippingCents(shippingCents)
+            .shippingPaidBy(shippingPaidBy)
+            .weightOz(weightOz)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#getPayoutEstimate");
@@ -345,7 +358,14 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **String**| The platform id (e.g. ebay, poshmark). |
+ **priceCents** | **BigDecimal**| The sale price, in cents. |
+ **shippingCents** | **BigDecimal**| Shipping charged or paid, in cents. | [optional]
+ **shippingPaidBy** | **String**|  | [optional] [enum: buyer, seller]
+ **weightOz** | **BigDecimal**| Package weight in ounces, for platforms whose label cost depends on it. | [optional]
 
 ### Return type
 
@@ -373,7 +393,7 @@ This endpoint does not need any parameter.
 
 <a name="getPayoutGrossForNet"></a>
 # **getPayoutGrossForNet**
-> GetPayoutGrossForNetResponse getPayoutGrossForNet()
+> GetPayoutGrossForNetResponse getPayoutGrossForNet().execute();
 
 The gross price needed to clear a target net on one platform.
 
@@ -398,7 +418,8 @@ public class Example {
 
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     try {
-      GetPayoutGrossForNetResponse result = apiInstance.getPayoutGrossForNet();
+      GetPayoutGrossForNetResponse result = apiInstance.getPayoutGrossForNet()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#getPayoutGrossForNet");
@@ -440,7 +461,7 @@ This endpoint does not need any parameter.
 
 <a name="getPayoutIdentity"></a>
 # **getPayoutIdentity**
-> GetPayoutIdentityResponse getPayoutIdentity(fresh)
+> GetPayoutIdentityResponse getPayoutIdentity().fresh(fresh).execute();
 
 Stripe&#39;s verification of your payout account: status and what Stripe still needs, in plain words.
 
@@ -468,7 +489,9 @@ public class Example {
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     String fresh = "0"; // String | 
     try {
-      GetPayoutIdentityResponse result = apiInstance.getPayoutIdentity(fresh);
+      GetPayoutIdentityResponse result = apiInstance.getPayoutIdentity()
+            .fresh(fresh)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#getPayoutIdentity");
@@ -513,7 +536,7 @@ Name | Type | Description  | Notes
 
 <a name="getPayoutWallet"></a>
 # **getPayoutWallet**
-> GetPayoutWalletResponse getPayoutWallet()
+> GetPayoutWalletResponse getPayoutWallet().execute();
 
 Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions.
 
@@ -540,7 +563,8 @@ public class Example {
 
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     try {
-      GetPayoutWalletResponse result = apiInstance.getPayoutWallet();
+      GetPayoutWalletResponse result = apiInstance.getPayoutWallet()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#getPayoutWallet");
@@ -582,7 +606,7 @@ This endpoint does not need any parameter.
 
 <a name="listPayoutCompare"></a>
 # **listPayoutCompare**
-> ListPayoutCompareResponse listPayoutCompare()
+> ListPayoutCompareResponse listPayoutCompare().execute();
 
 Rank platforms by what they net at a given price. Defaults to connected ones.
 
@@ -607,7 +631,8 @@ public class Example {
 
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     try {
-      ListPayoutCompareResponse result = apiInstance.listPayoutCompare();
+      ListPayoutCompareResponse result = apiInstance.listPayoutCompare()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#listPayoutCompare");
@@ -649,7 +674,7 @@ This endpoint does not need any parameter.
 
 <a name="updatePayoutSchedule"></a>
 # **updatePayoutSchedule**
-> UpdatePayoutScheduleResponse updatePayoutSchedule(updatePayoutScheduleRequest)
+> UpdatePayoutScheduleResponse updatePayoutSchedule(updatePayoutScheduleRequest).execute();
 
 Change the automatic payout schedule.
 
@@ -675,7 +700,8 @@ public class Example {
     PayoutApi apiInstance = new PayoutApi(defaultClient);
     UpdatePayoutScheduleRequest updatePayoutScheduleRequest = new UpdatePayoutScheduleRequest(); // UpdatePayoutScheduleRequest | 
     try {
-      UpdatePayoutScheduleResponse result = apiInstance.updatePayoutSchedule(updatePayoutScheduleRequest);
+      UpdatePayoutScheduleResponse result = apiInstance.updatePayoutSchedule(updatePayoutScheduleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PayoutApi#updatePayoutSchedule");

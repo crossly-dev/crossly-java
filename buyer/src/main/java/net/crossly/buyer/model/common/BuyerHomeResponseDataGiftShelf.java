@@ -31,7 +31,7 @@ import net.crossly.buyer.model.common.BuyerHomeResponseDataGiftShelfItems;
  * The owner&#39;s registry pieces on their gift shelf, when one stands here (gift-shelf.ts).
  */
 @ApiModel(description = "The owner's registry pieces on their gift shelf, when one stands here (gift-shelf.ts).")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class BuyerHomeResponseDataGiftShelf {
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)

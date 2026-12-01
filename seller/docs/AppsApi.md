@@ -5,14 +5,14 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**getApp**](AppsApi.md#getApp) | **GET** /v1/apps/{clientId} | Get one listed app by client id or profile slug. 404 if it is not in the directory.
-[**getAppEarning**](AppsApi.md#getAppEarning) | **GET** /v1/apps/{id}/earnings | Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+[**getAppEarning**](AppsApi.md#getAppEarning) | **GET** /v1/apps/{id}/earnings | Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
 [**getAppListingAllowance**](AppsApi.md#getAppListingAllowance) | **GET** /v1/apps/{id}/listing-allowance | Your OAuth app&#39;s listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
 [**listApps**](AppsApi.md#listApps) | **GET** /v1/apps | Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
 
 
 <a name="getApp"></a>
 # **getApp**
-> ListAppsItem getApp(clientId)
+> ListAppsItem getApp(clientId).execute();
 
 Get one listed app by client id or profile slug. 404 if it is not in the directory.
 
@@ -38,7 +38,8 @@ public class Example {
     AppsApi apiInstance = new AppsApi(defaultClient);
     String clientId = "clientId_example"; // String | 
     try {
-      ListAppsItem result = apiInstance.getApp(clientId);
+      ListAppsItem result = apiInstance.getApp(clientId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#getApp");
@@ -83,9 +84,9 @@ Name | Type | Description  | Notes
 
 <a name="getAppEarning"></a>
 # **getAppEarning**
-> GetAppEarningResponse getAppEarning(id)
+> GetAppEarningResponse getAppEarning(id).execute();
 
-Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
 
 ### Example
 ```java
@@ -109,7 +110,8 @@ public class Example {
     AppsApi apiInstance = new AppsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetAppEarningResponse result = apiInstance.getAppEarning(id);
+      GetAppEarningResponse result = apiInstance.getAppEarning(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#getAppEarning");
@@ -154,7 +156,7 @@ Name | Type | Description  | Notes
 
 <a name="getAppListingAllowance"></a>
 # **getAppListingAllowance**
-> GetAppListingAllowanceResponse getAppListingAllowance(id)
+> GetAppListingAllowanceResponse getAppListingAllowance(id).execute();
 
 Your OAuth app&#39;s listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
 
@@ -180,7 +182,8 @@ public class Example {
     AppsApi apiInstance = new AppsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      GetAppListingAllowanceResponse result = apiInstance.getAppListingAllowance(id);
+      GetAppListingAllowanceResponse result = apiInstance.getAppListingAllowance(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#getAppListingAllowance");
@@ -225,7 +228,7 @@ Name | Type | Description  | Notes
 
 <a name="listApps"></a>
 # **listApps**
-> ListAppsResponse listApps(directory, sort, featured, category, q, limit, cursor)
+> ListAppsResponse listApps().directory(directory).sort(sort).featured(featured).category(category).q(q).limit(limit).cursor(cursor).execute();
 
 Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
 
@@ -257,7 +260,15 @@ public class Example {
     Integer limit = 56; // Integer | 
     String cursor = "cursor_example"; // String | 
     try {
-      ListAppsResponse result = apiInstance.listApps(directory, sort, featured, category, q, limit, cursor);
+      ListAppsResponse result = apiInstance.listApps()
+            .directory(directory)
+            .sort(sort)
+            .featured(featured)
+            .category(category)
+            .q(q)
+            .limit(limit)
+            .cursor(cursor)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AppsApi#listApps");

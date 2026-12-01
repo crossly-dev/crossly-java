@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.crossly.model.common.FromTo2;
+import net.crossly.model.listing.CreateListingTagRenameRequest;
 import net.crossly.model.world.GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem;
 import net.crossly.model.world.GetWorldExperienceAnalyticResponseDataOneOf1ByRegionItem;
 import net.crossly.model.world.GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem;
@@ -54,11 +54,11 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetWorldExperienceAnalyticResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorldExperienceAnalyticResponseData {
   public static final String SERIALIZED_NAME_RANGE = "range";
   @SerializedName(SERIALIZED_NAME_RANGE)
-  private FromTo2 range;
+  private CreateListingTagRenameRequest range;
 
   public static final String SERIALIZED_NAME_LIVE = "live";
   @SerializedName(SERIALIZED_NAME_LIVE)
@@ -94,7 +94,7 @@ public class GetWorldExperienceAnalyticResponseData {
 
   public static final String SERIALIZED_NAME_RAW_RANGE = "rawRange";
   @SerializedName(SERIALIZED_NAME_RAW_RANGE)
-  private FromTo2 rawRange;
+  private CreateListingTagRenameRequest rawRange;
 
   public static final String SERIALIZED_NAME_SESSION_LENGTH = "sessionLength";
   @SerializedName(SERIALIZED_NAME_SESSION_LENGTH)
@@ -183,7 +183,7 @@ public class GetWorldExperienceAnalyticResponseData {
   public GetWorldExperienceAnalyticResponseData() { 
   }
 
-  public GetWorldExperienceAnalyticResponseData range(FromTo2 range) {
+  public GetWorldExperienceAnalyticResponseData range(CreateListingTagRenameRequest range) {
     
     this.range = range;
     return this;
@@ -196,12 +196,12 @@ public class GetWorldExperienceAnalyticResponseData {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public FromTo2 getRange() {
+  public CreateListingTagRenameRequest getRange() {
     return range;
   }
 
 
-  public void setRange(FromTo2 range) {
+  public void setRange(CreateListingTagRenameRequest range) {
     this.range = range;
   }
 
@@ -398,7 +398,7 @@ public class GetWorldExperienceAnalyticResponseData {
   }
 
 
-  public GetWorldExperienceAnalyticResponseData rawRange(FromTo2 rawRange) {
+  public GetWorldExperienceAnalyticResponseData rawRange(CreateListingTagRenameRequest rawRange) {
     
     this.rawRange = rawRange;
     return this;
@@ -411,12 +411,12 @@ public class GetWorldExperienceAnalyticResponseData {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public FromTo2 getRawRange() {
+  public CreateListingTagRenameRequest getRawRange() {
     return rawRange;
   }
 
 
-  public void setRawRange(FromTo2 rawRange) {
+  public void setRawRange(CreateListingTagRenameRequest rawRange) {
     this.rawRange = rawRange;
   }
 

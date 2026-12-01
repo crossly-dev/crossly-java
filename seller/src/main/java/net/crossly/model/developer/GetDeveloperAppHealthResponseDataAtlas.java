@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * What Atlas (the authorization server) knows that the request audit cannot see: who authorized the app (counts and scopes, never who) and the token endpoint&#39;s OAuth errors by code (atlas.ts). Null with &#x60;atlasNote&#x60; when the app is not on Atlas or Atlas could not be read.
  */
 @ApiModel(description = "What Atlas (the authorization server) knows that the request audit cannot see: who authorized the app (counts and scopes, never who) and the token endpoint's OAuth errors by code (atlas.ts). Null with `atlasNote` when the app is not on Atlas or Atlas could not be read.")
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetDeveloperAppHealthResponseDataAtlas {
   public static final String SERIALIZED_NAME_CONSENTS = "consents";
   @SerializedName(SERIALIZED_NAME_CONSENTS)

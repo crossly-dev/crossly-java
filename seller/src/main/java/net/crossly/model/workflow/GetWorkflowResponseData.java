@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetWorkflowResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorkflowResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -144,6 +144,10 @@ public class GetWorkflowResponseData {
   public static final String SERIALIZED_NAME_NODE_TYPES = "nodeTypes";
   @SerializedName(SERIALIZED_NAME_NODE_TYPES)
   private List<String> nodeTypes = new ArrayList<String>();
+
+  public static final String SERIALIZED_NAME_MANAGED_BY = "managedBy";
+  @SerializedName(SERIALIZED_NAME_MANAGED_BY)
+  private String managedBy;
 
   public GetWorkflowResponseData() { 
   }
@@ -485,6 +489,29 @@ public class GetWorkflowResponseData {
   }
 
 
+  public GetWorkflowResponseData managedBy(String managedBy) {
+    
+    this.managedBy = managedBy;
+    return this;
+  }
+
+   /**
+   * The surface that owns the graph (&#39;offer-rules&#39;: an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null &#x3D; drawn by the seller.
+   * @return managedBy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.")
+
+  public String getManagedBy() {
+    return managedBy;
+  }
+
+
+  public void setManagedBy(String managedBy) {
+    this.managedBy = managedBy;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -507,7 +534,8 @@ public class GetWorkflowResponseData {
         Objects.equals(this.lastRunAt, getWorkflowResponseData.lastRunAt) &&
         Objects.equals(this.lastRunStatus, getWorkflowResponseData.lastRunStatus) &&
         Objects.equals(this.triggerTypes, getWorkflowResponseData.triggerTypes) &&
-        Objects.equals(this.nodeTypes, getWorkflowResponseData.nodeTypes);
+        Objects.equals(this.nodeTypes, getWorkflowResponseData.nodeTypes) &&
+        Objects.equals(this.managedBy, getWorkflowResponseData.managedBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -516,7 +544,7 @@ public class GetWorkflowResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, active, graph, version, templateId, tags, createdAt, updatedAt, lastRunAt, lastRunStatus, triggerTypes, nodeTypes);
+    return Objects.hash(id, name, description, active, graph, version, templateId, tags, createdAt, updatedAt, lastRunAt, lastRunStatus, triggerTypes, nodeTypes, managedBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -544,6 +572,7 @@ public class GetWorkflowResponseData {
     sb.append("    lastRunStatus: ").append(toIndentedString(lastRunStatus)).append("\n");
     sb.append("    triggerTypes: ").append(toIndentedString(triggerTypes)).append("\n");
     sb.append("    nodeTypes: ").append(toIndentedString(nodeTypes)).append("\n");
+    sb.append("    managedBy: ").append(toIndentedString(managedBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

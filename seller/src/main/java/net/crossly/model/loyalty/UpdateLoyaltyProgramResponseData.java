@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,14 +26,16 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import net.crossly.model.loyalty.GetLoyaltyProgramResponseDataEarnRules;
 import net.crossly.model.loyalty.GetLoyaltyProgramResponseDataPaidMembership;
+import net.crossly.model.loyalty.GetLoyaltyProgramResponseDataRewards;
 import net.crossly.model.loyalty.GetLoyaltyProgramResponseDataTiers;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * UpdateLoyaltyProgramResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateLoyaltyProgramResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -127,6 +129,14 @@ public class UpdateLoyaltyProgramResponseData {
   public static final String SERIALIZED_NAME_PAID_MEMBERSHIP = "paidMembership";
   @SerializedName(SERIALIZED_NAME_PAID_MEMBERSHIP)
   private GetLoyaltyProgramResponseDataPaidMembership paidMembership;
+
+  public static final String SERIALIZED_NAME_EARN_RULES = "earnRules";
+  @SerializedName(SERIALIZED_NAME_EARN_RULES)
+  private GetLoyaltyProgramResponseDataEarnRules earnRules;
+
+  public static final String SERIALIZED_NAME_REWARDS = "rewards";
+  @SerializedName(SERIALIZED_NAME_REWARDS)
+  private List<GetLoyaltyProgramResponseDataRewards> rewards = new ArrayList<GetLoyaltyProgramResponseDataRewards>();
 
   public static final String SERIALIZED_NAME_EVALUATED_AT = "evaluatedAt";
   @SerializedName(SERIALIZED_NAME_EVALUATED_AT)
@@ -396,6 +406,57 @@ public class UpdateLoyaltyProgramResponseData {
   }
 
 
+  public UpdateLoyaltyProgramResponseData earnRules(GetLoyaltyProgramResponseDataEarnRules earnRules) {
+    
+    this.earnRules = earnRules;
+    return this;
+  }
+
+   /**
+   * Get earnRules
+   * @return earnRules
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetLoyaltyProgramResponseDataEarnRules getEarnRules() {
+    return earnRules;
+  }
+
+
+  public void setEarnRules(GetLoyaltyProgramResponseDataEarnRules earnRules) {
+    this.earnRules = earnRules;
+  }
+
+
+  public UpdateLoyaltyProgramResponseData rewards(List<GetLoyaltyProgramResponseDataRewards> rewards) {
+    
+    this.rewards = rewards;
+    return this;
+  }
+
+  public UpdateLoyaltyProgramResponseData addRewardsItem(GetLoyaltyProgramResponseDataRewards rewardsItem) {
+    this.rewards.add(rewardsItem);
+    return this;
+  }
+
+   /**
+   * E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
+   * @return rewards
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).")
+
+  public List<GetLoyaltyProgramResponseDataRewards> getRewards() {
+    return rewards;
+  }
+
+
+  public void setRewards(List<GetLoyaltyProgramResponseDataRewards> rewards) {
+    this.rewards = rewards;
+  }
+
+
   public UpdateLoyaltyProgramResponseData evaluatedAt(String evaluatedAt) {
     
     this.evaluatedAt = evaluatedAt;
@@ -490,6 +551,8 @@ public class UpdateLoyaltyProgramResponseData {
         Objects.equals(this.downgrade, updateLoyaltyProgramResponseData.downgrade) &&
         Objects.equals(this.graceDays, updateLoyaltyProgramResponseData.graceDays) &&
         Objects.equals(this.paidMembership, updateLoyaltyProgramResponseData.paidMembership) &&
+        Objects.equals(this.earnRules, updateLoyaltyProgramResponseData.earnRules) &&
+        Objects.equals(this.rewards, updateLoyaltyProgramResponseData.rewards) &&
         Objects.equals(this.evaluatedAt, updateLoyaltyProgramResponseData.evaluatedAt) &&
         Objects.equals(this.memberCount, updateLoyaltyProgramResponseData.memberCount) &&
         Objects.equals(this.tiers, updateLoyaltyProgramResponseData.tiers);
@@ -501,7 +564,7 @@ public class UpdateLoyaltyProgramResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, active, qualification, window, pointsPerDollar, joinMode, downgrade, graceDays, paidMembership, evaluatedAt, memberCount, tiers);
+    return Objects.hash(id, name, description, active, qualification, window, pointsPerDollar, joinMode, downgrade, graceDays, paidMembership, earnRules, rewards, evaluatedAt, memberCount, tiers);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -526,6 +589,8 @@ public class UpdateLoyaltyProgramResponseData {
     sb.append("    downgrade: ").append(toIndentedString(downgrade)).append("\n");
     sb.append("    graceDays: ").append(toIndentedString(graceDays)).append("\n");
     sb.append("    paidMembership: ").append(toIndentedString(paidMembership)).append("\n");
+    sb.append("    earnRules: ").append(toIndentedString(earnRules)).append("\n");
+    sb.append("    rewards: ").append(toIndentedString(rewards)).append("\n");
     sb.append("    evaluatedAt: ").append(toIndentedString(evaluatedAt)).append("\n");
     sb.append("    memberCount: ").append(toIndentedString(memberCount)).append("\n");
     sb.append("    tiers: ").append(toIndentedString(tiers)).append("\n");

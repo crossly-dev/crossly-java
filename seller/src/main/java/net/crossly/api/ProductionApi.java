@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,10 +27,17 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.production.CreateProductionCandidateAcceptRequest;
 import net.crossly.model.production.CreateProductionCandidateAcceptResponse;
+import net.crossly.model.production.CreateProductionCandidateVoteRequest;
 import net.crossly.model.production.CreateProductionCandidateVoteResponse;
+import net.crossly.model.production.CreateProductionDesignBriefRequest;
+import net.crossly.model.production.CreateProductionDesignConsentRequest;
+import net.crossly.model.production.CreateProductionDesignSpecRequest;
 import net.crossly.model.production.CreateProductionDesignSpecResponse;
+import net.crossly.model.production.CreateProductionEstimateRequest;
 import net.crossly.model.production.CreateProductionEstimateResponse;
+import net.crossly.model.production.CreateProductionRunPurchaseRequest;
 import net.crossly.model.production.CreateProductionRunPurchaseResponse;
 import net.crossly.model.common.CreateReceiptRelistResponse;
 import net.crossly.model.common.Error;
@@ -44,6 +51,7 @@ import net.crossly.model.production.GetProductionPoReconcileResponse;
 import net.crossly.model.production.GetProductionPoResponse;
 import net.crossly.model.production.GetProductionRunResponse;
 import net.crossly.model.shop.GetShopListingProvenanceResponse;
+import net.crossly.model.production.UpdateProductionPoRequest;
 import net.crossly.model.production.UpdateProductionPoResponse;
 
 import java.lang.reflect.Type;
@@ -89,25 +97,7 @@ public class ProductionApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createProductionCandidateAccept
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionCandidateAcceptCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionCandidateAcceptCall(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -122,7 +112,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductionCandidateAcceptRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/candidates/{id}/accept"
@@ -143,7 +133,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -155,98 +145,138 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductionCandidateAcceptValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionCandidateAcceptValidateBeforeCall(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createProductionCandidateAccept(Async)");
         }
         
+        // verify the required parameter 'createProductionCandidateAcceptRequest' is set
+        if (createProductionCandidateAcceptRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductionCandidateAcceptRequest' when calling createProductionCandidateAccept(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createProductionCandidateAcceptCall(id, _callback);
+        okhttp3.Call localVarCall = createProductionCandidateAcceptCall(id, createProductionCandidateAcceptRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
-     * 
-     * @param id  (required)
-     * @return CreateProductionCandidateAcceptResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductionCandidateAcceptResponse createProductionCandidateAccept(String id) throws ApiException {
-        ApiResponse<CreateProductionCandidateAcceptResponse> localVarResp = createProductionCandidateAcceptWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateProductionCandidateAcceptResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductionCandidateAcceptResponse> createProductionCandidateAcceptWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createProductionCandidateAcceptValidateBeforeCall(id, null);
+    private ApiResponse<CreateProductionCandidateAcceptResponse> createProductionCandidateAcceptWithHttpInfo(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductionCandidateAcceptValidateBeforeCall(id, createProductionCandidateAcceptRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductionCandidateAcceptResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Accept a graduated design&#39;s production terms (edition size, cost, holder access). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionCandidateAcceptAsync(String id, final ApiCallback<CreateProductionCandidateAcceptResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionCandidateAcceptAsync(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest, final ApiCallback<CreateProductionCandidateAcceptResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductionCandidateAcceptValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createProductionCandidateAcceptValidateBeforeCall(id, createProductionCandidateAcceptRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductionCandidateAcceptResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionCandidateAcceptRequest {
+        private final String id;
+        private final CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest;
+
+        private APIcreateProductionCandidateAcceptRequest(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest) {
+            this.id = id;
+            this.createProductionCandidateAcceptRequest = createProductionCandidateAcceptRequest;
+        }
+
+        /**
+         * Build call for createProductionCandidateAccept
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionCandidateAcceptCall(id, createProductionCandidateAcceptRequest, _callback);
+        }
+
+        /**
+         * Execute createProductionCandidateAccept request
+         * @return CreateProductionCandidateAcceptResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductionCandidateAcceptResponse execute() throws ApiException {
+            ApiResponse<CreateProductionCandidateAcceptResponse> localVarResp = createProductionCandidateAcceptWithHttpInfo(id, createProductionCandidateAcceptRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionCandidateAccept request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductionCandidateAcceptResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductionCandidateAcceptResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionCandidateAcceptWithHttpInfo(id, createProductionCandidateAcceptRequest);
+        }
+
+        /**
+         * Execute createProductionCandidateAccept request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductionCandidateAcceptResponse> _callback) throws ApiException {
+            return createProductionCandidateAcceptAsync(id, createProductionCandidateAcceptRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductionCandidatePo
+     * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createProductionCandidateAcceptRequest  (required)
+     * @return APIcreateProductionCandidateAcceptRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -259,7 +289,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductionCandidatePoCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionCandidateAcceptRequest createProductionCandidateAccept(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest) {
+        return new APIcreateProductionCandidateAcceptRequest(id, createProductionCandidateAcceptRequest);
+    }
+    private okhttp3.Call createProductionCandidatePoCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -320,85 +353,117 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Ops: open a purchase order for a candidate. Admin PAT only.
-     * 
-     * @param id  (required)
-     * @return UpdateProductionPoResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateProductionPoResponse createProductionCandidatePo(String id) throws ApiException {
-        ApiResponse<UpdateProductionPoResponse> localVarResp = createProductionCandidatePoWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ops: open a purchase order for a candidate. Admin PAT only.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateProductionPoResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateProductionPoResponse> createProductionCandidatePoWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<UpdateProductionPoResponse> createProductionCandidatePoWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createProductionCandidatePoValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<UpdateProductionPoResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ops: open a purchase order for a candidate. Admin PAT only. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionCandidatePoAsync(String id, final ApiCallback<UpdateProductionPoResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionCandidatePoAsync(String id, final ApiCallback<UpdateProductionPoResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createProductionCandidatePoValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<UpdateProductionPoResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionCandidatePoRequest {
+        private final String id;
+
+        private APIcreateProductionCandidatePoRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createProductionCandidatePo
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionCandidatePoCall(id, _callback);
+        }
+
+        /**
+         * Execute createProductionCandidatePo request
+         * @return UpdateProductionPoResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateProductionPoResponse execute() throws ApiException {
+            ApiResponse<UpdateProductionPoResponse> localVarResp = createProductionCandidatePoWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionCandidatePo request with HTTP info returned
+         * @return ApiResponse&lt;UpdateProductionPoResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateProductionPoResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionCandidatePoWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createProductionCandidatePo request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateProductionPoResponse> _callback) throws ApiException {
+            return createProductionCandidatePoAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductionCandidateVote
+     * Ops: open a purchase order for a candidate. Admin PAT only.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateProductionCandidatePoRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -411,7 +476,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductionCandidateVoteCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionCandidatePoRequest createProductionCandidatePo(String id) {
+        return new APIcreateProductionCandidatePoRequest(id);
+    }
+    private okhttp3.Call createProductionCandidateVoteCall(String id, CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -426,7 +494,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductionCandidateVoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/candidates/{id}/vote"
@@ -447,7 +515,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -459,7 +527,7 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductionCandidateVoteValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionCandidateVoteValidateBeforeCall(String id, CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -467,90 +535,133 @@ public class ProductionApi {
         }
         
 
-        okhttp3.Call localVarCall = createProductionCandidateVoteCall(id, _callback);
+        okhttp3.Call localVarCall = createProductionCandidateVoteCall(id, createProductionCandidateVoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
-     * 
-     * @param id  (required)
-     * @return CreateProductionCandidateVoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductionCandidateVoteResponse createProductionCandidateVote(String id) throws ApiException {
-        ApiResponse<CreateProductionCandidateVoteResponse> localVarResp = createProductionCandidateVoteWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateProductionCandidateVoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductionCandidateVoteResponse> createProductionCandidateVoteWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createProductionCandidateVoteValidateBeforeCall(id, null);
+    private ApiResponse<CreateProductionCandidateVoteResponse> createProductionCandidateVoteWithHttpInfo(String id, CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductionCandidateVoteValidateBeforeCall(id, createProductionCandidateVoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductionCandidateVoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionCandidateVoteAsync(String id, final ApiCallback<CreateProductionCandidateVoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionCandidateVoteAsync(String id, CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest, final ApiCallback<CreateProductionCandidateVoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductionCandidateVoteValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createProductionCandidateVoteValidateBeforeCall(id, createProductionCandidateVoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductionCandidateVoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionCandidateVoteRequest {
+        private final String id;
+        private CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest;
+
+        private APIcreateProductionCandidateVoteRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createProductionCandidateVoteRequest
+         * @param createProductionCandidateVoteRequest  (optional)
+         * @return APIcreateProductionCandidateVoteRequest
+         */
+        public APIcreateProductionCandidateVoteRequest createProductionCandidateVoteRequest(CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest) {
+            this.createProductionCandidateVoteRequest = createProductionCandidateVoteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createProductionCandidateVote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionCandidateVoteCall(id, createProductionCandidateVoteRequest, _callback);
+        }
+
+        /**
+         * Execute createProductionCandidateVote request
+         * @return CreateProductionCandidateVoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductionCandidateVoteResponse execute() throws ApiException {
+            ApiResponse<CreateProductionCandidateVoteResponse> localVarResp = createProductionCandidateVoteWithHttpInfo(id, createProductionCandidateVoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionCandidateVote request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductionCandidateVoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductionCandidateVoteResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionCandidateVoteWithHttpInfo(id, createProductionCandidateVoteRequest);
+        }
+
+        /**
+         * Execute createProductionCandidateVote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductionCandidateVoteResponse> _callback) throws ApiException {
+            return createProductionCandidateVoteAsync(id, createProductionCandidateVoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductionDesignBrief
-     * @param cosmeticId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
+     * 
+     * @param id  (required)
+     * @return APIcreateProductionCandidateVoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -563,7 +674,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductionDesignBriefCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionCandidateVoteRequest createProductionCandidateVote(String id) {
+        return new APIcreateProductionCandidateVoteRequest(id);
+    }
+    private okhttp3.Call createProductionDesignBriefCall(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -578,7 +692,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductionDesignBriefRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/designs/{cosmeticId}/brief"
@@ -599,7 +713,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -611,98 +725,138 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductionDesignBriefValidateBeforeCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionDesignBriefValidateBeforeCall(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'cosmeticId' is set
         if (cosmeticId == null) {
             throw new ApiException("Missing the required parameter 'cosmeticId' when calling createProductionDesignBrief(Async)");
         }
         
+        // verify the required parameter 'createProductionDesignBriefRequest' is set
+        if (createProductionDesignBriefRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductionDesignBriefRequest' when calling createProductionDesignBrief(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createProductionDesignBriefCall(cosmeticId, _callback);
+        okhttp3.Call localVarCall = createProductionDesignBriefCall(cosmeticId, createProductionDesignBriefRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set a design&#39;s production brief (materials, finish, box, reference images).
-     * 
-     * @param cosmeticId  (required)
-     * @return CreateProductionDesignSpecResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductionDesignSpecResponse createProductionDesignBrief(String cosmeticId) throws ApiException {
-        ApiResponse<CreateProductionDesignSpecResponse> localVarResp = createProductionDesignBriefWithHttpInfo(cosmeticId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set a design&#39;s production brief (materials, finish, box, reference images).
-     * 
-     * @param cosmeticId  (required)
-     * @return ApiResponse&lt;CreateProductionDesignSpecResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductionDesignSpecResponse> createProductionDesignBriefWithHttpInfo(String cosmeticId) throws ApiException {
-        okhttp3.Call localVarCall = createProductionDesignBriefValidateBeforeCall(cosmeticId, null);
+    private ApiResponse<CreateProductionDesignSpecResponse> createProductionDesignBriefWithHttpInfo(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductionDesignBriefValidateBeforeCall(cosmeticId, createProductionDesignBriefRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductionDesignSpecResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set a design&#39;s production brief (materials, finish, box, reference images). (asynchronously)
-     * 
-     * @param cosmeticId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionDesignBriefAsync(String cosmeticId, final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionDesignBriefAsync(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest, final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductionDesignBriefValidateBeforeCall(cosmeticId, _callback);
+        okhttp3.Call localVarCall = createProductionDesignBriefValidateBeforeCall(cosmeticId, createProductionDesignBriefRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductionDesignSpecResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionDesignBriefRequest {
+        private final String cosmeticId;
+        private final CreateProductionDesignBriefRequest createProductionDesignBriefRequest;
+
+        private APIcreateProductionDesignBriefRequest(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest) {
+            this.cosmeticId = cosmeticId;
+            this.createProductionDesignBriefRequest = createProductionDesignBriefRequest;
+        }
+
+        /**
+         * Build call for createProductionDesignBrief
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionDesignBriefCall(cosmeticId, createProductionDesignBriefRequest, _callback);
+        }
+
+        /**
+         * Execute createProductionDesignBrief request
+         * @return CreateProductionDesignSpecResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductionDesignSpecResponse execute() throws ApiException {
+            ApiResponse<CreateProductionDesignSpecResponse> localVarResp = createProductionDesignBriefWithHttpInfo(cosmeticId, createProductionDesignBriefRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionDesignBrief request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductionDesignSpecResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductionDesignSpecResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionDesignBriefWithHttpInfo(cosmeticId, createProductionDesignBriefRequest);
+        }
+
+        /**
+         * Execute createProductionDesignBrief request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
+            return createProductionDesignBriefAsync(cosmeticId, createProductionDesignBriefRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductionDesignConsent
+     * Set a design&#39;s production brief (materials, finish, box, reference images).
+     * 
      * @param cosmeticId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createProductionDesignBriefRequest  (required)
+     * @return APIcreateProductionDesignBriefRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -715,7 +869,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductionDesignConsentCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionDesignBriefRequest createProductionDesignBrief(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest) {
+        return new APIcreateProductionDesignBriefRequest(cosmeticId, createProductionDesignBriefRequest);
+    }
+    private okhttp3.Call createProductionDesignConsentCall(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -730,7 +887,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductionDesignConsentRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/designs/{cosmeticId}/consent"
@@ -751,7 +908,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -763,98 +920,138 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductionDesignConsentValidateBeforeCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionDesignConsentValidateBeforeCall(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'cosmeticId' is set
         if (cosmeticId == null) {
             throw new ApiException("Missing the required parameter 'cosmeticId' when calling createProductionDesignConsent(Async)");
         }
         
+        // verify the required parameter 'createProductionDesignConsentRequest' is set
+        if (createProductionDesignConsentRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductionDesignConsentRequest' when calling createProductionDesignConsent(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createProductionDesignConsentCall(cosmeticId, _callback);
+        okhttp3.Call localVarCall = createProductionDesignConsentCall(cosmeticId, createProductionDesignConsentRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Opt a design in or out of physical production.
-     * 
-     * @param cosmeticId  (required)
-     * @return CreateProductionDesignSpecResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductionDesignSpecResponse createProductionDesignConsent(String cosmeticId) throws ApiException {
-        ApiResponse<CreateProductionDesignSpecResponse> localVarResp = createProductionDesignConsentWithHttpInfo(cosmeticId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Opt a design in or out of physical production.
-     * 
-     * @param cosmeticId  (required)
-     * @return ApiResponse&lt;CreateProductionDesignSpecResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductionDesignSpecResponse> createProductionDesignConsentWithHttpInfo(String cosmeticId) throws ApiException {
-        okhttp3.Call localVarCall = createProductionDesignConsentValidateBeforeCall(cosmeticId, null);
+    private ApiResponse<CreateProductionDesignSpecResponse> createProductionDesignConsentWithHttpInfo(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductionDesignConsentValidateBeforeCall(cosmeticId, createProductionDesignConsentRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductionDesignSpecResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Opt a design in or out of physical production. (asynchronously)
-     * 
-     * @param cosmeticId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionDesignConsentAsync(String cosmeticId, final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionDesignConsentAsync(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest, final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductionDesignConsentValidateBeforeCall(cosmeticId, _callback);
+        okhttp3.Call localVarCall = createProductionDesignConsentValidateBeforeCall(cosmeticId, createProductionDesignConsentRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductionDesignSpecResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionDesignConsentRequest {
+        private final String cosmeticId;
+        private final CreateProductionDesignConsentRequest createProductionDesignConsentRequest;
+
+        private APIcreateProductionDesignConsentRequest(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest) {
+            this.cosmeticId = cosmeticId;
+            this.createProductionDesignConsentRequest = createProductionDesignConsentRequest;
+        }
+
+        /**
+         * Build call for createProductionDesignConsent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionDesignConsentCall(cosmeticId, createProductionDesignConsentRequest, _callback);
+        }
+
+        /**
+         * Execute createProductionDesignConsent request
+         * @return CreateProductionDesignSpecResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductionDesignSpecResponse execute() throws ApiException {
+            ApiResponse<CreateProductionDesignSpecResponse> localVarResp = createProductionDesignConsentWithHttpInfo(cosmeticId, createProductionDesignConsentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionDesignConsent request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductionDesignSpecResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductionDesignSpecResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionDesignConsentWithHttpInfo(cosmeticId, createProductionDesignConsentRequest);
+        }
+
+        /**
+         * Execute createProductionDesignConsent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
+            return createProductionDesignConsentAsync(cosmeticId, createProductionDesignConsentRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductionDesignSpec
+     * Opt a design in or out of physical production.
+     * 
      * @param cosmeticId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createProductionDesignConsentRequest  (required)
+     * @return APIcreateProductionDesignConsentRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -867,7 +1064,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductionDesignSpecCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionDesignConsentRequest createProductionDesignConsent(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest) {
+        return new APIcreateProductionDesignConsentRequest(cosmeticId, createProductionDesignConsentRequest);
+    }
+    private okhttp3.Call createProductionDesignSpecCall(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -882,7 +1082,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductionDesignSpecRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/designs/{cosmeticId}/spec"
@@ -903,7 +1103,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -915,97 +1115,138 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductionDesignSpecValidateBeforeCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionDesignSpecValidateBeforeCall(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'cosmeticId' is set
         if (cosmeticId == null) {
             throw new ApiException("Missing the required parameter 'cosmeticId' when calling createProductionDesignSpec(Async)");
         }
         
+        // verify the required parameter 'createProductionDesignSpecRequest' is set
+        if (createProductionDesignSpecRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductionDesignSpecRequest' when calling createProductionDesignSpec(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createProductionDesignSpecCall(cosmeticId, _callback);
+        okhttp3.Call localVarCall = createProductionDesignSpecCall(cosmeticId, createProductionDesignSpecRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set a design&#39;s production spec (category, materials, complexity, packaging).
-     * 
-     * @param cosmeticId  (required)
-     * @return CreateProductionDesignSpecResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductionDesignSpecResponse createProductionDesignSpec(String cosmeticId) throws ApiException {
-        ApiResponse<CreateProductionDesignSpecResponse> localVarResp = createProductionDesignSpecWithHttpInfo(cosmeticId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set a design&#39;s production spec (category, materials, complexity, packaging).
-     * 
-     * @param cosmeticId  (required)
-     * @return ApiResponse&lt;CreateProductionDesignSpecResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductionDesignSpecResponse> createProductionDesignSpecWithHttpInfo(String cosmeticId) throws ApiException {
-        okhttp3.Call localVarCall = createProductionDesignSpecValidateBeforeCall(cosmeticId, null);
+    private ApiResponse<CreateProductionDesignSpecResponse> createProductionDesignSpecWithHttpInfo(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductionDesignSpecValidateBeforeCall(cosmeticId, createProductionDesignSpecRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductionDesignSpecResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set a design&#39;s production spec (category, materials, complexity, packaging). (asynchronously)
-     * 
-     * @param cosmeticId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionDesignSpecAsync(String cosmeticId, final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionDesignSpecAsync(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest, final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductionDesignSpecValidateBeforeCall(cosmeticId, _callback);
+        okhttp3.Call localVarCall = createProductionDesignSpecValidateBeforeCall(cosmeticId, createProductionDesignSpecRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductionDesignSpecResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionDesignSpecRequest {
+        private final String cosmeticId;
+        private final CreateProductionDesignSpecRequest createProductionDesignSpecRequest;
+
+        private APIcreateProductionDesignSpecRequest(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest) {
+            this.cosmeticId = cosmeticId;
+            this.createProductionDesignSpecRequest = createProductionDesignSpecRequest;
+        }
+
+        /**
+         * Build call for createProductionDesignSpec
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionDesignSpecCall(cosmeticId, createProductionDesignSpecRequest, _callback);
+        }
+
+        /**
+         * Execute createProductionDesignSpec request
+         * @return CreateProductionDesignSpecResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductionDesignSpecResponse execute() throws ApiException {
+            ApiResponse<CreateProductionDesignSpecResponse> localVarResp = createProductionDesignSpecWithHttpInfo(cosmeticId, createProductionDesignSpecRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionDesignSpec request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductionDesignSpecResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductionDesignSpecResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionDesignSpecWithHttpInfo(cosmeticId, createProductionDesignSpecRequest);
+        }
+
+        /**
+         * Execute createProductionDesignSpec request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductionDesignSpecResponse> _callback) throws ApiException {
+            return createProductionDesignSpecAsync(cosmeticId, createProductionDesignSpecRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductionEstimate
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set a design&#39;s production spec (category, materials, complexity, packaging).
+     * 
+     * @param cosmeticId  (required)
+     * @param createProductionDesignSpecRequest  (required)
+     * @return APIcreateProductionDesignSpecRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1018,7 +1259,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductionEstimateCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionDesignSpecRequest createProductionDesignSpec(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest) {
+        return new APIcreateProductionDesignSpecRequest(cosmeticId, createProductionDesignSpecRequest);
+    }
+    private okhttp3.Call createProductionEstimateCall(CreateProductionEstimateRequest createProductionEstimateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1033,7 +1277,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductionEstimateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/estimate";
@@ -1053,7 +1297,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1065,90 +1309,130 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductionEstimateValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionEstimateValidateBeforeCall(CreateProductionEstimateRequest createProductionEstimateRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createProductionEstimateRequest' is set
+        if (createProductionEstimateRequest == null) {
+            throw new ApiException("Missing the required parameter 'createProductionEstimateRequest' when calling createProductionEstimate(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createProductionEstimateCall(_callback);
+        okhttp3.Call localVarCall = createProductionEstimateCall(createProductionEstimateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
-     * 
-     * @return CreateProductionEstimateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductionEstimateResponse createProductionEstimate() throws ApiException {
-        ApiResponse<CreateProductionEstimateResponse> localVarResp = createProductionEstimateWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
-     * 
-     * @return ApiResponse&lt;CreateProductionEstimateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductionEstimateResponse> createProductionEstimateWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createProductionEstimateValidateBeforeCall(null);
+    private ApiResponse<CreateProductionEstimateResponse> createProductionEstimateWithHttpInfo(CreateProductionEstimateRequest createProductionEstimateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductionEstimateValidateBeforeCall(createProductionEstimateRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductionEstimateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionEstimateAsync(final ApiCallback<CreateProductionEstimateResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionEstimateAsync(CreateProductionEstimateRequest createProductionEstimateRequest, final ApiCallback<CreateProductionEstimateResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductionEstimateValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createProductionEstimateValidateBeforeCall(createProductionEstimateRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductionEstimateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionEstimateRequest {
+        private final CreateProductionEstimateRequest createProductionEstimateRequest;
+
+        private APIcreateProductionEstimateRequest(CreateProductionEstimateRequest createProductionEstimateRequest) {
+            this.createProductionEstimateRequest = createProductionEstimateRequest;
+        }
+
+        /**
+         * Build call for createProductionEstimate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionEstimateCall(createProductionEstimateRequest, _callback);
+        }
+
+        /**
+         * Execute createProductionEstimate request
+         * @return CreateProductionEstimateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductionEstimateResponse execute() throws ApiException {
+            ApiResponse<CreateProductionEstimateResponse> localVarResp = createProductionEstimateWithHttpInfo(createProductionEstimateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionEstimate request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductionEstimateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductionEstimateResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionEstimateWithHttpInfo(createProductionEstimateRequest);
+        }
+
+        /**
+         * Execute createProductionEstimate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductionEstimateResponse> _callback) throws ApiException {
+            return createProductionEstimateAsync(createProductionEstimateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createProductionRunPurchase
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
+     * 
+     * @param createProductionEstimateRequest  (required)
+     * @return APIcreateProductionEstimateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1161,7 +1445,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createProductionRunPurchaseCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionEstimateRequest createProductionEstimate(CreateProductionEstimateRequest createProductionEstimateRequest) {
+        return new APIcreateProductionEstimateRequest(createProductionEstimateRequest);
+    }
+    private okhttp3.Call createProductionRunPurchaseCall(String id, CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1176,7 +1463,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createProductionRunPurchaseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/runs/{id}/purchase"
@@ -1197,7 +1484,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1209,7 +1496,7 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createProductionRunPurchaseValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createProductionRunPurchaseValidateBeforeCall(String id, CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1217,90 +1504,133 @@ public class ProductionApi {
         }
         
 
-        okhttp3.Call localVarCall = createProductionRunPurchaseCall(id, _callback);
+        okhttp3.Call localVarCall = createProductionRunPurchaseCall(id, createProductionRunPurchaseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Buy a limited-edition unit of a physical run (holder pricing applies).
-     * 
-     * @param id  (required)
-     * @return CreateProductionRunPurchaseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateProductionRunPurchaseResponse createProductionRunPurchase(String id) throws ApiException {
-        ApiResponse<CreateProductionRunPurchaseResponse> localVarResp = createProductionRunPurchaseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Buy a limited-edition unit of a physical run (holder pricing applies).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateProductionRunPurchaseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateProductionRunPurchaseResponse> createProductionRunPurchaseWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createProductionRunPurchaseValidateBeforeCall(id, null);
+    private ApiResponse<CreateProductionRunPurchaseResponse> createProductionRunPurchaseWithHttpInfo(String id, CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createProductionRunPurchaseValidateBeforeCall(id, createProductionRunPurchaseRequest, null);
         Type localVarReturnType = new TypeToken<CreateProductionRunPurchaseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Buy a limited-edition unit of a physical run (holder pricing applies). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createProductionRunPurchaseAsync(String id, final ApiCallback<CreateProductionRunPurchaseResponse> _callback) throws ApiException {
+    private okhttp3.Call createProductionRunPurchaseAsync(String id, CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest, final ApiCallback<CreateProductionRunPurchaseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createProductionRunPurchaseValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createProductionRunPurchaseValidateBeforeCall(id, createProductionRunPurchaseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateProductionRunPurchaseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateProductionRunPurchaseRequest {
+        private final String id;
+        private CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest;
+
+        private APIcreateProductionRunPurchaseRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createProductionRunPurchaseRequest
+         * @param createProductionRunPurchaseRequest  (optional)
+         * @return APIcreateProductionRunPurchaseRequest
+         */
+        public APIcreateProductionRunPurchaseRequest createProductionRunPurchaseRequest(CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest) {
+            this.createProductionRunPurchaseRequest = createProductionRunPurchaseRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createProductionRunPurchase
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createProductionRunPurchaseCall(id, createProductionRunPurchaseRequest, _callback);
+        }
+
+        /**
+         * Execute createProductionRunPurchase request
+         * @return CreateProductionRunPurchaseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateProductionRunPurchaseResponse execute() throws ApiException {
+            ApiResponse<CreateProductionRunPurchaseResponse> localVarResp = createProductionRunPurchaseWithHttpInfo(id, createProductionRunPurchaseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createProductionRunPurchase request with HTTP info returned
+         * @return ApiResponse&lt;CreateProductionRunPurchaseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateProductionRunPurchaseResponse> executeWithHttpInfo() throws ApiException {
+            return createProductionRunPurchaseWithHttpInfo(id, createProductionRunPurchaseRequest);
+        }
+
+        /**
+         * Execute createProductionRunPurchase request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateProductionRunPurchaseResponse> _callback) throws ApiException {
+            return createProductionRunPurchaseAsync(id, createProductionRunPurchaseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createReceiptRelist
+     * Buy a limited-edition unit of a physical run (holder pricing applies).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateProductionRunPurchaseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1313,7 +1643,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createReceiptRelistCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateProductionRunPurchaseRequest createProductionRunPurchase(String id) {
+        return new APIcreateProductionRunPurchaseRequest(id);
+    }
+    private okhttp3.Call createReceiptRelistCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1374,84 +1707,117 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Sell it again: a draft listing of something you bought on Crossly, carrying its purchase receipt so the next buyer inherits its provenance.
-     * 
-     * @param id  (required)
-     * @return CreateReceiptRelistResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateReceiptRelistResponse createReceiptRelist(String id) throws ApiException {
-        ApiResponse<CreateReceiptRelistResponse> localVarResp = createReceiptRelistWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Sell it again: a draft listing of something you bought on Crossly, carrying its purchase receipt so the next buyer inherits its provenance.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateReceiptRelistResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateReceiptRelistResponse> createReceiptRelistWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateReceiptRelistResponse> createReceiptRelistWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createReceiptRelistValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateReceiptRelistResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Sell it again: a draft listing of something you bought on Crossly, carrying its purchase receipt so the next buyer inherits its provenance. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createReceiptRelistAsync(String id, final ApiCallback<CreateReceiptRelistResponse> _callback) throws ApiException {
+    private okhttp3.Call createReceiptRelistAsync(String id, final ApiCallback<CreateReceiptRelistResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createReceiptRelistValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateReceiptRelistResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateReceiptRelistRequest {
+        private final String id;
+
+        private APIcreateReceiptRelistRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createReceiptRelist
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createReceiptRelistCall(id, _callback);
+        }
+
+        /**
+         * Execute createReceiptRelist request
+         * @return CreateReceiptRelistResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateReceiptRelistResponse execute() throws ApiException {
+            ApiResponse<CreateReceiptRelistResponse> localVarResp = createReceiptRelistWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createReceiptRelist request with HTTP info returned
+         * @return ApiResponse&lt;CreateReceiptRelistResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateReceiptRelistResponse> executeWithHttpInfo() throws ApiException {
+            return createReceiptRelistWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createReceiptRelist request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateReceiptRelistResponse> _callback) throws ApiException {
+            return createReceiptRelistAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getProductionBallot
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Sell it again: a draft listing of something you bought on Crossly, carrying its purchase receipt so the next buyer inherits its provenance.
+     * 
+     * @param id  (required)
+     * @return APIcreateReceiptRelistRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1464,7 +1830,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionBallotCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateReceiptRelistRequest createReceiptRelist(String id) {
+        return new APIcreateReceiptRelistRequest(id);
+    }
+    private okhttp3.Call getProductionBallotCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1519,81 +1888,114 @@ public class ProductionApi {
 
     }
 
-    /**
-     * The ballot: designs waiting for a physical run, most backed first, and whether you may vote.
-     * 
-     * @return GetProductionBallotResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionBallotResponse getProductionBallot() throws ApiException {
-        ApiResponse<GetProductionBallotResponse> localVarResp = getProductionBallotWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The ballot: designs waiting for a physical run, most backed first, and whether you may vote.
-     * 
-     * @return ApiResponse&lt;GetProductionBallotResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionBallotResponse> getProductionBallotWithHttpInfo() throws ApiException {
+    private ApiResponse<GetProductionBallotResponse> getProductionBallotWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getProductionBallotValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetProductionBallotResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The ballot: designs waiting for a physical run, most backed first, and whether you may vote. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionBallotAsync(final ApiCallback<GetProductionBallotResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionBallotAsync(final ApiCallback<GetProductionBallotResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionBallotValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetProductionBallotResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionBallotRequest {
+
+        private APIgetProductionBallotRequest() {
+        }
+
+        /**
+         * Build call for getProductionBallot
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionBallotCall(_callback);
+        }
+
+        /**
+         * Execute getProductionBallot request
+         * @return GetProductionBallotResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionBallotResponse execute() throws ApiException {
+            ApiResponse<GetProductionBallotResponse> localVarResp = getProductionBallotWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionBallot request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionBallotResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionBallotResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionBallotWithHttpInfo();
+        }
+
+        /**
+         * Execute getProductionBallot request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionBallotResponse> _callback) throws ApiException {
+            return getProductionBallotAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getProductionCandidate
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The ballot: designs waiting for a physical run, most backed first, and whether you may vote.
+     * 
+     * @return APIgetProductionBallotRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1606,7 +2008,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionCandidateCall(final ApiCallback _callback) throws ApiException {
+    public APIgetProductionBallotRequest getProductionBallot() {
+        return new APIgetProductionBallotRequest();
+    }
+    private okhttp3.Call getProductionCandidateCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1661,82 +2066,114 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Your designs that have graduated toward a physical run.
-     * 
-     * @return GetProductionCandidateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionCandidateResponse getProductionCandidate() throws ApiException {
-        ApiResponse<GetProductionCandidateResponse> localVarResp = getProductionCandidateWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your designs that have graduated toward a physical run.
-     * 
-     * @return ApiResponse&lt;GetProductionCandidateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionCandidateResponse> getProductionCandidateWithHttpInfo() throws ApiException {
+    private ApiResponse<GetProductionCandidateResponse> getProductionCandidateWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getProductionCandidateValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetProductionCandidateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your designs that have graduated toward a physical run. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionCandidateAsync(final ApiCallback<GetProductionCandidateResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionCandidateAsync(final ApiCallback<GetProductionCandidateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionCandidateValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetProductionCandidateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionCandidateRequest {
+
+        private APIgetProductionCandidateRequest() {
+        }
+
+        /**
+         * Build call for getProductionCandidate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionCandidateCall(_callback);
+        }
+
+        /**
+         * Execute getProductionCandidate request
+         * @return GetProductionCandidateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionCandidateResponse execute() throws ApiException {
+            ApiResponse<GetProductionCandidateResponse> localVarResp = getProductionCandidateWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionCandidate request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionCandidateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionCandidateResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionCandidateWithHttpInfo();
+        }
+
+        /**
+         * Execute getProductionCandidate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionCandidateResponse> _callback) throws ApiException {
+            return getProductionCandidateAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getProductionDesignPref
-     * @param cosmeticId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your designs that have graduated toward a physical run.
+     * 
+     * @return APIgetProductionCandidateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1749,7 +2186,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionDesignPrefCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
+    public APIgetProductionCandidateRequest getProductionCandidate() {
+        return new APIgetProductionCandidateRequest();
+    }
+    private okhttp3.Call getProductionDesignPrefCall(String cosmeticId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1810,84 +2250,117 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Read a design&#39;s production preferences (spec, brief, opt-out).
-     * 
-     * @param cosmeticId  (required)
-     * @return GetProductionDesignPrefResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionDesignPrefResponse getProductionDesignPref(String cosmeticId) throws ApiException {
-        ApiResponse<GetProductionDesignPrefResponse> localVarResp = getProductionDesignPrefWithHttpInfo(cosmeticId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Read a design&#39;s production preferences (spec, brief, opt-out).
-     * 
-     * @param cosmeticId  (required)
-     * @return ApiResponse&lt;GetProductionDesignPrefResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionDesignPrefResponse> getProductionDesignPrefWithHttpInfo(String cosmeticId) throws ApiException {
+    private ApiResponse<GetProductionDesignPrefResponse> getProductionDesignPrefWithHttpInfo(String cosmeticId) throws ApiException {
         okhttp3.Call localVarCall = getProductionDesignPrefValidateBeforeCall(cosmeticId, null);
         Type localVarReturnType = new TypeToken<GetProductionDesignPrefResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Read a design&#39;s production preferences (spec, brief, opt-out). (asynchronously)
-     * 
-     * @param cosmeticId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionDesignPrefAsync(String cosmeticId, final ApiCallback<GetProductionDesignPrefResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionDesignPrefAsync(String cosmeticId, final ApiCallback<GetProductionDesignPrefResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionDesignPrefValidateBeforeCall(cosmeticId, _callback);
         Type localVarReturnType = new TypeToken<GetProductionDesignPrefResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionDesignPrefRequest {
+        private final String cosmeticId;
+
+        private APIgetProductionDesignPrefRequest(String cosmeticId) {
+            this.cosmeticId = cosmeticId;
+        }
+
+        /**
+         * Build call for getProductionDesignPref
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionDesignPrefCall(cosmeticId, _callback);
+        }
+
+        /**
+         * Execute getProductionDesignPref request
+         * @return GetProductionDesignPrefResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionDesignPrefResponse execute() throws ApiException {
+            ApiResponse<GetProductionDesignPrefResponse> localVarResp = getProductionDesignPrefWithHttpInfo(cosmeticId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionDesignPref request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionDesignPrefResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionDesignPrefResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionDesignPrefWithHttpInfo(cosmeticId);
+        }
+
+        /**
+         * Execute getProductionDesignPref request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionDesignPrefResponse> _callback) throws ApiException {
+            return getProductionDesignPrefAsync(cosmeticId, _callback);
+        }
+    }
+
     /**
-     * Build call for getProductionDrop
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Read a design&#39;s production preferences (spec, brief, opt-out).
+     * 
+     * @param cosmeticId  (required)
+     * @return APIgetProductionDesignPrefRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1900,7 +2373,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionDropCall(final ApiCallback _callback) throws ApiException {
+    public APIgetProductionDesignPrefRequest getProductionDesignPref(String cosmeticId) {
+        return new APIgetProductionDesignPrefRequest(cosmeticId);
+    }
+    private okhttp3.Call getProductionDropCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1955,81 +2431,114 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Limited-edition units you own, with fulfillment status.
-     * 
-     * @return GetProductionDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionDropResponse getProductionDrop() throws ApiException {
-        ApiResponse<GetProductionDropResponse> localVarResp = getProductionDropWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Limited-edition units you own, with fulfillment status.
-     * 
-     * @return ApiResponse&lt;GetProductionDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionDropResponse> getProductionDropWithHttpInfo() throws ApiException {
+    private ApiResponse<GetProductionDropResponse> getProductionDropWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getProductionDropValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetProductionDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Limited-edition units you own, with fulfillment status. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionDropAsync(final ApiCallback<GetProductionDropResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionDropAsync(final ApiCallback<GetProductionDropResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionDropValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetProductionDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionDropRequest {
+
+        private APIgetProductionDropRequest() {
+        }
+
+        /**
+         * Build call for getProductionDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionDropCall(_callback);
+        }
+
+        /**
+         * Execute getProductionDrop request
+         * @return GetProductionDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionDropResponse execute() throws ApiException {
+            ApiResponse<GetProductionDropResponse> localVarResp = getProductionDropWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionDrop request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionDropResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionDropWithHttpInfo();
+        }
+
+        /**
+         * Execute getProductionDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionDropResponse> _callback) throws ApiException {
+            return getProductionDropAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getProductionEarning
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Limited-edition units you own, with fulfillment status.
+     * 
+     * @return APIgetProductionDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2042,7 +2551,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionEarningCall(final ApiCallback _callback) throws ApiException {
+    public APIgetProductionDropRequest getProductionDrop() {
+        return new APIgetProductionDropRequest();
+    }
+    private okhttp3.Call getProductionEarningCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2097,81 +2609,114 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Your CBX earnings from physical production (royalties + balance + lines).
-     * 
-     * @return GetProductionEarningResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionEarningResponse getProductionEarning() throws ApiException {
-        ApiResponse<GetProductionEarningResponse> localVarResp = getProductionEarningWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your CBX earnings from physical production (royalties + balance + lines).
-     * 
-     * @return ApiResponse&lt;GetProductionEarningResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionEarningResponse> getProductionEarningWithHttpInfo() throws ApiException {
+    private ApiResponse<GetProductionEarningResponse> getProductionEarningWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getProductionEarningValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetProductionEarningResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your CBX earnings from physical production (royalties + balance + lines). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionEarningAsync(final ApiCallback<GetProductionEarningResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionEarningAsync(final ApiCallback<GetProductionEarningResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionEarningValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetProductionEarningResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionEarningRequest {
+
+        private APIgetProductionEarningRequest() {
+        }
+
+        /**
+         * Build call for getProductionEarning
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionEarningCall(_callback);
+        }
+
+        /**
+         * Execute getProductionEarning request
+         * @return GetProductionEarningResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionEarningResponse execute() throws ApiException {
+            ApiResponse<GetProductionEarningResponse> localVarResp = getProductionEarningWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionEarning request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionEarningResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionEarningResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionEarningWithHttpInfo();
+        }
+
+        /**
+         * Execute getProductionEarning request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionEarningResponse> _callback) throws ApiException {
+            return getProductionEarningAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getProductionLine
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your CBX earnings from physical production (royalties + balance + lines).
+     * 
+     * @return APIgetProductionEarningRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2184,7 +2729,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionLineCall(final ApiCallback _callback) throws ApiException {
+    public APIgetProductionEarningRequest getProductionEarning() {
+        return new APIgetProductionEarningRequest();
+    }
+    private okhttp3.Call getProductionLineCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2239,82 +2787,114 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Your production lines dashboard (candidate + run + inventory).
-     * 
-     * @return GetProductionLineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionLineResponse getProductionLine() throws ApiException {
-        ApiResponse<GetProductionLineResponse> localVarResp = getProductionLineWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your production lines dashboard (candidate + run + inventory).
-     * 
-     * @return ApiResponse&lt;GetProductionLineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionLineResponse> getProductionLineWithHttpInfo() throws ApiException {
+    private ApiResponse<GetProductionLineResponse> getProductionLineWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getProductionLineValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetProductionLineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your production lines dashboard (candidate + run + inventory). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionLineAsync(final ApiCallback<GetProductionLineResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionLineAsync(final ApiCallback<GetProductionLineResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionLineValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetProductionLineResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionLineRequest {
+
+        private APIgetProductionLineRequest() {
+        }
+
+        /**
+         * Build call for getProductionLine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionLineCall(_callback);
+        }
+
+        /**
+         * Execute getProductionLine request
+         * @return GetProductionLineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionLineResponse execute() throws ApiException {
+            ApiResponse<GetProductionLineResponse> localVarResp = getProductionLineWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionLine request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionLineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionLineResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionLineWithHttpInfo();
+        }
+
+        /**
+         * Execute getProductionLine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionLineResponse> _callback) throws ApiException {
+            return getProductionLineAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getProductionPo
-     * @param candidateId  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your production lines dashboard (candidate + run + inventory).
+     * 
+     * @return APIgetProductionLineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2327,7 +2907,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionPoCall(String candidateId, final ApiCallback _callback) throws ApiException {
+    public APIgetProductionLineRequest getProductionLine() {
+        return new APIgetProductionLineRequest();
+    }
+    private okhttp3.Call getProductionPoCall(String candidateId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2386,85 +2969,125 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Ops: list purchase orders (optionally for one candidate). Admin PAT only.
-     * 
-     * @param candidateId  (optional)
-     * @return GetProductionPoResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionPoResponse getProductionPo(String candidateId) throws ApiException {
-        ApiResponse<GetProductionPoResponse> localVarResp = getProductionPoWithHttpInfo(candidateId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ops: list purchase orders (optionally for one candidate). Admin PAT only.
-     * 
-     * @param candidateId  (optional)
-     * @return ApiResponse&lt;GetProductionPoResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionPoResponse> getProductionPoWithHttpInfo(String candidateId) throws ApiException {
+    private ApiResponse<GetProductionPoResponse> getProductionPoWithHttpInfo(String candidateId) throws ApiException {
         okhttp3.Call localVarCall = getProductionPoValidateBeforeCall(candidateId, null);
         Type localVarReturnType = new TypeToken<GetProductionPoResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ops: list purchase orders (optionally for one candidate). Admin PAT only. (asynchronously)
-     * 
-     * @param candidateId  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionPoAsync(String candidateId, final ApiCallback<GetProductionPoResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionPoAsync(String candidateId, final ApiCallback<GetProductionPoResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionPoValidateBeforeCall(candidateId, _callback);
         Type localVarReturnType = new TypeToken<GetProductionPoResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionPoRequest {
+        private String candidateId;
+
+        private APIgetProductionPoRequest() {
+        }
+
+        /**
+         * Set candidateId
+         * @param candidateId  (optional)
+         * @return APIgetProductionPoRequest
+         */
+        public APIgetProductionPoRequest candidateId(String candidateId) {
+            this.candidateId = candidateId;
+            return this;
+        }
+
+        /**
+         * Build call for getProductionPo
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionPoCall(candidateId, _callback);
+        }
+
+        /**
+         * Execute getProductionPo request
+         * @return GetProductionPoResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionPoResponse execute() throws ApiException {
+            ApiResponse<GetProductionPoResponse> localVarResp = getProductionPoWithHttpInfo(candidateId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionPo request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionPoResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionPoResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionPoWithHttpInfo(candidateId);
+        }
+
+        /**
+         * Execute getProductionPo request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionPoResponse> _callback) throws ApiException {
+            return getProductionPoAsync(candidateId, _callback);
+        }
+    }
+
     /**
-     * Build call for getProductionPoReconcile
-     * @param poId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ops: list purchase orders (optionally for one candidate). Admin PAT only.
+     * 
+     * @return APIgetProductionPoRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2477,7 +3100,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionPoReconcileCall(String poId, final ApiCallback _callback) throws ApiException {
+    public APIgetProductionPoRequest getProductionPo() {
+        return new APIgetProductionPoRequest();
+    }
+    private okhttp3.Call getProductionPoReconcileCall(String poId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2538,84 +3164,117 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Ops: reconcile a PO&#39;s actuals against the estimate. Admin PAT only.
-     * 
-     * @param poId  (required)
-     * @return GetProductionPoReconcileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionPoReconcileResponse getProductionPoReconcile(String poId) throws ApiException {
-        ApiResponse<GetProductionPoReconcileResponse> localVarResp = getProductionPoReconcileWithHttpInfo(poId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ops: reconcile a PO&#39;s actuals against the estimate. Admin PAT only.
-     * 
-     * @param poId  (required)
-     * @return ApiResponse&lt;GetProductionPoReconcileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionPoReconcileResponse> getProductionPoReconcileWithHttpInfo(String poId) throws ApiException {
+    private ApiResponse<GetProductionPoReconcileResponse> getProductionPoReconcileWithHttpInfo(String poId) throws ApiException {
         okhttp3.Call localVarCall = getProductionPoReconcileValidateBeforeCall(poId, null);
         Type localVarReturnType = new TypeToken<GetProductionPoReconcileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ops: reconcile a PO&#39;s actuals against the estimate. Admin PAT only. (asynchronously)
-     * 
-     * @param poId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionPoReconcileAsync(String poId, final ApiCallback<GetProductionPoReconcileResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionPoReconcileAsync(String poId, final ApiCallback<GetProductionPoReconcileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionPoReconcileValidateBeforeCall(poId, _callback);
         Type localVarReturnType = new TypeToken<GetProductionPoReconcileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionPoReconcileRequest {
+        private final String poId;
+
+        private APIgetProductionPoReconcileRequest(String poId) {
+            this.poId = poId;
+        }
+
+        /**
+         * Build call for getProductionPoReconcile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionPoReconcileCall(poId, _callback);
+        }
+
+        /**
+         * Execute getProductionPoReconcile request
+         * @return GetProductionPoReconcileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionPoReconcileResponse execute() throws ApiException {
+            ApiResponse<GetProductionPoReconcileResponse> localVarResp = getProductionPoReconcileWithHttpInfo(poId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionPoReconcile request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionPoReconcileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionPoReconcileResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionPoReconcileWithHttpInfo(poId);
+        }
+
+        /**
+         * Execute getProductionPoReconcile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionPoReconcileResponse> _callback) throws ApiException {
+            return getProductionPoReconcileAsync(poId, _callback);
+        }
+    }
+
     /**
-     * Build call for getProductionRun
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ops: reconcile a PO&#39;s actuals against the estimate. Admin PAT only.
+     * 
+     * @param poId  (required)
+     * @return APIgetProductionPoReconcileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2628,7 +3287,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getProductionRunCall(final ApiCallback _callback) throws ApiException {
+    public APIgetProductionPoReconcileRequest getProductionPoReconcile(String poId) {
+        return new APIgetProductionPoReconcileRequest(poId);
+    }
+    private okhttp3.Call getProductionRunCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2683,82 +3345,114 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Browse open limited-edition physical runs (graduated designs).
-     * 
-     * @return GetProductionRunResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetProductionRunResponse getProductionRun() throws ApiException {
-        ApiResponse<GetProductionRunResponse> localVarResp = getProductionRunWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Browse open limited-edition physical runs (graduated designs).
-     * 
-     * @return ApiResponse&lt;GetProductionRunResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetProductionRunResponse> getProductionRunWithHttpInfo() throws ApiException {
+    private ApiResponse<GetProductionRunResponse> getProductionRunWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getProductionRunValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetProductionRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Browse open limited-edition physical runs (graduated designs). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getProductionRunAsync(final ApiCallback<GetProductionRunResponse> _callback) throws ApiException {
+    private okhttp3.Call getProductionRunAsync(final ApiCallback<GetProductionRunResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getProductionRunValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetProductionRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetProductionRunRequest {
+
+        private APIgetProductionRunRequest() {
+        }
+
+        /**
+         * Build call for getProductionRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProductionRunCall(_callback);
+        }
+
+        /**
+         * Execute getProductionRun request
+         * @return GetProductionRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetProductionRunResponse execute() throws ApiException {
+            ApiResponse<GetProductionRunResponse> localVarResp = getProductionRunWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProductionRun request with HTTP info returned
+         * @return ApiResponse&lt;GetProductionRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetProductionRunResponse> executeWithHttpInfo() throws ApiException {
+            return getProductionRunWithHttpInfo();
+        }
+
+        /**
+         * Execute getProductionRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetProductionRunResponse> _callback) throws ApiException {
+            return getProductionRunAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getShopListingProvenance
-     * @param slug  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Browse open limited-edition physical runs (graduated designs).
+     * 
+     * @return APIgetProductionRunRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2771,7 +3465,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getShopListingProvenanceCall(String slug, final ApiCallback _callback) throws ApiException {
+    public APIgetProductionRunRequest getProductionRun() {
+        return new APIgetProductionRunRequest();
+    }
+    private okhttp3.Call getShopListingProvenanceCall(String slug, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2832,85 +3529,117 @@ public class ProductionApi {
 
     }
 
-    /**
-     * Crossly provenance behind a shop listing: owners on Crossly and since when (never who or for how much). Null when not bought here.
-     * 
-     * @param slug  (required)
-     * @return GetShopListingProvenanceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetShopListingProvenanceResponse getShopListingProvenance(String slug) throws ApiException {
-        ApiResponse<GetShopListingProvenanceResponse> localVarResp = getShopListingProvenanceWithHttpInfo(slug);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Crossly provenance behind a shop listing: owners on Crossly and since when (never who or for how much). Null when not bought here.
-     * 
-     * @param slug  (required)
-     * @return ApiResponse&lt;GetShopListingProvenanceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetShopListingProvenanceResponse> getShopListingProvenanceWithHttpInfo(String slug) throws ApiException {
+    private ApiResponse<GetShopListingProvenanceResponse> getShopListingProvenanceWithHttpInfo(String slug) throws ApiException {
         okhttp3.Call localVarCall = getShopListingProvenanceValidateBeforeCall(slug, null);
         Type localVarReturnType = new TypeToken<GetShopListingProvenanceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Crossly provenance behind a shop listing: owners on Crossly and since when (never who or for how much). Null when not bought here. (asynchronously)
-     * 
-     * @param slug  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getShopListingProvenanceAsync(String slug, final ApiCallback<GetShopListingProvenanceResponse> _callback) throws ApiException {
+    private okhttp3.Call getShopListingProvenanceAsync(String slug, final ApiCallback<GetShopListingProvenanceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getShopListingProvenanceValidateBeforeCall(slug, _callback);
         Type localVarReturnType = new TypeToken<GetShopListingProvenanceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetShopListingProvenanceRequest {
+        private final String slug;
+
+        private APIgetShopListingProvenanceRequest(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Build call for getShopListingProvenance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getShopListingProvenanceCall(slug, _callback);
+        }
+
+        /**
+         * Execute getShopListingProvenance request
+         * @return GetShopListingProvenanceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetShopListingProvenanceResponse execute() throws ApiException {
+            ApiResponse<GetShopListingProvenanceResponse> localVarResp = getShopListingProvenanceWithHttpInfo(slug);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getShopListingProvenance request with HTTP info returned
+         * @return ApiResponse&lt;GetShopListingProvenanceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetShopListingProvenanceResponse> executeWithHttpInfo() throws ApiException {
+            return getShopListingProvenanceWithHttpInfo(slug);
+        }
+
+        /**
+         * Execute getShopListingProvenance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetShopListingProvenanceResponse> _callback) throws ApiException {
+            return getShopListingProvenanceAsync(slug, _callback);
+        }
+    }
+
     /**
-     * Build call for updateProductionPo
-     * @param poId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Crossly provenance behind a shop listing: owners on Crossly and since when (never who or for how much). Null when not bought here.
+     * 
+     * @param slug  (required)
+     * @return APIgetShopListingProvenanceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2923,7 +3652,10 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateProductionPoCall(String poId, final ApiCallback _callback) throws ApiException {
+    public APIgetShopListingProvenanceRequest getShopListingProvenance(String slug) {
+        return new APIgetShopListingProvenanceRequest(slug);
+    }
+    private okhttp3.Call updateProductionPoCall(String poId, UpdateProductionPoRequest updateProductionPoRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2938,7 +3670,7 @@ public class ProductionApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateProductionPoRequest;
 
         // create path and map variables
         String localVarPath = "/v1/production/pos/{poId}"
@@ -2959,7 +3691,7 @@ public class ProductionApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2971,73 +3703,138 @@ public class ProductionApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateProductionPoValidateBeforeCall(String poId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateProductionPoValidateBeforeCall(String poId, UpdateProductionPoRequest updateProductionPoRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'poId' is set
         if (poId == null) {
             throw new ApiException("Missing the required parameter 'poId' when calling updateProductionPo(Async)");
         }
         
+        // verify the required parameter 'updateProductionPoRequest' is set
+        if (updateProductionPoRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateProductionPoRequest' when calling updateProductionPo(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateProductionPoCall(poId, _callback);
+        okhttp3.Call localVarCall = updateProductionPoCall(poId, updateProductionPoRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
-     * 
-     * @param poId  (required)
-     * @return UpdateProductionPoResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateProductionPoResponse updateProductionPo(String poId) throws ApiException {
-        ApiResponse<UpdateProductionPoResponse> localVarResp = updateProductionPoWithHttpInfo(poId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
-     * 
-     * @param poId  (required)
-     * @return ApiResponse&lt;UpdateProductionPoResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateProductionPoResponse> updateProductionPoWithHttpInfo(String poId) throws ApiException {
-        okhttp3.Call localVarCall = updateProductionPoValidateBeforeCall(poId, null);
+    private ApiResponse<UpdateProductionPoResponse> updateProductionPoWithHttpInfo(String poId, UpdateProductionPoRequest updateProductionPoRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateProductionPoValidateBeforeCall(poId, updateProductionPoRequest, null);
         Type localVarReturnType = new TypeToken<UpdateProductionPoResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateProductionPoAsync(String poId, UpdateProductionPoRequest updateProductionPoRequest, final ApiCallback<UpdateProductionPoResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateProductionPoValidateBeforeCall(poId, updateProductionPoRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateProductionPoResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateProductionPoRequest {
+        private final String poId;
+        private final UpdateProductionPoRequest updateProductionPoRequest;
+
+        private APIupdateProductionPoRequest(String poId, UpdateProductionPoRequest updateProductionPoRequest) {
+            this.poId = poId;
+            this.updateProductionPoRequest = updateProductionPoRequest;
+        }
+
+        /**
+         * Build call for updateProductionPo
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateProductionPoCall(poId, updateProductionPoRequest, _callback);
+        }
+
+        /**
+         * Execute updateProductionPo request
+         * @return UpdateProductionPoResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateProductionPoResponse execute() throws ApiException {
+            ApiResponse<UpdateProductionPoResponse> localVarResp = updateProductionPoWithHttpInfo(poId, updateProductionPoRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateProductionPo request with HTTP info returned
+         * @return ApiResponse&lt;UpdateProductionPoResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateProductionPoResponse> executeWithHttpInfo() throws ApiException {
+            return updateProductionPoWithHttpInfo(poId, updateProductionPoRequest);
+        }
+
+        /**
+         * Execute updateProductionPo request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateProductionPoResponse> _callback) throws ApiException {
+            return updateProductionPoAsync(poId, updateProductionPoRequest, _callback);
+        }
+    }
+
     /**
-     * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only. (asynchronously)
+     * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
      * 
      * @param poId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateProductionPoRequest  (required)
+     * @return APIupdateProductionPoRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3050,11 +3847,7 @@ public class ProductionApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateProductionPoAsync(String poId, final ApiCallback<UpdateProductionPoResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateProductionPoValidateBeforeCall(poId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateProductionPoResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateProductionPoRequest updateProductionPo(String poId, UpdateProductionPoRequest updateProductionPoRequest) {
+        return new APIupdateProductionPoRequest(poId, updateProductionPoRequest);
     }
 }

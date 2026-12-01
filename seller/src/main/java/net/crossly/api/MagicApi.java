@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,10 +28,15 @@ import java.io.IOException;
 
 
 import net.crossly.model.magic.CreateMagicAutoDecisionUndoResponse;
+import net.crossly.model.magic.CreateMagicAutoItemRequest;
 import net.crossly.model.magic.CreateMagicAutoItemResponse;
+import net.crossly.model.magic.CreateMagicAutoRunRequest;
 import net.crossly.model.magic.CreateMagicAutoRunResponse;
+import net.crossly.model.magic.CreateMagicAutoRunSwipeRequest;
 import net.crossly.model.magic.CreateMagicAutoRunSwipeResponse;
+import net.crossly.model.magic.CreateMagicScanRequest;
 import net.crossly.model.magic.CreateMagicScanResponse;
+import net.crossly.model.magic.CreateMagicScanSynthesizeRequest;
 import net.crossly.model.magic.CreateMagicScanSynthesizeResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.magic.GetMagicAutoSettingResponse;
@@ -39,7 +44,6 @@ import net.crossly.model.magic.GetMagicDraftResponse;
 import net.crossly.model.magic.ListMagicAutoRunDecisionsResponse;
 import net.crossly.model.magic.ListMagicRecentResponse;
 import java.util.UUID;
-import net.crossly.model.magic.UpdateMagicAutoSettingRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -84,25 +88,7 @@ public class MagicApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createMagicAutoDecisionUndo
-     * @param decisionId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMagicAutoDecisionUndoCall(UUID decisionId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoDecisionUndoCall(UUID decisionId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -163,84 +149,117 @@ public class MagicApi {
 
     }
 
-    /**
-     * Undo an automated Magic List decision, deleting its unpublished draft.
-     * 
-     * @param decisionId  (required)
-     * @return CreateMagicAutoDecisionUndoResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMagicAutoDecisionUndoResponse createMagicAutoDecisionUndo(UUID decisionId) throws ApiException {
-        ApiResponse<CreateMagicAutoDecisionUndoResponse> localVarResp = createMagicAutoDecisionUndoWithHttpInfo(decisionId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Undo an automated Magic List decision, deleting its unpublished draft.
-     * 
-     * @param decisionId  (required)
-     * @return ApiResponse&lt;CreateMagicAutoDecisionUndoResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMagicAutoDecisionUndoResponse> createMagicAutoDecisionUndoWithHttpInfo(UUID decisionId) throws ApiException {
+    private ApiResponse<CreateMagicAutoDecisionUndoResponse> createMagicAutoDecisionUndoWithHttpInfo(UUID decisionId) throws ApiException {
         okhttp3.Call localVarCall = createMagicAutoDecisionUndoValidateBeforeCall(decisionId, null);
         Type localVarReturnType = new TypeToken<CreateMagicAutoDecisionUndoResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Undo an automated Magic List decision, deleting its unpublished draft. (asynchronously)
-     * 
-     * @param decisionId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMagicAutoDecisionUndoAsync(UUID decisionId, final ApiCallback<CreateMagicAutoDecisionUndoResponse> _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoDecisionUndoAsync(UUID decisionId, final ApiCallback<CreateMagicAutoDecisionUndoResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createMagicAutoDecisionUndoValidateBeforeCall(decisionId, _callback);
         Type localVarReturnType = new TypeToken<CreateMagicAutoDecisionUndoResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMagicAutoDecisionUndoRequest {
+        private final UUID decisionId;
+
+        private APIcreateMagicAutoDecisionUndoRequest(UUID decisionId) {
+            this.decisionId = decisionId;
+        }
+
+        /**
+         * Build call for createMagicAutoDecisionUndo
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMagicAutoDecisionUndoCall(decisionId, _callback);
+        }
+
+        /**
+         * Execute createMagicAutoDecisionUndo request
+         * @return CreateMagicAutoDecisionUndoResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMagicAutoDecisionUndoResponse execute() throws ApiException {
+            ApiResponse<CreateMagicAutoDecisionUndoResponse> localVarResp = createMagicAutoDecisionUndoWithHttpInfo(decisionId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMagicAutoDecisionUndo request with HTTP info returned
+         * @return ApiResponse&lt;CreateMagicAutoDecisionUndoResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMagicAutoDecisionUndoResponse> executeWithHttpInfo() throws ApiException {
+            return createMagicAutoDecisionUndoWithHttpInfo(decisionId);
+        }
+
+        /**
+         * Execute createMagicAutoDecisionUndo request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMagicAutoDecisionUndoResponse> _callback) throws ApiException {
+            return createMagicAutoDecisionUndoAsync(decisionId, _callback);
+        }
+    }
+
     /**
-     * Build call for createMagicAutoItem
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Undo an automated Magic List decision, deleting its unpublished draft.
+     * 
+     * @param decisionId  (required)
+     * @return APIcreateMagicAutoDecisionUndoRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -253,7 +272,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMagicAutoItemCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateMagicAutoDecisionUndoRequest createMagicAutoDecisionUndo(UUID decisionId) {
+        return new APIcreateMagicAutoDecisionUndoRequest(decisionId);
+    }
+    private okhttp3.Call createMagicAutoItemCall(CreateMagicAutoItemRequest createMagicAutoItemRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -268,7 +290,7 @@ public class MagicApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMagicAutoItemRequest;
 
         // create path and map variables
         String localVarPath = "/v1/magic/auto/items";
@@ -288,7 +310,7 @@ public class MagicApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -300,90 +322,130 @@ public class MagicApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMagicAutoItemValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoItemValidateBeforeCall(CreateMagicAutoItemRequest createMagicAutoItemRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createMagicAutoItemRequest' is set
+        if (createMagicAutoItemRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMagicAutoItemRequest' when calling createMagicAutoItem(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createMagicAutoItemCall(_callback);
+        okhttp3.Call localVarCall = createMagicAutoItemCall(createMagicAutoItemRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Scan one item and match it automatically (drafts only, never publishes).
-     * 
-     * @return CreateMagicAutoItemResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMagicAutoItemResponse createMagicAutoItem() throws ApiException {
-        ApiResponse<CreateMagicAutoItemResponse> localVarResp = createMagicAutoItemWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Scan one item and match it automatically (drafts only, never publishes).
-     * 
-     * @return ApiResponse&lt;CreateMagicAutoItemResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMagicAutoItemResponse> createMagicAutoItemWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createMagicAutoItemValidateBeforeCall(null);
+    private ApiResponse<CreateMagicAutoItemResponse> createMagicAutoItemWithHttpInfo(CreateMagicAutoItemRequest createMagicAutoItemRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMagicAutoItemValidateBeforeCall(createMagicAutoItemRequest, null);
         Type localVarReturnType = new TypeToken<CreateMagicAutoItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Scan one item and match it automatically (drafts only, never publishes). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMagicAutoItemAsync(final ApiCallback<CreateMagicAutoItemResponse> _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoItemAsync(CreateMagicAutoItemRequest createMagicAutoItemRequest, final ApiCallback<CreateMagicAutoItemResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMagicAutoItemValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createMagicAutoItemValidateBeforeCall(createMagicAutoItemRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateMagicAutoItemResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMagicAutoItemRequest {
+        private final CreateMagicAutoItemRequest createMagicAutoItemRequest;
+
+        private APIcreateMagicAutoItemRequest(CreateMagicAutoItemRequest createMagicAutoItemRequest) {
+            this.createMagicAutoItemRequest = createMagicAutoItemRequest;
+        }
+
+        /**
+         * Build call for createMagicAutoItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMagicAutoItemCall(createMagicAutoItemRequest, _callback);
+        }
+
+        /**
+         * Execute createMagicAutoItem request
+         * @return CreateMagicAutoItemResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMagicAutoItemResponse execute() throws ApiException {
+            ApiResponse<CreateMagicAutoItemResponse> localVarResp = createMagicAutoItemWithHttpInfo(createMagicAutoItemRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMagicAutoItem request with HTTP info returned
+         * @return ApiResponse&lt;CreateMagicAutoItemResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMagicAutoItemResponse> executeWithHttpInfo() throws ApiException {
+            return createMagicAutoItemWithHttpInfo(createMagicAutoItemRequest);
+        }
+
+        /**
+         * Execute createMagicAutoItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMagicAutoItemResponse> _callback) throws ApiException {
+            return createMagicAutoItemAsync(createMagicAutoItemRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createMagicAutoRun
-     * @param runId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Scan one item and match it automatically (drafts only, never publishes).
+     * 
+     * @param createMagicAutoItemRequest  (required)
+     * @return APIcreateMagicAutoItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -396,7 +458,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMagicAutoRunCall(UUID runId, final ApiCallback _callback) throws ApiException {
+    public APIcreateMagicAutoItemRequest createMagicAutoItem(CreateMagicAutoItemRequest createMagicAutoItemRequest) {
+        return new APIcreateMagicAutoItemRequest(createMagicAutoItemRequest);
+    }
+    private okhttp3.Call createMagicAutoRunCall(UUID runId, CreateMagicAutoRunRequest createMagicAutoRunRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -411,7 +476,7 @@ public class MagicApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMagicAutoRunRequest;
 
         // create path and map variables
         String localVarPath = "/v1/magic/auto/runs/{runId}"
@@ -432,7 +497,7 @@ public class MagicApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -444,7 +509,7 @@ public class MagicApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMagicAutoRunValidateBeforeCall(UUID runId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoRunValidateBeforeCall(UUID runId, CreateMagicAutoRunRequest createMagicAutoRunRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'runId' is set
         if (runId == null) {
@@ -452,90 +517,133 @@ public class MagicApi {
         }
         
 
-        okhttp3.Call localVarCall = createMagicAutoRunCall(runId, _callback);
+        okhttp3.Call localVarCall = createMagicAutoRunCall(runId, createMagicAutoRunRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
-     * 
-     * @param runId  (required)
-     * @return CreateMagicAutoRunResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMagicAutoRunResponse createMagicAutoRun(UUID runId) throws ApiException {
-        ApiResponse<CreateMagicAutoRunResponse> localVarResp = createMagicAutoRunWithHttpInfo(runId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
-     * 
-     * @param runId  (required)
-     * @return ApiResponse&lt;CreateMagicAutoRunResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMagicAutoRunResponse> createMagicAutoRunWithHttpInfo(UUID runId) throws ApiException {
-        okhttp3.Call localVarCall = createMagicAutoRunValidateBeforeCall(runId, null);
+    private ApiResponse<CreateMagicAutoRunResponse> createMagicAutoRunWithHttpInfo(UUID runId, CreateMagicAutoRunRequest createMagicAutoRunRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMagicAutoRunValidateBeforeCall(runId, createMagicAutoRunRequest, null);
         Type localVarReturnType = new TypeToken<CreateMagicAutoRunResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Score a Magic List run automatically; a confident match in auto mode becomes a draft. (asynchronously)
-     * 
-     * @param runId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMagicAutoRunAsync(UUID runId, final ApiCallback<CreateMagicAutoRunResponse> _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoRunAsync(UUID runId, CreateMagicAutoRunRequest createMagicAutoRunRequest, final ApiCallback<CreateMagicAutoRunResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMagicAutoRunValidateBeforeCall(runId, _callback);
+        okhttp3.Call localVarCall = createMagicAutoRunValidateBeforeCall(runId, createMagicAutoRunRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateMagicAutoRunResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMagicAutoRunRequest {
+        private final UUID runId;
+        private CreateMagicAutoRunRequest createMagicAutoRunRequest;
+
+        private APIcreateMagicAutoRunRequest(UUID runId) {
+            this.runId = runId;
+        }
+
+        /**
+         * Set createMagicAutoRunRequest
+         * @param createMagicAutoRunRequest  (optional)
+         * @return APIcreateMagicAutoRunRequest
+         */
+        public APIcreateMagicAutoRunRequest createMagicAutoRunRequest(CreateMagicAutoRunRequest createMagicAutoRunRequest) {
+            this.createMagicAutoRunRequest = createMagicAutoRunRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createMagicAutoRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMagicAutoRunCall(runId, createMagicAutoRunRequest, _callback);
+        }
+
+        /**
+         * Execute createMagicAutoRun request
+         * @return CreateMagicAutoRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMagicAutoRunResponse execute() throws ApiException {
+            ApiResponse<CreateMagicAutoRunResponse> localVarResp = createMagicAutoRunWithHttpInfo(runId, createMagicAutoRunRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMagicAutoRun request with HTTP info returned
+         * @return ApiResponse&lt;CreateMagicAutoRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMagicAutoRunResponse> executeWithHttpInfo() throws ApiException {
+            return createMagicAutoRunWithHttpInfo(runId, createMagicAutoRunRequest);
+        }
+
+        /**
+         * Execute createMagicAutoRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMagicAutoRunResponse> _callback) throws ApiException {
+            return createMagicAutoRunAsync(runId, createMagicAutoRunRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createMagicAutoRunSwipe
+     * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
+     * 
      * @param runId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateMagicAutoRunRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -548,7 +656,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMagicAutoRunSwipeCall(UUID runId, final ApiCallback _callback) throws ApiException {
+    public APIcreateMagicAutoRunRequest createMagicAutoRun(UUID runId) {
+        return new APIcreateMagicAutoRunRequest(runId);
+    }
+    private okhttp3.Call createMagicAutoRunSwipeCall(UUID runId, CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -563,7 +674,7 @@ public class MagicApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMagicAutoRunSwipeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/magic/auto/runs/{runId}/swipes"
@@ -584,7 +695,7 @@ public class MagicApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -596,7 +707,7 @@ public class MagicApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMagicAutoRunSwipeValidateBeforeCall(UUID runId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoRunSwipeValidateBeforeCall(UUID runId, CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'runId' is set
         if (runId == null) {
@@ -604,89 +715,133 @@ public class MagicApi {
         }
         
 
-        okhttp3.Call localVarCall = createMagicAutoRunSwipeCall(runId, _callback);
+        okhttp3.Call localVarCall = createMagicAutoRunSwipeCall(runId, createMagicAutoRunSwipeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-     * 
-     * @param runId  (required)
-     * @return CreateMagicAutoRunSwipeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMagicAutoRunSwipeResponse createMagicAutoRunSwipe(UUID runId) throws ApiException {
-        ApiResponse<CreateMagicAutoRunSwipeResponse> localVarResp = createMagicAutoRunSwipeWithHttpInfo(runId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-     * 
-     * @param runId  (required)
-     * @return ApiResponse&lt;CreateMagicAutoRunSwipeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMagicAutoRunSwipeResponse> createMagicAutoRunSwipeWithHttpInfo(UUID runId) throws ApiException {
-        okhttp3.Call localVarCall = createMagicAutoRunSwipeValidateBeforeCall(runId, null);
+    private ApiResponse<CreateMagicAutoRunSwipeResponse> createMagicAutoRunSwipeWithHttpInfo(UUID runId, CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMagicAutoRunSwipeValidateBeforeCall(runId, createMagicAutoRunSwipeRequest, null);
         Type localVarReturnType = new TypeToken<CreateMagicAutoRunSwipeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Record a seller swipe session (kept and rejected match keys) for a Magic List run. (asynchronously)
-     * 
-     * @param runId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMagicAutoRunSwipeAsync(UUID runId, final ApiCallback<CreateMagicAutoRunSwipeResponse> _callback) throws ApiException {
+    private okhttp3.Call createMagicAutoRunSwipeAsync(UUID runId, CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest, final ApiCallback<CreateMagicAutoRunSwipeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMagicAutoRunSwipeValidateBeforeCall(runId, _callback);
+        okhttp3.Call localVarCall = createMagicAutoRunSwipeValidateBeforeCall(runId, createMagicAutoRunSwipeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateMagicAutoRunSwipeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMagicAutoRunSwipeRequest {
+        private final UUID runId;
+        private CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest;
+
+        private APIcreateMagicAutoRunSwipeRequest(UUID runId) {
+            this.runId = runId;
+        }
+
+        /**
+         * Set createMagicAutoRunSwipeRequest
+         * @param createMagicAutoRunSwipeRequest  (optional)
+         * @return APIcreateMagicAutoRunSwipeRequest
+         */
+        public APIcreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest(CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest) {
+            this.createMagicAutoRunSwipeRequest = createMagicAutoRunSwipeRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createMagicAutoRunSwipe
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMagicAutoRunSwipeCall(runId, createMagicAutoRunSwipeRequest, _callback);
+        }
+
+        /**
+         * Execute createMagicAutoRunSwipe request
+         * @return CreateMagicAutoRunSwipeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMagicAutoRunSwipeResponse execute() throws ApiException {
+            ApiResponse<CreateMagicAutoRunSwipeResponse> localVarResp = createMagicAutoRunSwipeWithHttpInfo(runId, createMagicAutoRunSwipeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMagicAutoRunSwipe request with HTTP info returned
+         * @return ApiResponse&lt;CreateMagicAutoRunSwipeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMagicAutoRunSwipeResponse> executeWithHttpInfo() throws ApiException {
+            return createMagicAutoRunSwipeWithHttpInfo(runId, createMagicAutoRunSwipeRequest);
+        }
+
+        /**
+         * Execute createMagicAutoRunSwipe request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMagicAutoRunSwipeResponse> _callback) throws ApiException {
+            return createMagicAutoRunSwipeAsync(runId, createMagicAutoRunSwipeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createMagicScan
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
+     * 
+     * @param runId  (required)
+     * @return APIcreateMagicAutoRunSwipeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -699,7 +854,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMagicScanCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateMagicAutoRunSwipeRequest createMagicAutoRunSwipe(UUID runId) {
+        return new APIcreateMagicAutoRunSwipeRequest(runId);
+    }
+    private okhttp3.Call createMagicScanCall(CreateMagicScanRequest createMagicScanRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -714,7 +872,7 @@ public class MagicApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMagicScanRequest;
 
         // create path and map variables
         String localVarPath = "/v1/magic/scan";
@@ -734,7 +892,7 @@ public class MagicApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -746,90 +904,130 @@ public class MagicApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMagicScanValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMagicScanValidateBeforeCall(CreateMagicScanRequest createMagicScanRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createMagicScanRequest' is set
+        if (createMagicScanRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMagicScanRequest' when calling createMagicScan(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createMagicScanCall(_callback);
+        okhttp3.Call localVarCall = createMagicScanCall(createMagicScanRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Run a Magic List image scan.
-     * 
-     * @return CreateMagicScanResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMagicScanResponse createMagicScan() throws ApiException {
-        ApiResponse<CreateMagicScanResponse> localVarResp = createMagicScanWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Run a Magic List image scan.
-     * 
-     * @return ApiResponse&lt;CreateMagicScanResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMagicScanResponse> createMagicScanWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createMagicScanValidateBeforeCall(null);
+    private ApiResponse<CreateMagicScanResponse> createMagicScanWithHttpInfo(CreateMagicScanRequest createMagicScanRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMagicScanValidateBeforeCall(createMagicScanRequest, null);
         Type localVarReturnType = new TypeToken<CreateMagicScanResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Run a Magic List image scan. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMagicScanAsync(final ApiCallback<CreateMagicScanResponse> _callback) throws ApiException {
+    private okhttp3.Call createMagicScanAsync(CreateMagicScanRequest createMagicScanRequest, final ApiCallback<CreateMagicScanResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMagicScanValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createMagicScanValidateBeforeCall(createMagicScanRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateMagicScanResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMagicScanRequest {
+        private final CreateMagicScanRequest createMagicScanRequest;
+
+        private APIcreateMagicScanRequest(CreateMagicScanRequest createMagicScanRequest) {
+            this.createMagicScanRequest = createMagicScanRequest;
+        }
+
+        /**
+         * Build call for createMagicScan
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMagicScanCall(createMagicScanRequest, _callback);
+        }
+
+        /**
+         * Execute createMagicScan request
+         * @return CreateMagicScanResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMagicScanResponse execute() throws ApiException {
+            ApiResponse<CreateMagicScanResponse> localVarResp = createMagicScanWithHttpInfo(createMagicScanRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMagicScan request with HTTP info returned
+         * @return ApiResponse&lt;CreateMagicScanResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMagicScanResponse> executeWithHttpInfo() throws ApiException {
+            return createMagicScanWithHttpInfo(createMagicScanRequest);
+        }
+
+        /**
+         * Execute createMagicScan request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMagicScanResponse> _callback) throws ApiException {
+            return createMagicScanAsync(createMagicScanRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createMagicScanSynthesize
-     * @param runId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
+     * 
+     * @param createMagicScanRequest  (required)
+     * @return APIcreateMagicScanRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -842,7 +1040,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMagicScanSynthesizeCall(UUID runId, final ApiCallback _callback) throws ApiException {
+    public APIcreateMagicScanRequest createMagicScan(CreateMagicScanRequest createMagicScanRequest) {
+        return new APIcreateMagicScanRequest(createMagicScanRequest);
+    }
+    private okhttp3.Call createMagicScanSynthesizeCall(UUID runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -857,7 +1058,7 @@ public class MagicApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createMagicScanSynthesizeRequest;
 
         // create path and map variables
         String localVarPath = "/v1/magic/scan/{runId}/synthesize"
@@ -878,7 +1079,7 @@ public class MagicApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -890,97 +1091,138 @@ public class MagicApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMagicScanSynthesizeValidateBeforeCall(UUID runId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createMagicScanSynthesizeValidateBeforeCall(UUID runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'runId' is set
         if (runId == null) {
             throw new ApiException("Missing the required parameter 'runId' when calling createMagicScanSynthesize(Async)");
         }
         
+        // verify the required parameter 'createMagicScanSynthesizeRequest' is set
+        if (createMagicScanSynthesizeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createMagicScanSynthesizeRequest' when calling createMagicScanSynthesize(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createMagicScanSynthesizeCall(runId, _callback);
+        okhttp3.Call localVarCall = createMagicScanSynthesizeCall(runId, createMagicScanSynthesizeRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Synthesize a draft from confirmed matches.
-     * 
-     * @param runId  (required)
-     * @return CreateMagicScanSynthesizeResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateMagicScanSynthesizeResponse createMagicScanSynthesize(UUID runId) throws ApiException {
-        ApiResponse<CreateMagicScanSynthesizeResponse> localVarResp = createMagicScanSynthesizeWithHttpInfo(runId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Synthesize a draft from confirmed matches.
-     * 
-     * @param runId  (required)
-     * @return ApiResponse&lt;CreateMagicScanSynthesizeResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateMagicScanSynthesizeResponse> createMagicScanSynthesizeWithHttpInfo(UUID runId) throws ApiException {
-        okhttp3.Call localVarCall = createMagicScanSynthesizeValidateBeforeCall(runId, null);
+    private ApiResponse<CreateMagicScanSynthesizeResponse> createMagicScanSynthesizeWithHttpInfo(UUID runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMagicScanSynthesizeValidateBeforeCall(runId, createMagicScanSynthesizeRequest, null);
         Type localVarReturnType = new TypeToken<CreateMagicScanSynthesizeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Synthesize a draft from confirmed matches. (asynchronously)
-     * 
-     * @param runId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMagicScanSynthesizeAsync(UUID runId, final ApiCallback<CreateMagicScanSynthesizeResponse> _callback) throws ApiException {
+    private okhttp3.Call createMagicScanSynthesizeAsync(UUID runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest, final ApiCallback<CreateMagicScanSynthesizeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createMagicScanSynthesizeValidateBeforeCall(runId, _callback);
+        okhttp3.Call localVarCall = createMagicScanSynthesizeValidateBeforeCall(runId, createMagicScanSynthesizeRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateMagicScanSynthesizeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateMagicScanSynthesizeRequest {
+        private final UUID runId;
+        private final CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest;
+
+        private APIcreateMagicScanSynthesizeRequest(UUID runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest) {
+            this.runId = runId;
+            this.createMagicScanSynthesizeRequest = createMagicScanSynthesizeRequest;
+        }
+
+        /**
+         * Build call for createMagicScanSynthesize
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createMagicScanSynthesizeCall(runId, createMagicScanSynthesizeRequest, _callback);
+        }
+
+        /**
+         * Execute createMagicScanSynthesize request
+         * @return CreateMagicScanSynthesizeResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateMagicScanSynthesizeResponse execute() throws ApiException {
+            ApiResponse<CreateMagicScanSynthesizeResponse> localVarResp = createMagicScanSynthesizeWithHttpInfo(runId, createMagicScanSynthesizeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createMagicScanSynthesize request with HTTP info returned
+         * @return ApiResponse&lt;CreateMagicScanSynthesizeResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateMagicScanSynthesizeResponse> executeWithHttpInfo() throws ApiException {
+            return createMagicScanSynthesizeWithHttpInfo(runId, createMagicScanSynthesizeRequest);
+        }
+
+        /**
+         * Execute createMagicScanSynthesize request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateMagicScanSynthesizeResponse> _callback) throws ApiException {
+            return createMagicScanSynthesizeAsync(runId, createMagicScanSynthesizeRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getMagicAutoSetting
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Synthesize a draft from confirmed matches.
+     * 
+     * @param runId  (required)
+     * @param createMagicScanSynthesizeRequest  (required)
+     * @return APIcreateMagicScanSynthesizeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -993,7 +1235,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMagicAutoSettingCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateMagicScanSynthesizeRequest createMagicScanSynthesize(UUID runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest) {
+        return new APIcreateMagicScanSynthesizeRequest(runId, createMagicScanSynthesizeRequest);
+    }
+    private okhttp3.Call getMagicAutoSettingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1048,82 +1293,114 @@ public class MagicApi {
 
     }
 
-    /**
-     * The seller’s Magic List automated-matching mode.
-     * mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
-     * @return GetMagicAutoSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMagicAutoSettingResponse getMagicAutoSetting() throws ApiException {
-        ApiResponse<GetMagicAutoSettingResponse> localVarResp = getMagicAutoSettingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The seller’s Magic List automated-matching mode.
-     * mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
-     * @return ApiResponse&lt;GetMagicAutoSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMagicAutoSettingResponse> getMagicAutoSettingWithHttpInfo() throws ApiException {
+    private ApiResponse<GetMagicAutoSettingResponse> getMagicAutoSettingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getMagicAutoSettingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetMagicAutoSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The seller’s Magic List automated-matching mode. (asynchronously)
-     * mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMagicAutoSettingAsync(final ApiCallback<GetMagicAutoSettingResponse> _callback) throws ApiException {
+    private okhttp3.Call getMagicAutoSettingAsync(final ApiCallback<GetMagicAutoSettingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMagicAutoSettingValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetMagicAutoSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMagicAutoSettingRequest {
+
+        private APIgetMagicAutoSettingRequest() {
+        }
+
+        /**
+         * Build call for getMagicAutoSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMagicAutoSettingCall(_callback);
+        }
+
+        /**
+         * Execute getMagicAutoSetting request
+         * @return GetMagicAutoSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMagicAutoSettingResponse execute() throws ApiException {
+            ApiResponse<GetMagicAutoSettingResponse> localVarResp = getMagicAutoSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMagicAutoSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetMagicAutoSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMagicAutoSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getMagicAutoSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getMagicAutoSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMagicAutoSettingResponse> _callback) throws ApiException {
+            return getMagicAutoSettingAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getMagicDraft
-     * @param draftId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The seller’s Magic List automated-matching mode.
+     * mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
+     * @return APIgetMagicAutoSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1136,7 +1413,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMagicDraftCall(UUID draftId, final ApiCallback _callback) throws ApiException {
+    public APIgetMagicAutoSettingRequest getMagicAutoSetting() {
+        return new APIgetMagicAutoSettingRequest();
+    }
+    private okhttp3.Call getMagicDraftCall(UUID draftId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1197,85 +1477,117 @@ public class MagicApi {
 
     }
 
-    /**
-     * Get a synthesized Magic List draft.
-     * 
-     * @param draftId  (required)
-     * @return GetMagicDraftResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMagicDraftResponse getMagicDraft(UUID draftId) throws ApiException {
-        ApiResponse<GetMagicDraftResponse> localVarResp = getMagicDraftWithHttpInfo(draftId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get a synthesized Magic List draft.
-     * 
-     * @param draftId  (required)
-     * @return ApiResponse&lt;GetMagicDraftResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMagicDraftResponse> getMagicDraftWithHttpInfo(UUID draftId) throws ApiException {
+    private ApiResponse<GetMagicDraftResponse> getMagicDraftWithHttpInfo(UUID draftId) throws ApiException {
         okhttp3.Call localVarCall = getMagicDraftValidateBeforeCall(draftId, null);
         Type localVarReturnType = new TypeToken<GetMagicDraftResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get a synthesized Magic List draft. (asynchronously)
-     * 
-     * @param draftId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getMagicDraftAsync(UUID draftId, final ApiCallback<GetMagicDraftResponse> _callback) throws ApiException {
+    private okhttp3.Call getMagicDraftAsync(UUID draftId, final ApiCallback<GetMagicDraftResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMagicDraftValidateBeforeCall(draftId, _callback);
         Type localVarReturnType = new TypeToken<GetMagicDraftResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetMagicDraftRequest {
+        private final UUID draftId;
+
+        private APIgetMagicDraftRequest(UUID draftId) {
+            this.draftId = draftId;
+        }
+
+        /**
+         * Build call for getMagicDraft
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getMagicDraftCall(draftId, _callback);
+        }
+
+        /**
+         * Execute getMagicDraft request
+         * @return GetMagicDraftResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMagicDraftResponse execute() throws ApiException {
+            ApiResponse<GetMagicDraftResponse> localVarResp = getMagicDraftWithHttpInfo(draftId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getMagicDraft request with HTTP info returned
+         * @return ApiResponse&lt;GetMagicDraftResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMagicDraftResponse> executeWithHttpInfo() throws ApiException {
+            return getMagicDraftWithHttpInfo(draftId);
+        }
+
+        /**
+         * Execute getMagicDraft request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMagicDraftResponse> _callback) throws ApiException {
+            return getMagicDraftAsync(draftId, _callback);
+        }
+    }
+
     /**
-     * Build call for listMagicAutoRunDecisions
-     * @param runId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Get a synthesized Magic List draft.
+     * 
+     * @param draftId  (required)
+     * @return APIgetMagicDraftRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1288,7 +1600,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMagicAutoRunDecisionsCall(UUID runId, final ApiCallback _callback) throws ApiException {
+    public APIgetMagicDraftRequest getMagicDraft(UUID draftId) {
+        return new APIgetMagicDraftRequest(draftId);
+    }
+    private okhttp3.Call listMagicAutoRunDecisionsCall(UUID runId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1349,84 +1664,117 @@ public class MagicApi {
 
     }
 
-    /**
-     * Every match decision round (automated and seller) for a Magic List run.
-     * 
-     * @param runId  (required)
-     * @return ListMagicAutoRunDecisionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMagicAutoRunDecisionsResponse listMagicAutoRunDecisions(UUID runId) throws ApiException {
-        ApiResponse<ListMagicAutoRunDecisionsResponse> localVarResp = listMagicAutoRunDecisionsWithHttpInfo(runId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every match decision round (automated and seller) for a Magic List run.
-     * 
-     * @param runId  (required)
-     * @return ApiResponse&lt;ListMagicAutoRunDecisionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMagicAutoRunDecisionsResponse> listMagicAutoRunDecisionsWithHttpInfo(UUID runId) throws ApiException {
+    private ApiResponse<ListMagicAutoRunDecisionsResponse> listMagicAutoRunDecisionsWithHttpInfo(UUID runId) throws ApiException {
         okhttp3.Call localVarCall = listMagicAutoRunDecisionsValidateBeforeCall(runId, null);
         Type localVarReturnType = new TypeToken<ListMagicAutoRunDecisionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every match decision round (automated and seller) for a Magic List run. (asynchronously)
-     * 
-     * @param runId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMagicAutoRunDecisionsAsync(UUID runId, final ApiCallback<ListMagicAutoRunDecisionsResponse> _callback) throws ApiException {
+    private okhttp3.Call listMagicAutoRunDecisionsAsync(UUID runId, final ApiCallback<ListMagicAutoRunDecisionsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMagicAutoRunDecisionsValidateBeforeCall(runId, _callback);
         Type localVarReturnType = new TypeToken<ListMagicAutoRunDecisionsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMagicAutoRunDecisionsRequest {
+        private final UUID runId;
+
+        private APIlistMagicAutoRunDecisionsRequest(UUID runId) {
+            this.runId = runId;
+        }
+
+        /**
+         * Build call for listMagicAutoRunDecisions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMagicAutoRunDecisionsCall(runId, _callback);
+        }
+
+        /**
+         * Execute listMagicAutoRunDecisions request
+         * @return ListMagicAutoRunDecisionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMagicAutoRunDecisionsResponse execute() throws ApiException {
+            ApiResponse<ListMagicAutoRunDecisionsResponse> localVarResp = listMagicAutoRunDecisionsWithHttpInfo(runId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMagicAutoRunDecisions request with HTTP info returned
+         * @return ApiResponse&lt;ListMagicAutoRunDecisionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMagicAutoRunDecisionsResponse> executeWithHttpInfo() throws ApiException {
+            return listMagicAutoRunDecisionsWithHttpInfo(runId);
+        }
+
+        /**
+         * Execute listMagicAutoRunDecisions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMagicAutoRunDecisionsResponse> _callback) throws ApiException {
+            return listMagicAutoRunDecisionsAsync(runId, _callback);
+        }
+    }
+
     /**
-     * Build call for listMagicRecent
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every match decision round (automated and seller) for a Magic List run.
+     * 
+     * @param runId  (required)
+     * @return APIlistMagicAutoRunDecisionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1439,7 +1787,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listMagicRecentCall(final ApiCallback _callback) throws ApiException {
+    public APIlistMagicAutoRunDecisionsRequest listMagicAutoRunDecisions(UUID runId) {
+        return new APIlistMagicAutoRunDecisionsRequest(runId);
+    }
+    private okhttp3.Call listMagicRecentCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1494,82 +1845,114 @@ public class MagicApi {
 
     }
 
-    /**
-     * Recent Magic List scans for this seller.
-     * 
-     * @return ListMagicRecentResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListMagicRecentResponse listMagicRecent() throws ApiException {
-        ApiResponse<ListMagicRecentResponse> localVarResp = listMagicRecentWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Recent Magic List scans for this seller.
-     * 
-     * @return ApiResponse&lt;ListMagicRecentResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListMagicRecentResponse> listMagicRecentWithHttpInfo() throws ApiException {
+    private ApiResponse<ListMagicRecentResponse> listMagicRecentWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listMagicRecentValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListMagicRecentResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Recent Magic List scans for this seller. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listMagicRecentAsync(final ApiCallback<ListMagicRecentResponse> _callback) throws ApiException {
+    private okhttp3.Call listMagicRecentAsync(final ApiCallback<ListMagicRecentResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listMagicRecentValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListMagicRecentResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistMagicRecentRequest {
+
+        private APIlistMagicRecentRequest() {
+        }
+
+        /**
+         * Build call for listMagicRecent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMagicRecentCall(_callback);
+        }
+
+        /**
+         * Execute listMagicRecent request
+         * @return ListMagicRecentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListMagicRecentResponse execute() throws ApiException {
+            ApiResponse<ListMagicRecentResponse> localVarResp = listMagicRecentWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMagicRecent request with HTTP info returned
+         * @return ApiResponse&lt;ListMagicRecentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListMagicRecentResponse> executeWithHttpInfo() throws ApiException {
+            return listMagicRecentWithHttpInfo();
+        }
+
+        /**
+         * Execute listMagicRecent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListMagicRecentResponse> _callback) throws ApiException {
+            return listMagicRecentAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateMagicAutoSetting
-     * @param updateMagicAutoSettingRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Recent Magic List scans for this seller.
+     * 
+     * @return APIlistMagicRecentRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1582,7 +1965,10 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateMagicAutoSettingCall(UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest, final ApiCallback _callback) throws ApiException {
+    public APIlistMagicRecentRequest listMagicRecent() {
+        return new APIlistMagicRecentRequest();
+    }
+    private okhttp3.Call updateMagicAutoSettingCall(GetMagicAutoSettingResponse getMagicAutoSettingResponse, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1597,7 +1983,7 @@ public class MagicApi {
             basePath = null;
         }
 
-        Object localVarPostBody = updateMagicAutoSettingRequest;
+        Object localVarPostBody = getMagicAutoSettingResponse;
 
         // create path and map variables
         String localVarPath = "/v1/magic/auto/settings";
@@ -1629,73 +2015,130 @@ public class MagicApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateMagicAutoSettingValidateBeforeCall(UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateMagicAutoSettingValidateBeforeCall(GetMagicAutoSettingResponse getMagicAutoSettingResponse, final ApiCallback _callback) throws ApiException {
         
-        // verify the required parameter 'updateMagicAutoSettingRequest' is set
-        if (updateMagicAutoSettingRequest == null) {
-            throw new ApiException("Missing the required parameter 'updateMagicAutoSettingRequest' when calling updateMagicAutoSetting(Async)");
+        // verify the required parameter 'getMagicAutoSettingResponse' is set
+        if (getMagicAutoSettingResponse == null) {
+            throw new ApiException("Missing the required parameter 'getMagicAutoSettingResponse' when calling updateMagicAutoSetting(Async)");
         }
         
 
-        okhttp3.Call localVarCall = updateMagicAutoSettingCall(updateMagicAutoSettingRequest, _callback);
+        okhttp3.Call localVarCall = updateMagicAutoSettingCall(getMagicAutoSettingResponse, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the Magic List automated-matching mode (off | auto | review_all).
-     * 
-     * @param updateMagicAutoSettingRequest  (required)
-     * @return GetMagicAutoSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetMagicAutoSettingResponse updateMagicAutoSetting(UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest) throws ApiException {
-        ApiResponse<GetMagicAutoSettingResponse> localVarResp = updateMagicAutoSettingWithHttpInfo(updateMagicAutoSettingRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the Magic List automated-matching mode (off | auto | review_all).
-     * 
-     * @param updateMagicAutoSettingRequest  (required)
-     * @return ApiResponse&lt;GetMagicAutoSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetMagicAutoSettingResponse> updateMagicAutoSettingWithHttpInfo(UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest) throws ApiException {
-        okhttp3.Call localVarCall = updateMagicAutoSettingValidateBeforeCall(updateMagicAutoSettingRequest, null);
+    private ApiResponse<GetMagicAutoSettingResponse> updateMagicAutoSettingWithHttpInfo(GetMagicAutoSettingResponse getMagicAutoSettingResponse) throws ApiException {
+        okhttp3.Call localVarCall = updateMagicAutoSettingValidateBeforeCall(getMagicAutoSettingResponse, null);
         Type localVarReturnType = new TypeToken<GetMagicAutoSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateMagicAutoSettingAsync(GetMagicAutoSettingResponse getMagicAutoSettingResponse, final ApiCallback<GetMagicAutoSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateMagicAutoSettingValidateBeforeCall(getMagicAutoSettingResponse, _callback);
+        Type localVarReturnType = new TypeToken<GetMagicAutoSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateMagicAutoSettingRequest {
+        private final GetMagicAutoSettingResponse getMagicAutoSettingResponse;
+
+        private APIupdateMagicAutoSettingRequest(GetMagicAutoSettingResponse getMagicAutoSettingResponse) {
+            this.getMagicAutoSettingResponse = getMagicAutoSettingResponse;
+        }
+
+        /**
+         * Build call for updateMagicAutoSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateMagicAutoSettingCall(getMagicAutoSettingResponse, _callback);
+        }
+
+        /**
+         * Execute updateMagicAutoSetting request
+         * @return GetMagicAutoSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetMagicAutoSettingResponse execute() throws ApiException {
+            ApiResponse<GetMagicAutoSettingResponse> localVarResp = updateMagicAutoSettingWithHttpInfo(getMagicAutoSettingResponse);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateMagicAutoSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetMagicAutoSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetMagicAutoSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateMagicAutoSettingWithHttpInfo(getMagicAutoSettingResponse);
+        }
+
+        /**
+         * Execute updateMagicAutoSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetMagicAutoSettingResponse> _callback) throws ApiException {
+            return updateMagicAutoSettingAsync(getMagicAutoSettingResponse, _callback);
+        }
+    }
+
     /**
-     * Set the Magic List automated-matching mode (off | auto | review_all). (asynchronously)
+     * Set the Magic List automated-matching mode (off | auto | review_all).
      * 
-     * @param updateMagicAutoSettingRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param getMagicAutoSettingResponse  (required)
+     * @return APIupdateMagicAutoSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1708,11 +2151,7 @@ public class MagicApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateMagicAutoSettingAsync(UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest, final ApiCallback<GetMagicAutoSettingResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateMagicAutoSettingValidateBeforeCall(updateMagicAutoSettingRequest, _callback);
-        Type localVarReturnType = new TypeToken<GetMagicAutoSettingResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateMagicAutoSettingRequest updateMagicAutoSetting(GetMagicAutoSettingResponse getMagicAutoSettingResponse) {
+        return new APIupdateMagicAutoSettingRequest(getMagicAutoSettingResponse);
     }
 }

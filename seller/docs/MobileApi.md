@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="createMobilePushTest"></a>
 # **createMobilePushTest**
-> OkResponse createMobilePushTest()
+> OkResponse createMobilePushTest().execute();
 
 Fire a no-op test push to this user&#39;s devices.
 
@@ -37,7 +37,8 @@ public class Example {
 
     MobileApi apiInstance = new MobileApi(defaultClient);
     try {
-      OkResponse result = apiInstance.createMobilePushTest();
+      OkResponse result = apiInstance.createMobilePushTest()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MobileApi#createMobilePushTest");
@@ -79,7 +80,7 @@ This endpoint does not need any parameter.
 
 <a name="createMobilePushToken"></a>
 # **createMobilePushToken**
-> OkResponse createMobilePushToken()
+> OkResponse createMobilePushToken(createMobilePushTokenRequest).execute();
 
 Register an Expo push token for this user.
 
@@ -103,8 +104,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     MobileApi apiInstance = new MobileApi(defaultClient);
+    CreateMobilePushTokenRequest createMobilePushTokenRequest = new CreateMobilePushTokenRequest(); // CreateMobilePushTokenRequest | 
     try {
-      OkResponse result = apiInstance.createMobilePushToken();
+      OkResponse result = apiInstance.createMobilePushToken(createMobilePushTokenRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MobileApi#createMobilePushToken");
@@ -118,7 +121,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMobilePushTokenRequest** | **CreateMobilePushTokenRequest**|  |
 
 ### Return type
 
@@ -130,7 +136,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -146,7 +152,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteMobilePushToken"></a>
 # **deleteMobilePushToken**
-> DeleteMobilePushTokenResponse deleteMobilePushToken()
+> DeleteMobilePushTokenResponse deleteMobilePushToken().execute();
 
 Clear ALL registered push tokens for this user.
 
@@ -171,7 +177,8 @@ public class Example {
 
     MobileApi apiInstance = new MobileApi(defaultClient);
     try {
-      DeleteMobilePushTokenResponse result = apiInstance.deleteMobilePushToken();
+      DeleteMobilePushTokenResponse result = apiInstance.deleteMobilePushToken()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MobileApi#deleteMobilePushToken");
@@ -213,7 +220,7 @@ This endpoint does not need any parameter.
 
 <a name="listMobilePushTokens"></a>
 # **listMobilePushTokens**
-> ListMobilePushTokensResponse listMobilePushTokens()
+> ListMobilePushTokensResponse listMobilePushTokens().execute();
 
 List registered Expo push tokens (masked).
 
@@ -238,7 +245,8 @@ public class Example {
 
     MobileApi apiInstance = new MobileApi(defaultClient);
     try {
-      ListMobilePushTokensResponse result = apiInstance.listMobilePushTokens();
+      ListMobilePushTokensResponse result = apiInstance.listMobilePushTokens()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MobileApi#listMobilePushTokens");

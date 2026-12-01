@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,15 +23,20 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.util.UUID;
 
 /**
  * CreatePlatformAccountHistoryImportRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreatePlatformAccountHistoryImportRequest {
   public static final String SERIALIZED_NAME_DAYS = "days";
   @SerializedName(SERIALIZED_NAME_DAYS)
   private Integer days;
+
+  public static final String SERIALIZED_NAME_ACCOUNT_ID = "accountId";
+  @SerializedName(SERIALIZED_NAME_ACCOUNT_ID)
+  private UUID accountId;
 
   public CreatePlatformAccountHistoryImportRequest() { 
   }
@@ -59,6 +64,29 @@ public class CreatePlatformAccountHistoryImportRequest {
   }
 
 
+  public CreatePlatformAccountHistoryImportRequest accountId(UUID accountId) {
+    
+    this.accountId = accountId;
+    return this;
+  }
+
+   /**
+   * The platform account to save it on (GET /api/v1/connections). Omitted &#x3D; every pending account.
+   * @return accountId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The platform account to save it on (GET /api/v1/connections). Omitted = every pending account.")
+
+  public UUID getAccountId() {
+    return accountId;
+  }
+
+
+  public void setAccountId(UUID accountId) {
+    this.accountId = accountId;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -68,12 +96,13 @@ public class CreatePlatformAccountHistoryImportRequest {
       return false;
     }
     CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest = (CreatePlatformAccountHistoryImportRequest) o;
-    return Objects.equals(this.days, createPlatformAccountHistoryImportRequest.days);
+    return Objects.equals(this.days, createPlatformAccountHistoryImportRequest.days) &&
+        Objects.equals(this.accountId, createPlatformAccountHistoryImportRequest.accountId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(days);
+    return Objects.hash(days, accountId);
   }
 
   @Override
@@ -81,6 +110,7 @@ public class CreatePlatformAccountHistoryImportRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreatePlatformAccountHistoryImportRequest {\n");
     sb.append("    days: ").append(toIndentedString(days)).append("\n");
+    sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

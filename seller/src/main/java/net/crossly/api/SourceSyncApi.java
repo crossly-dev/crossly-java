@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -34,6 +34,7 @@ import net.crossly.model.source.ListSourceSyncEventsResponse;
 import net.crossly.model.source.ListSourceSyncItem;
 import net.crossly.model.source.ListSourceSyncResponse;
 import net.crossly.model.source.UpdateSourceSyncLocationRequest;
+import net.crossly.model.source.UpdateSourceSyncRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -78,25 +79,7 @@ public class SourceSyncApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createSourceSyncSync
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSourceSyncSyncCall(String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSourceSyncSyncCall(String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -157,85 +140,117 @@ public class SourceSyncApi {
 
     }
 
-    /**
-     * Reconcile a store now: re-read its whole catalogue and apply every change (runs in the background; 202).
-     * 
-     * @param platform  (required)
-     * @return CreateSourceSyncSyncResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateSourceSyncSyncResponse createSourceSyncSync(String platform) throws ApiException {
-        ApiResponse<CreateSourceSyncSyncResponse> localVarResp = createSourceSyncSyncWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reconcile a store now: re-read its whole catalogue and apply every change (runs in the background; 202).
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;CreateSourceSyncSyncResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateSourceSyncSyncResponse> createSourceSyncSyncWithHttpInfo(String platform) throws ApiException {
+    private ApiResponse<CreateSourceSyncSyncResponse> createSourceSyncSyncWithHttpInfo(String platform) throws ApiException {
         okhttp3.Call localVarCall = createSourceSyncSyncValidateBeforeCall(platform, null);
         Type localVarReturnType = new TypeToken<CreateSourceSyncSyncResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Reconcile a store now: re-read its whole catalogue and apply every change (runs in the background; 202). (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSourceSyncSyncAsync(String platform, final ApiCallback<CreateSourceSyncSyncResponse> _callback) throws ApiException {
+    private okhttp3.Call createSourceSyncSyncAsync(String platform, final ApiCallback<CreateSourceSyncSyncResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSourceSyncSyncValidateBeforeCall(platform, _callback);
         Type localVarReturnType = new TypeToken<CreateSourceSyncSyncResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateSourceSyncSyncRequest {
+        private final String platform;
+
+        private APIcreateSourceSyncSyncRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for createSourceSyncSync
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createSourceSyncSyncCall(platform, _callback);
+        }
+
+        /**
+         * Execute createSourceSyncSync request
+         * @return CreateSourceSyncSyncResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateSourceSyncSyncResponse execute() throws ApiException {
+            ApiResponse<CreateSourceSyncSyncResponse> localVarResp = createSourceSyncSyncWithHttpInfo(platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createSourceSyncSync request with HTTP info returned
+         * @return ApiResponse&lt;CreateSourceSyncSyncResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateSourceSyncSyncResponse> executeWithHttpInfo() throws ApiException {
+            return createSourceSyncSyncWithHttpInfo(platform);
+        }
+
+        /**
+         * Execute createSourceSyncSync request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateSourceSyncSyncResponse> _callback) throws ApiException {
+            return createSourceSyncSyncAsync(platform, _callback);
+        }
+    }
+
     /**
-     * Build call for getSourceSyncLocation
+     * Reconcile a store now: re-read its whole catalogue and apply every change (runs in the background; 202).
+     * 
      * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateSourceSyncSyncRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -248,7 +263,10 @@ public class SourceSyncApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSourceSyncLocationCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIcreateSourceSyncSyncRequest createSourceSyncSync(String platform) {
+        return new APIcreateSourceSyncSyncRequest(platform);
+    }
+    private okhttp3.Call getSourceSyncLocationCall(String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -309,84 +327,117 @@ public class SourceSyncApi {
 
     }
 
-    /**
-     * POS only (lightspeed_r, lightspeed_x, square): the shops/outlets/locations on the account and which one Crossly syncs stock and sales with.
-     * 
-     * @param platform  (required)
-     * @return GetSourceSyncLocationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSourceSyncLocationResponse getSourceSyncLocation(String platform) throws ApiException {
-        ApiResponse<GetSourceSyncLocationResponse> localVarResp = getSourceSyncLocationWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * POS only (lightspeed_r, lightspeed_x, square): the shops/outlets/locations on the account and which one Crossly syncs stock and sales with.
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;GetSourceSyncLocationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetSourceSyncLocationResponse> getSourceSyncLocationWithHttpInfo(String platform) throws ApiException {
+    private ApiResponse<GetSourceSyncLocationResponse> getSourceSyncLocationWithHttpInfo(String platform) throws ApiException {
         okhttp3.Call localVarCall = getSourceSyncLocationValidateBeforeCall(platform, null);
         Type localVarReturnType = new TypeToken<GetSourceSyncLocationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * POS only (lightspeed_r, lightspeed_x, square): the shops/outlets/locations on the account and which one Crossly syncs stock and sales with. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getSourceSyncLocationAsync(String platform, final ApiCallback<GetSourceSyncLocationResponse> _callback) throws ApiException {
+    private okhttp3.Call getSourceSyncLocationAsync(String platform, final ApiCallback<GetSourceSyncLocationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSourceSyncLocationValidateBeforeCall(platform, _callback);
         Type localVarReturnType = new TypeToken<GetSourceSyncLocationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetSourceSyncLocationRequest {
+        private final String platform;
+
+        private APIgetSourceSyncLocationRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for getSourceSyncLocation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getSourceSyncLocationCall(platform, _callback);
+        }
+
+        /**
+         * Execute getSourceSyncLocation request
+         * @return GetSourceSyncLocationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSourceSyncLocationResponse execute() throws ApiException {
+            ApiResponse<GetSourceSyncLocationResponse> localVarResp = getSourceSyncLocationWithHttpInfo(platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSourceSyncLocation request with HTTP info returned
+         * @return ApiResponse&lt;GetSourceSyncLocationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSourceSyncLocationResponse> executeWithHttpInfo() throws ApiException {
+            return getSourceSyncLocationWithHttpInfo(platform);
+        }
+
+        /**
+         * Execute getSourceSyncLocation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSourceSyncLocationResponse> _callback) throws ApiException {
+            return getSourceSyncLocationAsync(platform, _callback);
+        }
+    }
+
     /**
-     * Build call for listSourceSync
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * POS only (lightspeed_r, lightspeed_x, square): the shops/outlets/locations on the account and which one Crossly syncs stock and sales with.
+     * 
+     * @param platform  (required)
+     * @return APIgetSourceSyncLocationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -399,7 +450,10 @@ public class SourceSyncApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSourceSyncCall(final ApiCallback _callback) throws ApiException {
+    public APIgetSourceSyncLocationRequest getSourceSyncLocation(String platform) {
+        return new APIgetSourceSyncLocationRequest(platform);
+    }
+    private okhttp3.Call listSourceSyncCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -454,83 +508,114 @@ public class SourceSyncApi {
 
     }
 
-    /**
-     * List source-capable stores with their continuous-sync settings and status.
-     * 
-     * @return ListSourceSyncResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSourceSyncResponse listSourceSync() throws ApiException {
-        ApiResponse<ListSourceSyncResponse> localVarResp = listSourceSyncWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * List source-capable stores with their continuous-sync settings and status.
-     * 
-     * @return ApiResponse&lt;ListSourceSyncResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSourceSyncResponse> listSourceSyncWithHttpInfo() throws ApiException {
+    private ApiResponse<ListSourceSyncResponse> listSourceSyncWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listSourceSyncValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListSourceSyncResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List source-capable stores with their continuous-sync settings and status. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSourceSyncAsync(final ApiCallback<ListSourceSyncResponse> _callback) throws ApiException {
+    private okhttp3.Call listSourceSyncAsync(final ApiCallback<ListSourceSyncResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listSourceSyncValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListSourceSyncResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSourceSyncRequest {
+
+        private APIlistSourceSyncRequest() {
+        }
+
+        /**
+         * Build call for listSourceSync
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSourceSyncCall(_callback);
+        }
+
+        /**
+         * Execute listSourceSync request
+         * @return ListSourceSyncResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSourceSyncResponse execute() throws ApiException {
+            ApiResponse<ListSourceSyncResponse> localVarResp = listSourceSyncWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSourceSync request with HTTP info returned
+         * @return ApiResponse&lt;ListSourceSyncResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSourceSyncResponse> executeWithHttpInfo() throws ApiException {
+            return listSourceSyncWithHttpInfo();
+        }
+
+        /**
+         * Execute listSourceSync request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSourceSyncResponse> _callback) throws ApiException {
+            return listSourceSyncAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listSourceSyncEvents
-     * @param platform  (optional)
-     * @param limit  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List source-capable stores with their continuous-sync settings and status.
+     * 
+     * @return APIlistSourceSyncRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -543,7 +628,10 @@ public class SourceSyncApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listSourceSyncEventsCall(String platform, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistSourceSyncRequest listSourceSync() {
+        return new APIlistSourceSyncRequest();
+    }
+    private okhttp3.Call listSourceSyncEventsCall(String platform, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -606,88 +694,136 @@ public class SourceSyncApi {
 
     }
 
-    /**
-     * Recent source-sync activity: each webhook delivery and reconcile change, with its outcome.
-     * 
-     * @param platform  (optional)
-     * @param limit  (optional)
-     * @return ListSourceSyncEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSourceSyncEventsResponse listSourceSyncEvents(String platform, Integer limit) throws ApiException {
-        ApiResponse<ListSourceSyncEventsResponse> localVarResp = listSourceSyncEventsWithHttpInfo(platform, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Recent source-sync activity: each webhook delivery and reconcile change, with its outcome.
-     * 
-     * @param platform  (optional)
-     * @param limit  (optional)
-     * @return ApiResponse&lt;ListSourceSyncEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSourceSyncEventsResponse> listSourceSyncEventsWithHttpInfo(String platform, Integer limit) throws ApiException {
+    private ApiResponse<ListSourceSyncEventsResponse> listSourceSyncEventsWithHttpInfo(String platform, Integer limit) throws ApiException {
         okhttp3.Call localVarCall = listSourceSyncEventsValidateBeforeCall(platform, limit, null);
         Type localVarReturnType = new TypeToken<ListSourceSyncEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Recent source-sync activity: each webhook delivery and reconcile change, with its outcome. (asynchronously)
-     * 
-     * @param platform  (optional)
-     * @param limit  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listSourceSyncEventsAsync(String platform, Integer limit, final ApiCallback<ListSourceSyncEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listSourceSyncEventsAsync(String platform, Integer limit, final ApiCallback<ListSourceSyncEventsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listSourceSyncEventsValidateBeforeCall(platform, limit, _callback);
         Type localVarReturnType = new TypeToken<ListSourceSyncEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistSourceSyncEventsRequest {
+        private String platform;
+        private Integer limit;
+
+        private APIlistSourceSyncEventsRequest() {
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIlistSourceSyncEventsRequest
+         */
+        public APIlistSourceSyncEventsRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistSourceSyncEventsRequest
+         */
+        public APIlistSourceSyncEventsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listSourceSyncEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listSourceSyncEventsCall(platform, limit, _callback);
+        }
+
+        /**
+         * Execute listSourceSyncEvents request
+         * @return ListSourceSyncEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSourceSyncEventsResponse execute() throws ApiException {
+            ApiResponse<ListSourceSyncEventsResponse> localVarResp = listSourceSyncEventsWithHttpInfo(platform, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listSourceSyncEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListSourceSyncEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSourceSyncEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listSourceSyncEventsWithHttpInfo(platform, limit);
+        }
+
+        /**
+         * Execute listSourceSyncEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSourceSyncEventsResponse> _callback) throws ApiException {
+            return listSourceSyncEventsAsync(platform, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for updateSourceSync
-     * @param platform  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Recent source-sync activity: each webhook delivery and reconcile change, with its outcome.
+     * 
+     * @return APIlistSourceSyncEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -700,7 +836,10 @@ public class SourceSyncApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSourceSyncCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIlistSourceSyncEventsRequest listSourceSyncEvents() {
+        return new APIlistSourceSyncEventsRequest();
+    }
+    private okhttp3.Call updateSourceSyncCall(String platform, UpdateSourceSyncRequest updateSourceSyncRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -715,7 +854,7 @@ public class SourceSyncApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateSourceSyncRequest;
 
         // create path and map variables
         String localVarPath = "/v1/source-sync/{platform}"
@@ -736,7 +875,7 @@ public class SourceSyncApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -748,7 +887,7 @@ public class SourceSyncApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateSourceSyncValidateBeforeCall(String platform, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateSourceSyncValidateBeforeCall(String platform, UpdateSourceSyncRequest updateSourceSyncRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platform' is set
         if (platform == null) {
@@ -756,91 +895,133 @@ public class SourceSyncApi {
         }
         
 
-        okhttp3.Call localVarCall = updateSourceSyncCall(platform, _callback);
+        okhttp3.Call localVarCall = updateSourceSyncCall(platform, updateSourceSyncRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
-     * 
-     * @param platform  (required)
-     * @return ListSourceSyncItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListSourceSyncItem updateSourceSync(String platform) throws ApiException {
-        ApiResponse<ListSourceSyncItem> localVarResp = updateSourceSyncWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
-     * 
-     * @param platform  (required)
-     * @return ApiResponse&lt;ListSourceSyncItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListSourceSyncItem> updateSourceSyncWithHttpInfo(String platform) throws ApiException {
-        okhttp3.Call localVarCall = updateSourceSyncValidateBeforeCall(platform, null);
+    private ApiResponse<ListSourceSyncItem> updateSourceSyncWithHttpInfo(String platform, UpdateSourceSyncRequest updateSourceSyncRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateSourceSyncValidateBeforeCall(platform, updateSourceSyncRequest, null);
         Type localVarReturnType = new TypeToken<ListSourceSyncItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels. (asynchronously)
-     * 
-     * @param platform  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateSourceSyncAsync(String platform, final ApiCallback<ListSourceSyncItem> _callback) throws ApiException {
+    private okhttp3.Call updateSourceSyncAsync(String platform, UpdateSourceSyncRequest updateSourceSyncRequest, final ApiCallback<ListSourceSyncItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateSourceSyncValidateBeforeCall(platform, _callback);
+        okhttp3.Call localVarCall = updateSourceSyncValidateBeforeCall(platform, updateSourceSyncRequest, _callback);
         Type localVarReturnType = new TypeToken<ListSourceSyncItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateSourceSyncRequest {
+        private final String platform;
+        private UpdateSourceSyncRequest updateSourceSyncRequest;
+
+        private APIupdateSourceSyncRequest(String platform) {
+            this.platform = platform;
+        }
+
+        /**
+         * Set updateSourceSyncRequest
+         * @param updateSourceSyncRequest  (optional)
+         * @return APIupdateSourceSyncRequest
+         */
+        public APIupdateSourceSyncRequest updateSourceSyncRequest(UpdateSourceSyncRequest updateSourceSyncRequest) {
+            this.updateSourceSyncRequest = updateSourceSyncRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateSourceSync
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateSourceSyncCall(platform, updateSourceSyncRequest, _callback);
+        }
+
+        /**
+         * Execute updateSourceSync request
+         * @return ListSourceSyncItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListSourceSyncItem execute() throws ApiException {
+            ApiResponse<ListSourceSyncItem> localVarResp = updateSourceSyncWithHttpInfo(platform, updateSourceSyncRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateSourceSync request with HTTP info returned
+         * @return ApiResponse&lt;ListSourceSyncItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListSourceSyncItem> executeWithHttpInfo() throws ApiException {
+            return updateSourceSyncWithHttpInfo(platform, updateSourceSyncRequest);
+        }
+
+        /**
+         * Execute updateSourceSync request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListSourceSyncItem> _callback) throws ApiException {
+            return updateSourceSyncAsync(platform, updateSourceSyncRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateSourceSyncLocation
+     * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
+     * 
      * @param platform  (required)
-     * @param updateSourceSyncLocationRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateSourceSyncRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -853,7 +1034,10 @@ public class SourceSyncApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSourceSyncLocationCall(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest, final ApiCallback _callback) throws ApiException {
+    public APIupdateSourceSyncRequest updateSourceSync(String platform) {
+        return new APIupdateSourceSyncRequest(platform);
+    }
+    private okhttp3.Call updateSourceSyncLocationCall(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -919,63 +1103,120 @@ public class SourceSyncApi {
 
     }
 
-    /**
-     * POS only: choose the shop (R-Series) / outlet (X-Series) / Square location whose stock and sales Crossly syncs. Must be one GET .../locations lists.
-     * 
-     * @param platform  (required)
-     * @param updateSourceSyncLocationRequest  (required)
-     * @return GetSourceSyncLocationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetSourceSyncLocationResponse updateSourceSyncLocation(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest) throws ApiException {
-        ApiResponse<GetSourceSyncLocationResponse> localVarResp = updateSourceSyncLocationWithHttpInfo(platform, updateSourceSyncLocationRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * POS only: choose the shop (R-Series) / outlet (X-Series) / Square location whose stock and sales Crossly syncs. Must be one GET .../locations lists.
-     * 
-     * @param platform  (required)
-     * @param updateSourceSyncLocationRequest  (required)
-     * @return ApiResponse&lt;GetSourceSyncLocationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetSourceSyncLocationResponse> updateSourceSyncLocationWithHttpInfo(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest) throws ApiException {
+    private ApiResponse<GetSourceSyncLocationResponse> updateSourceSyncLocationWithHttpInfo(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest) throws ApiException {
         okhttp3.Call localVarCall = updateSourceSyncLocationValidateBeforeCall(platform, updateSourceSyncLocationRequest, null);
         Type localVarReturnType = new TypeToken<GetSourceSyncLocationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateSourceSyncLocationAsync(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest, final ApiCallback<GetSourceSyncLocationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateSourceSyncLocationValidateBeforeCall(platform, updateSourceSyncLocationRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetSourceSyncLocationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateSourceSyncLocationRequest {
+        private final String platform;
+        private final UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest;
+
+        private APIupdateSourceSyncLocationRequest(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest) {
+            this.platform = platform;
+            this.updateSourceSyncLocationRequest = updateSourceSyncLocationRequest;
+        }
+
+        /**
+         * Build call for updateSourceSyncLocation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateSourceSyncLocationCall(platform, updateSourceSyncLocationRequest, _callback);
+        }
+
+        /**
+         * Execute updateSourceSyncLocation request
+         * @return GetSourceSyncLocationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetSourceSyncLocationResponse execute() throws ApiException {
+            ApiResponse<GetSourceSyncLocationResponse> localVarResp = updateSourceSyncLocationWithHttpInfo(platform, updateSourceSyncLocationRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateSourceSyncLocation request with HTTP info returned
+         * @return ApiResponse&lt;GetSourceSyncLocationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetSourceSyncLocationResponse> executeWithHttpInfo() throws ApiException {
+            return updateSourceSyncLocationWithHttpInfo(platform, updateSourceSyncLocationRequest);
+        }
+
+        /**
+         * Execute updateSourceSyncLocation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetSourceSyncLocationResponse> _callback) throws ApiException {
+            return updateSourceSyncLocationAsync(platform, updateSourceSyncLocationRequest, _callback);
+        }
+    }
+
     /**
-     * POS only: choose the shop (R-Series) / outlet (X-Series) / Square location whose stock and sales Crossly syncs. Must be one GET .../locations lists. (asynchronously)
+     * POS only: choose the shop (R-Series) / outlet (X-Series) / Square location whose stock and sales Crossly syncs. Must be one GET .../locations lists.
      * 
      * @param platform  (required)
      * @param updateSourceSyncLocationRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateSourceSyncLocationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -988,11 +1229,7 @@ public class SourceSyncApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateSourceSyncLocationAsync(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest, final ApiCallback<GetSourceSyncLocationResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateSourceSyncLocationValidateBeforeCall(platform, updateSourceSyncLocationRequest, _callback);
-        Type localVarReturnType = new TypeToken<GetSourceSyncLocationResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateSourceSyncLocationRequest updateSourceSyncLocation(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest) {
+        return new APIupdateSourceSyncLocationRequest(platform, updateSourceSyncLocationRequest);
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,15 +27,15 @@ import java.io.IOException;
 /**
  * GetVaultMarketFollowSharingResponseSharing
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetVaultMarketFollowSharingResponseSharing {
-  public static final String SERIALIZED_NAME_ORDERS = "orders";
-  @SerializedName(SERIALIZED_NAME_ORDERS)
-  private Boolean orders;
-
   public static final String SERIALIZED_NAME_SALES = "sales";
   @SerializedName(SERIALIZED_NAME_SALES)
   private Boolean sales;
+
+  public static final String SERIALIZED_NAME_ORDERS = "orders";
+  @SerializedName(SERIALIZED_NAME_ORDERS)
+  private Boolean orders;
 
   public static final String SERIALIZED_NAME_LEADERBOARD = "leaderboard";
   @SerializedName(SERIALIZED_NAME_LEADERBOARD)
@@ -51,29 +51,6 @@ public class GetVaultMarketFollowSharingResponseSharing {
 
   public GetVaultMarketFollowSharingResponseSharing() { 
   }
-
-  public GetVaultMarketFollowSharingResponseSharing orders(Boolean orders) {
-    
-    this.orders = orders;
-    return this;
-  }
-
-   /**
-   * Get orders
-   * @return orders
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getOrders() {
-    return orders;
-  }
-
-
-  public void setOrders(Boolean orders) {
-    this.orders = orders;
-  }
-
 
   public GetVaultMarketFollowSharingResponseSharing sales(Boolean sales) {
     
@@ -95,6 +72,29 @@ public class GetVaultMarketFollowSharingResponseSharing {
 
   public void setSales(Boolean sales) {
     this.sales = sales;
+  }
+
+
+  public GetVaultMarketFollowSharingResponseSharing orders(Boolean orders) {
+    
+    this.orders = orders;
+    return this;
+  }
+
+   /**
+   * Get orders
+   * @return orders
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getOrders() {
+    return orders;
+  }
+
+
+  public void setOrders(Boolean orders) {
+    this.orders = orders;
   }
 
 
@@ -176,8 +176,8 @@ public class GetVaultMarketFollowSharingResponseSharing {
       return false;
     }
     GetVaultMarketFollowSharingResponseSharing getVaultMarketFollowSharingResponseSharing = (GetVaultMarketFollowSharingResponseSharing) o;
-    return Objects.equals(this.orders, getVaultMarketFollowSharingResponseSharing.orders) &&
-        Objects.equals(this.sales, getVaultMarketFollowSharingResponseSharing.sales) &&
+    return Objects.equals(this.sales, getVaultMarketFollowSharingResponseSharing.sales) &&
+        Objects.equals(this.orders, getVaultMarketFollowSharingResponseSharing.orders) &&
         Objects.equals(this.leaderboard, getVaultMarketFollowSharingResponseSharing.leaderboard) &&
         Objects.equals(this.deposits, getVaultMarketFollowSharingResponseSharing.deposits) &&
         Objects.equals(this.hallLoans, getVaultMarketFollowSharingResponseSharing.hallLoans);
@@ -185,15 +185,15 @@ public class GetVaultMarketFollowSharingResponseSharing {
 
   @Override
   public int hashCode() {
-    return Objects.hash(orders, sales, leaderboard, deposits, hallLoans);
+    return Objects.hash(sales, orders, leaderboard, deposits, hallLoans);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetVaultMarketFollowSharingResponseSharing {\n");
-    sb.append("    orders: ").append(toIndentedString(orders)).append("\n");
     sb.append("    sales: ").append(toIndentedString(sales)).append("\n");
+    sb.append("    orders: ").append(toIndentedString(orders)).append("\n");
     sb.append("    leaderboard: ").append(toIndentedString(leaderboard)).append("\n");
     sb.append("    deposits: ").append(toIndentedString(deposits)).append("\n");
     sb.append("    hallLoans: ").append(toIndentedString(hallLoans)).append("\n");

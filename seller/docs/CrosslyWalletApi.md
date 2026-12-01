@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="createTcgNftReconcile"></a>
 # **createTcgNftReconcile**
-> CreateTcgNftReconcileResponse createTcgNftReconcile()
+> CreateTcgNftReconcileResponse createTcgNftReconcile().execute();
 
 Re-read your wallets on chain so your card counts follow what you hold (cards you moved away leave; cards you received join).
 
@@ -37,7 +37,8 @@ public class Example {
 
     CrosslyWalletApi apiInstance = new CrosslyWalletApi(defaultClient);
     try {
-      CreateTcgNftReconcileResponse result = apiInstance.createTcgNftReconcile();
+      CreateTcgNftReconcileResponse result = apiInstance.createTcgNftReconcile()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CrosslyWalletApi#createTcgNftReconcile");
@@ -79,7 +80,7 @@ This endpoint does not need any parameter.
 
 <a name="createWalletCrossly"></a>
 # **createWalletCrossly**
-> GetWalletCrosslyResponse createWalletCrossly()
+> GetWalletCrosslyResponse createWalletCrossly().execute();
 
 Create your Crossly wallet now (it is otherwise created for you in the background). Idempotent.
 
@@ -104,7 +105,8 @@ public class Example {
 
     CrosslyWalletApi apiInstance = new CrosslyWalletApi(defaultClient);
     try {
-      GetWalletCrosslyResponse result = apiInstance.createWalletCrossly();
+      GetWalletCrosslyResponse result = apiInstance.createWalletCrossly()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CrosslyWalletApi#createWalletCrossly");
@@ -146,7 +148,7 @@ This endpoint does not need any parameter.
 
 <a name="getWalletCrossly"></a>
 # **getWalletCrossly**
-> GetWalletCrosslyResponse getWalletCrossly()
+> GetWalletCrosslyResponse getWalletCrossly().execute();
 
 Your Crossly wallet (self-custody Solana): status, address, whether it is configured, and your card NFT counts by status.
 
@@ -171,7 +173,8 @@ public class Example {
 
     CrosslyWalletApi apiInstance = new CrosslyWalletApi(defaultClient);
     try {
-      GetWalletCrosslyResponse result = apiInstance.getWalletCrossly();
+      GetWalletCrosslyResponse result = apiInstance.getWalletCrossly()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CrosslyWalletApi#getWalletCrossly");
@@ -213,7 +216,7 @@ This endpoint does not need any parameter.
 
 <a name="listTcgNfts"></a>
 # **listTcgNfts**
-> ListTcgNftsResponse listTcgNfts(game)
+> ListTcgNftsResponse listTcgNfts(game).execute();
 
 Your card NFTs for a Crossly TCG game: each copy, its mint status, asset id and whether it is soulbound (starter).
 
@@ -239,7 +242,8 @@ public class Example {
     CrosslyWalletApi apiInstance = new CrosslyWalletApi(defaultClient);
     String game = "game_example"; // String | 
     try {
-      ListTcgNftsResponse result = apiInstance.listTcgNfts(game);
+      ListTcgNftsResponse result = apiInstance.listTcgNfts(game)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CrosslyWalletApi#listTcgNfts");

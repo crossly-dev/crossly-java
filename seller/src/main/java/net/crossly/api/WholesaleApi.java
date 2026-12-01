@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,20 +27,38 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.sponsored.CreateSponsoredAdBoostRemoveRequest;
+import net.crossly.model.wholesale.CreateWholesaleBuyerInviteRequest;
 import net.crossly.model.wholesale.CreateWholesaleBuyerInviteResponse;
+import net.crossly.model.wholesale.CreateWholesaleBuyerRemoveRequest;
 import net.crossly.model.wholesale.CreateWholesaleBuyerRemoveResponse;
+import net.crossly.model.wholesale.CreateWholesaleCatalogAccessResendResponse;
+import net.crossly.model.wholesale.CreateWholesaleCatalogItemRequest;
 import net.crossly.model.wholesale.CreateWholesaleCatalogItemResponse;
+import net.crossly.model.wholesale.CreateWholesaleCatalogRequest;
 import net.crossly.model.wholesale.CreateWholesaleCatalogResponse;
 import net.crossly.model.wholesale.CreateWholesaleDropReleaseResponse;
+import net.crossly.model.wholesale.CreateWholesaleDropRequest;
 import net.crossly.model.wholesale.CreateWholesaleDropResponse;
+import net.crossly.model.wholesale.CreateWholesaleFreightRequestAnswerRequest;
 import net.crossly.model.wholesale.CreateWholesaleFreightRequestAnswerResponse;
 import net.crossly.model.wholesale.CreateWholesaleGroupMemberResponse;
+import net.crossly.model.wholesale.CreateWholesaleGroupRequest;
 import net.crossly.model.wholesale.CreateWholesaleGroupResponse;
+import net.crossly.model.wholesale.CreateWholesaleInvoiceCreditNoteRequest;
 import net.crossly.model.wholesale.CreateWholesaleInvoiceCreditNoteResponse;
+import net.crossly.model.wholesale.CreateWholesaleInvoiceMarkPaidRequest;
 import net.crossly.model.wholesale.CreateWholesaleInvoiceSendResponse;
+import net.crossly.model.wholesale.CreateWholesaleProfileShipsFromValidateRequest;
 import net.crossly.model.wholesale.CreateWholesaleProfileShipsFromValidateResponse;
+import net.crossly.model.wholesale.CreateWholesaleQuoteAnswerRequest;
+import net.crossly.model.wholesale.CreateWholesaleRequestDecideRequest;
 import net.crossly.model.wholesale.CreateWholesaleRequestDecideResponse;
+import net.crossly.model.wholesale.CreateWholesaleTierBulkRequest;
 import net.crossly.model.wholesale.CreateWholesaleTierBulkResponse;
+import net.crossly.model.live.DeleteLiveClipResponse;
+import net.crossly.model.wholesale.DeleteWholesaleCatalogAccessResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.wholesale.GetWholesaleCatalogLineSheetResponse;
 import net.crossly.model.wholesale.GetWholesaleCatalogShareResponse;
@@ -61,11 +79,21 @@ import net.crossly.model.wholesale.ListWholesaleOrdersResponse;
 import net.crossly.model.wholesale.ListWholesaleQuotesResponse;
 import net.crossly.model.wholesale.ListWholesaleRequestsResponse;
 import net.crossly.model.wholesale.ListWholesaleSetupStepsResponse;
-import net.crossly.model.group.UpdateGroupBuyResponse;
+import net.crossly.model.common.NoteRequest;
+import net.crossly.model.common.ReasonRequest2;
+import net.crossly.model.wholesale.UpdateWholesaleBuyerTermRequest;
 import net.crossly.model.wholesale.UpdateWholesaleBuyerTermResponse;
+import net.crossly.model.wholesale.UpdateWholesaleCatalogItemByPlatformListingIdRequest;
+import net.crossly.model.wholesale.UpdateWholesaleCatalogItemRequest;
 import net.crossly.model.wholesale.UpdateWholesaleCatalogItemResponse;
+import net.crossly.model.wholesale.UpdateWholesaleCatalogRequest;
+import net.crossly.model.wholesale.UpdateWholesaleDropRequest;
+import net.crossly.model.wholesale.UpdateWholesaleGroupRequest;
+import net.crossly.model.wholesale.UpdateWholesaleListingTierRequest;
 import net.crossly.model.wholesale.UpdateWholesaleListingTierResponse;
+import net.crossly.model.wholesale.UpdateWholesaleProfileRequest;
 import net.crossly.model.wholesale.UpdateWholesaleProfileResponse;
+import net.crossly.model.wholesale.UpdateWholesaleReserveRequest;
 import net.crossly.model.common.WholesaleInvoiceResponse;
 import net.crossly.model.common.WholesaleQuoteResponse;
 
@@ -112,24 +140,7 @@ public class WholesaleApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createWholesaleBuyerInvite
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleBuyerInviteCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleBuyerInviteCall(CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -144,7 +155,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleBuyerInviteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/buyers/invite";
@@ -164,7 +175,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -176,89 +187,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleBuyerInviteValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleBuyerInviteValidateBeforeCall(CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createWholesaleBuyerInviteCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleBuyerInviteCall(createWholesaleBuyerInviteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
-     * 
-     * @return CreateWholesaleBuyerInviteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleBuyerInviteResponse createWholesaleBuyerInvite() throws ApiException {
-        ApiResponse<CreateWholesaleBuyerInviteResponse> localVarResp = createWholesaleBuyerInviteWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
-     * 
-     * @return ApiResponse&lt;CreateWholesaleBuyerInviteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleBuyerInviteResponse> createWholesaleBuyerInviteWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleBuyerInviteValidateBeforeCall(null);
+    private ApiResponse<CreateWholesaleBuyerInviteResponse> createWholesaleBuyerInviteWithHttpInfo(CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleBuyerInviteValidateBeforeCall(createWholesaleBuyerInviteRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleBuyerInviteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleBuyerInviteAsync(final ApiCallback<CreateWholesaleBuyerInviteResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleBuyerInviteAsync(CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest, final ApiCallback<CreateWholesaleBuyerInviteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleBuyerInviteValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleBuyerInviteValidateBeforeCall(createWholesaleBuyerInviteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleBuyerInviteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleBuyerInviteRequest {
+        private CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest;
+
+        private APIcreateWholesaleBuyerInviteRequest() {
+        }
+
+        /**
+         * Set createWholesaleBuyerInviteRequest
+         * @param createWholesaleBuyerInviteRequest  (optional)
+         * @return APIcreateWholesaleBuyerInviteRequest
+         */
+        public APIcreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest(CreateWholesaleBuyerInviteRequest createWholesaleBuyerInviteRequest) {
+            this.createWholesaleBuyerInviteRequest = createWholesaleBuyerInviteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleBuyerInvite
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleBuyerInviteCall(createWholesaleBuyerInviteRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleBuyerInvite request
+         * @return CreateWholesaleBuyerInviteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleBuyerInviteResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleBuyerInviteResponse> localVarResp = createWholesaleBuyerInviteWithHttpInfo(createWholesaleBuyerInviteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleBuyerInvite request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleBuyerInviteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleBuyerInviteResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleBuyerInviteWithHttpInfo(createWholesaleBuyerInviteRequest);
+        }
+
+        /**
+         * Execute createWholesaleBuyerInvite request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleBuyerInviteResponse> _callback) throws ApiException {
+            return createWholesaleBuyerInviteAsync(createWholesaleBuyerInviteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleBuyerRemove
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
+     * 
+     * @return APIcreateWholesaleBuyerInviteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -271,7 +326,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleBuyerRemoveCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleBuyerInviteRequest createWholesaleBuyerInvite() {
+        return new APIcreateWholesaleBuyerInviteRequest();
+    }
+    private okhttp3.Call createWholesaleBuyerRemoveCall(CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -286,7 +344,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleBuyerRemoveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/buyers/remove";
@@ -306,7 +364,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -318,89 +376,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleBuyerRemoveValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleBuyerRemoveValidateBeforeCall(CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createWholesaleBuyerRemoveCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleBuyerRemoveCall(createWholesaleBuyerRemoveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
-     * 
-     * @return CreateWholesaleBuyerRemoveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleBuyerRemoveResponse createWholesaleBuyerRemove() throws ApiException {
-        ApiResponse<CreateWholesaleBuyerRemoveResponse> localVarResp = createWholesaleBuyerRemoveWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
-     * 
-     * @return ApiResponse&lt;CreateWholesaleBuyerRemoveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleBuyerRemoveResponse> createWholesaleBuyerRemoveWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleBuyerRemoveValidateBeforeCall(null);
+    private ApiResponse<CreateWholesaleBuyerRemoveResponse> createWholesaleBuyerRemoveWithHttpInfo(CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleBuyerRemoveValidateBeforeCall(createWholesaleBuyerRemoveRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleBuyerRemoveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleBuyerRemoveAsync(final ApiCallback<CreateWholesaleBuyerRemoveResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleBuyerRemoveAsync(CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, final ApiCallback<CreateWholesaleBuyerRemoveResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleBuyerRemoveValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleBuyerRemoveValidateBeforeCall(createWholesaleBuyerRemoveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleBuyerRemoveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleBuyerRemoveRequest {
+        private CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest;
+
+        private APIcreateWholesaleBuyerRemoveRequest() {
+        }
+
+        /**
+         * Set createWholesaleBuyerRemoveRequest
+         * @param createWholesaleBuyerRemoveRequest  (optional)
+         * @return APIcreateWholesaleBuyerRemoveRequest
+         */
+        public APIcreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest(CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest) {
+            this.createWholesaleBuyerRemoveRequest = createWholesaleBuyerRemoveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleBuyerRemove
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleBuyerRemoveCall(createWholesaleBuyerRemoveRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleBuyerRemove request
+         * @return CreateWholesaleBuyerRemoveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleBuyerRemoveResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleBuyerRemoveResponse> localVarResp = createWholesaleBuyerRemoveWithHttpInfo(createWholesaleBuyerRemoveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleBuyerRemove request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleBuyerRemoveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleBuyerRemoveResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleBuyerRemoveWithHttpInfo(createWholesaleBuyerRemoveRequest);
+        }
+
+        /**
+         * Execute createWholesaleBuyerRemove request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleBuyerRemoveResponse> _callback) throws ApiException {
+            return createWholesaleBuyerRemoveAsync(createWholesaleBuyerRemoveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleCatalog
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
+     * 
+     * @return APIcreateWholesaleBuyerRemoveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -413,7 +515,199 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleCatalogCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemove() {
+        return new APIcreateWholesaleBuyerRemoveRequest();
+    }
+    private okhttp3.Call createWholesaleCatalogCall(CreateWholesaleCatalogRequest createWholesaleCatalogRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createWholesaleCatalogRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/wholesale/catalogs";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createWholesaleCatalogValidateBeforeCall(CreateWholesaleCatalogRequest createWholesaleCatalogRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = createWholesaleCatalogCall(createWholesaleCatalogRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateWholesaleCatalogResponse> createWholesaleCatalogWithHttpInfo(CreateWholesaleCatalogRequest createWholesaleCatalogRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleCatalogValidateBeforeCall(createWholesaleCatalogRequest, null);
+        Type localVarReturnType = new TypeToken<CreateWholesaleCatalogResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createWholesaleCatalogAsync(CreateWholesaleCatalogRequest createWholesaleCatalogRequest, final ApiCallback<CreateWholesaleCatalogResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createWholesaleCatalogValidateBeforeCall(createWholesaleCatalogRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateWholesaleCatalogResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateWholesaleCatalogRequest {
+        private CreateWholesaleCatalogRequest createWholesaleCatalogRequest;
+
+        private APIcreateWholesaleCatalogRequest() {
+        }
+
+        /**
+         * Set createWholesaleCatalogRequest
+         * @param createWholesaleCatalogRequest  (optional)
+         * @return APIcreateWholesaleCatalogRequest
+         */
+        public APIcreateWholesaleCatalogRequest createWholesaleCatalogRequest(CreateWholesaleCatalogRequest createWholesaleCatalogRequest) {
+            this.createWholesaleCatalogRequest = createWholesaleCatalogRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleCatalog
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleCatalogCall(createWholesaleCatalogRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleCatalog request
+         * @return CreateWholesaleCatalogResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleCatalogResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleCatalogResponse> localVarResp = createWholesaleCatalogWithHttpInfo(createWholesaleCatalogRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleCatalog request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleCatalogResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleCatalogResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleCatalogWithHttpInfo(createWholesaleCatalogRequest);
+        }
+
+        /**
+         * Execute createWholesaleCatalog request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleCatalogResponse> _callback) throws ApiException {
+            return createWholesaleCatalogAsync(createWholesaleCatalogRequest, _callback);
+        }
+    }
+
+    /**
+     * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
+     * 
+     * @return APIcreateWholesaleCatalogRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateWholesaleCatalogRequest createWholesaleCatalog() {
+        return new APIcreateWholesaleCatalogRequest();
+    }
+    private okhttp3.Call createWholesaleCatalogAccessResendCall(String id, String grantId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -431,7 +725,9 @@ public class WholesaleApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/wholesale/catalogs";
+        String localVarPath = "/v1/wholesale/catalogs/{id}/access/{grantId}/resend"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()))
+            .replaceAll("\\{" + "grantId" + "\\}", localVarApiClient.escapeString(grantId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -460,90 +756,138 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleCatalogValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleCatalogAccessResendValidateBeforeCall(String id, String grantId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createWholesaleCatalogAccessResend(Async)");
+        }
+        
+        // verify the required parameter 'grantId' is set
+        if (grantId == null) {
+            throw new ApiException("Missing the required parameter 'grantId' when calling createWholesaleCatalogAccessResend(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createWholesaleCatalogCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleCatalogAccessResendCall(id, grantId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
-     * 
-     * @return CreateWholesaleCatalogResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleCatalogResponse createWholesaleCatalog() throws ApiException {
-        ApiResponse<CreateWholesaleCatalogResponse> localVarResp = createWholesaleCatalogWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
-     * 
-     * @return ApiResponse&lt;CreateWholesaleCatalogResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleCatalogResponse> createWholesaleCatalogWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleCatalogValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<CreateWholesaleCatalogResponse>(){}.getType();
+    private ApiResponse<CreateWholesaleCatalogAccessResendResponse> createWholesaleCatalogAccessResendWithHttpInfo(String id, String grantId) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleCatalogAccessResendValidateBeforeCall(id, grantId, null);
+        Type localVarReturnType = new TypeToken<CreateWholesaleCatalogAccessResendResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleCatalogAsync(final ApiCallback<CreateWholesaleCatalogResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleCatalogAccessResendAsync(String id, String grantId, final ApiCallback<CreateWholesaleCatalogAccessResendResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleCatalogValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<CreateWholesaleCatalogResponse>(){}.getType();
+        okhttp3.Call localVarCall = createWholesaleCatalogAccessResendValidateBeforeCall(id, grantId, _callback);
+        Type localVarReturnType = new TypeToken<CreateWholesaleCatalogAccessResendResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleCatalogAccessResendRequest {
+        private final String id;
+        private final String grantId;
+
+        private APIcreateWholesaleCatalogAccessResendRequest(String id, String grantId) {
+            this.id = id;
+            this.grantId = grantId;
+        }
+
+        /**
+         * Build call for createWholesaleCatalogAccessResend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleCatalogAccessResendCall(id, grantId, _callback);
+        }
+
+        /**
+         * Execute createWholesaleCatalogAccessResend request
+         * @return CreateWholesaleCatalogAccessResendResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleCatalogAccessResendResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleCatalogAccessResendResponse> localVarResp = createWholesaleCatalogAccessResendWithHttpInfo(id, grantId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleCatalogAccessResend request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleCatalogAccessResendResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleCatalogAccessResendResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleCatalogAccessResendWithHttpInfo(id, grantId);
+        }
+
+        /**
+         * Execute createWholesaleCatalogAccessResend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleCatalogAccessResendResponse> _callback) throws ApiException {
+            return createWholesaleCatalogAccessResendAsync(id, grantId, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleCatalogItem
+     * Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param grantId  (required)
+     * @return APIcreateWholesaleCatalogAccessResendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -556,7 +900,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleCatalogItemCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleCatalogAccessResendRequest createWholesaleCatalogAccessResend(String id, String grantId) {
+        return new APIcreateWholesaleCatalogAccessResendRequest(id, grantId);
+    }
+    private okhttp3.Call createWholesaleCatalogItemCall(String id, CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -571,7 +918,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleCatalogItemRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/catalogs/{id}/items"
@@ -592,7 +939,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -604,7 +951,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleCatalogItemValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleCatalogItemValidateBeforeCall(String id, CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -612,89 +959,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleCatalogItemCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleCatalogItemCall(id, createWholesaleCatalogItemRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleCatalogItemResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleCatalogItemResponse createWholesaleCatalogItem(String id) throws ApiException {
-        ApiResponse<CreateWholesaleCatalogItemResponse> localVarResp = createWholesaleCatalogItemWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleCatalogItemResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleCatalogItemResponse> createWholesaleCatalogItemWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleCatalogItemValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleCatalogItemResponse> createWholesaleCatalogItemWithHttpInfo(String id, CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleCatalogItemValidateBeforeCall(id, createWholesaleCatalogItemRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleCatalogItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleCatalogItemAsync(String id, final ApiCallback<CreateWholesaleCatalogItemResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleCatalogItemAsync(String id, CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest, final ApiCallback<CreateWholesaleCatalogItemResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleCatalogItemValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleCatalogItemValidateBeforeCall(id, createWholesaleCatalogItemRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleCatalogItemResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleCatalogItemRequest {
+        private final String id;
+        private CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest;
+
+        private APIcreateWholesaleCatalogItemRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createWholesaleCatalogItemRequest
+         * @param createWholesaleCatalogItemRequest  (optional)
+         * @return APIcreateWholesaleCatalogItemRequest
+         */
+        public APIcreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest(CreateWholesaleCatalogItemRequest createWholesaleCatalogItemRequest) {
+            this.createWholesaleCatalogItemRequest = createWholesaleCatalogItemRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleCatalogItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleCatalogItemCall(id, createWholesaleCatalogItemRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleCatalogItem request
+         * @return CreateWholesaleCatalogItemResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleCatalogItemResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleCatalogItemResponse> localVarResp = createWholesaleCatalogItemWithHttpInfo(id, createWholesaleCatalogItemRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleCatalogItem request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleCatalogItemResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleCatalogItemResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleCatalogItemWithHttpInfo(id, createWholesaleCatalogItemRequest);
+        }
+
+        /**
+         * Execute createWholesaleCatalogItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleCatalogItemResponse> _callback) throws ApiException {
+            return createWholesaleCatalogItemAsync(id, createWholesaleCatalogItemRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleDrop
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
+     * 
+     * @param id  (required)
+     * @return APIcreateWholesaleCatalogItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -707,7 +1098,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleDropCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleCatalogItemRequest createWholesaleCatalogItem(String id) {
+        return new APIcreateWholesaleCatalogItemRequest(id);
+    }
+    private okhttp3.Call createWholesaleDropCall(CreateWholesaleDropRequest createWholesaleDropRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -722,7 +1116,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleDropRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/drops";
@@ -742,7 +1136,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -754,90 +1148,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleDropValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleDropValidateBeforeCall(CreateWholesaleDropRequest createWholesaleDropRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createWholesaleDropCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleDropCall(createWholesaleDropRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
-     * 
-     * @return CreateWholesaleDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleDropResponse createWholesaleDrop() throws ApiException {
-        ApiResponse<CreateWholesaleDropResponse> localVarResp = createWholesaleDropWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
-     * 
-     * @return ApiResponse&lt;CreateWholesaleDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleDropResponse> createWholesaleDropWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleDropValidateBeforeCall(null);
+    private ApiResponse<CreateWholesaleDropResponse> createWholesaleDropWithHttpInfo(CreateWholesaleDropRequest createWholesaleDropRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleDropValidateBeforeCall(createWholesaleDropRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleDropAsync(final ApiCallback<CreateWholesaleDropResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleDropAsync(CreateWholesaleDropRequest createWholesaleDropRequest, final ApiCallback<CreateWholesaleDropResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleDropValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleDropValidateBeforeCall(createWholesaleDropRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleDropRequest {
+        private CreateWholesaleDropRequest createWholesaleDropRequest;
+
+        private APIcreateWholesaleDropRequest() {
+        }
+
+        /**
+         * Set createWholesaleDropRequest
+         * @param createWholesaleDropRequest  (optional)
+         * @return APIcreateWholesaleDropRequest
+         */
+        public APIcreateWholesaleDropRequest createWholesaleDropRequest(CreateWholesaleDropRequest createWholesaleDropRequest) {
+            this.createWholesaleDropRequest = createWholesaleDropRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleDropCall(createWholesaleDropRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleDrop request
+         * @return CreateWholesaleDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleDropResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleDropResponse> localVarResp = createWholesaleDropWithHttpInfo(createWholesaleDropRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleDrop request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleDropResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleDropWithHttpInfo(createWholesaleDropRequest);
+        }
+
+        /**
+         * Execute createWholesaleDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleDropResponse> _callback) throws ApiException {
+            return createWholesaleDropAsync(createWholesaleDropRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleDropRelease
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
+     * 
+     * @return APIcreateWholesaleDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -850,7 +1287,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleDropReleaseCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleDropRequest createWholesaleDrop() {
+        return new APIcreateWholesaleDropRequest();
+    }
+    private okhttp3.Call createWholesaleDropReleaseCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -911,85 +1351,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleDropReleaseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleDropReleaseResponse createWholesaleDropRelease(String id) throws ApiException {
-        ApiResponse<CreateWholesaleDropReleaseResponse> localVarResp = createWholesaleDropReleaseWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleDropReleaseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleDropReleaseResponse> createWholesaleDropReleaseWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateWholesaleDropReleaseResponse> createWholesaleDropReleaseWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createWholesaleDropReleaseValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleDropReleaseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleDropReleaseAsync(String id, final ApiCallback<CreateWholesaleDropReleaseResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleDropReleaseAsync(String id, final ApiCallback<CreateWholesaleDropReleaseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWholesaleDropReleaseValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleDropReleaseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleDropReleaseRequest {
+        private final String id;
+
+        private APIcreateWholesaleDropReleaseRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createWholesaleDropRelease
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleDropReleaseCall(id, _callback);
+        }
+
+        /**
+         * Execute createWholesaleDropRelease request
+         * @return CreateWholesaleDropReleaseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleDropReleaseResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleDropReleaseResponse> localVarResp = createWholesaleDropReleaseWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleDropRelease request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleDropReleaseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleDropReleaseResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleDropReleaseWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createWholesaleDropRelease request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleDropReleaseResponse> _callback) throws ApiException {
+            return createWholesaleDropReleaseAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleFreightRequestAnswer
+     * Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleDropReleaseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1002,7 +1474,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleFreightRequestAnswerCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleDropReleaseRequest createWholesaleDropRelease(String id) {
+        return new APIcreateWholesaleDropReleaseRequest(id);
+    }
+    private okhttp3.Call createWholesaleFreightRequestAnswerCall(String id, CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1017,7 +1492,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleFreightRequestAnswerRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/freight-requests/{id}/answer"
@@ -1038,7 +1513,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1050,7 +1525,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleFreightRequestAnswerValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleFreightRequestAnswerValidateBeforeCall(String id, CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1058,89 +1533,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleFreightRequestAnswerCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleFreightRequestAnswerCall(id, createWholesaleFreightRequestAnswerRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Answer an open freight request with a figure in CENTS (and an optional note).
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleFreightRequestAnswerResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleFreightRequestAnswerResponse createWholesaleFreightRequestAnswer(String id) throws ApiException {
-        ApiResponse<CreateWholesaleFreightRequestAnswerResponse> localVarResp = createWholesaleFreightRequestAnswerWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Answer an open freight request with a figure in CENTS (and an optional note).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleFreightRequestAnswerResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleFreightRequestAnswerResponse> createWholesaleFreightRequestAnswerWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleFreightRequestAnswerValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleFreightRequestAnswerResponse> createWholesaleFreightRequestAnswerWithHttpInfo(String id, CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleFreightRequestAnswerValidateBeforeCall(id, createWholesaleFreightRequestAnswerRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleFreightRequestAnswerResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Answer an open freight request with a figure in CENTS (and an optional note). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleFreightRequestAnswerAsync(String id, final ApiCallback<CreateWholesaleFreightRequestAnswerResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleFreightRequestAnswerAsync(String id, CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest, final ApiCallback<CreateWholesaleFreightRequestAnswerResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleFreightRequestAnswerValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleFreightRequestAnswerValidateBeforeCall(id, createWholesaleFreightRequestAnswerRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleFreightRequestAnswerResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleFreightRequestAnswerRequest {
+        private final String id;
+        private CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest;
+
+        private APIcreateWholesaleFreightRequestAnswerRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createWholesaleFreightRequestAnswerRequest
+         * @param createWholesaleFreightRequestAnswerRequest  (optional)
+         * @return APIcreateWholesaleFreightRequestAnswerRequest
+         */
+        public APIcreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest(CreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswerRequest) {
+            this.createWholesaleFreightRequestAnswerRequest = createWholesaleFreightRequestAnswerRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleFreightRequestAnswer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleFreightRequestAnswerCall(id, createWholesaleFreightRequestAnswerRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleFreightRequestAnswer request
+         * @return CreateWholesaleFreightRequestAnswerResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleFreightRequestAnswerResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleFreightRequestAnswerResponse> localVarResp = createWholesaleFreightRequestAnswerWithHttpInfo(id, createWholesaleFreightRequestAnswerRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleFreightRequestAnswer request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleFreightRequestAnswerResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleFreightRequestAnswerResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleFreightRequestAnswerWithHttpInfo(id, createWholesaleFreightRequestAnswerRequest);
+        }
+
+        /**
+         * Execute createWholesaleFreightRequestAnswer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleFreightRequestAnswerResponse> _callback) throws ApiException {
+            return createWholesaleFreightRequestAnswerAsync(id, createWholesaleFreightRequestAnswerRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleGroup
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Answer an open freight request with a figure in CENTS (and an optional note).
+     * 
+     * @param id  (required)
+     * @return APIcreateWholesaleFreightRequestAnswerRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1153,7 +1672,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleGroupCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleFreightRequestAnswerRequest createWholesaleFreightRequestAnswer(String id) {
+        return new APIcreateWholesaleFreightRequestAnswerRequest(id);
+    }
+    private okhttp3.Call createWholesaleGroupCall(CreateWholesaleGroupRequest createWholesaleGroupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1168,7 +1690,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleGroupRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/groups";
@@ -1188,7 +1710,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1200,90 +1722,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleGroupValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleGroupValidateBeforeCall(CreateWholesaleGroupRequest createWholesaleGroupRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createWholesaleGroupCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleGroupCall(createWholesaleGroupRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
-     * 
-     * @return CreateWholesaleGroupResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleGroupResponse createWholesaleGroup() throws ApiException {
-        ApiResponse<CreateWholesaleGroupResponse> localVarResp = createWholesaleGroupWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
-     * 
-     * @return ApiResponse&lt;CreateWholesaleGroupResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleGroupResponse> createWholesaleGroupWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleGroupValidateBeforeCall(null);
+    private ApiResponse<CreateWholesaleGroupResponse> createWholesaleGroupWithHttpInfo(CreateWholesaleGroupRequest createWholesaleGroupRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleGroupValidateBeforeCall(createWholesaleGroupRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleGroupResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleGroupAsync(final ApiCallback<CreateWholesaleGroupResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleGroupAsync(CreateWholesaleGroupRequest createWholesaleGroupRequest, final ApiCallback<CreateWholesaleGroupResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleGroupValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleGroupValidateBeforeCall(createWholesaleGroupRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleGroupResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleGroupRequest {
+        private CreateWholesaleGroupRequest createWholesaleGroupRequest;
+
+        private APIcreateWholesaleGroupRequest() {
+        }
+
+        /**
+         * Set createWholesaleGroupRequest
+         * @param createWholesaleGroupRequest  (optional)
+         * @return APIcreateWholesaleGroupRequest
+         */
+        public APIcreateWholesaleGroupRequest createWholesaleGroupRequest(CreateWholesaleGroupRequest createWholesaleGroupRequest) {
+            this.createWholesaleGroupRequest = createWholesaleGroupRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleGroup
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleGroupCall(createWholesaleGroupRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleGroup request
+         * @return CreateWholesaleGroupResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleGroupResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleGroupResponse> localVarResp = createWholesaleGroupWithHttpInfo(createWholesaleGroupRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleGroup request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleGroupResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleGroupResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleGroupWithHttpInfo(createWholesaleGroupRequest);
+        }
+
+        /**
+         * Execute createWholesaleGroup request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleGroupResponse> _callback) throws ApiException {
+            return createWholesaleGroupAsync(createWholesaleGroupRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleGroupMember
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
+     * 
+     * @return APIcreateWholesaleGroupRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1296,7 +1861,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleGroupMemberCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleGroupRequest createWholesaleGroup() {
+        return new APIcreateWholesaleGroupRequest();
+    }
+    private okhttp3.Call createWholesaleGroupMemberCall(String id, CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1311,7 +1879,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleBuyerRemoveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/groups/{id}/members"
@@ -1332,7 +1900,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1344,7 +1912,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleGroupMemberValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleGroupMemberValidateBeforeCall(String id, CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1352,90 +1920,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleGroupMemberCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleGroupMemberCall(id, createWholesaleBuyerRemoveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Add a buyer to a group by account id or by the email of an existing Crossly account.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleGroupMemberResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleGroupMemberResponse createWholesaleGroupMember(String id) throws ApiException {
-        ApiResponse<CreateWholesaleGroupMemberResponse> localVarResp = createWholesaleGroupMemberWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add a buyer to a group by account id or by the email of an existing Crossly account.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleGroupMemberResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleGroupMemberResponse> createWholesaleGroupMemberWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleGroupMemberValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleGroupMemberResponse> createWholesaleGroupMemberWithHttpInfo(String id, CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleGroupMemberValidateBeforeCall(id, createWholesaleBuyerRemoveRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleGroupMemberResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add a buyer to a group by account id or by the email of an existing Crossly account. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleGroupMemberAsync(String id, final ApiCallback<CreateWholesaleGroupMemberResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleGroupMemberAsync(String id, CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest, final ApiCallback<CreateWholesaleGroupMemberResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleGroupMemberValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleGroupMemberValidateBeforeCall(id, createWholesaleBuyerRemoveRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleGroupMemberResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleGroupMemberRequest {
+        private final String id;
+        private CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest;
+
+        private APIcreateWholesaleGroupMemberRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createWholesaleBuyerRemoveRequest
+         * @param createWholesaleBuyerRemoveRequest  (optional)
+         * @return APIcreateWholesaleGroupMemberRequest
+         */
+        public APIcreateWholesaleGroupMemberRequest createWholesaleBuyerRemoveRequest(CreateWholesaleBuyerRemoveRequest createWholesaleBuyerRemoveRequest) {
+            this.createWholesaleBuyerRemoveRequest = createWholesaleBuyerRemoveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleGroupMember
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleGroupMemberCall(id, createWholesaleBuyerRemoveRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleGroupMember request
+         * @return CreateWholesaleGroupMemberResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleGroupMemberResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleGroupMemberResponse> localVarResp = createWholesaleGroupMemberWithHttpInfo(id, createWholesaleBuyerRemoveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleGroupMember request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleGroupMemberResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleGroupMemberResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleGroupMemberWithHttpInfo(id, createWholesaleBuyerRemoveRequest);
+        }
+
+        /**
+         * Execute createWholesaleGroupMember request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleGroupMemberResponse> _callback) throws ApiException {
+            return createWholesaleGroupMemberAsync(id, createWholesaleBuyerRemoveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleInvoiceCreditNote
+     * Add a buyer to a group by account id or by the email of an existing Crossly account.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleGroupMemberRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1448,7 +2059,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleInvoiceCreditNoteCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleGroupMemberRequest createWholesaleGroupMember(String id) {
+        return new APIcreateWholesaleGroupMemberRequest(id);
+    }
+    private okhttp3.Call createWholesaleInvoiceCreditNoteCall(String id, CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1463,7 +2077,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleInvoiceCreditNoteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/invoices/{id}/credit-notes"
@@ -1484,7 +2098,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1496,7 +2110,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleInvoiceCreditNoteValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceCreditNoteValidateBeforeCall(String id, CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1504,90 +2118,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleInvoiceCreditNoteCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleInvoiceCreditNoteCall(id, createWholesaleInvoiceCreditNoteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleInvoiceCreditNoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleInvoiceCreditNoteResponse createWholesaleInvoiceCreditNote(String id) throws ApiException {
-        ApiResponse<CreateWholesaleInvoiceCreditNoteResponse> localVarResp = createWholesaleInvoiceCreditNoteWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleInvoiceCreditNoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleInvoiceCreditNoteResponse> createWholesaleInvoiceCreditNoteWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleInvoiceCreditNoteValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleInvoiceCreditNoteResponse> createWholesaleInvoiceCreditNoteWithHttpInfo(String id, CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleInvoiceCreditNoteValidateBeforeCall(id, createWholesaleInvoiceCreditNoteRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleInvoiceCreditNoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleInvoiceCreditNoteAsync(String id, final ApiCallback<CreateWholesaleInvoiceCreditNoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceCreditNoteAsync(String id, CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest, final ApiCallback<CreateWholesaleInvoiceCreditNoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleInvoiceCreditNoteValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleInvoiceCreditNoteValidateBeforeCall(id, createWholesaleInvoiceCreditNoteRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleInvoiceCreditNoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleInvoiceCreditNoteRequest {
+        private final String id;
+        private CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest;
+
+        private APIcreateWholesaleInvoiceCreditNoteRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createWholesaleInvoiceCreditNoteRequest
+         * @param createWholesaleInvoiceCreditNoteRequest  (optional)
+         * @return APIcreateWholesaleInvoiceCreditNoteRequest
+         */
+        public APIcreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest(CreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNoteRequest) {
+            this.createWholesaleInvoiceCreditNoteRequest = createWholesaleInvoiceCreditNoteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleInvoiceCreditNote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleInvoiceCreditNoteCall(id, createWholesaleInvoiceCreditNoteRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceCreditNote request
+         * @return CreateWholesaleInvoiceCreditNoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleInvoiceCreditNoteResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleInvoiceCreditNoteResponse> localVarResp = createWholesaleInvoiceCreditNoteWithHttpInfo(id, createWholesaleInvoiceCreditNoteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleInvoiceCreditNote request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleInvoiceCreditNoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleInvoiceCreditNoteResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleInvoiceCreditNoteWithHttpInfo(id, createWholesaleInvoiceCreditNoteRequest);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceCreditNote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleInvoiceCreditNoteResponse> _callback) throws ApiException {
+            return createWholesaleInvoiceCreditNoteAsync(id, createWholesaleInvoiceCreditNoteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleInvoiceLateFee
+     * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleInvoiceCreditNoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1600,7 +2257,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleInvoiceLateFeeCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleInvoiceCreditNoteRequest createWholesaleInvoiceCreditNote(String id) {
+        return new APIcreateWholesaleInvoiceCreditNoteRequest(id);
+    }
+    private okhttp3.Call createWholesaleInvoiceLateFeeCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1661,85 +2321,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Add your late fee (invoice settings lateFeeBps) to an invoice by hand, once. The hourly sweep adds it automatically when an invoice goes overdue.
-     * 
-     * @param id  (required)
-     * @return WholesaleInvoiceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleInvoiceResponse createWholesaleInvoiceLateFee(String id) throws ApiException {
-        ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceLateFeeWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Add your late fee (invoice settings lateFeeBps) to an invoice by hand, once. The hourly sweep adds it automatically when an invoice goes overdue.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceLateFeeWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceLateFeeWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createWholesaleInvoiceLateFeeValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Add your late fee (invoice settings lateFeeBps) to an invoice by hand, once. The hourly sweep adds it automatically when an invoice goes overdue. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleInvoiceLateFeeAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceLateFeeAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWholesaleInvoiceLateFeeValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleInvoiceLateFeeRequest {
+        private final String id;
+
+        private APIcreateWholesaleInvoiceLateFeeRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createWholesaleInvoiceLateFee
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleInvoiceLateFeeCall(id, _callback);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceLateFee request
+         * @return WholesaleInvoiceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleInvoiceResponse execute() throws ApiException {
+            ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceLateFeeWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleInvoiceLateFee request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleInvoiceResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleInvoiceLateFeeWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceLateFee request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+            return createWholesaleInvoiceLateFeeAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleInvoiceMarkPaid
+     * Add your late fee (invoice settings lateFeeBps) to an invoice by hand, once. The hourly sweep adds it automatically when an invoice goes overdue.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleInvoiceLateFeeRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1752,7 +2444,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleInvoiceMarkPaidCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleInvoiceLateFeeRequest createWholesaleInvoiceLateFee(String id) {
+        return new APIcreateWholesaleInvoiceLateFeeRequest(id);
+    }
+    private okhttp3.Call createWholesaleInvoiceMarkPaidCall(String id, CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1767,7 +2462,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleInvoiceMarkPaidRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/invoices/{id}/mark-paid"
@@ -1788,7 +2483,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1800,7 +2495,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleInvoiceMarkPaidValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceMarkPaidValidateBeforeCall(String id, CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1808,90 +2503,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleInvoiceMarkPaidCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleInvoiceMarkPaidCall(id, createWholesaleInvoiceMarkPaidRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
-     * 
-     * @param id  (required)
-     * @return WholesaleInvoiceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleInvoiceResponse createWholesaleInvoiceMarkPaid(String id) throws ApiException {
-        ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceMarkPaidWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceMarkPaidWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleInvoiceMarkPaidValidateBeforeCall(id, null);
+    private ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceMarkPaidWithHttpInfo(String id, CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleInvoiceMarkPaidValidateBeforeCall(id, createWholesaleInvoiceMarkPaidRequest, null);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleInvoiceMarkPaidAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceMarkPaidAsync(String id, CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleInvoiceMarkPaidValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleInvoiceMarkPaidValidateBeforeCall(id, createWholesaleInvoiceMarkPaidRequest, _callback);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleInvoiceMarkPaidRequest {
+        private final String id;
+        private CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest;
+
+        private APIcreateWholesaleInvoiceMarkPaidRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createWholesaleInvoiceMarkPaidRequest
+         * @param createWholesaleInvoiceMarkPaidRequest  (optional)
+         * @return APIcreateWholesaleInvoiceMarkPaidRequest
+         */
+        public APIcreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest(CreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaidRequest) {
+            this.createWholesaleInvoiceMarkPaidRequest = createWholesaleInvoiceMarkPaidRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleInvoiceMarkPaid
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleInvoiceMarkPaidCall(id, createWholesaleInvoiceMarkPaidRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceMarkPaid request
+         * @return WholesaleInvoiceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleInvoiceResponse execute() throws ApiException {
+            ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceMarkPaidWithHttpInfo(id, createWholesaleInvoiceMarkPaidRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleInvoiceMarkPaid request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleInvoiceResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleInvoiceMarkPaidWithHttpInfo(id, createWholesaleInvoiceMarkPaidRequest);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceMarkPaid request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+            return createWholesaleInvoiceMarkPaidAsync(id, createWholesaleInvoiceMarkPaidRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleInvoiceSend
+     * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleInvoiceMarkPaidRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1904,7 +2642,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleInvoiceSendCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleInvoiceMarkPaidRequest createWholesaleInvoiceMarkPaid(String id) {
+        return new APIcreateWholesaleInvoiceMarkPaidRequest(id);
+    }
+    private okhttp3.Call createWholesaleInvoiceSendCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1965,85 +2706,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Email the invoice to the buyer again (an overdue one goes as an overdue notice), with the link to pay it.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleInvoiceSendResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleInvoiceSendResponse createWholesaleInvoiceSend(String id) throws ApiException {
-        ApiResponse<CreateWholesaleInvoiceSendResponse> localVarResp = createWholesaleInvoiceSendWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Email the invoice to the buyer again (an overdue one goes as an overdue notice), with the link to pay it.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleInvoiceSendResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleInvoiceSendResponse> createWholesaleInvoiceSendWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<CreateWholesaleInvoiceSendResponse> createWholesaleInvoiceSendWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createWholesaleInvoiceSendValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleInvoiceSendResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Email the invoice to the buyer again (an overdue one goes as an overdue notice), with the link to pay it. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleInvoiceSendAsync(String id, final ApiCallback<CreateWholesaleInvoiceSendResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceSendAsync(String id, final ApiCallback<CreateWholesaleInvoiceSendResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWholesaleInvoiceSendValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleInvoiceSendResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleInvoiceSendRequest {
+        private final String id;
+
+        private APIcreateWholesaleInvoiceSendRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createWholesaleInvoiceSend
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleInvoiceSendCall(id, _callback);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceSend request
+         * @return CreateWholesaleInvoiceSendResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleInvoiceSendResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleInvoiceSendResponse> localVarResp = createWholesaleInvoiceSendWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleInvoiceSend request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleInvoiceSendResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleInvoiceSendResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleInvoiceSendWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceSend request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleInvoiceSendResponse> _callback) throws ApiException {
+            return createWholesaleInvoiceSendAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleInvoiceVoid
+     * Email the invoice to the buyer again (an overdue one goes as an overdue notice), with the link to pay it.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleInvoiceSendRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2056,7 +2829,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleInvoiceVoidCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleInvoiceSendRequest createWholesaleInvoiceSend(String id) {
+        return new APIcreateWholesaleInvoiceSendRequest(id);
+    }
+    private okhttp3.Call createWholesaleInvoiceVoidCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2117,85 +2893,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Void an invoice nobody has paid anything on (e.g. the order was cancelled). It stops counting against the buyer&#39;s credit limit.
-     * 
-     * @param id  (required)
-     * @return WholesaleInvoiceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleInvoiceResponse createWholesaleInvoiceVoid(String id) throws ApiException {
-        ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceVoidWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Void an invoice nobody has paid anything on (e.g. the order was cancelled). It stops counting against the buyer&#39;s credit limit.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceVoidWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceVoidWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createWholesaleInvoiceVoidValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Void an invoice nobody has paid anything on (e.g. the order was cancelled). It stops counting against the buyer&#39;s credit limit. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleInvoiceVoidAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceVoidAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWholesaleInvoiceVoidValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleInvoiceVoidRequest {
+        private final String id;
+
+        private APIcreateWholesaleInvoiceVoidRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createWholesaleInvoiceVoid
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleInvoiceVoidCall(id, _callback);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceVoid request
+         * @return WholesaleInvoiceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleInvoiceResponse execute() throws ApiException {
+            ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceVoidWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleInvoiceVoid request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleInvoiceResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleInvoiceVoidWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceVoid request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+            return createWholesaleInvoiceVoidAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleInvoiceWriteOff
+     * Void an invoice nobody has paid anything on (e.g. the order was cancelled). It stops counting against the buyer&#39;s credit limit.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleInvoiceVoidRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2208,7 +3016,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleInvoiceWriteOffCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleInvoiceVoidRequest createWholesaleInvoiceVoid(String id) {
+        return new APIcreateWholesaleInvoiceVoidRequest(id);
+    }
+    private okhttp3.Call createWholesaleInvoiceWriteOffCall(String id, NoteRequest noteRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2223,7 +3034,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = noteRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/invoices/{id}/write-off"
@@ -2244,7 +3055,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2256,7 +3067,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleInvoiceWriteOffValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceWriteOffValidateBeforeCall(String id, NoteRequest noteRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -2264,89 +3075,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleInvoiceWriteOffCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleInvoiceWriteOffCall(id, noteRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
-     * 
-     * @param id  (required)
-     * @return WholesaleInvoiceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleInvoiceResponse createWholesaleInvoiceWriteOff(String id) throws ApiException {
-        ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceWriteOffWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceWriteOffWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleInvoiceWriteOffValidateBeforeCall(id, null);
+    private ApiResponse<WholesaleInvoiceResponse> createWholesaleInvoiceWriteOffWithHttpInfo(String id, NoteRequest noteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleInvoiceWriteOffValidateBeforeCall(id, noteRequest, null);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleInvoiceWriteOffAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleInvoiceWriteOffAsync(String id, NoteRequest noteRequest, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleInvoiceWriteOffValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleInvoiceWriteOffValidateBeforeCall(id, noteRequest, _callback);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleInvoiceWriteOffRequest {
+        private final String id;
+        private NoteRequest noteRequest;
+
+        private APIcreateWholesaleInvoiceWriteOffRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set noteRequest
+         * @param noteRequest  (optional)
+         * @return APIcreateWholesaleInvoiceWriteOffRequest
+         */
+        public APIcreateWholesaleInvoiceWriteOffRequest noteRequest(NoteRequest noteRequest) {
+            this.noteRequest = noteRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleInvoiceWriteOff
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleInvoiceWriteOffCall(id, noteRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceWriteOff request
+         * @return WholesaleInvoiceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleInvoiceResponse execute() throws ApiException {
+            ApiResponse<WholesaleInvoiceResponse> localVarResp = createWholesaleInvoiceWriteOffWithHttpInfo(id, noteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleInvoiceWriteOff request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleInvoiceResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleInvoiceWriteOffWithHttpInfo(id, noteRequest);
+        }
+
+        /**
+         * Execute createWholesaleInvoiceWriteOff request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+            return createWholesaleInvoiceWriteOffAsync(id, noteRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleProfileShipsFromValidate
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
+     * 
+     * @param id  (required)
+     * @return APIcreateWholesaleInvoiceWriteOffRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2359,7 +3214,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleProfileShipsFromValidateCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleInvoiceWriteOffRequest createWholesaleInvoiceWriteOff(String id) {
+        return new APIcreateWholesaleInvoiceWriteOffRequest(id);
+    }
+    private okhttp3.Call createWholesaleProfileShipsFromValidateCall(CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2374,7 +3232,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleProfileShipsFromValidateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/profile/ships-from/validate";
@@ -2394,7 +3252,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2406,90 +3264,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleProfileShipsFromValidateValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleProfileShipsFromValidateValidateBeforeCall(CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createWholesaleProfileShipsFromValidateCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleProfileShipsFromValidateCall(createWholesaleProfileShipsFromValidateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
-     * 
-     * @return CreateWholesaleProfileShipsFromValidateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleProfileShipsFromValidateResponse createWholesaleProfileShipsFromValidate() throws ApiException {
-        ApiResponse<CreateWholesaleProfileShipsFromValidateResponse> localVarResp = createWholesaleProfileShipsFromValidateWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
-     * 
-     * @return ApiResponse&lt;CreateWholesaleProfileShipsFromValidateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleProfileShipsFromValidateResponse> createWholesaleProfileShipsFromValidateWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleProfileShipsFromValidateValidateBeforeCall(null);
+    private ApiResponse<CreateWholesaleProfileShipsFromValidateResponse> createWholesaleProfileShipsFromValidateWithHttpInfo(CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleProfileShipsFromValidateValidateBeforeCall(createWholesaleProfileShipsFromValidateRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleProfileShipsFromValidateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleProfileShipsFromValidateAsync(final ApiCallback<CreateWholesaleProfileShipsFromValidateResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleProfileShipsFromValidateAsync(CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest, final ApiCallback<CreateWholesaleProfileShipsFromValidateResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleProfileShipsFromValidateValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleProfileShipsFromValidateValidateBeforeCall(createWholesaleProfileShipsFromValidateRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleProfileShipsFromValidateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleProfileShipsFromValidateRequest {
+        private CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest;
+
+        private APIcreateWholesaleProfileShipsFromValidateRequest() {
+        }
+
+        /**
+         * Set createWholesaleProfileShipsFromValidateRequest
+         * @param createWholesaleProfileShipsFromValidateRequest  (optional)
+         * @return APIcreateWholesaleProfileShipsFromValidateRequest
+         */
+        public APIcreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest(CreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidateRequest) {
+            this.createWholesaleProfileShipsFromValidateRequest = createWholesaleProfileShipsFromValidateRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleProfileShipsFromValidate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleProfileShipsFromValidateCall(createWholesaleProfileShipsFromValidateRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleProfileShipsFromValidate request
+         * @return CreateWholesaleProfileShipsFromValidateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleProfileShipsFromValidateResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleProfileShipsFromValidateResponse> localVarResp = createWholesaleProfileShipsFromValidateWithHttpInfo(createWholesaleProfileShipsFromValidateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleProfileShipsFromValidate request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleProfileShipsFromValidateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleProfileShipsFromValidateResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleProfileShipsFromValidateWithHttpInfo(createWholesaleProfileShipsFromValidateRequest);
+        }
+
+        /**
+         * Execute createWholesaleProfileShipsFromValidate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleProfileShipsFromValidateResponse> _callback) throws ApiException {
+            return createWholesaleProfileShipsFromValidateAsync(createWholesaleProfileShipsFromValidateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleQuoteAnswer
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
+     * 
+     * @return APIcreateWholesaleProfileShipsFromValidateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2502,7 +3403,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleQuoteAnswerCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleProfileShipsFromValidateRequest createWholesaleProfileShipsFromValidate() {
+        return new APIcreateWholesaleProfileShipsFromValidateRequest();
+    }
+    private okhttp3.Call createWholesaleQuoteAnswerCall(String id, CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2517,7 +3421,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleQuoteAnswerRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/quotes/{id}/answer"
@@ -2538,7 +3442,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2550,7 +3454,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleQuoteAnswerValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleQuoteAnswerValidateBeforeCall(String id, CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -2558,90 +3462,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleQuoteAnswerCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleQuoteAnswerCall(id, createWholesaleQuoteAnswerRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
-     * 
-     * @param id  (required)
-     * @return WholesaleQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleQuoteResponse createWholesaleQuoteAnswer(String id) throws ApiException {
-        ApiResponse<WholesaleQuoteResponse> localVarResp = createWholesaleQuoteAnswerWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleQuoteResponse> createWholesaleQuoteAnswerWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleQuoteAnswerValidateBeforeCall(id, null);
+    private ApiResponse<WholesaleQuoteResponse> createWholesaleQuoteAnswerWithHttpInfo(String id, CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleQuoteAnswerValidateBeforeCall(id, createWholesaleQuoteAnswerRequest, null);
         Type localVarReturnType = new TypeToken<WholesaleQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleQuoteAnswerAsync(String id, final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleQuoteAnswerAsync(String id, CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest, final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleQuoteAnswerValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleQuoteAnswerValidateBeforeCall(id, createWholesaleQuoteAnswerRequest, _callback);
         Type localVarReturnType = new TypeToken<WholesaleQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleQuoteAnswerRequest {
+        private final String id;
+        private CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest;
+
+        private APIcreateWholesaleQuoteAnswerRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createWholesaleQuoteAnswerRequest
+         * @param createWholesaleQuoteAnswerRequest  (optional)
+         * @return APIcreateWholesaleQuoteAnswerRequest
+         */
+        public APIcreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest(CreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswerRequest) {
+            this.createWholesaleQuoteAnswerRequest = createWholesaleQuoteAnswerRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleQuoteAnswer
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleQuoteAnswerCall(id, createWholesaleQuoteAnswerRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleQuoteAnswer request
+         * @return WholesaleQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleQuoteResponse execute() throws ApiException {
+            ApiResponse<WholesaleQuoteResponse> localVarResp = createWholesaleQuoteAnswerWithHttpInfo(id, createWholesaleQuoteAnswerRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleQuoteAnswer request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleQuoteAnswerWithHttpInfo(id, createWholesaleQuoteAnswerRequest);
+        }
+
+        /**
+         * Execute createWholesaleQuoteAnswer request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
+            return createWholesaleQuoteAnswerAsync(id, createWholesaleQuoteAnswerRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleQuoteDecline
+     * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleQuoteAnswerRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2654,7 +3601,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleQuoteDeclineCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleQuoteAnswerRequest createWholesaleQuoteAnswer(String id) {
+        return new APIcreateWholesaleQuoteAnswerRequest(id);
+    }
+    private okhttp3.Call createWholesaleQuoteDeclineCall(String id, ReasonRequest2 reasonRequest2, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2669,7 +3619,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = reasonRequest2;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/quotes/{id}/decline"
@@ -2690,7 +3640,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2702,7 +3652,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleQuoteDeclineValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleQuoteDeclineValidateBeforeCall(String id, ReasonRequest2 reasonRequest2, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -2710,90 +3660,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleQuoteDeclineCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleQuoteDeclineCall(id, reasonRequest2, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Decline a quote request, with an optional reason the buyer sees.
-     * 
-     * @param id  (required)
-     * @return WholesaleQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleQuoteResponse createWholesaleQuoteDecline(String id) throws ApiException {
-        ApiResponse<WholesaleQuoteResponse> localVarResp = createWholesaleQuoteDeclineWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Decline a quote request, with an optional reason the buyer sees.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleQuoteResponse> createWholesaleQuoteDeclineWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleQuoteDeclineValidateBeforeCall(id, null);
+    private ApiResponse<WholesaleQuoteResponse> createWholesaleQuoteDeclineWithHttpInfo(String id, ReasonRequest2 reasonRequest2) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleQuoteDeclineValidateBeforeCall(id, reasonRequest2, null);
         Type localVarReturnType = new TypeToken<WholesaleQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Decline a quote request, with an optional reason the buyer sees. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleQuoteDeclineAsync(String id, final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleQuoteDeclineAsync(String id, ReasonRequest2 reasonRequest2, final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleQuoteDeclineValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleQuoteDeclineValidateBeforeCall(id, reasonRequest2, _callback);
         Type localVarReturnType = new TypeToken<WholesaleQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleQuoteDeclineRequest {
+        private final String id;
+        private ReasonRequest2 reasonRequest2;
+
+        private APIcreateWholesaleQuoteDeclineRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set reasonRequest2
+         * @param reasonRequest2  (optional)
+         * @return APIcreateWholesaleQuoteDeclineRequest
+         */
+        public APIcreateWholesaleQuoteDeclineRequest reasonRequest2(ReasonRequest2 reasonRequest2) {
+            this.reasonRequest2 = reasonRequest2;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleQuoteDecline
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleQuoteDeclineCall(id, reasonRequest2, _callback);
+        }
+
+        /**
+         * Execute createWholesaleQuoteDecline request
+         * @return WholesaleQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleQuoteResponse execute() throws ApiException {
+            ApiResponse<WholesaleQuoteResponse> localVarResp = createWholesaleQuoteDeclineWithHttpInfo(id, reasonRequest2);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleQuoteDecline request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleQuoteDeclineWithHttpInfo(id, reasonRequest2);
+        }
+
+        /**
+         * Execute createWholesaleQuoteDecline request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
+            return createWholesaleQuoteDeclineAsync(id, reasonRequest2, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleRequestDecide
+     * Decline a quote request, with an optional reason the buyer sees.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWholesaleQuoteDeclineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2806,7 +3799,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleRequestDecideCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleQuoteDeclineRequest createWholesaleQuoteDecline(String id) {
+        return new APIcreateWholesaleQuoteDeclineRequest(id);
+    }
+    private okhttp3.Call createWholesaleRequestDecideCall(String id, CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2821,7 +3817,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleRequestDecideRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/requests/{id}/decide"
@@ -2842,7 +3838,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2854,7 +3850,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleRequestDecideValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleRequestDecideValidateBeforeCall(String id, CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -2862,89 +3858,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = createWholesaleRequestDecideCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleRequestDecideCall(id, createWholesaleRequestDecideRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleRequestDecideResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleRequestDecideResponse createWholesaleRequestDecide(String id) throws ApiException {
-        ApiResponse<CreateWholesaleRequestDecideResponse> localVarResp = createWholesaleRequestDecideWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleRequestDecideResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleRequestDecideResponse> createWholesaleRequestDecideWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleRequestDecideValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleRequestDecideResponse> createWholesaleRequestDecideWithHttpInfo(String id, CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleRequestDecideValidateBeforeCall(id, createWholesaleRequestDecideRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleRequestDecideResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleRequestDecideAsync(String id, final ApiCallback<CreateWholesaleRequestDecideResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleRequestDecideAsync(String id, CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest, final ApiCallback<CreateWholesaleRequestDecideResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleRequestDecideValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createWholesaleRequestDecideValidateBeforeCall(id, createWholesaleRequestDecideRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleRequestDecideResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleRequestDecideRequest {
+        private final String id;
+        private CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest;
+
+        private APIcreateWholesaleRequestDecideRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createWholesaleRequestDecideRequest
+         * @param createWholesaleRequestDecideRequest  (optional)
+         * @return APIcreateWholesaleRequestDecideRequest
+         */
+        public APIcreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest(CreateWholesaleRequestDecideRequest createWholesaleRequestDecideRequest) {
+            this.createWholesaleRequestDecideRequest = createWholesaleRequestDecideRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleRequestDecide
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleRequestDecideCall(id, createWholesaleRequestDecideRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleRequestDecide request
+         * @return CreateWholesaleRequestDecideResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleRequestDecideResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleRequestDecideResponse> localVarResp = createWholesaleRequestDecideWithHttpInfo(id, createWholesaleRequestDecideRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleRequestDecide request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleRequestDecideResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleRequestDecideResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleRequestDecideWithHttpInfo(id, createWholesaleRequestDecideRequest);
+        }
+
+        /**
+         * Execute createWholesaleRequestDecide request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleRequestDecideResponse> _callback) throws ApiException {
+            return createWholesaleRequestDecideAsync(id, createWholesaleRequestDecideRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWholesaleTierBulk
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
+     * 
+     * @param id  (required)
+     * @return APIcreateWholesaleRequestDecideRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2957,7 +3997,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWholesaleTierBulkCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleRequestDecideRequest createWholesaleRequestDecide(String id) {
+        return new APIcreateWholesaleRequestDecideRequest(id);
+    }
+    private okhttp3.Call createWholesaleTierBulkCall(CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2972,7 +4015,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWholesaleTierBulkRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/tiers/bulk";
@@ -2992,7 +4035,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3004,90 +4047,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWholesaleTierBulkValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWholesaleTierBulkValidateBeforeCall(CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createWholesaleTierBulkCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleTierBulkCall(createWholesaleTierBulkRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
-     * 
-     * @return CreateWholesaleTierBulkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleTierBulkResponse createWholesaleTierBulk() throws ApiException {
-        ApiResponse<CreateWholesaleTierBulkResponse> localVarResp = createWholesaleTierBulkWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
-     * 
-     * @return ApiResponse&lt;CreateWholesaleTierBulkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleTierBulkResponse> createWholesaleTierBulkWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createWholesaleTierBulkValidateBeforeCall(null);
+    private ApiResponse<CreateWholesaleTierBulkResponse> createWholesaleTierBulkWithHttpInfo(CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWholesaleTierBulkValidateBeforeCall(createWholesaleTierBulkRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleTierBulkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWholesaleTierBulkAsync(final ApiCallback<CreateWholesaleTierBulkResponse> _callback) throws ApiException {
+    private okhttp3.Call createWholesaleTierBulkAsync(CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest, final ApiCallback<CreateWholesaleTierBulkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWholesaleTierBulkValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createWholesaleTierBulkValidateBeforeCall(createWholesaleTierBulkRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleTierBulkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWholesaleTierBulkRequest {
+        private CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest;
+
+        private APIcreateWholesaleTierBulkRequest() {
+        }
+
+        /**
+         * Set createWholesaleTierBulkRequest
+         * @param createWholesaleTierBulkRequest  (optional)
+         * @return APIcreateWholesaleTierBulkRequest
+         */
+        public APIcreateWholesaleTierBulkRequest createWholesaleTierBulkRequest(CreateWholesaleTierBulkRequest createWholesaleTierBulkRequest) {
+            this.createWholesaleTierBulkRequest = createWholesaleTierBulkRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWholesaleTierBulk
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWholesaleTierBulkCall(createWholesaleTierBulkRequest, _callback);
+        }
+
+        /**
+         * Execute createWholesaleTierBulk request
+         * @return CreateWholesaleTierBulkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleTierBulkResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleTierBulkResponse> localVarResp = createWholesaleTierBulkWithHttpInfo(createWholesaleTierBulkRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWholesaleTierBulk request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleTierBulkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleTierBulkResponse> executeWithHttpInfo() throws ApiException {
+            return createWholesaleTierBulkWithHttpInfo(createWholesaleTierBulkRequest);
+        }
+
+        /**
+         * Execute createWholesaleTierBulk request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleTierBulkResponse> _callback) throws ApiException {
+            return createWholesaleTierBulkAsync(createWholesaleTierBulkRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWholesaleBuyerTerm
-     * @param buyerUserId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
+     * 
+     * @return APIcreateWholesaleTierBulkRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3100,7 +4186,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWholesaleBuyerTermCall(String buyerUserId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWholesaleTierBulkRequest createWholesaleTierBulk() {
+        return new APIcreateWholesaleTierBulkRequest();
+    }
+    private okhttp3.Call deleteWholesaleBuyerTermCall(String buyerUserId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3161,85 +4250,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
-     * 
-     * @param buyerUserId  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse deleteWholesaleBuyerTerm(String buyerUserId) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = deleteWholesaleBuyerTermWithHttpInfo(buyerUserId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
-     * 
-     * @param buyerUserId  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> deleteWholesaleBuyerTermWithHttpInfo(String buyerUserId) throws ApiException {
+    private ApiResponse<DeleteLiveClipResponse> deleteWholesaleBuyerTermWithHttpInfo(String buyerUserId) throws ApiException {
         okhttp3.Call localVarCall = deleteWholesaleBuyerTermValidateBeforeCall(buyerUserId, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Switch a buyer&#39;s account terms off. Invoices already issued are unaffected. (asynchronously)
-     * 
-     * @param buyerUserId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWholesaleBuyerTermAsync(String buyerUserId, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWholesaleBuyerTermAsync(String buyerUserId, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWholesaleBuyerTermValidateBeforeCall(buyerUserId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWholesaleBuyerTermRequest {
+        private final String buyerUserId;
+
+        private APIdeleteWholesaleBuyerTermRequest(String buyerUserId) {
+            this.buyerUserId = buyerUserId;
+        }
+
+        /**
+         * Build call for deleteWholesaleBuyerTerm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWholesaleBuyerTermCall(buyerUserId, _callback);
+        }
+
+        /**
+         * Execute deleteWholesaleBuyerTerm request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteWholesaleBuyerTermWithHttpInfo(buyerUserId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWholesaleBuyerTerm request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWholesaleBuyerTermWithHttpInfo(buyerUserId);
+        }
+
+        /**
+         * Execute deleteWholesaleBuyerTerm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteWholesaleBuyerTermAsync(buyerUserId, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWholesaleCatalog
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
+     * 
+     * @param buyerUserId  (required)
+     * @return APIdeleteWholesaleBuyerTermRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3252,7 +4373,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWholesaleCatalogCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWholesaleBuyerTermRequest deleteWholesaleBuyerTerm(String buyerUserId) {
+        return new APIdeleteWholesaleBuyerTermRequest(buyerUserId);
+    }
+    private okhttp3.Call deleteWholesaleCatalogCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3313,86 +4437,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
-     * 
-     * @param id  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse deleteWholesaleCatalog(String id) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = deleteWholesaleCatalogWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> deleteWholesaleCatalogWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteLiveClipResponse> deleteWholesaleCatalogWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteWholesaleCatalogValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a catalog with its items, grants and access requests. Orders and invoices are untouched. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWholesaleCatalogAsync(String id, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWholesaleCatalogAsync(String id, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWholesaleCatalogValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWholesaleCatalogRequest {
+        private final String id;
+
+        private APIdeleteWholesaleCatalogRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteWholesaleCatalog
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWholesaleCatalogCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteWholesaleCatalog request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteWholesaleCatalogWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWholesaleCatalog request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWholesaleCatalogWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteWholesaleCatalog request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteWholesaleCatalogAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWholesaleCatalogItem
+     * Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
+     * 
      * @param id  (required)
-     * @param platformListingId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteWholesaleCatalogRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3405,7 +4560,206 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWholesaleCatalogItemCall(String id, String platformListingId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWholesaleCatalogRequest deleteWholesaleCatalog(String id) {
+        return new APIdeleteWholesaleCatalogRequest(id);
+    }
+    private okhttp3.Call deleteWholesaleCatalogAccessCall(String id, String grantId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/wholesale/catalogs/{id}/access/{grantId}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()))
+            .replaceAll("\\{" + "grantId" + "\\}", localVarApiClient.escapeString(grantId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteWholesaleCatalogAccessValidateBeforeCall(String id, String grantId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteWholesaleCatalogAccess(Async)");
+        }
+        
+        // verify the required parameter 'grantId' is set
+        if (grantId == null) {
+            throw new ApiException("Missing the required parameter 'grantId' when calling deleteWholesaleCatalogAccess(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteWholesaleCatalogAccessCall(id, grantId, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DeleteWholesaleCatalogAccessResponse> deleteWholesaleCatalogAccessWithHttpInfo(String id, String grantId) throws ApiException {
+        okhttp3.Call localVarCall = deleteWholesaleCatalogAccessValidateBeforeCall(id, grantId, null);
+        Type localVarReturnType = new TypeToken<DeleteWholesaleCatalogAccessResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteWholesaleCatalogAccessAsync(String id, String grantId, final ApiCallback<DeleteWholesaleCatalogAccessResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteWholesaleCatalogAccessValidateBeforeCall(id, grantId, _callback);
+        Type localVarReturnType = new TypeToken<DeleteWholesaleCatalogAccessResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteWholesaleCatalogAccessRequest {
+        private final String id;
+        private final String grantId;
+
+        private APIdeleteWholesaleCatalogAccessRequest(String id, String grantId) {
+            this.id = id;
+            this.grantId = grantId;
+        }
+
+        /**
+         * Build call for deleteWholesaleCatalogAccess
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWholesaleCatalogAccessCall(id, grantId, _callback);
+        }
+
+        /**
+         * Execute deleteWholesaleCatalogAccess request
+         * @return DeleteWholesaleCatalogAccessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteWholesaleCatalogAccessResponse execute() throws ApiException {
+            ApiResponse<DeleteWholesaleCatalogAccessResponse> localVarResp = deleteWholesaleCatalogAccessWithHttpInfo(id, grantId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWholesaleCatalogAccess request with HTTP info returned
+         * @return ApiResponse&lt;DeleteWholesaleCatalogAccessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteWholesaleCatalogAccessResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWholesaleCatalogAccessWithHttpInfo(id, grantId);
+        }
+
+        /**
+         * Execute deleteWholesaleCatalogAccess request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteWholesaleCatalogAccessResponse> _callback) throws ApiException {
+            return deleteWholesaleCatalogAccessAsync(id, grantId, _callback);
+        }
+    }
+
+    /**
+     * Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+     * 
+     * @param id  (required)
+     * @param grantId  (required)
+     * @return APIdeleteWholesaleCatalogAccessRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIdeleteWholesaleCatalogAccessRequest deleteWholesaleCatalogAccess(String id, String grantId) {
+        return new APIdeleteWholesaleCatalogAccessRequest(id, grantId);
+    }
+    private okhttp3.Call deleteWholesaleCatalogItemCall(String id, String platformListingId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3472,88 +4826,120 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Take an item out of a catalog. The listing itself is untouched.
-     * 
-     * @param id  (required)
-     * @param platformListingId  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse deleteWholesaleCatalogItem(String id, String platformListingId) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = deleteWholesaleCatalogItemWithHttpInfo(id, platformListingId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take an item out of a catalog. The listing itself is untouched.
-     * 
-     * @param id  (required)
-     * @param platformListingId  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> deleteWholesaleCatalogItemWithHttpInfo(String id, String platformListingId) throws ApiException {
+    private ApiResponse<DeleteLiveClipResponse> deleteWholesaleCatalogItemWithHttpInfo(String id, String platformListingId) throws ApiException {
         okhttp3.Call localVarCall = deleteWholesaleCatalogItemValidateBeforeCall(id, platformListingId, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take an item out of a catalog. The listing itself is untouched. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param platformListingId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWholesaleCatalogItemAsync(String id, String platformListingId, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWholesaleCatalogItemAsync(String id, String platformListingId, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWholesaleCatalogItemValidateBeforeCall(id, platformListingId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWholesaleCatalogItemRequest {
+        private final String id;
+        private final String platformListingId;
+
+        private APIdeleteWholesaleCatalogItemRequest(String id, String platformListingId) {
+            this.id = id;
+            this.platformListingId = platformListingId;
+        }
+
+        /**
+         * Build call for deleteWholesaleCatalogItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWholesaleCatalogItemCall(id, platformListingId, _callback);
+        }
+
+        /**
+         * Execute deleteWholesaleCatalogItem request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteWholesaleCatalogItemWithHttpInfo(id, platformListingId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWholesaleCatalogItem request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWholesaleCatalogItemWithHttpInfo(id, platformListingId);
+        }
+
+        /**
+         * Execute deleteWholesaleCatalogItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteWholesaleCatalogItemAsync(id, platformListingId, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWholesaleGroup
+     * Take an item out of a catalog. The listing itself is untouched.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param platformListingId  (required)
+     * @return APIdeleteWholesaleCatalogItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3566,7 +4952,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWholesaleGroupCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWholesaleCatalogItemRequest deleteWholesaleCatalogItem(String id, String platformListingId) {
+        return new APIdeleteWholesaleCatalogItemRequest(id, platformListingId);
+    }
+    private okhttp3.Call deleteWholesaleGroupCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3627,86 +5016,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Delete a customer group. Its members keep any other group or account rate.
-     * 
-     * @param id  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse deleteWholesaleGroup(String id) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = deleteWholesaleGroupWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a customer group. Its members keep any other group or account rate.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> deleteWholesaleGroupWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteLiveClipResponse> deleteWholesaleGroupWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteWholesaleGroupValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a customer group. Its members keep any other group or account rate. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWholesaleGroupAsync(String id, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWholesaleGroupAsync(String id, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWholesaleGroupValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWholesaleGroupRequest {
+        private final String id;
+
+        private APIdeleteWholesaleGroupRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteWholesaleGroup
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWholesaleGroupCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteWholesaleGroup request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteWholesaleGroupWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWholesaleGroup request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWholesaleGroupWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteWholesaleGroup request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteWholesaleGroupAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteWholesaleGroupMember
+     * Delete a customer group. Its members keep any other group or account rate.
+     * 
      * @param id  (required)
-     * @param buyerUserId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteWholesaleGroupRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3719,7 +5139,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteWholesaleGroupMemberCall(String id, String buyerUserId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWholesaleGroupRequest deleteWholesaleGroup(String id) {
+        return new APIdeleteWholesaleGroupRequest(id);
+    }
+    private okhttp3.Call deleteWholesaleGroupMemberCall(String id, String buyerUserId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3786,88 +5209,120 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Take a buyer out of a group.
-     * 
-     * @param id  (required)
-     * @param buyerUserId  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse deleteWholesaleGroupMember(String id, String buyerUserId) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = deleteWholesaleGroupMemberWithHttpInfo(id, buyerUserId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take a buyer out of a group.
-     * 
-     * @param id  (required)
-     * @param buyerUserId  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> deleteWholesaleGroupMemberWithHttpInfo(String id, String buyerUserId) throws ApiException {
+    private ApiResponse<DeleteLiveClipResponse> deleteWholesaleGroupMemberWithHttpInfo(String id, String buyerUserId) throws ApiException {
         okhttp3.Call localVarCall = deleteWholesaleGroupMemberValidateBeforeCall(id, buyerUserId, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take a buyer out of a group. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param buyerUserId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteWholesaleGroupMemberAsync(String id, String buyerUserId, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteWholesaleGroupMemberAsync(String id, String buyerUserId, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteWholesaleGroupMemberValidateBeforeCall(id, buyerUserId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteWholesaleGroupMemberRequest {
+        private final String id;
+        private final String buyerUserId;
+
+        private APIdeleteWholesaleGroupMemberRequest(String id, String buyerUserId) {
+            this.id = id;
+            this.buyerUserId = buyerUserId;
+        }
+
+        /**
+         * Build call for deleteWholesaleGroupMember
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteWholesaleGroupMemberCall(id, buyerUserId, _callback);
+        }
+
+        /**
+         * Execute deleteWholesaleGroupMember request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = deleteWholesaleGroupMemberWithHttpInfo(id, buyerUserId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteWholesaleGroupMember request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return deleteWholesaleGroupMemberWithHttpInfo(id, buyerUserId);
+        }
+
+        /**
+         * Execute deleteWholesaleGroupMember request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return deleteWholesaleGroupMemberAsync(id, buyerUserId, _callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleCatalogLineSheet
+     * Take a buyer out of a group.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param buyerUserId  (required)
+     * @return APIdeleteWholesaleGroupMemberRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3880,7 +5335,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleCatalogLineSheetCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteWholesaleGroupMemberRequest deleteWholesaleGroupMember(String id, String buyerUserId) {
+        return new APIdeleteWholesaleGroupMemberRequest(id, buyerUserId);
+    }
+    private okhttp3.Call getWholesaleCatalogLineSheetCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3941,85 +5399,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * The catalog&#39;s line sheet: your company details and terms, then every item with retail and trade price, minimum, case pack and quantity breaks.
-     * 
-     * @param id  (required)
-     * @return GetWholesaleCatalogLineSheetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleCatalogLineSheetResponse getWholesaleCatalogLineSheet(String id) throws ApiException {
-        ApiResponse<GetWholesaleCatalogLineSheetResponse> localVarResp = getWholesaleCatalogLineSheetWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The catalog&#39;s line sheet: your company details and terms, then every item with retail and trade price, minimum, case pack and quantity breaks.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetWholesaleCatalogLineSheetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleCatalogLineSheetResponse> getWholesaleCatalogLineSheetWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetWholesaleCatalogLineSheetResponse> getWholesaleCatalogLineSheetWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getWholesaleCatalogLineSheetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetWholesaleCatalogLineSheetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The catalog&#39;s line sheet: your company details and terms, then every item with retail and trade price, minimum, case pack and quantity breaks. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleCatalogLineSheetAsync(String id, final ApiCallback<GetWholesaleCatalogLineSheetResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleCatalogLineSheetAsync(String id, final ApiCallback<GetWholesaleCatalogLineSheetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleCatalogLineSheetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetWholesaleCatalogLineSheetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleCatalogLineSheetRequest {
+        private final String id;
+
+        private APIgetWholesaleCatalogLineSheetRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getWholesaleCatalogLineSheet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleCatalogLineSheetCall(id, _callback);
+        }
+
+        /**
+         * Execute getWholesaleCatalogLineSheet request
+         * @return GetWholesaleCatalogLineSheetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleCatalogLineSheetResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleCatalogLineSheetResponse> localVarResp = getWholesaleCatalogLineSheetWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleCatalogLineSheet request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleCatalogLineSheetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleCatalogLineSheetResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleCatalogLineSheetWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getWholesaleCatalogLineSheet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleCatalogLineSheetResponse> _callback) throws ApiException {
+            return getWholesaleCatalogLineSheetAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleCatalogShare
+     * The catalog&#39;s line sheet: your company details and terms, then every item with retail and trade price, minimum, case pack and quantity breaks.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWholesaleCatalogLineSheetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4032,7 +5522,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleCatalogShareCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleCatalogLineSheetRequest getWholesaleCatalogLineSheet(String id) {
+        return new APIgetWholesaleCatalogLineSheetRequest(id);
+    }
+    private okhttp3.Call getWholesaleCatalogShareCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4093,84 +5586,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * The catalog&#39;s buyer link (null until you have a shop username), to share or print as a QR code.
-     * 
-     * @param id  (required)
-     * @return GetWholesaleCatalogShareResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleCatalogShareResponse getWholesaleCatalogShare(String id) throws ApiException {
-        ApiResponse<GetWholesaleCatalogShareResponse> localVarResp = getWholesaleCatalogShareWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The catalog&#39;s buyer link (null until you have a shop username), to share or print as a QR code.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetWholesaleCatalogShareResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleCatalogShareResponse> getWholesaleCatalogShareWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetWholesaleCatalogShareResponse> getWholesaleCatalogShareWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getWholesaleCatalogShareValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetWholesaleCatalogShareResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The catalog&#39;s buyer link (null until you have a shop username), to share or print as a QR code. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleCatalogShareAsync(String id, final ApiCallback<GetWholesaleCatalogShareResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleCatalogShareAsync(String id, final ApiCallback<GetWholesaleCatalogShareResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleCatalogShareValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetWholesaleCatalogShareResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleCatalogShareRequest {
+        private final String id;
+
+        private APIgetWholesaleCatalogShareRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getWholesaleCatalogShare
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleCatalogShareCall(id, _callback);
+        }
+
+        /**
+         * Execute getWholesaleCatalogShare request
+         * @return GetWholesaleCatalogShareResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleCatalogShareResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleCatalogShareResponse> localVarResp = getWholesaleCatalogShareWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleCatalogShare request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleCatalogShareResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleCatalogShareResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleCatalogShareWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getWholesaleCatalogShare request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleCatalogShareResponse> _callback) throws ApiException {
+            return getWholesaleCatalogShareAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleCategory
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The catalog&#39;s buyer link (null until you have a shop username), to share or print as a QR code.
+     * 
+     * @param id  (required)
+     * @return APIgetWholesaleCatalogShareRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4183,7 +5709,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleCategoryCall(final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleCatalogShareRequest getWholesaleCatalogShare(String id) {
+        return new APIgetWholesaleCatalogShareRequest(id);
+    }
+    private okhttp3.Call getWholesaleCategoryCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4238,82 +5767,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * The wholesale category taxonomy (id, label, group). A catalog or trade profile takes up to 12 ids, or \&quot;other:&lt;words&gt;\&quot;.
-     * 
-     * @return GetWholesaleCategoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleCategoryResponse getWholesaleCategory() throws ApiException {
-        ApiResponse<GetWholesaleCategoryResponse> localVarResp = getWholesaleCategoryWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The wholesale category taxonomy (id, label, group). A catalog or trade profile takes up to 12 ids, or \&quot;other:&lt;words&gt;\&quot;.
-     * 
-     * @return ApiResponse&lt;GetWholesaleCategoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleCategoryResponse> getWholesaleCategoryWithHttpInfo() throws ApiException {
+    private ApiResponse<GetWholesaleCategoryResponse> getWholesaleCategoryWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getWholesaleCategoryValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetWholesaleCategoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The wholesale category taxonomy (id, label, group). A catalog or trade profile takes up to 12 ids, or \&quot;other:&lt;words&gt;\&quot;. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleCategoryAsync(final ApiCallback<GetWholesaleCategoryResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleCategoryAsync(final ApiCallback<GetWholesaleCategoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleCategoryValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetWholesaleCategoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleCategoryRequest {
+
+        private APIgetWholesaleCategoryRequest() {
+        }
+
+        /**
+         * Build call for getWholesaleCategory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleCategoryCall(_callback);
+        }
+
+        /**
+         * Execute getWholesaleCategory request
+         * @return GetWholesaleCategoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleCategoryResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleCategoryResponse> localVarResp = getWholesaleCategoryWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleCategory request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleCategoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleCategoryResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleCategoryWithHttpInfo();
+        }
+
+        /**
+         * Execute getWholesaleCategory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleCategoryResponse> _callback) throws ApiException {
+            return getWholesaleCategoryAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleDrop
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The wholesale category taxonomy (id, label, group). A catalog or trade profile takes up to 12 ids, or \&quot;other:&lt;words&gt;\&quot;.
+     * 
+     * @return APIgetWholesaleCategoryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4326,7 +5887,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleDropCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleCategoryRequest getWholesaleCategory() {
+        return new APIgetWholesaleCategoryRequest();
+    }
+    private okhttp3.Call getWholesaleDropCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4387,85 +5951,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * One trade drop with its listings and, for a pre-book, every reservation: buyer, item, quantity, deposit, balance, status and the balance invoice once released.
-     * 
-     * @param id  (required)
-     * @return GetWholesaleDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleDropResponse getWholesaleDrop(String id) throws ApiException {
-        ApiResponse<GetWholesaleDropResponse> localVarResp = getWholesaleDropWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One trade drop with its listings and, for a pre-book, every reservation: buyer, item, quantity, deposit, balance, status and the balance invoice once released.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetWholesaleDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleDropResponse> getWholesaleDropWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetWholesaleDropResponse> getWholesaleDropWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getWholesaleDropValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetWholesaleDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One trade drop with its listings and, for a pre-book, every reservation: buyer, item, quantity, deposit, balance, status and the balance invoice once released. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleDropAsync(String id, final ApiCallback<GetWholesaleDropResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleDropAsync(String id, final ApiCallback<GetWholesaleDropResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleDropValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetWholesaleDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleDropRequest {
+        private final String id;
+
+        private APIgetWholesaleDropRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getWholesaleDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleDropCall(id, _callback);
+        }
+
+        /**
+         * Execute getWholesaleDrop request
+         * @return GetWholesaleDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleDropResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleDropResponse> localVarResp = getWholesaleDropWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleDrop request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleDropResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleDropWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getWholesaleDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleDropResponse> _callback) throws ApiException {
+            return getWholesaleDropAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleInvoice
+     * One trade drop with its listings and, for a pre-book, every reservation: buyer, item, quantity, deposit, balance, status and the balance invoice once released.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWholesaleDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4478,7 +6074,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleInvoiceCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleDropRequest getWholesaleDrop(String id) {
+        return new APIgetWholesaleDropRequest(id);
+    }
+    private okhttp3.Call getWholesaleInvoiceCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4539,84 +6138,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * One invoice with its lines, PO reference, payments and whether Crossly dues on it are collected.
-     * 
-     * @param id  (required)
-     * @return WholesaleInvoiceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleInvoiceResponse getWholesaleInvoice(String id) throws ApiException {
-        ApiResponse<WholesaleInvoiceResponse> localVarResp = getWholesaleInvoiceWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One invoice with its lines, PO reference, payments and whether Crossly dues on it are collected.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleInvoiceResponse> getWholesaleInvoiceWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<WholesaleInvoiceResponse> getWholesaleInvoiceWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getWholesaleInvoiceValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One invoice with its lines, PO reference, payments and whether Crossly dues on it are collected. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleInvoiceAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleInvoiceAsync(String id, final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleInvoiceValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<WholesaleInvoiceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleInvoiceRequest {
+        private final String id;
+
+        private APIgetWholesaleInvoiceRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getWholesaleInvoice
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleInvoiceCall(id, _callback);
+        }
+
+        /**
+         * Execute getWholesaleInvoice request
+         * @return WholesaleInvoiceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleInvoiceResponse execute() throws ApiException {
+            ApiResponse<WholesaleInvoiceResponse> localVarResp = getWholesaleInvoiceWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleInvoice request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleInvoiceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleInvoiceResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleInvoiceWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getWholesaleInvoice request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleInvoiceResponse> _callback) throws ApiException {
+            return getWholesaleInvoiceAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleOverview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One invoice with its lines, PO reference, payments and whether Crossly dues on it are collected.
+     * 
+     * @param id  (required)
+     * @return APIgetWholesaleInvoiceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4629,7 +6261,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleOverviewCall(final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleInvoiceRequest getWholesaleInvoice(String id) {
+        return new APIgetWholesaleInvoiceRequest(id);
+    }
+    private okhttp3.Call getWholesaleOverviewCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4684,81 +6319,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Your wholesale store at a glance: the setup checklist, 30-day wholesale revenue, open orders, outstanding invoices, active buyers and pending access requests.
-     * 
-     * @return GetWholesaleOverviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleOverviewResponse getWholesaleOverview() throws ApiException {
-        ApiResponse<GetWholesaleOverviewResponse> localVarResp = getWholesaleOverviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your wholesale store at a glance: the setup checklist, 30-day wholesale revenue, open orders, outstanding invoices, active buyers and pending access requests.
-     * 
-     * @return ApiResponse&lt;GetWholesaleOverviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleOverviewResponse> getWholesaleOverviewWithHttpInfo() throws ApiException {
+    private ApiResponse<GetWholesaleOverviewResponse> getWholesaleOverviewWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getWholesaleOverviewValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetWholesaleOverviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your wholesale store at a glance: the setup checklist, 30-day wholesale revenue, open orders, outstanding invoices, active buyers and pending access requests. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleOverviewAsync(final ApiCallback<GetWholesaleOverviewResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleOverviewAsync(final ApiCallback<GetWholesaleOverviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleOverviewValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetWholesaleOverviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleOverviewRequest {
+
+        private APIgetWholesaleOverviewRequest() {
+        }
+
+        /**
+         * Build call for getWholesaleOverview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleOverviewCall(_callback);
+        }
+
+        /**
+         * Execute getWholesaleOverview request
+         * @return GetWholesaleOverviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleOverviewResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleOverviewResponse> localVarResp = getWholesaleOverviewWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleOverview request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleOverviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleOverviewResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleOverviewWithHttpInfo();
+        }
+
+        /**
+         * Execute getWholesaleOverview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleOverviewResponse> _callback) throws ApiException {
+            return getWholesaleOverviewAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your wholesale store at a glance: the setup checklist, 30-day wholesale revenue, open orders, outstanding invoices, active buyers and pending access requests.
+     * 
+     * @return APIgetWholesaleOverviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4771,7 +6439,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleOverviewRequest getWholesaleOverview() {
+        return new APIgetWholesaleOverviewRequest();
+    }
+    private okhttp3.Call getWholesaleProfileCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4826,82 +6497,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * A store&#39;s trade profile (X-Storefront-Id; default store when omitted): company, tagline, logo and banner, contact, ships-from origin, lead time, order minimums (opening, first order, reorder), the default MOQ / case pack / max per order / backorder / price visibility, return, payment and shipping preset ids, invoicing and its settings, buyer requirements and the directory defaults.
-     * 
-     * @return GetWholesaleProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleProfileResponse getWholesaleProfile() throws ApiException {
-        ApiResponse<GetWholesaleProfileResponse> localVarResp = getWholesaleProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * A store&#39;s trade profile (X-Storefront-Id; default store when omitted): company, tagline, logo and banner, contact, ships-from origin, lead time, order minimums (opening, first order, reorder), the default MOQ / case pack / max per order / backorder / price visibility, return, payment and shipping preset ids, invoicing and its settings, buyer requirements and the directory defaults.
-     * 
-     * @return ApiResponse&lt;GetWholesaleProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleProfileResponse> getWholesaleProfileWithHttpInfo() throws ApiException {
+    private ApiResponse<GetWholesaleProfileResponse> getWholesaleProfileWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getWholesaleProfileValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetWholesaleProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A store&#39;s trade profile (X-Storefront-Id; default store when omitted): company, tagline, logo and banner, contact, ships-from origin, lead time, order minimums (opening, first order, reorder), the default MOQ / case pack / max per order / backorder / price visibility, return, payment and shipping preset ids, invoicing and its settings, buyer requirements and the directory defaults. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleProfileAsync(final ApiCallback<GetWholesaleProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleProfileAsync(final ApiCallback<GetWholesaleProfileResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleProfileValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetWholesaleProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleProfileRequest {
+
+        private APIgetWholesaleProfileRequest() {
+        }
+
+        /**
+         * Build call for getWholesaleProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleProfileCall(_callback);
+        }
+
+        /**
+         * Execute getWholesaleProfile request
+         * @return GetWholesaleProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleProfileResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleProfileResponse> localVarResp = getWholesaleProfileWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleProfile request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleProfileResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleProfileWithHttpInfo();
+        }
+
+        /**
+         * Execute getWholesaleProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleProfileResponse> _callback) throws ApiException {
+            return getWholesaleProfileAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleQuote
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A store&#39;s trade profile (X-Storefront-Id; default store when omitted): company, tagline, logo and banner, contact, ships-from origin, lead time, order minimums (opening, first order, reorder), the default MOQ / case pack / max per order / backorder / price visibility, return, payment and shipping preset ids, invoicing and its settings, buyer requirements and the directory defaults.
+     * 
+     * @return APIgetWholesaleProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4914,7 +6617,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleQuoteCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleProfileRequest getWholesaleProfile() {
+        return new APIgetWholesaleProfileRequest();
+    }
+    private okhttp3.Call getWholesaleQuoteCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4975,85 +6681,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * One quote request.
-     * 
-     * @param id  (required)
-     * @return WholesaleQuoteResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WholesaleQuoteResponse getWholesaleQuote(String id) throws ApiException {
-        ApiResponse<WholesaleQuoteResponse> localVarResp = getWholesaleQuoteWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One quote request.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;WholesaleQuoteResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WholesaleQuoteResponse> getWholesaleQuoteWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<WholesaleQuoteResponse> getWholesaleQuoteWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getWholesaleQuoteValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<WholesaleQuoteResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One quote request. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleQuoteAsync(String id, final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleQuoteAsync(String id, final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleQuoteValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<WholesaleQuoteResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleQuoteRequest {
+        private final String id;
+
+        private APIgetWholesaleQuoteRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getWholesaleQuote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleQuoteCall(id, _callback);
+        }
+
+        /**
+         * Execute getWholesaleQuote request
+         * @return WholesaleQuoteResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WholesaleQuoteResponse execute() throws ApiException {
+            ApiResponse<WholesaleQuoteResponse> localVarResp = getWholesaleQuoteWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleQuote request with HTTP info returned
+         * @return ApiResponse&lt;WholesaleQuoteResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WholesaleQuoteResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleQuoteWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getWholesaleQuote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WholesaleQuoteResponse> _callback) throws ApiException {
+            return getWholesaleQuoteAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleReserve
-     * @param inventoryItemId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One quote request.
+     * 
+     * @param id  (required)
+     * @return APIgetWholesaleQuoteRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5066,7 +6804,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleReserveCall(String inventoryItemId, final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleQuoteRequest getWholesaleQuote(String id) {
+        return new APIgetWholesaleQuoteRequest(id);
+    }
+    private okhttp3.Call getWholesaleReserveCall(String inventoryItemId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5127,84 +6868,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * How many units of an inventory item are held back for wholesale, and what retail channels advertise.
-     * 
-     * @param inventoryItemId  (required)
-     * @return GetWholesaleReserveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleReserveResponse getWholesaleReserve(String inventoryItemId) throws ApiException {
-        ApiResponse<GetWholesaleReserveResponse> localVarResp = getWholesaleReserveWithHttpInfo(inventoryItemId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * How many units of an inventory item are held back for wholesale, and what retail channels advertise.
-     * 
-     * @param inventoryItemId  (required)
-     * @return ApiResponse&lt;GetWholesaleReserveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleReserveResponse> getWholesaleReserveWithHttpInfo(String inventoryItemId) throws ApiException {
+    private ApiResponse<GetWholesaleReserveResponse> getWholesaleReserveWithHttpInfo(String inventoryItemId) throws ApiException {
         okhttp3.Call localVarCall = getWholesaleReserveValidateBeforeCall(inventoryItemId, null);
         Type localVarReturnType = new TypeToken<GetWholesaleReserveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * How many units of an inventory item are held back for wholesale, and what retail channels advertise. (asynchronously)
-     * 
-     * @param inventoryItemId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleReserveAsync(String inventoryItemId, final ApiCallback<GetWholesaleReserveResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleReserveAsync(String inventoryItemId, final ApiCallback<GetWholesaleReserveResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWholesaleReserveValidateBeforeCall(inventoryItemId, _callback);
         Type localVarReturnType = new TypeToken<GetWholesaleReserveResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleReserveRequest {
+        private final String inventoryItemId;
+
+        private APIgetWholesaleReserveRequest(String inventoryItemId) {
+            this.inventoryItemId = inventoryItemId;
+        }
+
+        /**
+         * Build call for getWholesaleReserve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleReserveCall(inventoryItemId, _callback);
+        }
+
+        /**
+         * Execute getWholesaleReserve request
+         * @return GetWholesaleReserveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleReserveResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleReserveResponse> localVarResp = getWholesaleReserveWithHttpInfo(inventoryItemId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleReserve request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleReserveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleReserveResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleReserveWithHttpInfo(inventoryItemId);
+        }
+
+        /**
+         * Execute getWholesaleReserve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleReserveResponse> _callback) throws ApiException {
+            return getWholesaleReserveAsync(inventoryItemId, _callback);
+        }
+    }
+
     /**
-     * Build call for getWholesaleTermPreview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * How many units of an inventory item are held back for wholesale, and what retail channels advertise.
+     * 
+     * @param inventoryItemId  (required)
+     * @return APIgetWholesaleReserveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5217,7 +6991,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWholesaleTermPreviewCall(final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleReserveRequest getWholesaleReserve(String inventoryItemId) {
+        return new APIgetWholesaleReserveRequest(inventoryItemId);
+    }
+    private okhttp3.Call getWholesaleTermPreviewCall(String catalogId, String platformListingId, String storefrontId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5243,6 +7020,18 @@ public class WholesaleApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (catalogId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("catalogId", catalogId));
+        }
+
+        if (platformListingId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platformListingId", platformListingId));
+        }
+
+        if (storefrontId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("storefrontId", storefrontId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -5264,89 +7053,155 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getWholesaleTermPreviewValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getWholesaleTermPreviewValidateBeforeCall(String catalogId, String platformListingId, String storefrontId, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getWholesaleTermPreviewCall(_callback);
+        okhttp3.Call localVarCall = getWholesaleTermPreviewCall(catalogId, platformListingId, storefrontId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
-     * 
-     * @return GetWholesaleTermPreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleTermPreviewResponse getWholesaleTermPreview() throws ApiException {
-        ApiResponse<GetWholesaleTermPreviewResponse> localVarResp = getWholesaleTermPreviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
-     * 
-     * @return ApiResponse&lt;GetWholesaleTermPreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleTermPreviewResponse> getWholesaleTermPreviewWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getWholesaleTermPreviewValidateBeforeCall(null);
+    private ApiResponse<GetWholesaleTermPreviewResponse> getWholesaleTermPreviewWithHttpInfo(String catalogId, String platformListingId, String storefrontId) throws ApiException {
+        okhttp3.Call localVarCall = getWholesaleTermPreviewValidateBeforeCall(catalogId, platformListingId, storefrontId, null);
         Type localVarReturnType = new TypeToken<GetWholesaleTermPreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWholesaleTermPreviewAsync(final ApiCallback<GetWholesaleTermPreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call getWholesaleTermPreviewAsync(String catalogId, String platformListingId, String storefrontId, final ApiCallback<GetWholesaleTermPreviewResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getWholesaleTermPreviewValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getWholesaleTermPreviewValidateBeforeCall(catalogId, platformListingId, storefrontId, _callback);
         Type localVarReturnType = new TypeToken<GetWholesaleTermPreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWholesaleTermPreviewRequest {
+        private String catalogId;
+        private String platformListingId;
+        private String storefrontId;
+
+        private APIgetWholesaleTermPreviewRequest() {
+        }
+
+        /**
+         * Set catalogId
+         * @param catalogId  (optional)
+         * @return APIgetWholesaleTermPreviewRequest
+         */
+        public APIgetWholesaleTermPreviewRequest catalogId(String catalogId) {
+            this.catalogId = catalogId;
+            return this;
+        }
+
+        /**
+         * Set platformListingId
+         * @param platformListingId  (optional)
+         * @return APIgetWholesaleTermPreviewRequest
+         */
+        public APIgetWholesaleTermPreviewRequest platformListingId(String platformListingId) {
+            this.platformListingId = platformListingId;
+            return this;
+        }
+
+        /**
+         * Set storefrontId
+         * @param storefrontId  (optional)
+         * @return APIgetWholesaleTermPreviewRequest
+         */
+        public APIgetWholesaleTermPreviewRequest storefrontId(String storefrontId) {
+            this.storefrontId = storefrontId;
+            return this;
+        }
+
+        /**
+         * Build call for getWholesaleTermPreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWholesaleTermPreviewCall(catalogId, platformListingId, storefrontId, _callback);
+        }
+
+        /**
+         * Execute getWholesaleTermPreview request
+         * @return GetWholesaleTermPreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleTermPreviewResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleTermPreviewResponse> localVarResp = getWholesaleTermPreviewWithHttpInfo(catalogId, platformListingId, storefrontId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWholesaleTermPreview request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleTermPreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleTermPreviewResponse> executeWithHttpInfo() throws ApiException {
+            return getWholesaleTermPreviewWithHttpInfo(catalogId, platformListingId, storefrontId);
+        }
+
+        /**
+         * Execute getWholesaleTermPreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleTermPreviewResponse> _callback) throws ApiException {
+            return getWholesaleTermPreviewAsync(catalogId, platformListingId, storefrontId, _callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleBuyers
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
+     * 
+     * @return APIgetWholesaleTermPreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5359,7 +7214,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleBuyersCall(final ApiCallback _callback) throws ApiException {
+    public APIgetWholesaleTermPreviewRequest getWholesaleTermPreview() {
+        return new APIgetWholesaleTermPreviewRequest();
+    }
+    private okhttp3.Call listWholesaleBuyersCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5414,82 +7272,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Your trade buyers: catalogs they can open, customer groups, account terms, outstanding balance, wholesale spend, business verification and resale-certificate status (read-only — Crossly reviews those).
-     * 
-     * @return ListWholesaleBuyersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleBuyersResponse listWholesaleBuyers() throws ApiException {
-        ApiResponse<ListWholesaleBuyersResponse> localVarResp = listWholesaleBuyersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your trade buyers: catalogs they can open, customer groups, account terms, outstanding balance, wholesale spend, business verification and resale-certificate status (read-only — Crossly reviews those).
-     * 
-     * @return ApiResponse&lt;ListWholesaleBuyersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleBuyersResponse> listWholesaleBuyersWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWholesaleBuyersResponse> listWholesaleBuyersWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWholesaleBuyersValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWholesaleBuyersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your trade buyers: catalogs they can open, customer groups, account terms, outstanding balance, wholesale spend, business verification and resale-certificate status (read-only — Crossly reviews those). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleBuyersAsync(final ApiCallback<ListWholesaleBuyersResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleBuyersAsync(final ApiCallback<ListWholesaleBuyersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleBuyersValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWholesaleBuyersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleBuyersRequest {
+
+        private APIlistWholesaleBuyersRequest() {
+        }
+
+        /**
+         * Build call for listWholesaleBuyers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleBuyersCall(_callback);
+        }
+
+        /**
+         * Execute listWholesaleBuyers request
+         * @return ListWholesaleBuyersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleBuyersResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleBuyersResponse> localVarResp = listWholesaleBuyersWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleBuyers request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleBuyersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleBuyersResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleBuyersWithHttpInfo();
+        }
+
+        /**
+         * Execute listWholesaleBuyers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleBuyersResponse> _callback) throws ApiException {
+            return listWholesaleBuyersAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleCatalogItems
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your trade buyers: catalogs they can open, customer groups, account terms, outstanding balance, wholesale spend, business verification and resale-certificate status (read-only — Crossly reviews those).
+     * 
+     * @return APIlistWholesaleBuyersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5502,7 +7392,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleCatalogItemsCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleBuyersRequest listWholesaleBuyers() {
+        return new APIlistWholesaleBuyersRequest();
+    }
+    private okhttp3.Call listWholesaleCatalogItemsCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5563,84 +7456,117 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * A catalog&#39;s items in merchandising order, each with its retail price, trade price, minimum order quantity, case pack and quantity breaks.
-     * 
-     * @param id  (required)
-     * @return ListWholesaleCatalogItemsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleCatalogItemsResponse listWholesaleCatalogItems(String id) throws ApiException {
-        ApiResponse<ListWholesaleCatalogItemsResponse> localVarResp = listWholesaleCatalogItemsWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A catalog&#39;s items in merchandising order, each with its retail price, trade price, minimum order quantity, case pack and quantity breaks.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListWholesaleCatalogItemsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleCatalogItemsResponse> listWholesaleCatalogItemsWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<ListWholesaleCatalogItemsResponse> listWholesaleCatalogItemsWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = listWholesaleCatalogItemsValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListWholesaleCatalogItemsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A catalog&#39;s items in merchandising order, each with its retail price, trade price, minimum order quantity, case pack and quantity breaks. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleCatalogItemsAsync(String id, final ApiCallback<ListWholesaleCatalogItemsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleCatalogItemsAsync(String id, final ApiCallback<ListWholesaleCatalogItemsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleCatalogItemsValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListWholesaleCatalogItemsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleCatalogItemsRequest {
+        private final String id;
+
+        private APIlistWholesaleCatalogItemsRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listWholesaleCatalogItems
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleCatalogItemsCall(id, _callback);
+        }
+
+        /**
+         * Execute listWholesaleCatalogItems request
+         * @return ListWholesaleCatalogItemsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleCatalogItemsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleCatalogItemsResponse> localVarResp = listWholesaleCatalogItemsWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleCatalogItems request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleCatalogItemsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleCatalogItemsResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleCatalogItemsWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listWholesaleCatalogItems request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleCatalogItemsResponse> _callback) throws ApiException {
+            return listWholesaleCatalogItemsAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleCatalogs
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A catalog&#39;s items in merchandising order, each with its retail price, trade price, minimum order quantity, case pack and quantity breaks.
+     * 
+     * @param id  (required)
+     * @return APIlistWholesaleCatalogItemsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5653,7 +7579,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleCatalogsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleCatalogItemsRequest listWholesaleCatalogItems(String id) {
+        return new APIlistWholesaleCatalogItemsRequest(id);
+    }
+    private okhttp3.Call listWholesaleCatalogsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5708,81 +7637,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Your wholesale catalogs with item, buyer-grant and pending-request counts.
-     * 
-     * @return ListWholesaleCatalogsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleCatalogsResponse listWholesaleCatalogs() throws ApiException {
-        ApiResponse<ListWholesaleCatalogsResponse> localVarResp = listWholesaleCatalogsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your wholesale catalogs with item, buyer-grant and pending-request counts.
-     * 
-     * @return ApiResponse&lt;ListWholesaleCatalogsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleCatalogsResponse> listWholesaleCatalogsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWholesaleCatalogsResponse> listWholesaleCatalogsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWholesaleCatalogsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWholesaleCatalogsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your wholesale catalogs with item, buyer-grant and pending-request counts. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleCatalogsAsync(final ApiCallback<ListWholesaleCatalogsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleCatalogsAsync(final ApiCallback<ListWholesaleCatalogsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleCatalogsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWholesaleCatalogsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleCatalogsRequest {
+
+        private APIlistWholesaleCatalogsRequest() {
+        }
+
+        /**
+         * Build call for listWholesaleCatalogs
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleCatalogsCall(_callback);
+        }
+
+        /**
+         * Execute listWholesaleCatalogs request
+         * @return ListWholesaleCatalogsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleCatalogsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleCatalogsResponse> localVarResp = listWholesaleCatalogsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleCatalogs request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleCatalogsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleCatalogsResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleCatalogsWithHttpInfo();
+        }
+
+        /**
+         * Execute listWholesaleCatalogs request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleCatalogsResponse> _callback) throws ApiException {
+            return listWholesaleCatalogsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleDrops
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your wholesale catalogs with item, buyer-grant and pending-request counts.
+     * 
+     * @return APIlistWholesaleCatalogsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5795,7 +7757,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleDropsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleCatalogsRequest listWholesaleCatalogs() {
+        return new APIlistWholesaleCatalogsRequest();
+    }
+    private okhttp3.Call listWholesaleDropsCall(String status, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5821,6 +7786,10 @@ public class WholesaleApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -5842,89 +7811,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listWholesaleDropsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listWholesaleDropsValidateBeforeCall(String status, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listWholesaleDropsCall(_callback);
+        okhttp3.Call localVarCall = listWholesaleDropsCall(status, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
-     * 
-     * @return ListWholesaleDropsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleDropsResponse listWholesaleDrops() throws ApiException {
-        ApiResponse<ListWholesaleDropsResponse> localVarResp = listWholesaleDropsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
-     * 
-     * @return ApiResponse&lt;ListWholesaleDropsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleDropsResponse> listWholesaleDropsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listWholesaleDropsValidateBeforeCall(null);
+    private ApiResponse<ListWholesaleDropsResponse> listWholesaleDropsWithHttpInfo(String status) throws ApiException {
+        okhttp3.Call localVarCall = listWholesaleDropsValidateBeforeCall(status, null);
         Type localVarReturnType = new TypeToken<ListWholesaleDropsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleDropsAsync(final ApiCallback<ListWholesaleDropsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleDropsAsync(String status, final ApiCallback<ListWholesaleDropsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listWholesaleDropsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listWholesaleDropsValidateBeforeCall(status, _callback);
         Type localVarReturnType = new TypeToken<ListWholesaleDropsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleDropsRequest {
+        private String status;
+
+        private APIlistWholesaleDropsRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistWholesaleDropsRequest
+         */
+        public APIlistWholesaleDropsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Build call for listWholesaleDrops
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleDropsCall(status, _callback);
+        }
+
+        /**
+         * Execute listWholesaleDrops request
+         * @return ListWholesaleDropsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleDropsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleDropsResponse> localVarResp = listWholesaleDropsWithHttpInfo(status);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleDrops request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleDropsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleDropsResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleDropsWithHttpInfo(status);
+        }
+
+        /**
+         * Execute listWholesaleDrops request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleDropsResponse> _callback) throws ApiException {
+            return listWholesaleDropsAsync(status, _callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleFreightRequests
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
+     * 
+     * @return APIlistWholesaleDropsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -5937,7 +7950,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleFreightRequestsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleDropsRequest listWholesaleDrops() {
+        return new APIlistWholesaleDropsRequest();
+    }
+    private okhttp3.Call listWholesaleFreightRequestsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -5992,81 +8008,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Freight (LTL) quote requests from buyers whose order is over your pallet threshold.
-     * 
-     * @return ListWholesaleFreightRequestsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleFreightRequestsResponse listWholesaleFreightRequests() throws ApiException {
-        ApiResponse<ListWholesaleFreightRequestsResponse> localVarResp = listWholesaleFreightRequestsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Freight (LTL) quote requests from buyers whose order is over your pallet threshold.
-     * 
-     * @return ApiResponse&lt;ListWholesaleFreightRequestsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleFreightRequestsResponse> listWholesaleFreightRequestsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWholesaleFreightRequestsResponse> listWholesaleFreightRequestsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWholesaleFreightRequestsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWholesaleFreightRequestsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Freight (LTL) quote requests from buyers whose order is over your pallet threshold. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleFreightRequestsAsync(final ApiCallback<ListWholesaleFreightRequestsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleFreightRequestsAsync(final ApiCallback<ListWholesaleFreightRequestsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleFreightRequestsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWholesaleFreightRequestsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleFreightRequestsRequest {
+
+        private APIlistWholesaleFreightRequestsRequest() {
+        }
+
+        /**
+         * Build call for listWholesaleFreightRequests
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleFreightRequestsCall(_callback);
+        }
+
+        /**
+         * Execute listWholesaleFreightRequests request
+         * @return ListWholesaleFreightRequestsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleFreightRequestsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleFreightRequestsResponse> localVarResp = listWholesaleFreightRequestsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleFreightRequests request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleFreightRequestsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleFreightRequestsResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleFreightRequestsWithHttpInfo();
+        }
+
+        /**
+         * Execute listWholesaleFreightRequests request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleFreightRequestsResponse> _callback) throws ApiException {
+            return listWholesaleFreightRequestsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleGroups
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Freight (LTL) quote requests from buyers whose order is over your pallet threshold.
+     * 
+     * @return APIlistWholesaleFreightRequestsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6079,7 +8128,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleGroupsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleFreightRequestsRequest listWholesaleFreightRequests() {
+        return new APIlistWholesaleFreightRequestsRequest();
+    }
+    private okhttp3.Call listWholesaleGroupsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6134,81 +8186,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Your customer groups with their discount and members.
-     * 
-     * @return ListWholesaleGroupsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleGroupsResponse listWholesaleGroups() throws ApiException {
-        ApiResponse<ListWholesaleGroupsResponse> localVarResp = listWholesaleGroupsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your customer groups with their discount and members.
-     * 
-     * @return ApiResponse&lt;ListWholesaleGroupsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleGroupsResponse> listWholesaleGroupsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWholesaleGroupsResponse> listWholesaleGroupsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWholesaleGroupsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWholesaleGroupsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your customer groups with their discount and members. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleGroupsAsync(final ApiCallback<ListWholesaleGroupsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleGroupsAsync(final ApiCallback<ListWholesaleGroupsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleGroupsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWholesaleGroupsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleGroupsRequest {
+
+        private APIlistWholesaleGroupsRequest() {
+        }
+
+        /**
+         * Build call for listWholesaleGroups
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleGroupsCall(_callback);
+        }
+
+        /**
+         * Execute listWholesaleGroups request
+         * @return ListWholesaleGroupsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleGroupsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleGroupsResponse> localVarResp = listWholesaleGroupsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleGroups request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleGroupsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleGroupsResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleGroupsWithHttpInfo();
+        }
+
+        /**
+         * Execute listWholesaleGroups request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleGroupsResponse> _callback) throws ApiException {
+            return listWholesaleGroupsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleInvoices
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your customer groups with their discount and members.
+     * 
+     * @return APIlistWholesaleGroupsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6221,7 +8306,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleInvoicesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleGroupsRequest listWholesaleGroups() {
+        return new APIlistWholesaleGroupsRequest();
+    }
+    private okhttp3.Call listWholesaleInvoicesCall(String status, String buyerUserId, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6247,6 +8335,18 @@ public class WholesaleApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (buyerUserId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("buyerUserId", buyerUserId));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -6268,89 +8368,155 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listWholesaleInvoicesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listWholesaleInvoicesValidateBeforeCall(String status, String buyerUserId, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listWholesaleInvoicesCall(_callback);
+        okhttp3.Call localVarCall = listWholesaleInvoicesCall(status, buyerUserId, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
-     * 
-     * @return ListWholesaleInvoicesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleInvoicesResponse listWholesaleInvoices() throws ApiException {
-        ApiResponse<ListWholesaleInvoicesResponse> localVarResp = listWholesaleInvoicesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
-     * 
-     * @return ApiResponse&lt;ListWholesaleInvoicesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleInvoicesResponse> listWholesaleInvoicesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listWholesaleInvoicesValidateBeforeCall(null);
+    private ApiResponse<ListWholesaleInvoicesResponse> listWholesaleInvoicesWithHttpInfo(String status, String buyerUserId, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listWholesaleInvoicesValidateBeforeCall(status, buyerUserId, limit, null);
         Type localVarReturnType = new TypeToken<ListWholesaleInvoicesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleInvoicesAsync(final ApiCallback<ListWholesaleInvoicesResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleInvoicesAsync(String status, String buyerUserId, BigDecimal limit, final ApiCallback<ListWholesaleInvoicesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listWholesaleInvoicesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listWholesaleInvoicesValidateBeforeCall(status, buyerUserId, limit, _callback);
         Type localVarReturnType = new TypeToken<ListWholesaleInvoicesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleInvoicesRequest {
+        private String status;
+        private String buyerUserId;
+        private BigDecimal limit;
+
+        private APIlistWholesaleInvoicesRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistWholesaleInvoicesRequest
+         */
+        public APIlistWholesaleInvoicesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set buyerUserId
+         * @param buyerUserId  (optional)
+         * @return APIlistWholesaleInvoicesRequest
+         */
+        public APIlistWholesaleInvoicesRequest buyerUserId(String buyerUserId) {
+            this.buyerUserId = buyerUserId;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistWholesaleInvoicesRequest
+         */
+        public APIlistWholesaleInvoicesRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listWholesaleInvoices
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleInvoicesCall(status, buyerUserId, limit, _callback);
+        }
+
+        /**
+         * Execute listWholesaleInvoices request
+         * @return ListWholesaleInvoicesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleInvoicesResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleInvoicesResponse> localVarResp = listWholesaleInvoicesWithHttpInfo(status, buyerUserId, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleInvoices request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleInvoicesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleInvoicesResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleInvoicesWithHttpInfo(status, buyerUserId, limit);
+        }
+
+        /**
+         * Execute listWholesaleInvoices request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleInvoicesResponse> _callback) throws ApiException {
+            return listWholesaleInvoicesAsync(status, buyerUserId, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleOrders
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
+     * 
+     * @return APIlistWholesaleInvoicesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6363,7 +8529,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleOrdersCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleInvoicesRequest listWholesaleInvoices() {
+        return new APIlistWholesaleInvoicesRequest();
+    }
+    private okhttp3.Call listWholesaleOrdersCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6418,81 +8587,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Wholesale orders: Crossly orders priced through your trade terms (catalog price, quantity break or account rate) or placed on account. Fulfil them like any order.
-     * 
-     * @return ListWholesaleOrdersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleOrdersResponse listWholesaleOrders() throws ApiException {
-        ApiResponse<ListWholesaleOrdersResponse> localVarResp = listWholesaleOrdersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Wholesale orders: Crossly orders priced through your trade terms (catalog price, quantity break or account rate) or placed on account. Fulfil them like any order.
-     * 
-     * @return ApiResponse&lt;ListWholesaleOrdersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleOrdersResponse> listWholesaleOrdersWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWholesaleOrdersResponse> listWholesaleOrdersWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWholesaleOrdersValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWholesaleOrdersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Wholesale orders: Crossly orders priced through your trade terms (catalog price, quantity break or account rate) or placed on account. Fulfil them like any order. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleOrdersAsync(final ApiCallback<ListWholesaleOrdersResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleOrdersAsync(final ApiCallback<ListWholesaleOrdersResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleOrdersValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWholesaleOrdersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleOrdersRequest {
+
+        private APIlistWholesaleOrdersRequest() {
+        }
+
+        /**
+         * Build call for listWholesaleOrders
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleOrdersCall(_callback);
+        }
+
+        /**
+         * Execute listWholesaleOrders request
+         * @return ListWholesaleOrdersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleOrdersResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleOrdersResponse> localVarResp = listWholesaleOrdersWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleOrders request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleOrdersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleOrdersResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleOrdersWithHttpInfo();
+        }
+
+        /**
+         * Execute listWholesaleOrders request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleOrdersResponse> _callback) throws ApiException {
+            return listWholesaleOrdersAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleQuotes
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Wholesale orders: Crossly orders priced through your trade terms (catalog price, quantity break or account rate) or placed on account. Fulfil them like any order.
+     * 
+     * @return APIlistWholesaleOrdersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6505,7 +8707,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleQuotesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleOrdersRequest listWholesaleOrders() {
+        return new APIlistWholesaleOrdersRequest();
+    }
+    private okhttp3.Call listWholesaleQuotesCall(String status, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6531,6 +8736,10 @@ public class WholesaleApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -6552,89 +8761,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listWholesaleQuotesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listWholesaleQuotesValidateBeforeCall(String status, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listWholesaleQuotesCall(_callback);
+        okhttp3.Call localVarCall = listWholesaleQuotesCall(status, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
-     * 
-     * @return ListWholesaleQuotesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleQuotesResponse listWholesaleQuotes() throws ApiException {
-        ApiResponse<ListWholesaleQuotesResponse> localVarResp = listWholesaleQuotesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
-     * 
-     * @return ApiResponse&lt;ListWholesaleQuotesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleQuotesResponse> listWholesaleQuotesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listWholesaleQuotesValidateBeforeCall(null);
+    private ApiResponse<ListWholesaleQuotesResponse> listWholesaleQuotesWithHttpInfo(String status) throws ApiException {
+        okhttp3.Call localVarCall = listWholesaleQuotesValidateBeforeCall(status, null);
         Type localVarReturnType = new TypeToken<ListWholesaleQuotesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleQuotesAsync(final ApiCallback<ListWholesaleQuotesResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleQuotesAsync(String status, final ApiCallback<ListWholesaleQuotesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listWholesaleQuotesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listWholesaleQuotesValidateBeforeCall(status, _callback);
         Type localVarReturnType = new TypeToken<ListWholesaleQuotesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleQuotesRequest {
+        private String status;
+
+        private APIlistWholesaleQuotesRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistWholesaleQuotesRequest
+         */
+        public APIlistWholesaleQuotesRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Build call for listWholesaleQuotes
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleQuotesCall(status, _callback);
+        }
+
+        /**
+         * Execute listWholesaleQuotes request
+         * @return ListWholesaleQuotesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleQuotesResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleQuotesResponse> localVarResp = listWholesaleQuotesWithHttpInfo(status);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleQuotes request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleQuotesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleQuotesResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleQuotesWithHttpInfo(status);
+        }
+
+        /**
+         * Execute listWholesaleQuotes request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleQuotesResponse> _callback) throws ApiException {
+            return listWholesaleQuotesAsync(status, _callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleRequests
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
+     * 
+     * @return APIlistWholesaleQuotesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6647,7 +8900,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleRequestsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleQuotesRequest listWholesaleQuotes() {
+        return new APIlistWholesaleQuotesRequest();
+    }
+    private okhttp3.Call listWholesaleRequestsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6702,81 +8958,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * Requests from buyers to open your private or trade-only catalogs, with each buyer&#39;s business-verification and tax-exempt status. ?status&#x3D;all includes decided ones.
-     * 
-     * @return ListWholesaleRequestsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleRequestsResponse listWholesaleRequests() throws ApiException {
-        ApiResponse<ListWholesaleRequestsResponse> localVarResp = listWholesaleRequestsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Requests from buyers to open your private or trade-only catalogs, with each buyer&#39;s business-verification and tax-exempt status. ?status&#x3D;all includes decided ones.
-     * 
-     * @return ApiResponse&lt;ListWholesaleRequestsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleRequestsResponse> listWholesaleRequestsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWholesaleRequestsResponse> listWholesaleRequestsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWholesaleRequestsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWholesaleRequestsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Requests from buyers to open your private or trade-only catalogs, with each buyer&#39;s business-verification and tax-exempt status. ?status&#x3D;all includes decided ones. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleRequestsAsync(final ApiCallback<ListWholesaleRequestsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleRequestsAsync(final ApiCallback<ListWholesaleRequestsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleRequestsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWholesaleRequestsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleRequestsRequest {
+
+        private APIlistWholesaleRequestsRequest() {
+        }
+
+        /**
+         * Build call for listWholesaleRequests
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleRequestsCall(_callback);
+        }
+
+        /**
+         * Execute listWholesaleRequests request
+         * @return ListWholesaleRequestsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleRequestsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleRequestsResponse> localVarResp = listWholesaleRequestsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleRequests request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleRequestsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleRequestsResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleRequestsWithHttpInfo();
+        }
+
+        /**
+         * Execute listWholesaleRequests request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleRequestsResponse> _callback) throws ApiException {
+            return listWholesaleRequestsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listWholesaleSetupSteps
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Requests from buyers to open your private or trade-only catalogs, with each buyer&#39;s business-verification and tax-exempt status. ?status&#x3D;all includes decided ones.
+     * 
+     * @return APIlistWholesaleRequestsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6789,7 +9078,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWholesaleSetupStepsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleRequestsRequest listWholesaleRequests() {
+        return new APIlistWholesaleRequestsRequest();
+    }
+    private okhttp3.Call listWholesaleSetupStepsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6844,82 +9136,114 @@ public class WholesaleApi {
 
     }
 
-    /**
-     * The wholesale setup checklist for a store: profile, ships-from, payment, returns, a catalog with items, visibility chosen, live. Each step is done because the thing exists.
-     * 
-     * @return ListWholesaleSetupStepsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleSetupStepsResponse listWholesaleSetupSteps() throws ApiException {
-        ApiResponse<ListWholesaleSetupStepsResponse> localVarResp = listWholesaleSetupStepsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The wholesale setup checklist for a store: profile, ships-from, payment, returns, a catalog with items, visibility chosen, live. Each step is done because the thing exists.
-     * 
-     * @return ApiResponse&lt;ListWholesaleSetupStepsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleSetupStepsResponse> listWholesaleSetupStepsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWholesaleSetupStepsResponse> listWholesaleSetupStepsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWholesaleSetupStepsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWholesaleSetupStepsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The wholesale setup checklist for a store: profile, ships-from, payment, returns, a catalog with items, visibility chosen, live. Each step is done because the thing exists. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWholesaleSetupStepsAsync(final ApiCallback<ListWholesaleSetupStepsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWholesaleSetupStepsAsync(final ApiCallback<ListWholesaleSetupStepsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWholesaleSetupStepsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWholesaleSetupStepsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWholesaleSetupStepsRequest {
+
+        private APIlistWholesaleSetupStepsRequest() {
+        }
+
+        /**
+         * Build call for listWholesaleSetupSteps
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWholesaleSetupStepsCall(_callback);
+        }
+
+        /**
+         * Execute listWholesaleSetupSteps request
+         * @return ListWholesaleSetupStepsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleSetupStepsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleSetupStepsResponse> localVarResp = listWholesaleSetupStepsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWholesaleSetupSteps request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleSetupStepsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleSetupStepsResponse> executeWithHttpInfo() throws ApiException {
+            return listWholesaleSetupStepsWithHttpInfo();
+        }
+
+        /**
+         * Execute listWholesaleSetupSteps request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleSetupStepsResponse> _callback) throws ApiException {
+            return listWholesaleSetupStepsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleBuyerTerm
-     * @param buyerUserId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The wholesale setup checklist for a store: profile, ships-from, payment, returns, a catalog with items, visibility chosen, live. Each step is done because the thing exists.
+     * 
+     * @return APIlistWholesaleSetupStepsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -6932,7 +9256,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleBuyerTermCall(String buyerUserId, final ApiCallback _callback) throws ApiException {
+    public APIlistWholesaleSetupStepsRequest listWholesaleSetupSteps() {
+        return new APIlistWholesaleSetupStepsRequest();
+    }
+    private okhttp3.Call updateWholesaleBuyerTermCall(String buyerUserId, UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -6947,7 +9274,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleBuyerTermRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/buyers/{buyerUserId}/terms"
@@ -6968,7 +9295,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -6980,7 +9307,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleBuyerTermValidateBeforeCall(String buyerUserId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleBuyerTermValidateBeforeCall(String buyerUserId, UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'buyerUserId' is set
         if (buyerUserId == null) {
@@ -6988,90 +9315,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleBuyerTermCall(buyerUserId, _callback);
+        okhttp3.Call localVarCall = updateWholesaleBuyerTermCall(buyerUserId, updateWholesaleBuyerTermRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
-     * 
-     * @param buyerUserId  (required)
-     * @return UpdateWholesaleBuyerTermResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWholesaleBuyerTermResponse updateWholesaleBuyerTerm(String buyerUserId) throws ApiException {
-        ApiResponse<UpdateWholesaleBuyerTermResponse> localVarResp = updateWholesaleBuyerTermWithHttpInfo(buyerUserId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
-     * 
-     * @param buyerUserId  (required)
-     * @return ApiResponse&lt;UpdateWholesaleBuyerTermResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWholesaleBuyerTermResponse> updateWholesaleBuyerTermWithHttpInfo(String buyerUserId) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleBuyerTermValidateBeforeCall(buyerUserId, null);
+    private ApiResponse<UpdateWholesaleBuyerTermResponse> updateWholesaleBuyerTermWithHttpInfo(String buyerUserId, UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleBuyerTermValidateBeforeCall(buyerUserId, updateWholesaleBuyerTermRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWholesaleBuyerTermResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate). (asynchronously)
-     * 
-     * @param buyerUserId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleBuyerTermAsync(String buyerUserId, final ApiCallback<UpdateWholesaleBuyerTermResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleBuyerTermAsync(String buyerUserId, UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest, final ApiCallback<UpdateWholesaleBuyerTermResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleBuyerTermValidateBeforeCall(buyerUserId, _callback);
+        okhttp3.Call localVarCall = updateWholesaleBuyerTermValidateBeforeCall(buyerUserId, updateWholesaleBuyerTermRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWholesaleBuyerTermResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleBuyerTermRequest {
+        private final String buyerUserId;
+        private UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest;
+
+        private APIupdateWholesaleBuyerTermRequest(String buyerUserId) {
+            this.buyerUserId = buyerUserId;
+        }
+
+        /**
+         * Set updateWholesaleBuyerTermRequest
+         * @param updateWholesaleBuyerTermRequest  (optional)
+         * @return APIupdateWholesaleBuyerTermRequest
+         */
+        public APIupdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest(UpdateWholesaleBuyerTermRequest updateWholesaleBuyerTermRequest) {
+            this.updateWholesaleBuyerTermRequest = updateWholesaleBuyerTermRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleBuyerTerm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleBuyerTermCall(buyerUserId, updateWholesaleBuyerTermRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleBuyerTerm request
+         * @return UpdateWholesaleBuyerTermResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWholesaleBuyerTermResponse execute() throws ApiException {
+            ApiResponse<UpdateWholesaleBuyerTermResponse> localVarResp = updateWholesaleBuyerTermWithHttpInfo(buyerUserId, updateWholesaleBuyerTermRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleBuyerTerm request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWholesaleBuyerTermResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWholesaleBuyerTermResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleBuyerTermWithHttpInfo(buyerUserId, updateWholesaleBuyerTermRequest);
+        }
+
+        /**
+         * Execute updateWholesaleBuyerTerm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWholesaleBuyerTermResponse> _callback) throws ApiException {
+            return updateWholesaleBuyerTermAsync(buyerUserId, updateWholesaleBuyerTermRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleCatalog
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
+     * 
+     * @param buyerUserId  (required)
+     * @return APIupdateWholesaleBuyerTermRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7084,7 +9454,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleCatalogCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleBuyerTermRequest updateWholesaleBuyerTerm(String buyerUserId) {
+        return new APIupdateWholesaleBuyerTermRequest(buyerUserId);
+    }
+    private okhttp3.Call updateWholesaleCatalogCall(String id, UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7099,7 +9472,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleCatalogRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/catalogs/{id}"
@@ -7120,7 +9493,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -7132,7 +9505,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleCatalogValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogValidateBeforeCall(String id, UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -7140,90 +9513,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleCatalogCall(id, updateWholesaleCatalogRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleCatalogResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleCatalogResponse updateWholesaleCatalog(String id) throws ApiException {
-        ApiResponse<CreateWholesaleCatalogResponse> localVarResp = updateWholesaleCatalogWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleCatalogResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleCatalogResponse> updateWholesaleCatalogWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleCatalogValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleCatalogResponse> updateWholesaleCatalogWithHttpInfo(String id, UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleCatalogValidateBeforeCall(id, updateWholesaleCatalogRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleCatalogResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleCatalogAsync(String id, final ApiCallback<CreateWholesaleCatalogResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogAsync(String id, UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest, final ApiCallback<CreateWholesaleCatalogResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleCatalogValidateBeforeCall(id, updateWholesaleCatalogRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleCatalogResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleCatalogRequest {
+        private final String id;
+        private UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest;
+
+        private APIupdateWholesaleCatalogRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateWholesaleCatalogRequest
+         * @param updateWholesaleCatalogRequest  (optional)
+         * @return APIupdateWholesaleCatalogRequest
+         */
+        public APIupdateWholesaleCatalogRequest updateWholesaleCatalogRequest(UpdateWholesaleCatalogRequest updateWholesaleCatalogRequest) {
+            this.updateWholesaleCatalogRequest = updateWholesaleCatalogRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleCatalog
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleCatalogCall(id, updateWholesaleCatalogRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleCatalog request
+         * @return CreateWholesaleCatalogResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleCatalogResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleCatalogResponse> localVarResp = updateWholesaleCatalogWithHttpInfo(id, updateWholesaleCatalogRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleCatalog request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleCatalogResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleCatalogResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleCatalogWithHttpInfo(id, updateWholesaleCatalogRequest);
+        }
+
+        /**
+         * Execute updateWholesaleCatalog request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleCatalogResponse> _callback) throws ApiException {
+            return updateWholesaleCatalogAsync(id, updateWholesaleCatalogRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleCatalogItem
+     * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateWholesaleCatalogRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7236,7 +9652,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleCatalogItemCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleCatalogRequest updateWholesaleCatalog(String id) {
+        return new APIupdateWholesaleCatalogRequest(id);
+    }
+    private okhttp3.Call updateWholesaleCatalogItemCall(String id, UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7251,7 +9670,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleCatalogItemRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/catalogs/{id}/items"
@@ -7272,7 +9691,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -7284,7 +9703,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleCatalogItemValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogItemValidateBeforeCall(String id, UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -7292,91 +9711,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemCall(id, updateWholesaleCatalogItemRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
-     * 
-     * @param id  (required)
-     * @return UpdateWholesaleCatalogItemResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWholesaleCatalogItemResponse updateWholesaleCatalogItem(String id) throws ApiException {
-        ApiResponse<UpdateWholesaleCatalogItemResponse> localVarResp = updateWholesaleCatalogItemWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateWholesaleCatalogItemResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWholesaleCatalogItemResponse> updateWholesaleCatalogItemWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemValidateBeforeCall(id, null);
+    private ApiResponse<UpdateWholesaleCatalogItemResponse> updateWholesaleCatalogItemWithHttpInfo(String id, UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemValidateBeforeCall(id, updateWholesaleCatalogItemRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWholesaleCatalogItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleCatalogItemAsync(String id, final ApiCallback<UpdateWholesaleCatalogItemResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogItemAsync(String id, UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest, final ApiCallback<UpdateWholesaleCatalogItemResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemValidateBeforeCall(id, updateWholesaleCatalogItemRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWholesaleCatalogItemResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleCatalogItemRequest {
+        private final String id;
+        private UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest;
+
+        private APIupdateWholesaleCatalogItemRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateWholesaleCatalogItemRequest
+         * @param updateWholesaleCatalogItemRequest  (optional)
+         * @return APIupdateWholesaleCatalogItemRequest
+         */
+        public APIupdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest(UpdateWholesaleCatalogItemRequest updateWholesaleCatalogItemRequest) {
+            this.updateWholesaleCatalogItemRequest = updateWholesaleCatalogItemRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleCatalogItem
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleCatalogItemCall(id, updateWholesaleCatalogItemRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItem request
+         * @return UpdateWholesaleCatalogItemResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWholesaleCatalogItemResponse execute() throws ApiException {
+            ApiResponse<UpdateWholesaleCatalogItemResponse> localVarResp = updateWholesaleCatalogItemWithHttpInfo(id, updateWholesaleCatalogItemRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItem request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWholesaleCatalogItemResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWholesaleCatalogItemResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleCatalogItemWithHttpInfo(id, updateWholesaleCatalogItemRequest);
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItem request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWholesaleCatalogItemResponse> _callback) throws ApiException {
+            return updateWholesaleCatalogItemAsync(id, updateWholesaleCatalogItemRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleCatalogItemByPlatformListingId
+     * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
+     * 
      * @param id  (required)
-     * @param platformListingId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateWholesaleCatalogItemRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7389,7 +9850,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleCatalogItemByPlatformListingIdCall(String id, String platformListingId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleCatalogItemRequest updateWholesaleCatalogItem(String id) {
+        return new APIupdateWholesaleCatalogItemRequest(id);
+    }
+    private okhttp3.Call updateWholesaleCatalogItemByPlatformListingIdCall(String id, String platformListingId, UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7404,7 +9868,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleCatalogItemByPlatformListingIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/catalogs/{id}/items/{platformListingId}"
@@ -7426,7 +9890,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -7438,7 +9902,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleCatalogItemByPlatformListingIdValidateBeforeCall(String id, String platformListingId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogItemByPlatformListingIdValidateBeforeCall(String id, String platformListingId, UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -7451,93 +9915,136 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemByPlatformListingIdCall(id, platformListingId, _callback);
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemByPlatformListingIdCall(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change one item&#39;s trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears &#x3D; inherit from the catalog.
-     * 
-     * @param id  (required)
-     * @param platformListingId  (required)
-     * @return UpdateGroupBuyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateGroupBuyResponse updateWholesaleCatalogItemByPlatformListingId(String id, String platformListingId) throws ApiException {
-        ApiResponse<UpdateGroupBuyResponse> localVarResp = updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id, platformListingId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change one item&#39;s trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears &#x3D; inherit from the catalog.
-     * 
-     * @param id  (required)
-     * @param platformListingId  (required)
-     * @return ApiResponse&lt;UpdateGroupBuyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateGroupBuyResponse> updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(String id, String platformListingId) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemByPlatformListingIdValidateBeforeCall(id, platformListingId, null);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+    private ApiResponse<DeleteLiveClipResponse> updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(String id, String platformListingId, UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemByPlatformListingIdValidateBeforeCall(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest, null);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change one item&#39;s trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears &#x3D; inherit from the catalog. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param platformListingId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleCatalogItemByPlatformListingIdAsync(String id, String platformListingId, final ApiCallback<UpdateGroupBuyResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogItemByPlatformListingIdAsync(String id, String platformListingId, UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest, final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemByPlatformListingIdValidateBeforeCall(id, platformListingId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateGroupBuyResponse>(){}.getType();
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemByPlatformListingIdValidateBeforeCall(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<DeleteLiveClipResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleCatalogItemByPlatformListingIdRequest {
+        private final String id;
+        private final String platformListingId;
+        private UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest;
+
+        private APIupdateWholesaleCatalogItemByPlatformListingIdRequest(String id, String platformListingId) {
+            this.id = id;
+            this.platformListingId = platformListingId;
+        }
+
+        /**
+         * Set updateWholesaleCatalogItemByPlatformListingIdRequest
+         * @param updateWholesaleCatalogItemByPlatformListingIdRequest  (optional)
+         * @return APIupdateWholesaleCatalogItemByPlatformListingIdRequest
+         */
+        public APIupdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest(UpdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingIdRequest) {
+            this.updateWholesaleCatalogItemByPlatformListingIdRequest = updateWholesaleCatalogItemByPlatformListingIdRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleCatalogItemByPlatformListingId
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleCatalogItemByPlatformListingIdCall(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItemByPlatformListingId request
+         * @return DeleteLiveClipResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteLiveClipResponse execute() throws ApiException {
+            ApiResponse<DeleteLiveClipResponse> localVarResp = updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItemByPlatformListingId request with HTTP info returned
+         * @return ApiResponse&lt;DeleteLiveClipResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteLiveClipResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest);
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItemByPlatformListingId request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteLiveClipResponse> _callback) throws ApiException {
+            return updateWholesaleCatalogItemByPlatformListingIdAsync(id, platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleCatalogItemOrder
+     * Change one item&#39;s trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears &#x3D; inherit from the catalog.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param platformListingId  (required)
+     * @return APIupdateWholesaleCatalogItemByPlatformListingIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7550,7 +10057,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleCatalogItemOrderCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleCatalogItemByPlatformListingIdRequest updateWholesaleCatalogItemByPlatformListingId(String id, String platformListingId) {
+        return new APIupdateWholesaleCatalogItemByPlatformListingIdRequest(id, platformListingId);
+    }
+    private okhttp3.Call updateWholesaleCatalogItemOrderCall(String id, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7565,7 +10075,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createSponsoredAdBoostRemoveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/catalogs/{id}/items/order"
@@ -7586,7 +10096,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -7598,7 +10108,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleCatalogItemOrderValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogItemOrderValidateBeforeCall(String id, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -7606,90 +10116,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemOrderCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemOrderCall(id, createSponsoredAdBoostRemoveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
-     * 
-     * @param id  (required)
-     * @return ListWholesaleCatalogItemsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWholesaleCatalogItemsResponse updateWholesaleCatalogItemOrder(String id) throws ApiException {
-        ApiResponse<ListWholesaleCatalogItemsResponse> localVarResp = updateWholesaleCatalogItemOrderWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListWholesaleCatalogItemsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWholesaleCatalogItemsResponse> updateWholesaleCatalogItemOrderWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemOrderValidateBeforeCall(id, null);
+    private ApiResponse<ListWholesaleCatalogItemsResponse> updateWholesaleCatalogItemOrderWithHttpInfo(String id, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemOrderValidateBeforeCall(id, createSponsoredAdBoostRemoveRequest, null);
         Type localVarReturnType = new TypeToken<ListWholesaleCatalogItemsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleCatalogItemOrderAsync(String id, final ApiCallback<ListWholesaleCatalogItemsResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleCatalogItemOrderAsync(String id, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, final ApiCallback<ListWholesaleCatalogItemsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleCatalogItemOrderValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleCatalogItemOrderValidateBeforeCall(id, createSponsoredAdBoostRemoveRequest, _callback);
         Type localVarReturnType = new TypeToken<ListWholesaleCatalogItemsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleCatalogItemOrderRequest {
+        private final String id;
+        private CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest;
+
+        private APIupdateWholesaleCatalogItemOrderRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createSponsoredAdBoostRemoveRequest
+         * @param createSponsoredAdBoostRemoveRequest  (optional)
+         * @return APIupdateWholesaleCatalogItemOrderRequest
+         */
+        public APIupdateWholesaleCatalogItemOrderRequest createSponsoredAdBoostRemoveRequest(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest) {
+            this.createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleCatalogItemOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleCatalogItemOrderCall(id, createSponsoredAdBoostRemoveRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItemOrder request
+         * @return ListWholesaleCatalogItemsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWholesaleCatalogItemsResponse execute() throws ApiException {
+            ApiResponse<ListWholesaleCatalogItemsResponse> localVarResp = updateWholesaleCatalogItemOrderWithHttpInfo(id, createSponsoredAdBoostRemoveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItemOrder request with HTTP info returned
+         * @return ApiResponse&lt;ListWholesaleCatalogItemsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWholesaleCatalogItemsResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleCatalogItemOrderWithHttpInfo(id, createSponsoredAdBoostRemoveRequest);
+        }
+
+        /**
+         * Execute updateWholesaleCatalogItemOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWholesaleCatalogItemsResponse> _callback) throws ApiException {
+            return updateWholesaleCatalogItemOrderAsync(id, createSponsoredAdBoostRemoveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleDrop
+     * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateWholesaleCatalogItemOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7702,7 +10255,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleDropCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleCatalogItemOrderRequest updateWholesaleCatalogItemOrder(String id) {
+        return new APIupdateWholesaleCatalogItemOrderRequest(id);
+    }
+    private okhttp3.Call updateWholesaleDropCall(String id, UpdateWholesaleDropRequest updateWholesaleDropRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7717,7 +10273,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleDropRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/drops/{id}"
@@ -7738,7 +10294,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -7750,7 +10306,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleDropValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleDropValidateBeforeCall(String id, UpdateWholesaleDropRequest updateWholesaleDropRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -7758,90 +10314,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleDropCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleDropCall(id, updateWholesaleDropRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleDropResponse updateWholesaleDrop(String id) throws ApiException {
-        ApiResponse<CreateWholesaleDropResponse> localVarResp = updateWholesaleDropWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleDropResponse> updateWholesaleDropWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleDropValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleDropResponse> updateWholesaleDropWithHttpInfo(String id, UpdateWholesaleDropRequest updateWholesaleDropRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleDropValidateBeforeCall(id, updateWholesaleDropRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleDropAsync(String id, final ApiCallback<CreateWholesaleDropResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleDropAsync(String id, UpdateWholesaleDropRequest updateWholesaleDropRequest, final ApiCallback<CreateWholesaleDropResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleDropValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleDropValidateBeforeCall(id, updateWholesaleDropRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleDropRequest {
+        private final String id;
+        private UpdateWholesaleDropRequest updateWholesaleDropRequest;
+
+        private APIupdateWholesaleDropRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateWholesaleDropRequest
+         * @param updateWholesaleDropRequest  (optional)
+         * @return APIupdateWholesaleDropRequest
+         */
+        public APIupdateWholesaleDropRequest updateWholesaleDropRequest(UpdateWholesaleDropRequest updateWholesaleDropRequest) {
+            this.updateWholesaleDropRequest = updateWholesaleDropRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleDropCall(id, updateWholesaleDropRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleDrop request
+         * @return CreateWholesaleDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleDropResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleDropResponse> localVarResp = updateWholesaleDropWithHttpInfo(id, updateWholesaleDropRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleDrop request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleDropResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleDropWithHttpInfo(id, updateWholesaleDropRequest);
+        }
+
+        /**
+         * Execute updateWholesaleDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleDropResponse> _callback) throws ApiException {
+            return updateWholesaleDropAsync(id, updateWholesaleDropRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleGroup
+     * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateWholesaleDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -7854,7 +10453,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleGroupCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleDropRequest updateWholesaleDrop(String id) {
+        return new APIupdateWholesaleDropRequest(id);
+    }
+    private okhttp3.Call updateWholesaleGroupCall(String id, UpdateWholesaleGroupRequest updateWholesaleGroupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -7869,7 +10471,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleGroupRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/groups/{id}"
@@ -7890,7 +10492,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -7902,7 +10504,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleGroupValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleGroupValidateBeforeCall(String id, UpdateWholesaleGroupRequest updateWholesaleGroupRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -7910,90 +10512,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleGroupCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleGroupCall(id, updateWholesaleGroupRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rename a group, change its discount, or pause it (active&#x3D;false).
-     * 
-     * @param id  (required)
-     * @return CreateWholesaleGroupResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWholesaleGroupResponse updateWholesaleGroup(String id) throws ApiException {
-        ApiResponse<CreateWholesaleGroupResponse> localVarResp = updateWholesaleGroupWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rename a group, change its discount, or pause it (active&#x3D;false).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateWholesaleGroupResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWholesaleGroupResponse> updateWholesaleGroupWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleGroupValidateBeforeCall(id, null);
+    private ApiResponse<CreateWholesaleGroupResponse> updateWholesaleGroupWithHttpInfo(String id, UpdateWholesaleGroupRequest updateWholesaleGroupRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleGroupValidateBeforeCall(id, updateWholesaleGroupRequest, null);
         Type localVarReturnType = new TypeToken<CreateWholesaleGroupResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Rename a group, change its discount, or pause it (active&#x3D;false). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleGroupAsync(String id, final ApiCallback<CreateWholesaleGroupResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleGroupAsync(String id, UpdateWholesaleGroupRequest updateWholesaleGroupRequest, final ApiCallback<CreateWholesaleGroupResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleGroupValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateWholesaleGroupValidateBeforeCall(id, updateWholesaleGroupRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWholesaleGroupResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleGroupRequest {
+        private final String id;
+        private UpdateWholesaleGroupRequest updateWholesaleGroupRequest;
+
+        private APIupdateWholesaleGroupRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateWholesaleGroupRequest
+         * @param updateWholesaleGroupRequest  (optional)
+         * @return APIupdateWholesaleGroupRequest
+         */
+        public APIupdateWholesaleGroupRequest updateWholesaleGroupRequest(UpdateWholesaleGroupRequest updateWholesaleGroupRequest) {
+            this.updateWholesaleGroupRequest = updateWholesaleGroupRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleGroup
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleGroupCall(id, updateWholesaleGroupRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleGroup request
+         * @return CreateWholesaleGroupResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWholesaleGroupResponse execute() throws ApiException {
+            ApiResponse<CreateWholesaleGroupResponse> localVarResp = updateWholesaleGroupWithHttpInfo(id, updateWholesaleGroupRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleGroup request with HTTP info returned
+         * @return ApiResponse&lt;CreateWholesaleGroupResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWholesaleGroupResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleGroupWithHttpInfo(id, updateWholesaleGroupRequest);
+        }
+
+        /**
+         * Execute updateWholesaleGroup request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWholesaleGroupResponse> _callback) throws ApiException {
+            return updateWholesaleGroupAsync(id, updateWholesaleGroupRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleListingTier
-     * @param platformListingId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Rename a group, change its discount, or pause it (active&#x3D;false).
+     * 
+     * @param id  (required)
+     * @return APIupdateWholesaleGroupRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8006,7 +10651,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleListingTierCall(String platformListingId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleGroupRequest updateWholesaleGroup(String id) {
+        return new APIupdateWholesaleGroupRequest(id);
+    }
+    private okhttp3.Call updateWholesaleListingTierCall(String platformListingId, UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8021,7 +10669,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleListingTierRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/listings/{platformListingId}/tiers"
@@ -8042,7 +10690,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -8054,7 +10702,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleListingTierValidateBeforeCall(String platformListingId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleListingTierValidateBeforeCall(String platformListingId, UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'platformListingId' is set
         if (platformListingId == null) {
@@ -8062,89 +10710,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleListingTierCall(platformListingId, _callback);
+        okhttp3.Call localVarCall = updateWholesaleListingTierCall(platformListingId, updateWholesaleListingTierRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
-     * 
-     * @param platformListingId  (required)
-     * @return UpdateWholesaleListingTierResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWholesaleListingTierResponse updateWholesaleListingTier(String platformListingId) throws ApiException {
-        ApiResponse<UpdateWholesaleListingTierResponse> localVarResp = updateWholesaleListingTierWithHttpInfo(platformListingId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
-     * 
-     * @param platformListingId  (required)
-     * @return ApiResponse&lt;UpdateWholesaleListingTierResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWholesaleListingTierResponse> updateWholesaleListingTierWithHttpInfo(String platformListingId) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleListingTierValidateBeforeCall(platformListingId, null);
+    private ApiResponse<UpdateWholesaleListingTierResponse> updateWholesaleListingTierWithHttpInfo(String platformListingId, UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleListingTierValidateBeforeCall(platformListingId, updateWholesaleListingTierRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWholesaleListingTierResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout. (asynchronously)
-     * 
-     * @param platformListingId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleListingTierAsync(String platformListingId, final ApiCallback<UpdateWholesaleListingTierResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleListingTierAsync(String platformListingId, UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest, final ApiCallback<UpdateWholesaleListingTierResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleListingTierValidateBeforeCall(platformListingId, _callback);
+        okhttp3.Call localVarCall = updateWholesaleListingTierValidateBeforeCall(platformListingId, updateWholesaleListingTierRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWholesaleListingTierResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleListingTierRequest {
+        private final String platformListingId;
+        private UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest;
+
+        private APIupdateWholesaleListingTierRequest(String platformListingId) {
+            this.platformListingId = platformListingId;
+        }
+
+        /**
+         * Set updateWholesaleListingTierRequest
+         * @param updateWholesaleListingTierRequest  (optional)
+         * @return APIupdateWholesaleListingTierRequest
+         */
+        public APIupdateWholesaleListingTierRequest updateWholesaleListingTierRequest(UpdateWholesaleListingTierRequest updateWholesaleListingTierRequest) {
+            this.updateWholesaleListingTierRequest = updateWholesaleListingTierRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleListingTier
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleListingTierCall(platformListingId, updateWholesaleListingTierRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleListingTier request
+         * @return UpdateWholesaleListingTierResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWholesaleListingTierResponse execute() throws ApiException {
+            ApiResponse<UpdateWholesaleListingTierResponse> localVarResp = updateWholesaleListingTierWithHttpInfo(platformListingId, updateWholesaleListingTierRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleListingTier request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWholesaleListingTierResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWholesaleListingTierResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleListingTierWithHttpInfo(platformListingId, updateWholesaleListingTierRequest);
+        }
+
+        /**
+         * Execute updateWholesaleListingTier request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWholesaleListingTierResponse> _callback) throws ApiException {
+            return updateWholesaleListingTierAsync(platformListingId, updateWholesaleListingTierRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleProfile
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
+     * 
+     * @param platformListingId  (required)
+     * @return APIupdateWholesaleListingTierRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8157,7 +10849,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleProfileCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleListingTierRequest updateWholesaleListingTier(String platformListingId) {
+        return new APIupdateWholesaleListingTierRequest(platformListingId);
+    }
+    private okhttp3.Call updateWholesaleProfileCall(UpdateWholesaleProfileRequest updateWholesaleProfileRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8172,7 +10867,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleProfileRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/profile";
@@ -8192,7 +10887,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -8204,90 +10899,133 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleProfileValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleProfileValidateBeforeCall(UpdateWholesaleProfileRequest updateWholesaleProfileRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateWholesaleProfileCall(_callback);
+        okhttp3.Call localVarCall = updateWholesaleProfileCall(updateWholesaleProfileRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
-     * 
-     * @return UpdateWholesaleProfileResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWholesaleProfileResponse updateWholesaleProfile() throws ApiException {
-        ApiResponse<UpdateWholesaleProfileResponse> localVarResp = updateWholesaleProfileWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
-     * 
-     * @return ApiResponse&lt;UpdateWholesaleProfileResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWholesaleProfileResponse> updateWholesaleProfileWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleProfileValidateBeforeCall(null);
+    private ApiResponse<UpdateWholesaleProfileResponse> updateWholesaleProfileWithHttpInfo(UpdateWholesaleProfileRequest updateWholesaleProfileRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleProfileValidateBeforeCall(updateWholesaleProfileRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWholesaleProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWholesaleProfileAsync(final ApiCallback<UpdateWholesaleProfileResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleProfileAsync(UpdateWholesaleProfileRequest updateWholesaleProfileRequest, final ApiCallback<UpdateWholesaleProfileResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWholesaleProfileValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updateWholesaleProfileValidateBeforeCall(updateWholesaleProfileRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateWholesaleProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWholesaleProfileRequest {
+        private UpdateWholesaleProfileRequest updateWholesaleProfileRequest;
+
+        private APIupdateWholesaleProfileRequest() {
+        }
+
+        /**
+         * Set updateWholesaleProfileRequest
+         * @param updateWholesaleProfileRequest  (optional)
+         * @return APIupdateWholesaleProfileRequest
+         */
+        public APIupdateWholesaleProfileRequest updateWholesaleProfileRequest(UpdateWholesaleProfileRequest updateWholesaleProfileRequest) {
+            this.updateWholesaleProfileRequest = updateWholesaleProfileRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleProfile
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleProfileCall(updateWholesaleProfileRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleProfile request
+         * @return UpdateWholesaleProfileResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWholesaleProfileResponse execute() throws ApiException {
+            ApiResponse<UpdateWholesaleProfileResponse> localVarResp = updateWholesaleProfileWithHttpInfo(updateWholesaleProfileRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleProfile request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWholesaleProfileResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWholesaleProfileResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleProfileWithHttpInfo(updateWholesaleProfileRequest);
+        }
+
+        /**
+         * Execute updateWholesaleProfile request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWholesaleProfileResponse> _callback) throws ApiException {
+            return updateWholesaleProfileAsync(updateWholesaleProfileRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWholesaleReserve
-     * @param inventoryItemId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
+     * 
+     * @return APIupdateWholesaleProfileRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8300,7 +11038,10 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleReserveCall(String inventoryItemId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWholesaleProfileRequest updateWholesaleProfile() {
+        return new APIupdateWholesaleProfileRequest();
+    }
+    private okhttp3.Call updateWholesaleReserveCall(String inventoryItemId, UpdateWholesaleReserveRequest updateWholesaleReserveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -8315,7 +11056,7 @@ public class WholesaleApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWholesaleReserveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/wholesale/reserve/{inventoryItemId}"
@@ -8336,7 +11077,7 @@ public class WholesaleApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -8348,7 +11089,7 @@ public class WholesaleApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWholesaleReserveValidateBeforeCall(String inventoryItemId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWholesaleReserveValidateBeforeCall(String inventoryItemId, UpdateWholesaleReserveRequest updateWholesaleReserveRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'inventoryItemId' is set
         if (inventoryItemId == null) {
@@ -8356,65 +11097,133 @@ public class WholesaleApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWholesaleReserveCall(inventoryItemId, _callback);
+        okhttp3.Call localVarCall = updateWholesaleReserveCall(inventoryItemId, updateWholesaleReserveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
-     * 
-     * @param inventoryItemId  (required)
-     * @return GetWholesaleReserveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWholesaleReserveResponse updateWholesaleReserve(String inventoryItemId) throws ApiException {
-        ApiResponse<GetWholesaleReserveResponse> localVarResp = updateWholesaleReserveWithHttpInfo(inventoryItemId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
-     * 
-     * @param inventoryItemId  (required)
-     * @return ApiResponse&lt;GetWholesaleReserveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWholesaleReserveResponse> updateWholesaleReserveWithHttpInfo(String inventoryItemId) throws ApiException {
-        okhttp3.Call localVarCall = updateWholesaleReserveValidateBeforeCall(inventoryItemId, null);
+    private ApiResponse<GetWholesaleReserveResponse> updateWholesaleReserveWithHttpInfo(String inventoryItemId, UpdateWholesaleReserveRequest updateWholesaleReserveRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWholesaleReserveValidateBeforeCall(inventoryItemId, updateWholesaleReserveRequest, null);
         Type localVarReturnType = new TypeToken<GetWholesaleReserveResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateWholesaleReserveAsync(String inventoryItemId, UpdateWholesaleReserveRequest updateWholesaleReserveRequest, final ApiCallback<GetWholesaleReserveResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateWholesaleReserveValidateBeforeCall(inventoryItemId, updateWholesaleReserveRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetWholesaleReserveResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateWholesaleReserveRequest {
+        private final String inventoryItemId;
+        private UpdateWholesaleReserveRequest updateWholesaleReserveRequest;
+
+        private APIupdateWholesaleReserveRequest(String inventoryItemId) {
+            this.inventoryItemId = inventoryItemId;
+        }
+
+        /**
+         * Set updateWholesaleReserveRequest
+         * @param updateWholesaleReserveRequest  (optional)
+         * @return APIupdateWholesaleReserveRequest
+         */
+        public APIupdateWholesaleReserveRequest updateWholesaleReserveRequest(UpdateWholesaleReserveRequest updateWholesaleReserveRequest) {
+            this.updateWholesaleReserveRequest = updateWholesaleReserveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWholesaleReserve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWholesaleReserveCall(inventoryItemId, updateWholesaleReserveRequest, _callback);
+        }
+
+        /**
+         * Execute updateWholesaleReserve request
+         * @return GetWholesaleReserveResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWholesaleReserveResponse execute() throws ApiException {
+            ApiResponse<GetWholesaleReserveResponse> localVarResp = updateWholesaleReserveWithHttpInfo(inventoryItemId, updateWholesaleReserveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWholesaleReserve request with HTTP info returned
+         * @return ApiResponse&lt;GetWholesaleReserveResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWholesaleReserveResponse> executeWithHttpInfo() throws ApiException {
+            return updateWholesaleReserveWithHttpInfo(inventoryItemId, updateWholesaleReserveRequest);
+        }
+
+        /**
+         * Execute updateWholesaleReserve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWholesaleReserveResponse> _callback) throws ApiException {
+            return updateWholesaleReserveAsync(inventoryItemId, updateWholesaleReserveRequest, _callback);
+        }
+    }
+
     /**
-     * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it. (asynchronously)
+     * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
      * 
      * @param inventoryItemId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateWholesaleReserveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -8427,11 +11236,7 @@ public class WholesaleApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWholesaleReserveAsync(String inventoryItemId, final ApiCallback<GetWholesaleReserveResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateWholesaleReserveValidateBeforeCall(inventoryItemId, _callback);
-        Type localVarReturnType = new TypeToken<GetWholesaleReserveResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateWholesaleReserveRequest updateWholesaleReserve(String inventoryItemId) {
+        return new APIupdateWholesaleReserveRequest(inventoryItemId);
     }
 }

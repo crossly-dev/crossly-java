@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateWholesaleInvoiceCreditNoteResponseDataCreditNote
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
   public static final String SERIALIZED_NAME_NUMBER = "number";
   @SerializedName(SERIALIZED_NAME_NUMBER)
@@ -44,29 +44,13 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
   private OffsetDateTime createdAt;
 
-  public static final String SERIALIZED_NAME_INVOICE_ID = "invoiceId";
-  @SerializedName(SERIALIZED_NAME_INVOICE_ID)
-  private String invoiceId;
-
-  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
-  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
-  private String buyerUserId;
-
-  public static final String SERIALIZED_NAME_REASON = "reason";
-  @SerializedName(SERIALIZED_NAME_REASON)
-  private String reason;
-
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   private String kind;
 
-  public static final String SERIALIZED_NAME_AMOUNT_CENTS = "amountCents";
-  @SerializedName(SERIALIZED_NAME_AMOUNT_CENTS)
-  private BigDecimal amountCents;
-
-  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
-  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
-  private String sellerUserId;
+  public static final String SERIALIZED_NAME_INVOICE_ID = "invoiceId";
+  @SerializedName(SERIALIZED_NAME_INVOICE_ID)
+  private String invoiceId;
 
   public static final String SERIALIZED_NAME_NOTE = "note";
   @SerializedName(SERIALIZED_NAME_NOTE)
@@ -75,6 +59,22 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
   public static final String SERIALIZED_NAME_CREATED_BY_USER_ID = "createdByUserId";
   @SerializedName(SERIALIZED_NAME_CREATED_BY_USER_ID)
   private String createdByUserId;
+
+  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
+  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
+  private String sellerUserId;
+
+  public static final String SERIALIZED_NAME_AMOUNT_CENTS = "amountCents";
+  @SerializedName(SERIALIZED_NAME_AMOUNT_CENTS)
+  private BigDecimal amountCents;
+
+  public static final String SERIALIZED_NAME_BUYER_USER_ID = "buyerUserId";
+  @SerializedName(SERIALIZED_NAME_BUYER_USER_ID)
+  private String buyerUserId;
+
+  public static final String SERIALIZED_NAME_REASON = "reason";
+  @SerializedName(SERIALIZED_NAME_REASON)
+  private String reason;
 
   public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote() { 
   }
@@ -148,75 +148,6 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
   }
 
 
-  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote invoiceId(String invoiceId) {
-    
-    this.invoiceId = invoiceId;
-    return this;
-  }
-
-   /**
-   * Get invoiceId
-   * @return invoiceId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getInvoiceId() {
-    return invoiceId;
-  }
-
-
-  public void setInvoiceId(String invoiceId) {
-    this.invoiceId = invoiceId;
-  }
-
-
-  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote buyerUserId(String buyerUserId) {
-    
-    this.buyerUserId = buyerUserId;
-    return this;
-  }
-
-   /**
-   * Get buyerUserId
-   * @return buyerUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getBuyerUserId() {
-    return buyerUserId;
-  }
-
-
-  public void setBuyerUserId(String buyerUserId) {
-    this.buyerUserId = buyerUserId;
-  }
-
-
-  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote reason(String reason) {
-    
-    this.reason = reason;
-    return this;
-  }
-
-   /**
-   * Get reason
-   * @return reason
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getReason() {
-    return reason;
-  }
-
-
-  public void setReason(String reason) {
-    this.reason = reason;
-  }
-
-
   public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote kind(String kind) {
     
     this.kind = kind;
@@ -240,49 +171,26 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
   }
 
 
-  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote amountCents(BigDecimal amountCents) {
+  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote invoiceId(String invoiceId) {
     
-    this.amountCents = amountCents;
+    this.invoiceId = invoiceId;
     return this;
   }
 
    /**
-   * Get amountCents
-   * @return amountCents
+   * Get invoiceId
+   * @return invoiceId
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public BigDecimal getAmountCents() {
-    return amountCents;
+  public String getInvoiceId() {
+    return invoiceId;
   }
 
 
-  public void setAmountCents(BigDecimal amountCents) {
-    this.amountCents = amountCents;
-  }
-
-
-  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote sellerUserId(String sellerUserId) {
-    
-    this.sellerUserId = sellerUserId;
-    return this;
-  }
-
-   /**
-   * Get sellerUserId
-   * @return sellerUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getSellerUserId() {
-    return sellerUserId;
-  }
-
-
-  public void setSellerUserId(String sellerUserId) {
-    this.sellerUserId = sellerUserId;
+  public void setInvoiceId(String invoiceId) {
+    this.invoiceId = invoiceId;
   }
 
 
@@ -332,6 +240,98 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
   }
 
 
+  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote sellerUserId(String sellerUserId) {
+    
+    this.sellerUserId = sellerUserId;
+    return this;
+  }
+
+   /**
+   * Get sellerUserId
+   * @return sellerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSellerUserId() {
+    return sellerUserId;
+  }
+
+
+  public void setSellerUserId(String sellerUserId) {
+    this.sellerUserId = sellerUserId;
+  }
+
+
+  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote amountCents(BigDecimal amountCents) {
+    
+    this.amountCents = amountCents;
+    return this;
+  }
+
+   /**
+   * Get amountCents
+   * @return amountCents
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getAmountCents() {
+    return amountCents;
+  }
+
+
+  public void setAmountCents(BigDecimal amountCents) {
+    this.amountCents = amountCents;
+  }
+
+
+  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote buyerUserId(String buyerUserId) {
+    
+    this.buyerUserId = buyerUserId;
+    return this;
+  }
+
+   /**
+   * Get buyerUserId
+   * @return buyerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getBuyerUserId() {
+    return buyerUserId;
+  }
+
+
+  public void setBuyerUserId(String buyerUserId) {
+    this.buyerUserId = buyerUserId;
+  }
+
+
+  public CreateWholesaleInvoiceCreditNoteResponseDataCreditNote reason(String reason) {
+    
+    this.reason = reason;
+    return this;
+  }
+
+   /**
+   * Get reason
+   * @return reason
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getReason() {
+    return reason;
+  }
+
+
+  public void setReason(String reason) {
+    this.reason = reason;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -344,14 +344,14 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
     return Objects.equals(this.number, createWholesaleInvoiceCreditNoteResponseDataCreditNote.number) &&
         Objects.equals(this.id, createWholesaleInvoiceCreditNoteResponseDataCreditNote.id) &&
         Objects.equals(this.createdAt, createWholesaleInvoiceCreditNoteResponseDataCreditNote.createdAt) &&
-        Objects.equals(this.invoiceId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.invoiceId) &&
-        Objects.equals(this.buyerUserId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.buyerUserId) &&
-        Objects.equals(this.reason, createWholesaleInvoiceCreditNoteResponseDataCreditNote.reason) &&
         Objects.equals(this.kind, createWholesaleInvoiceCreditNoteResponseDataCreditNote.kind) &&
-        Objects.equals(this.amountCents, createWholesaleInvoiceCreditNoteResponseDataCreditNote.amountCents) &&
-        Objects.equals(this.sellerUserId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.sellerUserId) &&
+        Objects.equals(this.invoiceId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.invoiceId) &&
         Objects.equals(this.note, createWholesaleInvoiceCreditNoteResponseDataCreditNote.note) &&
-        Objects.equals(this.createdByUserId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.createdByUserId);
+        Objects.equals(this.createdByUserId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.createdByUserId) &&
+        Objects.equals(this.sellerUserId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.sellerUserId) &&
+        Objects.equals(this.amountCents, createWholesaleInvoiceCreditNoteResponseDataCreditNote.amountCents) &&
+        Objects.equals(this.buyerUserId, createWholesaleInvoiceCreditNoteResponseDataCreditNote.buyerUserId) &&
+        Objects.equals(this.reason, createWholesaleInvoiceCreditNoteResponseDataCreditNote.reason);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -360,7 +360,7 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, id, createdAt, invoiceId, buyerUserId, reason, kind, amountCents, sellerUserId, note, createdByUserId);
+    return Objects.hash(number, id, createdAt, kind, invoiceId, note, createdByUserId, sellerUserId, amountCents, buyerUserId, reason);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -377,14 +377,14 @@ public class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote {
     sb.append("    number: ").append(toIndentedString(number)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
-    sb.append("    invoiceId: ").append(toIndentedString(invoiceId)).append("\n");
-    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
-    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
-    sb.append("    amountCents: ").append(toIndentedString(amountCents)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    invoiceId: ").append(toIndentedString(invoiceId)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
     sb.append("    createdByUserId: ").append(toIndentedString(createdByUserId)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    amountCents: ").append(toIndentedString(amountCents)).append("\n");
+    sb.append("    buyerUserId: ").append(toIndentedString(buyerUserId)).append("\n");
+    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("}");
     return sb.toString();
   }

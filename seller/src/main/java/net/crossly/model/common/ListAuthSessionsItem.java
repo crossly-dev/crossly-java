@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,88 +28,221 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListAuthSessionsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListAuthSessionsItem {
-  public static final String SERIALIZED_NAME_IS_CURRENT = "isCurrent";
-  @SerializedName(SERIALIZED_NAME_IS_CURRENT)
-  private Boolean isCurrent;
-
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  private String id;
-
   public static final String SERIALIZED_NAME_USER_AGENT = "userAgent";
   @SerializedName(SERIALIZED_NAME_USER_AGENT)
   private String userAgent;
-
-  public static final String SERIALIZED_NAME_IP_ADDRESS = "ipAddress";
-  @SerializedName(SERIALIZED_NAME_IP_ADDRESS)
-  private String ipAddress;
 
   public static final String SERIALIZED_NAME_IP_COUNTRY = "ipCountry";
   @SerializedName(SERIALIZED_NAME_IP_COUNTRY)
   private String ipCountry;
 
+  public static final String SERIALIZED_NAME_LAST_USED_AT = "lastUsedAt";
+  @SerializedName(SERIALIZED_NAME_LAST_USED_AT)
+  private String lastUsedAt;
+
+  /**
+   * &#39;atlas&#39;, or &#39;legacy&#39; for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+   */
+  @JsonAdapter(SourceEnum.Adapter.class)
+  public enum SourceEnum {
+    ATLAS("atlas"),
+    
+    LEGACY("legacy");
+
+    private String value;
+
+    SourceEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SourceEnum fromValue(String value) {
+      for (SourceEnum b : SourceEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SourceEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SourceEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SourceEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SourceEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SOURCE = "source";
+  @SerializedName(SERIALIZED_NAME_SOURCE)
+  private SourceEnum source;
+
+  /**
+   * Gets or Sets status
+   */
+  @JsonAdapter(StatusEnum.Adapter.class)
+  public enum StatusEnum {
+    ACTIVE("active"),
+    
+    EXPIRED("expired");
+
+    private String value;
+
+    StatusEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static StatusEnum fromValue(String value) {
+      for (StatusEnum b : StatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<StatusEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final StatusEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public StatusEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return StatusEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  private StatusEnum status;
+
+  /**
+   * Gets or Sets deviceType
+   */
+  @JsonAdapter(DeviceTypeEnum.Adapter.class)
+  public enum DeviceTypeEnum {
+    DESKTOP("desktop"),
+    
+    MOBILE("mobile"),
+    
+    TABLET("tablet"),
+    
+    APP("app"),
+    
+    UNKNOWN("unknown");
+
+    private String value;
+
+    DeviceTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static DeviceTypeEnum fromValue(String value) {
+      for (DeviceTypeEnum b : DeviceTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<DeviceTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final DeviceTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public DeviceTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return DeviceTypeEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_DEVICE_TYPE = "deviceType";
+  @SerializedName(SERIALIZED_NAME_DEVICE_TYPE)
+  private DeviceTypeEnum deviceType;
+
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  private String id;
+
+  public static final String SERIALIZED_NAME_DEVICE = "device";
+  @SerializedName(SERIALIZED_NAME_DEVICE)
+  private String device;
+
+  public static final String SERIALIZED_NAME_IP_ADDRESS = "ipAddress";
+  @SerializedName(SERIALIZED_NAME_IP_ADDRESS)
+  private String ipAddress;
+
+  public static final String SERIALIZED_NAME_LOCATION = "location";
+  @SerializedName(SERIALIZED_NAME_LOCATION)
+  private String location;
+
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
   private String createdAt;
 
-  public static final String SERIALIZED_NAME_LAST_USED_AT = "lastUsedAt";
-  @SerializedName(SERIALIZED_NAME_LAST_USED_AT)
-  private String lastUsedAt;
+  public static final String SERIALIZED_NAME_LAST_ACTIVE_AT = "lastActiveAt";
+  @SerializedName(SERIALIZED_NAME_LAST_ACTIVE_AT)
+  private String lastActiveAt;
 
   public static final String SERIALIZED_NAME_EXPIRES_AT = "expiresAt";
   @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
   private String expiresAt;
 
+  public static final String SERIALIZED_NAME_IS_CURRENT = "isCurrent";
+  @SerializedName(SERIALIZED_NAME_IS_CURRENT)
+  private Boolean isCurrent;
+
+  public static final String SERIALIZED_NAME_SIGNED_IN_WITH = "signedInWith";
+  @SerializedName(SERIALIZED_NAME_SIGNED_IN_WITH)
+  private String signedInWith;
+
+  public static final String SERIALIZED_NAME_TWO_STEP = "twoStep";
+  @SerializedName(SERIALIZED_NAME_TWO_STEP)
+  private Boolean twoStep;
+
   public ListAuthSessionsItem() { 
   }
-
-  public ListAuthSessionsItem isCurrent(Boolean isCurrent) {
-    
-    this.isCurrent = isCurrent;
-    return this;
-  }
-
-   /**
-   * Get isCurrent
-   * @return isCurrent
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getIsCurrent() {
-    return isCurrent;
-  }
-
-
-  public void setIsCurrent(Boolean isCurrent) {
-    this.isCurrent = isCurrent;
-  }
-
-
-  public ListAuthSessionsItem id(String id) {
-    
-    this.id = id;
-    return this;
-  }
-
-   /**
-   * Get id
-   * @return id
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getId() {
-    return id;
-  }
-
-
-  public void setId(String id) {
-    this.id = id;
-  }
-
 
   public ListAuthSessionsItem userAgent(String userAgent) {
     
@@ -131,29 +264,6 @@ public class ListAuthSessionsItem {
 
   public void setUserAgent(String userAgent) {
     this.userAgent = userAgent;
-  }
-
-
-  public ListAuthSessionsItem ipAddress(String ipAddress) {
-    
-    this.ipAddress = ipAddress;
-    return this;
-  }
-
-   /**
-   * Get ipAddress
-   * @return ipAddress
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getIpAddress() {
-    return ipAddress;
-  }
-
-
-  public void setIpAddress(String ipAddress) {
-    this.ipAddress = ipAddress;
   }
 
 
@@ -180,6 +290,190 @@ public class ListAuthSessionsItem {
   }
 
 
+  public ListAuthSessionsItem lastUsedAt(String lastUsedAt) {
+    
+    this.lastUsedAt = lastUsedAt;
+    return this;
+  }
+
+   /**
+   * &#x3D; lastActiveAt (the v1 name since before Atlas).
+   * @return lastUsedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "= lastActiveAt (the v1 name since before Atlas).")
+
+  public String getLastUsedAt() {
+    return lastUsedAt;
+  }
+
+
+  public void setLastUsedAt(String lastUsedAt) {
+    this.lastUsedAt = lastUsedAt;
+  }
+
+
+  public ListAuthSessionsItem source(SourceEnum source) {
+    
+    this.source = source;
+    return this;
+  }
+
+   /**
+   * &#39;atlas&#39;, or &#39;legacy&#39; for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+   * @return source
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).")
+
+  public SourceEnum getSource() {
+    return source;
+  }
+
+
+  public void setSource(SourceEnum source) {
+    this.source = source;
+  }
+
+
+  public ListAuthSessionsItem status(StatusEnum status) {
+    
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public StatusEnum getStatus() {
+    return status;
+  }
+
+
+  public void setStatus(StatusEnum status) {
+    this.status = status;
+  }
+
+
+  public ListAuthSessionsItem deviceType(DeviceTypeEnum deviceType) {
+    
+    this.deviceType = deviceType;
+    return this;
+  }
+
+   /**
+   * Get deviceType
+   * @return deviceType
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public DeviceTypeEnum getDeviceType() {
+    return deviceType;
+  }
+
+
+  public void setDeviceType(DeviceTypeEnum deviceType) {
+    this.deviceType = deviceType;
+  }
+
+
+  public ListAuthSessionsItem id(String id) {
+    
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Get id
+   * @return id
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getId() {
+    return id;
+  }
+
+
+  public void setId(String id) {
+    this.id = id;
+  }
+
+
+  public ListAuthSessionsItem device(String device) {
+    
+    this.device = device;
+    return this;
+  }
+
+   /**
+   * \&quot;Chrome on macOS\&quot;.
+   * @return device
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "\"Chrome on macOS\".")
+
+  public String getDevice() {
+    return device;
+  }
+
+
+  public void setDevice(String device) {
+    this.device = device;
+  }
+
+
+  public ListAuthSessionsItem ipAddress(String ipAddress) {
+    
+    this.ipAddress = ipAddress;
+    return this;
+  }
+
+   /**
+   * Get ipAddress
+   * @return ipAddress
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getIpAddress() {
+    return ipAddress;
+  }
+
+
+  public void setIpAddress(String ipAddress) {
+    this.ipAddress = ipAddress;
+  }
+
+
+  public ListAuthSessionsItem location(String location) {
+    
+    this.location = location;
+    return this;
+  }
+
+   /**
+   * \&quot;New Brunswick, US\&quot;.
+   * @return location
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "\"New Brunswick, US\".")
+
+  public String getLocation() {
+    return location;
+  }
+
+
+  public void setLocation(String location) {
+    this.location = location;
+  }
+
+
   public ListAuthSessionsItem createdAt(String createdAt) {
     
     this.createdAt = createdAt;
@@ -203,26 +497,26 @@ public class ListAuthSessionsItem {
   }
 
 
-  public ListAuthSessionsItem lastUsedAt(String lastUsedAt) {
+  public ListAuthSessionsItem lastActiveAt(String lastActiveAt) {
     
-    this.lastUsedAt = lastUsedAt;
+    this.lastActiveAt = lastActiveAt;
     return this;
   }
 
    /**
-   * Get lastUsedAt
-   * @return lastUsedAt
+   * Get lastActiveAt
+   * @return lastActiveAt
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public String getLastUsedAt() {
-    return lastUsedAt;
+  public String getLastActiveAt() {
+    return lastActiveAt;
   }
 
 
-  public void setLastUsedAt(String lastUsedAt) {
-    this.lastUsedAt = lastUsedAt;
+  public void setLastActiveAt(String lastActiveAt) {
+    this.lastActiveAt = lastActiveAt;
   }
 
 
@@ -249,6 +543,75 @@ public class ListAuthSessionsItem {
   }
 
 
+  public ListAuthSessionsItem isCurrent(Boolean isCurrent) {
+    
+    this.isCurrent = isCurrent;
+    return this;
+  }
+
+   /**
+   * The session making the call (cookie or bearer: Atlas marks exactly one).
+   * @return isCurrent
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "The session making the call (cookie or bearer: Atlas marks exactly one).")
+
+  public Boolean getIsCurrent() {
+    return isCurrent;
+  }
+
+
+  public void setIsCurrent(Boolean isCurrent) {
+    this.isCurrent = isCurrent;
+  }
+
+
+  public ListAuthSessionsItem signedInWith(String signedInWith) {
+    
+    this.signedInWith = signedInWith;
+    return this;
+  }
+
+   /**
+   * How it signed in: \&quot;Google\&quot;, \&quot;Password\&quot;, \&quot;Passkey\&quot;…; null for a session from before Atlas recorded it.
+   * @return signedInWith
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it.")
+
+  public String getSignedInWith() {
+    return signedInWith;
+  }
+
+
+  public void setSignedInWith(String signedInWith) {
+    this.signedInWith = signedInWith;
+  }
+
+
+  public ListAuthSessionsItem twoStep(Boolean twoStep) {
+    
+    this.twoStep = twoStep;
+    return this;
+  }
+
+   /**
+   * A second step was proven at sign-in (or by a later step-up).
+   * @return twoStep
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "A second step was proven at sign-in (or by a later step-up).")
+
+  public Boolean getTwoStep() {
+    return twoStep;
+  }
+
+
+  public void setTwoStep(Boolean twoStep) {
+    this.twoStep = twoStep;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -258,14 +621,22 @@ public class ListAuthSessionsItem {
       return false;
     }
     ListAuthSessionsItem listAuthSessionsItem = (ListAuthSessionsItem) o;
-    return Objects.equals(this.isCurrent, listAuthSessionsItem.isCurrent) &&
-        Objects.equals(this.id, listAuthSessionsItem.id) &&
-        Objects.equals(this.userAgent, listAuthSessionsItem.userAgent) &&
-        Objects.equals(this.ipAddress, listAuthSessionsItem.ipAddress) &&
+    return Objects.equals(this.userAgent, listAuthSessionsItem.userAgent) &&
         Objects.equals(this.ipCountry, listAuthSessionsItem.ipCountry) &&
-        Objects.equals(this.createdAt, listAuthSessionsItem.createdAt) &&
         Objects.equals(this.lastUsedAt, listAuthSessionsItem.lastUsedAt) &&
-        Objects.equals(this.expiresAt, listAuthSessionsItem.expiresAt);
+        Objects.equals(this.source, listAuthSessionsItem.source) &&
+        Objects.equals(this.status, listAuthSessionsItem.status) &&
+        Objects.equals(this.deviceType, listAuthSessionsItem.deviceType) &&
+        Objects.equals(this.id, listAuthSessionsItem.id) &&
+        Objects.equals(this.device, listAuthSessionsItem.device) &&
+        Objects.equals(this.ipAddress, listAuthSessionsItem.ipAddress) &&
+        Objects.equals(this.location, listAuthSessionsItem.location) &&
+        Objects.equals(this.createdAt, listAuthSessionsItem.createdAt) &&
+        Objects.equals(this.lastActiveAt, listAuthSessionsItem.lastActiveAt) &&
+        Objects.equals(this.expiresAt, listAuthSessionsItem.expiresAt) &&
+        Objects.equals(this.isCurrent, listAuthSessionsItem.isCurrent) &&
+        Objects.equals(this.signedInWith, listAuthSessionsItem.signedInWith) &&
+        Objects.equals(this.twoStep, listAuthSessionsItem.twoStep);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -274,7 +645,7 @@ public class ListAuthSessionsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(isCurrent, id, userAgent, ipAddress, ipCountry, createdAt, lastUsedAt, expiresAt);
+    return Objects.hash(userAgent, ipCountry, lastUsedAt, source, status, deviceType, id, device, ipAddress, location, createdAt, lastActiveAt, expiresAt, isCurrent, signedInWith, twoStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -288,14 +659,22 @@ public class ListAuthSessionsItem {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListAuthSessionsItem {\n");
-    sb.append("    isCurrent: ").append(toIndentedString(isCurrent)).append("\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    userAgent: ").append(toIndentedString(userAgent)).append("\n");
-    sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     sb.append("    ipCountry: ").append(toIndentedString(ipCountry)).append("\n");
-    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    lastUsedAt: ").append(toIndentedString(lastUsedAt)).append("\n");
+    sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    deviceType: ").append(toIndentedString(deviceType)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    device: ").append(toIndentedString(device)).append("\n");
+    sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
+    sb.append("    location: ").append(toIndentedString(location)).append("\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    lastActiveAt: ").append(toIndentedString(lastActiveAt)).append("\n");
     sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
+    sb.append("    isCurrent: ").append(toIndentedString(isCurrent)).append("\n");
+    sb.append("    signedInWith: ").append(toIndentedString(signedInWith)).append("\n");
+    sb.append("    twoStep: ").append(toIndentedString(twoStep)).append("\n");
     sb.append("}");
     return sb.toString();
   }

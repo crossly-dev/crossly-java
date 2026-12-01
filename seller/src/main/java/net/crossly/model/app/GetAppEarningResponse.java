@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,11 +27,13 @@ import java.util.ArrayList;
 import java.util.List;
 import net.crossly.model.app.GetAppEarningResponseLedger;
 import net.crossly.model.app.GetAppEarningResponseSummary;
+import net.crossly.model.common.IdName;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetAppEarningResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAppEarningResponse {
   public static final String SERIALIZED_NAME_SUMMARY = "summary";
   @SerializedName(SERIALIZED_NAME_SUMMARY)
@@ -40,6 +42,14 @@ public class GetAppEarningResponse {
   public static final String SERIALIZED_NAME_LEDGER = "ledger";
   @SerializedName(SERIALIZED_NAME_LEDGER)
   private List<GetAppEarningResponseLedger> ledger = new ArrayList<GetAppEarningResponseLedger>();
+
+  public static final String SERIALIZED_NAME_STORE = "store";
+  @SerializedName(SERIALIZED_NAME_STORE)
+  private IdName store;
+
+  public static final String SERIALIZED_NAME_HELD = "held";
+  @SerializedName(SERIALIZED_NAME_HELD)
+  private Boolean held;
 
   public GetAppEarningResponse() { 
   }
@@ -95,6 +105,52 @@ public class GetAppEarningResponse {
   }
 
 
+  public GetAppEarningResponse store(IdName store) {
+    
+    this.store = store;
+    return this;
+  }
+
+   /**
+   * Get store
+   * @return store
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public IdName getStore() {
+    return store;
+  }
+
+
+  public void setStore(IdName store) {
+    this.store = store;
+  }
+
+
+  public GetAppEarningResponse held(Boolean held) {
+    
+    this.held = held;
+    return this;
+  }
+
+   /**
+   * True while the app has no store: earnings keep accruing and wait here, never lost.
+   * @return held
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "True while the app has no store: earnings keep accruing and wait here, never lost.")
+
+  public Boolean getHeld() {
+    return held;
+  }
+
+
+  public void setHeld(Boolean held) {
+    this.held = held;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -105,12 +161,25 @@ public class GetAppEarningResponse {
     }
     GetAppEarningResponse getAppEarningResponse = (GetAppEarningResponse) o;
     return Objects.equals(this.summary, getAppEarningResponse.summary) &&
-        Objects.equals(this.ledger, getAppEarningResponse.ledger);
+        Objects.equals(this.ledger, getAppEarningResponse.ledger) &&
+        Objects.equals(this.store, getAppEarningResponse.store) &&
+        Objects.equals(this.held, getAppEarningResponse.held);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(summary, ledger);
+    return Objects.hash(summary, ledger, store, held);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -119,6 +188,8 @@ public class GetAppEarningResponse {
     sb.append("class GetAppEarningResponse {\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    ledger: ").append(toIndentedString(ledger)).append("\n");
+    sb.append("    store: ").append(toIndentedString(store)).append("\n");
+    sb.append("    held: ").append(toIndentedString(held)).append("\n");
     sb.append("}");
     return sb.toString();
   }

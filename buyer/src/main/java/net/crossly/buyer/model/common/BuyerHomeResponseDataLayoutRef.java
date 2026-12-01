@@ -27,20 +27,20 @@ import java.io.IOException;
 /**
  * BuyerHomeResponseDataLayoutRef
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class BuyerHomeResponseDataLayoutRef {
   /**
    * Gets or Sets kind
    */
   @JsonAdapter(KindEnum.Adapter.class)
   public enum KindEnum {
-    INVENTORY("inventory"),
-    
     VAULT("vault"),
     
-    PORTAL("portal"),
-    
     TOKEN("token"),
+    
+    INVENTORY("inventory"),
+    
+    PORTAL("portal"),
     
     PURCHASE("purchase"),
     

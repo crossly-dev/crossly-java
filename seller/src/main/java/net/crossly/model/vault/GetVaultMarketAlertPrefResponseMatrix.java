@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,131 +23,85 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import net.crossly.model.vault.GetVaultMarketAlertPrefResponseMatrixAccount;
+import net.crossly.model.vault.GetVaultMarketAlertPrefResponseMatrixFill;
 
 /**
  * GetVaultMarketAlertPrefResponseMatrix
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetVaultMarketAlertPrefResponseMatrix {
+  public static final String SERIALIZED_NAME_FILL = "fill";
+  @SerializedName(SERIALIZED_NAME_FILL)
+  private GetVaultMarketAlertPrefResponseMatrixFill fill;
+
   public static final String SERIALIZED_NAME_ACCOUNT = "account";
   @SerializedName(SERIALIZED_NAME_ACCOUNT)
-  private GetVaultMarketAlertPrefResponseMatrixAccount account;
+  private GetVaultMarketAlertPrefResponseMatrixFill account;
 
   public static final String SERIALIZED_NAME_PRICE = "price";
   @SerializedName(SERIALIZED_NAME_PRICE)
-  private GetVaultMarketAlertPrefResponseMatrixAccount price;
-
-  public static final String SERIALIZED_NAME_FILL = "fill";
-  @SerializedName(SERIALIZED_NAME_FILL)
-  private GetVaultMarketAlertPrefResponseMatrixAccount fill;
-
-  public static final String SERIALIZED_NAME_AUCTION = "auction";
-  @SerializedName(SERIALIZED_NAME_AUCTION)
-  private GetVaultMarketAlertPrefResponseMatrixAccount auction;
-
-  public static final String SERIALIZED_NAME_PREDICTION = "prediction";
-  @SerializedName(SERIALIZED_NAME_PREDICTION)
-  private GetVaultMarketAlertPrefResponseMatrixAccount prediction;
-
-  public static final String SERIALIZED_NAME_OPTION_EXPIRY = "option_expiry";
-  @SerializedName(SERIALIZED_NAME_OPTION_EXPIRY)
-  private GetVaultMarketAlertPrefResponseMatrixAccount optionExpiry;
-
-  public static final String SERIALIZED_NAME_MARGIN_CALL = "margin_call";
-  @SerializedName(SERIALIZED_NAME_MARGIN_CALL)
-  private GetVaultMarketAlertPrefResponseMatrixAccount marginCall;
-
-  public static final String SERIALIZED_NAME_ADL = "adl";
-  @SerializedName(SERIALIZED_NAME_ADL)
-  private GetVaultMarketAlertPrefResponseMatrixAccount adl;
-
-  public static final String SERIALIZED_NAME_P2P_LOAN = "p2p_loan";
-  @SerializedName(SERIALIZED_NAME_P2P_LOAN)
-  private GetVaultMarketAlertPrefResponseMatrixAccount p2pLoan;
-
-  public static final String SERIALIZED_NAME_MARKET_OPEN = "market_open";
-  @SerializedName(SERIALIZED_NAME_MARKET_OPEN)
-  private GetVaultMarketAlertPrefResponseMatrixAccount marketOpen;
-
-  public static final String SERIALIZED_NAME_RECEIPT_TOKEN = "receipt_token";
-  @SerializedName(SERIALIZED_NAME_RECEIPT_TOKEN)
-  private GetVaultMarketAlertPrefResponseMatrixAccount receiptToken;
-
-  public static final String SERIALIZED_NAME_SET_GOAL = "set_goal";
-  @SerializedName(SERIALIZED_NAME_SET_GOAL)
-  private GetVaultMarketAlertPrefResponseMatrixAccount setGoal;
+  private GetVaultMarketAlertPrefResponseMatrixFill price;
 
   public static final String SERIALIZED_NAME_FOLLOW = "follow";
   @SerializedName(SERIALIZED_NAME_FOLLOW)
-  private GetVaultMarketAlertPrefResponseMatrixAccount follow;
+  private GetVaultMarketAlertPrefResponseMatrixFill follow;
+
+  public static final String SERIALIZED_NAME_AUCTION = "auction";
+  @SerializedName(SERIALIZED_NAME_AUCTION)
+  private GetVaultMarketAlertPrefResponseMatrixFill auction;
+
+  public static final String SERIALIZED_NAME_PREDICTION = "prediction";
+  @SerializedName(SERIALIZED_NAME_PREDICTION)
+  private GetVaultMarketAlertPrefResponseMatrixFill prediction;
+
+  public static final String SERIALIZED_NAME_OPTION_EXPIRY = "option_expiry";
+  @SerializedName(SERIALIZED_NAME_OPTION_EXPIRY)
+  private GetVaultMarketAlertPrefResponseMatrixFill optionExpiry;
+
+  public static final String SERIALIZED_NAME_MARGIN_CALL = "margin_call";
+  @SerializedName(SERIALIZED_NAME_MARGIN_CALL)
+  private GetVaultMarketAlertPrefResponseMatrixFill marginCall;
+
+  public static final String SERIALIZED_NAME_ADL = "adl";
+  @SerializedName(SERIALIZED_NAME_ADL)
+  private GetVaultMarketAlertPrefResponseMatrixFill adl;
+
+  public static final String SERIALIZED_NAME_P2P_LOAN = "p2p_loan";
+  @SerializedName(SERIALIZED_NAME_P2P_LOAN)
+  private GetVaultMarketAlertPrefResponseMatrixFill p2pLoan;
+
+  public static final String SERIALIZED_NAME_MARKET_OPEN = "market_open";
+  @SerializedName(SERIALIZED_NAME_MARKET_OPEN)
+  private GetVaultMarketAlertPrefResponseMatrixFill marketOpen;
+
+  public static final String SERIALIZED_NAME_RECEIPT_TOKEN = "receipt_token";
+  @SerializedName(SERIALIZED_NAME_RECEIPT_TOKEN)
+  private GetVaultMarketAlertPrefResponseMatrixFill receiptToken;
+
+  public static final String SERIALIZED_NAME_SET_GOAL = "set_goal";
+  @SerializedName(SERIALIZED_NAME_SET_GOAL)
+  private GetVaultMarketAlertPrefResponseMatrixFill setGoal;
 
   public static final String SERIALIZED_NAME_SHARE_OFFERING = "share_offering";
   @SerializedName(SERIALIZED_NAME_SHARE_OFFERING)
-  private GetVaultMarketAlertPrefResponseMatrixAccount shareOffering;
+  private GetVaultMarketAlertPrefResponseMatrixFill shareOffering;
 
   public static final String SERIALIZED_NAME_SHARE_VOTE = "share_vote";
   @SerializedName(SERIALIZED_NAME_SHARE_VOTE)
-  private GetVaultMarketAlertPrefResponseMatrixAccount shareVote;
+  private GetVaultMarketAlertPrefResponseMatrixFill shareVote;
 
   public static final String SERIALIZED_NAME_OPTION_SETTLEMENT = "option_settlement";
   @SerializedName(SERIALIZED_NAME_OPTION_SETTLEMENT)
-  private GetVaultMarketAlertPrefResponseMatrixAccount optionSettlement;
+  private GetVaultMarketAlertPrefResponseMatrixFill optionSettlement;
 
   public static final String SERIALIZED_NAME_PREDICTION_ODDS = "prediction_odds";
   @SerializedName(SERIALIZED_NAME_PREDICTION_ODDS)
-  private GetVaultMarketAlertPrefResponseMatrixAccount predictionOdds;
+  private GetVaultMarketAlertPrefResponseMatrixFill predictionOdds;
 
   public GetVaultMarketAlertPrefResponseMatrix() { 
   }
 
-  public GetVaultMarketAlertPrefResponseMatrix account(GetVaultMarketAlertPrefResponseMatrixAccount account) {
-    
-    this.account = account;
-    return this;
-  }
-
-   /**
-   * Get account
-   * @return account
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getAccount() {
-    return account;
-  }
-
-
-  public void setAccount(GetVaultMarketAlertPrefResponseMatrixAccount account) {
-    this.account = account;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix price(GetVaultMarketAlertPrefResponseMatrixAccount price) {
-    
-    this.price = price;
-    return this;
-  }
-
-   /**
-   * Get price
-   * @return price
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getPrice() {
-    return price;
-  }
-
-
-  public void setPrice(GetVaultMarketAlertPrefResponseMatrixAccount price) {
-    this.price = price;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix fill(GetVaultMarketAlertPrefResponseMatrixAccount fill) {
+  public GetVaultMarketAlertPrefResponseMatrix fill(GetVaultMarketAlertPrefResponseMatrixFill fill) {
     
     this.fill = fill;
     return this;
@@ -160,224 +114,63 @@ public class GetVaultMarketAlertPrefResponseMatrix {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getFill() {
+  public GetVaultMarketAlertPrefResponseMatrixFill getFill() {
     return fill;
   }
 
 
-  public void setFill(GetVaultMarketAlertPrefResponseMatrixAccount fill) {
+  public void setFill(GetVaultMarketAlertPrefResponseMatrixFill fill) {
     this.fill = fill;
   }
 
 
-  public GetVaultMarketAlertPrefResponseMatrix auction(GetVaultMarketAlertPrefResponseMatrixAccount auction) {
+  public GetVaultMarketAlertPrefResponseMatrix account(GetVaultMarketAlertPrefResponseMatrixFill account) {
     
-    this.auction = auction;
+    this.account = account;
     return this;
   }
 
    /**
-   * Get auction
-   * @return auction
+   * Get account
+   * @return account
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getAuction() {
-    return auction;
+  public GetVaultMarketAlertPrefResponseMatrixFill getAccount() {
+    return account;
   }
 
 
-  public void setAuction(GetVaultMarketAlertPrefResponseMatrixAccount auction) {
-    this.auction = auction;
+  public void setAccount(GetVaultMarketAlertPrefResponseMatrixFill account) {
+    this.account = account;
   }
 
 
-  public GetVaultMarketAlertPrefResponseMatrix prediction(GetVaultMarketAlertPrefResponseMatrixAccount prediction) {
+  public GetVaultMarketAlertPrefResponseMatrix price(GetVaultMarketAlertPrefResponseMatrixFill price) {
     
-    this.prediction = prediction;
+    this.price = price;
     return this;
   }
 
    /**
-   * Get prediction
-   * @return prediction
+   * Get price
+   * @return price
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getPrediction() {
-    return prediction;
+  public GetVaultMarketAlertPrefResponseMatrixFill getPrice() {
+    return price;
   }
 
 
-  public void setPrediction(GetVaultMarketAlertPrefResponseMatrixAccount prediction) {
-    this.prediction = prediction;
+  public void setPrice(GetVaultMarketAlertPrefResponseMatrixFill price) {
+    this.price = price;
   }
 
 
-  public GetVaultMarketAlertPrefResponseMatrix optionExpiry(GetVaultMarketAlertPrefResponseMatrixAccount optionExpiry) {
-    
-    this.optionExpiry = optionExpiry;
-    return this;
-  }
-
-   /**
-   * Get optionExpiry
-   * @return optionExpiry
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getOptionExpiry() {
-    return optionExpiry;
-  }
-
-
-  public void setOptionExpiry(GetVaultMarketAlertPrefResponseMatrixAccount optionExpiry) {
-    this.optionExpiry = optionExpiry;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix marginCall(GetVaultMarketAlertPrefResponseMatrixAccount marginCall) {
-    
-    this.marginCall = marginCall;
-    return this;
-  }
-
-   /**
-   * Get marginCall
-   * @return marginCall
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getMarginCall() {
-    return marginCall;
-  }
-
-
-  public void setMarginCall(GetVaultMarketAlertPrefResponseMatrixAccount marginCall) {
-    this.marginCall = marginCall;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix adl(GetVaultMarketAlertPrefResponseMatrixAccount adl) {
-    
-    this.adl = adl;
-    return this;
-  }
-
-   /**
-   * Get adl
-   * @return adl
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getAdl() {
-    return adl;
-  }
-
-
-  public void setAdl(GetVaultMarketAlertPrefResponseMatrixAccount adl) {
-    this.adl = adl;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix p2pLoan(GetVaultMarketAlertPrefResponseMatrixAccount p2pLoan) {
-    
-    this.p2pLoan = p2pLoan;
-    return this;
-  }
-
-   /**
-   * Get p2pLoan
-   * @return p2pLoan
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getP2pLoan() {
-    return p2pLoan;
-  }
-
-
-  public void setP2pLoan(GetVaultMarketAlertPrefResponseMatrixAccount p2pLoan) {
-    this.p2pLoan = p2pLoan;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix marketOpen(GetVaultMarketAlertPrefResponseMatrixAccount marketOpen) {
-    
-    this.marketOpen = marketOpen;
-    return this;
-  }
-
-   /**
-   * Get marketOpen
-   * @return marketOpen
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getMarketOpen() {
-    return marketOpen;
-  }
-
-
-  public void setMarketOpen(GetVaultMarketAlertPrefResponseMatrixAccount marketOpen) {
-    this.marketOpen = marketOpen;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix receiptToken(GetVaultMarketAlertPrefResponseMatrixAccount receiptToken) {
-    
-    this.receiptToken = receiptToken;
-    return this;
-  }
-
-   /**
-   * Get receiptToken
-   * @return receiptToken
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getReceiptToken() {
-    return receiptToken;
-  }
-
-
-  public void setReceiptToken(GetVaultMarketAlertPrefResponseMatrixAccount receiptToken) {
-    this.receiptToken = receiptToken;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix setGoal(GetVaultMarketAlertPrefResponseMatrixAccount setGoal) {
-    
-    this.setGoal = setGoal;
-    return this;
-  }
-
-   /**
-   * Get setGoal
-   * @return setGoal
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public GetVaultMarketAlertPrefResponseMatrixAccount getSetGoal() {
-    return setGoal;
-  }
-
-
-  public void setSetGoal(GetVaultMarketAlertPrefResponseMatrixAccount setGoal) {
-    this.setGoal = setGoal;
-  }
-
-
-  public GetVaultMarketAlertPrefResponseMatrix follow(GetVaultMarketAlertPrefResponseMatrixAccount follow) {
+  public GetVaultMarketAlertPrefResponseMatrix follow(GetVaultMarketAlertPrefResponseMatrixFill follow) {
     
     this.follow = follow;
     return this;
@@ -390,17 +183,224 @@ public class GetVaultMarketAlertPrefResponseMatrix {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getFollow() {
+  public GetVaultMarketAlertPrefResponseMatrixFill getFollow() {
     return follow;
   }
 
 
-  public void setFollow(GetVaultMarketAlertPrefResponseMatrixAccount follow) {
+  public void setFollow(GetVaultMarketAlertPrefResponseMatrixFill follow) {
     this.follow = follow;
   }
 
 
-  public GetVaultMarketAlertPrefResponseMatrix shareOffering(GetVaultMarketAlertPrefResponseMatrixAccount shareOffering) {
+  public GetVaultMarketAlertPrefResponseMatrix auction(GetVaultMarketAlertPrefResponseMatrixFill auction) {
+    
+    this.auction = auction;
+    return this;
+  }
+
+   /**
+   * Get auction
+   * @return auction
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getAuction() {
+    return auction;
+  }
+
+
+  public void setAuction(GetVaultMarketAlertPrefResponseMatrixFill auction) {
+    this.auction = auction;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix prediction(GetVaultMarketAlertPrefResponseMatrixFill prediction) {
+    
+    this.prediction = prediction;
+    return this;
+  }
+
+   /**
+   * Get prediction
+   * @return prediction
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getPrediction() {
+    return prediction;
+  }
+
+
+  public void setPrediction(GetVaultMarketAlertPrefResponseMatrixFill prediction) {
+    this.prediction = prediction;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix optionExpiry(GetVaultMarketAlertPrefResponseMatrixFill optionExpiry) {
+    
+    this.optionExpiry = optionExpiry;
+    return this;
+  }
+
+   /**
+   * Get optionExpiry
+   * @return optionExpiry
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getOptionExpiry() {
+    return optionExpiry;
+  }
+
+
+  public void setOptionExpiry(GetVaultMarketAlertPrefResponseMatrixFill optionExpiry) {
+    this.optionExpiry = optionExpiry;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix marginCall(GetVaultMarketAlertPrefResponseMatrixFill marginCall) {
+    
+    this.marginCall = marginCall;
+    return this;
+  }
+
+   /**
+   * Get marginCall
+   * @return marginCall
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getMarginCall() {
+    return marginCall;
+  }
+
+
+  public void setMarginCall(GetVaultMarketAlertPrefResponseMatrixFill marginCall) {
+    this.marginCall = marginCall;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix adl(GetVaultMarketAlertPrefResponseMatrixFill adl) {
+    
+    this.adl = adl;
+    return this;
+  }
+
+   /**
+   * Get adl
+   * @return adl
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getAdl() {
+    return adl;
+  }
+
+
+  public void setAdl(GetVaultMarketAlertPrefResponseMatrixFill adl) {
+    this.adl = adl;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix p2pLoan(GetVaultMarketAlertPrefResponseMatrixFill p2pLoan) {
+    
+    this.p2pLoan = p2pLoan;
+    return this;
+  }
+
+   /**
+   * Get p2pLoan
+   * @return p2pLoan
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getP2pLoan() {
+    return p2pLoan;
+  }
+
+
+  public void setP2pLoan(GetVaultMarketAlertPrefResponseMatrixFill p2pLoan) {
+    this.p2pLoan = p2pLoan;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix marketOpen(GetVaultMarketAlertPrefResponseMatrixFill marketOpen) {
+    
+    this.marketOpen = marketOpen;
+    return this;
+  }
+
+   /**
+   * Get marketOpen
+   * @return marketOpen
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getMarketOpen() {
+    return marketOpen;
+  }
+
+
+  public void setMarketOpen(GetVaultMarketAlertPrefResponseMatrixFill marketOpen) {
+    this.marketOpen = marketOpen;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix receiptToken(GetVaultMarketAlertPrefResponseMatrixFill receiptToken) {
+    
+    this.receiptToken = receiptToken;
+    return this;
+  }
+
+   /**
+   * Get receiptToken
+   * @return receiptToken
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getReceiptToken() {
+    return receiptToken;
+  }
+
+
+  public void setReceiptToken(GetVaultMarketAlertPrefResponseMatrixFill receiptToken) {
+    this.receiptToken = receiptToken;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix setGoal(GetVaultMarketAlertPrefResponseMatrixFill setGoal) {
+    
+    this.setGoal = setGoal;
+    return this;
+  }
+
+   /**
+   * Get setGoal
+   * @return setGoal
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetVaultMarketAlertPrefResponseMatrixFill getSetGoal() {
+    return setGoal;
+  }
+
+
+  public void setSetGoal(GetVaultMarketAlertPrefResponseMatrixFill setGoal) {
+    this.setGoal = setGoal;
+  }
+
+
+  public GetVaultMarketAlertPrefResponseMatrix shareOffering(GetVaultMarketAlertPrefResponseMatrixFill shareOffering) {
     
     this.shareOffering = shareOffering;
     return this;
@@ -413,17 +413,17 @@ public class GetVaultMarketAlertPrefResponseMatrix {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getShareOffering() {
+  public GetVaultMarketAlertPrefResponseMatrixFill getShareOffering() {
     return shareOffering;
   }
 
 
-  public void setShareOffering(GetVaultMarketAlertPrefResponseMatrixAccount shareOffering) {
+  public void setShareOffering(GetVaultMarketAlertPrefResponseMatrixFill shareOffering) {
     this.shareOffering = shareOffering;
   }
 
 
-  public GetVaultMarketAlertPrefResponseMatrix shareVote(GetVaultMarketAlertPrefResponseMatrixAccount shareVote) {
+  public GetVaultMarketAlertPrefResponseMatrix shareVote(GetVaultMarketAlertPrefResponseMatrixFill shareVote) {
     
     this.shareVote = shareVote;
     return this;
@@ -436,17 +436,17 @@ public class GetVaultMarketAlertPrefResponseMatrix {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getShareVote() {
+  public GetVaultMarketAlertPrefResponseMatrixFill getShareVote() {
     return shareVote;
   }
 
 
-  public void setShareVote(GetVaultMarketAlertPrefResponseMatrixAccount shareVote) {
+  public void setShareVote(GetVaultMarketAlertPrefResponseMatrixFill shareVote) {
     this.shareVote = shareVote;
   }
 
 
-  public GetVaultMarketAlertPrefResponseMatrix optionSettlement(GetVaultMarketAlertPrefResponseMatrixAccount optionSettlement) {
+  public GetVaultMarketAlertPrefResponseMatrix optionSettlement(GetVaultMarketAlertPrefResponseMatrixFill optionSettlement) {
     
     this.optionSettlement = optionSettlement;
     return this;
@@ -459,17 +459,17 @@ public class GetVaultMarketAlertPrefResponseMatrix {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getOptionSettlement() {
+  public GetVaultMarketAlertPrefResponseMatrixFill getOptionSettlement() {
     return optionSettlement;
   }
 
 
-  public void setOptionSettlement(GetVaultMarketAlertPrefResponseMatrixAccount optionSettlement) {
+  public void setOptionSettlement(GetVaultMarketAlertPrefResponseMatrixFill optionSettlement) {
     this.optionSettlement = optionSettlement;
   }
 
 
-  public GetVaultMarketAlertPrefResponseMatrix predictionOdds(GetVaultMarketAlertPrefResponseMatrixAccount predictionOdds) {
+  public GetVaultMarketAlertPrefResponseMatrix predictionOdds(GetVaultMarketAlertPrefResponseMatrixFill predictionOdds) {
     
     this.predictionOdds = predictionOdds;
     return this;
@@ -482,12 +482,12 @@ public class GetVaultMarketAlertPrefResponseMatrix {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public GetVaultMarketAlertPrefResponseMatrixAccount getPredictionOdds() {
+  public GetVaultMarketAlertPrefResponseMatrixFill getPredictionOdds() {
     return predictionOdds;
   }
 
 
-  public void setPredictionOdds(GetVaultMarketAlertPrefResponseMatrixAccount predictionOdds) {
+  public void setPredictionOdds(GetVaultMarketAlertPrefResponseMatrixFill predictionOdds) {
     this.predictionOdds = predictionOdds;
   }
 
@@ -501,9 +501,10 @@ public class GetVaultMarketAlertPrefResponseMatrix {
       return false;
     }
     GetVaultMarketAlertPrefResponseMatrix getVaultMarketAlertPrefResponseMatrix = (GetVaultMarketAlertPrefResponseMatrix) o;
-    return Objects.equals(this.account, getVaultMarketAlertPrefResponseMatrix.account) &&
+    return Objects.equals(this.fill, getVaultMarketAlertPrefResponseMatrix.fill) &&
+        Objects.equals(this.account, getVaultMarketAlertPrefResponseMatrix.account) &&
         Objects.equals(this.price, getVaultMarketAlertPrefResponseMatrix.price) &&
-        Objects.equals(this.fill, getVaultMarketAlertPrefResponseMatrix.fill) &&
+        Objects.equals(this.follow, getVaultMarketAlertPrefResponseMatrix.follow) &&
         Objects.equals(this.auction, getVaultMarketAlertPrefResponseMatrix.auction) &&
         Objects.equals(this.prediction, getVaultMarketAlertPrefResponseMatrix.prediction) &&
         Objects.equals(this.optionExpiry, getVaultMarketAlertPrefResponseMatrix.optionExpiry) &&
@@ -513,7 +514,6 @@ public class GetVaultMarketAlertPrefResponseMatrix {
         Objects.equals(this.marketOpen, getVaultMarketAlertPrefResponseMatrix.marketOpen) &&
         Objects.equals(this.receiptToken, getVaultMarketAlertPrefResponseMatrix.receiptToken) &&
         Objects.equals(this.setGoal, getVaultMarketAlertPrefResponseMatrix.setGoal) &&
-        Objects.equals(this.follow, getVaultMarketAlertPrefResponseMatrix.follow) &&
         Objects.equals(this.shareOffering, getVaultMarketAlertPrefResponseMatrix.shareOffering) &&
         Objects.equals(this.shareVote, getVaultMarketAlertPrefResponseMatrix.shareVote) &&
         Objects.equals(this.optionSettlement, getVaultMarketAlertPrefResponseMatrix.optionSettlement) &&
@@ -522,16 +522,17 @@ public class GetVaultMarketAlertPrefResponseMatrix {
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, price, fill, auction, prediction, optionExpiry, marginCall, adl, p2pLoan, marketOpen, receiptToken, setGoal, follow, shareOffering, shareVote, optionSettlement, predictionOdds);
+    return Objects.hash(fill, account, price, follow, auction, prediction, optionExpiry, marginCall, adl, p2pLoan, marketOpen, receiptToken, setGoal, shareOffering, shareVote, optionSettlement, predictionOdds);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetVaultMarketAlertPrefResponseMatrix {\n");
+    sb.append("    fill: ").append(toIndentedString(fill)).append("\n");
     sb.append("    account: ").append(toIndentedString(account)).append("\n");
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
-    sb.append("    fill: ").append(toIndentedString(fill)).append("\n");
+    sb.append("    follow: ").append(toIndentedString(follow)).append("\n");
     sb.append("    auction: ").append(toIndentedString(auction)).append("\n");
     sb.append("    prediction: ").append(toIndentedString(prediction)).append("\n");
     sb.append("    optionExpiry: ").append(toIndentedString(optionExpiry)).append("\n");
@@ -541,7 +542,6 @@ public class GetVaultMarketAlertPrefResponseMatrix {
     sb.append("    marketOpen: ").append(toIndentedString(marketOpen)).append("\n");
     sb.append("    receiptToken: ").append(toIndentedString(receiptToken)).append("\n");
     sb.append("    setGoal: ").append(toIndentedString(setGoal)).append("\n");
-    sb.append("    follow: ").append(toIndentedString(follow)).append("\n");
     sb.append("    shareOffering: ").append(toIndentedString(shareOffering)).append("\n");
     sb.append("    shareVote: ").append(toIndentedString(shareVote)).append("\n");
     sb.append("    optionSettlement: ").append(toIndentedString(optionSettlement)).append("\n");

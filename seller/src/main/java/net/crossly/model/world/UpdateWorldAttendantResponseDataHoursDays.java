@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,46 +23,46 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import net.crossly.model.common.OpenClose;
+import net.crossly.model.common.OpenClose2;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * UpdateWorldAttendantResponseDataHoursDays
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class UpdateWorldAttendantResponseDataHoursDays {
   public static final String SERIALIZED_NAME_0 = "0";
   @SerializedName(SERIALIZED_NAME_0)
-  private OpenClose _0;
+  private OpenClose2 _0;
 
   public static final String SERIALIZED_NAME_1 = "1";
   @SerializedName(SERIALIZED_NAME_1)
-  private OpenClose _1;
+  private OpenClose2 _1;
 
   public static final String SERIALIZED_NAME_2 = "2";
   @SerializedName(SERIALIZED_NAME_2)
-  private OpenClose _2;
+  private OpenClose2 _2;
 
   public static final String SERIALIZED_NAME_3 = "3";
   @SerializedName(SERIALIZED_NAME_3)
-  private OpenClose _3;
+  private OpenClose2 _3;
 
   public static final String SERIALIZED_NAME_4 = "4";
   @SerializedName(SERIALIZED_NAME_4)
-  private OpenClose _4;
+  private OpenClose2 _4;
 
   public static final String SERIALIZED_NAME_5 = "5";
   @SerializedName(SERIALIZED_NAME_5)
-  private OpenClose _5;
+  private OpenClose2 _5;
 
   public static final String SERIALIZED_NAME_6 = "6";
   @SerializedName(SERIALIZED_NAME_6)
-  private OpenClose _6;
+  private OpenClose2 _6;
 
   public UpdateWorldAttendantResponseDataHoursDays() { 
   }
 
-  public UpdateWorldAttendantResponseDataHoursDays _0(OpenClose _0) {
+  public UpdateWorldAttendantResponseDataHoursDays _0(OpenClose2 _0) {
     
     this._0 = _0;
     return this;
@@ -75,17 +75,17 @@ public class UpdateWorldAttendantResponseDataHoursDays {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OpenClose get0() {
+  public OpenClose2 get0() {
     return _0;
   }
 
 
-  public void set0(OpenClose _0) {
+  public void set0(OpenClose2 _0) {
     this._0 = _0;
   }
 
 
-  public UpdateWorldAttendantResponseDataHoursDays _1(OpenClose _1) {
+  public UpdateWorldAttendantResponseDataHoursDays _1(OpenClose2 _1) {
     
     this._1 = _1;
     return this;
@@ -98,17 +98,17 @@ public class UpdateWorldAttendantResponseDataHoursDays {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OpenClose get1() {
+  public OpenClose2 get1() {
     return _1;
   }
 
 
-  public void set1(OpenClose _1) {
+  public void set1(OpenClose2 _1) {
     this._1 = _1;
   }
 
 
-  public UpdateWorldAttendantResponseDataHoursDays _2(OpenClose _2) {
+  public UpdateWorldAttendantResponseDataHoursDays _2(OpenClose2 _2) {
     
     this._2 = _2;
     return this;
@@ -121,17 +121,17 @@ public class UpdateWorldAttendantResponseDataHoursDays {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OpenClose get2() {
+  public OpenClose2 get2() {
     return _2;
   }
 
 
-  public void set2(OpenClose _2) {
+  public void set2(OpenClose2 _2) {
     this._2 = _2;
   }
 
 
-  public UpdateWorldAttendantResponseDataHoursDays _3(OpenClose _3) {
+  public UpdateWorldAttendantResponseDataHoursDays _3(OpenClose2 _3) {
     
     this._3 = _3;
     return this;
@@ -144,17 +144,17 @@ public class UpdateWorldAttendantResponseDataHoursDays {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OpenClose get3() {
+  public OpenClose2 get3() {
     return _3;
   }
 
 
-  public void set3(OpenClose _3) {
+  public void set3(OpenClose2 _3) {
     this._3 = _3;
   }
 
 
-  public UpdateWorldAttendantResponseDataHoursDays _4(OpenClose _4) {
+  public UpdateWorldAttendantResponseDataHoursDays _4(OpenClose2 _4) {
     
     this._4 = _4;
     return this;
@@ -167,17 +167,17 @@ public class UpdateWorldAttendantResponseDataHoursDays {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OpenClose get4() {
+  public OpenClose2 get4() {
     return _4;
   }
 
 
-  public void set4(OpenClose _4) {
+  public void set4(OpenClose2 _4) {
     this._4 = _4;
   }
 
 
-  public UpdateWorldAttendantResponseDataHoursDays _5(OpenClose _5) {
+  public UpdateWorldAttendantResponseDataHoursDays _5(OpenClose2 _5) {
     
     this._5 = _5;
     return this;
@@ -190,17 +190,17 @@ public class UpdateWorldAttendantResponseDataHoursDays {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OpenClose get5() {
+  public OpenClose2 get5() {
     return _5;
   }
 
 
-  public void set5(OpenClose _5) {
+  public void set5(OpenClose2 _5) {
     this._5 = _5;
   }
 
 
-  public UpdateWorldAttendantResponseDataHoursDays _6(OpenClose _6) {
+  public UpdateWorldAttendantResponseDataHoursDays _6(OpenClose2 _6) {
     
     this._6 = _6;
     return this;
@@ -213,12 +213,12 @@ public class UpdateWorldAttendantResponseDataHoursDays {
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public OpenClose get6() {
+  public OpenClose2 get6() {
     return _6;
   }
 
 
-  public void set6(OpenClose _6) {
+  public void set6(OpenClose2 _6) {
     this._6 = _6;
   }
 

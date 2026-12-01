@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetVaultMarketPositionResponseAuctionsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetVaultMarketPositionResponseAuctionsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -38,18 +38,6 @@ public class GetVaultMarketPositionResponseAuctionsItem {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
-
-  public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
-  @SerializedName(SERIALIZED_NAME_ENDS_AT)
-  private OffsetDateTime endsAt;
-
-  public static final String SERIALIZED_NAME_REASON = "reason";
-  @SerializedName(SERIALIZED_NAME_REASON)
-  private String reason;
-
-  public static final String SERIALIZED_NAME_STARTED_AT = "startedAt";
-  @SerializedName(SERIALIZED_NAME_STARTED_AT)
-  private OffsetDateTime startedAt;
 
   /**
    * Gets or Sets kind
@@ -102,9 +90,25 @@ public class GetVaultMarketPositionResponseAuctionsItem {
   @SerializedName(SERIALIZED_NAME_KIND)
   private KindEnum kind;
 
+  public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
+  @SerializedName(SERIALIZED_NAME_ENDS_AT)
+  private OffsetDateTime endsAt;
+
+  public static final String SERIALIZED_NAME_REASON = "reason";
+  @SerializedName(SERIALIZED_NAME_REASON)
+  private String reason;
+
+  public static final String SERIALIZED_NAME_STARTED_AT = "startedAt";
+  @SerializedName(SERIALIZED_NAME_STARTED_AT)
+  private OffsetDateTime startedAt;
+
   public static final String SERIALIZED_NAME_PRICE_CENTS = "priceCents";
   @SerializedName(SERIALIZED_NAME_PRICE_CENTS)
   private Object priceCents = null;
+
+  public static final String SERIALIZED_NAME_CHECKED_AT = "checkedAt";
+  @SerializedName(SERIALIZED_NAME_CHECKED_AT)
+  private OffsetDateTime checkedAt;
 
   public static final String SERIALIZED_NAME_TRADE_ID = "tradeId";
   @SerializedName(SERIALIZED_NAME_TRADE_ID)
@@ -133,10 +137,6 @@ public class GetVaultMarketPositionResponseAuctionsItem {
   public static final String SERIALIZED_NAME_SETTLED_AT = "settledAt";
   @SerializedName(SERIALIZED_NAME_SETTLED_AT)
   private OffsetDateTime settledAt;
-
-  public static final String SERIALIZED_NAME_CHECKED_AT = "checkedAt";
-  @SerializedName(SERIALIZED_NAME_CHECKED_AT)
-  private OffsetDateTime checkedAt;
 
   public GetVaultMarketPositionResponseAuctionsItem() { 
   }
@@ -184,6 +184,29 @@ public class GetVaultMarketPositionResponseAuctionsItem {
 
   public void setStatus(String status) {
     this.status = status;
+  }
+
+
+  public GetVaultMarketPositionResponseAuctionsItem kind(KindEnum kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public KindEnum getKind() {
+    return kind;
+  }
+
+
+  public void setKind(KindEnum kind) {
+    this.kind = kind;
   }
 
 
@@ -256,29 +279,6 @@ public class GetVaultMarketPositionResponseAuctionsItem {
   }
 
 
-  public GetVaultMarketPositionResponseAuctionsItem kind(KindEnum kind) {
-    
-    this.kind = kind;
-    return this;
-  }
-
-   /**
-   * Get kind
-   * @return kind
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public KindEnum getKind() {
-    return kind;
-  }
-
-
-  public void setKind(KindEnum kind) {
-    this.kind = kind;
-  }
-
-
   public GetVaultMarketPositionResponseAuctionsItem priceCents(Object priceCents) {
     
     this.priceCents = priceCents;
@@ -299,6 +299,29 @@ public class GetVaultMarketPositionResponseAuctionsItem {
 
   public void setPriceCents(Object priceCents) {
     this.priceCents = priceCents;
+  }
+
+
+  public GetVaultMarketPositionResponseAuctionsItem checkedAt(OffsetDateTime checkedAt) {
+    
+    this.checkedAt = checkedAt;
+    return this;
+  }
+
+   /**
+   * Get checkedAt
+   * @return checkedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getCheckedAt() {
+    return checkedAt;
+  }
+
+
+  public void setCheckedAt(OffsetDateTime checkedAt) {
+    this.checkedAt = checkedAt;
   }
 
 
@@ -463,29 +486,6 @@ public class GetVaultMarketPositionResponseAuctionsItem {
   }
 
 
-  public GetVaultMarketPositionResponseAuctionsItem checkedAt(OffsetDateTime checkedAt) {
-    
-    this.checkedAt = checkedAt;
-    return this;
-  }
-
-   /**
-   * Get checkedAt
-   * @return checkedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getCheckedAt() {
-    return checkedAt;
-  }
-
-
-  public void setCheckedAt(OffsetDateTime checkedAt) {
-    this.checkedAt = checkedAt;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -497,19 +497,19 @@ public class GetVaultMarketPositionResponseAuctionsItem {
     GetVaultMarketPositionResponseAuctionsItem getVaultMarketPositionResponseAuctionsItem = (GetVaultMarketPositionResponseAuctionsItem) o;
     return Objects.equals(this.id, getVaultMarketPositionResponseAuctionsItem.id) &&
         Objects.equals(this.status, getVaultMarketPositionResponseAuctionsItem.status) &&
+        Objects.equals(this.kind, getVaultMarketPositionResponseAuctionsItem.kind) &&
         Objects.equals(this.endsAt, getVaultMarketPositionResponseAuctionsItem.endsAt) &&
         Objects.equals(this.reason, getVaultMarketPositionResponseAuctionsItem.reason) &&
         Objects.equals(this.startedAt, getVaultMarketPositionResponseAuctionsItem.startedAt) &&
-        Objects.equals(this.kind, getVaultMarketPositionResponseAuctionsItem.kind) &&
         Objects.equals(this.priceCents, getVaultMarketPositionResponseAuctionsItem.priceCents) &&
+        Objects.equals(this.checkedAt, getVaultMarketPositionResponseAuctionsItem.checkedAt) &&
         Objects.equals(this.tradeId, getVaultMarketPositionResponseAuctionsItem.tradeId) &&
         Objects.equals(this.bidId, getVaultMarketPositionResponseAuctionsItem.bidId) &&
         Objects.equals(this.askId, getVaultMarketPositionResponseAuctionsItem.askId) &&
         Objects.equals(this.vaultItemId, getVaultMarketPositionResponseAuctionsItem.vaultItemId) &&
         Objects.equals(this.positionId, getVaultMarketPositionResponseAuctionsItem.positionId) &&
         Objects.equals(this.markCents, getVaultMarketPositionResponseAuctionsItem.markCents) &&
-        Objects.equals(this.settledAt, getVaultMarketPositionResponseAuctionsItem.settledAt) &&
-        Objects.equals(this.checkedAt, getVaultMarketPositionResponseAuctionsItem.checkedAt);
+        Objects.equals(this.settledAt, getVaultMarketPositionResponseAuctionsItem.settledAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -518,7 +518,7 @@ public class GetVaultMarketPositionResponseAuctionsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, endsAt, reason, startedAt, kind, priceCents, tradeId, bidId, askId, vaultItemId, positionId, markCents, settledAt, checkedAt);
+    return Objects.hash(id, status, kind, endsAt, reason, startedAt, priceCents, checkedAt, tradeId, bidId, askId, vaultItemId, positionId, markCents, settledAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -534,11 +534,12 @@ public class GetVaultMarketPositionResponseAuctionsItem {
     sb.append("class GetVaultMarketPositionResponseAuctionsItem {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    startedAt: ").append(toIndentedString(startedAt)).append("\n");
-    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    priceCents: ").append(toIndentedString(priceCents)).append("\n");
+    sb.append("    checkedAt: ").append(toIndentedString(checkedAt)).append("\n");
     sb.append("    tradeId: ").append(toIndentedString(tradeId)).append("\n");
     sb.append("    bidId: ").append(toIndentedString(bidId)).append("\n");
     sb.append("    askId: ").append(toIndentedString(askId)).append("\n");
@@ -546,7 +547,6 @@ public class GetVaultMarketPositionResponseAuctionsItem {
     sb.append("    positionId: ").append(toIndentedString(positionId)).append("\n");
     sb.append("    markCents: ").append(toIndentedString(markCents)).append("\n");
     sb.append("    settledAt: ").append(toIndentedString(settledAt)).append("\n");
-    sb.append("    checkedAt: ").append(toIndentedString(checkedAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }

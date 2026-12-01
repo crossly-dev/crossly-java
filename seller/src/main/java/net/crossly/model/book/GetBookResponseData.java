@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,24 +26,27 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.common.FromTo2;
+import net.crossly.model.listing.CreateListingTagRenameRequest;
 import net.crossly.model.book.GetBookExpenseResponseDataRange;
 import net.crossly.model.book.GetBookResponseDataByMarketplace;
+import net.crossly.model.book.GetBookResponseDataByStore;
 import net.crossly.model.book.GetBookResponseDataCogsDetail;
 import net.crossly.model.book.GetBookResponseDataEstimatedTax;
 import net.crossly.model.book.GetBookResponseDataExpensesTotals;
 import net.crossly.model.book.GetBookResponseDataHealth;
 import net.crossly.model.book.GetBookResponseDataKpis;
+import net.crossly.model.book.GetBookResponseDataLiabilities;
 import net.crossly.model.book.GetBookResponseDataMileage;
 import net.crossly.model.book.GetBookResponseDataMonthly;
 import net.crossly.model.book.GetBookResponseDataPnl;
+import net.crossly.model.book.GetBookResponseDataPrograms;
 import net.crossly.model.book.GetBookResponseDataSalesTax;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetBookResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetBookResponseData {
   public static final String SERIALIZED_NAME_YEAR = "year";
   @SerializedName(SERIALIZED_NAME_YEAR)
@@ -136,13 +139,64 @@ public class GetBookResponseData {
   @SerializedName(SERIALIZED_NAME_PERIOD)
   private PeriodEnum period;
 
+  /**
+   * The method every number below is on (the tax profile&#39;s; BOOKS_METHOD_NOTES has its one-line note).
+   */
+  @JsonAdapter(MethodEnum.Adapter.class)
+  public enum MethodEnum {
+    CASH("cash"),
+    
+    ACCRUAL("accrual");
+
+    private String value;
+
+    MethodEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static MethodEnum fromValue(String value) {
+      for (MethodEnum b : MethodEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<MethodEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final MethodEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public MethodEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return MethodEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_METHOD = "method";
+  @SerializedName(SERIALIZED_NAME_METHOD)
+  private MethodEnum method;
+
   public static final String SERIALIZED_NAME_RANGE = "range";
   @SerializedName(SERIALIZED_NAME_RANGE)
   private GetBookExpenseResponseDataRange range;
 
   public static final String SERIALIZED_NAME_PREV_RANGE = "prevRange";
   @SerializedName(SERIALIZED_NAME_PREV_RANGE)
-  private FromTo2 prevRange;
+  private CreateListingTagRenameRequest prevRange;
 
   public static final String SERIALIZED_NAME_KPIS = "kpis";
   @SerializedName(SERIALIZED_NAME_KPIS)
@@ -152,6 +206,10 @@ public class GetBookResponseData {
   @SerializedName(SERIALIZED_NAME_PNL)
   private GetBookResponseDataPnl pnl;
 
+  public static final String SERIALIZED_NAME_PROGRAMS = "programs";
+  @SerializedName(SERIALIZED_NAME_PROGRAMS)
+  private GetBookResponseDataPrograms programs;
+
   public static final String SERIALIZED_NAME_MONTHLY = "monthly";
   @SerializedName(SERIALIZED_NAME_MONTHLY)
   private List<GetBookResponseDataMonthly> monthly = new ArrayList<GetBookResponseDataMonthly>();
@@ -159,6 +217,10 @@ public class GetBookResponseData {
   public static final String SERIALIZED_NAME_BY_MARKETPLACE = "byMarketplace";
   @SerializedName(SERIALIZED_NAME_BY_MARKETPLACE)
   private List<GetBookResponseDataByMarketplace> byMarketplace = new ArrayList<GetBookResponseDataByMarketplace>();
+
+  public static final String SERIALIZED_NAME_BY_STORE = "byStore";
+  @SerializedName(SERIALIZED_NAME_BY_STORE)
+  private List<GetBookResponseDataByStore> byStore = null;
 
   public static final String SERIALIZED_NAME_COGS_DETAIL = "cogsDetail";
   @SerializedName(SERIALIZED_NAME_COGS_DETAIL)
@@ -179,6 +241,10 @@ public class GetBookResponseData {
   public static final String SERIALIZED_NAME_SALES_TAX = "salesTax";
   @SerializedName(SERIALIZED_NAME_SALES_TAX)
   private GetBookResponseDataSalesTax salesTax;
+
+  public static final String SERIALIZED_NAME_LIABILITIES = "liabilities";
+  @SerializedName(SERIALIZED_NAME_LIABILITIES)
+  private GetBookResponseDataLiabilities liabilities;
 
   public static final String SERIALIZED_NAME_HEALTH = "health";
   @SerializedName(SERIALIZED_NAME_HEALTH)
@@ -256,6 +322,29 @@ public class GetBookResponseData {
   }
 
 
+  public GetBookResponseData method(MethodEnum method) {
+    
+    this.method = method;
+    return this;
+  }
+
+   /**
+   * The method every number below is on (the tax profile&#39;s; BOOKS_METHOD_NOTES has its one-line note).
+   * @return method
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note).")
+
+  public MethodEnum getMethod() {
+    return method;
+  }
+
+
+  public void setMethod(MethodEnum method) {
+    this.method = method;
+  }
+
+
   public GetBookResponseData range(GetBookExpenseResponseDataRange range) {
     
     this.range = range;
@@ -279,7 +368,7 @@ public class GetBookResponseData {
   }
 
 
-  public GetBookResponseData prevRange(FromTo2 prevRange) {
+  public GetBookResponseData prevRange(CreateListingTagRenameRequest prevRange) {
     
     this.prevRange = prevRange;
     return this;
@@ -292,12 +381,12 @@ public class GetBookResponseData {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public FromTo2 getPrevRange() {
+  public CreateListingTagRenameRequest getPrevRange() {
     return prevRange;
   }
 
 
-  public void setPrevRange(FromTo2 prevRange) {
+  public void setPrevRange(CreateListingTagRenameRequest prevRange) {
     this.prevRange = prevRange;
   }
 
@@ -345,6 +434,29 @@ public class GetBookResponseData {
 
   public void setPnl(GetBookResponseDataPnl pnl) {
     this.pnl = pnl;
+  }
+
+
+  public GetBookResponseData programs(GetBookResponseDataPrograms programs) {
+    
+    this.programs = programs;
+    return this;
+  }
+
+   /**
+   * Get programs
+   * @return programs
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetBookResponseDataPrograms getPrograms() {
+    return programs;
+  }
+
+
+  public void setPrograms(GetBookResponseDataPrograms programs) {
+    this.programs = programs;
   }
 
 
@@ -401,6 +513,37 @@ public class GetBookResponseData {
 
   public void setByMarketplace(List<GetBookResponseDataByMarketplace> byMarketplace) {
     this.byMarketplace = byMarketplace;
+  }
+
+
+  public GetBookResponseData byStore(List<GetBookResponseDataByStore> byStore) {
+    
+    this.byStore = byStore;
+    return this;
+  }
+
+  public GetBookResponseData addByStoreItem(GetBookResponseDataByStore byStoreItem) {
+    if (this.byStore == null) {
+      this.byStore = new ArrayList<GetBookResponseDataByStore>();
+    }
+    this.byStore.add(byStoreItem);
+    return this;
+  }
+
+   /**
+   * Per store (BooksStoreRow), default first; null with fewer than two stores. Absent from older payloads.
+   * @return byStore
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Per store (BooksStoreRow), default first; null with fewer than two stores. Absent from older payloads.")
+
+  public List<GetBookResponseDataByStore> getByStore() {
+    return byStore;
+  }
+
+
+  public void setByStore(List<GetBookResponseDataByStore> byStore) {
+    this.byStore = byStore;
   }
 
 
@@ -524,6 +667,29 @@ public class GetBookResponseData {
   }
 
 
+  public GetBookResponseData liabilities(GetBookResponseDataLiabilities liabilities) {
+    
+    this.liabilities = liabilities;
+    return this;
+  }
+
+   /**
+   * Get liabilities
+   * @return liabilities
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetBookResponseDataLiabilities getLiabilities() {
+    return liabilities;
+  }
+
+
+  public void setLiabilities(GetBookResponseDataLiabilities liabilities) {
+    this.liabilities = liabilities;
+  }
+
+
   public GetBookResponseData health(GetBookResponseDataHealth health) {
     
     this.health = health;
@@ -559,17 +725,21 @@ public class GetBookResponseData {
     return Objects.equals(this.year, getBookResponseData.year) &&
         Objects.equals(this.firstSaleYear, getBookResponseData.firstSaleYear) &&
         Objects.equals(this.period, getBookResponseData.period) &&
+        Objects.equals(this.method, getBookResponseData.method) &&
         Objects.equals(this.range, getBookResponseData.range) &&
         Objects.equals(this.prevRange, getBookResponseData.prevRange) &&
         Objects.equals(this.kpis, getBookResponseData.kpis) &&
         Objects.equals(this.pnl, getBookResponseData.pnl) &&
+        Objects.equals(this.programs, getBookResponseData.programs) &&
         Objects.equals(this.monthly, getBookResponseData.monthly) &&
         Objects.equals(this.byMarketplace, getBookResponseData.byMarketplace) &&
+        Objects.equals(this.byStore, getBookResponseData.byStore) &&
         Objects.equals(this.cogsDetail, getBookResponseData.cogsDetail) &&
         Objects.equals(this.mileage, getBookResponseData.mileage) &&
         Objects.equals(this.expensesTotals, getBookResponseData.expensesTotals) &&
         Objects.equals(this.estimatedTax, getBookResponseData.estimatedTax) &&
         Objects.equals(this.salesTax, getBookResponseData.salesTax) &&
+        Objects.equals(this.liabilities, getBookResponseData.liabilities) &&
         Objects.equals(this.health, getBookResponseData.health);
   }
 
@@ -579,7 +749,7 @@ public class GetBookResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(year, firstSaleYear, period, range, prevRange, kpis, pnl, monthly, byMarketplace, cogsDetail, mileage, expensesTotals, estimatedTax, salesTax, health);
+    return Objects.hash(year, firstSaleYear, period, method, range, prevRange, kpis, pnl, programs, monthly, byMarketplace, byStore, cogsDetail, mileage, expensesTotals, estimatedTax, salesTax, liabilities, health);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -596,17 +766,21 @@ public class GetBookResponseData {
     sb.append("    year: ").append(toIndentedString(year)).append("\n");
     sb.append("    firstSaleYear: ").append(toIndentedString(firstSaleYear)).append("\n");
     sb.append("    period: ").append(toIndentedString(period)).append("\n");
+    sb.append("    method: ").append(toIndentedString(method)).append("\n");
     sb.append("    range: ").append(toIndentedString(range)).append("\n");
     sb.append("    prevRange: ").append(toIndentedString(prevRange)).append("\n");
     sb.append("    kpis: ").append(toIndentedString(kpis)).append("\n");
     sb.append("    pnl: ").append(toIndentedString(pnl)).append("\n");
+    sb.append("    programs: ").append(toIndentedString(programs)).append("\n");
     sb.append("    monthly: ").append(toIndentedString(monthly)).append("\n");
     sb.append("    byMarketplace: ").append(toIndentedString(byMarketplace)).append("\n");
+    sb.append("    byStore: ").append(toIndentedString(byStore)).append("\n");
     sb.append("    cogsDetail: ").append(toIndentedString(cogsDetail)).append("\n");
     sb.append("    mileage: ").append(toIndentedString(mileage)).append("\n");
     sb.append("    expensesTotals: ").append(toIndentedString(expensesTotals)).append("\n");
     sb.append("    estimatedTax: ").append(toIndentedString(estimatedTax)).append("\n");
     sb.append("    salesTax: ").append(toIndentedString(salesTax)).append("\n");
+    sb.append("    liabilities: ").append(toIndentedString(liabilities)).append("\n");
     sb.append("    health: ").append(toIndentedString(health)).append("\n");
     sb.append("}");
     return sb.toString();

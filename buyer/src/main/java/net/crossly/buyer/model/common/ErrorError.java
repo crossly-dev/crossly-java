@@ -23,12 +23,13 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import java.net.URI;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ErrorError
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class ErrorError {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -37,6 +38,14 @@ public class ErrorError {
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   private String message;
+
+  public static final String SERIALIZED_NAME_RETRYABLE = "retryable";
+  @SerializedName(SERIALIZED_NAME_RETRYABLE)
+  private Boolean retryable;
+
+  public static final String SERIALIZED_NAME_DOCS_URL = "docsUrl";
+  @SerializedName(SERIALIZED_NAME_DOCS_URL)
+  private URI docsUrl;
 
   public static final String SERIALIZED_NAME_DETAILS = "details";
   @SerializedName(SERIALIZED_NAME_DETAILS)
@@ -91,6 +100,52 @@ public class ErrorError {
   }
 
 
+  public ErrorError retryable(Boolean retryable) {
+    
+    this.retryable = retryable;
+    return this;
+  }
+
+   /**
+   * Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller&#39;s setup or their plan changes. true: retry after Retry-After, or with backoff.
+   * @return retryable
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff.")
+
+  public Boolean getRetryable() {
+    return retryable;
+  }
+
+
+  public void setRetryable(Boolean retryable) {
+    this.retryable = retryable;
+  }
+
+
+  public ErrorError docsUrl(URI docsUrl) {
+    
+    this.docsUrl = docsUrl;
+    return this;
+  }
+
+   /**
+   * Where this error code is documented.
+   * @return docsUrl
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Where this error code is documented.")
+
+  public URI getDocsUrl() {
+    return docsUrl;
+  }
+
+
+  public void setDocsUrl(URI docsUrl) {
+    this.docsUrl = docsUrl;
+  }
+
+
   public ErrorError details(Object details) {
     
     this.details = details;
@@ -98,11 +153,11 @@ public class ErrorError {
   }
 
    /**
-   * Optional structured context.
+   * Optional structured context. Where the seller must act, &#x60;requirements&#x60; lists each step as { id, label, url } (url: the absolute link to the page that fixes it).
    * @return details
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Optional structured context.")
+  @ApiModelProperty(value = "Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it).")
 
   public Object getDetails() {
     return details;
@@ -125,6 +180,8 @@ public class ErrorError {
     ErrorError errorError = (ErrorError) o;
     return Objects.equals(this.code, errorError.code) &&
         Objects.equals(this.message, errorError.message) &&
+        Objects.equals(this.retryable, errorError.retryable) &&
+        Objects.equals(this.docsUrl, errorError.docsUrl) &&
         Objects.equals(this.details, errorError.details);
   }
 
@@ -134,7 +191,7 @@ public class ErrorError {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, details);
+    return Objects.hash(code, message, retryable, docsUrl, details);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -150,6 +207,8 @@ public class ErrorError {
     sb.append("class ErrorError {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    retryable: ").append(toIndentedString(retryable)).append("\n");
+    sb.append("    docsUrl: ").append(toIndentedString(docsUrl)).append("\n");
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
     sb.append("}");
     return sb.toString();

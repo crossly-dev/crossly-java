@@ -20,6 +20,9 @@ Method | HTTP request | Description
 [**createSpatialSceneUnpin**](WorldApi.md#createSpatialSceneUnpin) | **POST** /v1/spatial/scenes/{id}/unpin | Clear every pin in one of your rooms, so it arranges itself again.
 [**createSpatialSceneVisibility**](WorldApi.md#createSpatialSceneVisibility) | **POST** /v1/spatial/scenes/{id}/visibility | Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 [**createSpatialSceneWarehouseStock**](WorldApi.md#createSpatialSceneWarehouseStock) | **POST** /v1/spatial/scenes/{id}/warehouse/stock | Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+[**createSpatialStreetAdmissionAccept**](WorldApi.md#createSpatialStreetAdmissionAccept) | **POST** /v1/spatial/streets/admissions/{id}/accept | Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+[**createSpatialStreetAdmissionDecline**](WorldApi.md#createSpatialStreetAdmissionDecline) | **POST** /v1/spatial/streets/admissions/{id}/decline | Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+[**createSpatialStreetAdmissionWithdraw**](WorldApi.md#createSpatialStreetAdmissionWithdraw) | **POST** /v1/spatial/streets/admissions/{id}/withdraw | Take back a street admission your store sent: its shop application, or an invitation from its street.
 [**createSpatialStreetApply**](WorldApi.md#createSpatialStreetApply) | **POST** /v1/spatial/streets/{slug}/apply | Ask to open your shop on a street whose owner reviews applications.
 [**createSpatialStreetInvite**](WorldApi.md#createSpatialStreetInvite) | **POST** /v1/spatial/streets/{slug}/invite | Invite a shop (by its slug) to open on a street you own.
 [**createWorldAttendantTestChat**](WorldApi.md#createWorldAttendantTestChat) | **POST** /v1/world/attendant/test-chat | One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -107,7 +110,7 @@ Method | HTTP request | Description
 [**createWorldStaffAssignmentRateWorker**](WorldApi.md#createWorldStaffAssignmentRateWorker) | **POST** /v1/world/staff/assignments/{id}/rate-worker | Rate the worker of one of your seats.
 [**createWorldStaffPosting**](WorldApi.md#createWorldStaffPosting) | **POST** /v1/world/staff/postings | Post a job: a showroom, stall or convention, pay, recurrence and rules.
 [**createWorldStaffPostingStatus**](WorldApi.md#createWorldStaffPostingStatus) | **POST** /v1/world/staff/postings/{id}/status | Open, pause or close a posting.
-[**createWorldStreetOwnedUpkeepPay**](WorldApi.md#createWorldStreetOwnedUpkeepPay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your street&#39;s upkeep forward.
+[**createWorldStreetOwnedUpkeepPay**](WorldApi.md#createWorldStreetOwnedUpkeepPay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your store&#39;s street upkeep forward.
 [**createWorldVenueBookingCancel**](WorldApi.md#createWorldVenueBookingCancel) | **POST** /v1/world/venue-bookings/{id}/cancel | Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 [**createWorldWorkAssignmentRateEmployer**](WorldApi.md#createWorldWorkAssignmentRateEmployer) | **POST** /v1/world/work/assignments/{id}/rate-employer | Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 [**createWorldWorkPostingApply**](WorldApi.md#createWorldWorkPostingApply) | **POST** /v1/world/work/postings/{id}/apply | Apply for a job.
@@ -213,8 +216,10 @@ Method | HTTP request | Description
 [**getWorldSpaceCanHost**](WorldApi.md#getWorldSpaceCanHost) | **GET** /v1/world/spaces/can-host | Whether you may open a Space: sellers only, at most two active.
 [**getWorldStaffPosting**](WorldApi.md#getWorldStaffPosting) | **GET** /v1/world/staff/postings/{id} | One of your postings, with its shifts.
 [**getWorldStaffReputation**](WorldApi.md#getWorldStaffReputation) | **GET** /v1/world/staff/reputation | Your employer reputation, rated by the people who worked your public jobs.
+[**getWorldStand**](WorldApi.md#getWorldStand) | **GET** /v1/world/stands/{kind}/{id} | The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+[**getWorldStandShop**](WorldApi.md#getWorldStandShop) | **GET** /v1/world/stands/shop | The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
 [**getWorldStreetFund**](WorldApi.md#getWorldStreetFund) | **GET** /v1/world/streets/{slug}/fund | A street&#39;s fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
-[**getWorldStreetOwned**](WorldApi.md#getWorldStreetOwned) | **GET** /v1/world/streets/owned/{id} | A street you own: tenants, applications, upkeep, look, fund.
+[**getWorldStreetOwned**](WorldApi.md#getWorldStreetOwned) | **GET** /v1/world/streets/owned/{id} | A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
 [**getWorldStreetTrespassBarrier**](WorldApi.md#getWorldStreetTrespassBarrier) | **GET** /v1/world/streets/{slug}/trespass-barriers | Plot numbers on the street you are trespassed from.
 [**getWorldTrialLeaderboard**](WorldApi.md#getWorldTrialLeaderboard) | **GET** /v1/world/trials/{course}/leaderboard | A Time Trials course&#39;s boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week&#39;s ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \&quot;A player\&quot;. 404 for an unknown course; course 1 is commons-loop.
 [**getWorldTrialMine**](WorldApi.md#getWorldTrialMine) | **GET** /v1/world/trials/mine | Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
@@ -338,12 +343,12 @@ Method | HTTP request | Description
 [**updateWorldSpaceHolderGate**](WorldApi.md#updateWorldSpaceHolderGate) | **PUT** /v1/world/spaces/{slug}/holder-gate | Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns &#x60;{ gate }&#x60;.
 [**updateWorldStaffPosting**](WorldApi.md#updateWorldStaffPosting) | **PUT** /v1/world/staff/postings/{id} | Replace a posting; its future unstaffed shifts are re-made.
 [**updateWorldStallBookingBooth**](WorldApi.md#updateWorldStallBookingBooth) | **PUT** /v1/world/stalls/bookings/{id}/booth | Dress the booth of a stall you booked (decor you hold).
-[**updateWorldStreetOwnedTheme**](WorldApi.md#updateWorldStreetOwnedTheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your street&#39;s theme.
+[**updateWorldStreetOwnedTheme**](WorldApi.md#updateWorldStreetOwnedTheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your store&#39;s street theme.
 
 
 <a name="createGamePackBreak"></a>
 # **createGamePackBreak**
-> CreateGamePackBreakResponse createGamePackBreak()
+> CreateGamePackBreakResponse createGamePackBreak().execute();
 
 Pack Break: your open pack of five real market pieces, or a fresh one. No prices until you pick.
 
@@ -368,7 +373,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      CreateGamePackBreakResponse result = apiInstance.createGamePackBreak();
+      CreateGamePackBreakResponse result = apiInstance.createGamePackBreak()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createGamePackBreak");
@@ -410,7 +416,7 @@ This endpoint does not need any parameter.
 
 <a name="createGamePackBreakPick"></a>
 # **createGamePackBreakPick**
-> CreateGamePackBreakPickResponse createGamePackBreakPick(id)
+> CreateGamePackBreakPickResponse createGamePackBreakPick(id).createGamePackBreakPickRequest(createGamePackBreakPickRequest).execute();
 
 Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
 
@@ -435,8 +441,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateGamePackBreakPickRequest createGamePackBreakPickRequest = new CreateGamePackBreakPickRequest(); // CreateGamePackBreakPickRequest | 
     try {
-      CreateGamePackBreakPickResponse result = apiInstance.createGamePackBreakPick(id);
+      CreateGamePackBreakPickResponse result = apiInstance.createGamePackBreakPick(id)
+            .createGamePackBreakPickRequest(createGamePackBreakPickRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createGamePackBreakPick");
@@ -454,6 +463,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createGamePackBreakPickRequest** | **CreateGamePackBreakPickRequest**|  | [optional]
 
 ### Return type
 
@@ -465,7 +475,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -481,7 +491,7 @@ Name | Type | Description  | Notes
 
 <a name="createShowroom"></a>
 # **createShowroom**
-> CreateShowroomResponse createShowroom(storefrontId)
+> CreateShowroomResponse createShowroom(createShowroomRequest).storefrontId(storefrontId).execute();
 
 Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
 
@@ -505,9 +515,12 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateShowroomRequest createShowroomRequest = new CreateShowroomRequest(); // CreateShowroomRequest | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      CreateShowroomResponse result = apiInstance.createShowroom(storefrontId);
+      CreateShowroomResponse result = apiInstance.createShowroom(createShowroomRequest)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createShowroom");
@@ -524,6 +537,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **createShowroomRequest** | **CreateShowroomRequest**|  |
  **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -536,7 +550,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -552,7 +566,7 @@ Name | Type | Description  | Notes
 
 <a name="createShowroomPlacement"></a>
 # **createShowroomPlacement**
-> CreateShowroomPlacementResponse createShowroomPlacement(id, storefrontId)
+> CreateShowroomPlacementResponse createShowroomPlacement(id, createShowroomPlacementRequest).storefrontId(storefrontId).execute();
 
 Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
 
@@ -577,9 +591,12 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateShowroomPlacementRequest createShowroomPlacementRequest = new CreateShowroomPlacementRequest(); // CreateShowroomPlacementRequest | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      CreateShowroomPlacementResponse result = apiInstance.createShowroomPlacement(id, storefrontId);
+      CreateShowroomPlacementResponse result = apiInstance.createShowroomPlacement(id, createShowroomPlacementRequest)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createShowroomPlacement");
@@ -597,6 +614,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createShowroomPlacementRequest** | **CreateShowroomPlacementRequest**|  |
  **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -609,7 +627,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -625,7 +643,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialInviteAccept"></a>
 # **createSpatialInviteAccept**
-> CreateSpatialInviteAcceptResponse createSpatialInviteAccept()
+> CreateSpatialInviteAcceptResponse createSpatialInviteAccept(createOrderPackScanRequest).execute();
 
 Redeem an invite code (dashes optional); returns the room it opens.
 
@@ -649,8 +667,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateOrderPackScanRequest createOrderPackScanRequest = new CreateOrderPackScanRequest(); // CreateOrderPackScanRequest | 
     try {
-      CreateSpatialInviteAcceptResponse result = apiInstance.createSpatialInviteAccept();
+      CreateSpatialInviteAcceptResponse result = apiInstance.createSpatialInviteAccept(createOrderPackScanRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialInviteAccept");
@@ -664,7 +684,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest**|  |
 
 ### Return type
 
@@ -676,7 +699,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -692,7 +715,7 @@ This endpoint does not need any parameter.
 
 <a name="createSpatialPropertyLeaseWithdraw"></a>
 # **createSpatialPropertyLeaseWithdraw**
-> DeleteDaoProposalResponse createSpatialPropertyLeaseWithdraw(id)
+> DeleteDaoProposalResponse createSpatialPropertyLeaseWithdraw(id).execute();
 
 Withdraw a lease offer nobody has accepted yet.
 
@@ -718,7 +741,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteDaoProposalResponse result = apiInstance.createSpatialPropertyLeaseWithdraw(id);
+      DeleteDaoProposalResponse result = apiInstance.createSpatialPropertyLeaseWithdraw(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialPropertyLeaseWithdraw");
@@ -763,7 +787,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialScene"></a>
 # **createSpatialScene**
-> SpatialSceneResponse createSpatialScene(createSpatialSceneRequest)
+> SpatialSceneResponse createSpatialScene(createSpatialSceneRequest).execute();
 
 Start a 3D room: a collection (your items on shelves) or a warehouse (racks you arrange). Private until you make it public.
 
@@ -789,7 +813,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     CreateSpatialSceneRequest createSpatialSceneRequest = new CreateSpatialSceneRequest(); // CreateSpatialSceneRequest | 
     try {
-      SpatialSceneResponse result = apiInstance.createSpatialScene(createSpatialSceneRequest);
+      SpatialSceneResponse result = apiInstance.createSpatialScene(createSpatialSceneRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialScene");
@@ -834,7 +859,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneGrant"></a>
 # **createSpatialSceneGrant**
-> CreateSpatialSceneGrantResponse createSpatialSceneGrant(id)
+> CreateSpatialSceneGrantResponse createSpatialSceneGrant(id, createSpatialSceneGrantRequest).execute();
 
 Let a specific user into one of your rooms (visitor or staff), no code needed.
 
@@ -859,8 +884,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateSpatialSceneGrantRequest createSpatialSceneGrantRequest = new CreateSpatialSceneGrantRequest(); // CreateSpatialSceneGrantRequest | 
     try {
-      CreateSpatialSceneGrantResponse result = apiInstance.createSpatialSceneGrant(id);
+      CreateSpatialSceneGrantResponse result = apiInstance.createSpatialSceneGrant(id, createSpatialSceneGrantRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneGrant");
@@ -878,6 +905,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createSpatialSceneGrantRequest** | **CreateSpatialSceneGrantRequest**|  |
 
 ### Return type
 
@@ -889,7 +917,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -905,7 +933,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneInvite"></a>
 # **createSpatialSceneInvite**
-> CreateSpatialSceneInviteResponse createSpatialSceneInvite(id)
+> CreateSpatialSceneInviteResponse createSpatialSceneInvite(id).createSpatialSceneInviteRequest(createSpatialSceneInviteRequest).execute();
 
 Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
 
@@ -930,8 +958,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateSpatialSceneInviteRequest createSpatialSceneInviteRequest = new CreateSpatialSceneInviteRequest(); // CreateSpatialSceneInviteRequest | 
     try {
-      CreateSpatialSceneInviteResponse result = apiInstance.createSpatialSceneInvite(id);
+      CreateSpatialSceneInviteResponse result = apiInstance.createSpatialSceneInvite(id)
+            .createSpatialSceneInviteRequest(createSpatialSceneInviteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneInvite");
@@ -949,6 +980,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createSpatialSceneInviteRequest** | **CreateSpatialSceneInviteRequest**|  | [optional]
 
 ### Return type
 
@@ -960,7 +992,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -976,7 +1008,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneNode"></a>
 # **createSpatialSceneNode**
-> CreateSpatialSceneNodeResponse createSpatialSceneNode(id)
+> CreateSpatialSceneNodeResponse createSpatialSceneNode(id, createSpatialSceneNodeRequest).execute();
 
 Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 
@@ -1001,8 +1033,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateSpatialSceneNodeRequest createSpatialSceneNodeRequest = new CreateSpatialSceneNodeRequest(); // CreateSpatialSceneNodeRequest | 
     try {
-      CreateSpatialSceneNodeResponse result = apiInstance.createSpatialSceneNode(id);
+      CreateSpatialSceneNodeResponse result = apiInstance.createSpatialSceneNode(id, createSpatialSceneNodeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneNode");
@@ -1020,6 +1054,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createSpatialSceneNodeRequest** | **CreateSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -1031,7 +1066,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1047,7 +1082,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialScenePlace"></a>
 # **createSpatialScenePlace**
-> CreateSpatialScenePlaceResponse createSpatialScenePlace(id)
+> CreateSpatialScenePlaceResponse createSpatialScenePlace(id).execute();
 
 Pin an inventory item to a slot in one of your rooms: by warehouse nodeId, or by a collection container key and index.
 
@@ -1073,7 +1108,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateSpatialScenePlaceResponse result = apiInstance.createSpatialScenePlace(id);
+      CreateSpatialScenePlaceResponse result = apiInstance.createSpatialScenePlace(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialScenePlace");
@@ -1118,7 +1154,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneRename"></a>
 # **createSpatialSceneRename**
-> SpatialSceneResponse createSpatialSceneRename(id, createSpatialSceneRenameRequest)
+> SpatialSceneResponse createSpatialSceneRename(id, createSpatialSceneRenameRequest).execute();
 
 Rename one of your rooms.
 
@@ -1145,7 +1181,8 @@ public class Example {
     String id = "id_example"; // String | 
     CreateSpatialSceneRenameRequest createSpatialSceneRenameRequest = new CreateSpatialSceneRenameRequest(); // CreateSpatialSceneRenameRequest | 
     try {
-      SpatialSceneResponse result = apiInstance.createSpatialSceneRename(id, createSpatialSceneRenameRequest);
+      SpatialSceneResponse result = apiInstance.createSpatialSceneRename(id, createSpatialSceneRenameRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneRename");
@@ -1191,7 +1228,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneShopPlace"></a>
 # **createSpatialSceneShopPlace**
-> CreateSpatialSceneShopPlaceResponse createSpatialSceneShopPlace(id)
+> CreateSpatialSceneShopPlaceResponse createSpatialSceneShopPlace(id, createSpatialSceneShopPlaceRequest).execute();
 
 Place an inventory item in a section and display of your shop room.
 
@@ -1216,8 +1253,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateSpatialSceneShopPlaceRequest createSpatialSceneShopPlaceRequest = new CreateSpatialSceneShopPlaceRequest(); // CreateSpatialSceneShopPlaceRequest | 
     try {
-      CreateSpatialSceneShopPlaceResponse result = apiInstance.createSpatialSceneShopPlace(id);
+      CreateSpatialSceneShopPlaceResponse result = apiInstance.createSpatialSceneShopPlace(id, createSpatialSceneShopPlaceRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneShopPlace");
@@ -1235,6 +1274,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createSpatialSceneShopPlaceRequest** | **CreateSpatialSceneShopPlaceRequest**|  |
 
 ### Return type
 
@@ -1246,7 +1286,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1262,7 +1302,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneUnpin"></a>
 # **createSpatialSceneUnpin**
-> DeleteSpatialSceneNodeResponse createSpatialSceneUnpin(id)
+> DeleteSpatialSceneNodeResponse createSpatialSceneUnpin(id).execute();
 
 Clear every pin in one of your rooms, so it arranges itself again.
 
@@ -1288,7 +1328,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteSpatialSceneNodeResponse result = apiInstance.createSpatialSceneUnpin(id);
+      DeleteSpatialSceneNodeResponse result = apiInstance.createSpatialSceneUnpin(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneUnpin");
@@ -1333,7 +1374,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneVisibility"></a>
 # **createSpatialSceneVisibility**
-> SpatialSceneResponse createSpatialSceneVisibility(id, createSpatialSceneVisibilityRequest)
+> SpatialSceneResponse createSpatialSceneVisibility(id, createSpatialSceneVisibilityRequest).execute();
 
 Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 
@@ -1360,7 +1401,8 @@ public class Example {
     String id = "id_example"; // String | 
     CreateSpatialSceneVisibilityRequest createSpatialSceneVisibilityRequest = new CreateSpatialSceneVisibilityRequest(); // CreateSpatialSceneVisibilityRequest | 
     try {
-      SpatialSceneResponse result = apiInstance.createSpatialSceneVisibility(id, createSpatialSceneVisibilityRequest);
+      SpatialSceneResponse result = apiInstance.createSpatialSceneVisibility(id, createSpatialSceneVisibilityRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneVisibility");
@@ -1406,7 +1448,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialSceneWarehouseStock"></a>
 # **createSpatialSceneWarehouseStock**
-> CreateSpatialScenePlaceResponse createSpatialSceneWarehouseStock(id)
+> CreateSpatialScenePlaceResponse createSpatialSceneWarehouseStock(id, createSpatialSceneWarehouseStockRequest).execute();
 
 Put an inventory item (or unit) on a rack in one of your warehouse rooms.
 
@@ -1431,8 +1473,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateSpatialSceneWarehouseStockRequest createSpatialSceneWarehouseStockRequest = new CreateSpatialSceneWarehouseStockRequest(); // CreateSpatialSceneWarehouseStockRequest | 
     try {
-      CreateSpatialScenePlaceResponse result = apiInstance.createSpatialSceneWarehouseStock(id);
+      CreateSpatialScenePlaceResponse result = apiInstance.createSpatialSceneWarehouseStock(id, createSpatialSceneWarehouseStockRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialSceneWarehouseStock");
@@ -1450,10 +1494,227 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createSpatialSceneWarehouseStockRequest** | **CreateSpatialSceneWarehouseStockRequest**|  |
 
 ### Return type
 
 **CreateSpatialScenePlaceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createSpatialStreetAdmissionAccept"></a>
+# **createSpatialStreetAdmissionAccept**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionAccept(id).execute();
+
+Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.WorldApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    WorldApi apiInstance = new WorldApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      SpatialStreetAdmissionResponse result = apiInstance.createSpatialStreetAdmissionAccept(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling WorldApi#createSpatialStreetAdmissionAccept");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createSpatialStreetAdmissionDecline"></a>
+# **createSpatialStreetAdmissionDecline**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionDecline(id).execute();
+
+Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.WorldApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    WorldApi apiInstance = new WorldApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      SpatialStreetAdmissionResponse result = apiInstance.createSpatialStreetAdmissionDecline(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling WorldApi#createSpatialStreetAdmissionDecline");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="createSpatialStreetAdmissionWithdraw"></a>
+# **createSpatialStreetAdmissionWithdraw**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionWithdraw(id).execute();
+
+Take back a street admission your store sent: its shop application, or an invitation from its street.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.WorldApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    WorldApi apiInstance = new WorldApi(defaultClient);
+    String id = "id_example"; // String | 
+    try {
+      SpatialStreetAdmissionResponse result = apiInstance.createSpatialStreetAdmissionWithdraw(id)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling WorldApi#createSpatialStreetAdmissionWithdraw");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
 
 ### Authorization
 
@@ -1477,7 +1738,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialStreetApply"></a>
 # **createSpatialStreetApply**
-> CreateSpatialStreetApplyResponse createSpatialStreetApply(slug)
+> CreateSpatialStreetApplyResponse createSpatialStreetApply(slug).execute();
 
 Ask to open your shop on a street whose owner reviews applications.
 
@@ -1503,7 +1764,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      CreateSpatialStreetApplyResponse result = apiInstance.createSpatialStreetApply(slug);
+      CreateSpatialStreetApplyResponse result = apiInstance.createSpatialStreetApply(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialStreetApply");
@@ -1548,7 +1810,7 @@ Name | Type | Description  | Notes
 
 <a name="createSpatialStreetInvite"></a>
 # **createSpatialStreetInvite**
-> CreateSpatialStreetApplyResponse createSpatialStreetInvite(slug)
+> CreateSpatialStreetApplyResponse createSpatialStreetInvite(slug, createSpatialStreetInviteRequest).execute();
 
 Invite a shop (by its slug) to open on a street you own.
 
@@ -1573,8 +1835,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    CreateSpatialStreetInviteRequest createSpatialStreetInviteRequest = new CreateSpatialStreetInviteRequest(); // CreateSpatialStreetInviteRequest | 
     try {
-      CreateSpatialStreetApplyResponse result = apiInstance.createSpatialStreetInvite(slug);
+      CreateSpatialStreetApplyResponse result = apiInstance.createSpatialStreetInvite(slug, createSpatialStreetInviteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createSpatialStreetInvite");
@@ -1592,6 +1856,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **createSpatialStreetInviteRequest** | **CreateSpatialStreetInviteRequest**|  |
 
 ### Return type
 
@@ -1603,7 +1868,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1619,7 +1884,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldAttendantTestChat"></a>
 # **createWorldAttendantTestChat**
-> CreateWorldAttendantTestChatResponse createWorldAttendantTestChat()
+> CreateWorldAttendantTestChatResponse createWorldAttendantTestChat(createWorldAttendantTestChatRequest).execute();
 
 One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
 
@@ -1643,8 +1908,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldAttendantTestChatRequest createWorldAttendantTestChatRequest = new CreateWorldAttendantTestChatRequest(); // CreateWorldAttendantTestChatRequest | 
     try {
-      CreateWorldAttendantTestChatResponse result = apiInstance.createWorldAttendantTestChat();
+      CreateWorldAttendantTestChatResponse result = apiInstance.createWorldAttendantTestChat(createWorldAttendantTestChatRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldAttendantTestChat");
@@ -1658,7 +1925,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAttendantTestChatRequest** | **CreateWorldAttendantTestChatRequest**|  |
 
 ### Return type
 
@@ -1670,7 +1940,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1686,7 +1956,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldAvatarEquip"></a>
 # **createWorldAvatarEquip**
-> CreateWorldAvatarEquipResponse createWorldAvatarEquip(createWorldAvatarEquipRequest)
+> CreateWorldAvatarEquipResponse createWorldAvatarEquip(createWorldAvatarEquipRequest).execute();
 
 Wear something you already own -- exactly ONE of { cosmeticId } (a cosmetic you hold), { receiptId } (a Crossly purchase from your closet) or { inventoryItemId } (your own stock). The slot comes from the thing itself; slot is only a fallback for an item with no catalog shape. Replaces whatever was in that slot. Moves no money. Answers the slot and your loadout after the change.
 
@@ -1712,7 +1982,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     CreateWorldAvatarEquipRequest createWorldAvatarEquipRequest = new CreateWorldAvatarEquipRequest(); // CreateWorldAvatarEquipRequest | 
     try {
-      CreateWorldAvatarEquipResponse result = apiInstance.createWorldAvatarEquip(createWorldAvatarEquipRequest);
+      CreateWorldAvatarEquipResponse result = apiInstance.createWorldAvatarEquip(createWorldAvatarEquipRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldAvatarEquip");
@@ -1757,7 +2028,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldAvatarUnequip"></a>
 # **createWorldAvatarUnequip**
-> CreateWorldAvatarUnequipResponse createWorldAvatarUnequip(createWorldAvatarUnequipRequest)
+> CreateWorldAvatarUnequipResponse createWorldAvatarUnequip(createWorldAvatarUnequipRequest).execute();
 
 Take off whatever is in one slot. Idempotent: an empty slot answers removed:false. Answers your loadout after the change.
 
@@ -1783,7 +2054,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     CreateWorldAvatarUnequipRequest createWorldAvatarUnequipRequest = new CreateWorldAvatarUnequipRequest(); // CreateWorldAvatarUnequipRequest | 
     try {
-      CreateWorldAvatarUnequipResponse result = apiInstance.createWorldAvatarUnequip(createWorldAvatarUnequipRequest);
+      CreateWorldAvatarUnequipResponse result = apiInstance.createWorldAvatarUnequip(createWorldAvatarUnequipRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldAvatarUnequip");
@@ -1828,7 +2100,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldAvatarWearable"></a>
 # **createWorldAvatarWearable**
-> CreateWorldAvatarWearableResponse createWorldAvatarWearable()
+> CreateWorldAvatarWearableResponse createWorldAvatarWearable().createWorldAvatarWearableRequest(createWorldAvatarWearableRequest).execute();
 
 Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
 
@@ -1852,8 +2124,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldAvatarWearableRequest createWorldAvatarWearableRequest = new CreateWorldAvatarWearableRequest(); // CreateWorldAvatarWearableRequest | 
     try {
-      CreateWorldAvatarWearableResponse result = apiInstance.createWorldAvatarWearable();
+      CreateWorldAvatarWearableResponse result = apiInstance.createWorldAvatarWearable()
+            .createWorldAvatarWearableRequest(createWorldAvatarWearableRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldAvatarWearable");
@@ -1867,7 +2142,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAvatarWearableRequest** | **CreateWorldAvatarWearableRequest**|  | [optional]
 
 ### Return type
 
@@ -1879,7 +2157,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1895,7 +2173,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldContest"></a>
 # **createWorldContest**
-> CreateWorldContestResponse createWorldContest()
+> CreateWorldContestResponse createWorldContest().execute();
 
 Set up a skill contest on a game placed in your place: title, game (its instance id), entry { mode, feeCents? }, prizes by place, funder, window, attempts. Paid entry needs the operator to allow it where it runs.
 
@@ -1920,7 +2198,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      CreateWorldContestResponse result = apiInstance.createWorldContest();
+      CreateWorldContestResponse result = apiInstance.createWorldContest()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldContest");
@@ -1962,7 +2241,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldContestEntrySettlePayment"></a>
 # **createWorldContestEntrySettlePayment**
-> CreateWorldContestEntrySettlePaymentResponse createWorldContestEntrySettlePayment(id)
+> CreateWorldContestEntrySettlePaymentResponse createWorldContestEntrySettlePayment(id).execute();
 
 Read the fee of a paid entry back from Stripe and settle it (safe to repeat).
 
@@ -1988,7 +2267,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldContestEntrySettlePaymentResponse result = apiInstance.createWorldContestEntrySettlePayment(id);
+      CreateWorldContestEntrySettlePaymentResponse result = apiInstance.createWorldContestEntrySettlePayment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldContestEntrySettlePayment");
@@ -2033,7 +2313,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldContestJoin"></a>
 # **createWorldContestJoin**
-> CreateWorldContestJoinResponse createWorldContestJoin(id)
+> CreateWorldContestJoinResponse createWorldContestJoin(id).execute();
 
 Enter a contest. Free and sponsored contests take you in at once; a paid one answers a client secret to pay the entry fee.
 
@@ -2059,7 +2339,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldContestJoinResponse result = apiInstance.createWorldContestJoin(id);
+      CreateWorldContestJoinResponse result = apiInstance.createWorldContestJoin(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldContestJoin");
@@ -2104,7 +2385,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConvention"></a>
 # **createWorldConvention**
-> CreateWorldConventionResponse createWorldConvention()
+> CreateWorldConventionResponse createWorldConvention().createWorldConventionRequest(createWorldConventionRequest).execute();
 
 Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
 
@@ -2128,8 +2409,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldConventionRequest createWorldConventionRequest = new CreateWorldConventionRequest(); // CreateWorldConventionRequest | 
     try {
-      CreateWorldConventionResponse result = apiInstance.createWorldConvention();
+      CreateWorldConventionResponse result = apiInstance.createWorldConvention()
+            .createWorldConventionRequest(createWorldConventionRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConvention");
@@ -2143,7 +2427,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionRequest** | **CreateWorldConventionRequest**|  | [optional]
 
 ### Return type
 
@@ -2155,7 +2442,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2171,7 +2458,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldConventionAccept"></a>
 # **createWorldConventionAccept**
-> CreateWorldConventionAcceptResponse createWorldConventionAccept(id)
+> CreateWorldConventionAcceptResponse createWorldConventionAccept(id).createWorldConventionAcceptRequest(createWorldConventionAcceptRequest).execute();
 
 Accept: your own invitation (no body), or, as host, an application (username).
 
@@ -2196,8 +2483,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionAcceptRequest createWorldConventionAcceptRequest = new CreateWorldConventionAcceptRequest(); // CreateWorldConventionAcceptRequest | 
     try {
-      CreateWorldConventionAcceptResponse result = apiInstance.createWorldConventionAccept(id);
+      CreateWorldConventionAcceptResponse result = apiInstance.createWorldConventionAccept(id)
+            .createWorldConventionAcceptRequest(createWorldConventionAcceptRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionAccept");
@@ -2215,6 +2505,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionAcceptRequest** | **CreateWorldConventionAcceptRequest**|  | [optional]
 
 ### Return type
 
@@ -2226,7 +2517,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2242,7 +2533,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionApply"></a>
 # **createWorldConventionApply**
-> CreateWorldConventionApplyResponse createWorldConventionApply(id)
+> CreateWorldConventionApplyResponse createWorldConventionApply(id).execute();
 
 Ask for a table at a convention.
 
@@ -2268,7 +2559,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldConventionApplyResponse result = apiInstance.createWorldConventionApply(id);
+      CreateWorldConventionApplyResponse result = apiInstance.createWorldConventionApply(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionApply");
@@ -2313,7 +2605,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionBoothApply"></a>
 # **createWorldConventionBoothApply**
-> CreateWorldConventionBoothApplyResponse createWorldConventionBoothApply(id)
+> CreateWorldConventionBoothApplyResponse createWorldConventionBoothApply(id).createWorldConventionBoothApplyRequest(createWorldConventionBoothApplyRequest).execute();
 
 Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
 
@@ -2338,8 +2630,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionBoothApplyRequest createWorldConventionBoothApplyRequest = new CreateWorldConventionBoothApplyRequest(); // CreateWorldConventionBoothApplyRequest | 
     try {
-      CreateWorldConventionBoothApplyResponse result = apiInstance.createWorldConventionBoothApply(id);
+      CreateWorldConventionBoothApplyResponse result = apiInstance.createWorldConventionBoothApply(id)
+            .createWorldConventionBoothApplyRequest(createWorldConventionBoothApplyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionBoothApply");
@@ -2357,6 +2652,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionBoothApplyRequest** | **CreateWorldConventionBoothApplyRequest**|  | [optional]
 
 ### Return type
 
@@ -2368,7 +2664,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2384,7 +2680,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionBoothFee"></a>
 # **createWorldConventionBoothFee**
-> CreateWorldConventionBoothFeeResponse createWorldConventionBoothFee(id)
+> CreateWorldConventionBoothFeeResponse createWorldConventionBoothFee(id).createWorldConventionBoothFeeRequest(createWorldConventionBoothFeeRequest).execute();
 
 Pay your booth fee to the organiser on a Worlds rail: { rail: \&quot;cash\&quot; | \&quot;cbx\&quot; }. Once per booth. Full-access token and Idempotency-Key required.
 
@@ -2409,8 +2705,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionBoothFeeRequest createWorldConventionBoothFeeRequest = new CreateWorldConventionBoothFeeRequest(); // CreateWorldConventionBoothFeeRequest | 
     try {
-      CreateWorldConventionBoothFeeResponse result = apiInstance.createWorldConventionBoothFee(id);
+      CreateWorldConventionBoothFeeResponse result = apiInstance.createWorldConventionBoothFee(id)
+            .createWorldConventionBoothFeeRequest(createWorldConventionBoothFeeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionBoothFee");
@@ -2428,6 +2727,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionBoothFeeRequest** | **CreateWorldConventionBoothFeeRequest**|  | [optional]
 
 ### Return type
 
@@ -2439,7 +2739,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2455,7 +2755,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionCheckIn"></a>
 # **createWorldConventionCheckIn**
-> CreateWorldConventionCheckInResponse createWorldConventionCheckIn(id)
+> CreateWorldConventionCheckInResponse createWorldConventionCheckIn(id).createWorldConventionCheckInRequest(createWorldConventionCheckInRequest).execute();
 
 Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
 
@@ -2480,8 +2780,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionCheckInRequest createWorldConventionCheckInRequest = new CreateWorldConventionCheckInRequest(); // CreateWorldConventionCheckInRequest | 
     try {
-      CreateWorldConventionCheckInResponse result = apiInstance.createWorldConventionCheckIn(id);
+      CreateWorldConventionCheckInResponse result = apiInstance.createWorldConventionCheckIn(id)
+            .createWorldConventionCheckInRequest(createWorldConventionCheckInRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionCheckIn");
@@ -2499,6 +2802,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionCheckInRequest** | **CreateWorldConventionCheckInRequest**|  | [optional]
 
 ### Return type
 
@@ -2510,7 +2814,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2526,7 +2830,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionFull"></a>
 # **createWorldConventionFull**
-> GetWorldConventionManageResponse createWorldConventionFull()
+> GetWorldConventionManageResponse createWorldConventionFull().createWorldConventionFullRequest(createWorldConventionFullRequest).execute();
 
 Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
 
@@ -2550,8 +2854,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldConventionFullRequest createWorldConventionFullRequest = new CreateWorldConventionFullRequest(); // CreateWorldConventionFullRequest | 
     try {
-      GetWorldConventionManageResponse result = apiInstance.createWorldConventionFull();
+      GetWorldConventionManageResponse result = apiInstance.createWorldConventionFull()
+            .createWorldConventionFullRequest(createWorldConventionFullRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionFull");
@@ -2565,7 +2872,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionFullRequest** | **CreateWorldConventionFullRequest**|  | [optional]
 
 ### Return type
 
@@ -2577,7 +2887,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2593,7 +2903,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldConventionInvite"></a>
 # **createWorldConventionInvite**
-> CreateWorldSpaceInviteResponse createWorldConventionInvite(id)
+> CreateWorldSpaceInviteResponse createWorldConventionInvite(id).createWorldConventionPaidRequest(createWorldConventionPaidRequest).execute();
 
 Invite a seller (by shop handle) to a convention you host.
 
@@ -2618,8 +2928,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionPaidRequest createWorldConventionPaidRequest = new CreateWorldConventionPaidRequest(); // CreateWorldConventionPaidRequest | 
     try {
-      CreateWorldSpaceInviteResponse result = apiInstance.createWorldConventionInvite(id);
+      CreateWorldSpaceInviteResponse result = apiInstance.createWorldConventionInvite(id)
+            .createWorldConventionPaidRequest(createWorldConventionPaidRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionInvite");
@@ -2637,6 +2950,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest**|  | [optional]
 
 ### Return type
 
@@ -2648,7 +2962,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2664,7 +2978,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionMessage"></a>
 # **createWorldConventionMessage**
-> CreateWorldConventionMessageResponse createWorldConventionMessage(id)
+> CreateWorldConventionMessageResponse createWorldConventionMessage(id).createWorldConventionMessageRequest(createWorldConventionMessageRequest).execute();
 
 Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
 
@@ -2689,8 +3003,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionMessageRequest createWorldConventionMessageRequest = new CreateWorldConventionMessageRequest(); // CreateWorldConventionMessageRequest | 
     try {
-      CreateWorldConventionMessageResponse result = apiInstance.createWorldConventionMessage(id);
+      CreateWorldConventionMessageResponse result = apiInstance.createWorldConventionMessage(id)
+            .createWorldConventionMessageRequest(createWorldConventionMessageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionMessage");
@@ -2708,6 +3025,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionMessageRequest** | **CreateWorldConventionMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -2719,7 +3037,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2735,7 +3053,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionPaid"></a>
 # **createWorldConventionPaid**
-> UpdateGroupBuyResponse createWorldConventionPaid(id)
+> DeleteLiveClipResponse createWorldConventionPaid(id).createWorldConventionPaidRequest(createWorldConventionPaidRequest).execute();
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -2760,8 +3078,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionPaidRequest createWorldConventionPaidRequest = new CreateWorldConventionPaidRequest(); // CreateWorldConventionPaidRequest | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.createWorldConventionPaid(id);
+      DeleteLiveClipResponse result = apiInstance.createWorldConventionPaid(id)
+            .createWorldConventionPaidRequest(createWorldConventionPaidRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionPaid");
@@ -2779,10 +3100,11 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest**|  | [optional]
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2790,7 +3112,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2806,7 +3128,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionSellerAssign"></a>
 # **createWorldConventionSellerAssign**
-> CreateWorldConventionSellerAssignResponse createWorldConventionSellerAssign(id)
+> CreateWorldConventionSellerAssignResponse createWorldConventionSellerAssign(id).createWorldConventionSellerAssignRequest(createWorldConventionSellerAssignRequest).execute();
 
 Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
 
@@ -2831,8 +3153,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionSellerAssignRequest createWorldConventionSellerAssignRequest = new CreateWorldConventionSellerAssignRequest(); // CreateWorldConventionSellerAssignRequest | 
     try {
-      CreateWorldConventionSellerAssignResponse result = apiInstance.createWorldConventionSellerAssign(id);
+      CreateWorldConventionSellerAssignResponse result = apiInstance.createWorldConventionSellerAssign(id)
+            .createWorldConventionSellerAssignRequest(createWorldConventionSellerAssignRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionSellerAssign");
@@ -2850,6 +3175,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionSellerAssignRequest** | **CreateWorldConventionSellerAssignRequest**|  | [optional]
 
 ### Return type
 
@@ -2861,7 +3187,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2877,7 +3203,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionSellerDecide"></a>
 # **createWorldConventionSellerDecide**
-> CreateWorldConventionBoothApplyResponse createWorldConventionSellerDecide(id)
+> CreateWorldConventionBoothApplyResponse createWorldConventionSellerDecide(id).createWorldConventionSellerDecideRequest(createWorldConventionSellerDecideRequest).execute();
 
 Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
 
@@ -2902,8 +3228,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionSellerDecideRequest createWorldConventionSellerDecideRequest = new CreateWorldConventionSellerDecideRequest(); // CreateWorldConventionSellerDecideRequest | 
     try {
-      CreateWorldConventionBoothApplyResponse result = apiInstance.createWorldConventionSellerDecide(id);
+      CreateWorldConventionBoothApplyResponse result = apiInstance.createWorldConventionSellerDecide(id)
+            .createWorldConventionSellerDecideRequest(createWorldConventionSellerDecideRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionSellerDecide");
@@ -2921,6 +3250,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionSellerDecideRequest** | **CreateWorldConventionSellerDecideRequest**|  | [optional]
 
 ### Return type
 
@@ -2932,7 +3262,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -2948,7 +3278,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldConventionWithdraw"></a>
 # **createWorldConventionWithdraw**
-> UpdateGroupBuyResponse createWorldConventionWithdraw(id)
+> DeleteLiveClipResponse createWorldConventionWithdraw(id).createWorldConventionWithdrawRequest(createWorldConventionWithdrawRequest).execute();
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -2973,8 +3303,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldConventionWithdrawRequest createWorldConventionWithdrawRequest = new CreateWorldConventionWithdrawRequest(); // CreateWorldConventionWithdrawRequest | 
     try {
-      UpdateGroupBuyResponse result = apiInstance.createWorldConventionWithdraw(id);
+      DeleteLiveClipResponse result = apiInstance.createWorldConventionWithdraw(id)
+            .createWorldConventionWithdrawRequest(createWorldConventionWithdrawRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldConventionWithdraw");
@@ -2992,10 +3325,11 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldConventionWithdrawRequest** | **CreateWorldConventionWithdrawRequest**|  | [optional]
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3003,7 +3337,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3019,7 +3353,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldCrew"></a>
 # **createWorldCrew**
-> CreateWorldCrewResponse createWorldCrew(createWorldCrewRequest)
+> CreateWorldCrewResponse createWorldCrew(createWorldCrewRequest).execute();
 
 Start a crew you own: { name (2-32 chars), tag (2-5 letters or digits, shown on members&#39; nameplates) }. Answers its id and join code. 409 when you are already in a crew.
 
@@ -3045,7 +3379,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     CreateWorldCrewRequest createWorldCrewRequest = new CreateWorldCrewRequest(); // CreateWorldCrewRequest | 
     try {
-      CreateWorldCrewResponse result = apiInstance.createWorldCrew(createWorldCrewRequest);
+      CreateWorldCrewResponse result = apiInstance.createWorldCrew(createWorldCrewRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldCrew");
@@ -3090,7 +3425,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldCrewChat"></a>
 # **createWorldCrewChat**
-> WorldResponse createWorldCrewChat(createWorldCrewChatRequest)
+> WorldResponse createWorldCrewChat(createWorldCrewChatRequest).execute();
 
 Say a line to your crew (body: text, up to 400 characters). Returns data.messages, the crew chat ring (the last 50 lines, kept in memory only), and data.said when your line went out; a blocked or too-quick line is dropped silently. 404 when you are in no crew.
 
@@ -3116,7 +3451,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     CreateWorldCrewChatRequest createWorldCrewChatRequest = new CreateWorldCrewChatRequest(); // CreateWorldCrewChatRequest | 
     try {
-      WorldResponse result = apiInstance.createWorldCrewChat(createWorldCrewChatRequest);
+      WorldResponse result = apiInstance.createWorldCrewChat(createWorldCrewChatRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldCrewChat");
@@ -3161,7 +3497,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldCrewJoin"></a>
 # **createWorldCrewJoin**
-> CreateWorldCrewJoinResponse createWorldCrewJoin(createWorldCrewJoinRequest)
+> CreateWorldCrewJoinResponse createWorldCrewJoin(createWorldCrewJoinRequest).execute();
 
 Join a crew by the code a member gave you. 404 for an unknown code, 409 when you are already in a crew or it is full (30).
 
@@ -3187,7 +3523,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     CreateWorldCrewJoinRequest createWorldCrewJoinRequest = new CreateWorldCrewJoinRequest(); // CreateWorldCrewJoinRequest | 
     try {
-      CreateWorldCrewJoinResponse result = apiInstance.createWorldCrewJoin(createWorldCrewJoinRequest);
+      CreateWorldCrewJoinResponse result = apiInstance.createWorldCrewJoin(createWorldCrewJoinRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldCrewJoin");
@@ -3232,7 +3569,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldCrewLeave"></a>
 # **createWorldCrewLeave**
-> CreateWorldCrewLeaveResponse createWorldCrewLeave()
+> CreateWorldCrewLeaveResponse createWorldCrewLeave().execute();
 
 Leave your crew. If you own it, the crew is disbanded. Idempotent: leaving when in none succeeds.
 
@@ -3257,7 +3594,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      CreateWorldCrewLeaveResponse result = apiInstance.createWorldCrewLeave();
+      CreateWorldCrewLeaveResponse result = apiInstance.createWorldCrewLeave()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldCrewLeave");
@@ -3299,7 +3637,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldDecorDesign"></a>
 # **createWorldDecorDesign**
-> CreateWorldDecorDesignResponse createWorldDecorDesign()
+> CreateWorldDecorDesignResponse createWorldDecorDesign().createWorldDecorDesignRequest(createWorldDecorDesignRequest).execute();
 
 Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
 
@@ -3323,8 +3661,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldDecorDesignRequest createWorldDecorDesignRequest = new CreateWorldDecorDesignRequest(); // CreateWorldDecorDesignRequest | 
     try {
-      CreateWorldDecorDesignResponse result = apiInstance.createWorldDecorDesign();
+      CreateWorldDecorDesignResponse result = apiInstance.createWorldDecorDesign()
+            .createWorldDecorDesignRequest(createWorldDecorDesignRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldDecorDesign");
@@ -3338,7 +3679,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorDesignRequest** | **CreateWorldDecorDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -3350,7 +3694,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3366,7 +3710,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldDecorDesignSubmit"></a>
 # **createWorldDecorDesignSubmit**
-> CreateWorldDecorDesignSubmitResponse createWorldDecorDesignSubmit(id)
+> CreateWorldDecorDesignSubmitResponse createWorldDecorDesignSubmit(id).execute();
 
 Send one of your decor designs to the review queue.
 
@@ -3392,7 +3736,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldDecorDesignSubmitResponse result = apiInstance.createWorldDecorDesignSubmit(id);
+      CreateWorldDecorDesignSubmitResponse result = apiInstance.createWorldDecorDesignSubmit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldDecorDesignSubmit");
@@ -3437,7 +3782,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldDecorRetract"></a>
 # **createWorldDecorRetract**
-> CreateWorldDecorRetractResponse createWorldDecorRetract()
+> CreateWorldDecorRetractResponse createWorldDecorRetract().createWorldDecorRetractRequest(createWorldDecorRetractRequest).execute();
 
 Take a placed decor piece back into your inventory; answers the inventory after.
 
@@ -3461,8 +3806,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldDecorRetractRequest createWorldDecorRetractRequest = new CreateWorldDecorRetractRequest(); // CreateWorldDecorRetractRequest | 
     try {
-      CreateWorldDecorRetractResponse result = apiInstance.createWorldDecorRetract();
+      CreateWorldDecorRetractResponse result = apiInstance.createWorldDecorRetract()
+            .createWorldDecorRetractRequest(createWorldDecorRetractRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldDecorRetract");
@@ -3476,7 +3824,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorRetractRequest** | **CreateWorldDecorRetractRequest**|  | [optional]
 
 ### Return type
 
@@ -3488,7 +3839,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3504,7 +3855,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldDm"></a>
 # **createWorldDm**
-> CreateWorldDmResponse createWorldDm(userId, createWorldCrewChatRequest)
+> CreateWorldDmResponse createWorldDm(userId, createWorldCrewChatRequest).execute();
 
 Send a direct message to a friend (a mutual follow; never across a block), up to 400 characters, through the world chat guard. 403 when they are not a friend, 429 when sent too quickly.
 
@@ -3531,7 +3882,8 @@ public class Example {
     String userId = "userId_example"; // String | 
     CreateWorldCrewChatRequest createWorldCrewChatRequest = new CreateWorldCrewChatRequest(); // CreateWorldCrewChatRequest | 
     try {
-      CreateWorldDmResponse result = apiInstance.createWorldDm(userId, createWorldCrewChatRequest);
+      CreateWorldDmResponse result = apiInstance.createWorldDm(userId, createWorldCrewChatRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldDm");
@@ -3577,7 +3929,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldFollow"></a>
 # **createWorldFollow**
-> CreateWorldFollowResponse createWorldFollow(userId)
+> CreateWorldFollowResponse createWorldFollow(userId).execute();
 
 Follow somebody. When they follow you back you are friends (friends-here, invites, messages). Idempotent.
 
@@ -3603,7 +3955,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String userId = "userId_example"; // String | 
     try {
-      CreateWorldFollowResponse result = apiInstance.createWorldFollow(userId);
+      CreateWorldFollowResponse result = apiInstance.createWorldFollow(userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldFollow");
@@ -3648,7 +4001,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldFriendInvite"></a>
 # **createWorldFriendInvite**
-> CreateWorldFriendInviteResponse createWorldFriendInvite(userId, createWorldFriendInviteRequest)
+> CreateWorldFriendInviteResponse createWorldFriendInvite(userId, createWorldFriendInviteRequest).execute();
 
 \&quot;Join me\&quot;: send one friend (a mutual follow) a notification with a link to the PUBLIC room you name by slug. 404 when they are not a friend or the room is not public; 429 when you invited them in the last minute.
 
@@ -3675,7 +4028,8 @@ public class Example {
     UUID userId = UUID.randomUUID(); // UUID | 
     CreateWorldFriendInviteRequest createWorldFriendInviteRequest = new CreateWorldFriendInviteRequest(); // CreateWorldFriendInviteRequest | 
     try {
-      CreateWorldFriendInviteResponse result = apiInstance.createWorldFriendInvite(userId, createWorldFriendInviteRequest);
+      CreateWorldFriendInviteResponse result = apiInstance.createWorldFriendInvite(userId, createWorldFriendInviteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldFriendInvite");
@@ -3721,7 +4075,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGamePackage"></a>
 # **createWorldGamePackage**
-> CreateWorldGamePackageResponse createWorldGamePackage()
+> CreateWorldGamePackageResponse createWorldGamePackage().createWorldGamePackageRequest(createWorldGamePackageRequest).execute();
 
 Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
 
@@ -3745,8 +4099,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldGamePackageRequest createWorldGamePackageRequest = new CreateWorldGamePackageRequest(); // CreateWorldGamePackageRequest | 
     try {
-      CreateWorldGamePackageResponse result = apiInstance.createWorldGamePackage();
+      CreateWorldGamePackageResponse result = apiInstance.createWorldGamePackage()
+            .createWorldGamePackageRequest(createWorldGamePackageRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGamePackage");
@@ -3760,7 +4117,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGamePackageRequest** | **CreateWorldGamePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -3772,7 +4132,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3788,7 +4148,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldGamePackageCheck"></a>
 # **createWorldGamePackageCheck**
-> CreateWorldGamePackageCheckResponse createWorldGamePackageCheck()
+> CreateWorldGamePackageCheckResponse createWorldGamePackageCheck().createTcgCreatorGameRequest(createTcgCreatorGameRequest).execute();
 
 Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
 
@@ -3812,8 +4172,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateTcgCreatorGameRequest createTcgCreatorGameRequest = new CreateTcgCreatorGameRequest(); // CreateTcgCreatorGameRequest | 
     try {
-      CreateWorldGamePackageCheckResponse result = apiInstance.createWorldGamePackageCheck();
+      CreateWorldGamePackageCheckResponse result = apiInstance.createWorldGamePackageCheck()
+            .createTcgCreatorGameRequest(createTcgCreatorGameRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGamePackageCheck");
@@ -3827,7 +4190,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest**|  | [optional]
 
 ### Return type
 
@@ -3839,7 +4205,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3855,7 +4221,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldGamePackagePublish"></a>
 # **createWorldGamePackagePublish**
-> CreateWorldGamePackagePublishResponse createWorldGamePackagePublish(id)
+> CreateWorldGamePackagePublishResponse createWorldGamePackagePublish(id).createWorldGamePackagePublishRequest(createWorldGamePackagePublishRequest).execute();
 
 Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
 
@@ -3880,8 +4246,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldGamePackagePublishRequest createWorldGamePackagePublishRequest = new CreateWorldGamePackagePublishRequest(); // CreateWorldGamePackagePublishRequest | 
     try {
-      CreateWorldGamePackagePublishResponse result = apiInstance.createWorldGamePackagePublish(id);
+      CreateWorldGamePackagePublishResponse result = apiInstance.createWorldGamePackagePublish(id)
+            .createWorldGamePackagePublishRequest(createWorldGamePackagePublishRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGamePackagePublish");
@@ -3899,6 +4268,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldGamePackagePublishRequest** | **CreateWorldGamePackagePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -3910,7 +4280,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -3926,7 +4296,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGamePackageRestore"></a>
 # **createWorldGamePackageRestore**
-> CreateWorldGamePackageRestoreResponse createWorldGamePackageRestore(id)
+> CreateWorldGamePackageRestoreResponse createWorldGamePackageRestore(id).execute();
 
 Restore a deleted Classic game within 30 days (it comes back unpublished).
 
@@ -3952,7 +4322,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldGamePackageRestoreResponse result = apiInstance.createWorldGamePackageRestore(id);
+      CreateWorldGamePackageRestoreResponse result = apiInstance.createWorldGamePackageRestore(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGamePackageRestore");
@@ -3997,7 +4368,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGamePackageUnpublish"></a>
 # **createWorldGamePackageUnpublish**
-> CreateWorldGamePackageUnpublishResponse createWorldGamePackageUnpublish(id)
+> CreateWorldGamePackageUnpublishResponse createWorldGamePackageUnpublish(id).execute();
 
 Take a Classic game off the Game Directory and the Carnival Plaza launcher, its store off sale. Copies people already placed keep running. Needs no plan: a lapsed creator can always take a game down.
 
@@ -4023,7 +4394,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldGamePackageUnpublishResponse result = apiInstance.createWorldGamePackageUnpublish(id);
+      CreateWorldGamePackageUnpublishResponse result = apiInstance.createWorldGamePackageUnpublish(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGamePackageUnpublish");
@@ -4068,7 +4440,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGamePackageVersionSubmit"></a>
 # **createWorldGamePackageVersionSubmit**
-> CreateWorldGamePackageVersionSubmitResponse createWorldGamePackageVersionSubmit(id, semver)
+> CreateWorldGamePackageVersionSubmitResponse createWorldGamePackageVersionSubmit(id, semver).execute();
 
 Send a draft version (uploaded with submit: false) to review: the same static check, sandbox dry run and human review as an upload. Starter seller plan or higher.
 
@@ -4095,7 +4467,8 @@ public class Example {
     String id = "id_example"; // String | 
     String semver = "semver_example"; // String | 
     try {
-      CreateWorldGamePackageVersionSubmitResponse result = apiInstance.createWorldGamePackageVersionSubmit(id, semver);
+      CreateWorldGamePackageVersionSubmitResponse result = apiInstance.createWorldGamePackageVersionSubmit(id, semver)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGamePackageVersionSubmit");
@@ -4141,7 +4514,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGameRating"></a>
 # **createWorldGameRating**
-> CreateWorldGameRatingResponse createWorldGameRating(id)
+> CreateWorldGameRatingResponse createWorldGameRating(id).createWorldGameRatingRequest(createWorldGameRatingRequest).execute();
 
 Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
 
@@ -4166,8 +4539,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldGameRatingRequest createWorldGameRatingRequest = new CreateWorldGameRatingRequest(); // CreateWorldGameRatingRequest | 
     try {
-      CreateWorldGameRatingResponse result = apiInstance.createWorldGameRating(id);
+      CreateWorldGameRatingResponse result = apiInstance.createWorldGameRating(id)
+            .createWorldGameRatingRequest(createWorldGameRatingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGameRating");
@@ -4185,6 +4561,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldGameRatingRequest** | **CreateWorldGameRatingRequest**|  | [optional]
 
 ### Return type
 
@@ -4196,7 +4573,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4212,7 +4589,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGameReport"></a>
 # **createWorldGameReport**
-> CreateWorldGameReportResponse createWorldGameReport(id)
+> CreateWorldGameReportResponse createWorldGameReport(id).createWorldGameReportRequest(createWorldGameReportRequest).execute();
 
 Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
 
@@ -4237,8 +4614,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldGameReportRequest createWorldGameReportRequest = new CreateWorldGameReportRequest(); // CreateWorldGameReportRequest | 
     try {
-      CreateWorldGameReportResponse result = apiInstance.createWorldGameReport(id);
+      CreateWorldGameReportResponse result = apiInstance.createWorldGameReport(id)
+            .createWorldGameReportRequest(createWorldGameReportRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGameReport");
@@ -4256,6 +4636,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldGameReportRequest** | **CreateWorldGameReportRequest**|  | [optional]
 
 ### Return type
 
@@ -4267,7 +4648,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4283,7 +4664,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGameStoreCheckout"></a>
 # **createWorldGameStoreCheckout**
-> CreateWorldGameStoreCheckoutResponse createWorldGameStoreCheckout(id, item)
+> CreateWorldGameStoreCheckoutResponse createWorldGameStoreCheckout(id, item).execute();
 
 Buy an item or pass from a game store: answers a client secret for the payment; the item is yours once it succeeds.
 
@@ -4310,7 +4691,8 @@ public class Example {
     String id = "id_example"; // String | 
     String item = "item_example"; // String | 
     try {
-      CreateWorldGameStoreCheckoutResponse result = apiInstance.createWorldGameStoreCheckout(id, item);
+      CreateWorldGameStoreCheckoutResponse result = apiInstance.createWorldGameStoreCheckout(id, item)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGameStoreCheckout");
@@ -4356,7 +4738,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldGrailMatch"></a>
 # **createWorldGrailMatch**
-> CreateWorldGrailMatchResponse createWorldGrailMatch()
+> CreateWorldGrailMatchResponse createWorldGrailMatch().createWorldGrailMatchRequest(createWorldGrailMatchRequest).execute();
 
 Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
 
@@ -4380,8 +4762,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldGrailMatchRequest createWorldGrailMatchRequest = new CreateWorldGrailMatchRequest(); // CreateWorldGrailMatchRequest | 
     try {
-      CreateWorldGrailMatchResponse result = apiInstance.createWorldGrailMatch();
+      CreateWorldGrailMatchResponse result = apiInstance.createWorldGrailMatch()
+            .createWorldGrailMatchRequest(createWorldGrailMatchRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldGrailMatch");
@@ -4395,7 +4780,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGrailMatchRequest** | **CreateWorldGrailMatchRequest**|  | [optional]
 
 ### Return type
 
@@ -4407,7 +4795,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4423,7 +4811,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldHallLoan"></a>
 # **createWorldHallLoan**
-> CreateWorldHallLoanResponse createWorldHallLoan()
+> CreateWorldHallLoanResponse createWorldHallLoan().createWorldHallLoanRequest(createWorldHallLoanRequest).execute();
 
 Lend a piece from your vault to this week&#39;s Hall of Grails exhibition: { vaultItemId, credit: &#39;name&#39; | &#39;anonymous&#39; }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
 
@@ -4447,8 +4835,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldHallLoanRequest createWorldHallLoanRequest = new CreateWorldHallLoanRequest(); // CreateWorldHallLoanRequest | 
     try {
-      CreateWorldHallLoanResponse result = apiInstance.createWorldHallLoan();
+      CreateWorldHallLoanResponse result = apiInstance.createWorldHallLoan()
+            .createWorldHallLoanRequest(createWorldHallLoanRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldHallLoan");
@@ -4462,7 +4853,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldHallLoanRequest** | **CreateWorldHallLoanRequest**|  | [optional]
 
 ### Return type
 
@@ -4474,7 +4868,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4490,7 +4884,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldHomeAsk"></a>
 # **createWorldHomeAsk**
-> CreateWorldHomeAskResponse createWorldHomeAsk(slug)
+> CreateWorldHomeAskResponse createWorldHomeAsk(slug).createWorldHomeAskRequest(createWorldHomeAskRequest).execute();
 
 Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
 
@@ -4515,8 +4909,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    CreateWorldHomeAskRequest createWorldHomeAskRequest = new CreateWorldHomeAskRequest(); // CreateWorldHomeAskRequest | 
     try {
-      CreateWorldHomeAskResponse result = apiInstance.createWorldHomeAsk(slug);
+      CreateWorldHomeAskResponse result = apiInstance.createWorldHomeAsk(slug)
+            .createWorldHomeAskRequest(createWorldHomeAskRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldHomeAsk");
@@ -4534,6 +4931,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **createWorldHomeAskRequest** | **CreateWorldHomeAskRequest**|  | [optional]
 
 ### Return type
 
@@ -4545,7 +4943,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4561,7 +4959,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldHomeGuestbook"></a>
 # **createWorldHomeGuestbook**
-> CreateWorldHomeGuestbookResponse createWorldHomeGuestbook(slug)
+> CreateWorldHomeGuestbookResponse createWorldHomeGuestbook(slug).bodyRequest(bodyRequest).execute();
 
 Sign a home guestbook (one short line).
 
@@ -4586,8 +4984,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    BodyRequest bodyRequest = new BodyRequest(); // BodyRequest | 
     try {
-      CreateWorldHomeGuestbookResponse result = apiInstance.createWorldHomeGuestbook(slug);
+      CreateWorldHomeGuestbookResponse result = apiInstance.createWorldHomeGuestbook(slug)
+            .bodyRequest(bodyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldHomeGuestbook");
@@ -4605,6 +5006,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **bodyRequest** | **BodyRequest**|  | [optional]
 
 ### Return type
 
@@ -4616,7 +5018,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4632,7 +5034,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldHomeGuestbookReport"></a>
 # **createWorldHomeGuestbookReport**
-> CreateWorldGameReportResponse createWorldHomeGuestbookReport(slug, id)
+> CreateWorldGameReportResponse createWorldHomeGuestbookReport(slug, id).createWorldHomeGuestbookReportRequest(createWorldHomeGuestbookReportRequest).execute();
 
 Report a guestbook entry to moderation.
 
@@ -4658,8 +5060,11 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     String id = "id_example"; // String | 
+    CreateWorldHomeGuestbookReportRequest createWorldHomeGuestbookReportRequest = new CreateWorldHomeGuestbookReportRequest(); // CreateWorldHomeGuestbookReportRequest | 
     try {
-      CreateWorldGameReportResponse result = apiInstance.createWorldHomeGuestbookReport(slug, id);
+      CreateWorldGameReportResponse result = apiInstance.createWorldHomeGuestbookReport(slug, id)
+            .createWorldHomeGuestbookReportRequest(createWorldHomeGuestbookReportRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldHomeGuestbookReport");
@@ -4678,6 +5083,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
  **id** | **String**|  |
+ **createWorldHomeGuestbookReportRequest** | **CreateWorldHomeGuestbookReportRequest**|  | [optional]
 
 ### Return type
 
@@ -4689,7 +5095,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4705,7 +5111,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldHuntStart"></a>
 # **createWorldHuntStart**
-> GetWorldHuntResponse createWorldHuntStart()
+> GetWorldHuntResponse createWorldHuntStart().execute();
 
 Start the Great Hunt this season by reading its first riddle (the Copper key&#39;s). Idempotent: starting again answers your progress unchanged. Answers the same shape as GET /v1/world/hunt. 409 when no season is running.
 
@@ -4730,7 +5136,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldHuntResponse result = apiInstance.createWorldHuntStart();
+      GetWorldHuntResponse result = apiInstance.createWorldHuntStart()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldHuntStart");
@@ -4772,7 +5179,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldInteractiveAsset"></a>
 # **createWorldInteractiveAsset**
-> CreateWorldInteractiveAssetResponse createWorldInteractiveAsset()
+> CreateWorldInteractiveAssetResponse createWorldInteractiveAsset().createWorldInteractiveAssetRequest(createWorldInteractiveAssetRequest).execute();
 
 Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
 
@@ -4796,8 +5203,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldInteractiveAssetRequest createWorldInteractiveAssetRequest = new CreateWorldInteractiveAssetRequest(); // CreateWorldInteractiveAssetRequest | 
     try {
-      CreateWorldInteractiveAssetResponse result = apiInstance.createWorldInteractiveAsset();
+      CreateWorldInteractiveAssetResponse result = apiInstance.createWorldInteractiveAsset()
+            .createWorldInteractiveAssetRequest(createWorldInteractiveAssetRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldInteractiveAsset");
@@ -4811,7 +5221,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveAssetRequest** | **CreateWorldInteractiveAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -4823,7 +5236,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4839,7 +5252,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldInteractiveDesign"></a>
 # **createWorldInteractiveDesign**
-> GetWorldInteractiveDesignResponse createWorldInteractiveDesign()
+> GetWorldInteractiveDesignResponse createWorldInteractiveDesign().createWorldInteractiveDesignRequest(createWorldInteractiveDesignRequest).execute();
 
 Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
 
@@ -4863,8 +5276,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldInteractiveDesignRequest createWorldInteractiveDesignRequest = new CreateWorldInteractiveDesignRequest(); // CreateWorldInteractiveDesignRequest | 
     try {
-      GetWorldInteractiveDesignResponse result = apiInstance.createWorldInteractiveDesign();
+      GetWorldInteractiveDesignResponse result = apiInstance.createWorldInteractiveDesign()
+            .createWorldInteractiveDesignRequest(createWorldInteractiveDesignRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldInteractiveDesign");
@@ -4878,7 +5294,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveDesignRequest** | **CreateWorldInteractiveDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -4890,7 +5309,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -4906,7 +5325,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldInteractiveDesignCheck"></a>
 # **createWorldInteractiveDesignCheck**
-> CreateWorldInteractiveDesignCheckResponse createWorldInteractiveDesignCheck(id)
+> CreateWorldInteractiveDesignCheckResponse createWorldInteractiveDesignCheck(id).execute();
 
 Check the draft: static rules, that every referenced upload exists, and a sandboxed dry run. Budgeted per person.
 
@@ -4932,7 +5351,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldInteractiveDesignCheckResponse result = apiInstance.createWorldInteractiveDesignCheck(id);
+      CreateWorldInteractiveDesignCheckResponse result = apiInstance.createWorldInteractiveDesignCheck(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldInteractiveDesignCheck");
@@ -4977,7 +5397,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldInteractiveDesignPreview"></a>
 # **createWorldInteractiveDesignPreview**
-> CreateWorldInteractiveDesignPreviewResponse createWorldInteractiveDesignPreview(id)
+> CreateWorldInteractiveDesignPreviewResponse createWorldInteractiveDesignPreview(id).execute();
 
 A private preview token for the draft (author only) and the socket path that runs it. Budgeted per person.
 
@@ -5003,7 +5423,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldInteractiveDesignPreviewResponse result = apiInstance.createWorldInteractiveDesignPreview(id);
+      CreateWorldInteractiveDesignPreviewResponse result = apiInstance.createWorldInteractiveDesignPreview(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldInteractiveDesignPreview");
@@ -5048,7 +5469,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldInteractiveDesignSubmit"></a>
 # **createWorldInteractiveDesignSubmit**
-> CreateWorldInteractiveDesignSubmitResponse createWorldInteractiveDesignSubmit(id)
+> CreateWorldInteractiveDesignSubmitResponse createWorldInteractiveDesignSubmit(id).execute();
 
 Freeze the draft as a new version and send it to ops review. Up to 10 a day.
 
@@ -5074,7 +5495,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldInteractiveDesignSubmitResponse result = apiInstance.createWorldInteractiveDesignSubmit(id);
+      CreateWorldInteractiveDesignSubmitResponse result = apiInstance.createWorldInteractiveDesignSubmit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldInteractiveDesignSubmit");
@@ -5119,7 +5541,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldInteractiveReset"></a>
 # **createWorldInteractiveReset**
-> CreateWorldInteractiveResetResponse createWorldInteractiveReset()
+> CreateWorldInteractiveResetResponse createWorldInteractiveReset().createWorldInteractiveResetRequest(createWorldInteractiveResetRequest).execute();
 
 Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
 
@@ -5143,8 +5565,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldInteractiveResetRequest createWorldInteractiveResetRequest = new CreateWorldInteractiveResetRequest(); // CreateWorldInteractiveResetRequest | 
     try {
-      CreateWorldInteractiveResetResponse result = apiInstance.createWorldInteractiveReset();
+      CreateWorldInteractiveResetResponse result = apiInstance.createWorldInteractiveReset()
+            .createWorldInteractiveResetRequest(createWorldInteractiveResetRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldInteractiveReset");
@@ -5158,7 +5583,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveResetRequest** | **CreateWorldInteractiveResetRequest**|  | [optional]
 
 ### Return type
 
@@ -5170,7 +5598,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -5186,7 +5614,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldJobAppraisalAnswer"></a>
 # **createWorldJobAppraisalAnswer**
-> CreateWorldJobAppraisalAnswerResponse createWorldJobAppraisalAnswer(id)
+> CreateWorldJobAppraisalAnswerResponse createWorldJobAppraisalAnswer(id, createWorldJobAppraisalAnswerRequest).execute();
 
 Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
 
@@ -5211,8 +5639,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldJobAppraisalAnswerRequest createWorldJobAppraisalAnswerRequest = new CreateWorldJobAppraisalAnswerRequest(); // CreateWorldJobAppraisalAnswerRequest | 
     try {
-      CreateWorldJobAppraisalAnswerResponse result = apiInstance.createWorldJobAppraisalAnswer(id);
+      CreateWorldJobAppraisalAnswerResponse result = apiInstance.createWorldJobAppraisalAnswer(id, createWorldJobAppraisalAnswerRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldJobAppraisalAnswer");
@@ -5230,6 +5660,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldJobAppraisalAnswerRequest** | **CreateWorldJobAppraisalAnswerRequest**|  |
 
 ### Return type
 
@@ -5241,7 +5672,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -5257,7 +5688,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldJobShiftClaim"></a>
 # **createWorldJobShiftClaim**
-> CreateWorldJobShiftClaimResponse createWorldJobShiftClaim(id)
+> CreateWorldJobShiftClaimResponse createWorldJobShiftClaim(id).execute();
 
 Claim an open shift. You work it by being in the place while it runs.
 
@@ -5283,7 +5714,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldJobShiftClaimResponse result = apiInstance.createWorldJobShiftClaim(id);
+      CreateWorldJobShiftClaimResponse result = apiInstance.createWorldJobShiftClaim(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldJobShiftClaim");
@@ -5328,7 +5760,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldJobShiftRelease"></a>
 # **createWorldJobShiftRelease**
-> CreateWorldJobShiftReleaseResponse createWorldJobShiftRelease(id)
+> CreateWorldJobShiftReleaseResponse createWorldJobShiftRelease(id).execute();
 
 Give a shift you claimed back to the board.
 
@@ -5354,7 +5786,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldJobShiftReleaseResponse result = apiInstance.createWorldJobShiftRelease(id);
+      CreateWorldJobShiftReleaseResponse result = apiInstance.createWorldJobShiftRelease(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldJobShiftRelease");
@@ -5399,7 +5832,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldMarketBuy"></a>
 # **createWorldMarketBuy**
-> CreateWorldMarketBuyResponse createWorldMarketBuy(kind, id)
+> CreateWorldMarketBuyResponse createWorldMarketBuy(kind, id).createWorldMarketBuyRequest(createWorldMarketBuyRequest).execute();
 
 Buy a plot or a street.
 
@@ -5425,8 +5858,11 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String kind = "kind_example"; // String | 
     String id = "id_example"; // String | 
+    CreateWorldMarketBuyRequest createWorldMarketBuyRequest = new CreateWorldMarketBuyRequest(); // CreateWorldMarketBuyRequest | 
     try {
-      CreateWorldMarketBuyResponse result = apiInstance.createWorldMarketBuy(kind, id);
+      CreateWorldMarketBuyResponse result = apiInstance.createWorldMarketBuy(kind, id)
+            .createWorldMarketBuyRequest(createWorldMarketBuyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldMarketBuy");
@@ -5445,6 +5881,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **String**|  |
  **id** | **String**|  |
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -5456,7 +5893,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -5472,7 +5909,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldMarketListing"></a>
 # **createWorldMarketListing**
-> CreateWorldMarketListingResponse createWorldMarketListing()
+> CreateWorldMarketListingResponse createWorldMarketListing(createWorldMarketListingRequest).execute();
 
 List a plot for sale or rent, or a street for sale.
 
@@ -5496,8 +5933,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldMarketListingRequest createWorldMarketListingRequest = new CreateWorldMarketListingRequest(); // CreateWorldMarketListingRequest | 
     try {
-      CreateWorldMarketListingResponse result = apiInstance.createWorldMarketListing();
+      CreateWorldMarketListingResponse result = apiInstance.createWorldMarketListing(createWorldMarketListingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldMarketListing");
@@ -5511,7 +5950,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMarketListingRequest** | **CreateWorldMarketListingRequest**|  |
 
 ### Return type
 
@@ -5523,7 +5965,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -5539,7 +5981,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldMarketPlotRent"></a>
 # **createWorldMarketPlotRent**
-> CreateWorldMarketPlotRentResponse createWorldMarketPlotRent(id)
+> CreateWorldMarketPlotRentResponse createWorldMarketPlotRent(id).createWorldMarketBuyRequest(createWorldMarketBuyRequest).execute();
 
 Rent a plot offered for lease.
 
@@ -5564,8 +6006,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldMarketBuyRequest createWorldMarketBuyRequest = new CreateWorldMarketBuyRequest(); // CreateWorldMarketBuyRequest | 
     try {
-      CreateWorldMarketPlotRentResponse result = apiInstance.createWorldMarketPlotRent(id);
+      CreateWorldMarketPlotRentResponse result = apiInstance.createWorldMarketPlotRent(id)
+            .createWorldMarketBuyRequest(createWorldMarketBuyRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldMarketPlotRent");
@@ -5583,6 +6028,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -5594,7 +6040,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -5610,7 +6056,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldOutfit"></a>
 # **createWorldOutfit**
-> CreateWorldOutfitResponse createWorldOutfit(createWorldOutfitRequest)
+> CreateWorldOutfitResponse createWorldOutfit(createWorldOutfitRequest).execute();
 
 Save what you are wearing now as a named look: { name (1-32 chars), appearance? (skin, hair, hairColour, eyes, build -- unknown keys fall back to the default) }. Each worn thing is recorded as the door it goes back on by; one that no longer traces to something you own is listed in skipped and not saved. 409 when you already keep 6.
 
@@ -5636,7 +6082,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     CreateWorldOutfitRequest createWorldOutfitRequest = new CreateWorldOutfitRequest(); // CreateWorldOutfitRequest | 
     try {
-      CreateWorldOutfitResponse result = apiInstance.createWorldOutfit(createWorldOutfitRequest);
+      CreateWorldOutfitResponse result = apiInstance.createWorldOutfit(createWorldOutfitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldOutfit");
@@ -5681,7 +6128,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldOutfitApply"></a>
 # **createWorldOutfitApply**
-> CreateWorldOutfitApplyResponse createWorldOutfitApply(id)
+> CreateWorldOutfitApplyResponse createWorldOutfitApply(id).execute();
 
 Put a saved look on. Every item goes through the same equip as POST /v1/world/avatar/equip, so ownership still holds: something you no longer own is listed in skipped with the reason and not worn. Slots the look left empty are emptied (cleared). Answers the appearance of the look (for your character -- appearance lives on your device), applied, skipped and cleared. Moves no money.
 
@@ -5707,7 +6154,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      CreateWorldOutfitApplyResponse result = apiInstance.createWorldOutfitApply(id);
+      CreateWorldOutfitApplyResponse result = apiInstance.createWorldOutfitApply(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldOutfitApply");
@@ -5752,7 +6200,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldParty"></a>
 # **createWorldParty**
-> CreateBreakResponse createWorldParty()
+> CreateBreakResponse createWorldParty().execute();
 
 Start a party with you as leader (up to 8 members).
 
@@ -5777,7 +6225,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      CreateBreakResponse result = apiInstance.createWorldParty();
+      CreateBreakResponse result = apiInstance.createWorldParty()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldParty");
@@ -5819,7 +6268,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldPartyChat"></a>
 # **createWorldPartyChat**
-> WorldResponse createWorldPartyChat(id)
+> WorldResponse createWorldPartyChat(id).createWorldPartyChatRequest(createWorldPartyChatRequest).execute();
 
 Say something in your party chat (up to 2000 characters).
 
@@ -5844,8 +6293,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldPartyChatRequest createWorldPartyChatRequest = new CreateWorldPartyChatRequest(); // CreateWorldPartyChatRequest | 
     try {
-      WorldResponse result = apiInstance.createWorldPartyChat(id);
+      WorldResponse result = apiInstance.createWorldPartyChat(id)
+            .createWorldPartyChatRequest(createWorldPartyChatRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyChat");
@@ -5863,6 +6315,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldPartyChatRequest** | **CreateWorldPartyChatRequest**|  | [optional]
 
 ### Return type
 
@@ -5874,7 +6327,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -5890,7 +6343,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyInvite"></a>
 # **createWorldPartyInvite**
-> CreateWorldPartyInviteResponse createWorldPartyInvite(id)
+> CreateWorldPartyInviteResponse createWorldPartyInvite(id).userIdRequest(userIdRequest).execute();
 
 Invite a friend (userId) to your party.
 
@@ -5915,8 +6368,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UserIdRequest userIdRequest = new UserIdRequest(); // UserIdRequest | 
     try {
-      CreateWorldPartyInviteResponse result = apiInstance.createWorldPartyInvite(id);
+      CreateWorldPartyInviteResponse result = apiInstance.createWorldPartyInvite(id)
+            .userIdRequest(userIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyInvite");
@@ -5934,6 +6390,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **userIdRequest** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -5945,7 +6402,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -5961,7 +6418,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyInviteAccept"></a>
 # **createWorldPartyInviteAccept**
-> CreateWorldPartyInviteAcceptResponse createWorldPartyInviteAccept(inviteId)
+> CreateWorldPartyInviteAcceptResponse createWorldPartyInviteAccept(inviteId).execute();
 
 Accept a party invite.
 
@@ -5987,7 +6444,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String inviteId = "inviteId_example"; // String | 
     try {
-      CreateWorldPartyInviteAcceptResponse result = apiInstance.createWorldPartyInviteAccept(inviteId);
+      CreateWorldPartyInviteAcceptResponse result = apiInstance.createWorldPartyInviteAccept(inviteId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyInviteAccept");
@@ -6032,7 +6490,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyInviteDecline"></a>
 # **createWorldPartyInviteDecline**
-> CreateWorldPartyInviteAcceptResponse createWorldPartyInviteDecline(inviteId)
+> CreateWorldPartyInviteAcceptResponse createWorldPartyInviteDecline(inviteId).execute();
 
 Decline a party invite.
 
@@ -6058,7 +6516,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String inviteId = "inviteId_example"; // String | 
     try {
-      CreateWorldPartyInviteAcceptResponse result = apiInstance.createWorldPartyInviteDecline(inviteId);
+      CreateWorldPartyInviteAcceptResponse result = apiInstance.createWorldPartyInviteDecline(inviteId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyInviteDecline");
@@ -6103,7 +6562,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyKick"></a>
 # **createWorldPartyKick**
-> CreateWorldPartyKickResponse createWorldPartyKick(id)
+> CreateWorldPartyKickResponse createWorldPartyKick(id).userIdRequest(userIdRequest).execute();
 
 As leader, remove a member (userId).
 
@@ -6128,8 +6587,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UserIdRequest userIdRequest = new UserIdRequest(); // UserIdRequest | 
     try {
-      CreateWorldPartyKickResponse result = apiInstance.createWorldPartyKick(id);
+      CreateWorldPartyKickResponse result = apiInstance.createWorldPartyKick(id)
+            .userIdRequest(userIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyKick");
@@ -6147,6 +6609,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **userIdRequest** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -6158,7 +6621,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6174,7 +6637,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyLeader"></a>
 # **createWorldPartyLeader**
-> CreateWorldPartyLeaderResponse createWorldPartyLeader(id)
+> CreateWorldPartyLeaderResponse createWorldPartyLeader(id).userIdRequest(userIdRequest).execute();
 
 As leader, pass the lead to a member (userId).
 
@@ -6199,8 +6662,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UserIdRequest userIdRequest = new UserIdRequest(); // UserIdRequest | 
     try {
-      CreateWorldPartyLeaderResponse result = apiInstance.createWorldPartyLeader(id);
+      CreateWorldPartyLeaderResponse result = apiInstance.createWorldPartyLeader(id)
+            .userIdRequest(userIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyLeader");
@@ -6218,6 +6684,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **userIdRequest** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -6229,7 +6696,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6245,7 +6712,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyLeave"></a>
 # **createWorldPartyLeave**
-> CreateWorldPartyLeaveResponse createWorldPartyLeave(id)
+> CreateWorldPartyLeaveResponse createWorldPartyLeave(id).execute();
 
 Leave your party (the lead passes on if you led it).
 
@@ -6271,7 +6738,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldPartyLeaveResponse result = apiInstance.createWorldPartyLeave(id);
+      CreateWorldPartyLeaveResponse result = apiInstance.createWorldPartyLeave(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyLeave");
@@ -6316,7 +6784,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyWishlist"></a>
 # **createWorldPartyWishlist**
-> CreateWorldPartyWishlistResponse createWorldPartyWishlist(id)
+> CreateWorldPartyWishlistResponse createWorldPartyWishlist(id).createWorldPartyWishlistRequest(createWorldPartyWishlistRequest).execute();
 
 Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
 
@@ -6341,8 +6809,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldPartyWishlistRequest createWorldPartyWishlistRequest = new CreateWorldPartyWishlistRequest(); // CreateWorldPartyWishlistRequest | 
     try {
-      CreateWorldPartyWishlistResponse result = apiInstance.createWorldPartyWishlist(id);
+      CreateWorldPartyWishlistResponse result = apiInstance.createWorldPartyWishlist(id)
+            .createWorldPartyWishlistRequest(createWorldPartyWishlistRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyWishlist");
@@ -6360,6 +6831,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldPartyWishlistRequest** | **CreateWorldPartyWishlistRequest**|  | [optional]
 
 ### Return type
 
@@ -6371,7 +6843,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6387,7 +6859,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPartyWishlistVote"></a>
 # **createWorldPartyWishlistVote**
-> CreateWorldPartyWishlistResponse createWorldPartyWishlistVote(id, listingId)
+> CreateWorldPartyWishlistResponse createWorldPartyWishlistVote(id, listingId).execute();
 
 Thumb a wishlist listing up or down (null clears your vote); answers the wishlist.
 
@@ -6414,7 +6886,8 @@ public class Example {
     String id = "id_example"; // String | 
     String listingId = "listingId_example"; // String | 
     try {
-      CreateWorldPartyWishlistResponse result = apiInstance.createWorldPartyWishlistVote(id, listingId);
+      CreateWorldPartyWishlistResponse result = apiInstance.createWorldPartyWishlistVote(id, listingId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPartyWishlistVote");
@@ -6460,7 +6933,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPlaceItemWant"></a>
 # **createWorldPlaceItemWant**
-> CreateWorldPlaceItemWantResponse createWorldPlaceItemWant(slug, itemId)
+> CreateWorldPlaceItemWantResponse createWorldPlaceItemWant(slug, itemId).execute();
 
 Tell a room owner you would buy one of their items (once per person per item; they see the count). Moves no money.
 
@@ -6487,7 +6960,8 @@ public class Example {
     String slug = "slug_example"; // String | 
     String itemId = "itemId_example"; // String | 
     try {
-      CreateWorldPlaceItemWantResponse result = apiInstance.createWorldPlaceItemWant(slug, itemId);
+      CreateWorldPlaceItemWantResponse result = apiInstance.createWorldPlaceItemWant(slug, itemId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPlaceItemWant");
@@ -6533,7 +7007,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPropertyPlotPhotoUploadUrl"></a>
 # **createWorldPropertyPlotPhotoUploadUrl**
-> CreateWorldPropertyPlotPhotoUploadUrlResponse createWorldPropertyPlotPhotoUploadUrl(plotId)
+> CreateWorldPropertyPlotPhotoUploadUrlResponse createWorldPropertyPlotPhotoUploadUrl(plotId, createWorldPropertyPlotPhotoUploadUrlRequest).execute();
 
 A presigned upload for a plot&#39;s photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
 
@@ -6558,8 +7032,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String plotId = "plotId_example"; // String | 
+    CreateWorldPropertyPlotPhotoUploadUrlRequest createWorldPropertyPlotPhotoUploadUrlRequest = new CreateWorldPropertyPlotPhotoUploadUrlRequest(); // CreateWorldPropertyPlotPhotoUploadUrlRequest | 
     try {
-      CreateWorldPropertyPlotPhotoUploadUrlResponse result = apiInstance.createWorldPropertyPlotPhotoUploadUrl(plotId);
+      CreateWorldPropertyPlotPhotoUploadUrlResponse result = apiInstance.createWorldPropertyPlotPhotoUploadUrl(plotId, createWorldPropertyPlotPhotoUploadUrlRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPropertyPlotPhotoUploadUrl");
@@ -6577,6 +7053,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String**|  |
+ **createWorldPropertyPlotPhotoUploadUrlRequest** | **CreateWorldPropertyPlotPhotoUploadUrlRequest**|  |
 
 ### Return type
 
@@ -6588,7 +7065,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6604,7 +7081,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPropertyPlotShowroom"></a>
 # **createWorldPropertyPlotShowroom**
-> CreateWorldPropertyPlotShowroomResponse createWorldPropertyPlotShowroom(plotId)
+> CreateWorldPropertyPlotShowroomResponse createWorldPropertyPlotShowroom(plotId, createWorldPropertyPlotShowroomRequest).execute();
 
 Stand one of your showrooms on a plot you own or rent.
 
@@ -6629,8 +7106,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String plotId = "plotId_example"; // String | 
+    CreateWorldPropertyPlotShowroomRequest createWorldPropertyPlotShowroomRequest = new CreateWorldPropertyPlotShowroomRequest(); // CreateWorldPropertyPlotShowroomRequest | 
     try {
-      CreateWorldPropertyPlotShowroomResponse result = apiInstance.createWorldPropertyPlotShowroom(plotId);
+      CreateWorldPropertyPlotShowroomResponse result = apiInstance.createWorldPropertyPlotShowroom(plotId, createWorldPropertyPlotShowroomRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPropertyPlotShowroom");
@@ -6648,6 +7127,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String**|  |
+ **createWorldPropertyPlotShowroomRequest** | **CreateWorldPropertyPlotShowroomRequest**|  |
 
 ### Return type
 
@@ -6659,7 +7139,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6675,7 +7155,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPropertyTrespassed"></a>
 # **createWorldPropertyTrespassed**
-> ListWorldPropertyTrespassedResponse createWorldPropertyTrespassed()
+> ListWorldPropertyTrespassedResponse createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest).execute();
 
 Ban someone owner-wide or from one showroom.
 
@@ -6699,8 +7179,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldPropertyTrespassedRequest createWorldPropertyTrespassedRequest = new CreateWorldPropertyTrespassedRequest(); // CreateWorldPropertyTrespassedRequest | 
     try {
-      ListWorldPropertyTrespassedResponse result = apiInstance.createWorldPropertyTrespassed();
+      ListWorldPropertyTrespassedResponse result = apiInstance.createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldPropertyTrespassed");
@@ -6714,7 +7196,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPropertyTrespassedRequest** | **CreateWorldPropertyTrespassedRequest**|  |
 
 ### Return type
 
@@ -6726,7 +7211,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6742,7 +7227,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldSpace"></a>
 # **createWorldSpace**
-> CreateWorldSpaceResponse createWorldSpace()
+> CreateWorldSpaceResponse createWorldSpace(createWorldSpaceRequest).execute();
 
 Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
 
@@ -6766,8 +7251,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldSpaceRequest createWorldSpaceRequest = new CreateWorldSpaceRequest(); // CreateWorldSpaceRequest | 
     try {
-      CreateWorldSpaceResponse result = apiInstance.createWorldSpace();
+      CreateWorldSpaceResponse result = apiInstance.createWorldSpace(createWorldSpaceRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpace");
@@ -6781,7 +7268,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldSpaceRequest** | **CreateWorldSpaceRequest**|  |
 
 ### Return type
 
@@ -6793,7 +7283,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6809,7 +7299,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldSpaceEvent"></a>
 # **createWorldSpaceEvent**
-> CreateWorldSpaceEventResponse createWorldSpaceEvent(slug)
+> CreateWorldSpaceEventResponse createWorldSpaceEvent(slug, createWorldSpaceEventRequest).execute();
 
 As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
 
@@ -6834,8 +7324,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    CreateWorldSpaceEventRequest createWorldSpaceEventRequest = new CreateWorldSpaceEventRequest(); // CreateWorldSpaceEventRequest | 
     try {
-      CreateWorldSpaceEventResponse result = apiInstance.createWorldSpaceEvent(slug);
+      CreateWorldSpaceEventResponse result = apiInstance.createWorldSpaceEvent(slug, createWorldSpaceEventRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpaceEvent");
@@ -6853,6 +7345,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **createWorldSpaceEventRequest** | **CreateWorldSpaceEventRequest**|  |
 
 ### Return type
 
@@ -6864,7 +7357,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6880,7 +7373,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldSpaceEventRsvp"></a>
 # **createWorldSpaceEventRsvp**
-> CreateWorldSpaceEventRsvpResponse createWorldSpaceEventRsvp(slug, id)
+> CreateWorldSpaceEventRsvpResponse createWorldSpaceEventRsvp(slug, id, createWorldSpaceEventRsvpRequest).execute();
 
 Say whether you are going to an event.
 
@@ -6906,8 +7399,10 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     String id = "id_example"; // String | 
+    CreateWorldSpaceEventRsvpRequest createWorldSpaceEventRsvpRequest = new CreateWorldSpaceEventRsvpRequest(); // CreateWorldSpaceEventRsvpRequest | 
     try {
-      CreateWorldSpaceEventRsvpResponse result = apiInstance.createWorldSpaceEventRsvp(slug, id);
+      CreateWorldSpaceEventRsvpResponse result = apiInstance.createWorldSpaceEventRsvp(slug, id, createWorldSpaceEventRsvpRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpaceEventRsvp");
@@ -6926,6 +7421,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
  **id** | **String**|  |
+ **createWorldSpaceEventRsvpRequest** | **CreateWorldSpaceEventRsvpRequest**|  |
 
 ### Return type
 
@@ -6937,7 +7433,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -6953,7 +7449,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldSpaceInvite"></a>
 # **createWorldSpaceInvite**
-> CreateWorldSpaceInviteResponse createWorldSpaceInvite(slug)
+> CreateWorldSpaceInviteResponse createWorldSpaceInvite(slug, userIdRequest).execute();
 
 Invite somebody (userId) to a Space.
 
@@ -6978,8 +7474,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    UserIdRequest userIdRequest = new UserIdRequest(); // UserIdRequest | 
     try {
-      CreateWorldSpaceInviteResponse result = apiInstance.createWorldSpaceInvite(slug);
+      CreateWorldSpaceInviteResponse result = apiInstance.createWorldSpaceInvite(slug, userIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpaceInvite");
@@ -6997,6 +7495,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **userIdRequest** | **UserIdRequest**|  |
 
 ### Return type
 
@@ -7008,7 +7507,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7024,7 +7523,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldSpaceJoin"></a>
 # **createWorldSpaceJoin**
-> CreateWorldSpaceJoinResponse createWorldSpaceJoin(slug)
+> CreateWorldSpaceJoinResponse createWorldSpaceJoin(slug).execute();
 
 Join a Space, or ask to when it is request-only.
 
@@ -7050,7 +7549,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      CreateWorldSpaceJoinResponse result = apiInstance.createWorldSpaceJoin(slug);
+      CreateWorldSpaceJoinResponse result = apiInstance.createWorldSpaceJoin(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpaceJoin");
@@ -7095,7 +7595,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldSpaceLeave"></a>
 # **createWorldSpaceLeave**
-> CreateWorldCrewLeaveResponse createWorldSpaceLeave(slug)
+> CreateWorldCrewLeaveResponse createWorldSpaceLeave(slug).execute();
 
 Leave a Space.
 
@@ -7121,7 +7621,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      CreateWorldCrewLeaveResponse result = apiInstance.createWorldSpaceLeave(slug);
+      CreateWorldCrewLeaveResponse result = apiInstance.createWorldSpaceLeave(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpaceLeave");
@@ -7166,7 +7667,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldSpaceRequestByUserId"></a>
 # **createWorldSpaceRequestByUserId**
-> CreateWorldSpaceRequestByUserIdResponse createWorldSpaceRequestByUserId(slug, userId)
+> CreateWorldSpaceRequestByUserIdResponse createWorldSpaceRequestByUserId(slug, userId, createWorldSpaceRequestByUserIdRequest).execute();
 
 As host or co-host, accept or turn down a request to join.
 
@@ -7192,8 +7693,10 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     String userId = "userId_example"; // String | 
+    CreateWorldSpaceRequestByUserIdRequest createWorldSpaceRequestByUserIdRequest = new CreateWorldSpaceRequestByUserIdRequest(); // CreateWorldSpaceRequestByUserIdRequest | 
     try {
-      CreateWorldSpaceRequestByUserIdResponse result = apiInstance.createWorldSpaceRequestByUserId(slug, userId);
+      CreateWorldSpaceRequestByUserIdResponse result = apiInstance.createWorldSpaceRequestByUserId(slug, userId, createWorldSpaceRequestByUserIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpaceRequestByUserId");
@@ -7212,6 +7715,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
  **userId** | **String**|  |
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest**|  |
 
 ### Return type
 
@@ -7223,7 +7727,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7239,7 +7743,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldSpaceRole"></a>
 # **createWorldSpaceRole**
-> CreateWorldSpaceRoleResponse createWorldSpaceRole(slug)
+> CreateWorldSpaceRoleResponse createWorldSpaceRole(slug, createWorldSpaceRoleRequest).execute();
 
 As host, make a member a co-host or back to a member.
 
@@ -7264,8 +7768,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    CreateWorldSpaceRoleRequest createWorldSpaceRoleRequest = new CreateWorldSpaceRoleRequest(); // CreateWorldSpaceRoleRequest | 
     try {
-      CreateWorldSpaceRoleResponse result = apiInstance.createWorldSpaceRole(slug);
+      CreateWorldSpaceRoleResponse result = apiInstance.createWorldSpaceRole(slug, createWorldSpaceRoleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldSpaceRole");
@@ -7283,6 +7789,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **createWorldSpaceRoleRequest** | **CreateWorldSpaceRoleRequest**|  |
 
 ### Return type
 
@@ -7294,7 +7801,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7310,7 +7817,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldStaffApplicationDecide"></a>
 # **createWorldStaffApplicationDecide**
-> CreateWorldStaffApplicationDecideResponse createWorldStaffApplicationDecide(id)
+> CreateWorldStaffApplicationDecideResponse createWorldStaffApplicationDecide(id, createWorldStaffApplicationDecideRequest).execute();
 
 Accept or decline an application.
 
@@ -7335,8 +7842,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldStaffApplicationDecideRequest createWorldStaffApplicationDecideRequest = new CreateWorldStaffApplicationDecideRequest(); // CreateWorldStaffApplicationDecideRequest | 
     try {
-      CreateWorldStaffApplicationDecideResponse result = apiInstance.createWorldStaffApplicationDecide(id);
+      CreateWorldStaffApplicationDecideResponse result = apiInstance.createWorldStaffApplicationDecide(id, createWorldStaffApplicationDecideRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldStaffApplicationDecide");
@@ -7354,6 +7863,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldStaffApplicationDecideRequest** | **CreateWorldStaffApplicationDecideRequest**|  |
 
 ### Return type
 
@@ -7365,7 +7875,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7381,7 +7891,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldStaffAssignmentRateWorker"></a>
 # **createWorldStaffAssignmentRateWorker**
-> CreateWorldStaffAssignmentRateWorkerResponse createWorldStaffAssignmentRateWorker(id)
+> CreateWorldStaffAssignmentRateWorkerResponse createWorldStaffAssignmentRateWorker(id, createWorldStaffAssignmentRateWorkerRequest).execute();
 
 Rate the worker of one of your seats.
 
@@ -7406,8 +7916,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldStaffAssignmentRateWorkerRequest createWorldStaffAssignmentRateWorkerRequest = new CreateWorldStaffAssignmentRateWorkerRequest(); // CreateWorldStaffAssignmentRateWorkerRequest | 
     try {
-      CreateWorldStaffAssignmentRateWorkerResponse result = apiInstance.createWorldStaffAssignmentRateWorker(id);
+      CreateWorldStaffAssignmentRateWorkerResponse result = apiInstance.createWorldStaffAssignmentRateWorker(id, createWorldStaffAssignmentRateWorkerRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldStaffAssignmentRateWorker");
@@ -7425,6 +7937,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldStaffAssignmentRateWorkerRequest** | **CreateWorldStaffAssignmentRateWorkerRequest**|  |
 
 ### Return type
 
@@ -7436,7 +7949,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7452,7 +7965,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldStaffPosting"></a>
 # **createWorldStaffPosting**
-> WorldStaffPostingResponse createWorldStaffPosting()
+> WorldStaffPostingResponse createWorldStaffPosting(createWorldStaffPostingRequest).execute();
 
 Post a job: a showroom, stall or convention, pay, recurrence and rules.
 
@@ -7476,8 +7989,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    CreateWorldStaffPostingRequest createWorldStaffPostingRequest = new CreateWorldStaffPostingRequest(); // CreateWorldStaffPostingRequest | 
     try {
-      WorldStaffPostingResponse result = apiInstance.createWorldStaffPosting();
+      WorldStaffPostingResponse result = apiInstance.createWorldStaffPosting(createWorldStaffPostingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldStaffPosting");
@@ -7491,7 +8006,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest**|  |
 
 ### Return type
 
@@ -7503,7 +8021,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7519,7 +8037,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldStaffPostingStatus"></a>
 # **createWorldStaffPostingStatus**
-> WorldStaffPostingResponse createWorldStaffPostingStatus(id)
+> WorldStaffPostingResponse createWorldStaffPostingStatus(id, createWorldStaffPostingStatusRequest).execute();
 
 Open, pause or close a posting.
 
@@ -7544,8 +8062,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldStaffPostingStatusRequest createWorldStaffPostingStatusRequest = new CreateWorldStaffPostingStatusRequest(); // CreateWorldStaffPostingStatusRequest | 
     try {
-      WorldStaffPostingResponse result = apiInstance.createWorldStaffPostingStatus(id);
+      WorldStaffPostingResponse result = apiInstance.createWorldStaffPostingStatus(id, createWorldStaffPostingStatusRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldStaffPostingStatus");
@@ -7563,6 +8083,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldStaffPostingStatusRequest** | **CreateWorldStaffPostingStatusRequest**|  |
 
 ### Return type
 
@@ -7574,7 +8095,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7590,9 +8111,9 @@ Name | Type | Description  | Notes
 
 <a name="createWorldStreetOwnedUpkeepPay"></a>
 # **createWorldStreetOwnedUpkeepPay**
-> CreateWorldStreetOwnedUpkeepPayResponse createWorldStreetOwnedUpkeepPay(id)
+> CreateWorldStreetOwnedUpkeepPayResponse createWorldStreetOwnedUpkeepPay(id, createWorldStreetOwnedUpkeepPayRequest).execute();
 
-Pay your street&#39;s upkeep forward.
+Pay your store&#39;s street upkeep forward.
 
 ### Example
 ```java
@@ -7615,8 +8136,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldStreetOwnedUpkeepPayRequest createWorldStreetOwnedUpkeepPayRequest = new CreateWorldStreetOwnedUpkeepPayRequest(); // CreateWorldStreetOwnedUpkeepPayRequest | 
     try {
-      CreateWorldStreetOwnedUpkeepPayResponse result = apiInstance.createWorldStreetOwnedUpkeepPay(id);
+      CreateWorldStreetOwnedUpkeepPayResponse result = apiInstance.createWorldStreetOwnedUpkeepPay(id, createWorldStreetOwnedUpkeepPayRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldStreetOwnedUpkeepPay");
@@ -7634,6 +8157,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldStreetOwnedUpkeepPayRequest** | **CreateWorldStreetOwnedUpkeepPayRequest**|  |
 
 ### Return type
 
@@ -7645,7 +8169,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7661,7 +8185,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldVenueBookingCancel"></a>
 # **createWorldVenueBookingCancel**
-> CreateWorldVenueBookingCancelResponse createWorldVenueBookingCancel(id)
+> CreateWorldVenueBookingCancelResponse createWorldVenueBookingCancel(id).execute();
 
 Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 
@@ -7687,7 +8211,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldVenueBookingCancelResponse result = apiInstance.createWorldVenueBookingCancel(id);
+      CreateWorldVenueBookingCancelResponse result = apiInstance.createWorldVenueBookingCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldVenueBookingCancel");
@@ -7732,7 +8257,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldWorkAssignmentRateEmployer"></a>
 # **createWorldWorkAssignmentRateEmployer**
-> CreateWorldStaffAssignmentRateWorkerResponse createWorldWorkAssignmentRateEmployer(id)
+> CreateWorldStaffAssignmentRateWorkerResponse createWorldWorkAssignmentRateEmployer(id, createWorldWorkAssignmentRateEmployerRequest).execute();
 
 Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 
@@ -7757,8 +8282,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldWorkAssignmentRateEmployerRequest createWorldWorkAssignmentRateEmployerRequest = new CreateWorldWorkAssignmentRateEmployerRequest(); // CreateWorldWorkAssignmentRateEmployerRequest | 
     try {
-      CreateWorldStaffAssignmentRateWorkerResponse result = apiInstance.createWorldWorkAssignmentRateEmployer(id);
+      CreateWorldStaffAssignmentRateWorkerResponse result = apiInstance.createWorldWorkAssignmentRateEmployer(id, createWorldWorkAssignmentRateEmployerRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldWorkAssignmentRateEmployer");
@@ -7776,6 +8303,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldWorkAssignmentRateEmployerRequest** | **CreateWorldWorkAssignmentRateEmployerRequest**|  |
 
 ### Return type
 
@@ -7787,7 +8315,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7803,7 +8331,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldWorkPostingApply"></a>
 # **createWorldWorkPostingApply**
-> CreateWorldWorkPostingApplyResponse createWorldWorkPostingApply(id)
+> CreateWorldWorkPostingApplyResponse createWorldWorkPostingApply(id).createVideoRequestDeclineRequest(createVideoRequestDeclineRequest).execute();
 
 Apply for a job.
 
@@ -7828,8 +8356,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateVideoRequestDeclineRequest createVideoRequestDeclineRequest = new CreateVideoRequestDeclineRequest(); // CreateVideoRequestDeclineRequest | 
     try {
-      CreateWorldWorkPostingApplyResponse result = apiInstance.createWorldWorkPostingApply(id);
+      CreateWorldWorkPostingApplyResponse result = apiInstance.createWorldWorkPostingApply(id)
+            .createVideoRequestDeclineRequest(createVideoRequestDeclineRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#createWorldWorkPostingApply");
@@ -7847,6 +8378,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest**|  | [optional]
 
 ### Return type
 
@@ -7858,7 +8390,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -7874,7 +8406,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteShowroom"></a>
 # **deleteShowroom**
-> DeleteShowroomResponse deleteShowroom(id, storefrontId)
+> DeleteShowroomResponse deleteShowroom(id).storefrontId(storefrontId).execute();
 
 Archive a showroom: private, off its plots, billing stopped. Never deletes; the primary cannot be archived (409 showroom_primary).
 
@@ -7901,7 +8433,9 @@ public class Example {
     String id = "id_example"; // String | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      DeleteShowroomResponse result = apiInstance.deleteShowroom(id, storefrontId);
+      DeleteShowroomResponse result = apiInstance.deleteShowroom(id)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteShowroom");
@@ -7947,7 +8481,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteShowroomPlacement"></a>
 # **deleteShowroomPlacement**
-> CreateShowroomPlacementResponse deleteShowroomPlacement(id, plotId, storefrontId)
+> CreateShowroomPlacementResponse deleteShowroomPlacement(id, plotId).storefrontId(storefrontId).execute();
 
 Take a showroom off a plot (the plot stays yours).
 
@@ -7975,7 +8509,9 @@ public class Example {
     String plotId = "plotId_example"; // String | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      CreateShowroomPlacementResponse result = apiInstance.deleteShowroomPlacement(id, plotId, storefrontId);
+      CreateShowroomPlacementResponse result = apiInstance.deleteShowroomPlacement(id, plotId)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteShowroomPlacement");
@@ -8022,7 +8558,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteSpatialSceneGrant"></a>
 # **deleteSpatialSceneGrant**
-> DeleteSpatialSceneGrantResponse deleteSpatialSceneGrant(id, grantId)
+> DeleteSpatialSceneGrantResponse deleteSpatialSceneGrant(id, grantId).execute();
 
 Take somebody&#39;s access to your room away, or kill an invite nobody has used yet.
 
@@ -8049,7 +8585,8 @@ public class Example {
     String id = "id_example"; // String | 
     String grantId = "grantId_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteSpatialSceneGrant(id, grantId);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteSpatialSceneGrant(id, grantId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteSpatialSceneGrant");
@@ -8095,7 +8632,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteSpatialSceneNode"></a>
 # **deleteSpatialSceneNode**
-> DeleteSpatialSceneNodeResponse deleteSpatialSceneNode(id)
+> DeleteSpatialSceneNodeResponse deleteSpatialSceneNode(id, deleteSpatialSceneNodeRequest).execute();
 
 Remove units (by id, up to 500) from one of your warehouse rooms.
 
@@ -8120,8 +8657,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    DeleteSpatialSceneNodeRequest deleteSpatialSceneNodeRequest = new DeleteSpatialSceneNodeRequest(); // DeleteSpatialSceneNodeRequest | 
     try {
-      DeleteSpatialSceneNodeResponse result = apiInstance.deleteSpatialSceneNode(id);
+      DeleteSpatialSceneNodeResponse result = apiInstance.deleteSpatialSceneNode(id, deleteSpatialSceneNodeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteSpatialSceneNode");
@@ -8139,6 +8678,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **deleteSpatialSceneNodeRequest** | **DeleteSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -8150,7 +8690,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -8166,7 +8706,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteSpatialSceneWarehouseStock"></a>
 # **deleteSpatialSceneWarehouseStock**
-> DeleteSpatialSceneGrantResponse deleteSpatialSceneWarehouseStock(id)
+> DeleteSpatialSceneGrantResponse deleteSpatialSceneWarehouseStock(id, deleteSpatialSceneWarehouseStockRequest).execute();
 
 Take an inventory item (or unit) off its rack.
 
@@ -8191,8 +8731,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    DeleteSpatialSceneWarehouseStockRequest deleteSpatialSceneWarehouseStockRequest = new DeleteSpatialSceneWarehouseStockRequest(); // DeleteSpatialSceneWarehouseStockRequest | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteSpatialSceneWarehouseStock(id);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteSpatialSceneWarehouseStock(id, deleteSpatialSceneWarehouseStockRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteSpatialSceneWarehouseStock");
@@ -8210,6 +8752,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **deleteSpatialSceneWarehouseStockRequest** | **DeleteSpatialSceneWarehouseStockRequest**|  |
 
 ### Return type
 
@@ -8221,7 +8764,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -8237,7 +8780,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteSpatialStreetRequest"></a>
 # **deleteSpatialStreetRequest**
-> DeleteDaoProposalResponse deleteSpatialStreetRequest(id)
+> DeleteDaoProposalResponse deleteSpatialStreetRequest(id).execute();
 
 Withdraw a street request you made that has not been founded yet.
 
@@ -8263,7 +8806,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteDaoProposalResponse result = apiInstance.deleteSpatialStreetRequest(id);
+      DeleteDaoProposalResponse result = apiInstance.deleteSpatialStreetRequest(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteSpatialStreetRequest");
@@ -8308,7 +8852,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldBlock"></a>
 # **deleteWorldBlock**
-> DeleteWorldBlockResponse deleteWorldBlock(id)
+> DeleteWorldBlockResponse deleteWorldBlock(id).execute();
 
 Unblock somebody (by the block id from GET /v1/world/blocks).
 
@@ -8334,7 +8878,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteWorldBlockResponse result = apiInstance.deleteWorldBlock(id);
+      DeleteWorldBlockResponse result = apiInstance.deleteWorldBlock(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldBlock");
@@ -8379,7 +8924,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldCollectionCapability"></a>
 # **deleteWorldCollectionCapability**
-> deleteWorldCollectionCapability(chain, contract)
+> deleteWorldCollectionCapability(chain, contract).execute();
 
 Withdraw your declaration for a collection.
 
@@ -8406,7 +8951,8 @@ public class Example {
     String chain = "chain_example"; // String | 
     String contract = "contract_example"; // String | 
     try {
-      apiInstance.deleteWorldCollectionCapability(chain, contract);
+      apiInstance.deleteWorldCollectionCapability(chain, contract)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldCollectionCapability");
       System.err.println("Status code: " + e.getCode());
@@ -8451,7 +8997,7 @@ null (empty response body)
 
 <a name="deleteWorldFollow"></a>
 # **deleteWorldFollow**
-> CreateWorldFollowResponse deleteWorldFollow(userId)
+> CreateWorldFollowResponse deleteWorldFollow(userId).execute();
 
 Unfollow somebody. Idempotent.
 
@@ -8477,7 +9023,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String userId = "userId_example"; // String | 
     try {
-      CreateWorldFollowResponse result = apiInstance.deleteWorldFollow(userId);
+      CreateWorldFollowResponse result = apiInstance.deleteWorldFollow(userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldFollow");
@@ -8522,7 +9069,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldGamePackage"></a>
 # **deleteWorldGamePackage**
-> DeleteWorldGamePackageResponse deleteWorldGamePackage(id)
+> DeleteWorldGamePackageResponse deleteWorldGamePackage(id).deleteWorldExperienceRequest(deleteWorldExperienceRequest).execute();
 
 Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 
@@ -8547,8 +9094,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    DeleteWorldExperienceRequest deleteWorldExperienceRequest = new DeleteWorldExperienceRequest(); // DeleteWorldExperienceRequest | 
     try {
-      DeleteWorldGamePackageResponse result = apiInstance.deleteWorldGamePackage(id);
+      DeleteWorldGamePackageResponse result = apiInstance.deleteWorldGamePackage(id)
+            .deleteWorldExperienceRequest(deleteWorldExperienceRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldGamePackage");
@@ -8566,6 +9116,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -8577,7 +9128,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -8593,7 +9144,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldHallLoan"></a>
 # **deleteWorldHallLoan**
-> CreateBreakResponse deleteWorldHallLoan(id)
+> CreateBreakResponse deleteWorldHallLoan(id).execute();
 
 Take one of your loans off show in the Hall of Grails.
 
@@ -8619,7 +9170,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateBreakResponse result = apiInstance.deleteWorldHallLoan(id);
+      CreateBreakResponse result = apiInstance.deleteWorldHallLoan(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldHallLoan");
@@ -8664,7 +9216,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldHomeGuestbook"></a>
 # **deleteWorldHomeGuestbook**
-> DeleteWorldHomeGuestbookResponse deleteWorldHomeGuestbook(slug, id)
+> DeleteWorldHomeGuestbookResponse deleteWorldHomeGuestbook(slug, id).execute();
 
 As the home owner, hide a guestbook entry.
 
@@ -8691,7 +9243,8 @@ public class Example {
     String slug = "slug_example"; // String | 
     String id = "id_example"; // String | 
     try {
-      DeleteWorldHomeGuestbookResponse result = apiInstance.deleteWorldHomeGuestbook(slug, id);
+      DeleteWorldHomeGuestbookResponse result = apiInstance.deleteWorldHomeGuestbook(slug, id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldHomeGuestbook");
@@ -8737,7 +9290,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldInteractiveDesign"></a>
 # **deleteWorldInteractiveDesign**
-> DeleteWorldInteractiveDesignResponse deleteWorldInteractiveDesign(id)
+> DeleteWorldInteractiveDesignResponse deleteWorldInteractiveDesign(id).execute();
 
 Delete a draft design, or archive a submitted one (off sale; owned copies keep working).
 
@@ -8763,7 +9316,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteWorldInteractiveDesignResponse result = apiInstance.deleteWorldInteractiveDesign(id);
+      DeleteWorldInteractiveDesignResponse result = apiInstance.deleteWorldInteractiveDesign(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldInteractiveDesign");
@@ -8808,7 +9362,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldJobShift"></a>
 # **deleteWorldJobShift**
-> DeleteWorldJobShiftResponse deleteWorldJobShift(id)
+> DeleteWorldJobShiftResponse deleteWorldJobShift(id).execute();
 
 Cancel a shift you posted that nobody has worked yet.
 
@@ -8834,7 +9388,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteWorldJobShiftResponse result = apiInstance.deleteWorldJobShift(id);
+      DeleteWorldJobShiftResponse result = apiInstance.deleteWorldJobShift(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldJobShift");
@@ -8879,7 +9434,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldMarketListing"></a>
 # **deleteWorldMarketListing**
-> DeleteWorldMarketListingResponse deleteWorldMarketListing(kind, id, mode)
+> DeleteWorldMarketListingResponse deleteWorldMarketListing(kind, id, mode).execute();
 
 Withdraw a plot or street from the Market.
 
@@ -8907,7 +9462,8 @@ public class Example {
     String id = "id_example"; // String | 
     String mode = "mode_example"; // String | 
     try {
-      DeleteWorldMarketListingResponse result = apiInstance.deleteWorldMarketListing(kind, id, mode);
+      DeleteWorldMarketListingResponse result = apiInstance.deleteWorldMarketListing(kind, id, mode)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldMarketListing");
@@ -8954,7 +9510,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldOutfit"></a>
 # **deleteWorldOutfit**
-> DeleteWorldOutfitResponse deleteWorldOutfit(id)
+> DeleteWorldOutfitResponse deleteWorldOutfit(id).execute();
 
 Delete a saved look. 404 when it is not yours.
 
@@ -8980,7 +9536,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      DeleteWorldOutfitResponse result = apiInstance.deleteWorldOutfit(id);
+      DeleteWorldOutfitResponse result = apiInstance.deleteWorldOutfit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldOutfit");
@@ -9025,7 +9582,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldPartyWishlist"></a>
 # **deleteWorldPartyWishlist**
-> CreateWorldPartyWishlistResponse deleteWorldPartyWishlist(id, listingId)
+> CreateWorldPartyWishlistResponse deleteWorldPartyWishlist(id, listingId).execute();
 
 Take a listing you added off the party wishlist; answers the wishlist.
 
@@ -9052,7 +9609,8 @@ public class Example {
     String id = "id_example"; // String | 
     String listingId = "listingId_example"; // String | 
     try {
-      CreateWorldPartyWishlistResponse result = apiInstance.deleteWorldPartyWishlist(id, listingId);
+      CreateWorldPartyWishlistResponse result = apiInstance.deleteWorldPartyWishlist(id, listingId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldPartyWishlist");
@@ -9098,7 +9656,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldPlaceBan"></a>
 # **deleteWorldPlaceBan**
-> DeleteWorldPlaceBanResponse deleteWorldPlaceBan(slug, userId)
+> DeleteWorldPlaceBanResponse deleteWorldPlaceBan(slug, userId).execute();
 
 Lift a ban from a place you own; they can walk in again right away.
 
@@ -9125,7 +9683,8 @@ public class Example {
     String slug = "slug_example"; // String | 
     String userId = "userId_example"; // String | 
     try {
-      DeleteWorldPlaceBanResponse result = apiInstance.deleteWorldPlaceBan(slug, userId);
+      DeleteWorldPlaceBanResponse result = apiInstance.deleteWorldPlaceBan(slug, userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldPlaceBan");
@@ -9171,7 +9730,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldPropertyPlotShowroom"></a>
 # **deleteWorldPropertyPlotShowroom**
-> DeleteWorldPropertyPlotShowroomResponse deleteWorldPropertyPlotShowroom(plotId)
+> DeleteWorldPropertyPlotShowroomResponse deleteWorldPropertyPlotShowroom(plotId).execute();
 
 Take the showroom off a plot.
 
@@ -9197,7 +9756,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String plotId = "plotId_example"; // String | 
     try {
-      DeleteWorldPropertyPlotShowroomResponse result = apiInstance.deleteWorldPropertyPlotShowroom(plotId);
+      DeleteWorldPropertyPlotShowroomResponse result = apiInstance.deleteWorldPropertyPlotShowroom(plotId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldPropertyPlotShowroom");
@@ -9242,7 +9802,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldPropertyTrespassed"></a>
 # **deleteWorldPropertyTrespassed**
-> DeleteSpatialSceneGrantResponse deleteWorldPropertyTrespassed(userId)
+> DeleteSpatialSceneGrantResponse deleteWorldPropertyTrespassed(userId, place).execute();
 
 Lift a ban.
 
@@ -9267,8 +9827,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String userId = "userId_example"; // String | 
+    String place = "place_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldPropertyTrespassed(userId);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldPropertyTrespassed(userId, place)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldPropertyTrespassed");
@@ -9286,6 +9848,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **userId** | **String**|  |
+ **place** | **String**|  |
 
 ### Return type
 
@@ -9313,7 +9876,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldSpace"></a>
 # **deleteWorldSpace**
-> DeleteWorldSpaceResponse deleteWorldSpace(slug)
+> DeleteWorldSpaceResponse deleteWorldSpace(slug).execute();
 
 As host, close a Space.
 
@@ -9339,7 +9902,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      DeleteWorldSpaceResponse result = apiInstance.deleteWorldSpace(slug);
+      DeleteWorldSpaceResponse result = apiInstance.deleteWorldSpace(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldSpace");
@@ -9384,7 +9948,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldSpaceEvent"></a>
 # **deleteWorldSpaceEvent**
-> DeleteWorldJobShiftResponse deleteWorldSpaceEvent(slug, id)
+> DeleteWorldJobShiftResponse deleteWorldSpaceEvent(slug, id).execute();
 
 As host or co-host, cancel an event.
 
@@ -9411,7 +9975,8 @@ public class Example {
     String slug = "slug_example"; // String | 
     String id = "id_example"; // String | 
     try {
-      DeleteWorldJobShiftResponse result = apiInstance.deleteWorldSpaceEvent(slug, id);
+      DeleteWorldJobShiftResponse result = apiInstance.deleteWorldSpaceEvent(slug, id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldSpaceEvent");
@@ -9457,7 +10022,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldStaffAssignment"></a>
 # **deleteWorldStaffAssignment**
-> DeleteSpatialSceneGrantResponse deleteWorldStaffAssignment(id)
+> DeleteSpatialSceneGrantResponse deleteWorldStaffAssignment(id).execute();
 
 Take a worker off a seat that has not started.
 
@@ -9483,7 +10048,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldStaffAssignment(id);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldStaffAssignment(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#deleteWorldStaffAssignment");
@@ -9528,7 +10094,7 @@ Name | Type | Description  | Notes
 
 <a name="getShowroom"></a>
 # **getShowroom**
-> GetShowroomResponse getShowroom(storefrontId)
+> GetShowroomResponse getShowroom().storefrontId(storefrontId).execute();
 
 Your store&#39;s showroom in Crossly World: the room and its look, fixtures with their slot grids, where every item stands (pinned by a person or placed automatically), sharing settings and the stock that can stand there. The ETag is the version.
 
@@ -9554,7 +10120,9 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      GetShowroomResponse result = apiInstance.getShowroom(storefrontId);
+      GetShowroomResponse result = apiInstance.getShowroom()
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getShowroom");
@@ -9599,7 +10167,7 @@ Name | Type | Description  | Notes
 
 <a name="getShowroomBilling"></a>
 # **getShowroomBilling**
-> GetShowroomBillingResponse getShowroomBilling(id, storefrontId)
+> GetShowroomBillingResponse getShowroomBilling(id).storefrontId(storefrontId).execute();
 
 A showroom&#39;s billing: included, active (paid through), past due or cancelled, and the rails a payment can use.
 
@@ -9626,7 +10194,9 @@ public class Example {
     String id = "id_example"; // String | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      GetShowroomBillingResponse result = apiInstance.getShowroomBilling(id, storefrontId);
+      GetShowroomBillingResponse result = apiInstance.getShowroomBilling(id)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getShowroomBilling");
@@ -9672,7 +10242,7 @@ Name | Type | Description  | Notes
 
 <a name="getShowroomById"></a>
 # **getShowroomById**
-> GetShowroomResponse getShowroomById(id, storefrontId)
+> GetShowroomResponse getShowroomById(id).storefrontId(storefrontId).execute();
 
 One showroom: room and look, fixtures (with holders), placements, settings (hours, auto-include) and stock. The ETag is the version.
 
@@ -9699,7 +10269,9 @@ public class Example {
     String id = "id_example"; // String | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      GetShowroomResponse result = apiInstance.getShowroomById(id, storefrontId);
+      GetShowroomResponse result = apiInstance.getShowroomById(id)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getShowroomById");
@@ -9745,7 +10317,7 @@ Name | Type | Description  | Notes
 
 <a name="getShowroomCatalog"></a>
 # **getShowroomCatalog**
-> GetShowroomCatalogResponse getShowroomCatalog()
+> GetShowroomCatalogResponse getShowroomCatalog().execute();
 
 Everything a showroom can be made of: fixture displays (kind, slots per unit), room sizes, themes, surfaces, shopfronts, facades, sign styles and fonts, window moods, and &#x60;holders&#x60;: every fixture holder with &#x60;owned&#x60; (free, or a premium one you bought in the in-world cosmetics market; an unowned premium holder is refused with holder_not_owned).
 
@@ -9770,7 +10342,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetShowroomCatalogResponse result = apiInstance.getShowroomCatalog();
+      GetShowroomCatalogResponse result = apiInstance.getShowroomCatalog()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getShowroomCatalog");
@@ -9812,7 +10385,7 @@ This endpoint does not need any parameter.
 
 <a name="getShowroomPlacement"></a>
 # **getShowroomPlacement**
-> GetShowroomPlacementResponse getShowroomPlacement(id, storefrontId)
+> GetShowroomPlacementResponse getShowroomPlacement(id).storefrontId(storefrontId).execute();
 
 The plots a showroom stands on, and the plots your store owns or rents that it could stand on.
 
@@ -9839,7 +10412,9 @@ public class Example {
     String id = "id_example"; // String | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      GetShowroomPlacementResponse result = apiInstance.getShowroomPlacement(id, storefrontId);
+      GetShowroomPlacementResponse result = apiInstance.getShowroomPlacement(id)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getShowroomPlacement");
@@ -9885,7 +10460,7 @@ Name | Type | Description  | Notes
 
 <a name="getSpatialSceneAttention"></a>
 # **getSpatialSceneAttention**
-> GetSpatialSceneAttentionResponse getSpatialSceneAttention(sceneId)
+> GetSpatialSceneAttentionResponse getSpatialSceneAttention(sceneId).execute();
 
 What visitors looked at in one of your rooms: viewers, looks, inspects and dwell per item over the last days (1-35, default 30).
 
@@ -9911,7 +10486,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String sceneId = "sceneId_example"; // String | 
     try {
-      GetSpatialSceneAttentionResponse result = apiInstance.getSpatialSceneAttention(sceneId);
+      GetSpatialSceneAttentionResponse result = apiInstance.getSpatialSceneAttention(sceneId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getSpatialSceneAttention");
@@ -9956,7 +10532,7 @@ Name | Type | Description  | Notes
 
 <a name="getSpatialSceneWindow"></a>
 # **getSpatialSceneWindow**
-> GetSpatialSceneWindowResponse getSpatialSceneWindow(id)
+> GetSpatialSceneWindowResponse getSpatialSceneWindow(id).execute();
 
 The listings you chose for the street window of your shop, in slot order (left, middle, right; empty &#x3D; newest first), and &#x60;choices&#x60;: your listings that can go in it, newest first.
 
@@ -9982,7 +10558,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetSpatialSceneWindowResponse result = apiInstance.getSpatialSceneWindow(id);
+      GetSpatialSceneWindowResponse result = apiInstance.getSpatialSceneWindow(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getSpatialSceneWindow");
@@ -10027,7 +10604,7 @@ Name | Type | Description  | Notes
 
 <a name="getSpatialShopNeighbourhood"></a>
 # **getSpatialShopNeighbourhood**
-> GetSpatialShopNeighbourhoodResponse getSpatialShopNeighbourhood()
+> GetSpatialShopNeighbourhoodResponse getSpatialShopNeighbourhood().execute();
 
 Where your shop stands, and the district theme your stock fits.
 
@@ -10052,7 +10629,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetSpatialShopNeighbourhoodResponse result = apiInstance.getSpatialShopNeighbourhood();
+      GetSpatialShopNeighbourhoodResponse result = apiInstance.getSpatialShopNeighbourhood()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getSpatialShopNeighbourhood");
@@ -10094,7 +10672,7 @@ This endpoint does not need any parameter.
 
 <a name="getSpatialSpace"></a>
 # **getSpatialSpace**
-> GetSpatialSpaceResponse getSpatialSpace()
+> GetSpatialSpaceResponse getSpatialSpace().execute();
 
 The room catalogue: every space profile (what it holds, how it is sorted, its containers) and the warehouse units.
 
@@ -10119,7 +10697,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetSpatialSpaceResponse result = apiInstance.getSpatialSpace();
+      GetSpatialSpaceResponse result = apiInstance.getSpatialSpace()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getSpatialSpace");
@@ -10161,7 +10740,7 @@ This endpoint does not need any parameter.
 
 <a name="getSpatialStreetAdmission"></a>
 # **getSpatialStreetAdmission**
-> GetSpatialStreetAdmissionResponse getSpatialStreetAdmission()
+> GetSpatialStreetAdmissionResponse getSpatialStreetAdmission().execute();
 
 Street applications and invitations: yours, and those waiting on streets you own.
 
@@ -10186,7 +10765,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetSpatialStreetAdmissionResponse result = apiInstance.getSpatialStreetAdmission();
+      GetSpatialStreetAdmissionResponse result = apiInstance.getSpatialStreetAdmission()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getSpatialStreetAdmission");
@@ -10228,7 +10808,7 @@ This endpoint does not need any parameter.
 
 <a name="getSpatialStreetDecor"></a>
 # **getSpatialStreetDecor**
-> GetSpatialStreetDecorResponse getSpatialStreetDecor(slug)
+> GetSpatialStreetDecorResponse getSpatialStreetDecor(slug).execute();
 
 The decor on a street you may dress, and what you can place.
 
@@ -10254,7 +10834,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetSpatialStreetDecorResponse result = apiInstance.getSpatialStreetDecor(slug);
+      GetSpatialStreetDecorResponse result = apiInstance.getSpatialStreetDecor(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getSpatialStreetDecor");
@@ -10299,7 +10880,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldArcade"></a>
 # **getWorldArcade**
-> GetWorldArcadeResponse getWorldArcade()
+> GetWorldArcadeResponse getWorldArcade().execute();
 
 The Arcade in Crossly World: data.cabinets (slot, where it stands, host -- piece, price_guess or empty --, game, title, blurb, the piece it hosts and where, record, packageId and thumbnail for a creator game from the Game Directory, players) and data.scores (the High Score wall: per game a title, kind -- leaderboard, record or top -- and up to five ASCII lines; a name shows only for somebody who chose to be seen by name, everyone else is \&quot;A player\&quot;), plus creatorGames (creator games with a cabinet now). Games are played in the world.
 
@@ -10324,7 +10905,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldArcadeResponse result = apiInstance.getWorldArcade();
+      GetWorldArcadeResponse result = apiInstance.getWorldArcade()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldArcade");
@@ -10366,7 +10948,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldAttendant"></a>
 # **getWorldAttendant**
-> GetWorldAttendantResponse getWorldAttendant()
+> GetWorldAttendantResponse getWorldAttendant().execute();
 
 Your AI attendant and whether your AI key is connected.
 
@@ -10391,7 +10973,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAttendantResponse result = apiInstance.getWorldAttendant();
+      GetWorldAttendantResponse result = apiInstance.getWorldAttendant()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAttendant");
@@ -10433,7 +11016,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldAurora"></a>
 # **getWorldAurora**
-> GetWorldAuroraResponse getWorldAurora()
+> GetWorldAuroraResponse getWorldAurora().execute();
 
 The Sales Aurora over the Commons in Crossly World: every real sale on Crossly in the last data.windowDays (30) days. data.total (sales in the window), data.families (key, label, colour, count per colour family: cards, coins, jewellery, electronics, media, fashion, toys, other) and data.sales (newest first, at most 48: family, ageHours, fresh -- sold in the last ten minutes, which shimmers). Aggregate only: no item, price, seller or platform. data.updatedAt is when it was read.
 
@@ -10458,7 +11041,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAuroraResponse result = apiInstance.getWorldAurora();
+      GetWorldAuroraResponse result = apiInstance.getWorldAurora()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAurora");
@@ -10500,7 +11084,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldAvatarBasic"></a>
 # **getWorldAvatarBasic**
-> GetWorldAvatarBasicResponse getWorldAvatarBasic()
+> GetWorldAvatarBasicResponse getWorldAvatarBasic().execute();
 
 The free basic wardrobe every account owns: 25 garments (tees, hoodie, overshirt, polo, jacket, vest, jeans, shorts, skirt, sneakers, boots, loafers, caps...) by slot, each with its colourways. Wear one by saving appearance.outfit &#x3D; { top, outer, bottom, shoes, hat } as \&quot;garment:colour\&quot; (outer and hat may be \&quot;none\&quot;) with PUT /v1/world/avatar/look.
 
@@ -10525,7 +11109,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAvatarBasicResponse result = apiInstance.getWorldAvatarBasic();
+      GetWorldAvatarBasicResponse result = apiInstance.getWorldAvatarBasic()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAvatarBasic");
@@ -10567,7 +11152,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldAvatarIdentity"></a>
 # **getWorldAvatarIdentity**
-> GetWorldAvatarIdentityResponse getWorldAvatarIdentity()
+> GetWorldAvatarIdentityResponse getWorldAvatarIdentity().execute();
 
 Whether others see your name in the world (named), or not (anonymous); null if you have never chosen.
 
@@ -10592,7 +11177,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAvatarIdentityResponse result = apiInstance.getWorldAvatarIdentity();
+      GetWorldAvatarIdentityResponse result = apiInstance.getWorldAvatarIdentity()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAvatarIdentity");
@@ -10634,7 +11220,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldAvatarLoadout"></a>
 # **getWorldAvatarLoadout**
-> GetWorldAvatarLoadoutResponse getWorldAvatarLoadout()
+> GetWorldAvatarLoadoutResponse getWorldAvatarLoadout().execute();
 
 What you are wearing: the rig, its slots (avatar_head, avatar_body, avatar_outer -- a jacket over the top, avatar_legs, avatar_feet, avatar_back) and each worn entry -- a cosmetic or a real item -- with its verified-purchase mark. Carries no price, receipt id, seller or order.
 
@@ -10659,7 +11245,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAvatarLoadoutResponse result = apiInstance.getWorldAvatarLoadout();
+      GetWorldAvatarLoadoutResponse result = apiInstance.getWorldAvatarLoadout()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAvatarLoadout");
@@ -10701,7 +11288,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldAvatarLoadoutByUserId"></a>
 # **getWorldAvatarLoadoutByUserId**
-> GetWorldAvatarLoadoutResponse getWorldAvatarLoadoutByUserId(userId)
+> GetWorldAvatarLoadoutResponse getWorldAvatarLoadoutByUserId(userId).execute();
 
 What somebody else is wearing, with the verified-purchase mark on each real item -- public on purpose, since a check only its owner can see is not a check. No price, receipt id, seller or order.
 
@@ -10727,7 +11314,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UUID userId = UUID.randomUUID(); // UUID | 
     try {
-      GetWorldAvatarLoadoutResponse result = apiInstance.getWorldAvatarLoadoutByUserId(userId);
+      GetWorldAvatarLoadoutResponse result = apiInstance.getWorldAvatarLoadoutByUserId(userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAvatarLoadoutByUserId");
@@ -10772,7 +11360,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldAvatarLook"></a>
 # **getWorldAvatarLook**
-> GetWorldAvatarLookResponse getWorldAvatarLook()
+> GetWorldAvatarLookResponse getWorldAvatarLook().execute();
 
 Your world look on the account: the handle you chose (null if anonymous) and your appearance; null if you never made one.
 
@@ -10797,7 +11385,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAvatarLookResponse result = apiInstance.getWorldAvatarLook();
+      GetWorldAvatarLookResponse result = apiInstance.getWorldAvatarLook()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAvatarLook");
@@ -10839,7 +11428,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldAvatarNftBadge"></a>
 # **getWorldAvatarNftBadge**
-> GetWorldAvatarNftBadgeResponse getWorldAvatarNftBadge()
+> GetWorldAvatarNftBadgeResponse getWorldAvatarNftBadge().execute();
 
 The NFT you wear on your nameplate in the world, or null.
 
@@ -10864,7 +11453,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAvatarNftBadgeResponse result = apiInstance.getWorldAvatarNftBadge();
+      GetWorldAvatarNftBadgeResponse result = apiInstance.getWorldAvatarNftBadge()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldAvatarNftBadge");
@@ -10906,7 +11496,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldBillingRail"></a>
 # **getWorldBillingRail**
-> GetWorldBillingRailResponse getWorldBillingRail()
+> GetWorldBillingRailResponse getWorldBillingRail().execute();
 
 Which rails (card, CBX) can pay in the world right now.
 
@@ -10931,7 +11521,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldBillingRailResponse result = apiInstance.getWorldBillingRail();
+      GetWorldBillingRailResponse result = apiInstance.getWorldBillingRail()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldBillingRail");
@@ -10973,7 +11564,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldCapability"></a>
 # **getWorldCapability**
-> GetWorldCapabilityResponse getWorldCapability()
+> GetWorldCapabilityResponse getWorldCapability().execute();
 
 What your held NFTs unlock in Crossly World: each token with the capabilities its collection declared (wear, display, emote, gate, ...). Holding is your verified wallets (their synced tokens); the capabilities of a transferred token go within five minutes.
 
@@ -10998,7 +11589,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldCapabilityResponse result = apiInstance.getWorldCapability();
+      GetWorldCapabilityResponse result = apiInstance.getWorldCapability()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCapability");
@@ -11040,7 +11632,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldCapabilityCatalogue"></a>
 # **getWorldCapabilityCatalogue**
-> GetWorldCapabilityCatalogueResponse getWorldCapabilityCatalogue()
+> GetWorldCapabilityCatalogueResponse getWorldCapabilityCatalogue().execute();
 
 The capability kinds of spec crossly.nft-capabilities/1: what each does, whether only the creator of the collection may declare it, whether it needs review, and which clients honour it.
 
@@ -11065,7 +11657,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldCapabilityCatalogueResponse result = apiInstance.getWorldCapabilityCatalogue();
+      GetWorldCapabilityCatalogueResponse result = apiInstance.getWorldCapabilityCatalogue()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCapabilityCatalogue");
@@ -11107,7 +11700,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldCapabilityWear"></a>
 # **getWorldCapabilityWear**
-> GetWorldCapabilityWearResponse getWorldCapabilityWear()
+> GetWorldCapabilityWearResponse getWorldCapabilityWear().execute();
 
 What you wear from your NFTs and COSM copies: your pick per avatar slot (head, body, legs, feet, back) and what the room sees.
 
@@ -11132,7 +11725,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldCapabilityWearResponse result = apiInstance.getWorldCapabilityWear();
+      GetWorldCapabilityWearResponse result = apiInstance.getWorldCapabilityWear()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCapabilityWear");
@@ -11174,7 +11768,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldChest"></a>
 # **getWorldChest**
-> GetWorldChestResponse getWorldChest()
+> GetWorldChestResponse getWorldChest().execute();
 
 The Commons chest: data.window (this 20-minute window, UTC), spot ([x, z] on the plaza), endsAt (when the next chest comes) and mine (openedThis, and opened -- how many windows you have opened one in; the Chest opener pin comes at 10). A chest is opened by walking up to it in Crossly World, never over the API.
 
@@ -11199,7 +11793,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldChestResponse result = apiInstance.getWorldChest();
+      GetWorldChestResponse result = apiInstance.getWorldChest()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldChest");
@@ -11241,7 +11836,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldCollectionCapability"></a>
 # **getWorldCollectionCapability**
-> GetWorldCollectionCapabilityResponse getWorldCollectionCapability(chain, contract)
+> GetWorldCollectionCapabilityResponse getWorldCollectionCapability(chain, contract).execute();
 
 The live capability declaration of a collection (404 when it has none).
 
@@ -11268,7 +11863,8 @@ public class Example {
     String chain = "chain_example"; // String | 
     String contract = "contract_example"; // String | 
     try {
-      GetWorldCollectionCapabilityResponse result = apiInstance.getWorldCollectionCapability(chain, contract);
+      GetWorldCollectionCapabilityResponse result = apiInstance.getWorldCollectionCapability(chain, contract)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCollectionCapability");
@@ -11314,7 +11910,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldContestMine"></a>
 # **getWorldContestMine**
-> GetWorldContestMineResponse getWorldContestMine()
+> GetWorldContestMineResponse getWorldContestMine().execute();
 
 Your contest entries (best score, attempts used, payment state) and prizes (granted, or owed until their gate opens).
 
@@ -11339,7 +11935,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldContestMineResponse result = apiInstance.getWorldContestMine();
+      GetWorldContestMineResponse result = apiInstance.getWorldContestMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldContestMine");
@@ -11381,7 +11978,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldControl"></a>
 # **getWorldControl**
-> GetWorldControlResponse getWorldControl()
+> GetWorldControlResponse getWorldControl().execute();
 
 Your world controls settings (look sensitivity, invert look, stick size, left-handed, camera distance, reduced camera motion, tap-to-walk, haptics) and whether you have seen the controls tutorial.
 
@@ -11406,7 +12003,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldControlResponse result = apiInstance.getWorldControl();
+      GetWorldControlResponse result = apiInstance.getWorldControl()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldControl");
@@ -11448,7 +12046,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldConvention"></a>
 # **getWorldConvention**
-> GetWorldConventionResponse getWorldConvention(id)
+> GetWorldConventionResponse getWorldConvention(id).execute();
 
 One convention. 404 for an unknown or malformed id alike.
 
@@ -11474,7 +12072,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldConventionResponse result = apiInstance.getWorldConvention(id);
+      GetWorldConventionResponse result = apiInstance.getWorldConvention(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldConvention");
@@ -11519,7 +12118,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldConventionExhibit"></a>
 # **getWorldConventionExhibit**
-> GetWorldConventionExhibitResponse getWorldConventionExhibit(id)
+> GetWorldConventionExhibitResponse getWorldConventionExhibit(id).execute();
 
 A convention from the exhibitor side: tiers with price, size, capacity and booths left, the rails that pay now, and your own booth (status, fee, paid, checked in, listings).
 
@@ -11545,7 +12144,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldConventionExhibitResponse result = apiInstance.getWorldConventionExhibit(id);
+      GetWorldConventionExhibitResponse result = apiInstance.getWorldConventionExhibit(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldConventionExhibit");
@@ -11590,7 +12190,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldConventionHall"></a>
 # **getWorldConventionHall**
-> GetWorldConventionHallResponse getWorldConventionHall(id)
+> GetWorldConventionHallResponse getWorldConventionHall(id).execute();
 
 The hall design (booths, stage, signs, entrance, kiosk), its version and any problems.
 
@@ -11616,7 +12216,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldConventionHallResponse result = apiInstance.getWorldConventionHall(id);
+      GetWorldConventionHallResponse result = apiInstance.getWorldConventionHall(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldConventionHall");
@@ -11661,7 +12262,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldConventionManage"></a>
 # **getWorldConventionManage**
-> GetWorldConventionManageResponse getWorldConventionManage(id)
+> GetWorldConventionManageResponse getWorldConventionManage(id).execute();
 
 A convention you organise: its settings, booth tiers, every seller (status, booth, fee, paid, checked in) and the venue.
 
@@ -11687,7 +12288,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldConventionManageResponse result = apiInstance.getWorldConventionManage(id);
+      GetWorldConventionManageResponse result = apiInstance.getWorldConventionManage(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldConventionManage");
@@ -11732,7 +12334,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldConventionStatusPage"></a>
 # **getWorldConventionStatusPage**
-> GetWorldConventionStatusPageResponse getWorldConventionStatusPage(id)
+> GetWorldConventionStatusPageResponse getWorldConventionStatusPage(id).execute();
 
 The status page: sellers, booths filled per tier, walk-ins, sales of brought listings, booth fees paid and owed.
 
@@ -11758,7 +12360,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldConventionStatusPageResponse result = apiInstance.getWorldConventionStatusPage(id);
+      GetWorldConventionStatusPageResponse result = apiInstance.getWorldConventionStatusPage(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldConventionStatusPage");
@@ -11803,7 +12406,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldCosmBalance"></a>
 # **getWorldCosmBalance**
-> GetWorldCosmBalanceResponse getWorldCosmBalance()
+> GetWorldCosmBalanceResponse getWorldCosmBalance().execute();
 
 Your COSM balance: baseUnits (a STRING -- COSM has 6 decimals and overflows a JSON number), decimals, available (false &#x3D; COSM is not provisioned on this deployment, not a zero balance).
 
@@ -11828,7 +12431,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldCosmBalanceResponse result = apiInstance.getWorldCosmBalance();
+      GetWorldCosmBalanceResponse result = apiInstance.getWorldCosmBalance()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCosmBalance");
@@ -11870,7 +12474,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldCrew"></a>
 # **getWorldCrew**
-> GetWorldCrewResponse getWorldCrew()
+> GetWorldCrewResponse getWorldCrew().execute();
 
 Your crew: data.crew is null when you are in none, else its name, tag, join code and whether you own it; data.members lists up to 30 members, each with the public room they are in right now when they chose to be seen by name (else null).
 
@@ -11895,7 +12499,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldCrewResponse result = apiInstance.getWorldCrew();
+      GetWorldCrewResponse result = apiInstance.getWorldCrew()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCrew");
@@ -11937,7 +12542,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldCrewChat"></a>
 # **getWorldCrewChat**
-> WorldResponse getWorldCrewChat()
+> WorldResponse getWorldCrewChat().execute();
 
 Your crew chat: data.messages is the last 50 lines (from, name, text, at), kept in memory only, so it starts empty after a restart. 404 when you are in no crew.
 
@@ -11962,7 +12567,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      WorldResponse result = apiInstance.getWorldCrewChat();
+      WorldResponse result = apiInstance.getWorldCrewChat()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCrewChat");
@@ -12004,7 +12610,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldCrewLeaderboard"></a>
 # **getWorldCrewLeaderboard**
-> GetGameLeaderboardResponse getWorldCrewLeaderboard()
+> GetGameLeaderboardResponse getWorldCrewLeaderboard().execute();
 
 The game leaderboards (Price Guess, hunts, speed trades; this week and all time) ranked among your crew only, each member by the name the crew sees. 404 when you are in no crew.
 
@@ -12029,7 +12635,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetGameLeaderboardResponse result = apiInstance.getWorldCrewLeaderboard();
+      GetGameLeaderboardResponse result = apiInstance.getWorldCrewLeaderboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldCrewLeaderboard");
@@ -12071,7 +12678,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldDm"></a>
 # **getWorldDm**
-> GetWorldDmResponse getWorldDm(userId)
+> GetWorldDmResponse getWorldDm(userId).execute();
 
 Your direct-message thread with one friend, oldest first (the last 100 lines: id, from, text, at, mine). Reading it marks their lines read.
 
@@ -12097,7 +12704,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String userId = "userId_example"; // String | 
     try {
-      GetWorldDmResponse result = apiInstance.getWorldDm(userId);
+      GetWorldDmResponse result = apiInstance.getWorldDm(userId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldDm");
@@ -12142,7 +12750,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldEmoteShowable"></a>
 # **getWorldEmoteShowable**
-> GetWorldEmoteShowableResponse getWorldEmoteShowable()
+> GetWorldEmoteShowableResponse getWorldEmoteShowable().execute();
 
 The things you own that a show-off emote can hold up.
 
@@ -12167,7 +12775,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldEmoteShowableResponse result = apiInstance.getWorldEmoteShowable();
+      GetWorldEmoteShowableResponse result = apiInstance.getWorldEmoteShowable()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldEmoteShowable");
@@ -12209,7 +12818,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldFirefly"></a>
 # **getWorldFirefly**
-> GetWorldFireflyResponse getWorldFirefly()
+> GetWorldFireflyResponse getWorldFirefly().execute();
 
 Fireflies on the Commons lawn: data.day (today, UTC), today (fireflies everyone has caught today) and mine (today -- your catches today, up to perDay -- total, all your catches; the Firefly Catcher pin comes at 30 -- and perDay). Fireflies are caught by walking up to a lit one in Crossly World after dark, never over the API, and nothing is spent.
 
@@ -12234,7 +12843,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldFireflyResponse result = apiInstance.getWorldFirefly();
+      GetWorldFireflyResponse result = apiInstance.getWorldFirefly()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldFirefly");
@@ -12276,7 +12886,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldFitStat"></a>
 # **getWorldFitStat**
-> GetWorldFitStatResponse getWorldFitStat()
+> GetWorldFitStatResponse getWorldFitStat().execute();
 
 Your walking storefront, last 7 days: distinct people who tapped \&quot;Shop this\&quot; or \&quot;Offer\&quot; on what you wore, and how many of each. Counts only; nobody is identified.
 
@@ -12301,7 +12911,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldFitStatResponse result = apiInstance.getWorldFitStat();
+      GetWorldFitStatResponse result = apiInstance.getWorldFitStat()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldFitStat");
@@ -12343,7 +12954,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldFitValue"></a>
 # **getWorldFitValue**
-> GetWorldFitValueResponse getWorldFitValue()
+> GetWorldFitValueResponse getWorldFitValue().execute();
 
 What your outfit is worth on the market: cents (sum of each catalogued piece&#39;s order-book price -- last sale, else lowest ask), pieces worn, how many were priced, and share (whether you show it on your card).
 
@@ -12368,7 +12979,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldFitValueResponse result = apiInstance.getWorldFitValue();
+      GetWorldFitValueResponse result = apiInstance.getWorldFitValue()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldFitValue");
@@ -12410,7 +13022,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldGame"></a>
 # **getWorldGame**
-> GetWorldGameResponse getWorldGame(id)
+> GetWorldGameResponse getWorldGame(id).execute();
 
 One live game: its manifest, its store items and which you own.
 
@@ -12436,7 +13048,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldGameResponse result = apiInstance.getWorldGame(id);
+      GetWorldGameResponse result = apiInstance.getWorldGame(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldGame");
@@ -12481,7 +13094,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldGameLeaderboard"></a>
 # **getWorldGameLeaderboard**
-> GetWorldGameLeaderboardResponse getWorldGameLeaderboard(id)
+> GetWorldGameLeaderboardResponse getWorldGameLeaderboard(id).execute();
 
 A live game leaderboard, this week and all time, by its manifest scoring (wins, best points, or best time). Only people who chose to be named show by name. scoring is null for a game that keeps no board.
 
@@ -12507,7 +13120,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldGameLeaderboardResponse result = apiInstance.getWorldGameLeaderboard(id);
+      GetWorldGameLeaderboardResponse result = apiInstance.getWorldGameLeaderboard(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldGameLeaderboard");
@@ -12552,7 +13166,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldGamePackage"></a>
 # **getWorldGamePackage**
-> GetWorldGamePackageResponse getWorldGamePackage(id)
+> GetWorldGamePackageResponse getWorldGamePackage(id).execute();
 
 One of your game packages with every version, its review state and decision note.
 
@@ -12578,7 +13192,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldGamePackageResponse result = apiInstance.getWorldGamePackage(id);
+      GetWorldGamePackageResponse result = apiInstance.getWorldGamePackage(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldGamePackage");
@@ -12623,7 +13238,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldGamePackageStat"></a>
 # **getWorldGamePackageStat**
-> GetWorldGamePackageStatResponse getWorldGamePackageStat(id)
+> GetWorldGamePackageStatResponse getWorldGamePackageStat(id).days(days).execute();
 
 Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days&#x3D;1-90.
 
@@ -12648,8 +13263,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    BigDecimal days = new BigDecimal(78); // BigDecimal | 
     try {
-      GetWorldGamePackageStatResponse result = apiInstance.getWorldGamePackageStat(id);
+      GetWorldGamePackageStatResponse result = apiInstance.getWorldGamePackageStat(id)
+            .days(days)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldGamePackageStat");
@@ -12667,6 +13285,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **days** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -12694,7 +13313,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldGamePackageVersion"></a>
 # **getWorldGamePackageVersion**
-> GetWorldGamePackageVersionResponse getWorldGamePackageVersion(id)
+> GetWorldGamePackageVersionResponse getWorldGamePackageVersion(id).execute();
 
 Every version of one of your Classic games: draft, pending, approved, rejected, withdrawn or cancelled, which one is live, its documents and report.
 
@@ -12720,7 +13339,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldGamePackageVersionResponse result = apiInstance.getWorldGamePackageVersion(id);
+      GetWorldGamePackageVersionResponse result = apiInstance.getWorldGamePackageVersion(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldGamePackageVersion");
@@ -12765,7 +13385,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldGameTemplate"></a>
 # **getWorldGameTemplate**
-> GetWorldGameTemplateResponse getWorldGameTemplate(kind)
+> GetWorldGameTemplateResponse getWorldGameTemplate(kind).id(id).name(name).execute();
 
 A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id&#x3D;my-game&amp;name&#x3D;My Game.
 
@@ -12790,8 +13410,13 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String kind = "kind_example"; // String | 
+    String id = "id_example"; // String | 
+    String name = "name_example"; // String | 
     try {
-      GetWorldGameTemplateResponse result = apiInstance.getWorldGameTemplate(kind);
+      GetWorldGameTemplateResponse result = apiInstance.getWorldGameTemplate(kind)
+            .id(id)
+            .name(name)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldGameTemplate");
@@ -12809,6 +13434,8 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **String**|  |
+ **id** | **String**|  | [optional]
+ **name** | **String**|  | [optional]
 
 ### Return type
 
@@ -12836,7 +13463,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldHall"></a>
 # **getWorldHall**
-> GetWorldHallResponse getWorldHall()
+> GetWorldHallResponse getWorldHall().execute();
 
 The Hall of Grails in Crossly World: data.exhibition (key, title, blurb, endsAt -- a new one every Monday UTC -- and next, the coming one&#39;s title) and data.exhibits, up to twelve real catalogue items in slot order (skuId, name, brand, imageUrl, thumbUrl, retailCents, lowestAskCents, lastSaleCents: the live order book, null when the market has none). The first stands on the centre plinth. Buy, bid or watch an exhibit through the market endpoints with its skuId.
 
@@ -12861,7 +13488,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldHallResponse result = apiInstance.getWorldHall();
+      GetWorldHallResponse result = apiInstance.getWorldHall()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldHall");
@@ -12903,7 +13531,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldHallLoan"></a>
 # **getWorldHallLoan**
-> GetWorldHallLoanResponse getWorldHallLoan()
+> GetWorldHallLoanResponse getWorldHallLoan().execute();
 
 Lend to the Hall: this week&#39;s exhibition (key, title, categorySlug, endsAt), your loans on show (id, vaultItemId, skuId, name, credit, since) and the vault pieces you can lend (eligible: vaultItemId, skuId, name, imageUrl, grade) -- held in your Crossly vault, not pledged, in the exhibition&#39;s category. perMember is how many you may lend each week.
 
@@ -12928,7 +13556,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldHallLoanResponse result = apiInstance.getWorldHallLoan();
+      GetWorldHallLoanResponse result = apiInstance.getWorldHallLoan()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldHallLoan");
@@ -12970,7 +13599,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldHomePlaceable"></a>
 # **getWorldHomePlaceable**
-> GetWorldHomePlaceableResponse getWorldHomePlaceable()
+> GetWorldHomePlaceableResponse getWorldHomePlaceable().execute();
 
 What you can place in your home: your items and your furniture.
 
@@ -12995,7 +13624,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldHomePlaceableResponse result = apiInstance.getWorldHomePlaceable();
+      GetWorldHomePlaceableResponse result = apiInstance.getWorldHomePlaceable()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldHomePlaceable");
@@ -13037,7 +13667,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldHunt"></a>
 # **getWorldHunt**
-> GetWorldHuntResponse getWorldHunt()
+> GetWorldHuntResponse getWorldHunt().execute();
 
 Your Great Hunt: data.season (id, name, startsAt, endsAt, the title and how many earn it, live), started (you read the first clue), held (keys held, 0-3, always in the order copper, jade, crystal), keys (each with its name, colour, its riddle once it is yours to read, and when you picked it up), and cleared (your rank through the Gate this season, when, and whether you earned the title) or null. Keys are picked up by walking to them in Crossly World; nothing here takes one.
 
@@ -13062,7 +13692,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldHuntResponse result = apiInstance.getWorldHunt();
+      GetWorldHuntResponse result = apiInstance.getWorldHunt()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldHunt");
@@ -13104,7 +13735,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldHuntScoreboard"></a>
 # **getWorldHuntScoreboard**
-> GetWorldHuntScoreboardResponse getWorldHuntScoreboard()
+> GetWorldHuntScoreboardResponse getWorldHuntScoreboard().execute();
 
 The Great Hunt Scoreboard, as the monolith in the Commons shows it: data.season (the running season, or the last one between seasons), finishers (the first ten through the Gate in order: rank, name, short, named, at, titled -- a name shows only for somebody who chose to be seen by name in the world, everyone else is \&quot;A player\&quot;) and total (everybody through the Gate this season).
 
@@ -13129,7 +13760,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldHuntScoreboardResponse result = apiInstance.getWorldHuntScoreboard();
+      GetWorldHuntScoreboardResponse result = apiInstance.getWorldHuntScoreboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldHuntScoreboard");
@@ -13171,7 +13803,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldInteractiveDesign"></a>
 # **getWorldInteractiveDesign**
-> GetWorldInteractiveDesignResponse getWorldInteractiveDesign(id)
+> GetWorldInteractiveDesignResponse getWorldInteractiveDesign(id).execute();
 
 One of your interactive designs: its draft source, the last static check, and every submitted version with its review state.
 
@@ -13197,7 +13829,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldInteractiveDesignResponse result = apiInstance.getWorldInteractiveDesign(id);
+      GetWorldInteractiveDesignResponse result = apiInstance.getWorldInteractiveDesign(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldInteractiveDesign");
@@ -13242,7 +13875,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldJob"></a>
 # **getWorldJob**
-> GetWorldJobResponse getWorldJob()
+> GetWorldJobResponse getWorldJob().execute();
 
 The jobs board: open staff shifts you could claim, your claimed shifts and open price checks (appraisals), as the world shows them.
 
@@ -13267,7 +13900,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldJobResponse result = apiInstance.getWorldJob();
+      GetWorldJobResponse result = apiInstance.getWorldJob()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldJob");
@@ -13309,7 +13943,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldKite"></a>
 # **getWorldKite**
-> GetWorldKiteResponse getWorldKite()
+> GetWorldKiteResponse getWorldKite().execute();
 
 Kites flown on the Commons lawn: data.day (today, UTC), today (kites everyone has flown today) and mine (today -- yours today, up to perDay -- perDay, and days -- the days you have flown one on; the Kite flyer pin comes at 5). Kites are flown by standing out on the lawn in Crossly World by day, never over the API, and nothing is spent.
 
@@ -13334,7 +13968,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldKiteResponse result = apiInstance.getWorldKite();
+      GetWorldKiteResponse result = apiInstance.getWorldKite()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldKite");
@@ -13376,7 +14011,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldLantern"></a>
 # **getWorldLantern**
-> GetWorldKiteResponse getWorldLantern()
+> GetWorldKiteResponse getWorldLantern().execute();
 
 Sky lanterns in the Commons: data.day (today, UTC), today (lanterns everyone has released today) and mine (today -- yours today, up to perDay -- perDay, and days -- the days you have released one on; the Lantern lighter pin comes at 5). Lanterns are released at the lantern stand in Crossly World, never over the API, and nothing is spent.
 
@@ -13401,7 +14036,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldKiteResponse result = apiInstance.getWorldLantern();
+      GetWorldKiteResponse result = apiInstance.getWorldLantern()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldLantern");
@@ -13443,7 +14079,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldLauncher"></a>
 # **getWorldLauncher**
-> GetWorldLauncherResponse getWorldLauncher()
+> GetWorldLauncherResponse getWorldLauncher().execute();
 
 The Carnival Plaza launcher: portals for Classic games, Crossly&#39;s own card games and the Commons card tables, each with players right now, your friends inside, its ranking score (published weights, retention-weighted, first-play bounce negative) and where Play goes. Twelve ring slots: friends&#39; pick, new &amp; rising (guaranteed test impressions), then the top, first-party capped at 25%.
 
@@ -13468,7 +14104,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldLauncherResponse result = apiInstance.getWorldLauncher();
+      GetWorldLauncherResponse result = apiInstance.getWorldLauncher()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldLauncher");
@@ -13510,7 +14147,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldManageLedger"></a>
 # **getWorldManageLedger**
-> GetWorldManageLedgerResponse getWorldManageLedger()
+> GetWorldManageLedgerResponse getWorldManageLedger().execute();
 
 World money over 7, 30 or 90 days: plot purchases, maintenance, rent, deed sales, staff wages, shifts and stalls, in and out.
 
@@ -13535,7 +14172,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldManageLedgerResponse result = apiInstance.getWorldManageLedger();
+      GetWorldManageLedgerResponse result = apiInstance.getWorldManageLedger()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldManageLedger");
@@ -13577,7 +14215,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldManageOverview"></a>
 # **getWorldManageOverview**
-> GetWorldManageOverviewResponse getWorldManageOverview()
+> GetWorldManageOverviewResponse getWorldManageOverview().execute();
 
 Your Crossly World at a glance: shop and addresses, property, staff and shifts, conventions, stalls, 30-day visitors and money.
 
@@ -13602,7 +14240,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldManageOverviewResponse result = apiInstance.getWorldManageOverview();
+      GetWorldManageOverviewResponse result = apiInstance.getWorldManageOverview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldManageOverview");
@@ -13644,7 +14283,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldManageVisitor"></a>
 # **getWorldManageVisitor**
-> GetWorldManageVisitorResponse getWorldManageVisitor()
+> GetWorldManageVisitorResponse getWorldManageVisitor().execute();
 
 Who came to your world shop over 7, 30 or 90 days: the funnel, attention by day, most-looked and most-wanted items.
 
@@ -13669,7 +14308,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldManageVisitorResponse result = apiInstance.getWorldManageVisitor();
+      GetWorldManageVisitorResponse result = apiInstance.getWorldManageVisitor()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldManageVisitor");
@@ -13711,7 +14351,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldMarket"></a>
 # **getWorldMarket**
-> GetWorldMarketResponse getWorldMarket(kind, id)
+> GetWorldMarketResponse getWorldMarket(kind, id).execute();
 
 One plot or street in the Market: price, renders, neighbours, foot traffic, history.
 
@@ -13738,7 +14378,8 @@ public class Example {
     String kind = "kind_example"; // String | 
     String id = "id_example"; // String | 
     try {
-      GetWorldMarketResponse result = apiInstance.getWorldMarket(kind, id);
+      GetWorldMarketResponse result = apiInstance.getWorldMarket(kind, id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldMarket");
@@ -13784,7 +14425,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldNeighbourhoodClaim"></a>
 # **getWorldNeighbourhoodClaim**
-> GetWorldNeighbourhoodClaimResponse getWorldNeighbourhoodClaim(slug)
+> GetWorldNeighbourhoodClaimResponse getWorldNeighbourhoodClaim(slug).execute();
 
 Whether you may claim a plot on a neighbourhood street (its top sellers by recent sales), and why not.
 
@@ -13810,7 +14451,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldNeighbourhoodClaimResponse result = apiInstance.getWorldNeighbourhoodClaim(slug);
+      GetWorldNeighbourhoodClaimResponse result = apiInstance.getWorldNeighbourhoodClaim(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldNeighbourhoodClaim");
@@ -13855,7 +14497,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPartyChat"></a>
 # **getWorldPartyChat**
-> WorldResponse getWorldPartyChat(id)
+> WorldResponse getWorldPartyChat(id).execute();
 
 Your party chat: the recent lines. 404 when this is not your party.
 
@@ -13881,7 +14523,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      WorldResponse result = apiInstance.getWorldPartyChat(id);
+      WorldResponse result = apiInstance.getWorldPartyChat(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPartyChat");
@@ -13926,7 +14569,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlaceBoard"></a>
 # **getWorldPlaceBoard**
-> GetWorldPlaceBoardResponse getWorldPlaceBoard(slug)
+> GetWorldPlaceBoardResponse getWorldPlaceBoard(slug).execute();
 
 The Trade Floor&#39;s wall of wants, its authentication desk and its Vault Markets ticker (vaultMovers: bookKey, name, label, units, markCents, change24hBps; only the trade-floor place has them).
 
@@ -13952,7 +14595,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldPlaceBoardResponse result = apiInstance.getWorldPlaceBoard(slug);
+      GetWorldPlaceBoardResponse result = apiInstance.getWorldPlaceBoard(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPlaceBoard");
@@ -13997,7 +14641,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlaceCollection"></a>
 # **getWorldPlaceCollection**
-> GetWorldPlaceCollectionResponse getWorldPlaceCollection(slug, category, brand, model)
+> GetWorldPlaceCollectionResponse getWorldPlaceCollection(slug, category, brand, model).execute();
 
 One collection room: every piece of the set, owned or missing. 404 for an unknown room or set.
 
@@ -14026,7 +14670,8 @@ public class Example {
     String brand = "brand_example"; // String | 
     String model = "model_example"; // String | 
     try {
-      GetWorldPlaceCollectionResponse result = apiInstance.getWorldPlaceCollection(slug, category, brand, model);
+      GetWorldPlaceCollectionResponse result = apiInstance.getWorldPlaceCollection(slug, category, brand, model)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPlaceCollection");
@@ -14074,7 +14719,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlaceDrop"></a>
 # **getWorldPlaceDrop**
-> GetWorldPlaceDropResponse getWorldPlaceDrop(slug)
+> GetWorldPlaceDropResponse getWorldPlaceDrop(slug).execute();
 
 The owner&#39;s next drop (name, cover, time, live) and how many people are waiting in the room.
 
@@ -14100,7 +14745,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldPlaceDropResponse result = apiInstance.getWorldPlaceDrop(slug);
+      GetWorldPlaceDropResponse result = apiInstance.getWorldPlaceDrop(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPlaceDrop");
@@ -14145,7 +14791,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlaceItemInterest"></a>
 # **getWorldPlaceItemInterest**
-> GetWorldPlaceItemInterestResponse getWorldPlaceItemInterest(slug, itemId)
+> GetWorldPlaceItemInterestResponse getWorldPlaceItemInterest(slug, itemId).execute();
 
 How many people looked at one item in this room today.
 
@@ -14172,7 +14818,8 @@ public class Example {
     String slug = "slug_example"; // String | 
     String itemId = "itemId_example"; // String | 
     try {
-      GetWorldPlaceItemInterestResponse result = apiInstance.getWorldPlaceItemInterest(slug, itemId);
+      GetWorldPlaceItemInterestResponse result = apiInstance.getWorldPlaceItemInterest(slug, itemId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPlaceItemInterest");
@@ -14218,7 +14865,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlaceLive"></a>
 # **getWorldPlaceLive**
-> GetWorldPlaceLiveResponse getWorldPlaceLive(slug)
+> GetWorldPlaceLiveResponse getWorldPlaceLive(slug).execute();
 
 The owner&#39;s live sale: their stream and the lot on the block, or null.
 
@@ -14244,7 +14891,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldPlaceLiveResponse result = apiInstance.getWorldPlaceLive(slug);
+      GetWorldPlaceLiveResponse result = apiInstance.getWorldPlaceLive(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPlaceLive");
@@ -14289,7 +14937,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlaceSeller"></a>
 # **getWorldPlaceSeller**
-> GetWorldPlaceSellerResponse getWorldPlaceSeller(slug)
+> GetWorldPlaceSellerResponse getWorldPlaceSeller(slug).execute();
 
 The shop whose public room this is (username and name), or null.
 
@@ -14315,7 +14963,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldPlaceSellerResponse result = apiInstance.getWorldPlaceSeller(slug);
+      GetWorldPlaceSellerResponse result = apiInstance.getWorldPlaceSeller(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPlaceSeller");
@@ -14360,7 +15009,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPlaceShopPet"></a>
 # **getWorldPlaceShopPet**
-> GetWorldPlaceShopPetResponse getWorldPlaceShopPet(slug)
+> GetWorldPlaceShopPetResponse getWorldPlaceShopPet(slug).execute();
 
 The shop&#39;s pet kind, or null.
 
@@ -14386,7 +15035,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldPlaceShopPetResponse result = apiInstance.getWorldPlaceShopPet(slug);
+      GetWorldPlaceShopPetResponse result = apiInstance.getWorldPlaceShopPet(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPlaceShopPet");
@@ -14431,7 +15081,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPropertyPlot"></a>
 # **getWorldPropertyPlot**
-> GetWorldPropertyPlotResponse getWorldPropertyPlot(plotId)
+> GetWorldPropertyPlotResponse getWorldPropertyPlot(plotId).execute();
 
 One plot of yours: showroom, rental, value, upkeep.
 
@@ -14457,7 +15107,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String plotId = "plotId_example"; // String | 
     try {
-      GetWorldPropertyPlotResponse result = apiInstance.getWorldPropertyPlot(plotId);
+      GetWorldPropertyPlotResponse result = apiInstance.getWorldPropertyPlot(plotId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPropertyPlot");
@@ -14502,7 +15153,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPropertyRental"></a>
 # **getWorldPropertyRental**
-> GetWorldPropertyRentalResponse getWorldPropertyRental(leaseId)
+> GetWorldPropertyRentalResponse getWorldPropertyRental(leaseId).execute();
 
 One plot you rent out, with its payments.
 
@@ -14528,7 +15179,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String leaseId = "leaseId_example"; // String | 
     try {
-      GetWorldPropertyRentalResponse result = apiInstance.getWorldPropertyRental(leaseId);
+      GetWorldPropertyRentalResponse result = apiInstance.getWorldPropertyRental(leaseId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPropertyRental");
@@ -14573,7 +15225,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPropertyRenting"></a>
 # **getWorldPropertyRenting**
-> GetWorldPropertyRentalResponse getWorldPropertyRenting(leaseId)
+> GetWorldPropertyRentalResponse getWorldPropertyRenting(leaseId).execute();
 
 One plot you rent, with its payments.
 
@@ -14599,7 +15251,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String leaseId = "leaseId_example"; // String | 
     try {
-      GetWorldPropertyRentalResponse result = apiInstance.getWorldPropertyRenting(leaseId);
+      GetWorldPropertyRentalResponse result = apiInstance.getWorldPropertyRenting(leaseId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldPropertyRenting");
@@ -14644,7 +15297,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldRail"></a>
 # **getWorldRail**
-> GetWorldRailResponse getWorldRail()
+> GetWorldRailResponse getWorldRail().execute();
 
 Which Worlds payment rails are on now: cash (card), CBX, or both.
 
@@ -14669,7 +15322,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldRailResponse result = apiInstance.getWorldRail();
+      GetWorldRailResponse result = apiInstance.getWorldRail()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldRail");
@@ -14711,7 +15365,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldSpace"></a>
 # **getWorldSpace**
-> GetWorldSpaceResponse getWorldSpace(slug)
+> GetWorldSpaceResponse getWorldSpace(slug).execute();
 
 One Space: its layout, host, events and your place in it.
 
@@ -14737,7 +15391,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldSpaceResponse result = apiInstance.getWorldSpace(slug);
+      GetWorldSpaceResponse result = apiInstance.getWorldSpace(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldSpace");
@@ -14782,7 +15437,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldSpaceCanHost"></a>
 # **getWorldSpaceCanHost**
-> GetWorldSpaceCanHostResponse getWorldSpaceCanHost()
+> GetWorldSpaceCanHostResponse getWorldSpaceCanHost().execute();
 
 Whether you may open a Space: sellers only, at most two active.
 
@@ -14807,7 +15462,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldSpaceCanHostResponse result = apiInstance.getWorldSpaceCanHost();
+      GetWorldSpaceCanHostResponse result = apiInstance.getWorldSpaceCanHost()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldSpaceCanHost");
@@ -14849,7 +15505,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldStaffPosting"></a>
 # **getWorldStaffPosting**
-> GetWorldStaffPostingResponse getWorldStaffPosting(id)
+> GetWorldStaffPostingResponse getWorldStaffPosting(id).execute();
 
 One of your postings, with its shifts.
 
@@ -14875,7 +15531,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldStaffPostingResponse result = apiInstance.getWorldStaffPosting(id);
+      GetWorldStaffPostingResponse result = apiInstance.getWorldStaffPosting(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldStaffPosting");
@@ -14920,7 +15577,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldStaffReputation"></a>
 # **getWorldStaffReputation**
-> GetWorldStaffReputationResponse getWorldStaffReputation()
+> GetWorldStaffReputationResponse getWorldStaffReputation().execute();
 
 Your employer reputation, rated by the people who worked your public jobs.
 
@@ -14945,7 +15602,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldStaffReputationResponse result = apiInstance.getWorldStaffReputation();
+      GetWorldStaffReputationResponse result = apiInstance.getWorldStaffReputation()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldStaffReputation");
@@ -14985,9 +15643,159 @@ This endpoint does not need any parameter.
 **429** | Error |  -  |
 **500** | Error |  -  |
 
+<a name="getWorldStand"></a>
+# **getWorldStand**
+> GetWorldStandResponse getWorldStand(kind, id).storefrontId(storefrontId).execute();
+
+The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.WorldApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    WorldApi apiInstance = new WorldApi(defaultClient);
+    String kind = "kind_example"; // String | 
+    String id = "id_example"; // String | 
+    UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
+    try {
+      GetWorldStandResponse result = apiInstance.getWorldStand(kind, id)
+            .storefrontId(storefrontId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling WorldApi#getWorldStand");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  |
+ **id** | **String**|  |
+ **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+<a name="getWorldStandShop"></a>
+# **getWorldStandShop**
+> GetWorldStandResponse getWorldStandShop().storefrontId(storefrontId).execute();
+
+The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+
+### Example
+```java
+// Import classes:
+import net.crossly.ApiClient;
+import net.crossly.ApiException;
+import net.crossly.Configuration;
+import net.crossly.auth.*;
+import net.crossly.models.*;
+import net.crossly.api.WorldApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://crossly.net/api");
+    
+    // Configure HTTP bearer authorization: PersonalAccessToken
+    HttpBearerAuth PersonalAccessToken = (HttpBearerAuth) defaultClient.getAuthentication("PersonalAccessToken");
+    PersonalAccessToken.setBearerToken("BEARER TOKEN");
+
+    WorldApi apiInstance = new WorldApi(defaultClient);
+    UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
+    try {
+      GetWorldStandResponse result = apiInstance.getWorldStandShop()
+            .storefrontId(storefrontId)
+            .execute();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling WorldApi#getWorldStandShop");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
 <a name="getWorldStreetFund"></a>
 # **getWorldStreetFund**
-> GetWorldStreetFundResponse getWorldStreetFund(slug)
+> GetWorldStreetFundResponse getWorldStreetFund(slug).execute();
 
 A street&#39;s fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
 
@@ -15013,7 +15821,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldStreetFundResponse result = apiInstance.getWorldStreetFund(slug);
+      GetWorldStreetFundResponse result = apiInstance.getWorldStreetFund(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldStreetFund");
@@ -15058,9 +15867,9 @@ Name | Type | Description  | Notes
 
 <a name="getWorldStreetOwned"></a>
 # **getWorldStreetOwned**
-> GetWorldStreetOwnedResponse getWorldStreetOwned(id)
+> GetWorldStreetOwnedResponse getWorldStreetOwned(id).execute();
 
-A street you own: tenants, applications, upkeep, look, fund.
+A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
 
 ### Example
 ```java
@@ -15084,7 +15893,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      GetWorldStreetOwnedResponse result = apiInstance.getWorldStreetOwned(id);
+      GetWorldStreetOwnedResponse result = apiInstance.getWorldStreetOwned(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldStreetOwned");
@@ -15129,7 +15939,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldStreetTrespassBarrier"></a>
 # **getWorldStreetTrespassBarrier**
-> GetWorldStreetTrespassBarrierResponse getWorldStreetTrespassBarrier(slug)
+> GetWorldStreetTrespassBarrierResponse getWorldStreetTrespassBarrier(slug).execute();
 
 Plot numbers on the street you are trespassed from.
 
@@ -15155,7 +15965,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetWorldStreetTrespassBarrierResponse result = apiInstance.getWorldStreetTrespassBarrier(slug);
+      GetWorldStreetTrespassBarrierResponse result = apiInstance.getWorldStreetTrespassBarrier(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldStreetTrespassBarrier");
@@ -15200,7 +16011,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldTrialLeaderboard"></a>
 # **getWorldTrialLeaderboard**
-> GetWorldTrialLeaderboardResponse getWorldTrialLeaderboard(course)
+> GetWorldTrialLeaderboardResponse getWorldTrialLeaderboard(course).execute();
 
 A Time Trials course&#39;s boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week&#39;s ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \&quot;A player\&quot;. 404 for an unknown course; course 1 is commons-loop.
 
@@ -15226,7 +16037,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String course = "course_example"; // String | 
     try {
-      GetWorldTrialLeaderboardResponse result = apiInstance.getWorldTrialLeaderboard(course);
+      GetWorldTrialLeaderboardResponse result = apiInstance.getWorldTrialLeaderboard(course)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldTrialLeaderboard");
@@ -15271,7 +16083,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldTrialMine"></a>
 # **getWorldTrialMine**
-> GetWorldTrialMineResponse getWorldTrialMine()
+> GetWorldTrialMineResponse getWorldTrialMine().execute();
 
 Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
 
@@ -15296,7 +16108,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldTrialMineResponse result = apiInstance.getWorldTrialMine();
+      GetWorldTrialMineResponse result = apiInstance.getWorldTrialMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldTrialMine");
@@ -15338,7 +16151,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldVenueQuote"></a>
 # **getWorldVenueQuote**
-> GetWorldVenueQuoteResponse getWorldVenueQuote(id)
+> GetWorldVenueQuoteResponse getWorldVenueQuote(id, startsOn, endsOn).execute();
 
 What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
 
@@ -15363,8 +16176,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    String startsOn = "startsOn_example"; // String | 
+    String endsOn = "endsOn_example"; // String | 
     try {
-      GetWorldVenueQuoteResponse result = apiInstance.getWorldVenueQuote(id);
+      GetWorldVenueQuoteResponse result = apiInstance.getWorldVenueQuote(id, startsOn, endsOn)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldVenueQuote");
@@ -15382,6 +16198,8 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **startsOn** | **String**|  |
+ **endsOn** | **String**|  |
 
 ### Return type
 
@@ -15409,7 +16227,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldWallet"></a>
 # **getWorldWallet**
-> GetWorldWalletResponse getWorldWallet()
+> GetWorldWalletResponse getWorldWallet().execute();
 
 Every balance you hold in Crossly World, read-only: bucksCents (Crossly Bucks, cents); cbx (available, decimals, and the three CBX balances kept apart as base-unit STRINGS -- granted (spend here only), earned (withdrawable once matured), connected (a delegation ceiling on your own wallet, not cash on hand) -- plus pendingCents of cashback not yet matured); cosm (available, decimals, baseUnits string). available:false means that currency is not provisioned on this deployment, not that you hold none.
 
@@ -15434,7 +16252,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldWalletResponse result = apiInstance.getWorldWallet();
+      GetWorldWalletResponse result = apiInstance.getWorldWallet()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldWallet");
@@ -15476,7 +16295,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldWish"></a>
 # **getWorldWish**
-> GetWorldWishResponse getWorldWish()
+> GetWorldWishResponse getWorldWish().execute();
 
 The Wishing Fountain in the Commons: data.day (today, UTC), today (wishes everyone has made today) and mine (madeToday, days -- how many days you have wished on, the Wishmaker pin comes at 7 -- and nextAt, when tomorrow&#39;s wish opens). One wish a day; a wish is made by tossing a coin at the fountain in Crossly World, never over the API, and nothing is spent.
 
@@ -15501,7 +16320,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldWishResponse result = apiInstance.getWorldWish();
+      GetWorldWishResponse result = apiInstance.getWorldWish()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldWish");
@@ -15543,7 +16363,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldWorkEarning"></a>
 # **getWorldWorkEarning**
-> GetWorldWorkEarningResponse getWorldWorkEarning()
+> GetWorldWorkEarningResponse getWorldWorkEarning().execute();
 
 What your shifts paid, by rail.
 
@@ -15568,7 +16388,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldWorkEarningResponse result = apiInstance.getWorldWorkEarning();
+      GetWorldWorkEarningResponse result = apiInstance.getWorldWorkEarning()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldWorkEarning");
@@ -15610,7 +16431,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldWorkMine"></a>
 # **getWorldWorkMine**
-> GetWorldWorkMineResponse getWorldWorkMine()
+> GetWorldWorkMineResponse getWorldWorkMine().execute();
 
 Where you work: your seats, applications and your teams’ open jobs.
 
@@ -15635,7 +16456,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldWorkMineResponse result = apiInstance.getWorldWorkMine();
+      GetWorldWorkMineResponse result = apiInstance.getWorldWorkMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#getWorldWorkMine");
@@ -15677,7 +16499,7 @@ This endpoint does not need any parameter.
 
 <a name="listGameCoupons"></a>
 # **listGameCoupons**
-> ListGameCouponsResponse listGameCoupons()
+> ListGameCouponsResponse listGameCoupons().execute();
 
 Your fee-back coupons from house-game wins: Bucks paid out of the fee on your next market purchase.
 
@@ -15702,7 +16524,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListGameCouponsResponse result = apiInstance.listGameCoupons();
+      ListGameCouponsResponse result = apiInstance.listGameCoupons()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listGameCoupons");
@@ -15744,7 +16567,7 @@ This endpoint does not need any parameter.
 
 <a name="listShowroomItemSearch"></a>
 # **listShowroomItemSearch**
-> ListShowroomItemSearchResponse listShowroomItemSearch(id, storefrontId)
+> ListShowroomItemSearchResponse listShowroomItemSearch(id).storefrontId(storefrontId).q(q).brand(brand).category(category).condition(condition).listed(listed).execute();
 
 Search this store&#39;s in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
 
@@ -15770,8 +16593,20 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
+    String q = "q_example"; // String | 
+    String brand = "brand_example"; // String | 
+    String category = "category_example"; // String | 
+    String condition = "condition_example"; // String | 
+    String listed = "any"; // String | 
     try {
-      ListShowroomItemSearchResponse result = apiInstance.listShowroomItemSearch(id, storefrontId);
+      ListShowroomItemSearchResponse result = apiInstance.listShowroomItemSearch(id)
+            .storefrontId(storefrontId)
+            .q(q)
+            .brand(brand)
+            .category(category)
+            .condition(condition)
+            .listed(listed)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listShowroomItemSearch");
@@ -15790,6 +16625,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
+ **q** | **String**|  | [optional]
+ **brand** | **String**|  | [optional]
+ **category** | **String**|  | [optional]
+ **condition** | **String**|  | [optional]
+ **listed** | **String**|  | [optional] [enum: any, unlisted, listed]
 
 ### Return type
 
@@ -15817,7 +16657,7 @@ Name | Type | Description  | Notes
 
 <a name="listShowrooms"></a>
 # **listShowrooms**
-> ListShowroomsResponse listShowrooms(storefrontId)
+> ListShowroomsResponse listShowrooms().storefrontId(storefrontId).execute();
 
 Your store&#39;s showrooms, primary first: name, visibility, auto-include, pinned items, fixtures, billing and the plots each stands on.
 
@@ -15843,7 +16683,9 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      ListShowroomsResponse result = apiInstance.listShowrooms(storefrontId);
+      ListShowroomsResponse result = apiInstance.listShowrooms()
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listShowrooms");
@@ -15888,7 +16730,7 @@ Name | Type | Description  | Notes
 
 <a name="listSpatialLeases"></a>
 # **listSpatialLeases**
-> ListSpatialLeasesResponse listSpatialLeases()
+> ListSpatialLeasesResponse listSpatialLeases().execute();
 
 Plots offered for lease on every street, cheapest first: address, weekly rent and maintenance in CENTS.
 
@@ -15913,7 +16755,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListSpatialLeasesResponse result = apiInstance.listSpatialLeases();
+      ListSpatialLeasesResponse result = apiInstance.listSpatialLeases()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listSpatialLeases");
@@ -15955,7 +16798,7 @@ This endpoint does not need any parameter.
 
 <a name="listSpatialSceneGrants"></a>
 # **listSpatialSceneGrants**
-> ListSpatialSceneGrantsResponse listSpatialSceneGrants(id)
+> ListSpatialSceneGrantsResponse listSpatialSceneGrants(id).execute();
 
 Everyone who can currently walk into one of your rooms, and unused invites. Never returns codes.
 
@@ -15981,7 +16824,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListSpatialSceneGrantsResponse result = apiInstance.listSpatialSceneGrants(id);
+      ListSpatialSceneGrantsResponse result = apiInstance.listSpatialSceneGrants(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listSpatialSceneGrants");
@@ -16026,7 +16870,7 @@ Name | Type | Description  | Notes
 
 <a name="listSpatialSceneWarehouseUnplaced"></a>
 # **listSpatialSceneWarehouseUnplaced**
-> ListSpatialSceneWarehouseUnplacedResponse listSpatialSceneWarehouseUnplaced(id)
+> ListSpatialSceneWarehouseUnplacedResponse listSpatialSceneWarehouseUnplaced(id).q(q).limit(limit).execute();
 
 Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
 
@@ -16051,8 +16895,13 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    String q = "q_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListSpatialSceneWarehouseUnplacedResponse result = apiInstance.listSpatialSceneWarehouseUnplaced(id);
+      ListSpatialSceneWarehouseUnplacedResponse result = apiInstance.listSpatialSceneWarehouseUnplaced(id)
+            .q(q)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listSpatialSceneWarehouseUnplaced");
@@ -16070,6 +16919,8 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **q** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -16097,7 +16948,7 @@ Name | Type | Description  | Notes
 
 <a name="listSpatialSharedWithMe"></a>
 # **listSpatialSharedWithMe**
-> ListSpatialSharedWithMeResponse listSpatialSharedWithMe()
+> ListSpatialSharedWithMeResponse listSpatialSharedWithMe().execute();
 
 Rooms other people let you into.
 
@@ -16122,7 +16973,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListSpatialSharedWithMeResponse result = apiInstance.listSpatialSharedWithMe();
+      ListSpatialSharedWithMeResponse result = apiInstance.listSpatialSharedWithMe()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listSpatialSharedWithMe");
@@ -16164,7 +17016,7 @@ This endpoint does not need any parameter.
 
 <a name="listSpatialStreetLeases"></a>
 # **listSpatialStreetLeases**
-> ListSpatialLeasesResponse listSpatialStreetLeases(slug)
+> ListSpatialLeasesResponse listSpatialStreetLeases(slug).execute();
 
 Plots on a street offered for lease: weekly rent in CENTS and terms.
 
@@ -16190,7 +17042,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListSpatialLeasesResponse result = apiInstance.listSpatialStreetLeases(slug);
+      ListSpatialLeasesResponse result = apiInstance.listSpatialStreetLeases(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listSpatialStreetLeases");
@@ -16235,7 +17088,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldAttendantUsage"></a>
 # **listWorldAttendantUsage**
-> ListWorldAttendantUsageResponse listWorldAttendantUsage()
+> ListWorldAttendantUsageResponse listWorldAttendantUsage().execute();
 
 Your AI attendant’s usage log.
 
@@ -16260,7 +17113,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldAttendantUsageResponse result = apiInstance.listWorldAttendantUsage();
+      ListWorldAttendantUsageResponse result = apiInstance.listWorldAttendantUsage()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldAttendantUsage");
@@ -16302,7 +17156,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldAvatarCloset"></a>
 # **listWorldAvatarCloset**
-> ListWorldAvatarClosetResponse listWorldAvatarCloset(limit, offset)
+> ListWorldAvatarClosetResponse listWorldAvatarCloset().limit(limit).offset(offset).execute();
 
 Everything you can verifiably wear (your Crossly purchase receipts), newest first: receiptId, item title, brand, size, image, catalog sku/variant, quantity, purchasedAt. Pass a receiptId to POST /v1/world/avatar/equip to put one on. limit 1-200, offset for paging.
 
@@ -16329,7 +17183,10 @@ public class Example {
     Integer limit = 56; // Integer | 
     Integer offset = 56; // Integer | 
     try {
-      ListWorldAvatarClosetResponse result = apiInstance.listWorldAvatarCloset(limit, offset);
+      ListWorldAvatarClosetResponse result = apiInstance.listWorldAvatarCloset()
+            .limit(limit)
+            .offset(offset)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldAvatarCloset");
@@ -16375,7 +17232,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldAvatarStock"></a>
 # **listWorldAvatarStock**
-> ListWorldAvatarStockResponse listWorldAvatarStock()
+> ListWorldAvatarStockResponse listWorldAvatarStock().execute();
 
 Items of your OWN inventory you could wear into a room as a walking storefront: inventoryItemId, title, image and the slot it would go on. Pass an inventoryItemId to POST /v1/world/avatar/equip.
 
@@ -16400,7 +17257,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldAvatarStockResponse result = apiInstance.listWorldAvatarStock();
+      ListWorldAvatarStockResponse result = apiInstance.listWorldAvatarStock()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldAvatarStock");
@@ -16442,7 +17300,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldAvatarWearables"></a>
 # **listWorldAvatarWearables**
-> ListWorldAvatarWearablesResponse listWorldAvatarWearables()
+> ListWorldAvatarWearablesResponse listWorldAvatarWearables().execute();
 
 Wearables you have authored as a designer: id, sku, name, slot, priceBaseUnits (COSM base units, a string), maxSupply, mintedCount, active (false until reviewed). meta.available is false when COSM is not provisioned here.
 
@@ -16467,7 +17325,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldAvatarWearablesResponse result = apiInstance.listWorldAvatarWearables();
+      ListWorldAvatarWearablesResponse result = apiInstance.listWorldAvatarWearables()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldAvatarWearables");
@@ -16509,7 +17368,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldBestDressed"></a>
 # **listWorldBestDressed**
-> ListWorldBestDressedResponse listWorldBestDressed()
+> ListWorldBestDressedResponse listWorldBestDressed().execute();
 
 This week&#39;s best-dressed board (Monday-based), top ten: name, profile username and loves. Only people still choosing to be seen by name.
 
@@ -16534,7 +17393,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldBestDressedResponse result = apiInstance.listWorldBestDressed();
+      ListWorldBestDressedResponse result = apiInstance.listWorldBestDressed()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldBestDressed");
@@ -16576,7 +17436,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldCapabilityDeclarations"></a>
 # **listWorldCapabilityDeclarations**
-> ListWorldCapabilityDeclarationsResponse listWorldCapabilityDeclarations()
+> ListWorldCapabilityDeclarationsResponse listWorldCapabilityDeclarations().execute();
 
 Your capability declarations, in every review state (pending, live, rejected with the note from the reviewer).
 
@@ -16601,7 +17461,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldCapabilityDeclarationsResponse result = apiInstance.listWorldCapabilityDeclarations();
+      ListWorldCapabilityDeclarationsResponse result = apiInstance.listWorldCapabilityDeclarations()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldCapabilityDeclarations");
@@ -16643,7 +17504,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldContestStandings"></a>
 # **listWorldContestStandings**
-> ListWorldContestStandingsResponse listWorldContestStandings(id)
+> ListWorldContestStandingsResponse listWorldContestStandings(id).execute();
 
 The standings of a contest now: best score first (or lowest, for a time game), ties to whoever got there first.
 
@@ -16669,7 +17530,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListWorldContestStandingsResponse result = apiInstance.listWorldContestStandings(id);
+      ListWorldContestStandingsResponse result = apiInstance.listWorldContestStandings(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldContestStandings");
@@ -16714,7 +17576,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldContests"></a>
 # **listWorldContests**
-> ListWorldContestsResponse listWorldContests()
+> ListWorldContestsResponse listWorldContests().execute();
 
 Open skill contests on Crossly World games, soonest ending first: entry mode (free, sponsored, paid) and prizes.
 
@@ -16739,7 +17601,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldContestsResponse result = apiInstance.listWorldContests();
+      ListWorldContestsResponse result = apiInstance.listWorldContests()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldContests");
@@ -16781,7 +17644,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldConventionExhibitors"></a>
 # **listWorldConventionExhibitors**
-> ListWorldConventionExhibitorsResponse listWorldConventionExhibitors(id)
+> ListWorldConventionExhibitorsResponse listWorldConventionExhibitors(id).execute();
 
 The host roster: who applied, who was invited, who is coming (by shop handle). Host only; 404 otherwise.
 
@@ -16807,7 +17670,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListWorldConventionExhibitorsResponse result = apiInstance.listWorldConventionExhibitors(id);
+      ListWorldConventionExhibitorsResponse result = apiInstance.listWorldConventionExhibitors(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldConventionExhibitors");
@@ -16852,7 +17716,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldConventionMessages"></a>
 # **listWorldConventionMessages**
-> ListWorldConventionMessagesResponse listWorldConventionMessages(id)
+> ListWorldConventionMessagesResponse listWorldConventionMessages(id).with(with).execute();
 
 Convention messages you may read: the organiser all of them (?with&#x3D;&lt;userId&gt; for one seller), an exhibitor theirs and the broadcasts.
 
@@ -16877,8 +17741,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    String with = "with_example"; // String | 
     try {
-      ListWorldConventionMessagesResponse result = apiInstance.listWorldConventionMessages(id);
+      ListWorldConventionMessagesResponse result = apiInstance.listWorldConventionMessages(id)
+            .with(with)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldConventionMessages");
@@ -16896,6 +17763,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **with** | **String**|  | [optional]
 
 ### Return type
 
@@ -16923,7 +17791,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldConventionMine"></a>
 # **listWorldConventionMine**
-> ListWorldConventionMineResponse listWorldConventionMine()
+> ListWorldConventionMineResponse listWorldConventionMine().execute();
 
 Conventions you host and conventions you are exhibiting at.
 
@@ -16948,7 +17816,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldConventionMineResponse result = apiInstance.listWorldConventionMine();
+      ListWorldConventionMineResponse result = apiInstance.listWorldConventionMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldConventionMine");
@@ -16990,7 +17859,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldConventions"></a>
 # **listWorldConventions**
-> ListWorldConventionsResponse listWorldConventions()
+> ListWorldConventionsResponse listWorldConventions().execute();
 
 Conventions open to sellers now or soon: title, room, dates, and how to get a table (invite, free, fee or revenue share).
 
@@ -17015,7 +17884,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldConventionsResponse result = apiInstance.listWorldConventions();
+      ListWorldConventionsResponse result = apiInstance.listWorldConventions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldConventions");
@@ -17057,7 +17927,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldCosmCosmetics"></a>
 # **listWorldCosmCosmetics**
-> ListCosmCosmeticsResponse listWorldCosmCosmetics(tier, slot)
+> ListCosmCosmeticsResponse listWorldCosmCosmetics().tier(tier).slot(slot).execute();
 
 The active cosmetics catalogue, optionally by tier (premium | earned | stake_exclusive) or slot: sku, name, slot, tier, priceCents (premium only), priceBaseUnits (earned only, COSM base units string), supply, fusable, preview and what it unlocks. Read-only: cosmetics are bought on crossly.net. meta.available / meta.decimals.
 
@@ -17084,7 +17954,10 @@ public class Example {
     String tier = "premium"; // String | 
     String slot = "slot_example"; // String | 
     try {
-      ListCosmCosmeticsResponse result = apiInstance.listWorldCosmCosmetics(tier, slot);
+      ListCosmCosmeticsResponse result = apiInstance.listWorldCosmCosmetics()
+            .tier(tier)
+            .slot(slot)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldCosmCosmetics");
@@ -17130,7 +18003,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldCosmDesigns"></a>
 # **listWorldCosmDesigns**
-> ListWorldCosmDesignsResponse listWorldCosmDesigns()
+> ListWorldCosmDesignsResponse listWorldCosmDesigns().execute();
 
 Your COSM designs in the world: popularity toward the free chain unlock a popular limited design earns, whether it is on chain, and your opt-out. Declare what a design does with chain cosm and the design id as the contract.
 
@@ -17155,7 +18028,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldCosmDesignsResponse result = apiInstance.listWorldCosmDesigns();
+      ListWorldCosmDesignsResponse result = apiInstance.listWorldCosmDesigns()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldCosmDesigns");
@@ -17197,7 +18071,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldCosmInventory"></a>
 # **listWorldCosmInventory**
-> ListWorldCosmInventoryResponse listWorldCosmInventory()
+> ListWorldCosmInventoryResponse listWorldCosmInventory().execute();
 
 Cosmetics you hold, newest first: ownershipId, cosmeticId, sku, name, slot, tier, how it was acquired, bound, edition number, acquiredAt and what it unlocks. Pass a cosmeticId to POST /v1/world/avatar/equip to wear one. meta.available.
 
@@ -17222,7 +18096,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldCosmInventoryResponse result = apiInstance.listWorldCosmInventory();
+      ListWorldCosmInventoryResponse result = apiInstance.listWorldCosmInventory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldCosmInventory");
@@ -17264,7 +18139,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldDecorCatalogue"></a>
 # **listWorldDecorCatalogue**
-> ListWorldDecorCatalogueResponse listWorldDecorCatalogue(surface)
+> ListWorldDecorCatalogueResponse listWorldDecorCatalogue().surface(surface).execute();
 
 The Decor Shop: every active cosmetic grouped by surface (avatar | home | shop | stall | street) and slot -- name, tier, priceCents (premium: the dollar price, paid in CBX at spot) or priceBaseUnits (earned: COSM, base-unit string), edition supply and remaining, tint swatch, preview, what it unlocks, owned + your edition number, and buyWith. Read-only: buying and minting happen on crossly.net/shop/decor. meta.available, meta.mint {open, reason}, meta.cbx {open, reason} (CBX opens at mint), meta.balances (your COSM and CBX, base-unit strings), meta.surfaces. Never sold by card.
 
@@ -17290,7 +18165,9 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String surface = "avatar"; // String | 
     try {
-      ListWorldDecorCatalogueResponse result = apiInstance.listWorldDecorCatalogue(surface);
+      ListWorldDecorCatalogueResponse result = apiInstance.listWorldDecorCatalogue()
+            .surface(surface)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDecorCatalogue");
@@ -17335,7 +18212,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldDecorDesigns"></a>
 # **listWorldDecorDesigns**
-> ListWorldDecorDesignsResponse listWorldDecorDesigns()
+> ListWorldDecorDesignsResponse listWorldDecorDesigns().execute();
 
 Your decor designs and their review state. available is false until COSM is provisioned.
 
@@ -17360,7 +18237,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldDecorDesignsResponse result = apiInstance.listWorldDecorDesigns();
+      ListWorldDecorDesignsResponse result = apiInstance.listWorldDecorDesigns()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDecorDesigns");
@@ -17402,7 +18280,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldDecorInventory"></a>
 # **listWorldDecorInventory**
-> ListWorldDecorInventoryResponse listWorldDecorInventory()
+> ListWorldDecorInventoryResponse listWorldDecorInventory().execute();
 
 Your decor as an INVENTORY. Decor is a quantity: every copy is one unit -- a placed prop (home_prop, prop) uses one per placement, a finish (wallpaper, floor, theme, shopfront, facade, sign style, street lamp/banner/paving/arch, booth canopy/pattern/lights/counter) one per space it dresses; free values are unlimited. Per item: key, value, pair (key:value), name, sku, surface, placeable, tint, owned, placed, available, placements [{ space { kind: home | shop | stall | street, id, name }, count }], copies [{ ownershipId, editionNumber }]. meta.available, meta.spaces (every space you dress). Read-only: placing and retracting happen in the app or on crossly.net.
 
@@ -17427,7 +18305,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldDecorInventoryResponse result = apiInstance.listWorldDecorInventory();
+      ListWorldDecorInventoryResponse result = apiInstance.listWorldDecorInventory()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDecorInventory");
@@ -17469,7 +18348,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldDecorMarket"></a>
 # **listWorldDecorMarket**
-> ListWorldDecorMarketResponse listWorldDecorMarket()
+> ListWorldDecorMarketResponse listWorldDecorMarket().pair(pair).execute();
 
 Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
 
@@ -17493,8 +18372,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String pair = "pair_example"; // String | 
     try {
-      ListWorldDecorMarketResponse result = apiInstance.listWorldDecorMarket();
+      ListWorldDecorMarketResponse result = apiInstance.listWorldDecorMarket()
+            .pair(pair)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDecorMarket");
@@ -17508,7 +18390,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pair** | **String**|  | [optional]
 
 ### Return type
 
@@ -17536,7 +18421,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldDecorMine"></a>
 # **listWorldDecorMine**
-> ListWorldDecorMineResponse listWorldDecorMine()
+> ListWorldDecorMineResponse listWorldDecorMine().execute();
 
 Decor you hold AND decor you have minted to your wallet, newest first: ownershipId, cosmeticId, sku, name, surface, slot, tier, acquiredVia, bound, editionNumber of maxSupply, mintState (held | minting | minted), mintAddress, mintable, and what it unlocks. meta.available, meta.mint.
 
@@ -17561,7 +18446,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldDecorMineResponse result = apiInstance.listWorldDecorMine();
+      ListWorldDecorMineResponse result = apiInstance.listWorldDecorMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDecorMine");
@@ -17603,7 +18489,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldDecorStalls"></a>
 # **listWorldDecorStalls**
-> ListStallMineResponse listWorldDecorStalls()
+> ListStallMineResponse listWorldDecorStalls().execute();
 
 Your stall bookings, to dress their booths.
 
@@ -17628,7 +18514,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListStallMineResponse result = apiInstance.listWorldDecorStalls();
+      ListStallMineResponse result = apiInstance.listWorldDecorStalls()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDecorStalls");
@@ -17670,7 +18557,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldDecorStreets"></a>
 # **listWorldDecorStreets**
-> ListWorldDecorStreetsResponse listWorldDecorStreets()
+> ListWorldDecorStreetsResponse listWorldDecorStreets().execute();
 
 Streets you may dress.
 
@@ -17695,7 +18582,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldDecorStreetsResponse result = apiInstance.listWorldDecorStreets();
+      ListWorldDecorStreetsResponse result = apiInstance.listWorldDecorStreets()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDecorStreets");
@@ -17737,7 +18625,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldDms"></a>
 # **listWorldDms**
-> ListWorldDmsResponse listWorldDms()
+> ListWorldDmsResponse listWorldDms().execute();
 
 Your friends (mutual follows) for direct messages: each with userId, name, the last line between you (text, at, mine) or null, and how many of theirs you have not read; most recent first.
 
@@ -17762,7 +18650,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldDmsResponse result = apiInstance.listWorldDms();
+      ListWorldDmsResponse result = apiInstance.listWorldDms()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldDms");
@@ -17804,7 +18693,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldFollowingRooms"></a>
 # **listWorldFollowingRooms**
-> ListWorldFollowingRoomsResponse listWorldFollowingRooms()
+> ListWorldFollowingRoomsResponse listWorldFollowingRooms().execute();
 
 The public rooms of people you follow, to walk into.
 
@@ -17829,7 +18718,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldFollowingRoomsResponse result = apiInstance.listWorldFollowingRooms();
+      ListWorldFollowingRoomsResponse result = apiInstance.listWorldFollowingRooms()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldFollowingRooms");
@@ -17871,7 +18761,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldFollows"></a>
 # **listWorldFollows**
-> ListWorldFollowsResponse listWorldFollows()
+> ListWorldFollowsResponse listWorldFollows().execute();
 
 Everybody you follow in Crossly World, newest first, each with mutual: true when they follow you back (a friend).
 
@@ -17896,7 +18786,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldFollowsResponse result = apiInstance.listWorldFollows();
+      ListWorldFollowsResponse result = apiInstance.listWorldFollows()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldFollows");
@@ -17938,7 +18829,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldFriendHere"></a>
 # **listWorldFriendHere**
-> ListWorldFriendsResponse listWorldFriendHere()
+> ListWorldFriendsResponse listWorldFriendHere().execute();
 
 Your friends in Crossly World right now, and where (when they share it).
 
@@ -17963,7 +18854,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldFriendsResponse result = apiInstance.listWorldFriendHere();
+      ListWorldFriendsResponse result = apiInstance.listWorldFriendHere()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldFriendHere");
@@ -18005,7 +18897,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldFriends"></a>
 # **listWorldFriends**
-> ListWorldFriendsResponse listWorldFriends()
+> ListWorldFriendsResponse listWorldFriends().execute();
 
 Your friends (mutual follows), each with the PUBLIC room they are in right now when they chose to be seen by name there (else null), and their home address slug when they let friends visit. Invisible and anonymous friends are never located.
 
@@ -18030,7 +18922,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldFriendsResponse result = apiInstance.listWorldFriends();
+      ListWorldFriendsResponse result = apiInstance.listWorldFriends()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldFriends");
@@ -18072,7 +18965,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldGamePackageReceipts"></a>
 # **listWorldGamePackageReceipts**
-> ListWorldGamePackageReceiptsResponse listWorldGamePackageReceipts(id)
+> ListWorldGamePackageReceiptsResponse listWorldGamePackageReceipts(id).execute();
 
 Store sales of one of your game packages, newest first: item, price paid, edition, when. Never who bought. Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
 
@@ -18098,7 +18991,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      ListWorldGamePackageReceiptsResponse result = apiInstance.listWorldGamePackageReceipts(id);
+      ListWorldGamePackageReceiptsResponse result = apiInstance.listWorldGamePackageReceipts(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldGamePackageReceipts");
@@ -18143,7 +19037,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldGamePackages"></a>
 # **listWorldGamePackages**
-> ListWorldGamePackagesResponse listWorldGamePackages()
+> ListWorldGamePackagesResponse listWorldGamePackages().execute();
 
 Your game packages, each with its latest version and review state.
 
@@ -18168,7 +19062,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldGamePackagesResponse result = apiInstance.listWorldGamePackages();
+      ListWorldGamePackagesResponse result = apiInstance.listWorldGamePackages()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldGamePackages");
@@ -18210,7 +19105,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldGameRewards"></a>
 # **listWorldGameRewards**
-> ListWorldGameRewardsResponse listWorldGameRewards()
+> ListWorldGameRewardsResponse listWorldGameRewards().execute();
 
 Rewards you won in games: granted, or recorded as unfunded for COSM and CBX (a game prints no value).
 
@@ -18235,7 +19130,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldGameRewardsResponse result = apiInstance.listWorldGameRewards();
+      ListWorldGameRewardsResponse result = apiInstance.listWorldGameRewards()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldGameRewards");
@@ -18277,7 +19173,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldGames"></a>
 # **listWorldGames**
-> ListWorldGamesResponse listWorldGames()
+> ListWorldGamesResponse listWorldGames().execute();
 
 The Game Directory: every live, reviewed game package with its players, places, rewards, contests and the piece people place.
 
@@ -18302,7 +19198,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldGamesResponse result = apiInstance.listWorldGames();
+      ListWorldGamesResponse result = apiInstance.listWorldGames()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldGames");
@@ -18344,7 +19241,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldHomeBuilding"></a>
 # **listWorldHomeBuilding**
-> ListWorldHomeBuildingResponse listWorldHomeBuilding()
+> ListWorldHomeBuildingResponse listWorldHomeBuilding().execute();
 
 Homes whose owner made you a co-builder.
 
@@ -18369,7 +19266,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldHomeBuildingResponse result = apiInstance.listWorldHomeBuilding();
+      ListWorldHomeBuildingResponse result = apiInstance.listWorldHomeBuilding()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldHomeBuilding");
@@ -18411,7 +19309,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldInteractiveCatalogue"></a>
 # **listWorldInteractiveCatalogue**
-> ListWorldInteractiveCatalogueResponse listWorldInteractiveCatalogue()
+> ListWorldInteractiveCatalogueResponse listWorldInteractiveCatalogue().execute();
 
 Interactive objects: every piece that runs a shared script in a room (first-party and approved creator designs). Per item: model (the piece key a home layout or boutique prop stores), decorValue (the home_prop value its SKU claims), source (first_party | creator), name, blurb, size [x, z] metres, fallbackMesh, cosmeticId (the SKU on the Decor Shop, null when not on sale) and version (a creator design: the approved version every copy runs). Read-only: buying is on crossly.net/shop/decor.
 
@@ -18436,7 +19334,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldInteractiveCatalogueResponse result = apiInstance.listWorldInteractiveCatalogue();
+      ListWorldInteractiveCatalogueResponse result = apiInstance.listWorldInteractiveCatalogue()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldInteractiveCatalogue");
@@ -18478,7 +19377,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldInteractiveDesigns"></a>
 # **listWorldInteractiveDesigns**
-> ListWorldInteractiveDesignsResponse listWorldInteractiveDesigns(archived)
+> ListWorldInteractiveDesignsResponse listWorldInteractiveDesigns().archived(archived).execute();
 
 Your interactive-object designs (MML documents you wrote), newest first: id, handle, name, footprint (s | m | l | f), tint, priceBaseUnits (COSM, base-unit string), maxSupply, model, decorValue, cosmeticId, liveVersion (the approved version every copy runs; null &#x3D; none), withdrawnReason, archivedAt (you archived it: off sale, owned copies keep running; null &#x3D; not archived), latestVersion { version, state: pending | approved | rejected | withdrawn | cancelled, decisionNote }, inReview. &#x60;archived&#x60;: exclude (default), include or only archived designs. Read-only: writing, previewing, submitting and archiving happen in the Creator Studio on crossly.net (/studio/creator/creations/interactive/new/edit).
 
@@ -18504,7 +19403,9 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String archived = "exclude"; // String | 
     try {
-      ListWorldInteractiveDesignsResponse result = apiInstance.listWorldInteractiveDesigns(archived);
+      ListWorldInteractiveDesignsResponse result = apiInstance.listWorldInteractiveDesigns()
+            .archived(archived)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldInteractiveDesigns");
@@ -18549,7 +19450,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldJobBoard"></a>
 # **listWorldJobBoard**
-> ListWorldJobBoardResponse listWorldJobBoard()
+> ListWorldJobBoardResponse listWorldJobBoard().role(role).rail(rail).basis(basis).place(place).minPayCents(minPayCents).minEmployerRep(minEmployerRep).after(after).before(before).q(q).sort(sort).limit(limit).execute();
 
 The public Job Board, filterable.
 
@@ -18573,8 +19474,31 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String role = "host"; // String | 
+    String rail = "cash"; // String | 
+    String basis = "shift"; // String | 
+    String place = "showroom"; // String | 
+    BigDecimal minPayCents = new BigDecimal(78); // BigDecimal | 
+    BigDecimal minEmployerRep = new BigDecimal(78); // BigDecimal | 
+    String after = "after_example"; // String | 
+    String before = "before_example"; // String | 
+    String q = "q_example"; // String | 
+    String sort = "pay"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListWorldJobBoardResponse result = apiInstance.listWorldJobBoard();
+      ListWorldJobBoardResponse result = apiInstance.listWorldJobBoard()
+            .role(role)
+            .rail(rail)
+            .basis(basis)
+            .place(place)
+            .minPayCents(minPayCents)
+            .minEmployerRep(minEmployerRep)
+            .after(after)
+            .before(before)
+            .q(q)
+            .sort(sort)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldJobBoard");
@@ -18588,7 +19512,20 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **role** | **String**|  | [optional] [enum: host, stock, floor, appraiser, greeter, cashier, stylist, security]
+ **rail** | **String**|  | [optional] [enum: cash, cbx, bucks]
+ **basis** | **String**|  | [optional] [enum: shift, hour, commission]
+ **place** | **String**|  | [optional] [enum: showroom, convention, stall]
+ **minPayCents** | **BigDecimal**|  | [optional]
+ **minEmployerRep** | **BigDecimal**|  | [optional]
+ **after** | **String**|  | [optional]
+ **before** | **String**|  | [optional]
+ **q** | **String**|  | [optional]
+ **sort** | **String**|  | [optional] [enum: pay, soonest, employer]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -18616,7 +19553,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldJobPosted"></a>
 # **listWorldJobPosted**
-> ListJobShiftsResponse listWorldJobPosted()
+> ListJobShiftsResponse listWorldJobPosted().execute();
 
 Shifts you posted for your rooms, with who claimed each and how it went.
 
@@ -18641,7 +19578,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListJobShiftsResponse result = apiInstance.listWorldJobPosted();
+      ListJobShiftsResponse result = apiInstance.listWorldJobPosted()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldJobPosted");
@@ -18683,7 +19621,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldMarket"></a>
 # **listWorldMarket**
-> ListWorldMarketResponse listWorldMarket()
+> ListWorldMarketResponse listWorldMarket().kind(kind).mode(mode).street(street).theme(theme).minPrice(minPrice).maxPrice(maxPrice).size(size).traffic(traffic).sort(sort).offset(offset).limit(limit).execute();
 
 Plots and streets for sale or rent in the Worlds Market.
 
@@ -18707,8 +19645,31 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String kind = "plot"; // String | 
+    String mode = "sale"; // String | 
+    String street = "street_example"; // String | 
+    String theme = "theme_example"; // String | 
+    BigDecimal minPrice = new BigDecimal(78); // BigDecimal | 
+    BigDecimal maxPrice = new BigDecimal(78); // BigDecimal | 
+    String size = "small"; // String | 
+    String traffic = "busy"; // String | 
+    String sort = "newest"; // String | 
+    BigDecimal offset = new BigDecimal(78); // BigDecimal | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListWorldMarketResponse result = apiInstance.listWorldMarket();
+      ListWorldMarketResponse result = apiInstance.listWorldMarket()
+            .kind(kind)
+            .mode(mode)
+            .street(street)
+            .theme(theme)
+            .minPrice(minPrice)
+            .maxPrice(maxPrice)
+            .size(size)
+            .traffic(traffic)
+            .sort(sort)
+            .offset(offset)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldMarket");
@@ -18722,7 +19683,20 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] [enum: plot, street]
+ **mode** | **String**|  | [optional] [enum: sale, rent]
+ **street** | **String**|  | [optional]
+ **theme** | **String**|  | [optional]
+ **minPrice** | **BigDecimal**|  | [optional]
+ **maxPrice** | **BigDecimal**|  | [optional]
+ **size** | **String**|  | [optional] [enum: small, large, medium]
+ **traffic** | **String**|  | [optional] [enum: busy, steady, quiet]
+ **sort** | **String**|  | [optional] [enum: newest, price_asc, price_desc, traffic_desc]
+ **offset** | **BigDecimal**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -18750,7 +19724,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldMarketStreetSigns"></a>
 # **listWorldMarketStreetSigns**
-> ListWorldMarketStreetSignsResponse listWorldMarketStreetSigns(slug)
+> ListWorldMarketStreetSignsResponse listWorldMarketStreetSigns(slug).execute();
 
 The street&#39;s for-sale and for-rent boards.
 
@@ -18776,7 +19750,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldMarketStreetSignsResponse result = apiInstance.listWorldMarketStreetSigns(slug);
+      ListWorldMarketStreetSignsResponse result = apiInstance.listWorldMarketStreetSigns(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldMarketStreetSigns");
@@ -18821,7 +19796,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldOutfits"></a>
 # **listWorldOutfits**
-> ListWorldOutfitsResponse listWorldOutfits()
+> ListWorldOutfitsResponse listWorldOutfits().execute();
 
 Your saved outfits (up to 6, oldest first): id, name, appearance (skin, hair, hairColour, eyes, build) and items -- each worn thing as the door it goes back on by (slot, door: cosmetic | receipt | stock, id, label). Put one on with POST /v1/world/outfits/:id/apply.
 
@@ -18846,7 +19821,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldOutfitsResponse result = apiInstance.listWorldOutfits();
+      ListWorldOutfitsResponse result = apiInstance.listWorldOutfits()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldOutfits");
@@ -18888,7 +19864,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldPlaceBans"></a>
 # **listWorldPlaceBans**
-> ListWorldPlaceBansResponse listWorldPlaceBans(slug)
+> ListWorldPlaceBansResponse listWorldPlaceBans(slug).execute();
 
 Who is banned from a place you own (your boutique or home).
 
@@ -18914,7 +19890,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldPlaceBansResponse result = apiInstance.listWorldPlaceBans(slug);
+      ListWorldPlaceBansResponse result = apiInstance.listWorldPlaceBans(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPlaceBans");
@@ -18959,7 +19936,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPlaceBundles"></a>
 # **listWorldPlaceBundles**
-> ListWorldPlaceBundlesResponse listWorldPlaceBundles(slug)
+> ListWorldPlaceBundlesResponse listWorldPlaceBundles(slug).execute();
 
 The owner&#39;s bundle deals mapped onto this room&#39;s items (itemIds null &#x3D; any N from the shop). The discount is decided at checkout.
 
@@ -18985,7 +19962,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldPlaceBundlesResponse result = apiInstance.listWorldPlaceBundles(slug);
+      ListWorldPlaceBundlesResponse result = apiInstance.listWorldPlaceBundles(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPlaceBundles");
@@ -19030,7 +20008,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPlaceCollections"></a>
 # **listWorldPlaceCollections**
-> ListWorldPlaceCollectionsResponse listWorldPlaceCollections(slug)
+> ListWorldPlaceCollectionsResponse listWorldPlaceCollections(slug).execute();
 
 The owner&#39;s collection rooms: one per category, brand and model they collect.
 
@@ -19056,7 +20034,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldPlaceCollectionsResponse result = apiInstance.listWorldPlaceCollections(slug);
+      ListWorldPlaceCollectionsResponse result = apiInstance.listWorldPlaceCollections(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPlaceCollections");
@@ -19101,7 +20080,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPlaceOffers"></a>
 # **listWorldPlaceOffers**
-> ListWorldPlaceOffersResponse listWorldPlaceOffers(slug)
+> ListWorldPlaceOffersResponse listWorldPlaceOffers(slug).execute();
 
 What is for sale in a public room: price, condition and stock, with market references. 404 when no such room is shared.
 
@@ -19127,7 +20106,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldPlaceOffersResponse result = apiInstance.listWorldPlaceOffers(slug);
+      ListWorldPlaceOffersResponse result = apiInstance.listWorldPlaceOffers(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPlaceOffers");
@@ -19172,7 +20152,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPlaceRadar"></a>
 # **listWorldPlaceRadar**
-> ListWorldPlaceRadarResponse listWorldPlaceRadar(slug)
+> ListWorldPlaceRadarResponse listWorldPlaceRadar(slug).execute();
 
 What you have that someone here wants, and what is here that you want: matched on catalog ids.
 
@@ -19198,7 +20178,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldPlaceRadarResponse result = apiInstance.listWorldPlaceRadar(slug);
+      ListWorldPlaceRadarResponse result = apiInstance.listWorldPlaceRadar(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPlaceRadar");
@@ -19243,7 +20224,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPlaceTradeTables"></a>
 # **listWorldPlaceTradeTables**
-> ListWorldPlaceTradeTablesResponse listWorldPlaceTradeTables(slug)
+> ListWorldPlaceTradeTablesResponse listWorldPlaceTradeTables(slug).execute();
 
 The open trade tables in a place: who is sitting and what is laid on the mat.
 
@@ -19269,7 +20250,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldPlaceTradeTablesResponse result = apiInstance.listWorldPlaceTradeTables(slug);
+      ListWorldPlaceTradeTablesResponse result = apiInstance.listWorldPlaceTradeTables(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPlaceTradeTables");
@@ -19314,7 +20296,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPlaceTrades"></a>
 # **listWorldPlaceTrades**
-> ListWorldPlaceTradesResponse listWorldPlaceTrades(slug)
+> ListWorldPlaceTradesResponse listWorldPlaceTrades(slug).execute();
 
 Items in this room open to trades, each with its trade post path.
 
@@ -19340,7 +20322,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldPlaceTradesResponse result = apiInstance.listWorldPlaceTrades(slug);
+      ListWorldPlaceTradesResponse result = apiInstance.listWorldPlaceTrades(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPlaceTrades");
@@ -19385,7 +20368,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldPromoted"></a>
 # **listWorldPromoted**
-> ListWorldPromotedResponse listWorldPromoted()
+> ListWorldPromotedResponse listWorldPromoted().kind(kind).limit(limit).execute();
 
 Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \&quot;Promoted\&quot;), with the token to send when one is opened.
 
@@ -19409,8 +20392,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String kind = "showroom"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListWorldPromotedResponse result = apiInstance.listWorldPromoted();
+      ListWorldPromotedResponse result = apiInstance.listWorldPromoted()
+            .kind(kind)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPromoted");
@@ -19424,7 +20412,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**|  | [optional] [enum: showroom, convention]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -19452,7 +20444,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldPropertyPlots"></a>
 # **listWorldPropertyPlots**
-> ListWorldPropertyPlotsResponse listWorldPropertyPlots()
+> ListWorldPropertyPlotsResponse listWorldPropertyPlots().execute();
 
 Plots your store owns or rents.
 
@@ -19477,7 +20469,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldPropertyPlotsResponse result = apiInstance.listWorldPropertyPlots();
+      ListWorldPropertyPlotsResponse result = apiInstance.listWorldPropertyPlots()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPropertyPlots");
@@ -19519,7 +20512,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldPropertyRentals"></a>
 # **listWorldPropertyRentals**
-> ListWorldPropertyRentalsResponse listWorldPropertyRentals()
+> ListWorldPropertyRentalsResponse listWorldPropertyRentals().execute();
 
 Plots you rent out.
 
@@ -19544,7 +20537,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldPropertyRentalsResponse result = apiInstance.listWorldPropertyRentals();
+      ListWorldPropertyRentalsResponse result = apiInstance.listWorldPropertyRentals()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPropertyRentals");
@@ -19586,7 +20580,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldPropertyRenting"></a>
 # **listWorldPropertyRenting**
-> ListWorldPropertyRentalsResponse listWorldPropertyRenting()
+> ListWorldPropertyRentalsResponse listWorldPropertyRenting().execute();
 
 Plots you rent.
 
@@ -19611,7 +20605,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldPropertyRentalsResponse result = apiInstance.listWorldPropertyRenting();
+      ListWorldPropertyRentalsResponse result = apiInstance.listWorldPropertyRenting()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPropertyRenting");
@@ -19653,7 +20648,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldPropertyTrespassed"></a>
 # **listWorldPropertyTrespassed**
-> ListWorldPropertyTrespassedResponse listWorldPropertyTrespassed()
+> ListWorldPropertyTrespassedResponse listWorldPropertyTrespassed().execute();
 
 People your store has banned, owner-wide or from one showroom.
 
@@ -19678,7 +20673,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldPropertyTrespassedResponse result = apiInstance.listWorldPropertyTrespassed();
+      ListWorldPropertyTrespassedResponse result = apiInstance.listWorldPropertyTrespassed()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldPropertyTrespassed");
@@ -19720,7 +20716,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldProvenance"></a>
 # **listWorldProvenance**
-> ListWorldProvenanceResponse listWorldProvenance()
+> ListWorldProvenanceResponse listWorldProvenance().listingIds(listingIds).execute();
 
 Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds&#x3D;a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \&quot;Found at The Sneaker Vault, Oct 2026\&quot; }]. Yours only.
 
@@ -19744,8 +20740,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String listingIds = "listingIds_example"; // String | 
     try {
-      ListWorldProvenanceResponse result = apiInstance.listWorldProvenance();
+      ListWorldProvenanceResponse result = apiInstance.listWorldProvenance()
+            .listingIds(listingIds)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldProvenance");
@@ -19759,7 +20758,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listingIds** | **String**|  | [optional]
 
 ### Return type
 
@@ -19787,7 +20789,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldQuests"></a>
 # **listWorldQuests**
-> ListWorldQuestsResponse listWorldQuests()
+> ListWorldQuestsResponse listWorldQuests().execute();
 
 Every world quest with your progress: key, the pin it earns, goal, target, count, done, colour. meta.wearing is the pin on your nameplate (or null); meta.streak your current and best daily visit streak. Progress only comes from what the server saw -- there is no write of it.
 
@@ -19812,7 +20814,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldQuestsResponse result = apiInstance.listWorldQuests();
+      ListWorldQuestsResponse result = apiInstance.listWorldQuests()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldQuests");
@@ -19854,7 +20857,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldSpaceMine"></a>
 # **listWorldSpaceMine**
-> ListWorldSpacesResponse listWorldSpaceMine()
+> ListWorldSpacesResponse listWorldSpaceMine().execute();
 
 Spaces you belong to.
 
@@ -19879,7 +20882,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldSpacesResponse result = apiInstance.listWorldSpaceMine();
+      ListWorldSpacesResponse result = apiInstance.listWorldSpaceMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldSpaceMine");
@@ -19921,7 +20925,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldSpaceRequests"></a>
 # **listWorldSpaceRequests**
-> ListWorldSpaceRequestsResponse listWorldSpaceRequests(slug)
+> ListWorldSpaceRequestsResponse listWorldSpaceRequests(slug).execute();
 
 As host or co-host, who asked to join.
 
@@ -19947,7 +20951,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      ListWorldSpaceRequestsResponse result = apiInstance.listWorldSpaceRequests(slug);
+      ListWorldSpaceRequestsResponse result = apiInstance.listWorldSpaceRequests(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldSpaceRequests");
@@ -19992,7 +20997,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldSpaceWhatsOn"></a>
 # **listWorldSpaceWhatsOn**
-> ListWorldSpaceWhatsOnResponse listWorldSpaceWhatsOn()
+> ListWorldSpaceWhatsOnResponse listWorldSpaceWhatsOn().execute();
 
 Live and upcoming events across Spaces (streets&#x3D;1 and stage&#x3D;1 add street and Main Stage events).
 
@@ -20017,7 +21022,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldSpaceWhatsOnResponse result = apiInstance.listWorldSpaceWhatsOn();
+      ListWorldSpaceWhatsOnResponse result = apiInstance.listWorldSpaceWhatsOn()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldSpaceWhatsOn");
@@ -20059,7 +21065,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldSpaces"></a>
 # **listWorldSpaces**
-> ListWorldSpacesResponse listWorldSpaces()
+> ListWorldSpacesResponse listWorldSpaces().venue(venue).execute();
 
 The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
 
@@ -20083,8 +21089,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String venue = "stage"; // String | 
     try {
-      ListWorldSpacesResponse result = apiInstance.listWorldSpaces();
+      ListWorldSpacesResponse result = apiInstance.listWorldSpaces()
+            .venue(venue)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldSpaces");
@@ -20098,7 +21107,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **venue** | **String**|  | [optional] [enum: stage, gallery, card_club, sneaker_meet, vintage_market, clubhouse]
 
 ### Return type
 
@@ -20126,7 +21138,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldStaffApplicants"></a>
 # **listWorldStaffApplicants**
-> ListWorldStaffApplicantsResponse listWorldStaffApplicants()
+> ListWorldStaffApplicantsResponse listWorldStaffApplicants().postingId(postingId).execute();
 
 Who applied to your postings, with their worker reputation.
 
@@ -20150,8 +21162,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String postingId = "postingId_example"; // String | 
     try {
-      ListWorldStaffApplicantsResponse result = apiInstance.listWorldStaffApplicants();
+      ListWorldStaffApplicantsResponse result = apiInstance.listWorldStaffApplicants()
+            .postingId(postingId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldStaffApplicants");
@@ -20165,7 +21180,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postingId** | **String**|  | [optional]
 
 ### Return type
 
@@ -20193,7 +21211,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldStaffPeople"></a>
 # **listWorldStaffPeople**
-> ListWorldStaffPeopleResponse listWorldStaffPeople()
+> ListWorldStaffPeopleResponse listWorldStaffPeople().execute();
 
 Everyone working for you: your Settings team and public workers, with their seats.
 
@@ -20218,7 +21236,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldStaffPeopleResponse result = apiInstance.listWorldStaffPeople();
+      ListWorldStaffPeopleResponse result = apiInstance.listWorldStaffPeople()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldStaffPeople");
@@ -20260,7 +21279,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldStaffPlaces"></a>
 # **listWorldStaffPlaces**
-> ListWorldStaffPlacesResponse listWorldStaffPlaces()
+> ListWorldStaffPlacesResponse listWorldStaffPlaces().execute();
 
 The showrooms, stalls and conventions a job can be posted at, and the pay rails that are live.
 
@@ -20285,7 +21304,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldStaffPlacesResponse result = apiInstance.listWorldStaffPlaces();
+      ListWorldStaffPlacesResponse result = apiInstance.listWorldStaffPlaces()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldStaffPlaces");
@@ -20327,7 +21347,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldStaffPostings"></a>
 # **listWorldStaffPostings**
-> ListWorldStaffPostingsResponse listWorldStaffPostings()
+> ListWorldStaffPostingsResponse listWorldStaffPostings().execute();
 
 Your job postings, with their upcoming shifts.
 
@@ -20352,7 +21372,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldStaffPostingsResponse result = apiInstance.listWorldStaffPostings();
+      ListWorldStaffPostingsResponse result = apiInstance.listWorldStaffPostings()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldStaffPostings");
@@ -20394,7 +21415,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldStaffShifts"></a>
 # **listWorldStaffShifts**
-> ListWorldStaffShiftsResponse listWorldStaffShifts()
+> ListWorldStaffShiftsResponse listWorldStaffShifts().execute();
 
 Your scheduled seats and who is on them.
 
@@ -20419,7 +21440,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldStaffShiftsResponse result = apiInstance.listWorldStaffShifts();
+      ListWorldStaffShiftsResponse result = apiInstance.listWorldStaffShifts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldStaffShifts");
@@ -20461,7 +21483,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldStreaks"></a>
 # **listWorldStreaks**
-> ListWorldStreaksResponse listWorldStreaks()
+> ListWorldStreaksResponse listWorldStreaks().execute();
 
 The longest current daily visit streaks (2+ days), top ten: name and days. Only people still choosing to be seen by name.
 
@@ -20486,7 +21508,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldStreaksResponse result = apiInstance.listWorldStreaks();
+      ListWorldStreaksResponse result = apiInstance.listWorldStreaks()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldStreaks");
@@ -20528,7 +21551,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldTradeMine"></a>
 # **listWorldTradeMine**
-> ListWorldTradeMineResponse listWorldTradeMine()
+> ListWorldTradeMineResponse listWorldTradeMine().execute();
 
 Your trades and each item progress through the authentication gate (verified or failed).
 
@@ -20553,7 +21576,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldTradeMineResponse result = apiInstance.listWorldTradeMine();
+      ListWorldTradeMineResponse result = apiInstance.listWorldTradeMine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldTradeMine");
@@ -20595,7 +21619,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldTradeTableBinder"></a>
 # **listWorldTradeTableBinder**
-> ListWorldTradeTableBinderResponse listWorldTradeTableBinder()
+> ListWorldTradeTableBinderResponse listWorldTradeTableBinder().execute();
 
 Your binder: unsold collection rows that are catalog items and may be laid on a trade mat -- key, variantId, condition, grade, portfolioId, name, image and valueCents (market value, cents).
 
@@ -20620,7 +21644,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldTradeTableBinderResponse result = apiInstance.listWorldTradeTableBinder();
+      ListWorldTradeTableBinderResponse result = apiInstance.listWorldTradeTableBinder()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldTradeTableBinder");
@@ -20662,7 +21687,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldTradeTableListings"></a>
 # **listWorldTradeTableListings**
-> ListWorldTradeTableListingsResponse listWorldTradeTableListings()
+> ListWorldTradeTableListingsResponse listWorldTradeTableListings().execute();
 
 Your open Trade Block trade listings a trade table can be opened on in the world, each with its items&#39; names.
 
@@ -20687,7 +21712,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      ListWorldTradeTableListingsResponse result = apiInstance.listWorldTradeTableListings();
+      ListWorldTradeTableListingsResponse result = apiInstance.listWorldTradeTableListings()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldTradeTableListings");
@@ -20729,7 +21755,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldVenues"></a>
 # **listWorldVenues**
-> ListWorldVenuesResponse listWorldVenues()
+> ListWorldVenuesResponse listWorldVenues().from(from).to(to).execute();
 
 The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
 
@@ -20753,8 +21779,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    String from = "from_example"; // String | 
+    String to = "to_example"; // String | 
     try {
-      ListWorldVenuesResponse result = apiInstance.listWorldVenues();
+      ListWorldVenuesResponse result = apiInstance.listWorldVenues()
+            .from(from)
+            .to(to)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#listWorldVenues");
@@ -20768,7 +21799,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **String**|  | [optional]
+ **to** | **String**|  | [optional]
 
 ### Return type
 
@@ -20796,7 +21831,7 @@ This endpoint does not need any parameter.
 
 <a name="updateShowroom"></a>
 # **updateShowroom**
-> UpdateShowroomResponse updateShowroom(storefrontId)
+> UpdateShowroomResponse updateShowroom(updateShowroomRequest).storefrontId(storefrontId).execute();
 
 Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store&#39;s, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
 
@@ -20820,9 +21855,12 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateShowroomRequest updateShowroomRequest = new UpdateShowroomRequest(); // UpdateShowroomRequest | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      UpdateShowroomResponse result = apiInstance.updateShowroom(storefrontId);
+      UpdateShowroomResponse result = apiInstance.updateShowroom(updateShowroomRequest)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateShowroom");
@@ -20839,6 +21877,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroomRequest** | **UpdateShowroomRequest**|  |
  **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -20851,7 +21890,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -20867,7 +21906,7 @@ Name | Type | Description  | Notes
 
 <a name="updateShowroom2"></a>
 # **updateShowroom2**
-> UpdateShowroom2Response updateShowroom2(storefrontId)
+> UpdateShowroom2Response updateShowroom2(updateShowroom2Request).storefrontId(storefrontId).execute();
 
 Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
 
@@ -20891,9 +21930,12 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateShowroom2Request updateShowroom2Request = new UpdateShowroom2Request(); // UpdateShowroom2Request | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      UpdateShowroom2Response result = apiInstance.updateShowroom2(storefrontId);
+      UpdateShowroom2Response result = apiInstance.updateShowroom2(updateShowroom2Request)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateShowroom2");
@@ -20910,6 +21952,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroom2Request** | **UpdateShowroom2Request**|  |
  **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -20922,7 +21965,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -20938,7 +21981,7 @@ Name | Type | Description  | Notes
 
 <a name="updateShowroom3"></a>
 # **updateShowroom3**
-> UpdateShowroom2Response updateShowroom3(id, storefrontId)
+> UpdateShowroom2Response updateShowroom3(id, updateShowroom2Request).storefrontId(storefrontId).execute();
 
 Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
 
@@ -20963,9 +22006,12 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateShowroom2Request updateShowroom2Request = new UpdateShowroom2Request(); // UpdateShowroom2Request | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      UpdateShowroom2Response result = apiInstance.updateShowroom3(id, storefrontId);
+      UpdateShowroom2Response result = apiInstance.updateShowroom3(id, updateShowroom2Request)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateShowroom3");
@@ -20983,6 +22029,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateShowroom2Request** | **UpdateShowroom2Request**|  |
  **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -20995,7 +22042,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21011,7 +22058,7 @@ Name | Type | Description  | Notes
 
 <a name="updateShowroomById"></a>
 # **updateShowroomById**
-> UpdateShowroomResponse updateShowroomById(id, storefrontId)
+> UpdateShowroomResponse updateShowroomById(id, updateShowroomRequest).storefrontId(storefrontId).execute();
 
 Replace one showroom&#39;s whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
 
@@ -21036,9 +22083,12 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateShowroomRequest updateShowroomRequest = new UpdateShowroomRequest(); // UpdateShowroomRequest | 
     UUID storefrontId = UUID.randomUUID(); // UUID | Which store (else X-Storefront-Id, else your default store).
     try {
-      UpdateShowroomResponse result = apiInstance.updateShowroomById(id, storefrontId);
+      UpdateShowroomResponse result = apiInstance.updateShowroomById(id, updateShowroomRequest)
+            .storefrontId(storefrontId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateShowroomById");
@@ -21056,6 +22106,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateShowroomRequest** | **UpdateShowroomRequest**|  |
  **storefrontId** | **UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -21068,7 +22119,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21084,7 +22135,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSpatialSceneCosmetic"></a>
 # **updateSpatialSceneCosmetic**
-> UpdateSpatialSceneCosmeticResponse updateSpatialSceneCosmetic(id)
+> UpdateSpatialSceneCosmeticResponse updateSpatialSceneCosmetic(id).execute();
 
 Redecorate one of your rooms (wall, floor, lighting, trim...). Unknown keys are dropped; the response is what survived. &#x60;clear&#x60; lists keys to reset.
 
@@ -21110,7 +22161,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateSpatialSceneCosmeticResponse result = apiInstance.updateSpatialSceneCosmetic(id);
+      UpdateSpatialSceneCosmeticResponse result = apiInstance.updateSpatialSceneCosmetic(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateSpatialSceneCosmetic");
@@ -21155,7 +22207,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSpatialSceneNode"></a>
 # **updateSpatialSceneNode**
-> UpdateSpatialSceneNodeResponse updateSpatialSceneNode(id, nodeId)
+> UpdateSpatialSceneNodeResponse updateSpatialSceneNode(id, nodeId, updateSpatialSceneNodeRequest).execute();
 
 Move a rack in one of your warehouse rooms (position in metres).
 
@@ -21181,8 +22233,10 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     String nodeId = "nodeId_example"; // String | 
+    UpdateSpatialSceneNodeRequest updateSpatialSceneNodeRequest = new UpdateSpatialSceneNodeRequest(); // UpdateSpatialSceneNodeRequest | 
     try {
-      UpdateSpatialSceneNodeResponse result = apiInstance.updateSpatialSceneNode(id, nodeId);
+      UpdateSpatialSceneNodeResponse result = apiInstance.updateSpatialSceneNode(id, nodeId, updateSpatialSceneNodeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateSpatialSceneNode");
@@ -21201,6 +22255,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
  **nodeId** | **String**|  |
+ **updateSpatialSceneNodeRequest** | **UpdateSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -21212,7 +22267,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21228,7 +22283,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSpatialSceneSetting"></a>
 # **updateSpatialSceneSetting**
-> SpatialSceneResponse updateSpatialSceneSetting(id)
+> SpatialSceneResponse updateSpatialSceneSetting(id).updateSpatialSceneSettingRequest(updateSpatialSceneSettingRequest).execute();
 
 How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
 
@@ -21253,8 +22308,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateSpatialSceneSettingRequest updateSpatialSceneSettingRequest = new UpdateSpatialSceneSettingRequest(); // UpdateSpatialSceneSettingRequest | 
     try {
-      SpatialSceneResponse result = apiInstance.updateSpatialSceneSetting(id);
+      SpatialSceneResponse result = apiInstance.updateSpatialSceneSetting(id)
+            .updateSpatialSceneSettingRequest(updateSpatialSceneSettingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateSpatialSceneSetting");
@@ -21272,6 +22330,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateSpatialSceneSettingRequest** | **UpdateSpatialSceneSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -21283,7 +22342,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21299,7 +22358,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSpatialSceneShopLayout"></a>
 # **updateSpatialSceneShopLayout**
-> UpdateSpatialSceneShopLayoutResponse updateSpatialSceneShopLayout(id)
+> UpdateSpatialSceneShopLayoutResponse updateSpatialSceneShopLayout(id, updateSpatialSceneShopLayoutRequest).execute();
 
 Save your shop room&#39;s sections and displays (validated server-side; the response is the stored layout).
 
@@ -21324,8 +22383,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateSpatialSceneShopLayoutRequest updateSpatialSceneShopLayoutRequest = new UpdateSpatialSceneShopLayoutRequest(); // UpdateSpatialSceneShopLayoutRequest | 
     try {
-      UpdateSpatialSceneShopLayoutResponse result = apiInstance.updateSpatialSceneShopLayout(id);
+      UpdateSpatialSceneShopLayoutResponse result = apiInstance.updateSpatialSceneShopLayout(id, updateSpatialSceneShopLayoutRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateSpatialSceneShopLayout");
@@ -21343,6 +22404,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateSpatialSceneShopLayoutRequest** | **UpdateSpatialSceneShopLayoutRequest**|  |
 
 ### Return type
 
@@ -21354,7 +22416,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21370,7 +22432,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSpatialSceneWindow"></a>
 # **updateSpatialSceneWindow**
-> UpdateSpatialSceneWindowResponse updateSpatialSceneWindow(id)
+> UpdateSpatialSceneWindowResponse updateSpatialSceneWindow(id, updateBrandDropListingRequest).execute();
 
 Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
 
@@ -21395,8 +22457,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateBrandDropListingRequest updateBrandDropListingRequest = new UpdateBrandDropListingRequest(); // UpdateBrandDropListingRequest | 
     try {
-      UpdateSpatialSceneWindowResponse result = apiInstance.updateSpatialSceneWindow(id);
+      UpdateSpatialSceneWindowResponse result = apiInstance.updateSpatialSceneWindow(id, updateBrandDropListingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateSpatialSceneWindow");
@@ -21414,6 +22478,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  |
 
 ### Return type
 
@@ -21425,7 +22490,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21441,7 +22506,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSpatialStreetDecor"></a>
 # **updateSpatialStreetDecor**
-> GetSpatialStreetDecorResponse updateSpatialStreetDecor(slug)
+> GetSpatialStreetDecorResponse updateSpatialStreetDecor(slug).execute();
 
 Dress a street you own with decor you hold (validated against your inventory).
 
@@ -21467,7 +22532,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetSpatialStreetDecorResponse result = apiInstance.updateSpatialStreetDecor(slug);
+      GetSpatialStreetDecorResponse result = apiInstance.updateSpatialStreetDecor(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateSpatialStreetDecor");
@@ -21512,7 +22578,7 @@ Name | Type | Description  | Notes
 
 <a name="updateSpatialStreetOwned"></a>
 # **updateSpatialStreetOwned**
-> SpatialStreetResponse updateSpatialStreetOwned(id)
+> SpatialStreetResponse updateSpatialStreetOwned(id, updateSpatialStreetOwnedRequest).execute();
 
 Who may open a shop on a street you own (open, apply or invite).
 
@@ -21537,8 +22603,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateSpatialStreetOwnedRequest updateSpatialStreetOwnedRequest = new UpdateSpatialStreetOwnedRequest(); // UpdateSpatialStreetOwnedRequest | 
     try {
-      SpatialStreetResponse result = apiInstance.updateSpatialStreetOwned(id);
+      SpatialStreetResponse result = apiInstance.updateSpatialStreetOwned(id, updateSpatialStreetOwnedRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateSpatialStreetOwned");
@@ -21556,6 +22624,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateSpatialStreetOwnedRequest** | **UpdateSpatialStreetOwnedRequest**|  |
 
 ### Return type
 
@@ -21567,7 +22636,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21583,7 +22652,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldAttendant"></a>
 # **updateWorldAttendant**
-> UpdateWorldAttendantResponse updateWorldAttendant()
+> UpdateWorldAttendantResponse updateWorldAttendant(updateWorldAttendantRequest).execute();
 
 Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 
@@ -21607,8 +22676,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldAttendantRequest updateWorldAttendantRequest = new UpdateWorldAttendantRequest(); // UpdateWorldAttendantRequest | 
     try {
-      UpdateWorldAttendantResponse result = apiInstance.updateWorldAttendant();
+      UpdateWorldAttendantResponse result = apiInstance.updateWorldAttendant(updateWorldAttendantRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldAttendant");
@@ -21622,7 +22693,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAttendantRequest** | **UpdateWorldAttendantRequest**|  |
 
 ### Return type
 
@@ -21634,7 +22708,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21650,7 +22724,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldAvatarIdentity"></a>
 # **updateWorldAvatarIdentity**
-> UpdateWorldAvatarIdentityResponse updateWorldAvatarIdentity()
+> UpdateWorldAvatarIdentityResponse updateWorldAvatarIdentity().updateWorldAvatarIdentityRequest(updateWorldAvatarIdentityRequest).execute();
 
 Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
 
@@ -21674,8 +22748,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldAvatarIdentityRequest updateWorldAvatarIdentityRequest = new UpdateWorldAvatarIdentityRequest(); // UpdateWorldAvatarIdentityRequest | 
     try {
-      UpdateWorldAvatarIdentityResponse result = apiInstance.updateWorldAvatarIdentity();
+      UpdateWorldAvatarIdentityResponse result = apiInstance.updateWorldAvatarIdentity()
+            .updateWorldAvatarIdentityRequest(updateWorldAvatarIdentityRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldAvatarIdentity");
@@ -21689,7 +22766,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarIdentityRequest** | **UpdateWorldAvatarIdentityRequest**|  | [optional]
 
 ### Return type
 
@@ -21701,7 +22781,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21717,7 +22797,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldAvatarLook"></a>
 # **updateWorldAvatarLook**
-> UpdateWorldAvatarLookResponse updateWorldAvatarLook()
+> UpdateWorldAvatarLookResponse updateWorldAvatarLook().updateWorldAvatarLookRequest(updateWorldAvatarLookRequest).execute();
 
 Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit &#x3D; { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
 
@@ -21741,8 +22821,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldAvatarLookRequest updateWorldAvatarLookRequest = new UpdateWorldAvatarLookRequest(); // UpdateWorldAvatarLookRequest | 
     try {
-      UpdateWorldAvatarLookResponse result = apiInstance.updateWorldAvatarLook();
+      UpdateWorldAvatarLookResponse result = apiInstance.updateWorldAvatarLook()
+            .updateWorldAvatarLookRequest(updateWorldAvatarLookRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldAvatarLook");
@@ -21756,7 +22839,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarLookRequest** | **UpdateWorldAvatarLookRequest**|  | [optional]
 
 ### Return type
 
@@ -21768,7 +22854,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21784,7 +22870,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldAvatarNftBadge"></a>
 # **updateWorldAvatarNftBadge**
-> GetWorldAvatarNftBadgeResponse updateWorldAvatarNftBadge()
+> GetWorldAvatarNftBadgeResponse updateWorldAvatarNftBadge().execute();
 
 Wear an NFT you hold on your nameplate (null to take it off). Checked again each time you join a room.
 
@@ -21809,7 +22895,8 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     try {
-      GetWorldAvatarNftBadgeResponse result = apiInstance.updateWorldAvatarNftBadge();
+      GetWorldAvatarNftBadgeResponse result = apiInstance.updateWorldAvatarNftBadge()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldAvatarNftBadge");
@@ -21851,7 +22938,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldCapabilityWear"></a>
 # **updateWorldCapabilityWear**
-> GetWorldCapabilityWearResponse updateWorldCapabilityWear()
+> GetWorldCapabilityWearResponse updateWorldCapabilityWear().updateWorldCapabilityWearRequest(updateWorldCapabilityWearRequest).execute();
 
 Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
 
@@ -21875,8 +22962,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldCapabilityWearRequest updateWorldCapabilityWearRequest = new UpdateWorldCapabilityWearRequest(); // UpdateWorldCapabilityWearRequest | 
     try {
-      GetWorldCapabilityWearResponse result = apiInstance.updateWorldCapabilityWear();
+      GetWorldCapabilityWearResponse result = apiInstance.updateWorldCapabilityWear()
+            .updateWorldCapabilityWearRequest(updateWorldCapabilityWearRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldCapabilityWear");
@@ -21890,7 +22980,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldCapabilityWearRequest** | **UpdateWorldCapabilityWearRequest**|  | [optional]
 
 ### Return type
 
@@ -21902,7 +22995,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -21918,7 +23011,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldCollectionCapability"></a>
 # **updateWorldCollectionCapability**
-> GetWorldCollectionCapabilityResponse updateWorldCollectionCapability(chain, contract)
+> GetWorldCollectionCapabilityResponse updateWorldCollectionCapability(chain, contract).execute();
 
 Declare what the tokens of a collection can do (the whole declaration, spec crossly.nft-capabilities/1). As its creator (launched on Crossly or claimed) any kind; as a holder, cosmetic kinds only. Replaces your previous declaration; pending if it names an uploaded asset or an always-reviewed kind.
 
@@ -21945,7 +23038,8 @@ public class Example {
     String chain = "chain_example"; // String | 
     String contract = "contract_example"; // String | 
     try {
-      GetWorldCollectionCapabilityResponse result = apiInstance.updateWorldCollectionCapability(chain, contract);
+      GetWorldCollectionCapabilityResponse result = apiInstance.updateWorldCollectionCapability(chain, contract)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldCollectionCapability");
@@ -21991,7 +23085,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldControl"></a>
 # **updateWorldControl**
-> GetWorldControlResponse updateWorldControl()
+> GetWorldControlResponse updateWorldControl().updateWorldControlRequest(updateWorldControlRequest).execute();
 
 Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
 
@@ -22015,8 +23109,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldControlRequest updateWorldControlRequest = new UpdateWorldControlRequest(); // UpdateWorldControlRequest | 
     try {
-      GetWorldControlResponse result = apiInstance.updateWorldControl();
+      GetWorldControlResponse result = apiInstance.updateWorldControl()
+            .updateWorldControlRequest(updateWorldControlRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldControl");
@@ -22030,7 +23127,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldControlRequest** | **UpdateWorldControlRequest**|  | [optional]
 
 ### Return type
 
@@ -22042,7 +23142,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22058,7 +23158,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldConventionHall"></a>
 # **updateWorldConventionHall**
-> UpdateWorldConventionHallResponse updateWorldConventionHall(id)
+> UpdateWorldConventionHallResponse updateWorldConventionHall(id).updateWorldConventionHallRequest(updateWorldConventionHallRequest).execute();
 
 Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
 
@@ -22083,8 +23183,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWorldConventionHallRequest updateWorldConventionHallRequest = new UpdateWorldConventionHallRequest(); // UpdateWorldConventionHallRequest | 
     try {
-      UpdateWorldConventionHallResponse result = apiInstance.updateWorldConventionHall(id);
+      UpdateWorldConventionHallResponse result = apiInstance.updateWorldConventionHall(id)
+            .updateWorldConventionHallRequest(updateWorldConventionHallRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldConventionHall");
@@ -22102,6 +23205,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWorldConventionHallRequest** | **UpdateWorldConventionHallRequest**|  | [optional]
 
 ### Return type
 
@@ -22113,7 +23217,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22129,7 +23233,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldConventionMyBooth"></a>
 # **updateWorldConventionMyBooth**
-> UpdateWorldConventionMyBoothResponse updateWorldConventionMyBooth(id)
+> UpdateWorldConventionMyBoothResponse updateWorldConventionMyBooth(id).updateBrandDropListingRequest(updateBrandDropListingRequest).execute();
 
 Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
 
@@ -22154,8 +23258,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateBrandDropListingRequest updateBrandDropListingRequest = new UpdateBrandDropListingRequest(); // UpdateBrandDropListingRequest | 
     try {
-      UpdateWorldConventionMyBoothResponse result = apiInstance.updateWorldConventionMyBooth(id);
+      UpdateWorldConventionMyBoothResponse result = apiInstance.updateWorldConventionMyBooth(id)
+            .updateBrandDropListingRequest(updateBrandDropListingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldConventionMyBooth");
@@ -22173,6 +23280,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  | [optional]
 
 ### Return type
 
@@ -22184,7 +23292,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22200,7 +23308,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldConventionStatus"></a>
 # **updateWorldConventionStatus**
-> UpdateWorldConventionStatusResponse updateWorldConventionStatus(id)
+> UpdateWorldConventionStatusResponse updateWorldConventionStatus(id).updateWorldConventionStatusRequest(updateWorldConventionStatusRequest).execute();
 
 Open, start, end or cancel a convention you host.
 
@@ -22225,8 +23333,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWorldConventionStatusRequest updateWorldConventionStatusRequest = new UpdateWorldConventionStatusRequest(); // UpdateWorldConventionStatusRequest | 
     try {
-      UpdateWorldConventionStatusResponse result = apiInstance.updateWorldConventionStatus(id);
+      UpdateWorldConventionStatusResponse result = apiInstance.updateWorldConventionStatus(id)
+            .updateWorldConventionStatusRequest(updateWorldConventionStatusRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldConventionStatus");
@@ -22244,6 +23355,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWorldConventionStatusRequest** | **UpdateWorldConventionStatusRequest**|  | [optional]
 
 ### Return type
 
@@ -22255,7 +23367,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22271,7 +23383,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldCosmDesignChainAutoUnlock"></a>
 # **updateWorldCosmDesignChainAutoUnlock**
-> CreateCosmDesignerChainAutoUnlockResponse updateWorldCosmDesignChainAutoUnlock(id)
+> CreateCosmDesignerChainAutoUnlockResponse updateWorldCosmDesignChainAutoUnlock(id).enabledRequest(enabledRequest).execute();
 
 Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
 
@@ -22296,8 +23408,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    EnabledRequest enabledRequest = new EnabledRequest(); // EnabledRequest | 
     try {
-      CreateCosmDesignerChainAutoUnlockResponse result = apiInstance.updateWorldCosmDesignChainAutoUnlock(id);
+      CreateCosmDesignerChainAutoUnlockResponse result = apiInstance.updateWorldCosmDesignChainAutoUnlock(id)
+            .enabledRequest(enabledRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldCosmDesignChainAutoUnlock");
@@ -22315,6 +23430,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **enabledRequest** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -22326,7 +23442,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22342,7 +23458,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldEmoteWheel"></a>
 # **updateWorldEmoteWheel**
-> UpdateWorldEmoteWheelResponse updateWorldEmoteWheel(updateWorldEmoteWheelRequest)
+> UpdateWorldEmoteWheelResponse updateWorldEmoteWheel(updateWorldEmoteWheelRequest).execute();
 
 Arrange your emote wheel: up to 8 slots, each an emote id, a moment slot or null. Returns the saved wheel (locked or unknown ids are dropped).
 
@@ -22368,7 +23484,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UpdateWorldEmoteWheelRequest updateWorldEmoteWheelRequest = new UpdateWorldEmoteWheelRequest(); // UpdateWorldEmoteWheelRequest | 
     try {
-      UpdateWorldEmoteWheelResponse result = apiInstance.updateWorldEmoteWheel(updateWorldEmoteWheelRequest);
+      UpdateWorldEmoteWheelResponse result = apiInstance.updateWorldEmoteWheel(updateWorldEmoteWheelRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldEmoteWheel");
@@ -22413,7 +23530,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldFitValueShare"></a>
 # **updateWorldFitValueShare**
-> UpdateWorldFitValueShareResponse updateWorldFitValueShare()
+> UpdateWorldFitValueShareResponse updateWorldFitValueShare().updateWorldFitValueShareRequest(updateWorldFitValueShareRequest).execute();
 
 Whether people in a room can see what your outfit is worth.
 
@@ -22437,8 +23554,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldFitValueShareRequest updateWorldFitValueShareRequest = new UpdateWorldFitValueShareRequest(); // UpdateWorldFitValueShareRequest | 
     try {
-      UpdateWorldFitValueShareResponse result = apiInstance.updateWorldFitValueShare();
+      UpdateWorldFitValueShareResponse result = apiInstance.updateWorldFitValueShare()
+            .updateWorldFitValueShareRequest(updateWorldFitValueShareRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldFitValueShare");
@@ -22452,7 +23572,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFitValueShareRequest** | **UpdateWorldFitValueShareRequest**|  | [optional]
 
 ### Return type
 
@@ -22464,7 +23587,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22480,7 +23603,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldHome"></a>
 # **updateWorldHome**
-> WorldHomeResponse updateWorldHome()
+> WorldHomeResponse updateWorldHome().updateWorldHomeRequest(updateWorldHomeRequest).execute();
 
 Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
 
@@ -22504,8 +23627,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldHomeRequest updateWorldHomeRequest = new UpdateWorldHomeRequest(); // UpdateWorldHomeRequest | 
     try {
-      WorldHomeResponse result = apiInstance.updateWorldHome();
+      WorldHomeResponse result = apiInstance.updateWorldHome()
+            .updateWorldHomeRequest(updateWorldHomeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldHome");
@@ -22519,7 +23645,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeRequest** | **UpdateWorldHomeRequest**|  | [optional]
 
 ### Return type
 
@@ -22531,7 +23660,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22547,7 +23676,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldHomeBuilder"></a>
 # **updateWorldHomeBuilder**
-> UpdateWorldHomeBuilderResponse updateWorldHomeBuilder(updateWorldHomeBuilderRequest)
+> UpdateWorldHomeBuilderResponse updateWorldHomeBuilder(updateWorldHomeBuilderRequest).execute();
 
 Set the co-builders of your home: { userIds } -- friends (mutual follows) only, at most 4, replacing the list ([] clears it). They may rearrange your home in the world with your things and add free furniture, never your bought pieces. New co-builders get a world notice.
 
@@ -22573,7 +23702,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UpdateWorldHomeBuilderRequest updateWorldHomeBuilderRequest = new UpdateWorldHomeBuilderRequest(); // UpdateWorldHomeBuilderRequest | 
     try {
-      UpdateWorldHomeBuilderResponse result = apiInstance.updateWorldHomeBuilder(updateWorldHomeBuilderRequest);
+      UpdateWorldHomeBuilderResponse result = apiInstance.updateWorldHomeBuilder(updateWorldHomeBuilderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldHomeBuilder");
@@ -22618,7 +23748,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldHomeLayout"></a>
 # **updateWorldHomeLayout**
-> WorldHomeResponse updateWorldHomeLayout()
+> WorldHomeResponse updateWorldHomeLayout().updateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest).execute();
 
 Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
 
@@ -22642,8 +23772,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldApi apiInstance = new WorldApi(defaultClient);
+    UpdateWorldHomeLayoutRequest updateWorldHomeLayoutRequest = new UpdateWorldHomeLayoutRequest(); // UpdateWorldHomeLayoutRequest | 
     try {
-      WorldHomeResponse result = apiInstance.updateWorldHomeLayout();
+      WorldHomeResponse result = apiInstance.updateWorldHomeLayout()
+            .updateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldHomeLayout");
@@ -22657,7 +23790,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -22669,7 +23805,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22685,7 +23821,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldHomeLayoutBySlug"></a>
 # **updateWorldHomeLayoutBySlug**
-> WorldHomeResponse updateWorldHomeLayoutBySlug(slug)
+> WorldHomeResponse updateWorldHomeLayoutBySlug(slug).updateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest).execute();
 
 Rearrange a home you co-build (never adding the owner bought pieces).
 
@@ -22710,8 +23846,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    UpdateWorldHomeLayoutRequest updateWorldHomeLayoutRequest = new UpdateWorldHomeLayoutRequest(); // UpdateWorldHomeLayoutRequest | 
     try {
-      WorldHomeResponse result = apiInstance.updateWorldHomeLayoutBySlug(slug);
+      WorldHomeResponse result = apiInstance.updateWorldHomeLayoutBySlug(slug)
+            .updateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldHomeLayoutBySlug");
@@ -22729,6 +23868,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -22740,7 +23880,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22756,7 +23896,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldInteractiveDesignDraft"></a>
 # **updateWorldInteractiveDesignDraft**
-> UpdateWorldInteractiveDesignDraftResponse updateWorldInteractiveDesignDraft(id)
+> UpdateWorldInteractiveDesignDraftResponse updateWorldInteractiveDesignDraft(id).updateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest).execute();
 
 Save the draft MML source (up to 64 KB); the response carries its static check.
 
@@ -22781,8 +23921,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWorldInteractiveDesignDraftRequest updateWorldInteractiveDesignDraftRequest = new UpdateWorldInteractiveDesignDraftRequest(); // UpdateWorldInteractiveDesignDraftRequest | 
     try {
-      UpdateWorldInteractiveDesignDraftResponse result = apiInstance.updateWorldInteractiveDesignDraft(id);
+      UpdateWorldInteractiveDesignDraftResponse result = apiInstance.updateWorldInteractiveDesignDraft(id)
+            .updateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldInteractiveDesignDraft");
@@ -22800,6 +23943,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -22811,7 +23955,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22827,7 +23971,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldListingHoldersOnly"></a>
 # **updateWorldListingHoldersOnly**
-> UpdateWorldListingHoldersOnlyResponse updateWorldListingHoldersOnly(id)
+> UpdateWorldListingHoldersOnlyResponse updateWorldListingHoldersOnly(id).enabledRequest(enabledRequest).execute();
 
 Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
 
@@ -22852,8 +23996,11 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    EnabledRequest enabledRequest = new EnabledRequest(); // EnabledRequest | 
     try {
-      UpdateWorldListingHoldersOnlyResponse result = apiInstance.updateWorldListingHoldersOnly(id);
+      UpdateWorldListingHoldersOnlyResponse result = apiInstance.updateWorldListingHoldersOnly(id)
+            .enabledRequest(enabledRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldListingHoldersOnly");
@@ -22871,6 +24018,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **enabledRequest** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -22882,7 +24030,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -22898,7 +24046,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldOutfit"></a>
 # **updateWorldOutfit**
-> UpdateWorldOutfitResponse updateWorldOutfit(id, updateWorldOutfitRequest)
+> UpdateWorldOutfitResponse updateWorldOutfit(id, updateWorldOutfitRequest).execute();
 
 Rename a saved look: { name (1-32 chars) }. 404 when it is not yours.
 
@@ -22925,7 +24073,8 @@ public class Example {
     UUID id = UUID.randomUUID(); // UUID | 
     UpdateWorldOutfitRequest updateWorldOutfitRequest = new UpdateWorldOutfitRequest(); // UpdateWorldOutfitRequest | 
     try {
-      UpdateWorldOutfitResponse result = apiInstance.updateWorldOutfit(id, updateWorldOutfitRequest);
+      UpdateWorldOutfitResponse result = apiInstance.updateWorldOutfit(id, updateWorldOutfitRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldOutfit");
@@ -22971,7 +24120,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldPetActive"></a>
 # **updateWorldPetActive**
-> UpdateWorldPetActiveResponse updateWorldPetActive(updateWorldPetActiveRequest)
+> UpdateWorldPetActiveResponse updateWorldPetActive(updateWorldPetActiveRequest).execute();
 
 Walk one of your pets with you in the world, or none (kind: null).
 
@@ -22997,7 +24146,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UpdateWorldPetActiveRequest updateWorldPetActiveRequest = new UpdateWorldPetActiveRequest(); // UpdateWorldPetActiveRequest | 
     try {
-      UpdateWorldPetActiveResponse result = apiInstance.updateWorldPetActive(updateWorldPetActiveRequest);
+      UpdateWorldPetActiveResponse result = apiInstance.updateWorldPetActive(updateWorldPetActiveRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldPetActive");
@@ -23042,7 +24192,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldPropertyPlotPhoto"></a>
 # **updateWorldPropertyPlotPhoto**
-> UpdateWorldPropertyPlotPhotoResponse updateWorldPropertyPlotPhoto(plotId)
+> UpdateWorldPropertyPlotPhotoResponse updateWorldPropertyPlotPhoto(plotId, updateWorldPropertyPlotPhotoRequest).execute();
 
 Store a plot&#39;s photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot&#39;s current one) or an in-world capture.
 
@@ -23067,8 +24217,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String plotId = "plotId_example"; // String | 
+    UpdateWorldPropertyPlotPhotoRequest updateWorldPropertyPlotPhotoRequest = new UpdateWorldPropertyPlotPhotoRequest(); // UpdateWorldPropertyPlotPhotoRequest | 
     try {
-      UpdateWorldPropertyPlotPhotoResponse result = apiInstance.updateWorldPropertyPlotPhoto(plotId);
+      UpdateWorldPropertyPlotPhotoResponse result = apiInstance.updateWorldPropertyPlotPhoto(plotId, updateWorldPropertyPlotPhotoRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldPropertyPlotPhoto");
@@ -23086,6 +24238,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **String**|  |
+ **updateWorldPropertyPlotPhotoRequest** | **UpdateWorldPropertyPlotPhotoRequest**|  |
 
 ### Return type
 
@@ -23097,7 +24250,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -23113,7 +24266,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldPropertyRenting"></a>
 # **updateWorldPropertyRenting**
-> UpdateWorldPropertyRentingResponse updateWorldPropertyRenting(leaseId)
+> UpdateWorldPropertyRentingResponse updateWorldPropertyRenting(leaseId, updateWorldPropertyRentingRequest).execute();
 
 Turn weekly autopay on or off (card leases).
 
@@ -23138,8 +24291,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String leaseId = "leaseId_example"; // String | 
+    UpdateWorldPropertyRentingRequest updateWorldPropertyRentingRequest = new UpdateWorldPropertyRentingRequest(); // UpdateWorldPropertyRentingRequest | 
     try {
-      UpdateWorldPropertyRentingResponse result = apiInstance.updateWorldPropertyRenting(leaseId);
+      UpdateWorldPropertyRentingResponse result = apiInstance.updateWorldPropertyRenting(leaseId, updateWorldPropertyRentingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldPropertyRenting");
@@ -23157,6 +24312,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **leaseId** | **String**|  |
+ **updateWorldPropertyRentingRequest** | **UpdateWorldPropertyRentingRequest**|  |
 
 ### Return type
 
@@ -23168,7 +24324,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -23184,7 +24340,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldQuestPin"></a>
 # **updateWorldQuestPin**
-> UpdateWorldQuestPinResponse updateWorldQuestPin(updateWorldQuestPinRequest)
+> UpdateWorldQuestPinResponse updateWorldQuestPin(updateWorldQuestPinRequest).execute();
 
 Wear a pin you EARNED from a quest on your nameplate, or { pin: null } to wear none. 403 for a pin you have not earned. Shows from the next room you walk into.
 
@@ -23210,7 +24366,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     UpdateWorldQuestPinRequest updateWorldQuestPinRequest = new UpdateWorldQuestPinRequest(); // UpdateWorldQuestPinRequest | 
     try {
-      UpdateWorldQuestPinResponse result = apiInstance.updateWorldQuestPin(updateWorldQuestPinRequest);
+      UpdateWorldQuestPinResponse result = apiInstance.updateWorldQuestPin(updateWorldQuestPinRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldQuestPin");
@@ -23255,7 +24412,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldRoomHolderGate"></a>
 # **updateWorldRoomHolderGate**
-> UpdateWorldRoomHolderGateResponse updateWorldRoomHolderGate(id)
+> UpdateWorldRoomHolderGateResponse updateWorldRoomHolderGate(id).execute();
 
 Make your room holders-only (its collection rooms follow). Send null to open it again. Returns &#x60;{ gate }&#x60;.
 
@@ -23281,7 +24438,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateWorldRoomHolderGateResponse result = apiInstance.updateWorldRoomHolderGate(id);
+      UpdateWorldRoomHolderGateResponse result = apiInstance.updateWorldRoomHolderGate(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldRoomHolderGate");
@@ -23326,7 +24484,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldSpace"></a>
 # **updateWorldSpace**
-> UpdateWorldSpaceResponse updateWorldSpace(slug)
+> UpdateWorldSpaceResponse updateWorldSpace(slug, updateWorldSpaceRequest).execute();
 
 As host, change a Space name, about or membership.
 
@@ -23351,8 +24509,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
+    UpdateWorldSpaceRequest updateWorldSpaceRequest = new UpdateWorldSpaceRequest(); // UpdateWorldSpaceRequest | 
     try {
-      UpdateWorldSpaceResponse result = apiInstance.updateWorldSpace(slug);
+      UpdateWorldSpaceResponse result = apiInstance.updateWorldSpace(slug, updateWorldSpaceRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldSpace");
@@ -23370,6 +24530,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  |
+ **updateWorldSpaceRequest** | **UpdateWorldSpaceRequest**|  |
 
 ### Return type
 
@@ -23381,7 +24542,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -23397,7 +24558,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldSpaceHolderGate"></a>
 # **updateWorldSpaceHolderGate**
-> UpdateWorldRoomHolderGateResponse updateWorldSpaceHolderGate(slug)
+> UpdateWorldRoomHolderGateResponse updateWorldSpaceHolderGate(slug).execute();
 
 Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns &#x60;{ gate }&#x60;.
 
@@ -23423,7 +24584,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      UpdateWorldRoomHolderGateResponse result = apiInstance.updateWorldSpaceHolderGate(slug);
+      UpdateWorldRoomHolderGateResponse result = apiInstance.updateWorldSpaceHolderGate(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldSpaceHolderGate");
@@ -23468,7 +24630,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldStaffPosting"></a>
 # **updateWorldStaffPosting**
-> WorldStaffPostingResponse updateWorldStaffPosting(id)
+> WorldStaffPostingResponse updateWorldStaffPosting(id, createWorldStaffPostingRequest).execute();
 
 Replace a posting; its future unstaffed shifts are re-made.
 
@@ -23493,8 +24655,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateWorldStaffPostingRequest createWorldStaffPostingRequest = new CreateWorldStaffPostingRequest(); // CreateWorldStaffPostingRequest | 
     try {
-      WorldStaffPostingResponse result = apiInstance.updateWorldStaffPosting(id);
+      WorldStaffPostingResponse result = apiInstance.updateWorldStaffPosting(id, createWorldStaffPostingRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldStaffPosting");
@@ -23512,6 +24676,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest**|  |
 
 ### Return type
 
@@ -23523,7 +24688,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -23539,7 +24704,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldStallBookingBooth"></a>
 # **updateWorldStallBookingBooth**
-> UpdateWorldStallBookingBoothResponse updateWorldStallBookingBooth(id)
+> UpdateWorldStallBookingBoothResponse updateWorldStallBookingBooth(id).execute();
 
 Dress the booth of a stall you booked (decor you hold).
 
@@ -23565,7 +24730,8 @@ public class Example {
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateWorldStallBookingBoothResponse result = apiInstance.updateWorldStallBookingBooth(id);
+      UpdateWorldStallBookingBoothResponse result = apiInstance.updateWorldStallBookingBooth(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldStallBookingBooth");
@@ -23610,9 +24776,9 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldStreetOwnedTheme"></a>
 # **updateWorldStreetOwnedTheme**
-> UpdateWorldStreetOwnedThemeResponse updateWorldStreetOwnedTheme(id)
+> UpdateWorldStreetOwnedThemeResponse updateWorldStreetOwnedTheme(id, updateWorldStreetOwnedThemeRequest).execute();
 
-Set your street&#39;s theme.
+Set your store&#39;s street theme.
 
 ### Example
 ```java
@@ -23635,8 +24801,10 @@ public class Example {
 
     WorldApi apiInstance = new WorldApi(defaultClient);
     String id = "id_example"; // String | 
+    UpdateWorldStreetOwnedThemeRequest updateWorldStreetOwnedThemeRequest = new UpdateWorldStreetOwnedThemeRequest(); // UpdateWorldStreetOwnedThemeRequest | 
     try {
-      UpdateWorldStreetOwnedThemeResponse result = apiInstance.updateWorldStreetOwnedTheme(id);
+      UpdateWorldStreetOwnedThemeResponse result = apiInstance.updateWorldStreetOwnedTheme(id, updateWorldStreetOwnedThemeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldApi#updateWorldStreetOwnedTheme");
@@ -23654,6 +24822,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **updateWorldStreetOwnedThemeRequest** | **UpdateWorldStreetOwnedThemeRequest**|  |
 
 ### Return type
 
@@ -23665,7 +24834,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

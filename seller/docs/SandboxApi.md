@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 <a name="createSandboxReset"></a>
 # **createSandboxReset**
-> CreateSandboxResetResponse createSandboxReset()
+> CreateSandboxResetResponse createSandboxReset().execute();
 
 Restore the sandbox seller to its seed. Your grant and webhook subscriptions are kept.
 
@@ -43,7 +43,8 @@ public class Example {
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
     try {
-      CreateSandboxResetResponse result = apiInstance.createSandboxReset();
+      CreateSandboxResetResponse result = apiInstance.createSandboxReset()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxReset");
@@ -85,7 +86,7 @@ This endpoint does not need any parameter.
 
 <a name="createSandboxSimulateInventory"></a>
 # **createSandboxSimulateInventory**
-> CreateInboxConversationBulkResponse createSandboxSimulateInventory()
+> CreateInboxConversationBulkResponse createSandboxSimulateInventory(createSandboxSimulateInventoryRequest).execute();
 
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
 
@@ -109,8 +110,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest = new CreateSandboxSimulateInventoryRequest(); // CreateSandboxSimulateInventoryRequest | 
     try {
-      CreateInboxConversationBulkResponse result = apiInstance.createSandboxSimulateInventory();
+      CreateInboxConversationBulkResponse result = apiInstance.createSandboxSimulateInventory(createSandboxSimulateInventoryRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxSimulateInventory");
@@ -124,7 +127,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateInventoryRequest** | **CreateSandboxSimulateInventoryRequest**|  |
 
 ### Return type
 
@@ -136,7 +142,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -152,7 +158,7 @@ This endpoint does not need any parameter.
 
 <a name="createSandboxSimulateListingSoldOut"></a>
 # **createSandboxSimulateListingSoldOut**
-> CreateSandboxSimulateListingSoldOutResponse createSandboxSimulateListingSoldOut()
+> CreateSandboxSimulateListingSoldOutResponse createSandboxSimulateListingSoldOut(createSandboxSimulateListingSoldOutRequest).execute();
 
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
 
@@ -176,8 +182,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest = new CreateSandboxSimulateListingSoldOutRequest(); // CreateSandboxSimulateListingSoldOutRequest | 
     try {
-      CreateSandboxSimulateListingSoldOutResponse result = apiInstance.createSandboxSimulateListingSoldOut();
+      CreateSandboxSimulateListingSoldOutResponse result = apiInstance.createSandboxSimulateListingSoldOut(createSandboxSimulateListingSoldOutRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxSimulateListingSoldOut");
@@ -191,7 +199,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateListingSoldOutRequest** | **CreateSandboxSimulateListingSoldOutRequest**|  |
 
 ### Return type
 
@@ -203,7 +214,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -219,7 +230,7 @@ This endpoint does not need any parameter.
 
 <a name="createSandboxSimulateOrder"></a>
 # **createSandboxSimulateOrder**
-> CreateSandboxSimulateOrderResponse createSandboxSimulateOrder()
+> CreateSandboxSimulateOrderResponse createSandboxSimulateOrder(createSandboxSimulateOrderRequest).execute();
 
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
 
@@ -243,8 +254,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest = new CreateSandboxSimulateOrderRequest(); // CreateSandboxSimulateOrderRequest | 
     try {
-      CreateSandboxSimulateOrderResponse result = apiInstance.createSandboxSimulateOrder();
+      CreateSandboxSimulateOrderResponse result = apiInstance.createSandboxSimulateOrder(createSandboxSimulateOrderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxSimulateOrder");
@@ -258,7 +271,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderRequest** | **CreateSandboxSimulateOrderRequest**|  |
 
 ### Return type
 
@@ -270,7 +286,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -286,7 +302,7 @@ This endpoint does not need any parameter.
 
 <a name="createSandboxSimulateOrderAddress"></a>
 # **createSandboxSimulateOrderAddress**
-> CreateSandboxSimulateOrderAddressResponse createSandboxSimulateOrderAddress()
+> CreateSandboxSimulateOrderAddressResponse createSandboxSimulateOrderAddress(createSandboxSimulateOrderAddressRequest).execute();
 
 The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
 
@@ -310,8 +326,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest = new CreateSandboxSimulateOrderAddressRequest(); // CreateSandboxSimulateOrderAddressRequest | 
     try {
-      CreateSandboxSimulateOrderAddressResponse result = apiInstance.createSandboxSimulateOrderAddress();
+      CreateSandboxSimulateOrderAddressResponse result = apiInstance.createSandboxSimulateOrderAddress(createSandboxSimulateOrderAddressRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxSimulateOrderAddress");
@@ -325,7 +343,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderAddressRequest** | **CreateSandboxSimulateOrderAddressRequest**|  |
 
 ### Return type
 
@@ -337,7 +358,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -353,7 +374,7 @@ This endpoint does not need any parameter.
 
 <a name="createSandboxSimulateOrderCancelled"></a>
 # **createSandboxSimulateOrderCancelled**
-> CreateSandboxSimulateOrderCancelledResponse createSandboxSimulateOrderCancelled()
+> CreateSandboxSimulateOrderCancelledResponse createSandboxSimulateOrderCancelled(createSandboxSimulateOrderCancelledRequest).execute();
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -377,8 +398,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest = new CreateSandboxSimulateOrderCancelledRequest(); // CreateSandboxSimulateOrderCancelledRequest | 
     try {
-      CreateSandboxSimulateOrderCancelledResponse result = apiInstance.createSandboxSimulateOrderCancelled();
+      CreateSandboxSimulateOrderCancelledResponse result = apiInstance.createSandboxSimulateOrderCancelled(createSandboxSimulateOrderCancelledRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxSimulateOrderCancelled");
@@ -392,7 +415,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest**|  |
 
 ### Return type
 
@@ -404,7 +430,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -420,7 +446,7 @@ This endpoint does not need any parameter.
 
 <a name="createSandboxSimulateOrderDelivered"></a>
 # **createSandboxSimulateOrderDelivered**
-> CreateSandboxSimulateOrderDeliveredResponse createSandboxSimulateOrderDelivered()
+> CreateSandboxSimulateOrderDeliveredResponse createSandboxSimulateOrderDelivered(createSandboxSimulateOrderCancelledRequest).execute();
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -444,8 +470,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest = new CreateSandboxSimulateOrderCancelledRequest(); // CreateSandboxSimulateOrderCancelledRequest | 
     try {
-      CreateSandboxSimulateOrderDeliveredResponse result = apiInstance.createSandboxSimulateOrderDelivered();
+      CreateSandboxSimulateOrderDeliveredResponse result = apiInstance.createSandboxSimulateOrderDelivered(createSandboxSimulateOrderCancelledRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxSimulateOrderDelivered");
@@ -459,7 +487,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderCancelledRequest** | **CreateSandboxSimulateOrderCancelledRequest**|  |
 
 ### Return type
 
@@ -471,7 +502,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -487,7 +518,7 @@ This endpoint does not need any parameter.
 
 <a name="createSandboxSimulateRefund"></a>
 # **createSandboxSimulateRefund**
-> CreateSandboxSimulateRefundResponse createSandboxSimulateRefund()
+> CreateSandboxSimulateRefundResponse createSandboxSimulateRefund(createSandboxSimulateRefundRequest).execute();
 
 Refund an order in full or in part (refund.issued).
 
@@ -511,8 +542,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest = new CreateSandboxSimulateRefundRequest(); // CreateSandboxSimulateRefundRequest | 
     try {
-      CreateSandboxSimulateRefundResponse result = apiInstance.createSandboxSimulateRefund();
+      CreateSandboxSimulateRefundResponse result = apiInstance.createSandboxSimulateRefund(createSandboxSimulateRefundRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#createSandboxSimulateRefund");
@@ -526,7 +559,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateRefundRequest** | **CreateSandboxSimulateRefundRequest**|  |
 
 ### Return type
 
@@ -538,7 +574,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -554,7 +590,7 @@ This endpoint does not need any parameter.
 
 <a name="getSandbox"></a>
 # **getSandbox**
-> GetSandboxResponse getSandbox()
+> GetSandboxResponse getSandbox().execute();
 
 The sandbox seller this token acts on, its simulated channels and the failure modes.
 
@@ -579,7 +615,8 @@ public class Example {
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
     try {
-      GetSandboxResponse result = apiInstance.getSandbox();
+      GetSandboxResponse result = apiInstance.getSandbox()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#getSandbox");
@@ -621,7 +658,7 @@ This endpoint does not need any parameter.
 
 <a name="listSandboxEvents"></a>
 # **listSandboxEvents**
-> ListSandboxEventsResponse listSandboxEvents()
+> ListSandboxEventsResponse listSandboxEvents().limit(limit).execute();
 
 The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
 
@@ -645,8 +682,11 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SandboxApi apiInstance = new SandboxApi(defaultClient);
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListSandboxEventsResponse result = apiInstance.listSandboxEvents();
+      ListSandboxEventsResponse result = apiInstance.listSandboxEvents()
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SandboxApi#listSandboxEvents");
@@ -660,7 +700,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 

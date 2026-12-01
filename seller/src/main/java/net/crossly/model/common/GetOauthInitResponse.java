@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,7 +27,7 @@ import java.io.IOException;
 /**
  * GetOauthInitResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetOauthInitResponse {
   public static final String SERIALIZED_NAME_URL = "url";
   @SerializedName(SERIALIZED_NAME_URL)
@@ -41,9 +41,13 @@ public class GetOauthInitResponse {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
-  public static final String SERIALIZED_NAME_REQUEST_URL = "requestUrl";
-  @SerializedName(SERIALIZED_NAME_REQUEST_URL)
-  private String requestUrl;
+  public static final String SERIALIZED_NAME_CONNECT_WITH = "connectWith";
+  @SerializedName(SERIALIZED_NAME_CONNECT_WITH)
+  private String connectWith;
+
+  public static final String SERIALIZED_NAME_DOCS_URL = "docsUrl";
+  @SerializedName(SERIALIZED_NAME_DOCS_URL)
+  private String docsUrl;
 
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
@@ -121,26 +125,49 @@ public class GetOauthInitResponse {
   }
 
 
-  public GetOauthInitResponse requestUrl(String requestUrl) {
+  public GetOauthInitResponse connectWith(String connectWith) {
     
-    this.requestUrl = requestUrl;
+    this.connectWith = connectWith;
     return this;
   }
 
    /**
-   * Get requestUrl
-   * @return requestUrl
+   * Where the keys go: a v1 route (cardnexus) or the dashboard&#39;s connect dialog.
+   * @return connectWith
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Where the keys go: a v1 route (cardnexus) or the dashboard's connect dialog.")
+
+  public String getConnectWith() {
+    return connectWith;
+  }
+
+
+  public void setConnectWith(String connectWith) {
+    this.connectWith = connectWith;
+  }
+
+
+  public GetOauthInitResponse docsUrl(String docsUrl) {
+    
+    this.docsUrl = docsUrl;
+    return this;
+  }
+
+   /**
+   * Get docsUrl
+   * @return docsUrl
   **/
   @javax.annotation.Nullable
   @ApiModelProperty(value = "")
 
-  public String getRequestUrl() {
-    return requestUrl;
+  public String getDocsUrl() {
+    return docsUrl;
   }
 
 
-  public void setRequestUrl(String requestUrl) {
-    this.requestUrl = requestUrl;
+  public void setDocsUrl(String docsUrl) {
+    this.docsUrl = docsUrl;
   }
 
 
@@ -179,13 +206,14 @@ public class GetOauthInitResponse {
     return Objects.equals(this.url, getOauthInitResponse.url) &&
         Objects.equals(this.oneShot, getOauthInitResponse.oneShot) &&
         Objects.equals(this.status, getOauthInitResponse.status) &&
-        Objects.equals(this.requestUrl, getOauthInitResponse.requestUrl) &&
+        Objects.equals(this.connectWith, getOauthInitResponse.connectWith) &&
+        Objects.equals(this.docsUrl, getOauthInitResponse.docsUrl) &&
         Objects.equals(this.message, getOauthInitResponse.message);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(url, oneShot, status, requestUrl, message);
+    return Objects.hash(url, oneShot, status, connectWith, docsUrl, message);
   }
 
   @Override
@@ -195,7 +223,8 @@ public class GetOauthInitResponse {
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    oneShot: ").append(toIndentedString(oneShot)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    requestUrl: ").append(toIndentedString(requestUrl)).append("\n");
+    sb.append("    connectWith: ").append(toIndentedString(connectWith)).append("\n");
+    sb.append("    docsUrl: ").append(toIndentedString(docsUrl)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
     return sb.toString();

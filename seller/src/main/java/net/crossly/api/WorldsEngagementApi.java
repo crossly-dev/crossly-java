@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.group.CreateGroupBuyMessageRequest;
+import net.crossly.model.world.CreateWorldExperienceExperienceEventRequest;
+import net.crossly.model.world.CreateWorldExperienceExperienceEventRsvpRequest;
+import net.crossly.model.world.CreateWorldExperienceNotificationRequest;
 import net.crossly.model.world.CreateWorldExperienceNotificationResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.world.GetWorldExperienceNotificationOptInResponse;
@@ -36,6 +41,8 @@ import net.crossly.model.world.ListWorldExperienceExperienceEventsResponse;
 import net.crossly.model.world.ListWorldExperienceNotificationTemplatesResponse;
 import net.crossly.model.world.ListWorldMeExperienceEventsResponse;
 import net.crossly.model.world.ListWorldMeNotificationOptInsResponse;
+import net.crossly.model.world.UpdateWorldExperienceExperienceEventRequest;
+import net.crossly.model.world.UpdateWorldExperienceNotificationOptInRequest;
 import net.crossly.model.world.UpdateWorldExperienceNotificationTemplateResponse;
 import net.crossly.model.common.WorldExperienceExperienceEventResponse;
 
@@ -82,25 +89,7 @@ public class WorldsEngagementApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createWorldExperienceExperienceEvent
-     * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceExperienceEventCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceExperienceEventCall(String experienceId, CreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -115,7 +104,7 @@ public class WorldsEngagementApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperienceExperienceEventRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/experience-events"
@@ -136,7 +125,7 @@ public class WorldsEngagementApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -148,7 +137,7 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperienceExperienceEventValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceExperienceEventValidateBeforeCall(String experienceId, CreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -156,91 +145,133 @@ public class WorldsEngagementApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperienceExperienceEventCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceExperienceEventCall(experienceId, createWorldExperienceExperienceEventRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
-     * 
-     * @param experienceId  (required)
-     * @return WorldExperienceExperienceEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldExperienceExperienceEventResponse createWorldExperienceExperienceEvent(String experienceId) throws ApiException {
-        ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = createWorldExperienceExperienceEventWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WorldExperienceExperienceEventResponse> createWorldExperienceExperienceEventWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperienceExperienceEventValidateBeforeCall(experienceId, null);
+    private ApiResponse<WorldExperienceExperienceEventResponse> createWorldExperienceExperienceEventWithHttpInfo(String experienceId, CreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperienceExperienceEventValidateBeforeCall(experienceId, createWorldExperienceExperienceEventRequest, null);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceExperienceEventAsync(String experienceId, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceExperienceEventAsync(String experienceId, CreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperienceExperienceEventValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceExperienceEventValidateBeforeCall(experienceId, createWorldExperienceExperienceEventRequest, _callback);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceExperienceEventRequest {
+        private final String experienceId;
+        private CreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest;
+
+        private APIcreateWorldExperienceExperienceEventRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set createWorldExperienceExperienceEventRequest
+         * @param createWorldExperienceExperienceEventRequest  (optional)
+         * @return APIcreateWorldExperienceExperienceEventRequest
+         */
+        public APIcreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest(CreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEventRequest) {
+            this.createWorldExperienceExperienceEventRequest = createWorldExperienceExperienceEventRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperienceExperienceEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceExperienceEventCall(experienceId, createWorldExperienceExperienceEventRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEvent request
+         * @return WorldExperienceExperienceEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WorldExperienceExperienceEventResponse execute() throws ApiException {
+            ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = createWorldExperienceExperienceEventWithHttpInfo(experienceId, createWorldExperienceExperienceEventRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEvent request with HTTP info returned
+         * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WorldExperienceExperienceEventResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceExperienceEventWithHttpInfo(experienceId, createWorldExperienceExperienceEventRequest);
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+            return createWorldExperienceExperienceEventAsync(experienceId, createWorldExperienceExperienceEventRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldExperienceExperienceEventCancel
+     * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
+     * 
      * @param experienceId  (required)
-     * @param eventId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldExperienceExperienceEventRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -253,7 +284,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldExperienceExperienceEventCancelCall(String experienceId, String eventId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceExperienceEventRequest createWorldExperienceExperienceEvent(String experienceId) {
+        return new APIcreateWorldExperienceExperienceEventRequest(experienceId);
+    }
+    private okhttp3.Call createWorldExperienceExperienceEventCancelCall(String experienceId, String eventId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -320,89 +354,120 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * Cancel an event (it disappears from the game&#39;s card; no reminder goes out).
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @return WorldExperienceExperienceEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventCancel(String experienceId, String eventId) throws ApiException {
-        ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = createWorldExperienceExperienceEventCancelWithHttpInfo(experienceId, eventId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel an event (it disappears from the game&#39;s card; no reminder goes out).
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WorldExperienceExperienceEventResponse> createWorldExperienceExperienceEventCancelWithHttpInfo(String experienceId, String eventId) throws ApiException {
+    private ApiResponse<WorldExperienceExperienceEventResponse> createWorldExperienceExperienceEventCancelWithHttpInfo(String experienceId, String eventId) throws ApiException {
         okhttp3.Call localVarCall = createWorldExperienceExperienceEventCancelValidateBeforeCall(experienceId, eventId, null);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel an event (it disappears from the game&#39;s card; no reminder goes out). (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceExperienceEventCancelAsync(String experienceId, String eventId, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceExperienceEventCancelAsync(String experienceId, String eventId, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWorldExperienceExperienceEventCancelValidateBeforeCall(experienceId, eventId, _callback);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceExperienceEventCancelRequest {
+        private final String experienceId;
+        private final String eventId;
+
+        private APIcreateWorldExperienceExperienceEventCancelRequest(String experienceId, String eventId) {
+            this.experienceId = experienceId;
+            this.eventId = eventId;
+        }
+
+        /**
+         * Build call for createWorldExperienceExperienceEventCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceExperienceEventCancelCall(experienceId, eventId, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEventCancel request
+         * @return WorldExperienceExperienceEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WorldExperienceExperienceEventResponse execute() throws ApiException {
+            ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = createWorldExperienceExperienceEventCancelWithHttpInfo(experienceId, eventId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEventCancel request with HTTP info returned
+         * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WorldExperienceExperienceEventResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceExperienceEventCancelWithHttpInfo(experienceId, eventId);
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEventCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+            return createWorldExperienceExperienceEventCancelAsync(experienceId, eventId, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldExperienceExperienceEventRsvp
+     * Cancel an event (it disappears from the game&#39;s card; no reminder goes out).
+     * 
      * @param experienceId  (required)
      * @param eventId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldExperienceExperienceEventCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -415,7 +480,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldExperienceExperienceEventRsvpCall(String experienceId, String eventId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceExperienceEventCancelRequest createWorldExperienceExperienceEventCancel(String experienceId, String eventId) {
+        return new APIcreateWorldExperienceExperienceEventCancelRequest(experienceId, eventId);
+    }
+    private okhttp3.Call createWorldExperienceExperienceEventRsvpCall(String experienceId, String eventId, CreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -430,7 +498,7 @@ public class WorldsEngagementApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperienceExperienceEventRsvpRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/experience-events/{eventId}/rsvp"
@@ -452,7 +520,7 @@ public class WorldsEngagementApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -464,7 +532,7 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperienceExperienceEventRsvpValidateBeforeCall(String experienceId, String eventId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceExperienceEventRsvpValidateBeforeCall(String experienceId, String eventId, CreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -477,93 +545,136 @@ public class WorldsEngagementApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperienceExperienceEventRsvpCall(experienceId, eventId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceExperienceEventRsvpCall(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * RSVP (going: true) or take it back. remind: true also turns the experience&#39;s notifications on, so the 15-minute reminder can reach you.
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @return WorldExperienceExperienceEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventRsvp(String experienceId, String eventId) throws ApiException {
-        ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = createWorldExperienceExperienceEventRsvpWithHttpInfo(experienceId, eventId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * RSVP (going: true) or take it back. remind: true also turns the experience&#39;s notifications on, so the 15-minute reminder can reach you.
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WorldExperienceExperienceEventResponse> createWorldExperienceExperienceEventRsvpWithHttpInfo(String experienceId, String eventId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperienceExperienceEventRsvpValidateBeforeCall(experienceId, eventId, null);
+    private ApiResponse<WorldExperienceExperienceEventResponse> createWorldExperienceExperienceEventRsvpWithHttpInfo(String experienceId, String eventId, CreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperienceExperienceEventRsvpValidateBeforeCall(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest, null);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * RSVP (going: true) or take it back. remind: true also turns the experience&#39;s notifications on, so the 15-minute reminder can reach you. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceExperienceEventRsvpAsync(String experienceId, String eventId, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceExperienceEventRsvpAsync(String experienceId, String eventId, CreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperienceExperienceEventRsvpValidateBeforeCall(experienceId, eventId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceExperienceEventRsvpValidateBeforeCall(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest, _callback);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceExperienceEventRsvpRequest {
+        private final String experienceId;
+        private final String eventId;
+        private CreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest;
+
+        private APIcreateWorldExperienceExperienceEventRsvpRequest(String experienceId, String eventId) {
+            this.experienceId = experienceId;
+            this.eventId = eventId;
+        }
+
+        /**
+         * Set createWorldExperienceExperienceEventRsvpRequest
+         * @param createWorldExperienceExperienceEventRsvpRequest  (optional)
+         * @return APIcreateWorldExperienceExperienceEventRsvpRequest
+         */
+        public APIcreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest(CreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvpRequest) {
+            this.createWorldExperienceExperienceEventRsvpRequest = createWorldExperienceExperienceEventRsvpRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperienceExperienceEventRsvp
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceExperienceEventRsvpCall(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEventRsvp request
+         * @return WorldExperienceExperienceEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WorldExperienceExperienceEventResponse execute() throws ApiException {
+            ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = createWorldExperienceExperienceEventRsvpWithHttpInfo(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEventRsvp request with HTTP info returned
+         * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WorldExperienceExperienceEventResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceExperienceEventRsvpWithHttpInfo(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest);
+        }
+
+        /**
+         * Execute createWorldExperienceExperienceEventRsvp request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+            return createWorldExperienceExperienceEventRsvpAsync(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldExperienceNotification
+     * RSVP (going: true) or take it back. remind: true also turns the experience&#39;s notifications on, so the 15-minute reminder can reach you.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param eventId  (required)
+     * @return APIcreateWorldExperienceExperienceEventRsvpRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -576,7 +687,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldExperienceNotificationCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceExperienceEventRsvpRequest createWorldExperienceExperienceEventRsvp(String experienceId, String eventId) {
+        return new APIcreateWorldExperienceExperienceEventRsvpRequest(experienceId, eventId);
+    }
+    private okhttp3.Call createWorldExperienceNotificationCall(String experienceId, CreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -591,7 +705,7 @@ public class WorldsEngagementApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createWorldExperienceNotificationRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/notifications"
@@ -612,7 +726,7 @@ public class WorldsEngagementApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -624,7 +738,7 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldExperienceNotificationValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceNotificationValidateBeforeCall(String experienceId, CreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -632,91 +746,133 @@ public class WorldsEngagementApi {
         }
         
 
-        okhttp3.Call localVarCall = createWorldExperienceNotificationCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceNotificationCall(experienceId, createWorldExperienceNotificationRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
-     * 
-     * @param experienceId  (required)
-     * @return CreateWorldExperienceNotificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldExperienceNotificationResponse createWorldExperienceNotification(String experienceId) throws ApiException {
-        ApiResponse<CreateWorldExperienceNotificationResponse> localVarResp = createWorldExperienceNotificationWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;CreateWorldExperienceNotificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldExperienceNotificationResponse> createWorldExperienceNotificationWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = createWorldExperienceNotificationValidateBeforeCall(experienceId, null);
+    private ApiResponse<CreateWorldExperienceNotificationResponse> createWorldExperienceNotificationWithHttpInfo(String experienceId, CreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldExperienceNotificationValidateBeforeCall(experienceId, createWorldExperienceNotificationRequest, null);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceNotificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceNotificationAsync(String experienceId, final ApiCallback<CreateWorldExperienceNotificationResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceNotificationAsync(String experienceId, CreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest, final ApiCallback<CreateWorldExperienceNotificationResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldExperienceNotificationValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = createWorldExperienceNotificationValidateBeforeCall(experienceId, createWorldExperienceNotificationRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldExperienceNotificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceNotificationRequest {
+        private final String experienceId;
+        private CreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest;
+
+        private APIcreateWorldExperienceNotificationRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set createWorldExperienceNotificationRequest
+         * @param createWorldExperienceNotificationRequest  (optional)
+         * @return APIcreateWorldExperienceNotificationRequest
+         */
+        public APIcreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest(CreateWorldExperienceNotificationRequest createWorldExperienceNotificationRequest) {
+            this.createWorldExperienceNotificationRequest = createWorldExperienceNotificationRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createWorldExperienceNotification
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceNotificationCall(experienceId, createWorldExperienceNotificationRequest, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceNotification request
+         * @return CreateWorldExperienceNotificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldExperienceNotificationResponse execute() throws ApiException {
+            ApiResponse<CreateWorldExperienceNotificationResponse> localVarResp = createWorldExperienceNotificationWithHttpInfo(experienceId, createWorldExperienceNotificationRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceNotification request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldExperienceNotificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldExperienceNotificationResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceNotificationWithHttpInfo(experienceId, createWorldExperienceNotificationRequest);
+        }
+
+        /**
+         * Execute createWorldExperienceNotification request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldExperienceNotificationResponse> _callback) throws ApiException {
+            return createWorldExperienceNotificationAsync(experienceId, createWorldExperienceNotificationRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createWorldExperienceNotificationTemplateRetire
+     * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
+     * 
      * @param experienceId  (required)
-     * @param key  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateWorldExperienceNotificationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -729,7 +885,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldExperienceNotificationTemplateRetireCall(String experienceId, String key, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceNotificationRequest createWorldExperienceNotification(String experienceId) {
+        return new APIcreateWorldExperienceNotificationRequest(experienceId);
+    }
+    private okhttp3.Call createWorldExperienceNotificationTemplateRetireCall(String experienceId, String key, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -796,88 +955,120 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * Retire a template: sends by its key stop.
-     * 
-     * @param experienceId  (required)
-     * @param key  (required)
-     * @return UpdateWorldExperienceNotificationTemplateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWorldExperienceNotificationTemplateResponse createWorldExperienceNotificationTemplateRetire(String experienceId, String key) throws ApiException {
-        ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> localVarResp = createWorldExperienceNotificationTemplateRetireWithHttpInfo(experienceId, key);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Retire a template: sends by its key stop.
-     * 
-     * @param experienceId  (required)
-     * @param key  (required)
-     * @return ApiResponse&lt;UpdateWorldExperienceNotificationTemplateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> createWorldExperienceNotificationTemplateRetireWithHttpInfo(String experienceId, String key) throws ApiException {
+    private ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> createWorldExperienceNotificationTemplateRetireWithHttpInfo(String experienceId, String key) throws ApiException {
         okhttp3.Call localVarCall = createWorldExperienceNotificationTemplateRetireValidateBeforeCall(experienceId, key, null);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceNotificationTemplateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Retire a template: sends by its key stop. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param key  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createWorldExperienceNotificationTemplateRetireAsync(String experienceId, String key, final ApiCallback<UpdateWorldExperienceNotificationTemplateResponse> _callback) throws ApiException {
+    private okhttp3.Call createWorldExperienceNotificationTemplateRetireAsync(String experienceId, String key, final ApiCallback<UpdateWorldExperienceNotificationTemplateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWorldExperienceNotificationTemplateRetireValidateBeforeCall(experienceId, key, _callback);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceNotificationTemplateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateWorldExperienceNotificationTemplateRetireRequest {
+        private final String experienceId;
+        private final String key;
+
+        private APIcreateWorldExperienceNotificationTemplateRetireRequest(String experienceId, String key) {
+            this.experienceId = experienceId;
+            this.key = key;
+        }
+
+        /**
+         * Build call for createWorldExperienceNotificationTemplateRetire
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWorldExperienceNotificationTemplateRetireCall(experienceId, key, _callback);
+        }
+
+        /**
+         * Execute createWorldExperienceNotificationTemplateRetire request
+         * @return UpdateWorldExperienceNotificationTemplateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWorldExperienceNotificationTemplateResponse execute() throws ApiException {
+            ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> localVarResp = createWorldExperienceNotificationTemplateRetireWithHttpInfo(experienceId, key);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWorldExperienceNotificationTemplateRetire request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWorldExperienceNotificationTemplateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> executeWithHttpInfo() throws ApiException {
+            return createWorldExperienceNotificationTemplateRetireWithHttpInfo(experienceId, key);
+        }
+
+        /**
+         * Execute createWorldExperienceNotificationTemplateRetire request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWorldExperienceNotificationTemplateResponse> _callback) throws ApiException {
+            return createWorldExperienceNotificationTemplateRetireAsync(experienceId, key, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldExperienceNotificationOptIn
+     * Retire a template: sends by its key stop.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param key  (required)
+     * @return APIcreateWorldExperienceNotificationTemplateRetireRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -890,7 +1081,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldExperienceNotificationOptInCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIcreateWorldExperienceNotificationTemplateRetireRequest createWorldExperienceNotificationTemplateRetire(String experienceId, String key) {
+        return new APIcreateWorldExperienceNotificationTemplateRetireRequest(experienceId, key);
+    }
+    private okhttp3.Call getWorldExperienceNotificationOptInCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -951,85 +1145,117 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * Whether you turned this experience&#39;s notifications on.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceNotificationOptInResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceNotificationOptInResponse getWorldExperienceNotificationOptIn(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceNotificationOptInResponse> localVarResp = getWorldExperienceNotificationOptInWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Whether you turned this experience&#39;s notifications on.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceNotificationOptInResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceNotificationOptInResponse> getWorldExperienceNotificationOptInWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<GetWorldExperienceNotificationOptInResponse> getWorldExperienceNotificationOptInWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = getWorldExperienceNotificationOptInValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceNotificationOptInResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Whether you turned this experience&#39;s notifications on. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceNotificationOptInAsync(String experienceId, final ApiCallback<GetWorldExperienceNotificationOptInResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceNotificationOptInAsync(String experienceId, final ApiCallback<GetWorldExperienceNotificationOptInResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldExperienceNotificationOptInValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceNotificationOptInResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceNotificationOptInRequest {
+        private final String experienceId;
+
+        private APIgetWorldExperienceNotificationOptInRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for getWorldExperienceNotificationOptIn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceNotificationOptInCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceNotificationOptIn request
+         * @return GetWorldExperienceNotificationOptInResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceNotificationOptInResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceNotificationOptInResponse> localVarResp = getWorldExperienceNotificationOptInWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceNotificationOptIn request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceNotificationOptInResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceNotificationOptInResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceNotificationOptInWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute getWorldExperienceNotificationOptIn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceNotificationOptInResponse> _callback) throws ApiException {
+            return getWorldExperienceNotificationOptInAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldExperienceNotificationReport
+     * Whether you turned this experience&#39;s notifications on.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWorldExperienceNotificationOptInRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1042,7 +1268,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldExperienceNotificationReportCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceNotificationOptInRequest getWorldExperienceNotificationOptIn(String experienceId) {
+        return new APIgetWorldExperienceNotificationOptInRequest(experienceId);
+    }
+    private okhttp3.Call getWorldExperienceNotificationReportCall(String experienceId, BigDecimal days, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1069,6 +1298,10 @@ public class WorldsEngagementApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (days != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("days", days));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1090,7 +1323,7 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getWorldExperienceNotificationReportValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceNotificationReportValidateBeforeCall(String experienceId, BigDecimal days, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -1098,89 +1331,133 @@ public class WorldsEngagementApi {
         }
         
 
-        okhttp3.Call localVarCall = getWorldExperienceNotificationReportCall(experienceId, _callback);
+        okhttp3.Call localVarCall = getWorldExperienceNotificationReportCall(experienceId, days, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceNotificationReportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceNotificationReportResponse getWorldExperienceNotificationReport(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceNotificationReportResponse> localVarResp = getWorldExperienceNotificationReportWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceNotificationReportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceNotificationReportResponse> getWorldExperienceNotificationReportWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = getWorldExperienceNotificationReportValidateBeforeCall(experienceId, null);
+    private ApiResponse<GetWorldExperienceNotificationReportResponse> getWorldExperienceNotificationReportWithHttpInfo(String experienceId, BigDecimal days) throws ApiException {
+        okhttp3.Call localVarCall = getWorldExperienceNotificationReportValidateBeforeCall(experienceId, days, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceNotificationReportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceNotificationReportAsync(String experienceId, final ApiCallback<GetWorldExperienceNotificationReportResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceNotificationReportAsync(String experienceId, BigDecimal days, final ApiCallback<GetWorldExperienceNotificationReportResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getWorldExperienceNotificationReportValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = getWorldExperienceNotificationReportValidateBeforeCall(experienceId, days, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceNotificationReportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceNotificationReportRequest {
+        private final String experienceId;
+        private BigDecimal days;
+
+        private APIgetWorldExperienceNotificationReportRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set days
+         * @param days  (optional)
+         * @return APIgetWorldExperienceNotificationReportRequest
+         */
+        public APIgetWorldExperienceNotificationReportRequest days(BigDecimal days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Build call for getWorldExperienceNotificationReport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceNotificationReportCall(experienceId, days, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceNotificationReport request
+         * @return GetWorldExperienceNotificationReportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceNotificationReportResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceNotificationReportResponse> localVarResp = getWorldExperienceNotificationReportWithHttpInfo(experienceId, days);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceNotificationReport request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceNotificationReportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceNotificationReportResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceNotificationReportWithHttpInfo(experienceId, days);
+        }
+
+        /**
+         * Execute getWorldExperienceNotificationReport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceNotificationReportResponse> _callback) throws ApiException {
+            return getWorldExperienceNotificationReportAsync(experienceId, days, _callback);
+        }
+    }
+
     /**
-     * Build call for listWorldExperienceEventUpcoming
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
+     * 
+     * @param experienceId  (required)
+     * @return APIgetWorldExperienceNotificationReportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1193,7 +1470,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldExperienceEventUpcomingCall(final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceNotificationReportRequest getWorldExperienceNotificationReport(String experienceId) {
+        return new APIgetWorldExperienceNotificationReportRequest(experienceId);
+    }
+    private okhttp3.Call listWorldExperienceEventUpcomingCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1219,6 +1499,10 @@ public class WorldsEngagementApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1240,90 +1524,133 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listWorldExperienceEventUpcomingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listWorldExperienceEventUpcomingValidateBeforeCall(BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listWorldExperienceEventUpcomingCall(_callback);
+        okhttp3.Call localVarCall = listWorldExperienceEventUpcomingCall(limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
-     * 
-     * @return ListWorldExperienceEventUpcomingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldExperienceEventUpcomingResponse listWorldExperienceEventUpcoming() throws ApiException {
-        ApiResponse<ListWorldExperienceEventUpcomingResponse> localVarResp = listWorldExperienceEventUpcomingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
-     * 
-     * @return ApiResponse&lt;ListWorldExperienceEventUpcomingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldExperienceEventUpcomingResponse> listWorldExperienceEventUpcomingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listWorldExperienceEventUpcomingValidateBeforeCall(null);
+    private ApiResponse<ListWorldExperienceEventUpcomingResponse> listWorldExperienceEventUpcomingWithHttpInfo(BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listWorldExperienceEventUpcomingValidateBeforeCall(limit, null);
         Type localVarReturnType = new TypeToken<ListWorldExperienceEventUpcomingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldExperienceEventUpcomingAsync(final ApiCallback<ListWorldExperienceEventUpcomingResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldExperienceEventUpcomingAsync(BigDecimal limit, final ApiCallback<ListWorldExperienceEventUpcomingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listWorldExperienceEventUpcomingValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listWorldExperienceEventUpcomingValidateBeforeCall(limit, _callback);
         Type localVarReturnType = new TypeToken<ListWorldExperienceEventUpcomingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldExperienceEventUpcomingRequest {
+        private BigDecimal limit;
+
+        private APIlistWorldExperienceEventUpcomingRequest() {
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistWorldExperienceEventUpcomingRequest
+         */
+        public APIlistWorldExperienceEventUpcomingRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listWorldExperienceEventUpcoming
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldExperienceEventUpcomingCall(limit, _callback);
+        }
+
+        /**
+         * Execute listWorldExperienceEventUpcoming request
+         * @return ListWorldExperienceEventUpcomingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldExperienceEventUpcomingResponse execute() throws ApiException {
+            ApiResponse<ListWorldExperienceEventUpcomingResponse> localVarResp = listWorldExperienceEventUpcomingWithHttpInfo(limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldExperienceEventUpcoming request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldExperienceEventUpcomingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldExperienceEventUpcomingResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldExperienceEventUpcomingWithHttpInfo(limit);
+        }
+
+        /**
+         * Execute listWorldExperienceEventUpcoming request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldExperienceEventUpcomingResponse> _callback) throws ApiException {
+            return listWorldExperienceEventUpcomingAsync(limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listWorldExperienceExperienceEventUpcoming
-     * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
+     * 
+     * @return APIlistWorldExperienceEventUpcomingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1336,7 +1663,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldExperienceExperienceEventUpcomingCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIlistWorldExperienceEventUpcomingRequest listWorldExperienceEventUpcoming() {
+        return new APIlistWorldExperienceEventUpcomingRequest();
+    }
+    private okhttp3.Call listWorldExperienceExperienceEventUpcomingCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1397,85 +1727,117 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * An experience&#39;s upcoming and live events as players see them, with whether you are going.
-     * 
-     * @param experienceId  (required)
-     * @return ListWorldExperienceExperienceEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldExperienceExperienceEventsResponse listWorldExperienceExperienceEventUpcoming(String experienceId) throws ApiException {
-        ApiResponse<ListWorldExperienceExperienceEventsResponse> localVarResp = listWorldExperienceExperienceEventUpcomingWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * An experience&#39;s upcoming and live events as players see them, with whether you are going.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;ListWorldExperienceExperienceEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldExperienceExperienceEventsResponse> listWorldExperienceExperienceEventUpcomingWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<ListWorldExperienceExperienceEventsResponse> listWorldExperienceExperienceEventUpcomingWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = listWorldExperienceExperienceEventUpcomingValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<ListWorldExperienceExperienceEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * An experience&#39;s upcoming and live events as players see them, with whether you are going. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldExperienceExperienceEventUpcomingAsync(String experienceId, final ApiCallback<ListWorldExperienceExperienceEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldExperienceExperienceEventUpcomingAsync(String experienceId, final ApiCallback<ListWorldExperienceExperienceEventsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWorldExperienceExperienceEventUpcomingValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<ListWorldExperienceExperienceEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldExperienceExperienceEventUpcomingRequest {
+        private final String experienceId;
+
+        private APIlistWorldExperienceExperienceEventUpcomingRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for listWorldExperienceExperienceEventUpcoming
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldExperienceExperienceEventUpcomingCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute listWorldExperienceExperienceEventUpcoming request
+         * @return ListWorldExperienceExperienceEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldExperienceExperienceEventsResponse execute() throws ApiException {
+            ApiResponse<ListWorldExperienceExperienceEventsResponse> localVarResp = listWorldExperienceExperienceEventUpcomingWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldExperienceExperienceEventUpcoming request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldExperienceExperienceEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldExperienceExperienceEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldExperienceExperienceEventUpcomingWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute listWorldExperienceExperienceEventUpcoming request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldExperienceExperienceEventsResponse> _callback) throws ApiException {
+            return listWorldExperienceExperienceEventUpcomingAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for listWorldExperienceExperienceEvents
+     * An experience&#39;s upcoming and live events as players see them, with whether you are going.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIlistWorldExperienceExperienceEventUpcomingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1488,7 +1850,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldExperienceExperienceEventsCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIlistWorldExperienceExperienceEventUpcomingRequest listWorldExperienceExperienceEventUpcoming(String experienceId) {
+        return new APIlistWorldExperienceExperienceEventUpcomingRequest(experienceId);
+    }
+    private okhttp3.Call listWorldExperienceExperienceEventsCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1549,85 +1914,117 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * Your scheduled Experience Events (upcoming, live and the last 30 days) with RSVP counts.
-     * 
-     * @param experienceId  (required)
-     * @return ListWorldExperienceExperienceEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldExperienceExperienceEventsResponse listWorldExperienceExperienceEvents(String experienceId) throws ApiException {
-        ApiResponse<ListWorldExperienceExperienceEventsResponse> localVarResp = listWorldExperienceExperienceEventsWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your scheduled Experience Events (upcoming, live and the last 30 days) with RSVP counts.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;ListWorldExperienceExperienceEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldExperienceExperienceEventsResponse> listWorldExperienceExperienceEventsWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<ListWorldExperienceExperienceEventsResponse> listWorldExperienceExperienceEventsWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = listWorldExperienceExperienceEventsValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<ListWorldExperienceExperienceEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your scheduled Experience Events (upcoming, live and the last 30 days) with RSVP counts. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldExperienceExperienceEventsAsync(String experienceId, final ApiCallback<ListWorldExperienceExperienceEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldExperienceExperienceEventsAsync(String experienceId, final ApiCallback<ListWorldExperienceExperienceEventsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWorldExperienceExperienceEventsValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<ListWorldExperienceExperienceEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldExperienceExperienceEventsRequest {
+        private final String experienceId;
+
+        private APIlistWorldExperienceExperienceEventsRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for listWorldExperienceExperienceEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldExperienceExperienceEventsCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute listWorldExperienceExperienceEvents request
+         * @return ListWorldExperienceExperienceEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldExperienceExperienceEventsResponse execute() throws ApiException {
+            ApiResponse<ListWorldExperienceExperienceEventsResponse> localVarResp = listWorldExperienceExperienceEventsWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldExperienceExperienceEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldExperienceExperienceEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldExperienceExperienceEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldExperienceExperienceEventsWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute listWorldExperienceExperienceEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldExperienceExperienceEventsResponse> _callback) throws ApiException {
+            return listWorldExperienceExperienceEventsAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for listWorldExperienceNotificationTemplates
+     * Your scheduled Experience Events (upcoming, live and the last 30 days) with RSVP counts.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIlistWorldExperienceExperienceEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1640,7 +2037,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldExperienceNotificationTemplatesCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIlistWorldExperienceExperienceEventsRequest listWorldExperienceExperienceEvents(String experienceId) {
+        return new APIlistWorldExperienceExperienceEventsRequest(experienceId);
+    }
+    private okhttp3.Call listWorldExperienceNotificationTemplatesCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1701,84 +2101,117 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * Notification templates: key, title and body with {placeholders}, review status (approved ones can be sent).
-     * 
-     * @param experienceId  (required)
-     * @return ListWorldExperienceNotificationTemplatesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldExperienceNotificationTemplatesResponse listWorldExperienceNotificationTemplates(String experienceId) throws ApiException {
-        ApiResponse<ListWorldExperienceNotificationTemplatesResponse> localVarResp = listWorldExperienceNotificationTemplatesWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Notification templates: key, title and body with {placeholders}, review status (approved ones can be sent).
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;ListWorldExperienceNotificationTemplatesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldExperienceNotificationTemplatesResponse> listWorldExperienceNotificationTemplatesWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<ListWorldExperienceNotificationTemplatesResponse> listWorldExperienceNotificationTemplatesWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = listWorldExperienceNotificationTemplatesValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<ListWorldExperienceNotificationTemplatesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Notification templates: key, title and body with {placeholders}, review status (approved ones can be sent). (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldExperienceNotificationTemplatesAsync(String experienceId, final ApiCallback<ListWorldExperienceNotificationTemplatesResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldExperienceNotificationTemplatesAsync(String experienceId, final ApiCallback<ListWorldExperienceNotificationTemplatesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWorldExperienceNotificationTemplatesValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<ListWorldExperienceNotificationTemplatesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldExperienceNotificationTemplatesRequest {
+        private final String experienceId;
+
+        private APIlistWorldExperienceNotificationTemplatesRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for listWorldExperienceNotificationTemplates
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldExperienceNotificationTemplatesCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute listWorldExperienceNotificationTemplates request
+         * @return ListWorldExperienceNotificationTemplatesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldExperienceNotificationTemplatesResponse execute() throws ApiException {
+            ApiResponse<ListWorldExperienceNotificationTemplatesResponse> localVarResp = listWorldExperienceNotificationTemplatesWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldExperienceNotificationTemplates request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldExperienceNotificationTemplatesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldExperienceNotificationTemplatesResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldExperienceNotificationTemplatesWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute listWorldExperienceNotificationTemplates request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldExperienceNotificationTemplatesResponse> _callback) throws ApiException {
+            return listWorldExperienceNotificationTemplatesAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for listWorldMeExperienceEvents
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Notification templates: key, title and body with {placeholders}, review status (approved ones can be sent).
+     * 
+     * @param experienceId  (required)
+     * @return APIlistWorldExperienceNotificationTemplatesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1791,7 +2224,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldMeExperienceEventsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWorldExperienceNotificationTemplatesRequest listWorldExperienceNotificationTemplates(String experienceId) {
+        return new APIlistWorldExperienceNotificationTemplatesRequest(experienceId);
+    }
+    private okhttp3.Call listWorldMeExperienceEventsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1846,81 +2282,114 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * Events you are going to that have not ended.
-     * 
-     * @return ListWorldMeExperienceEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldMeExperienceEventsResponse listWorldMeExperienceEvents() throws ApiException {
-        ApiResponse<ListWorldMeExperienceEventsResponse> localVarResp = listWorldMeExperienceEventsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Events you are going to that have not ended.
-     * 
-     * @return ApiResponse&lt;ListWorldMeExperienceEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldMeExperienceEventsResponse> listWorldMeExperienceEventsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWorldMeExperienceEventsResponse> listWorldMeExperienceEventsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWorldMeExperienceEventsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWorldMeExperienceEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Events you are going to that have not ended. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldMeExperienceEventsAsync(final ApiCallback<ListWorldMeExperienceEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldMeExperienceEventsAsync(final ApiCallback<ListWorldMeExperienceEventsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWorldMeExperienceEventsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWorldMeExperienceEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldMeExperienceEventsRequest {
+
+        private APIlistWorldMeExperienceEventsRequest() {
+        }
+
+        /**
+         * Build call for listWorldMeExperienceEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldMeExperienceEventsCall(_callback);
+        }
+
+        /**
+         * Execute listWorldMeExperienceEvents request
+         * @return ListWorldMeExperienceEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldMeExperienceEventsResponse execute() throws ApiException {
+            ApiResponse<ListWorldMeExperienceEventsResponse> localVarResp = listWorldMeExperienceEventsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldMeExperienceEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldMeExperienceEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldMeExperienceEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldMeExperienceEventsWithHttpInfo();
+        }
+
+        /**
+         * Execute listWorldMeExperienceEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldMeExperienceEventsResponse> _callback) throws ApiException {
+            return listWorldMeExperienceEventsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listWorldMeNotificationOptIns
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Events you are going to that have not ended.
+     * 
+     * @return APIlistWorldMeExperienceEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1933,7 +2402,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listWorldMeNotificationOptInsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistWorldMeExperienceEventsRequest listWorldMeExperienceEvents() {
+        return new APIlistWorldMeExperienceEventsRequest();
+    }
+    private okhttp3.Call listWorldMeNotificationOptInsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1988,83 +2460,114 @@ public class WorldsEngagementApi {
 
     }
 
-    /**
-     * Every experience whose notifications you turned on.
-     * 
-     * @return ListWorldMeNotificationOptInsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListWorldMeNotificationOptInsResponse listWorldMeNotificationOptIns() throws ApiException {
-        ApiResponse<ListWorldMeNotificationOptInsResponse> localVarResp = listWorldMeNotificationOptInsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every experience whose notifications you turned on.
-     * 
-     * @return ApiResponse&lt;ListWorldMeNotificationOptInsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListWorldMeNotificationOptInsResponse> listWorldMeNotificationOptInsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListWorldMeNotificationOptInsResponse> listWorldMeNotificationOptInsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listWorldMeNotificationOptInsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListWorldMeNotificationOptInsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every experience whose notifications you turned on. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listWorldMeNotificationOptInsAsync(final ApiCallback<ListWorldMeNotificationOptInsResponse> _callback) throws ApiException {
+    private okhttp3.Call listWorldMeNotificationOptInsAsync(final ApiCallback<ListWorldMeNotificationOptInsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listWorldMeNotificationOptInsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListWorldMeNotificationOptInsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistWorldMeNotificationOptInsRequest {
+
+        private APIlistWorldMeNotificationOptInsRequest() {
+        }
+
+        /**
+         * Build call for listWorldMeNotificationOptIns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listWorldMeNotificationOptInsCall(_callback);
+        }
+
+        /**
+         * Execute listWorldMeNotificationOptIns request
+         * @return ListWorldMeNotificationOptInsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListWorldMeNotificationOptInsResponse execute() throws ApiException {
+            ApiResponse<ListWorldMeNotificationOptInsResponse> localVarResp = listWorldMeNotificationOptInsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listWorldMeNotificationOptIns request with HTTP info returned
+         * @return ApiResponse&lt;ListWorldMeNotificationOptInsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListWorldMeNotificationOptInsResponse> executeWithHttpInfo() throws ApiException {
+            return listWorldMeNotificationOptInsWithHttpInfo();
+        }
+
+        /**
+         * Execute listWorldMeNotificationOptIns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListWorldMeNotificationOptInsResponse> _callback) throws ApiException {
+            return listWorldMeNotificationOptInsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceExperienceEvent
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every experience whose notifications you turned on.
+     * 
+     * @return APIlistWorldMeNotificationOptInsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2077,7 +2580,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceExperienceEventCall(String experienceId, String eventId, final ApiCallback _callback) throws ApiException {
+    public APIlistWorldMeNotificationOptInsRequest listWorldMeNotificationOptIns() {
+        return new APIlistWorldMeNotificationOptInsRequest();
+    }
+    private okhttp3.Call updateWorldExperienceExperienceEventCall(String experienceId, String eventId, UpdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2092,7 +2598,7 @@ public class WorldsEngagementApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperienceExperienceEventRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/experience-events/{eventId}"
@@ -2114,7 +2620,7 @@ public class WorldsEngagementApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2126,7 +2632,7 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceExperienceEventValidateBeforeCall(String experienceId, String eventId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceExperienceEventValidateBeforeCall(String experienceId, String eventId, UpdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -2139,93 +2645,136 @@ public class WorldsEngagementApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceExperienceEventCall(experienceId, eventId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceExperienceEventCall(experienceId, eventId, updateWorldExperienceExperienceEventRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @return WorldExperienceExperienceEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldExperienceExperienceEventResponse updateWorldExperienceExperienceEvent(String experienceId, String eventId) throws ApiException {
-        ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = updateWorldExperienceExperienceEventWithHttpInfo(experienceId, eventId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<WorldExperienceExperienceEventResponse> updateWorldExperienceExperienceEventWithHttpInfo(String experienceId, String eventId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceExperienceEventValidateBeforeCall(experienceId, eventId, null);
+    private ApiResponse<WorldExperienceExperienceEventResponse> updateWorldExperienceExperienceEventWithHttpInfo(String experienceId, String eventId, UpdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceExperienceEventValidateBeforeCall(experienceId, eventId, updateWorldExperienceExperienceEventRequest, null);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param eventId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWorldExperienceExperienceEventAsync(String experienceId, String eventId, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceExperienceEventAsync(String experienceId, String eventId, UpdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest, final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWorldExperienceExperienceEventValidateBeforeCall(experienceId, eventId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceExperienceEventValidateBeforeCall(experienceId, eventId, updateWorldExperienceExperienceEventRequest, _callback);
         Type localVarReturnType = new TypeToken<WorldExperienceExperienceEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWorldExperienceExperienceEventRequest {
+        private final String experienceId;
+        private final String eventId;
+        private UpdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest;
+
+        private APIupdateWorldExperienceExperienceEventRequest(String experienceId, String eventId) {
+            this.experienceId = experienceId;
+            this.eventId = eventId;
+        }
+
+        /**
+         * Set updateWorldExperienceExperienceEventRequest
+         * @param updateWorldExperienceExperienceEventRequest  (optional)
+         * @return APIupdateWorldExperienceExperienceEventRequest
+         */
+        public APIupdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest(UpdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEventRequest) {
+            this.updateWorldExperienceExperienceEventRequest = updateWorldExperienceExperienceEventRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceExperienceEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceExperienceEventCall(experienceId, eventId, updateWorldExperienceExperienceEventRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceExperienceEvent request
+         * @return WorldExperienceExperienceEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public WorldExperienceExperienceEventResponse execute() throws ApiException {
+            ApiResponse<WorldExperienceExperienceEventResponse> localVarResp = updateWorldExperienceExperienceEventWithHttpInfo(experienceId, eventId, updateWorldExperienceExperienceEventRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceExperienceEvent request with HTTP info returned
+         * @return ApiResponse&lt;WorldExperienceExperienceEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WorldExperienceExperienceEventResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceExperienceEventWithHttpInfo(experienceId, eventId, updateWorldExperienceExperienceEventRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceExperienceEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WorldExperienceExperienceEventResponse> _callback) throws ApiException {
+            return updateWorldExperienceExperienceEventAsync(experienceId, eventId, updateWorldExperienceExperienceEventRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceNotificationOptIn
+     * Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param eventId  (required)
+     * @return APIupdateWorldExperienceExperienceEventRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2238,7 +2787,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceNotificationOptInCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIupdateWorldExperienceExperienceEventRequest updateWorldExperienceExperienceEvent(String experienceId, String eventId) {
+        return new APIupdateWorldExperienceExperienceEventRequest(experienceId, eventId);
+    }
+    private okhttp3.Call updateWorldExperienceNotificationOptInCall(String experienceId, UpdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2253,7 +2805,7 @@ public class WorldsEngagementApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateWorldExperienceNotificationOptInRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/notifications/opt-in"
@@ -2274,7 +2826,7 @@ public class WorldsEngagementApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2286,7 +2838,7 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceNotificationOptInValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceNotificationOptInValidateBeforeCall(String experienceId, UpdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -2294,91 +2846,133 @@ public class WorldsEngagementApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceNotificationOptInCall(experienceId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceNotificationOptInCall(experienceId, updateWorldExperienceNotificationOptInRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceNotificationOptInResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceNotificationOptInResponse updateWorldExperienceNotificationOptIn(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceNotificationOptInResponse> localVarResp = updateWorldExperienceNotificationOptInWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceNotificationOptInResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceNotificationOptInResponse> updateWorldExperienceNotificationOptInWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceNotificationOptInValidateBeforeCall(experienceId, null);
+    private ApiResponse<GetWorldExperienceNotificationOptInResponse> updateWorldExperienceNotificationOptInWithHttpInfo(String experienceId, UpdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceNotificationOptInValidateBeforeCall(experienceId, updateWorldExperienceNotificationOptInRequest, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceNotificationOptInResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateWorldExperienceNotificationOptInAsync(String experienceId, final ApiCallback<GetWorldExperienceNotificationOptInResponse> _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceNotificationOptInAsync(String experienceId, UpdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest, final ApiCallback<GetWorldExperienceNotificationOptInResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateWorldExperienceNotificationOptInValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceNotificationOptInValidateBeforeCall(experienceId, updateWorldExperienceNotificationOptInRequest, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceNotificationOptInResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateWorldExperienceNotificationOptInRequest {
+        private final String experienceId;
+        private UpdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest;
+
+        private APIupdateWorldExperienceNotificationOptInRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set updateWorldExperienceNotificationOptInRequest
+         * @param updateWorldExperienceNotificationOptInRequest  (optional)
+         * @return APIupdateWorldExperienceNotificationOptInRequest
+         */
+        public APIupdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest(UpdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptInRequest) {
+            this.updateWorldExperienceNotificationOptInRequest = updateWorldExperienceNotificationOptInRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceNotificationOptIn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceNotificationOptInCall(experienceId, updateWorldExperienceNotificationOptInRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceNotificationOptIn request
+         * @return GetWorldExperienceNotificationOptInResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceNotificationOptInResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceNotificationOptInResponse> localVarResp = updateWorldExperienceNotificationOptInWithHttpInfo(experienceId, updateWorldExperienceNotificationOptInRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceNotificationOptIn request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceNotificationOptInResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceNotificationOptInResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceNotificationOptInWithHttpInfo(experienceId, updateWorldExperienceNotificationOptInRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceNotificationOptIn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceNotificationOptInResponse> _callback) throws ApiException {
+            return updateWorldExperienceNotificationOptInAsync(experienceId, updateWorldExperienceNotificationOptInRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceNotificationTemplate
+     * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
+     * 
      * @param experienceId  (required)
-     * @param key  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateWorldExperienceNotificationOptInRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2391,7 +2985,10 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceNotificationTemplateCall(String experienceId, String key, final ApiCallback _callback) throws ApiException {
+    public APIupdateWorldExperienceNotificationOptInRequest updateWorldExperienceNotificationOptIn(String experienceId) {
+        return new APIupdateWorldExperienceNotificationOptInRequest(experienceId);
+    }
+    private okhttp3.Call updateWorldExperienceNotificationTemplateCall(String experienceId, String key, CreateGroupBuyMessageRequest createGroupBuyMessageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2406,7 +3003,7 @@ public class WorldsEngagementApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGroupBuyMessageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/notification-templates/{key}"
@@ -2428,7 +3025,7 @@ public class WorldsEngagementApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2440,7 +3037,7 @@ public class WorldsEngagementApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceNotificationTemplateValidateBeforeCall(String experienceId, String key, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceNotificationTemplateValidateBeforeCall(String experienceId, String key, CreateGroupBuyMessageRequest createGroupBuyMessageRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -2453,68 +3050,136 @@ public class WorldsEngagementApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceNotificationTemplateCall(experienceId, key, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceNotificationTemplateCall(experienceId, key, createGroupBuyMessageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
-     * 
-     * @param experienceId  (required)
-     * @param key  (required)
-     * @return UpdateWorldExperienceNotificationTemplateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateWorldExperienceNotificationTemplateResponse updateWorldExperienceNotificationTemplate(String experienceId, String key) throws ApiException {
-        ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> localVarResp = updateWorldExperienceNotificationTemplateWithHttpInfo(experienceId, key);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
-     * 
-     * @param experienceId  (required)
-     * @param key  (required)
-     * @return ApiResponse&lt;UpdateWorldExperienceNotificationTemplateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> updateWorldExperienceNotificationTemplateWithHttpInfo(String experienceId, String key) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceNotificationTemplateValidateBeforeCall(experienceId, key, null);
+    private ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> updateWorldExperienceNotificationTemplateWithHttpInfo(String experienceId, String key, CreateGroupBuyMessageRequest createGroupBuyMessageRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceNotificationTemplateValidateBeforeCall(experienceId, key, createGroupBuyMessageRequest, null);
         Type localVarReturnType = new TypeToken<UpdateWorldExperienceNotificationTemplateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateWorldExperienceNotificationTemplateAsync(String experienceId, String key, CreateGroupBuyMessageRequest createGroupBuyMessageRequest, final ApiCallback<UpdateWorldExperienceNotificationTemplateResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateWorldExperienceNotificationTemplateValidateBeforeCall(experienceId, key, createGroupBuyMessageRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateWorldExperienceNotificationTemplateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateWorldExperienceNotificationTemplateRequest {
+        private final String experienceId;
+        private final String key;
+        private CreateGroupBuyMessageRequest createGroupBuyMessageRequest;
+
+        private APIupdateWorldExperienceNotificationTemplateRequest(String experienceId, String key) {
+            this.experienceId = experienceId;
+            this.key = key;
+        }
+
+        /**
+         * Set createGroupBuyMessageRequest
+         * @param createGroupBuyMessageRequest  (optional)
+         * @return APIupdateWorldExperienceNotificationTemplateRequest
+         */
+        public APIupdateWorldExperienceNotificationTemplateRequest createGroupBuyMessageRequest(CreateGroupBuyMessageRequest createGroupBuyMessageRequest) {
+            this.createGroupBuyMessageRequest = createGroupBuyMessageRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceNotificationTemplate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceNotificationTemplateCall(experienceId, key, createGroupBuyMessageRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceNotificationTemplate request
+         * @return UpdateWorldExperienceNotificationTemplateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateWorldExperienceNotificationTemplateResponse execute() throws ApiException {
+            ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> localVarResp = updateWorldExperienceNotificationTemplateWithHttpInfo(experienceId, key, createGroupBuyMessageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceNotificationTemplate request with HTTP info returned
+         * @return ApiResponse&lt;UpdateWorldExperienceNotificationTemplateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateWorldExperienceNotificationTemplateResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceNotificationTemplateWithHttpInfo(experienceId, key, createGroupBuyMessageRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceNotificationTemplate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateWorldExperienceNotificationTemplateResponse> _callback) throws ApiException {
+            return updateWorldExperienceNotificationTemplateAsync(experienceId, key, createGroupBuyMessageRequest, _callback);
+        }
+    }
+
     /**
-     * Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews. (asynchronously)
+     * Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
      * 
      * @param experienceId  (required)
      * @param key  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateWorldExperienceNotificationTemplateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2527,11 +3192,7 @@ public class WorldsEngagementApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceNotificationTemplateAsync(String experienceId, String key, final ApiCallback<UpdateWorldExperienceNotificationTemplateResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateWorldExperienceNotificationTemplateValidateBeforeCall(experienceId, key, _callback);
-        Type localVarReturnType = new TypeToken<UpdateWorldExperienceNotificationTemplateResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateWorldExperienceNotificationTemplateRequest updateWorldExperienceNotificationTemplate(String experienceId, String key) {
+        return new APIupdateWorldExperienceNotificationTemplateRequest(experienceId, key);
     }
 }

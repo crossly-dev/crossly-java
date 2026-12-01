@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetAnalyticPerformanceResponseDataRows
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetAnalyticPerformanceResponseDataRows {
   public static final String SERIALIZED_NAME_LISTING_ID = "listingId";
   @SerializedName(SERIALIZED_NAME_LISTING_ID)
@@ -137,6 +137,10 @@ public class GetAnalyticPerformanceResponseDataRows {
   public static final String SERIALIZED_NAME_HEALTH_SCORE = "healthScore";
   @SerializedName(SERIALIZED_NAME_HEALTH_SCORE)
   private BigDecimal healthScore;
+
+  public static final String SERIALIZED_NAME_SELL_PROBABILITY = "sellProbability";
+  @SerializedName(SERIALIZED_NAME_SELL_PROBABILITY)
+  private BigDecimal sellProbability;
 
   public GetAnalyticPerformanceResponseDataRows() { 
   }
@@ -749,6 +753,29 @@ public class GetAnalyticPerformanceResponseDataRows {
   }
 
 
+  public GetAnalyticPerformanceResponseDataRows sellProbability(BigDecimal sellProbability) {
+    
+    this.sellProbability = sellProbability;
+    return this;
+  }
+
+   /**
+   * P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere.
+   * @return sellProbability
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere.")
+
+  public BigDecimal getSellProbability() {
+    return sellProbability;
+  }
+
+
+  public void setSellProbability(BigDecimal sellProbability) {
+    this.sellProbability = sellProbability;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -783,7 +810,8 @@ public class GetAnalyticPerformanceResponseDataRows {
         Objects.equals(this.costKnown, getAnalyticPerformanceResponseDataRows.costKnown) &&
         Objects.equals(this.detailsPending, getAnalyticPerformanceResponseDataRows.detailsPending) &&
         Objects.equals(this.lastActivityAt, getAnalyticPerformanceResponseDataRows.lastActivityAt) &&
-        Objects.equals(this.healthScore, getAnalyticPerformanceResponseDataRows.healthScore);
+        Objects.equals(this.healthScore, getAnalyticPerformanceResponseDataRows.healthScore) &&
+        Objects.equals(this.sellProbability, getAnalyticPerformanceResponseDataRows.sellProbability);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -792,7 +820,7 @@ public class GetAnalyticPerformanceResponseDataRows {
 
   @Override
   public int hashCode() {
-    return Objects.hash(listingId, inventoryItemIds, title, imageUrl, brand, categoryMain, condition, size, status, priceCents, firstListedAt, daysListed, channels, views, favorites, offers, conversations, unitsSold, netSalesCents, netProfitCents, marginRate, daysToSell, costKnown, detailsPending, lastActivityAt, healthScore);
+    return Objects.hash(listingId, inventoryItemIds, title, imageUrl, brand, categoryMain, condition, size, status, priceCents, firstListedAt, daysListed, channels, views, favorites, offers, conversations, unitsSold, netSalesCents, netProfitCents, marginRate, daysToSell, costKnown, detailsPending, lastActivityAt, healthScore, sellProbability);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -832,6 +860,7 @@ public class GetAnalyticPerformanceResponseDataRows {
     sb.append("    detailsPending: ").append(toIndentedString(detailsPending)).append("\n");
     sb.append("    lastActivityAt: ").append(toIndentedString(lastActivityAt)).append("\n");
     sb.append("    healthScore: ").append(toIndentedString(healthScore)).append("\n");
+    sb.append("    sellProbability: ").append(toIndentedString(sellProbability)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListLookbookCampaignsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListLookbookCampaignsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -43,6 +43,14 @@ public class ListLookbookCampaignsItem {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
+
+  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
+  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
+  private String sellerUserId;
+
+  public static final String SERIALIZED_NAME_ERROR = "error";
+  @SerializedName(SERIALIZED_NAME_ERROR)
+  private String error;
 
   public static final String SERIALIZED_NAME_SUBJECT = "subject";
   @SerializedName(SERIALIZED_NAME_SUBJECT)
@@ -59,14 +67,6 @@ public class ListLookbookCampaignsItem {
   public static final String SERIALIZED_NAME_SKIPPED_COUNT = "skippedCount";
   @SerializedName(SERIALIZED_NAME_SKIPPED_COUNT)
   private BigDecimal skippedCount;
-
-  public static final String SERIALIZED_NAME_ERROR = "error";
-  @SerializedName(SERIALIZED_NAME_ERROR)
-  private String error;
-
-  public static final String SERIALIZED_NAME_SELLER_USER_ID = "sellerUserId";
-  @SerializedName(SERIALIZED_NAME_SELLER_USER_ID)
-  private String sellerUserId;
 
   public static final String SERIALIZED_NAME_SCHEDULED_AT = "scheduledAt";
   @SerializedName(SERIALIZED_NAME_SCHEDULED_AT)
@@ -204,6 +204,52 @@ public class ListLookbookCampaignsItem {
   }
 
 
+  public ListLookbookCampaignsItem sellerUserId(String sellerUserId) {
+    
+    this.sellerUserId = sellerUserId;
+    return this;
+  }
+
+   /**
+   * Get sellerUserId
+   * @return sellerUserId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSellerUserId() {
+    return sellerUserId;
+  }
+
+
+  public void setSellerUserId(String sellerUserId) {
+    this.sellerUserId = sellerUserId;
+  }
+
+
+  public ListLookbookCampaignsItem error(String error) {
+    
+    this.error = error;
+    return this;
+  }
+
+   /**
+   * Get error
+   * @return error
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getError() {
+    return error;
+  }
+
+
+  public void setError(String error) {
+    this.error = error;
+  }
+
+
   public ListLookbookCampaignsItem subject(String subject) {
     
     this.subject = subject;
@@ -293,52 +339,6 @@ public class ListLookbookCampaignsItem {
 
   public void setSkippedCount(BigDecimal skippedCount) {
     this.skippedCount = skippedCount;
-  }
-
-
-  public ListLookbookCampaignsItem error(String error) {
-    
-    this.error = error;
-    return this;
-  }
-
-   /**
-   * Get error
-   * @return error
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getError() {
-    return error;
-  }
-
-
-  public void setError(String error) {
-    this.error = error;
-  }
-
-
-  public ListLookbookCampaignsItem sellerUserId(String sellerUserId) {
-    
-    this.sellerUserId = sellerUserId;
-    return this;
-  }
-
-   /**
-   * Get sellerUserId
-   * @return sellerUserId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getSellerUserId() {
-    return sellerUserId;
-  }
-
-
-  public void setSellerUserId(String sellerUserId) {
-    this.sellerUserId = sellerUserId;
   }
 
 
@@ -722,12 +722,12 @@ public class ListLookbookCampaignsItem {
     return Objects.equals(this.id, listLookbookCampaignsItem.id) &&
         Objects.equals(this.createdAt, listLookbookCampaignsItem.createdAt) &&
         Objects.equals(this.status, listLookbookCampaignsItem.status) &&
+        Objects.equals(this.sellerUserId, listLookbookCampaignsItem.sellerUserId) &&
+        Objects.equals(this.error, listLookbookCampaignsItem.error) &&
         Objects.equals(this.subject, listLookbookCampaignsItem.subject) &&
         Objects.equals(this.startedAt, listLookbookCampaignsItem.startedAt) &&
         Objects.equals(this.finishedAt, listLookbookCampaignsItem.finishedAt) &&
         Objects.equals(this.skippedCount, listLookbookCampaignsItem.skippedCount) &&
-        Objects.equals(this.error, listLookbookCampaignsItem.error) &&
-        Objects.equals(this.sellerUserId, listLookbookCampaignsItem.sellerUserId) &&
         Objects.equals(this.scheduledAt, listLookbookCampaignsItem.scheduledAt) &&
         Objects.equals(this.designVersion, listLookbookCampaignsItem.designVersion) &&
         Objects.equals(this.collectionId, listLookbookCampaignsItem.collectionId) &&
@@ -752,7 +752,7 @@ public class ListLookbookCampaignsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, status, subject, startedAt, finishedAt, skippedCount, error, sellerUserId, scheduledAt, designVersion, collectionId, idempotencyKey, credentialId, preheader, intro, footerAddress, recipientsTotal, sentCount, failedCount, openedCount, clickedCount, bouncedCount, unsubscribedCount, createdVia);
+    return Objects.hash(id, createdAt, status, sellerUserId, error, subject, startedAt, finishedAt, skippedCount, scheduledAt, designVersion, collectionId, idempotencyKey, credentialId, preheader, intro, footerAddress, recipientsTotal, sentCount, failedCount, openedCount, clickedCount, bouncedCount, unsubscribedCount, createdVia);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -769,12 +769,12 @@ public class ListLookbookCampaignsItem {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
+    sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("    startedAt: ").append(toIndentedString(startedAt)).append("\n");
     sb.append("    finishedAt: ").append(toIndentedString(finishedAt)).append("\n");
     sb.append("    skippedCount: ").append(toIndentedString(skippedCount)).append("\n");
-    sb.append("    error: ").append(toIndentedString(error)).append("\n");
-    sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    scheduledAt: ").append(toIndentedString(scheduledAt)).append("\n");
     sb.append("    designVersion: ").append(toIndentedString(designVersion)).append("\n");
     sb.append("    collectionId: ").append(toIndentedString(collectionId)).append("\n");

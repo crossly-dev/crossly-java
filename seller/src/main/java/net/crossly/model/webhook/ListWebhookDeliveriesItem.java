@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,59 +30,63 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListWebhookDeliveriesItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWebhookDeliveriesItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
 
-  public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
-  @SerializedName(SERIALIZED_NAME_CREATED_AT)
-  private OffsetDateTime createdAt;
+  public static final String SERIALIZED_NAME_WEBHOOK_ID = "webhookId";
+  @SerializedName(SERIALIZED_NAME_WEBHOOK_ID)
+  private String webhookId;
 
   public static final String SERIALIZED_NAME_USER_ID = "userId";
   @SerializedName(SERIALIZED_NAME_USER_ID)
   private String userId;
 
-  public static final String SERIALIZED_NAME_STATUS = "status";
-  @SerializedName(SERIALIZED_NAME_STATUS)
-  private String status;
-
-  public static final String SERIALIZED_NAME_LAST_ERROR = "lastError";
-  @SerializedName(SERIALIZED_NAME_LAST_ERROR)
-  private String lastError;
-
-  public static final String SERIALIZED_NAME_DELIVERED_AT = "deliveredAt";
-  @SerializedName(SERIALIZED_NAME_DELIVERED_AT)
-  private OffsetDateTime deliveredAt;
-
-  public static final String SERIALIZED_NAME_ATTEMPTS = "attempts";
-  @SerializedName(SERIALIZED_NAME_ATTEMPTS)
-  private BigDecimal attempts;
-
-  public static final String SERIALIZED_NAME_LAST_ATTEMPT_AT = "lastAttemptAt";
-  @SerializedName(SERIALIZED_NAME_LAST_ATTEMPT_AT)
-  private OffsetDateTime lastAttemptAt;
+  public static final String SERIALIZED_NAME_EVENT_NAME = "eventName";
+  @SerializedName(SERIALIZED_NAME_EVENT_NAME)
+  private String eventName;
 
   public static final String SERIALIZED_NAME_EVENT_ID = "eventId";
   @SerializedName(SERIALIZED_NAME_EVENT_ID)
   private String eventId;
 
-  public static final String SERIALIZED_NAME_WEBHOOK_ID = "webhookId";
-  @SerializedName(SERIALIZED_NAME_WEBHOOK_ID)
-  private String webhookId;
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  private String status;
 
-  public static final String SERIALIZED_NAME_EVENT_NAME = "eventName";
-  @SerializedName(SERIALIZED_NAME_EVENT_NAME)
-  private String eventName;
+  public static final String SERIALIZED_NAME_ATTEMPTS = "attempts";
+  @SerializedName(SERIALIZED_NAME_ATTEMPTS)
+  private BigDecimal attempts;
 
   public static final String SERIALIZED_NAME_LAST_STATUS_CODE = "lastStatusCode";
   @SerializedName(SERIALIZED_NAME_LAST_STATUS_CODE)
   private BigDecimal lastStatusCode;
 
+  public static final String SERIALIZED_NAME_LAST_ERROR = "lastError";
+  @SerializedName(SERIALIZED_NAME_LAST_ERROR)
+  private String lastError;
+
+  public static final String SERIALIZED_NAME_DURATION_MS = "durationMs";
+  @SerializedName(SERIALIZED_NAME_DURATION_MS)
+  private BigDecimal durationMs;
+
   public static final String SERIALIZED_NAME_REDELIVERY_OF = "redeliveryOf";
   @SerializedName(SERIALIZED_NAME_REDELIVERY_OF)
   private String redeliveryOf;
+
+  public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
+  @SerializedName(SERIALIZED_NAME_CREATED_AT)
+  private OffsetDateTime createdAt;
+
+  public static final String SERIALIZED_NAME_LAST_ATTEMPT_AT = "lastAttemptAt";
+  @SerializedName(SERIALIZED_NAME_LAST_ATTEMPT_AT)
+  private OffsetDateTime lastAttemptAt;
+
+  public static final String SERIALIZED_NAME_DELIVERED_AT = "deliveredAt";
+  @SerializedName(SERIALIZED_NAME_DELIVERED_AT)
+  private OffsetDateTime deliveredAt;
 
   public ListWebhookDeliveriesItem() { 
   }
@@ -110,26 +114,26 @@ public class ListWebhookDeliveriesItem {
   }
 
 
-  public ListWebhookDeliveriesItem createdAt(OffsetDateTime createdAt) {
+  public ListWebhookDeliveriesItem webhookId(String webhookId) {
     
-    this.createdAt = createdAt;
+    this.webhookId = webhookId;
     return this;
   }
 
    /**
-   * Get createdAt
-   * @return createdAt
+   * Get webhookId
+   * @return webhookId
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public OffsetDateTime getCreatedAt() {
-    return createdAt;
+  public String getWebhookId() {
+    return webhookId;
   }
 
 
-  public void setCreatedAt(OffsetDateTime createdAt) {
-    this.createdAt = createdAt;
+  public void setWebhookId(String webhookId) {
+    this.webhookId = webhookId;
   }
 
 
@@ -156,118 +160,26 @@ public class ListWebhookDeliveriesItem {
   }
 
 
-  public ListWebhookDeliveriesItem status(String status) {
+  public ListWebhookDeliveriesItem eventName(String eventName) {
     
-    this.status = status;
+    this.eventName = eventName;
     return this;
   }
 
    /**
-   * Get status
-   * @return status
+   * Get eventName
+   * @return eventName
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getStatus() {
-    return status;
+  public String getEventName() {
+    return eventName;
   }
 
 
-  public void setStatus(String status) {
-    this.status = status;
-  }
-
-
-  public ListWebhookDeliveriesItem lastError(String lastError) {
-    
-    this.lastError = lastError;
-    return this;
-  }
-
-   /**
-   * Get lastError
-   * @return lastError
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getLastError() {
-    return lastError;
-  }
-
-
-  public void setLastError(String lastError) {
-    this.lastError = lastError;
-  }
-
-
-  public ListWebhookDeliveriesItem deliveredAt(OffsetDateTime deliveredAt) {
-    
-    this.deliveredAt = deliveredAt;
-    return this;
-  }
-
-   /**
-   * Get deliveredAt
-   * @return deliveredAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getDeliveredAt() {
-    return deliveredAt;
-  }
-
-
-  public void setDeliveredAt(OffsetDateTime deliveredAt) {
-    this.deliveredAt = deliveredAt;
-  }
-
-
-  public ListWebhookDeliveriesItem attempts(BigDecimal attempts) {
-    
-    this.attempts = attempts;
-    return this;
-  }
-
-   /**
-   * Get attempts
-   * @return attempts
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal getAttempts() {
-    return attempts;
-  }
-
-
-  public void setAttempts(BigDecimal attempts) {
-    this.attempts = attempts;
-  }
-
-
-  public ListWebhookDeliveriesItem lastAttemptAt(OffsetDateTime lastAttemptAt) {
-    
-    this.lastAttemptAt = lastAttemptAt;
-    return this;
-  }
-
-   /**
-   * Get lastAttemptAt
-   * @return lastAttemptAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getLastAttemptAt() {
-    return lastAttemptAt;
-  }
-
-
-  public void setLastAttemptAt(OffsetDateTime lastAttemptAt) {
-    this.lastAttemptAt = lastAttemptAt;
+  public void setEventName(String eventName) {
+    this.eventName = eventName;
   }
 
 
@@ -294,49 +206,49 @@ public class ListWebhookDeliveriesItem {
   }
 
 
-  public ListWebhookDeliveriesItem webhookId(String webhookId) {
+  public ListWebhookDeliveriesItem status(String status) {
     
-    this.webhookId = webhookId;
+    this.status = status;
     return this;
   }
 
    /**
-   * Get webhookId
-   * @return webhookId
+   * pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL).
+   * @return status
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(required = true, value = "pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL).")
 
-  public String getWebhookId() {
-    return webhookId;
+  public String getStatus() {
+    return status;
   }
 
 
-  public void setWebhookId(String webhookId) {
-    this.webhookId = webhookId;
+  public void setStatus(String status) {
+    this.status = status;
   }
 
 
-  public ListWebhookDeliveriesItem eventName(String eventName) {
+  public ListWebhookDeliveriesItem attempts(BigDecimal attempts) {
     
-    this.eventName = eventName;
+    this.attempts = attempts;
     return this;
   }
 
    /**
-   * Get eventName
-   * @return eventName
+   * Get attempts
+   * @return attempts
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getEventName() {
-    return eventName;
+  public BigDecimal getAttempts() {
+    return attempts;
   }
 
 
-  public void setEventName(String eventName) {
-    this.eventName = eventName;
+  public void setAttempts(BigDecimal attempts) {
+    this.attempts = attempts;
   }
 
 
@@ -363,6 +275,52 @@ public class ListWebhookDeliveriesItem {
   }
 
 
+  public ListWebhookDeliveriesItem lastError(String lastError) {
+    
+    this.lastError = lastError;
+    return this;
+  }
+
+   /**
+   * Get lastError
+   * @return lastError
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getLastError() {
+    return lastError;
+  }
+
+
+  public void setLastError(String lastError) {
+    this.lastError = lastError;
+  }
+
+
+  public ListWebhookDeliveriesItem durationMs(BigDecimal durationMs) {
+    
+    this.durationMs = durationMs;
+    return this;
+  }
+
+   /**
+   * How long the last attempt took, request to answer or timeout (migration 1616).
+   * @return durationMs
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "How long the last attempt took, request to answer or timeout (migration 1616).")
+
+  public BigDecimal getDurationMs() {
+    return durationMs;
+  }
+
+
+  public void setDurationMs(BigDecimal durationMs) {
+    this.durationMs = durationMs;
+  }
+
+
   public ListWebhookDeliveriesItem redeliveryOf(String redeliveryOf) {
     
     this.redeliveryOf = redeliveryOf;
@@ -370,11 +328,11 @@ public class ListWebhookDeliveriesItem {
   }
 
    /**
-   * Get redeliveryOf
+   * The delivery this one re-sends, when it is a redelivery.
    * @return redeliveryOf
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
+  @ApiModelProperty(value = "The delivery this one re-sends, when it is a redelivery.")
 
   public String getRedeliveryOf() {
     return redeliveryOf;
@@ -383,6 +341,75 @@ public class ListWebhookDeliveriesItem {
 
   public void setRedeliveryOf(String redeliveryOf) {
     this.redeliveryOf = redeliveryOf;
+  }
+
+
+  public ListWebhookDeliveriesItem createdAt(OffsetDateTime createdAt) {
+    
+    this.createdAt = createdAt;
+    return this;
+  }
+
+   /**
+   * Get createdAt
+   * @return createdAt
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public OffsetDateTime getCreatedAt() {
+    return createdAt;
+  }
+
+
+  public void setCreatedAt(OffsetDateTime createdAt) {
+    this.createdAt = createdAt;
+  }
+
+
+  public ListWebhookDeliveriesItem lastAttemptAt(OffsetDateTime lastAttemptAt) {
+    
+    this.lastAttemptAt = lastAttemptAt;
+    return this;
+  }
+
+   /**
+   * Get lastAttemptAt
+   * @return lastAttemptAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getLastAttemptAt() {
+    return lastAttemptAt;
+  }
+
+
+  public void setLastAttemptAt(OffsetDateTime lastAttemptAt) {
+    this.lastAttemptAt = lastAttemptAt;
+  }
+
+
+  public ListWebhookDeliveriesItem deliveredAt(OffsetDateTime deliveredAt) {
+    
+    this.deliveredAt = deliveredAt;
+    return this;
+  }
+
+   /**
+   * Get deliveredAt
+   * @return deliveredAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getDeliveredAt() {
+    return deliveredAt;
+  }
+
+
+  public void setDeliveredAt(OffsetDateTime deliveredAt) {
+    this.deliveredAt = deliveredAt;
   }
 
 
@@ -396,18 +423,19 @@ public class ListWebhookDeliveriesItem {
     }
     ListWebhookDeliveriesItem listWebhookDeliveriesItem = (ListWebhookDeliveriesItem) o;
     return Objects.equals(this.id, listWebhookDeliveriesItem.id) &&
-        Objects.equals(this.createdAt, listWebhookDeliveriesItem.createdAt) &&
-        Objects.equals(this.userId, listWebhookDeliveriesItem.userId) &&
-        Objects.equals(this.status, listWebhookDeliveriesItem.status) &&
-        Objects.equals(this.lastError, listWebhookDeliveriesItem.lastError) &&
-        Objects.equals(this.deliveredAt, listWebhookDeliveriesItem.deliveredAt) &&
-        Objects.equals(this.attempts, listWebhookDeliveriesItem.attempts) &&
-        Objects.equals(this.lastAttemptAt, listWebhookDeliveriesItem.lastAttemptAt) &&
-        Objects.equals(this.eventId, listWebhookDeliveriesItem.eventId) &&
         Objects.equals(this.webhookId, listWebhookDeliveriesItem.webhookId) &&
+        Objects.equals(this.userId, listWebhookDeliveriesItem.userId) &&
         Objects.equals(this.eventName, listWebhookDeliveriesItem.eventName) &&
+        Objects.equals(this.eventId, listWebhookDeliveriesItem.eventId) &&
+        Objects.equals(this.status, listWebhookDeliveriesItem.status) &&
+        Objects.equals(this.attempts, listWebhookDeliveriesItem.attempts) &&
         Objects.equals(this.lastStatusCode, listWebhookDeliveriesItem.lastStatusCode) &&
-        Objects.equals(this.redeliveryOf, listWebhookDeliveriesItem.redeliveryOf);
+        Objects.equals(this.lastError, listWebhookDeliveriesItem.lastError) &&
+        Objects.equals(this.durationMs, listWebhookDeliveriesItem.durationMs) &&
+        Objects.equals(this.redeliveryOf, listWebhookDeliveriesItem.redeliveryOf) &&
+        Objects.equals(this.createdAt, listWebhookDeliveriesItem.createdAt) &&
+        Objects.equals(this.lastAttemptAt, listWebhookDeliveriesItem.lastAttemptAt) &&
+        Objects.equals(this.deliveredAt, listWebhookDeliveriesItem.deliveredAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -416,7 +444,7 @@ public class ListWebhookDeliveriesItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, status, lastError, deliveredAt, attempts, lastAttemptAt, eventId, webhookId, eventName, lastStatusCode, redeliveryOf);
+    return Objects.hash(id, webhookId, userId, eventName, eventId, status, attempts, lastStatusCode, lastError, durationMs, redeliveryOf, createdAt, lastAttemptAt, deliveredAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -431,18 +459,19 @@ public class ListWebhookDeliveriesItem {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListWebhookDeliveriesItem {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
-    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
-    sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    lastError: ").append(toIndentedString(lastError)).append("\n");
-    sb.append("    deliveredAt: ").append(toIndentedString(deliveredAt)).append("\n");
-    sb.append("    attempts: ").append(toIndentedString(attempts)).append("\n");
-    sb.append("    lastAttemptAt: ").append(toIndentedString(lastAttemptAt)).append("\n");
-    sb.append("    eventId: ").append(toIndentedString(eventId)).append("\n");
     sb.append("    webhookId: ").append(toIndentedString(webhookId)).append("\n");
+    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    eventName: ").append(toIndentedString(eventName)).append("\n");
+    sb.append("    eventId: ").append(toIndentedString(eventId)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    attempts: ").append(toIndentedString(attempts)).append("\n");
     sb.append("    lastStatusCode: ").append(toIndentedString(lastStatusCode)).append("\n");
+    sb.append("    lastError: ").append(toIndentedString(lastError)).append("\n");
+    sb.append("    durationMs: ").append(toIndentedString(durationMs)).append("\n");
     sb.append("    redeliveryOf: ").append(toIndentedString(redeliveryOf)).append("\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    lastAttemptAt: ").append(toIndentedString(lastAttemptAt)).append("\n");
+    sb.append("    deliveredAt: ").append(toIndentedString(deliveredAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,11 +27,19 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.grading.CreateGradingRunReserveRequest;
+import net.crossly.model.grading.CreateGradingSubmissionShippedRequest;
+import net.crossly.model.grading.CreateGradingVerifyCertRequest;
 import net.crossly.model.grading.CreateGradingVerifyCertResponse;
+import net.crossly.model.vault.CreateVaultMarketGradingOrderPayConfirmRequest;
+import net.crossly.model.vault.CreateVaultMarketGradingOrderPayRequest;
 import net.crossly.model.vault.CreateVaultMarketGradingOrderPayResponse;
+import net.crossly.model.vault.CreateVaultMarketGradingOrderRequest;
 import net.crossly.model.vault.CreateVaultMarketGradingOrderResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.grading.GetGradingPriceBookResponse;
+import net.crossly.model.grading.GetGradingSettingResponse;
 import net.crossly.model.grading.GetGradingWorthResponse;
 import net.crossly.model.vault.GetVaultMarketGradingOrderResponse;
 import net.crossly.model.common.IdResponse;
@@ -42,6 +50,7 @@ import net.crossly.model.vault.ListVaultMarketGradingCandidatesResponse;
 import net.crossly.model.vault.ListVaultMarketGradingOrdersResponse;
 import net.crossly.model.common.OkResponse;
 import net.crossly.model.common.StatusResponse;
+import net.crossly.model.grading.UpdateGradingSettingRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -86,25 +95,7 @@ public class GradingApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createGradingRunReserve
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGradingRunReserveCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGradingRunReserveCall(String id, CreateGradingRunReserveRequest createGradingRunReserveRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -119,7 +110,7 @@ public class GradingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGradingRunReserveRequest;
 
         // create path and map variables
         String localVarPath = "/v1/grading/runs/{id}/reserve"
@@ -140,7 +131,7 @@ public class GradingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -152,7 +143,7 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createGradingRunReserveValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGradingRunReserveValidateBeforeCall(String id, CreateGradingRunReserveRequest createGradingRunReserveRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -160,90 +151,133 @@ public class GradingApi {
         }
         
 
-        okhttp3.Call localVarCall = createGradingRunReserveCall(id, _callback);
+        okhttp3.Call localVarCall = createGradingRunReserveCall(id, createGradingRunReserveRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
-     * 
-     * @param id  (required)
-     * @return IdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public IdResponse createGradingRunReserve(String id) throws ApiException {
-        ApiResponse<IdResponse> localVarResp = createGradingRunReserveWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;IdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<IdResponse> createGradingRunReserveWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createGradingRunReserveValidateBeforeCall(id, null);
+    private ApiResponse<IdResponse> createGradingRunReserveWithHttpInfo(String id, CreateGradingRunReserveRequest createGradingRunReserveRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGradingRunReserveValidateBeforeCall(id, createGradingRunReserveRequest, null);
         Type localVarReturnType = new TypeToken<IdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGradingRunReserveAsync(String id, final ApiCallback<IdResponse> _callback) throws ApiException {
+    private okhttp3.Call createGradingRunReserveAsync(String id, CreateGradingRunReserveRequest createGradingRunReserveRequest, final ApiCallback<IdResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createGradingRunReserveValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createGradingRunReserveValidateBeforeCall(id, createGradingRunReserveRequest, _callback);
         Type localVarReturnType = new TypeToken<IdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGradingRunReserveRequest {
+        private final String id;
+        private CreateGradingRunReserveRequest createGradingRunReserveRequest;
+
+        private APIcreateGradingRunReserveRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createGradingRunReserveRequest
+         * @param createGradingRunReserveRequest  (optional)
+         * @return APIcreateGradingRunReserveRequest
+         */
+        public APIcreateGradingRunReserveRequest createGradingRunReserveRequest(CreateGradingRunReserveRequest createGradingRunReserveRequest) {
+            this.createGradingRunReserveRequest = createGradingRunReserveRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createGradingRunReserve
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGradingRunReserveCall(id, createGradingRunReserveRequest, _callback);
+        }
+
+        /**
+         * Execute createGradingRunReserve request
+         * @return IdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public IdResponse execute() throws ApiException {
+            ApiResponse<IdResponse> localVarResp = createGradingRunReserveWithHttpInfo(id, createGradingRunReserveRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGradingRunReserve request with HTTP info returned
+         * @return ApiResponse&lt;IdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<IdResponse> executeWithHttpInfo() throws ApiException {
+            return createGradingRunReserveWithHttpInfo(id, createGradingRunReserveRequest);
+        }
+
+        /**
+         * Execute createGradingRunReserve request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<IdResponse> _callback) throws ApiException {
+            return createGradingRunReserveAsync(id, createGradingRunReserveRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createGradingSubmissionCancel
+     * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateGradingRunReserveRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -256,7 +290,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGradingSubmissionCancelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateGradingRunReserveRequest createGradingRunReserve(String id) {
+        return new APIcreateGradingRunReserveRequest(id);
+    }
+    private okhttp3.Call createGradingSubmissionCancelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -317,85 +354,117 @@ public class GradingApi {
 
     }
 
-    /**
-     * Pull a reserved card out of its run. Only while it is reserved; nothing was charged.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createGradingSubmissionCancel(String id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createGradingSubmissionCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pull a reserved card out of its run. Only while it is reserved; nothing was charged.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createGradingSubmissionCancelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<OkResponse> createGradingSubmissionCancelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createGradingSubmissionCancelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Pull a reserved card out of its run. Only while it is reserved; nothing was charged. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGradingSubmissionCancelAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createGradingSubmissionCancelAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createGradingSubmissionCancelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGradingSubmissionCancelRequest {
+        private final String id;
+
+        private APIcreateGradingSubmissionCancelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createGradingSubmissionCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGradingSubmissionCancelCall(id, _callback);
+        }
+
+        /**
+         * Execute createGradingSubmissionCancel request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = createGradingSubmissionCancelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGradingSubmissionCancel request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return createGradingSubmissionCancelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createGradingSubmissionCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return createGradingSubmissionCancelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createGradingSubmissionShipped
+     * Pull a reserved card out of its run. Only while it is reserved; nothing was charged.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateGradingSubmissionCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -408,7 +477,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGradingSubmissionShippedCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateGradingSubmissionCancelRequest createGradingSubmissionCancel(String id) {
+        return new APIcreateGradingSubmissionCancelRequest(id);
+    }
+    private okhttp3.Call createGradingSubmissionShippedCall(String id, CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -423,7 +495,7 @@ public class GradingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGradingSubmissionShippedRequest;
 
         // create path and map variables
         String localVarPath = "/v1/grading/submissions/{id}/shipped"
@@ -444,7 +516,7 @@ public class GradingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -456,7 +528,7 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createGradingSubmissionShippedValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGradingSubmissionShippedValidateBeforeCall(String id, CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -464,89 +536,133 @@ public class GradingApi {
         }
         
 
-        okhttp3.Call localVarCall = createGradingSubmissionShippedCall(id, _callback);
+        okhttp3.Call localVarCall = createGradingSubmissionShippedCall(id, createGradingSubmissionShippedRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Say you mailed a charged card to the hub, with optional tracking.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse createGradingSubmissionShipped(String id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = createGradingSubmissionShippedWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Say you mailed a charged card to the hub, with optional tracking.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> createGradingSubmissionShippedWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createGradingSubmissionShippedValidateBeforeCall(id, null);
+    private ApiResponse<OkResponse> createGradingSubmissionShippedWithHttpInfo(String id, CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGradingSubmissionShippedValidateBeforeCall(id, createGradingSubmissionShippedRequest, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Say you mailed a charged card to the hub, with optional tracking. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGradingSubmissionShippedAsync(String id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call createGradingSubmissionShippedAsync(String id, CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, final ApiCallback<OkResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createGradingSubmissionShippedValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createGradingSubmissionShippedValidateBeforeCall(id, createGradingSubmissionShippedRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGradingSubmissionShippedRequest {
+        private final String id;
+        private CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest;
+
+        private APIcreateGradingSubmissionShippedRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createGradingSubmissionShippedRequest
+         * @param createGradingSubmissionShippedRequest  (optional)
+         * @return APIcreateGradingSubmissionShippedRequest
+         */
+        public APIcreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest(CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest) {
+            this.createGradingSubmissionShippedRequest = createGradingSubmissionShippedRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createGradingSubmissionShipped
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGradingSubmissionShippedCall(id, createGradingSubmissionShippedRequest, _callback);
+        }
+
+        /**
+         * Execute createGradingSubmissionShipped request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = createGradingSubmissionShippedWithHttpInfo(id, createGradingSubmissionShippedRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGradingSubmissionShipped request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return createGradingSubmissionShippedWithHttpInfo(id, createGradingSubmissionShippedRequest);
+        }
+
+        /**
+         * Execute createGradingSubmissionShipped request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return createGradingSubmissionShippedAsync(id, createGradingSubmissionShippedRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createGradingVerifyCert
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Say you mailed a charged card to the hub, with optional tracking.
+     * 
+     * @param id  (required)
+     * @return APIcreateGradingSubmissionShippedRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -559,7 +675,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createGradingVerifyCertCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateGradingSubmissionShippedRequest createGradingSubmissionShipped(String id) {
+        return new APIcreateGradingSubmissionShippedRequest(id);
+    }
+    private okhttp3.Call createGradingVerifyCertCall(CreateGradingVerifyCertRequest createGradingVerifyCertRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -574,7 +693,7 @@ public class GradingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createGradingVerifyCertRequest;
 
         // create path and map variables
         String localVarPath = "/v1/grading/verify-cert";
@@ -594,7 +713,7 @@ public class GradingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -606,89 +725,133 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createGradingVerifyCertValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createGradingVerifyCertValidateBeforeCall(CreateGradingVerifyCertRequest createGradingVerifyCertRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createGradingVerifyCertCall(_callback);
+        okhttp3.Call localVarCall = createGradingVerifyCertCall(createGradingVerifyCertRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
-     * 
-     * @return CreateGradingVerifyCertResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateGradingVerifyCertResponse createGradingVerifyCert() throws ApiException {
-        ApiResponse<CreateGradingVerifyCertResponse> localVarResp = createGradingVerifyCertWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
-     * 
-     * @return ApiResponse&lt;CreateGradingVerifyCertResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateGradingVerifyCertResponse> createGradingVerifyCertWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createGradingVerifyCertValidateBeforeCall(null);
+    private ApiResponse<CreateGradingVerifyCertResponse> createGradingVerifyCertWithHttpInfo(CreateGradingVerifyCertRequest createGradingVerifyCertRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGradingVerifyCertValidateBeforeCall(createGradingVerifyCertRequest, null);
         Type localVarReturnType = new TypeToken<CreateGradingVerifyCertResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Look a cert number up with its grader. found&#x3D;false when the grader has no record. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createGradingVerifyCertAsync(final ApiCallback<CreateGradingVerifyCertResponse> _callback) throws ApiException {
+    private okhttp3.Call createGradingVerifyCertAsync(CreateGradingVerifyCertRequest createGradingVerifyCertRequest, final ApiCallback<CreateGradingVerifyCertResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createGradingVerifyCertValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createGradingVerifyCertValidateBeforeCall(createGradingVerifyCertRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateGradingVerifyCertResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateGradingVerifyCertRequest {
+        private CreateGradingVerifyCertRequest createGradingVerifyCertRequest;
+
+        private APIcreateGradingVerifyCertRequest() {
+        }
+
+        /**
+         * Set createGradingVerifyCertRequest
+         * @param createGradingVerifyCertRequest  (optional)
+         * @return APIcreateGradingVerifyCertRequest
+         */
+        public APIcreateGradingVerifyCertRequest createGradingVerifyCertRequest(CreateGradingVerifyCertRequest createGradingVerifyCertRequest) {
+            this.createGradingVerifyCertRequest = createGradingVerifyCertRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createGradingVerifyCert
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createGradingVerifyCertCall(createGradingVerifyCertRequest, _callback);
+        }
+
+        /**
+         * Execute createGradingVerifyCert request
+         * @return CreateGradingVerifyCertResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateGradingVerifyCertResponse execute() throws ApiException {
+            ApiResponse<CreateGradingVerifyCertResponse> localVarResp = createGradingVerifyCertWithHttpInfo(createGradingVerifyCertRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createGradingVerifyCert request with HTTP info returned
+         * @return ApiResponse&lt;CreateGradingVerifyCertResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateGradingVerifyCertResponse> executeWithHttpInfo() throws ApiException {
+            return createGradingVerifyCertWithHttpInfo(createGradingVerifyCertRequest);
+        }
+
+        /**
+         * Execute createGradingVerifyCert request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateGradingVerifyCertResponse> _callback) throws ApiException {
+            return createGradingVerifyCertAsync(createGradingVerifyCertRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createVaultMarketGradingOrder
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
+     * 
+     * @return APIcreateGradingVerifyCertRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -701,7 +864,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVaultMarketGradingOrderCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateGradingVerifyCertRequest createGradingVerifyCert() {
+        return new APIcreateGradingVerifyCertRequest();
+    }
+    private okhttp3.Call createVaultMarketGradingOrderCall(CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -716,7 +882,7 @@ public class GradingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createVaultMarketGradingOrderRequest;
 
         // create path and map variables
         String localVarPath = "/v1/vault-markets/grading/orders";
@@ -736,7 +902,7 @@ public class GradingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -748,90 +914,133 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createVaultMarketGradingOrderValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createVaultMarketGradingOrderValidateBeforeCall(CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderCall(_callback);
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderCall(createVaultMarketGradingOrderRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
-     * 
-     * @return CreateVaultMarketGradingOrderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateVaultMarketGradingOrderResponse createVaultMarketGradingOrder() throws ApiException {
-        ApiResponse<CreateVaultMarketGradingOrderResponse> localVarResp = createVaultMarketGradingOrderWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
-     * 
-     * @return ApiResponse&lt;CreateVaultMarketGradingOrderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateVaultMarketGradingOrderResponse> createVaultMarketGradingOrderWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderValidateBeforeCall(null);
+    private ApiResponse<CreateVaultMarketGradingOrderResponse> createVaultMarketGradingOrderWithHttpInfo(CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest) throws ApiException {
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderValidateBeforeCall(createVaultMarketGradingOrderRequest, null);
         Type localVarReturnType = new TypeToken<CreateVaultMarketGradingOrderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createVaultMarketGradingOrderAsync(final ApiCallback<CreateVaultMarketGradingOrderResponse> _callback) throws ApiException {
+    private okhttp3.Call createVaultMarketGradingOrderAsync(CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest, final ApiCallback<CreateVaultMarketGradingOrderResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderValidateBeforeCall(createVaultMarketGradingOrderRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateVaultMarketGradingOrderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateVaultMarketGradingOrderRequest {
+        private CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest;
+
+        private APIcreateVaultMarketGradingOrderRequest() {
+        }
+
+        /**
+         * Set createVaultMarketGradingOrderRequest
+         * @param createVaultMarketGradingOrderRequest  (optional)
+         * @return APIcreateVaultMarketGradingOrderRequest
+         */
+        public APIcreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest(CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest) {
+            this.createVaultMarketGradingOrderRequest = createVaultMarketGradingOrderRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createVaultMarketGradingOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createVaultMarketGradingOrderCall(createVaultMarketGradingOrderRequest, _callback);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrder request
+         * @return CreateVaultMarketGradingOrderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateVaultMarketGradingOrderResponse execute() throws ApiException {
+            ApiResponse<CreateVaultMarketGradingOrderResponse> localVarResp = createVaultMarketGradingOrderWithHttpInfo(createVaultMarketGradingOrderRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrder request with HTTP info returned
+         * @return ApiResponse&lt;CreateVaultMarketGradingOrderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateVaultMarketGradingOrderResponse> executeWithHttpInfo() throws ApiException {
+            return createVaultMarketGradingOrderWithHttpInfo(createVaultMarketGradingOrderRequest);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateVaultMarketGradingOrderResponse> _callback) throws ApiException {
+            return createVaultMarketGradingOrderAsync(createVaultMarketGradingOrderRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createVaultMarketGradingOrderCancel
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
+     * 
+     * @return APIcreateVaultMarketGradingOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -844,7 +1053,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVaultMarketGradingOrderCancelCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateVaultMarketGradingOrderRequest createVaultMarketGradingOrder() {
+        return new APIcreateVaultMarketGradingOrderRequest();
+    }
+    private okhttp3.Call createVaultMarketGradingOrderCancelCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -905,85 +1117,117 @@ public class GradingApi {
 
     }
 
-    /**
-     * Cancel a draft submission; its vault units go back on their shelf. A paid submission cannot be cancelled here.
-     * 
-     * @param id  (required)
-     * @return StatusResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StatusResponse createVaultMarketGradingOrderCancel(String id) throws ApiException {
-        ApiResponse<StatusResponse> localVarResp = createVaultMarketGradingOrderCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel a draft submission; its vault units go back on their shelf. A paid submission cannot be cancelled here.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;StatusResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StatusResponse> createVaultMarketGradingOrderCancelWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<StatusResponse> createVaultMarketGradingOrderCancelWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = createVaultMarketGradingOrderCancelValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<StatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel a draft submission; its vault units go back on their shelf. A paid submission cannot be cancelled here. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createVaultMarketGradingOrderCancelAsync(String id, final ApiCallback<StatusResponse> _callback) throws ApiException {
+    private okhttp3.Call createVaultMarketGradingOrderCancelAsync(String id, final ApiCallback<StatusResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createVaultMarketGradingOrderCancelValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<StatusResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateVaultMarketGradingOrderCancelRequest {
+        private final String id;
+
+        private APIcreateVaultMarketGradingOrderCancelRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createVaultMarketGradingOrderCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createVaultMarketGradingOrderCancelCall(id, _callback);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderCancel request
+         * @return StatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StatusResponse execute() throws ApiException {
+            ApiResponse<StatusResponse> localVarResp = createVaultMarketGradingOrderCancelWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderCancel request with HTTP info returned
+         * @return ApiResponse&lt;StatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StatusResponse> executeWithHttpInfo() throws ApiException {
+            return createVaultMarketGradingOrderCancelWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StatusResponse> _callback) throws ApiException {
+            return createVaultMarketGradingOrderCancelAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createVaultMarketGradingOrderPay
+     * Cancel a draft submission; its vault units go back on their shelf. A paid submission cannot be cancelled here.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateVaultMarketGradingOrderCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -996,7 +1240,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVaultMarketGradingOrderPayCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateVaultMarketGradingOrderCancelRequest createVaultMarketGradingOrderCancel(String id) {
+        return new APIcreateVaultMarketGradingOrderCancelRequest(id);
+    }
+    private okhttp3.Call createVaultMarketGradingOrderPayCall(String id, CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1011,7 +1258,7 @@ public class GradingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createVaultMarketGradingOrderPayRequest;
 
         // create path and map variables
         String localVarPath = "/v1/vault-markets/grading/orders/{id}/pay"
@@ -1032,7 +1279,7 @@ public class GradingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1044,7 +1291,7 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createVaultMarketGradingOrderPayValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createVaultMarketGradingOrderPayValidateBeforeCall(String id, CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1052,90 +1299,133 @@ public class GradingApi {
         }
         
 
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayCall(id, _callback);
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayCall(id, createVaultMarketGradingOrderPayRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
-     * 
-     * @param id  (required)
-     * @return CreateVaultMarketGradingOrderPayResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateVaultMarketGradingOrderPayResponse createVaultMarketGradingOrderPay(String id) throws ApiException {
-        ApiResponse<CreateVaultMarketGradingOrderPayResponse> localVarResp = createVaultMarketGradingOrderPayWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateVaultMarketGradingOrderPayResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateVaultMarketGradingOrderPayResponse> createVaultMarketGradingOrderPayWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayValidateBeforeCall(id, null);
+    private ApiResponse<CreateVaultMarketGradingOrderPayResponse> createVaultMarketGradingOrderPayWithHttpInfo(String id, CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest) throws ApiException {
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayValidateBeforeCall(id, createVaultMarketGradingOrderPayRequest, null);
         Type localVarReturnType = new TypeToken<CreateVaultMarketGradingOrderPayResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createVaultMarketGradingOrderPayAsync(String id, final ApiCallback<CreateVaultMarketGradingOrderPayResponse> _callback) throws ApiException {
+    private okhttp3.Call createVaultMarketGradingOrderPayAsync(String id, CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest, final ApiCallback<CreateVaultMarketGradingOrderPayResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayValidateBeforeCall(id, createVaultMarketGradingOrderPayRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateVaultMarketGradingOrderPayResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateVaultMarketGradingOrderPayRequest {
+        private final String id;
+        private CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest;
+
+        private APIcreateVaultMarketGradingOrderPayRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createVaultMarketGradingOrderPayRequest
+         * @param createVaultMarketGradingOrderPayRequest  (optional)
+         * @return APIcreateVaultMarketGradingOrderPayRequest
+         */
+        public APIcreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest(CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest) {
+            this.createVaultMarketGradingOrderPayRequest = createVaultMarketGradingOrderPayRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createVaultMarketGradingOrderPay
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createVaultMarketGradingOrderPayCall(id, createVaultMarketGradingOrderPayRequest, _callback);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderPay request
+         * @return CreateVaultMarketGradingOrderPayResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateVaultMarketGradingOrderPayResponse execute() throws ApiException {
+            ApiResponse<CreateVaultMarketGradingOrderPayResponse> localVarResp = createVaultMarketGradingOrderPayWithHttpInfo(id, createVaultMarketGradingOrderPayRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderPay request with HTTP info returned
+         * @return ApiResponse&lt;CreateVaultMarketGradingOrderPayResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateVaultMarketGradingOrderPayResponse> executeWithHttpInfo() throws ApiException {
+            return createVaultMarketGradingOrderPayWithHttpInfo(id, createVaultMarketGradingOrderPayRequest);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderPay request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateVaultMarketGradingOrderPayResponse> _callback) throws ApiException {
+            return createVaultMarketGradingOrderPayAsync(id, createVaultMarketGradingOrderPayRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createVaultMarketGradingOrderPayConfirm
+     * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateVaultMarketGradingOrderPayRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1148,7 +1438,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createVaultMarketGradingOrderPayConfirmCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPay(String id) {
+        return new APIcreateVaultMarketGradingOrderPayRequest(id);
+    }
+    private okhttp3.Call createVaultMarketGradingOrderPayConfirmCall(String id, CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1163,7 +1456,7 @@ public class GradingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createVaultMarketGradingOrderPayConfirmRequest;
 
         // create path and map variables
         String localVarPath = "/v1/vault-markets/grading/orders/{id}/pay/confirm"
@@ -1184,7 +1477,7 @@ public class GradingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1196,7 +1489,7 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createVaultMarketGradingOrderPayConfirmValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createVaultMarketGradingOrderPayConfirmValidateBeforeCall(String id, CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -1204,89 +1497,133 @@ public class GradingApi {
         }
         
 
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayConfirmCall(id, _callback);
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayConfirmCall(id, createVaultMarketGradingOrderPayConfirmRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
-     * 
-     * @param id  (required)
-     * @return StatusResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public StatusResponse createVaultMarketGradingOrderPayConfirm(String id) throws ApiException {
-        ApiResponse<StatusResponse> localVarResp = createVaultMarketGradingOrderPayConfirmWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;StatusResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<StatusResponse> createVaultMarketGradingOrderPayConfirmWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayConfirmValidateBeforeCall(id, null);
+    private ApiResponse<StatusResponse> createVaultMarketGradingOrderPayConfirmWithHttpInfo(String id, CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest) throws ApiException {
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayConfirmValidateBeforeCall(id, createVaultMarketGradingOrderPayConfirmRequest, null);
         Type localVarReturnType = new TypeToken<StatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createVaultMarketGradingOrderPayConfirmAsync(String id, final ApiCallback<StatusResponse> _callback) throws ApiException {
+    private okhttp3.Call createVaultMarketGradingOrderPayConfirmAsync(String id, CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest, final ApiCallback<StatusResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayConfirmValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createVaultMarketGradingOrderPayConfirmValidateBeforeCall(id, createVaultMarketGradingOrderPayConfirmRequest, _callback);
         Type localVarReturnType = new TypeToken<StatusResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateVaultMarketGradingOrderPayConfirmRequest {
+        private final String id;
+        private CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest;
+
+        private APIcreateVaultMarketGradingOrderPayConfirmRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createVaultMarketGradingOrderPayConfirmRequest
+         * @param createVaultMarketGradingOrderPayConfirmRequest  (optional)
+         * @return APIcreateVaultMarketGradingOrderPayConfirmRequest
+         */
+        public APIcreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest(CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest) {
+            this.createVaultMarketGradingOrderPayConfirmRequest = createVaultMarketGradingOrderPayConfirmRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createVaultMarketGradingOrderPayConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createVaultMarketGradingOrderPayConfirmCall(id, createVaultMarketGradingOrderPayConfirmRequest, _callback);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderPayConfirm request
+         * @return StatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public StatusResponse execute() throws ApiException {
+            ApiResponse<StatusResponse> localVarResp = createVaultMarketGradingOrderPayConfirmWithHttpInfo(id, createVaultMarketGradingOrderPayConfirmRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderPayConfirm request with HTTP info returned
+         * @return ApiResponse&lt;StatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<StatusResponse> executeWithHttpInfo() throws ApiException {
+            return createVaultMarketGradingOrderPayConfirmWithHttpInfo(id, createVaultMarketGradingOrderPayConfirmRequest);
+        }
+
+        /**
+         * Execute createVaultMarketGradingOrderPayConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<StatusResponse> _callback) throws ApiException {
+            return createVaultMarketGradingOrderPayConfirmAsync(id, createVaultMarketGradingOrderPayConfirmRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getGradingPriceBook
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
+     * 
+     * @param id  (required)
+     * @return APIcreateVaultMarketGradingOrderPayConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1299,7 +1636,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getGradingPriceBookCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirm(String id) {
+        return new APIcreateVaultMarketGradingOrderPayConfirmRequest(id);
+    }
+    private okhttp3.Call getGradingPriceBookCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1354,82 +1694,114 @@ public class GradingApi {
 
     }
 
-    /**
-     * The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
-     * 
-     * @return GetGradingPriceBookResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetGradingPriceBookResponse getGradingPriceBook() throws ApiException {
-        ApiResponse<GetGradingPriceBookResponse> localVarResp = getGradingPriceBookWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
-     * 
-     * @return ApiResponse&lt;GetGradingPriceBookResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetGradingPriceBookResponse> getGradingPriceBookWithHttpInfo() throws ApiException {
+    private ApiResponse<GetGradingPriceBookResponse> getGradingPriceBookWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getGradingPriceBookValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetGradingPriceBookResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getGradingPriceBookAsync(final ApiCallback<GetGradingPriceBookResponse> _callback) throws ApiException {
+    private okhttp3.Call getGradingPriceBookAsync(final ApiCallback<GetGradingPriceBookResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getGradingPriceBookValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetGradingPriceBookResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetGradingPriceBookRequest {
+
+        private APIgetGradingPriceBookRequest() {
+        }
+
+        /**
+         * Build call for getGradingPriceBook
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getGradingPriceBookCall(_callback);
+        }
+
+        /**
+         * Execute getGradingPriceBook request
+         * @return GetGradingPriceBookResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetGradingPriceBookResponse execute() throws ApiException {
+            ApiResponse<GetGradingPriceBookResponse> localVarResp = getGradingPriceBookWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getGradingPriceBook request with HTTP info returned
+         * @return ApiResponse&lt;GetGradingPriceBookResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetGradingPriceBookResponse> executeWithHttpInfo() throws ApiException {
+            return getGradingPriceBookWithHttpInfo();
+        }
+
+        /**
+         * Execute getGradingPriceBook request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetGradingPriceBookResponse> _callback) throws ApiException {
+            return getGradingPriceBookAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getGradingWorth
-     * @param inventoryItemId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
+     * 
+     * @return APIgetGradingPriceBookRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1442,7 +1814,188 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getGradingWorthCall(String inventoryItemId, final ApiCallback _callback) throws ApiException {
+    public APIgetGradingPriceBookRequest getGradingPriceBook() {
+        return new APIgetGradingPriceBookRequest();
+    }
+    private okhttp3.Call getGradingSettingCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/grading/settings";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getGradingSettingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getGradingSettingCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetGradingSettingResponse> getGradingSettingWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getGradingSettingValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetGradingSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getGradingSettingAsync(final ApiCallback<GetGradingSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getGradingSettingValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetGradingSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetGradingSettingRequest {
+
+        private APIgetGradingSettingRequest() {
+        }
+
+        /**
+         * Build call for getGradingSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getGradingSettingCall(_callback);
+        }
+
+        /**
+         * Execute getGradingSetting request
+         * @return GetGradingSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetGradingSettingResponse execute() throws ApiException {
+            ApiResponse<GetGradingSettingResponse> localVarResp = getGradingSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getGradingSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetGradingSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetGradingSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getGradingSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getGradingSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetGradingSettingResponse> _callback) throws ApiException {
+            return getGradingSettingAsync(_callback);
+        }
+    }
+
+    /**
+     * Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+     * 
+     * @return APIgetGradingSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetGradingSettingRequest getGradingSetting() {
+        return new APIgetGradingSettingRequest();
+    }
+    private okhttp3.Call getGradingWorthCall(String inventoryItemId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1503,85 +2056,117 @@ public class GradingApi {
 
     }
 
-    /**
-     * Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
-     * 
-     * @param inventoryItemId  (required)
-     * @return GetGradingWorthResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetGradingWorthResponse getGradingWorth(String inventoryItemId) throws ApiException {
-        ApiResponse<GetGradingWorthResponse> localVarResp = getGradingWorthWithHttpInfo(inventoryItemId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
-     * 
-     * @param inventoryItemId  (required)
-     * @return ApiResponse&lt;GetGradingWorthResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetGradingWorthResponse> getGradingWorthWithHttpInfo(String inventoryItemId) throws ApiException {
+    private ApiResponse<GetGradingWorthResponse> getGradingWorthWithHttpInfo(String inventoryItemId) throws ApiException {
         okhttp3.Call localVarCall = getGradingWorthValidateBeforeCall(inventoryItemId, null);
         Type localVarReturnType = new TypeToken<GetGradingWorthResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade. (asynchronously)
-     * 
-     * @param inventoryItemId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getGradingWorthAsync(String inventoryItemId, final ApiCallback<GetGradingWorthResponse> _callback) throws ApiException {
+    private okhttp3.Call getGradingWorthAsync(String inventoryItemId, final ApiCallback<GetGradingWorthResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getGradingWorthValidateBeforeCall(inventoryItemId, _callback);
         Type localVarReturnType = new TypeToken<GetGradingWorthResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetGradingWorthRequest {
+        private final String inventoryItemId;
+
+        private APIgetGradingWorthRequest(String inventoryItemId) {
+            this.inventoryItemId = inventoryItemId;
+        }
+
+        /**
+         * Build call for getGradingWorth
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getGradingWorthCall(inventoryItemId, _callback);
+        }
+
+        /**
+         * Execute getGradingWorth request
+         * @return GetGradingWorthResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetGradingWorthResponse execute() throws ApiException {
+            ApiResponse<GetGradingWorthResponse> localVarResp = getGradingWorthWithHttpInfo(inventoryItemId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getGradingWorth request with HTTP info returned
+         * @return ApiResponse&lt;GetGradingWorthResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetGradingWorthResponse> executeWithHttpInfo() throws ApiException {
+            return getGradingWorthWithHttpInfo(inventoryItemId);
+        }
+
+        /**
+         * Execute getGradingWorth request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetGradingWorthResponse> _callback) throws ApiException {
+            return getGradingWorthAsync(inventoryItemId, _callback);
+        }
+    }
+
     /**
-     * Build call for getVaultMarketGradingOrder
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
+     * 
+     * @param inventoryItemId  (required)
+     * @return APIgetGradingWorthRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1594,7 +2179,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getVaultMarketGradingOrderCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIgetGradingWorthRequest getGradingWorth(String inventoryItemId) {
+        return new APIgetGradingWorthRequest(inventoryItemId);
+    }
+    private okhttp3.Call getVaultMarketGradingOrderCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1655,84 +2243,117 @@ public class GradingApi {
 
     }
 
-    /**
-     * One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking.
-     * 
-     * @param id  (required)
-     * @return GetVaultMarketGradingOrderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetVaultMarketGradingOrderResponse getVaultMarketGradingOrder(String id) throws ApiException {
-        ApiResponse<GetVaultMarketGradingOrderResponse> localVarResp = getVaultMarketGradingOrderWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetVaultMarketGradingOrderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetVaultMarketGradingOrderResponse> getVaultMarketGradingOrderWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<GetVaultMarketGradingOrderResponse> getVaultMarketGradingOrderWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = getVaultMarketGradingOrderValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetVaultMarketGradingOrderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getVaultMarketGradingOrderAsync(String id, final ApiCallback<GetVaultMarketGradingOrderResponse> _callback) throws ApiException {
+    private okhttp3.Call getVaultMarketGradingOrderAsync(String id, final ApiCallback<GetVaultMarketGradingOrderResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getVaultMarketGradingOrderValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetVaultMarketGradingOrderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetVaultMarketGradingOrderRequest {
+        private final String id;
+
+        private APIgetVaultMarketGradingOrderRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getVaultMarketGradingOrder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getVaultMarketGradingOrderCall(id, _callback);
+        }
+
+        /**
+         * Execute getVaultMarketGradingOrder request
+         * @return GetVaultMarketGradingOrderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetVaultMarketGradingOrderResponse execute() throws ApiException {
+            ApiResponse<GetVaultMarketGradingOrderResponse> localVarResp = getVaultMarketGradingOrderWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getVaultMarketGradingOrder request with HTTP info returned
+         * @return ApiResponse&lt;GetVaultMarketGradingOrderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetVaultMarketGradingOrderResponse> executeWithHttpInfo() throws ApiException {
+            return getVaultMarketGradingOrderWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getVaultMarketGradingOrder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetVaultMarketGradingOrderResponse> _callback) throws ApiException {
+            return getVaultMarketGradingOrderAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listGradingRateCard
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking.
+     * 
+     * @param id  (required)
+     * @return APIgetVaultMarketGradingOrderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1745,7 +2366,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listGradingRateCardCall(final ApiCallback _callback) throws ApiException {
+    public APIgetVaultMarketGradingOrderRequest getVaultMarketGradingOrder(String id) {
+        return new APIgetVaultMarketGradingOrderRequest(id);
+    }
+    private okhttp3.Call listGradingRateCardCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1800,81 +2424,114 @@ public class GradingApi {
 
     }
 
-    /**
-     * Every grader and tier Crossly can send to, with the per-card price in cents (null &#x3D; paused at the grader).
-     * 
-     * @return ListGradingRateCardResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListGradingRateCardResponse listGradingRateCard() throws ApiException {
-        ApiResponse<ListGradingRateCardResponse> localVarResp = listGradingRateCardWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every grader and tier Crossly can send to, with the per-card price in cents (null &#x3D; paused at the grader).
-     * 
-     * @return ApiResponse&lt;ListGradingRateCardResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListGradingRateCardResponse> listGradingRateCardWithHttpInfo() throws ApiException {
+    private ApiResponse<ListGradingRateCardResponse> listGradingRateCardWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listGradingRateCardValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListGradingRateCardResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every grader and tier Crossly can send to, with the per-card price in cents (null &#x3D; paused at the grader). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listGradingRateCardAsync(final ApiCallback<ListGradingRateCardResponse> _callback) throws ApiException {
+    private okhttp3.Call listGradingRateCardAsync(final ApiCallback<ListGradingRateCardResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listGradingRateCardValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListGradingRateCardResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistGradingRateCardRequest {
+
+        private APIlistGradingRateCardRequest() {
+        }
+
+        /**
+         * Build call for listGradingRateCard
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listGradingRateCardCall(_callback);
+        }
+
+        /**
+         * Execute listGradingRateCard request
+         * @return ListGradingRateCardResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListGradingRateCardResponse execute() throws ApiException {
+            ApiResponse<ListGradingRateCardResponse> localVarResp = listGradingRateCardWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listGradingRateCard request with HTTP info returned
+         * @return ApiResponse&lt;ListGradingRateCardResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListGradingRateCardResponse> executeWithHttpInfo() throws ApiException {
+            return listGradingRateCardWithHttpInfo();
+        }
+
+        /**
+         * Execute listGradingRateCard request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListGradingRateCardResponse> _callback) throws ApiException {
+            return listGradingRateCardAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listGradingRuns
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every grader and tier Crossly can send to, with the per-card price in cents (null &#x3D; paused at the grader).
+     * 
+     * @return APIlistGradingRateCardRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1887,7 +2544,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listGradingRunsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistGradingRateCardRequest listGradingRateCard() {
+        return new APIlistGradingRateCardRequest();
+    }
+    private okhttp3.Call listGradingRunsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1942,82 +2602,114 @@ public class GradingApi {
 
     }
 
-    /**
-     * Grading Runs taking reservations now, soonest cutoff first. meta.open is false while runs are switched off.
-     * 
-     * @return ListGradingRunsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListGradingRunsResponse listGradingRuns() throws ApiException {
-        ApiResponse<ListGradingRunsResponse> localVarResp = listGradingRunsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Grading Runs taking reservations now, soonest cutoff first. meta.open is false while runs are switched off.
-     * 
-     * @return ApiResponse&lt;ListGradingRunsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListGradingRunsResponse> listGradingRunsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListGradingRunsResponse> listGradingRunsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listGradingRunsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListGradingRunsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Grading Runs taking reservations now, soonest cutoff first. meta.open is false while runs are switched off. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listGradingRunsAsync(final ApiCallback<ListGradingRunsResponse> _callback) throws ApiException {
+    private okhttp3.Call listGradingRunsAsync(final ApiCallback<ListGradingRunsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listGradingRunsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListGradingRunsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistGradingRunsRequest {
+
+        private APIlistGradingRunsRequest() {
+        }
+
+        /**
+         * Build call for listGradingRuns
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listGradingRunsCall(_callback);
+        }
+
+        /**
+         * Execute listGradingRuns request
+         * @return ListGradingRunsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListGradingRunsResponse execute() throws ApiException {
+            ApiResponse<ListGradingRunsResponse> localVarResp = listGradingRunsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listGradingRuns request with HTTP info returned
+         * @return ApiResponse&lt;ListGradingRunsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListGradingRunsResponse> executeWithHttpInfo() throws ApiException {
+            return listGradingRunsWithHttpInfo();
+        }
+
+        /**
+         * Execute listGradingRuns request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListGradingRunsResponse> _callback) throws ApiException {
+            return listGradingRunsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listGradingSubmissions
-     * @param active Only cards that have not finished. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Grading Runs taking reservations now, soonest cutoff first. meta.open is false while runs are switched off.
+     * 
+     * @return APIlistGradingRunsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2030,7 +2722,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listGradingSubmissionsCall(String active, final ApiCallback _callback) throws ApiException {
+    public APIlistGradingRunsRequest listGradingRuns() {
+        return new APIlistGradingRunsRequest();
+    }
+    private okhttp3.Call listGradingSubmissionsCall(String active, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2089,84 +2784,125 @@ public class GradingApi {
 
     }
 
-    /**
-     * Your cards out for grading (runs and Direct), newest first. active&#x3D;1 keeps only the ones still in flight.
-     * 
-     * @param active Only cards that have not finished. (optional)
-     * @return ListGradingSubmissionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListGradingSubmissionsResponse listGradingSubmissions(String active) throws ApiException {
-        ApiResponse<ListGradingSubmissionsResponse> localVarResp = listGradingSubmissionsWithHttpInfo(active);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your cards out for grading (runs and Direct), newest first. active&#x3D;1 keeps only the ones still in flight.
-     * 
-     * @param active Only cards that have not finished. (optional)
-     * @return ApiResponse&lt;ListGradingSubmissionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListGradingSubmissionsResponse> listGradingSubmissionsWithHttpInfo(String active) throws ApiException {
+    private ApiResponse<ListGradingSubmissionsResponse> listGradingSubmissionsWithHttpInfo(String active) throws ApiException {
         okhttp3.Call localVarCall = listGradingSubmissionsValidateBeforeCall(active, null);
         Type localVarReturnType = new TypeToken<ListGradingSubmissionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your cards out for grading (runs and Direct), newest first. active&#x3D;1 keeps only the ones still in flight. (asynchronously)
-     * 
-     * @param active Only cards that have not finished. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listGradingSubmissionsAsync(String active, final ApiCallback<ListGradingSubmissionsResponse> _callback) throws ApiException {
+    private okhttp3.Call listGradingSubmissionsAsync(String active, final ApiCallback<ListGradingSubmissionsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listGradingSubmissionsValidateBeforeCall(active, _callback);
         Type localVarReturnType = new TypeToken<ListGradingSubmissionsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistGradingSubmissionsRequest {
+        private String active;
+
+        private APIlistGradingSubmissionsRequest() {
+        }
+
+        /**
+         * Set active
+         * @param active Only cards that have not finished. (optional)
+         * @return APIlistGradingSubmissionsRequest
+         */
+        public APIlistGradingSubmissionsRequest active(String active) {
+            this.active = active;
+            return this;
+        }
+
+        /**
+         * Build call for listGradingSubmissions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listGradingSubmissionsCall(active, _callback);
+        }
+
+        /**
+         * Execute listGradingSubmissions request
+         * @return ListGradingSubmissionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListGradingSubmissionsResponse execute() throws ApiException {
+            ApiResponse<ListGradingSubmissionsResponse> localVarResp = listGradingSubmissionsWithHttpInfo(active);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listGradingSubmissions request with HTTP info returned
+         * @return ApiResponse&lt;ListGradingSubmissionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListGradingSubmissionsResponse> executeWithHttpInfo() throws ApiException {
+            return listGradingSubmissionsWithHttpInfo(active);
+        }
+
+        /**
+         * Execute listGradingSubmissions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListGradingSubmissionsResponse> _callback) throws ApiException {
+            return listGradingSubmissionsAsync(active, _callback);
+        }
+    }
+
     /**
-     * Build call for listVaultMarketGradingCandidates
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your cards out for grading (runs and Direct), newest first. active&#x3D;1 keeps only the ones still in flight.
+     * 
+     * @return APIlistGradingSubmissionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2179,7 +2915,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listVaultMarketGradingCandidatesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistGradingSubmissionsRequest listGradingSubmissions() {
+        return new APIlistGradingSubmissionsRequest();
+    }
+    private okhttp3.Call listVaultMarketGradingCandidatesCall(String q, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2205,6 +2944,10 @@ public class GradingApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2226,89 +2969,133 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listVaultMarketGradingCandidatesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listVaultMarketGradingCandidatesValidateBeforeCall(String q, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listVaultMarketGradingCandidatesCall(_callback);
+        okhttp3.Call localVarCall = listVaultMarketGradingCandidatesCall(q, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
-     * 
-     * @return ListVaultMarketGradingCandidatesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListVaultMarketGradingCandidatesResponse listVaultMarketGradingCandidates() throws ApiException {
-        ApiResponse<ListVaultMarketGradingCandidatesResponse> localVarResp = listVaultMarketGradingCandidatesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
-     * 
-     * @return ApiResponse&lt;ListVaultMarketGradingCandidatesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListVaultMarketGradingCandidatesResponse> listVaultMarketGradingCandidatesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listVaultMarketGradingCandidatesValidateBeforeCall(null);
+    private ApiResponse<ListVaultMarketGradingCandidatesResponse> listVaultMarketGradingCandidatesWithHttpInfo(String q) throws ApiException {
+        okhttp3.Call localVarCall = listVaultMarketGradingCandidatesValidateBeforeCall(q, null);
         Type localVarReturnType = new TypeToken<ListVaultMarketGradingCandidatesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listVaultMarketGradingCandidatesAsync(final ApiCallback<ListVaultMarketGradingCandidatesResponse> _callback) throws ApiException {
+    private okhttp3.Call listVaultMarketGradingCandidatesAsync(String q, final ApiCallback<ListVaultMarketGradingCandidatesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listVaultMarketGradingCandidatesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listVaultMarketGradingCandidatesValidateBeforeCall(q, _callback);
         Type localVarReturnType = new TypeToken<ListVaultMarketGradingCandidatesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistVaultMarketGradingCandidatesRequest {
+        private String q;
+
+        private APIlistVaultMarketGradingCandidatesRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistVaultMarketGradingCandidatesRequest
+         */
+        public APIlistVaultMarketGradingCandidatesRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Build call for listVaultMarketGradingCandidates
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listVaultMarketGradingCandidatesCall(q, _callback);
+        }
+
+        /**
+         * Execute listVaultMarketGradingCandidates request
+         * @return ListVaultMarketGradingCandidatesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListVaultMarketGradingCandidatesResponse execute() throws ApiException {
+            ApiResponse<ListVaultMarketGradingCandidatesResponse> localVarResp = listVaultMarketGradingCandidatesWithHttpInfo(q);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listVaultMarketGradingCandidates request with HTTP info returned
+         * @return ApiResponse&lt;ListVaultMarketGradingCandidatesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListVaultMarketGradingCandidatesResponse> executeWithHttpInfo() throws ApiException {
+            return listVaultMarketGradingCandidatesWithHttpInfo(q);
+        }
+
+        /**
+         * Execute listVaultMarketGradingCandidates request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListVaultMarketGradingCandidatesResponse> _callback) throws ApiException {
+            return listVaultMarketGradingCandidatesAsync(q, _callback);
+        }
+    }
+
     /**
-     * Build call for listVaultMarketGradingOrders
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
+     * 
+     * @return APIlistVaultMarketGradingCandidatesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2321,7 +3108,10 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listVaultMarketGradingOrdersCall(final ApiCallback _callback) throws ApiException {
+    public APIlistVaultMarketGradingCandidatesRequest listVaultMarketGradingCandidates() {
+        return new APIlistVaultMarketGradingCandidatesRequest();
+    }
+    private okhttp3.Call listVaultMarketGradingOrdersCall(String status, String active, String grader, String tier, String q, String from, String to, BigDecimal limit, BigDecimal offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2347,6 +3137,42 @@ public class GradingApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
+        if (active != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("active", active));
+        }
+
+        if (grader != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("grader", grader));
+        }
+
+        if (tier != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tier", tier));
+        }
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (offset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2368,65 +3194,221 @@ public class GradingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listVaultMarketGradingOrdersValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listVaultMarketGradingOrdersValidateBeforeCall(String status, String active, String grader, String tier, String q, String from, String to, BigDecimal limit, BigDecimal offset, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listVaultMarketGradingOrdersCall(_callback);
+        okhttp3.Call localVarCall = listVaultMarketGradingOrdersCall(status, active, grader, tier, q, from, to, limit, offset, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
-     * 
-     * @return ListVaultMarketGradingOrdersResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListVaultMarketGradingOrdersResponse listVaultMarketGradingOrders() throws ApiException {
-        ApiResponse<ListVaultMarketGradingOrdersResponse> localVarResp = listVaultMarketGradingOrdersWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
-     * 
-     * @return ApiResponse&lt;ListVaultMarketGradingOrdersResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListVaultMarketGradingOrdersResponse> listVaultMarketGradingOrdersWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listVaultMarketGradingOrdersValidateBeforeCall(null);
+    private ApiResponse<ListVaultMarketGradingOrdersResponse> listVaultMarketGradingOrdersWithHttpInfo(String status, String active, String grader, String tier, String q, String from, String to, BigDecimal limit, BigDecimal offset) throws ApiException {
+        okhttp3.Call localVarCall = listVaultMarketGradingOrdersValidateBeforeCall(status, active, grader, tier, q, from, to, limit, offset, null);
         Type localVarReturnType = new TypeToken<ListVaultMarketGradingOrdersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listVaultMarketGradingOrdersAsync(String status, String active, String grader, String tier, String q, String from, String to, BigDecimal limit, BigDecimal offset, final ApiCallback<ListVaultMarketGradingOrdersResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listVaultMarketGradingOrdersValidateBeforeCall(status, active, grader, tier, q, from, to, limit, offset, _callback);
+        Type localVarReturnType = new TypeToken<ListVaultMarketGradingOrdersResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistVaultMarketGradingOrdersRequest {
+        private String status;
+        private String active;
+        private String grader;
+        private String tier;
+        private String q;
+        private String from;
+        private String to;
+        private BigDecimal limit;
+        private BigDecimal offset;
+
+        private APIlistVaultMarketGradingOrdersRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set active
+         * @param active  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest active(String active) {
+            this.active = active;
+            return this;
+        }
+
+        /**
+         * Set grader
+         * @param grader  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest grader(String grader) {
+            this.grader = grader;
+            return this;
+        }
+
+        /**
+         * Set tier
+         * @param tier  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest tier(String tier) {
+            this.tier = tier;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set from
+         * @param from  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest from(String from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * Set to
+         * @param to  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest to(String to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set offset
+         * @param offset  (optional)
+         * @return APIlistVaultMarketGradingOrdersRequest
+         */
+        public APIlistVaultMarketGradingOrdersRequest offset(BigDecimal offset) {
+            this.offset = offset;
+            return this;
+        }
+
+        /**
+         * Build call for listVaultMarketGradingOrders
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listVaultMarketGradingOrdersCall(status, active, grader, tier, q, from, to, limit, offset, _callback);
+        }
+
+        /**
+         * Execute listVaultMarketGradingOrders request
+         * @return ListVaultMarketGradingOrdersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListVaultMarketGradingOrdersResponse execute() throws ApiException {
+            ApiResponse<ListVaultMarketGradingOrdersResponse> localVarResp = listVaultMarketGradingOrdersWithHttpInfo(status, active, grader, tier, q, from, to, limit, offset);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listVaultMarketGradingOrders request with HTTP info returned
+         * @return ApiResponse&lt;ListVaultMarketGradingOrdersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListVaultMarketGradingOrdersResponse> executeWithHttpInfo() throws ApiException {
+            return listVaultMarketGradingOrdersWithHttpInfo(status, active, grader, tier, q, from, to, limit, offset);
+        }
+
+        /**
+         * Execute listVaultMarketGradingOrders request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListVaultMarketGradingOrdersResponse> _callback) throws ApiException {
+            return listVaultMarketGradingOrdersAsync(status, active, grader, tier, q, from, to, limit, offset, _callback);
+        }
+    }
+
     /**
-     * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers. (asynchronously)
+     * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistVaultMarketGradingOrdersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2439,11 +3421,196 @@ public class GradingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listVaultMarketGradingOrdersAsync(final ApiCallback<ListVaultMarketGradingOrdersResponse> _callback) throws ApiException {
+    public APIlistVaultMarketGradingOrdersRequest listVaultMarketGradingOrders() {
+        return new APIlistVaultMarketGradingOrdersRequest();
+    }
+    private okhttp3.Call updateGradingSettingCall(UpdateGradingSettingRequest updateGradingSettingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
 
-        okhttp3.Call localVarCall = listVaultMarketGradingOrdersValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListVaultMarketGradingOrdersResponse>(){}.getType();
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateGradingSettingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/grading/settings";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateGradingSettingValidateBeforeCall(UpdateGradingSettingRequest updateGradingSettingRequest, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = updateGradingSettingCall(updateGradingSettingRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetGradingSettingResponse> updateGradingSettingWithHttpInfo(UpdateGradingSettingRequest updateGradingSettingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateGradingSettingValidateBeforeCall(updateGradingSettingRequest, null);
+        Type localVarReturnType = new TypeToken<GetGradingSettingResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateGradingSettingAsync(UpdateGradingSettingRequest updateGradingSettingRequest, final ApiCallback<GetGradingSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateGradingSettingValidateBeforeCall(updateGradingSettingRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetGradingSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
+    }
+
+    public class APIupdateGradingSettingRequest {
+        private UpdateGradingSettingRequest updateGradingSettingRequest;
+
+        private APIupdateGradingSettingRequest() {
+        }
+
+        /**
+         * Set updateGradingSettingRequest
+         * @param updateGradingSettingRequest  (optional)
+         * @return APIupdateGradingSettingRequest
+         */
+        public APIupdateGradingSettingRequest updateGradingSettingRequest(UpdateGradingSettingRequest updateGradingSettingRequest) {
+            this.updateGradingSettingRequest = updateGradingSettingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateGradingSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateGradingSettingCall(updateGradingSettingRequest, _callback);
+        }
+
+        /**
+         * Execute updateGradingSetting request
+         * @return GetGradingSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetGradingSettingResponse execute() throws ApiException {
+            ApiResponse<GetGradingSettingResponse> localVarResp = updateGradingSettingWithHttpInfo(updateGradingSettingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateGradingSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetGradingSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetGradingSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateGradingSettingWithHttpInfo(updateGradingSettingRequest);
+        }
+
+        /**
+         * Execute updateGradingSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetGradingSettingResponse> _callback) throws ApiException {
+            return updateGradingSettingAsync(updateGradingSettingRequest, _callback);
+        }
+    }
+
+    /**
+     * Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
+     * 
+     * @return APIupdateGradingSettingRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateGradingSettingRequest updateGradingSetting() {
+        return new APIupdateGradingSettingRequest();
     }
 }

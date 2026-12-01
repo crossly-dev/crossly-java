@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**createMagicAutoItem**](MagicApi.md#createMagicAutoItem) | **POST** /v1/magic/auto/items | Scan one item and match it automatically (drafts only, never publishes).
 [**createMagicAutoRun**](MagicApi.md#createMagicAutoRun) | **POST** /v1/magic/auto/runs/{runId} | Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 [**createMagicAutoRunSwipe**](MagicApi.md#createMagicAutoRunSwipe) | **POST** /v1/magic/auto/runs/{runId}/swipes | Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-[**createMagicScan**](MagicApi.md#createMagicScan) | **POST** /v1/magic/scan | Run a Magic List image scan.
+[**createMagicScan**](MagicApi.md#createMagicScan) | **POST** /v1/magic/scan | Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
 [**createMagicScanSynthesize**](MagicApi.md#createMagicScanSynthesize) | **POST** /v1/magic/scan/{runId}/synthesize | Synthesize a draft from confirmed matches.
 [**getMagicAutoSetting**](MagicApi.md#getMagicAutoSetting) | **GET** /v1/magic/auto/settings | The seller’s Magic List automated-matching mode.
 [**getMagicDraft**](MagicApi.md#getMagicDraft) | **GET** /v1/magic/drafts/{draftId} | Get a synthesized Magic List draft.
@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 <a name="createMagicAutoDecisionUndo"></a>
 # **createMagicAutoDecisionUndo**
-> CreateMagicAutoDecisionUndoResponse createMagicAutoDecisionUndo(decisionId)
+> CreateMagicAutoDecisionUndoResponse createMagicAutoDecisionUndo(decisionId).execute();
 
 Undo an automated Magic List decision, deleting its unpublished draft.
 
@@ -45,7 +45,8 @@ public class Example {
     MagicApi apiInstance = new MagicApi(defaultClient);
     UUID decisionId = UUID.randomUUID(); // UUID | 
     try {
-      CreateMagicAutoDecisionUndoResponse result = apiInstance.createMagicAutoDecisionUndo(decisionId);
+      CreateMagicAutoDecisionUndoResponse result = apiInstance.createMagicAutoDecisionUndo(decisionId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#createMagicAutoDecisionUndo");
@@ -90,7 +91,7 @@ Name | Type | Description  | Notes
 
 <a name="createMagicAutoItem"></a>
 # **createMagicAutoItem**
-> CreateMagicAutoItemResponse createMagicAutoItem()
+> CreateMagicAutoItemResponse createMagicAutoItem(createMagicAutoItemRequest).execute();
 
 Scan one item and match it automatically (drafts only, never publishes).
 
@@ -114,8 +115,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     MagicApi apiInstance = new MagicApi(defaultClient);
+    CreateMagicAutoItemRequest createMagicAutoItemRequest = new CreateMagicAutoItemRequest(); // CreateMagicAutoItemRequest | 
     try {
-      CreateMagicAutoItemResponse result = apiInstance.createMagicAutoItem();
+      CreateMagicAutoItemResponse result = apiInstance.createMagicAutoItem(createMagicAutoItemRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#createMagicAutoItem");
@@ -129,7 +132,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicAutoItemRequest** | **CreateMagicAutoItemRequest**|  |
 
 ### Return type
 
@@ -141,7 +147,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -157,7 +163,7 @@ This endpoint does not need any parameter.
 
 <a name="createMagicAutoRun"></a>
 # **createMagicAutoRun**
-> CreateMagicAutoRunResponse createMagicAutoRun(runId)
+> CreateMagicAutoRunResponse createMagicAutoRun(runId).createMagicAutoRunRequest(createMagicAutoRunRequest).execute();
 
 Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 
@@ -182,8 +188,11 @@ public class Example {
 
     MagicApi apiInstance = new MagicApi(defaultClient);
     UUID runId = UUID.randomUUID(); // UUID | 
+    CreateMagicAutoRunRequest createMagicAutoRunRequest = new CreateMagicAutoRunRequest(); // CreateMagicAutoRunRequest | 
     try {
-      CreateMagicAutoRunResponse result = apiInstance.createMagicAutoRun(runId);
+      CreateMagicAutoRunResponse result = apiInstance.createMagicAutoRun(runId)
+            .createMagicAutoRunRequest(createMagicAutoRunRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#createMagicAutoRun");
@@ -201,6 +210,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **UUID**|  |
+ **createMagicAutoRunRequest** | **CreateMagicAutoRunRequest**|  | [optional]
 
 ### Return type
 
@@ -212,7 +222,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -228,7 +238,7 @@ Name | Type | Description  | Notes
 
 <a name="createMagicAutoRunSwipe"></a>
 # **createMagicAutoRunSwipe**
-> CreateMagicAutoRunSwipeResponse createMagicAutoRunSwipe(runId)
+> CreateMagicAutoRunSwipeResponse createMagicAutoRunSwipe(runId).createMagicAutoRunSwipeRequest(createMagicAutoRunSwipeRequest).execute();
 
 Record a seller swipe session (kept and rejected match keys) for a Magic List run.
 
@@ -253,8 +263,11 @@ public class Example {
 
     MagicApi apiInstance = new MagicApi(defaultClient);
     UUID runId = UUID.randomUUID(); // UUID | 
+    CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest = new CreateMagicAutoRunSwipeRequest(); // CreateMagicAutoRunSwipeRequest | 
     try {
-      CreateMagicAutoRunSwipeResponse result = apiInstance.createMagicAutoRunSwipe(runId);
+      CreateMagicAutoRunSwipeResponse result = apiInstance.createMagicAutoRunSwipe(runId)
+            .createMagicAutoRunSwipeRequest(createMagicAutoRunSwipeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#createMagicAutoRunSwipe");
@@ -272,6 +285,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **UUID**|  |
+ **createMagicAutoRunSwipeRequest** | **CreateMagicAutoRunSwipeRequest**|  | [optional]
 
 ### Return type
 
@@ -283,7 +297,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -299,9 +313,9 @@ Name | Type | Description  | Notes
 
 <a name="createMagicScan"></a>
 # **createMagicScan**
-> CreateMagicScanResponse createMagicScan()
+> CreateMagicScanResponse createMagicScan(createMagicScanRequest).execute();
 
-Run a Magic List image scan.
+Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
 
 ### Example
 ```java
@@ -323,8 +337,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     MagicApi apiInstance = new MagicApi(defaultClient);
+    CreateMagicScanRequest createMagicScanRequest = new CreateMagicScanRequest(); // CreateMagicScanRequest | 
     try {
-      CreateMagicScanResponse result = apiInstance.createMagicScan();
+      CreateMagicScanResponse result = apiInstance.createMagicScan(createMagicScanRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#createMagicScan");
@@ -338,7 +354,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicScanRequest** | **CreateMagicScanRequest**|  |
 
 ### Return type
 
@@ -350,7 +369,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -366,7 +385,7 @@ This endpoint does not need any parameter.
 
 <a name="createMagicScanSynthesize"></a>
 # **createMagicScanSynthesize**
-> CreateMagicScanSynthesizeResponse createMagicScanSynthesize(runId)
+> CreateMagicScanSynthesizeResponse createMagicScanSynthesize(runId, createMagicScanSynthesizeRequest).execute();
 
 Synthesize a draft from confirmed matches.
 
@@ -391,8 +410,10 @@ public class Example {
 
     MagicApi apiInstance = new MagicApi(defaultClient);
     UUID runId = UUID.randomUUID(); // UUID | 
+    CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest = new CreateMagicScanSynthesizeRequest(); // CreateMagicScanSynthesizeRequest | 
     try {
-      CreateMagicScanSynthesizeResponse result = apiInstance.createMagicScanSynthesize(runId);
+      CreateMagicScanSynthesizeResponse result = apiInstance.createMagicScanSynthesize(runId, createMagicScanSynthesizeRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#createMagicScanSynthesize");
@@ -410,6 +431,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **UUID**|  |
+ **createMagicScanSynthesizeRequest** | **CreateMagicScanSynthesizeRequest**|  |
 
 ### Return type
 
@@ -421,7 +443,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -437,7 +459,7 @@ Name | Type | Description  | Notes
 
 <a name="getMagicAutoSetting"></a>
 # **getMagicAutoSetting**
-> GetMagicAutoSettingResponse getMagicAutoSetting()
+> GetMagicAutoSettingResponse getMagicAutoSetting().execute();
 
 The seller’s Magic List automated-matching mode.
 
@@ -464,7 +486,8 @@ public class Example {
 
     MagicApi apiInstance = new MagicApi(defaultClient);
     try {
-      GetMagicAutoSettingResponse result = apiInstance.getMagicAutoSetting();
+      GetMagicAutoSettingResponse result = apiInstance.getMagicAutoSetting()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#getMagicAutoSetting");
@@ -506,7 +529,7 @@ This endpoint does not need any parameter.
 
 <a name="getMagicDraft"></a>
 # **getMagicDraft**
-> GetMagicDraftResponse getMagicDraft(draftId)
+> GetMagicDraftResponse getMagicDraft(draftId).execute();
 
 Get a synthesized Magic List draft.
 
@@ -532,7 +555,8 @@ public class Example {
     MagicApi apiInstance = new MagicApi(defaultClient);
     UUID draftId = UUID.randomUUID(); // UUID | 
     try {
-      GetMagicDraftResponse result = apiInstance.getMagicDraft(draftId);
+      GetMagicDraftResponse result = apiInstance.getMagicDraft(draftId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#getMagicDraft");
@@ -577,7 +601,7 @@ Name | Type | Description  | Notes
 
 <a name="listMagicAutoRunDecisions"></a>
 # **listMagicAutoRunDecisions**
-> ListMagicAutoRunDecisionsResponse listMagicAutoRunDecisions(runId)
+> ListMagicAutoRunDecisionsResponse listMagicAutoRunDecisions(runId).execute();
 
 Every match decision round (automated and seller) for a Magic List run.
 
@@ -603,7 +627,8 @@ public class Example {
     MagicApi apiInstance = new MagicApi(defaultClient);
     UUID runId = UUID.randomUUID(); // UUID | 
     try {
-      ListMagicAutoRunDecisionsResponse result = apiInstance.listMagicAutoRunDecisions(runId);
+      ListMagicAutoRunDecisionsResponse result = apiInstance.listMagicAutoRunDecisions(runId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#listMagicAutoRunDecisions");
@@ -648,7 +673,7 @@ Name | Type | Description  | Notes
 
 <a name="listMagicRecent"></a>
 # **listMagicRecent**
-> ListMagicRecentResponse listMagicRecent()
+> ListMagicRecentResponse listMagicRecent().execute();
 
 Recent Magic List scans for this seller.
 
@@ -673,7 +698,8 @@ public class Example {
 
     MagicApi apiInstance = new MagicApi(defaultClient);
     try {
-      ListMagicRecentResponse result = apiInstance.listMagicRecent();
+      ListMagicRecentResponse result = apiInstance.listMagicRecent()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#listMagicRecent");
@@ -715,7 +741,7 @@ This endpoint does not need any parameter.
 
 <a name="updateMagicAutoSetting"></a>
 # **updateMagicAutoSetting**
-> GetMagicAutoSettingResponse updateMagicAutoSetting(updateMagicAutoSettingRequest)
+> GetMagicAutoSettingResponse updateMagicAutoSetting(getMagicAutoSettingResponse).execute();
 
 Set the Magic List automated-matching mode (off | auto | review_all).
 
@@ -739,9 +765,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     MagicApi apiInstance = new MagicApi(defaultClient);
-    UpdateMagicAutoSettingRequest updateMagicAutoSettingRequest = new UpdateMagicAutoSettingRequest(); // UpdateMagicAutoSettingRequest | 
+    GetMagicAutoSettingResponse getMagicAutoSettingResponse = new GetMagicAutoSettingResponse(); // GetMagicAutoSettingResponse | 
     try {
-      GetMagicAutoSettingResponse result = apiInstance.updateMagicAutoSetting(updateMagicAutoSettingRequest);
+      GetMagicAutoSettingResponse result = apiInstance.updateMagicAutoSetting(getMagicAutoSettingResponse)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MagicApi#updateMagicAutoSetting");
@@ -758,7 +785,7 @@ public class Example {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateMagicAutoSettingRequest** | **UpdateMagicAutoSettingRequest**|  |
+ **getMagicAutoSettingResponse** | **GetMagicAutoSettingResponse**|  |
 
 ### Return type
 

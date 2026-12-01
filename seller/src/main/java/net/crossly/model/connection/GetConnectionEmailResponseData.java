@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,204 +23,68 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
-import java.math.BigDecimal;
-import org.openapitools.jackson.nullable.JsonNullable;
-import org.threeten.bp.OffsetDateTime;
+import net.crossly.model.connection.GetConnectionEmailResponseDataStats;
+import net.crossly.model.connection.ListConnectionEmailItem;
 
 /**
  * GetConnectionEmailResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetConnectionEmailResponseData {
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  private String id;
+  public static final String SERIALIZED_NAME_MAILBOX = "mailbox";
+  @SerializedName(SERIALIZED_NAME_MAILBOX)
+  private ListConnectionEmailItem mailbox;
 
-  public static final String SERIALIZED_NAME_TYPE = "type";
-  @SerializedName(SERIALIZED_NAME_TYPE)
-  private String type;
-
-  public static final String SERIALIZED_NAME_IS_CONNECTED = "isConnected";
-  @SerializedName(SERIALIZED_NAME_IS_CONNECTED)
-  private Boolean isConnected;
-
-  public static final String SERIALIZED_NAME_EMAIL = "email";
-  @SerializedName(SERIALIZED_NAME_EMAIL)
-  private String email;
-
-  public static final String SERIALIZED_NAME_HOST = "host";
-  @SerializedName(SERIALIZED_NAME_HOST)
-  private String host;
-
-  public static final String SERIALIZED_NAME_PORT = "port";
-  @SerializedName(SERIALIZED_NAME_PORT)
-  private BigDecimal port;
-
-  public static final String SERIALIZED_NAME_LAST_SYNCED_AT = "lastSyncedAt";
-  @SerializedName(SERIALIZED_NAME_LAST_SYNCED_AT)
-  private OffsetDateTime lastSyncedAt;
+  public static final String SERIALIZED_NAME_STATS = "stats";
+  @SerializedName(SERIALIZED_NAME_STATS)
+  private GetConnectionEmailResponseDataStats stats;
 
   public GetConnectionEmailResponseData() { 
   }
 
-  public GetConnectionEmailResponseData id(String id) {
+  public GetConnectionEmailResponseData mailbox(ListConnectionEmailItem mailbox) {
     
-    this.id = id;
+    this.mailbox = mailbox;
     return this;
   }
 
    /**
-   * Get id
-   * @return id
+   * Get mailbox
+   * @return mailbox
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getId() {
-    return id;
+  public ListConnectionEmailItem getMailbox() {
+    return mailbox;
   }
 
 
-  public void setId(String id) {
-    this.id = id;
+  public void setMailbox(ListConnectionEmailItem mailbox) {
+    this.mailbox = mailbox;
   }
 
 
-  public GetConnectionEmailResponseData type(String type) {
+  public GetConnectionEmailResponseData stats(GetConnectionEmailResponseDataStats stats) {
     
-    this.type = type;
+    this.stats = stats;
     return this;
   }
 
    /**
-   * Get type
-   * @return type
+   * Get stats
+   * @return stats
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getType() {
-    return type;
+  public GetConnectionEmailResponseDataStats getStats() {
+    return stats;
   }
 
 
-  public void setType(String type) {
-    this.type = type;
-  }
-
-
-  public GetConnectionEmailResponseData isConnected(Boolean isConnected) {
-    
-    this.isConnected = isConnected;
-    return this;
-  }
-
-   /**
-   * Get isConnected
-   * @return isConnected
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getIsConnected() {
-    return isConnected;
-  }
-
-
-  public void setIsConnected(Boolean isConnected) {
-    this.isConnected = isConnected;
-  }
-
-
-  public GetConnectionEmailResponseData email(String email) {
-    
-    this.email = email;
-    return this;
-  }
-
-   /**
-   * Get email
-   * @return email
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getEmail() {
-    return email;
-  }
-
-
-  public void setEmail(String email) {
-    this.email = email;
-  }
-
-
-  public GetConnectionEmailResponseData host(String host) {
-    
-    this.host = host;
-    return this;
-  }
-
-   /**
-   * Get host
-   * @return host
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getHost() {
-    return host;
-  }
-
-
-  public void setHost(String host) {
-    this.host = host;
-  }
-
-
-  public GetConnectionEmailResponseData port(BigDecimal port) {
-    
-    this.port = port;
-    return this;
-  }
-
-   /**
-   * Get port
-   * @return port
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public BigDecimal getPort() {
-    return port;
-  }
-
-
-  public void setPort(BigDecimal port) {
-    this.port = port;
-  }
-
-
-  public GetConnectionEmailResponseData lastSyncedAt(OffsetDateTime lastSyncedAt) {
-    
-    this.lastSyncedAt = lastSyncedAt;
-    return this;
-  }
-
-   /**
-   * Get lastSyncedAt
-   * @return lastSyncedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getLastSyncedAt() {
-    return lastSyncedAt;
-  }
-
-
-  public void setLastSyncedAt(OffsetDateTime lastSyncedAt) {
-    this.lastSyncedAt = lastSyncedAt;
+  public void setStats(GetConnectionEmailResponseDataStats stats) {
+    this.stats = stats;
   }
 
 
@@ -233,42 +97,21 @@ public class GetConnectionEmailResponseData {
       return false;
     }
     GetConnectionEmailResponseData getConnectionEmailResponseData = (GetConnectionEmailResponseData) o;
-    return Objects.equals(this.id, getConnectionEmailResponseData.id) &&
-        Objects.equals(this.type, getConnectionEmailResponseData.type) &&
-        Objects.equals(this.isConnected, getConnectionEmailResponseData.isConnected) &&
-        Objects.equals(this.email, getConnectionEmailResponseData.email) &&
-        Objects.equals(this.host, getConnectionEmailResponseData.host) &&
-        Objects.equals(this.port, getConnectionEmailResponseData.port) &&
-        Objects.equals(this.lastSyncedAt, getConnectionEmailResponseData.lastSyncedAt);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    return Objects.equals(this.mailbox, getConnectionEmailResponseData.mailbox) &&
+        Objects.equals(this.stats, getConnectionEmailResponseData.stats);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, isConnected, email, host, port, lastSyncedAt);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(mailbox, stats);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetConnectionEmailResponseData {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
-    sb.append("    isConnected: ").append(toIndentedString(isConnected)).append("\n");
-    sb.append("    email: ").append(toIndentedString(email)).append("\n");
-    sb.append("    host: ").append(toIndentedString(host)).append("\n");
-    sb.append("    port: ").append(toIndentedString(port)).append("\n");
-    sb.append("    lastSyncedAt: ").append(toIndentedString(lastSyncedAt)).append("\n");
+    sb.append("    mailbox: ").append(toIndentedString(mailbox)).append("\n");
+    sb.append("    stats: ").append(toIndentedString(stats)).append("\n");
     sb.append("}");
     return sb.toString();
   }

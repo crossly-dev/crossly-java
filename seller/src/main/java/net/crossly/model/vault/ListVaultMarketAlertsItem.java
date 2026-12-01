@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * ListVaultMarketAlertsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListVaultMarketAlertsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -44,6 +44,10 @@ public class ListVaultMarketAlertsItem {
   @SerializedName(SERIALIZED_NAME_USER_ID)
   private String userId;
 
+  public static final String SERIALIZED_NAME_FIRED_AT = "firedAt";
+  @SerializedName(SERIALIZED_NAME_FIRED_AT)
+  private OffsetDateTime firedAt;
+
   public static final String SERIALIZED_NAME_THRESHOLD_CENTS = "thresholdCents";
   @SerializedName(SERIALIZED_NAME_THRESHOLD_CENTS)
   private BigDecimal thresholdCents;
@@ -55,10 +59,6 @@ public class ListVaultMarketAlertsItem {
   public static final String SERIALIZED_NAME_DIRECTION = "direction";
   @SerializedName(SERIALIZED_NAME_DIRECTION)
   private String direction;
-
-  public static final String SERIALIZED_NAME_FIRED_AT = "firedAt";
-  @SerializedName(SERIALIZED_NAME_FIRED_AT)
-  private OffsetDateTime firedAt;
 
   public ListVaultMarketAlertsItem() { 
   }
@@ -132,6 +132,29 @@ public class ListVaultMarketAlertsItem {
   }
 
 
+  public ListVaultMarketAlertsItem firedAt(OffsetDateTime firedAt) {
+    
+    this.firedAt = firedAt;
+    return this;
+  }
+
+   /**
+   * Get firedAt
+   * @return firedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getFiredAt() {
+    return firedAt;
+  }
+
+
+  public void setFiredAt(OffsetDateTime firedAt) {
+    this.firedAt = firedAt;
+  }
+
+
   public ListVaultMarketAlertsItem thresholdCents(BigDecimal thresholdCents) {
     
     this.thresholdCents = thresholdCents;
@@ -201,29 +224,6 @@ public class ListVaultMarketAlertsItem {
   }
 
 
-  public ListVaultMarketAlertsItem firedAt(OffsetDateTime firedAt) {
-    
-    this.firedAt = firedAt;
-    return this;
-  }
-
-   /**
-   * Get firedAt
-   * @return firedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getFiredAt() {
-    return firedAt;
-  }
-
-
-  public void setFiredAt(OffsetDateTime firedAt) {
-    this.firedAt = firedAt;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -236,10 +236,10 @@ public class ListVaultMarketAlertsItem {
     return Objects.equals(this.id, listVaultMarketAlertsItem.id) &&
         Objects.equals(this.createdAt, listVaultMarketAlertsItem.createdAt) &&
         Objects.equals(this.userId, listVaultMarketAlertsItem.userId) &&
+        Objects.equals(this.firedAt, listVaultMarketAlertsItem.firedAt) &&
         Objects.equals(this.thresholdCents, listVaultMarketAlertsItem.thresholdCents) &&
         Objects.equals(this.bookKey, listVaultMarketAlertsItem.bookKey) &&
-        Objects.equals(this.direction, listVaultMarketAlertsItem.direction) &&
-        Objects.equals(this.firedAt, listVaultMarketAlertsItem.firedAt);
+        Objects.equals(this.direction, listVaultMarketAlertsItem.direction);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -248,7 +248,7 @@ public class ListVaultMarketAlertsItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, userId, thresholdCents, bookKey, direction, firedAt);
+    return Objects.hash(id, createdAt, userId, firedAt, thresholdCents, bookKey, direction);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -265,10 +265,10 @@ public class ListVaultMarketAlertsItem {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
+    sb.append("    firedAt: ").append(toIndentedString(firedAt)).append("\n");
     sb.append("    thresholdCents: ").append(toIndentedString(thresholdCents)).append("\n");
     sb.append("    bookKey: ").append(toIndentedString(bookKey)).append("\n");
     sb.append("    direction: ").append(toIndentedString(direction)).append("\n");
-    sb.append("    firedAt: ").append(toIndentedString(firedAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }

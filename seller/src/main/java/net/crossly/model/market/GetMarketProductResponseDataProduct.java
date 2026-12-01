@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,7 +36,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetMarketProductResponseDataProduct
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetMarketProductResponseDataProduct {
   public static final String SERIALIZED_NAME_IMAGES = "images";
   @SerializedName(SERIALIZED_NAME_IMAGES)
@@ -66,9 +66,21 @@ public class GetMarketProductResponseDataProduct {
   @SerializedName(SERIALIZED_NAME_RETAIL_CENTS)
   private BigDecimal retailCents;
 
+  public static final String SERIALIZED_NAME_EXTERNAL_ID = "externalId";
+  @SerializedName(SERIALIZED_NAME_EXTERNAL_ID)
+  private String externalId;
+
+  public static final String SERIALIZED_NAME_APPROVED_AT = "approvedAt";
+  @SerializedName(SERIALIZED_NAME_APPROVED_AT)
+  private OffsetDateTime approvedAt;
+
   public static final String SERIALIZED_NAME_IMAGE_URL = "imageUrl";
   @SerializedName(SERIALIZED_NAME_IMAGE_URL)
   private String imageUrl;
+
+  public static final String SERIALIZED_NAME_FEATURED = "featured";
+  @SerializedName(SERIALIZED_NAME_FEATURED)
+  private Boolean featured;
 
   public static final String SERIALIZED_NAME_CATEGORY_SLUG = "categorySlug";
   @SerializedName(SERIALIZED_NAME_CATEGORY_SLUG)
@@ -77,14 +89,6 @@ public class GetMarketProductResponseDataProduct {
   public static final String SERIALIZED_NAME_APPROVED_BY_USER_ID = "approvedByUserId";
   @SerializedName(SERIALIZED_NAME_APPROVED_BY_USER_ID)
   private String approvedByUserId;
-
-  public static final String SERIALIZED_NAME_APPROVED_AT = "approvedAt";
-  @SerializedName(SERIALIZED_NAME_APPROVED_AT)
-  private OffsetDateTime approvedAt;
-
-  public static final String SERIALIZED_NAME_EXTERNAL_ID = "externalId";
-  @SerializedName(SERIALIZED_NAME_EXTERNAL_ID)
-  private String externalId;
 
   public static final String SERIALIZED_NAME_MODEL = "model";
   @SerializedName(SERIALIZED_NAME_MODEL)
@@ -141,10 +145,6 @@ public class GetMarketProductResponseDataProduct {
   public static final String SERIALIZED_NAME_PRE_BID_OPENS_AT = "preBidOpensAt";
   @SerializedName(SERIALIZED_NAME_PRE_BID_OPENS_AT)
   private OffsetDateTime preBidOpensAt;
-
-  public static final String SERIALIZED_NAME_FEATURED = "featured";
-  @SerializedName(SERIALIZED_NAME_FEATURED)
-  private Boolean featured;
 
   public static final String SERIALIZED_NAME_EXTERNAL_SOURCE = "externalSource";
   @SerializedName(SERIALIZED_NAME_EXTERNAL_SOURCE)
@@ -362,6 +362,52 @@ public class GetMarketProductResponseDataProduct {
   }
 
 
+  public GetMarketProductResponseDataProduct externalId(String externalId) {
+    
+    this.externalId = externalId;
+    return this;
+  }
+
+   /**
+   * Get externalId
+   * @return externalId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getExternalId() {
+    return externalId;
+  }
+
+
+  public void setExternalId(String externalId) {
+    this.externalId = externalId;
+  }
+
+
+  public GetMarketProductResponseDataProduct approvedAt(OffsetDateTime approvedAt) {
+    
+    this.approvedAt = approvedAt;
+    return this;
+  }
+
+   /**
+   * Get approvedAt
+   * @return approvedAt
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OffsetDateTime getApprovedAt() {
+    return approvedAt;
+  }
+
+
+  public void setApprovedAt(OffsetDateTime approvedAt) {
+    this.approvedAt = approvedAt;
+  }
+
+
   public GetMarketProductResponseDataProduct imageUrl(String imageUrl) {
     
     this.imageUrl = imageUrl;
@@ -382,6 +428,29 @@ public class GetMarketProductResponseDataProduct {
 
   public void setImageUrl(String imageUrl) {
     this.imageUrl = imageUrl;
+  }
+
+
+  public GetMarketProductResponseDataProduct featured(Boolean featured) {
+    
+    this.featured = featured;
+    return this;
+  }
+
+   /**
+   * Get featured
+   * @return featured
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getFeatured() {
+    return featured;
+  }
+
+
+  public void setFeatured(Boolean featured) {
+    this.featured = featured;
   }
 
 
@@ -428,52 +497,6 @@ public class GetMarketProductResponseDataProduct {
 
   public void setApprovedByUserId(String approvedByUserId) {
     this.approvedByUserId = approvedByUserId;
-  }
-
-
-  public GetMarketProductResponseDataProduct approvedAt(OffsetDateTime approvedAt) {
-    
-    this.approvedAt = approvedAt;
-    return this;
-  }
-
-   /**
-   * Get approvedAt
-   * @return approvedAt
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public OffsetDateTime getApprovedAt() {
-    return approvedAt;
-  }
-
-
-  public void setApprovedAt(OffsetDateTime approvedAt) {
-    this.approvedAt = approvedAt;
-  }
-
-
-  public GetMarketProductResponseDataProduct externalId(String externalId) {
-    
-    this.externalId = externalId;
-    return this;
-  }
-
-   /**
-   * Get externalId
-   * @return externalId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getExternalId() {
-    return externalId;
-  }
-
-
-  public void setExternalId(String externalId) {
-    this.externalId = externalId;
   }
 
 
@@ -817,29 +840,6 @@ public class GetMarketProductResponseDataProduct {
   }
 
 
-  public GetMarketProductResponseDataProduct featured(Boolean featured) {
-    
-    this.featured = featured;
-    return this;
-  }
-
-   /**
-   * Get featured
-   * @return featured
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public Boolean getFeatured() {
-    return featured;
-  }
-
-
-  public void setFeatured(Boolean featured) {
-    this.featured = featured;
-  }
-
-
   public GetMarketProductResponseDataProduct externalSource(String externalSource) {
     
     this.externalSource = externalSource;
@@ -1165,11 +1165,12 @@ public class GetMarketProductResponseDataProduct {
         Objects.equals(this.createdAt, getMarketProductResponseDataProduct.createdAt) &&
         Objects.equals(this.status, getMarketProductResponseDataProduct.status) &&
         Objects.equals(this.retailCents, getMarketProductResponseDataProduct.retailCents) &&
+        Objects.equals(this.externalId, getMarketProductResponseDataProduct.externalId) &&
+        Objects.equals(this.approvedAt, getMarketProductResponseDataProduct.approvedAt) &&
         Objects.equals(this.imageUrl, getMarketProductResponseDataProduct.imageUrl) &&
+        Objects.equals(this.featured, getMarketProductResponseDataProduct.featured) &&
         Objects.equals(this.categorySlug, getMarketProductResponseDataProduct.categorySlug) &&
         Objects.equals(this.approvedByUserId, getMarketProductResponseDataProduct.approvedByUserId) &&
-        Objects.equals(this.approvedAt, getMarketProductResponseDataProduct.approvedAt) &&
-        Objects.equals(this.externalId, getMarketProductResponseDataProduct.externalId) &&
         Objects.equals(this.model, getMarketProductResponseDataProduct.model) &&
         Objects.equals(this.colorway, getMarketProductResponseDataProduct.colorway) &&
         Objects.equals(this.styleCode, getMarketProductResponseDataProduct.styleCode) &&
@@ -1184,7 +1185,6 @@ public class GetMarketProductResponseDataProduct {
         Objects.equals(this.preferredProviderSlug, getMarketProductResponseDataProduct.preferredProviderSlug) &&
         Objects.equals(this.allowPreBid, getMarketProductResponseDataProduct.allowPreBid) &&
         Objects.equals(this.preBidOpensAt, getMarketProductResponseDataProduct.preBidOpensAt) &&
-        Objects.equals(this.featured, getMarketProductResponseDataProduct.featured) &&
         Objects.equals(this.externalSource, getMarketProductResponseDataProduct.externalSource) &&
         Objects.equals(this.externalSyncedAt, getMarketProductResponseDataProduct.externalSyncedAt) &&
         Objects.equals(this.gradedGradeKeys, getMarketProductResponseDataProduct.gradedGradeKeys) &&
@@ -1206,7 +1206,7 @@ public class GetMarketProductResponseDataProduct {
 
   @Override
   public int hashCode() {
-    return Objects.hash(images, id, brand, name, createdAt, status, retailCents, imageUrl, categorySlug, approvedByUserId, approvedAt, externalId, model, colorway, styleCode, releaseDate, submittedByUserId, rejectionReason, proposedVariants, verification, aiVerdict, submissionSource, duplicateOfSkuId, preferredProviderSlug, allowPreBid, preBidOpensAt, featured, externalSource, externalSyncedAt, gradedGradeKeys, lowestAskCents, highestBidCents, lastSaleCents, tradesCount, popularity, colorFamily, metal, grossWeightMg, finenessPpm, metalForm);
+    return Objects.hash(images, id, brand, name, createdAt, status, retailCents, externalId, approvedAt, imageUrl, featured, categorySlug, approvedByUserId, model, colorway, styleCode, releaseDate, submittedByUserId, rejectionReason, proposedVariants, verification, aiVerdict, submissionSource, duplicateOfSkuId, preferredProviderSlug, allowPreBid, preBidOpensAt, externalSource, externalSyncedAt, gradedGradeKeys, lowestAskCents, highestBidCents, lastSaleCents, tradesCount, popularity, colorFamily, metal, grossWeightMg, finenessPpm, metalForm);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1227,11 +1227,12 @@ public class GetMarketProductResponseDataProduct {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    retailCents: ").append(toIndentedString(retailCents)).append("\n");
+    sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
+    sb.append("    approvedAt: ").append(toIndentedString(approvedAt)).append("\n");
     sb.append("    imageUrl: ").append(toIndentedString(imageUrl)).append("\n");
+    sb.append("    featured: ").append(toIndentedString(featured)).append("\n");
     sb.append("    categorySlug: ").append(toIndentedString(categorySlug)).append("\n");
     sb.append("    approvedByUserId: ").append(toIndentedString(approvedByUserId)).append("\n");
-    sb.append("    approvedAt: ").append(toIndentedString(approvedAt)).append("\n");
-    sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("    colorway: ").append(toIndentedString(colorway)).append("\n");
     sb.append("    styleCode: ").append(toIndentedString(styleCode)).append("\n");
@@ -1246,7 +1247,6 @@ public class GetMarketProductResponseDataProduct {
     sb.append("    preferredProviderSlug: ").append(toIndentedString(preferredProviderSlug)).append("\n");
     sb.append("    allowPreBid: ").append(toIndentedString(allowPreBid)).append("\n");
     sb.append("    preBidOpensAt: ").append(toIndentedString(preBidOpensAt)).append("\n");
-    sb.append("    featured: ").append(toIndentedString(featured)).append("\n");
     sb.append("    externalSource: ").append(toIndentedString(externalSource)).append("\n");
     sb.append("    externalSyncedAt: ").append(toIndentedString(externalSyncedAt)).append("\n");
     sb.append("    gradedGradeKeys: ").append(toIndentedString(gradedGradeKeys)).append("\n");

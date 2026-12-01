@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerMonitor"></a>
 # **createBuyerMonitor**
-> ListBuyerMonitorsItem createBuyerMonitor()
+> ListBuyerMonitorsItem createBuyerMonitor(createBuyerMonitorRequest).execute();
 
 Watch a search, and be told when it matches.
 
@@ -39,8 +39,10 @@ public class Example {
     BuyerOAuth.setBearerToken("BEARER TOKEN");
 
     BuyerMonitorsApi apiInstance = new BuyerMonitorsApi(defaultClient);
+    CreateBuyerMonitorRequest createBuyerMonitorRequest = new CreateBuyerMonitorRequest(); // CreateBuyerMonitorRequest | 
     try {
-      ListBuyerMonitorsItem result = apiInstance.createBuyerMonitor();
+      ListBuyerMonitorsItem result = apiInstance.createBuyerMonitor(createBuyerMonitorRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerMonitorsApi#createBuyerMonitor");
@@ -54,7 +56,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerMonitorRequest** | **CreateBuyerMonitorRequest**|  |
 
 ### Return type
 
@@ -66,7 +71,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -82,7 +87,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteBuyerMonitor"></a>
 # **deleteBuyerMonitor**
-> deleteBuyerMonitor(id)
+> deleteBuyerMonitor(id).execute();
 
 Delete a monitor.
 
@@ -108,7 +113,8 @@ public class Example {
     BuyerMonitorsApi apiInstance = new BuyerMonitorsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      apiInstance.deleteBuyerMonitor(id);
+      apiInstance.deleteBuyerMonitor(id)
+            .execute();
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerMonitorsApi#deleteBuyerMonitor");
       System.err.println("Status code: " + e.getCode());
@@ -152,7 +158,7 @@ null (empty response body)
 
 <a name="listBuyerMonitorMatches"></a>
 # **listBuyerMonitorMatches**
-> ListBuyerMonitorMatchesResponse listBuyerMonitorMatches(id)
+> ListBuyerMonitorMatchesResponse listBuyerMonitorMatches(id).execute();
 
 What this monitor has matched.
 
@@ -180,7 +186,8 @@ public class Example {
     BuyerMonitorsApi apiInstance = new BuyerMonitorsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListBuyerMonitorMatchesResponse result = apiInstance.listBuyerMonitorMatches(id);
+      ListBuyerMonitorMatchesResponse result = apiInstance.listBuyerMonitorMatches(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerMonitorsApi#listBuyerMonitorMatches");
@@ -225,7 +232,7 @@ Name | Type | Description  | Notes
 
 <a name="listBuyerMonitors"></a>
 # **listBuyerMonitors**
-> ListBuyerMonitorsResponse listBuyerMonitors()
+> ListBuyerMonitorsResponse listBuyerMonitors().execute();
 
 Your monitors.
 
@@ -250,7 +257,8 @@ public class Example {
 
     BuyerMonitorsApi apiInstance = new BuyerMonitorsApi(defaultClient);
     try {
-      ListBuyerMonitorsResponse result = apiInstance.listBuyerMonitors();
+      ListBuyerMonitorsResponse result = apiInstance.listBuyerMonitors()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerMonitorsApi#listBuyerMonitors");
@@ -292,7 +300,7 @@ This endpoint does not need any parameter.
 
 <a name="updateBuyerMonitor"></a>
 # **updateBuyerMonitor**
-> ListBuyerMonitorsItem updateBuyerMonitor(id)
+> ListBuyerMonitorsItem updateBuyerMonitor(id).updateBuyerMonitorRequest(updateBuyerMonitorRequest).execute();
 
 Pause, resume or rename a monitor.
 
@@ -317,8 +325,11 @@ public class Example {
 
     BuyerMonitorsApi apiInstance = new BuyerMonitorsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateBuyerMonitorRequest updateBuyerMonitorRequest = new UpdateBuyerMonitorRequest(); // UpdateBuyerMonitorRequest | 
     try {
-      ListBuyerMonitorsItem result = apiInstance.updateBuyerMonitor(id);
+      ListBuyerMonitorsItem result = apiInstance.updateBuyerMonitor(id)
+            .updateBuyerMonitorRequest(updateBuyerMonitorRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BuyerMonitorsApi#updateBuyerMonitor");
@@ -336,6 +347,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateBuyerMonitorRequest** | **UpdateBuyerMonitorRequest**|  | [optional]
 
 ### Return type
 
@@ -347,7 +359,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

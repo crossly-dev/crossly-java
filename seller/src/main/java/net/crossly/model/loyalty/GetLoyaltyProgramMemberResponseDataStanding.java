@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import java.math.BigDecimal;
 /**
  * GetLoyaltyProgramMemberResponseDataStanding
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetLoyaltyProgramMemberResponseDataStanding {
   public static final String SERIALIZED_NAME_SPEND_CENTS = "spendCents";
   @SerializedName(SERIALIZED_NAME_SPEND_CENTS)
@@ -41,6 +41,10 @@ public class GetLoyaltyProgramMemberResponseDataStanding {
   public static final String SERIALIZED_NAME_POINTS = "points";
   @SerializedName(SERIALIZED_NAME_POINTS)
   private BigDecimal points;
+
+  public static final String SERIALIZED_NAME_BALANCE = "balance";
+  @SerializedName(SERIALIZED_NAME_BALANCE)
+  private BigDecimal balance;
 
   public GetLoyaltyProgramMemberResponseDataStanding() { 
   }
@@ -114,6 +118,29 @@ public class GetLoyaltyProgramMemberResponseDataStanding {
   }
 
 
+  public GetLoyaltyProgramMemberResponseDataStanding balance(BigDecimal balance) {
+    
+    this.balance = balance;
+    return this;
+  }
+
+   /**
+   * Get balance
+   * @return balance
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getBalance() {
+    return balance;
+  }
+
+
+  public void setBalance(BigDecimal balance) {
+    this.balance = balance;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -125,12 +152,13 @@ public class GetLoyaltyProgramMemberResponseDataStanding {
     GetLoyaltyProgramMemberResponseDataStanding getLoyaltyProgramMemberResponseDataStanding = (GetLoyaltyProgramMemberResponseDataStanding) o;
     return Objects.equals(this.spendCents, getLoyaltyProgramMemberResponseDataStanding.spendCents) &&
         Objects.equals(this.orders, getLoyaltyProgramMemberResponseDataStanding.orders) &&
-        Objects.equals(this.points, getLoyaltyProgramMemberResponseDataStanding.points);
+        Objects.equals(this.points, getLoyaltyProgramMemberResponseDataStanding.points) &&
+        Objects.equals(this.balance, getLoyaltyProgramMemberResponseDataStanding.balance);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(spendCents, orders, points);
+    return Objects.hash(spendCents, orders, points, balance);
   }
 
   @Override
@@ -140,6 +168,7 @@ public class GetLoyaltyProgramMemberResponseDataStanding {
     sb.append("    spendCents: ").append(toIndentedString(spendCents)).append("\n");
     sb.append("    orders: ").append(toIndentedString(orders)).append("\n");
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
+    sb.append("    balance: ").append(toIndentedString(balance)).append("\n");
     sb.append("}");
     return sb.toString();
   }

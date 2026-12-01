@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,17 +25,17 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.automatic.ListAutomaticDiscountsItemAppliesTo;
 import net.crossly.model.automatic.ListAutomaticDiscountsItemChannelsItem;
 import net.crossly.model.automatic.ListAutomaticDiscountsItemExclusions;
 import net.crossly.model.automatic.ListAutomaticDiscountsItemSchedule;
 import net.crossly.model.automatic.ListAutomaticDiscountsItemStacking;
-import net.crossly.model.automatic.ListAutomaticDiscountsItemTiers;
+import net.crossly.model.promo.ListPromoRulesItemConditionsEligible;
+import net.crossly.model.common.MinQtyPercentBps;
 
 /**
  * ListAutomaticDiscountsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListAutomaticDiscountsItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -98,11 +98,11 @@ public class ListAutomaticDiscountsItem {
 
   public static final String SERIALIZED_NAME_TIERS = "tiers";
   @SerializedName(SERIALIZED_NAME_TIERS)
-  private List<ListAutomaticDiscountsItemTiers> tiers = new ArrayList<ListAutomaticDiscountsItemTiers>();
+  private List<MinQtyPercentBps> tiers = new ArrayList<MinQtyPercentBps>();
 
   public static final String SERIALIZED_NAME_APPLIES_TO = "appliesTo";
   @SerializedName(SERIALIZED_NAME_APPLIES_TO)
-  private ListAutomaticDiscountsItemAppliesTo appliesTo;
+  private ListPromoRulesItemConditionsEligible appliesTo;
 
   public static final String SERIALIZED_NAME_EXCLUSIONS = "exclusions";
   @SerializedName(SERIALIZED_NAME_EXCLUSIONS)
@@ -204,13 +204,13 @@ public class ListAutomaticDiscountsItem {
   }
 
 
-  public ListAutomaticDiscountsItem tiers(List<ListAutomaticDiscountsItemTiers> tiers) {
+  public ListAutomaticDiscountsItem tiers(List<MinQtyPercentBps> tiers) {
     
     this.tiers = tiers;
     return this;
   }
 
-  public ListAutomaticDiscountsItem addTiersItem(ListAutomaticDiscountsItemTiers tiersItem) {
+  public ListAutomaticDiscountsItem addTiersItem(MinQtyPercentBps tiersItem) {
     this.tiers.add(tiersItem);
     return this;
   }
@@ -222,17 +222,17 @@ public class ListAutomaticDiscountsItem {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<ListAutomaticDiscountsItemTiers> getTiers() {
+  public List<MinQtyPercentBps> getTiers() {
     return tiers;
   }
 
 
-  public void setTiers(List<ListAutomaticDiscountsItemTiers> tiers) {
+  public void setTiers(List<MinQtyPercentBps> tiers) {
     this.tiers = tiers;
   }
 
 
-  public ListAutomaticDiscountsItem appliesTo(ListAutomaticDiscountsItemAppliesTo appliesTo) {
+  public ListAutomaticDiscountsItem appliesTo(ListPromoRulesItemConditionsEligible appliesTo) {
     
     this.appliesTo = appliesTo;
     return this;
@@ -245,12 +245,12 @@ public class ListAutomaticDiscountsItem {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public ListAutomaticDiscountsItemAppliesTo getAppliesTo() {
+  public ListPromoRulesItemConditionsEligible getAppliesTo() {
     return appliesTo;
   }
 
 
-  public void setAppliesTo(ListAutomaticDiscountsItemAppliesTo appliesTo) {
+  public void setAppliesTo(ListPromoRulesItemConditionsEligible appliesTo) {
     this.appliesTo = appliesTo;
   }
 

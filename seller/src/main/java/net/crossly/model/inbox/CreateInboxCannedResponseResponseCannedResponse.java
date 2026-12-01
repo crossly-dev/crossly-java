@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -30,7 +30,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * CreateInboxCannedResponseResponseCannedResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateInboxCannedResponseResponseCannedResponse {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -48,6 +48,10 @@ public class CreateInboxCannedResponseResponseCannedResponse {
   @SerializedName(SERIALIZED_NAME_USER_ID)
   private String userId;
 
+  public static final String SERIALIZED_NAME_SORT_ORDER = "sortOrder";
+  @SerializedName(SERIALIZED_NAME_SORT_ORDER)
+  private BigDecimal sortOrder;
+
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
   private String title;
@@ -59,10 +63,6 @@ public class CreateInboxCannedResponseResponseCannedResponse {
   public static final String SERIALIZED_NAME_SURFACE = "surface";
   @SerializedName(SERIALIZED_NAME_SURFACE)
   private String surface;
-
-  public static final String SERIALIZED_NAME_SORT_ORDER = "sortOrder";
-  @SerializedName(SERIALIZED_NAME_SORT_ORDER)
-  private BigDecimal sortOrder;
 
   public CreateInboxCannedResponseResponseCannedResponse() { 
   }
@@ -159,6 +159,29 @@ public class CreateInboxCannedResponseResponseCannedResponse {
   }
 
 
+  public CreateInboxCannedResponseResponseCannedResponse sortOrder(BigDecimal sortOrder) {
+    
+    this.sortOrder = sortOrder;
+    return this;
+  }
+
+   /**
+   * Get sortOrder
+   * @return sortOrder
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getSortOrder() {
+    return sortOrder;
+  }
+
+
+  public void setSortOrder(BigDecimal sortOrder) {
+    this.sortOrder = sortOrder;
+  }
+
+
   public CreateInboxCannedResponseResponseCannedResponse title(String title) {
     
     this.title = title;
@@ -228,29 +251,6 @@ public class CreateInboxCannedResponseResponseCannedResponse {
   }
 
 
-  public CreateInboxCannedResponseResponseCannedResponse sortOrder(BigDecimal sortOrder) {
-    
-    this.sortOrder = sortOrder;
-    return this;
-  }
-
-   /**
-   * Get sortOrder
-   * @return sortOrder
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal getSortOrder() {
-    return sortOrder;
-  }
-
-
-  public void setSortOrder(BigDecimal sortOrder) {
-    this.sortOrder = sortOrder;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -264,10 +264,10 @@ public class CreateInboxCannedResponseResponseCannedResponse {
         Objects.equals(this.name, createInboxCannedResponseResponseCannedResponse.name) &&
         Objects.equals(this.createdAt, createInboxCannedResponseResponseCannedResponse.createdAt) &&
         Objects.equals(this.userId, createInboxCannedResponseResponseCannedResponse.userId) &&
+        Objects.equals(this.sortOrder, createInboxCannedResponseResponseCannedResponse.sortOrder) &&
         Objects.equals(this.title, createInboxCannedResponseResponseCannedResponse.title) &&
         Objects.equals(this.body, createInboxCannedResponseResponseCannedResponse.body) &&
-        Objects.equals(this.surface, createInboxCannedResponseResponseCannedResponse.surface) &&
-        Objects.equals(this.sortOrder, createInboxCannedResponseResponseCannedResponse.sortOrder);
+        Objects.equals(this.surface, createInboxCannedResponseResponseCannedResponse.surface);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -276,7 +276,7 @@ public class CreateInboxCannedResponseResponseCannedResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, createdAt, userId, title, body, surface, sortOrder);
+    return Objects.hash(id, name, createdAt, userId, sortOrder, title, body, surface);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -294,10 +294,10 @@ public class CreateInboxCannedResponseResponseCannedResponse {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
+    sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    body: ").append(toIndentedString(body)).append("\n");
     sb.append("    surface: ").append(toIndentedString(surface)).append("\n");
-    sb.append("    sortOrder: ").append(toIndentedString(sortOrder)).append("\n");
     sb.append("}");
     return sb.toString();
   }

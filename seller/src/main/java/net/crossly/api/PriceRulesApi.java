@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,12 +27,14 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import net.crossly.model.common.CreatePriceRulePreviewResponse;
+import net.crossly.model.price.CreatePriceRulePreviewResponse;
 import net.crossly.model.common.Error;
-import net.crossly.model.common.ListPriceRulesItem;
-import net.crossly.model.common.ListPriceRulesResponse;
+import net.crossly.model.price.ListPriceRulesItem;
+import net.crossly.model.price.ListPriceRulesResponse;
 import net.crossly.model.common.OkResponse;
 import java.util.UUID;
+import net.crossly.model.price.UpdatePriceRuleByIdRequest;
+import net.crossly.model.price.UpdatePriceRuleRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -77,24 +79,7 @@ public class PriceRulesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createPriceRulePreview
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPriceRulePreviewCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createPriceRulePreviewCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -149,82 +134,114 @@ public class PriceRulesApi {
 
     }
 
-    /**
-     * Compute the price each marketplace would list a listing (or a price) at.
-     * 
-     * @return CreatePriceRulePreviewResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreatePriceRulePreviewResponse createPriceRulePreview() throws ApiException {
-        ApiResponse<CreatePriceRulePreviewResponse> localVarResp = createPriceRulePreviewWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Compute the price each marketplace would list a listing (or a price) at.
-     * 
-     * @return ApiResponse&lt;CreatePriceRulePreviewResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreatePriceRulePreviewResponse> createPriceRulePreviewWithHttpInfo() throws ApiException {
+    private ApiResponse<CreatePriceRulePreviewResponse> createPriceRulePreviewWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createPriceRulePreviewValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<CreatePriceRulePreviewResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Compute the price each marketplace would list a listing (or a price) at. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createPriceRulePreviewAsync(final ApiCallback<CreatePriceRulePreviewResponse> _callback) throws ApiException {
+    private okhttp3.Call createPriceRulePreviewAsync(final ApiCallback<CreatePriceRulePreviewResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createPriceRulePreviewValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<CreatePriceRulePreviewResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreatePriceRulePreviewRequest {
+
+        private APIcreatePriceRulePreviewRequest() {
+        }
+
+        /**
+         * Build call for createPriceRulePreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createPriceRulePreviewCall(_callback);
+        }
+
+        /**
+         * Execute createPriceRulePreview request
+         * @return CreatePriceRulePreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreatePriceRulePreviewResponse execute() throws ApiException {
+            ApiResponse<CreatePriceRulePreviewResponse> localVarResp = createPriceRulePreviewWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createPriceRulePreview request with HTTP info returned
+         * @return ApiResponse&lt;CreatePriceRulePreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreatePriceRulePreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createPriceRulePreviewWithHttpInfo();
+        }
+
+        /**
+         * Execute createPriceRulePreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreatePriceRulePreviewResponse> _callback) throws ApiException {
+            return createPriceRulePreviewAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for deletePriceRule
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Compute the price each marketplace would list a listing (or a price) at.
+     * 
+     * @return APIcreatePriceRulePreviewRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -237,7 +254,10 @@ public class PriceRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deletePriceRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreatePriceRulePreviewRequest createPriceRulePreview() {
+        return new APIcreatePriceRulePreviewRequest();
+    }
+    private okhttp3.Call deletePriceRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -298,85 +318,117 @@ public class PriceRulesApi {
 
     }
 
-    /**
-     * Delete a price rule.
-     * 
-     * @param id  (required)
-     * @return OkResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public OkResponse deletePriceRule(UUID id) throws ApiException {
-        ApiResponse<OkResponse> localVarResp = deletePriceRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a price rule.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;OkResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<OkResponse> deletePriceRuleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<OkResponse> deletePriceRuleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deletePriceRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a price rule. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deletePriceRuleAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
+    private okhttp3.Call deletePriceRuleAsync(UUID id, final ApiCallback<OkResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deletePriceRuleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<OkResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeletePriceRuleRequest {
+        private final UUID id;
+
+        private APIdeletePriceRuleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deletePriceRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deletePriceRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute deletePriceRule request
+         * @return OkResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public OkResponse execute() throws ApiException {
+            ApiResponse<OkResponse> localVarResp = deletePriceRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePriceRule request with HTTP info returned
+         * @return ApiResponse&lt;OkResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<OkResponse> executeWithHttpInfo() throws ApiException {
+            return deletePriceRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deletePriceRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<OkResponse> _callback) throws ApiException {
+            return deletePriceRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listPriceRules
-     * @param platform  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete a price rule.
+     * 
+     * @param id  (required)
+     * @return APIdeletePriceRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -389,7 +441,10 @@ public class PriceRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listPriceRulesCall(String platform, final ApiCallback _callback) throws ApiException {
+    public APIdeletePriceRuleRequest deletePriceRule(UUID id) {
+        return new APIdeletePriceRuleRequest(id);
+    }
+    private okhttp3.Call listPriceRulesCall(String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -448,84 +503,125 @@ public class PriceRulesApi {
 
     }
 
-    /**
-     * List the seller&#39;s per-channel price rules.
-     * 
-     * @param platform  (optional)
-     * @return ListPriceRulesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListPriceRulesResponse listPriceRules(String platform) throws ApiException {
-        ApiResponse<ListPriceRulesResponse> localVarResp = listPriceRulesWithHttpInfo(platform);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List the seller&#39;s per-channel price rules.
-     * 
-     * @param platform  (optional)
-     * @return ApiResponse&lt;ListPriceRulesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListPriceRulesResponse> listPriceRulesWithHttpInfo(String platform) throws ApiException {
+    private ApiResponse<ListPriceRulesResponse> listPriceRulesWithHttpInfo(String platform) throws ApiException {
         okhttp3.Call localVarCall = listPriceRulesValidateBeforeCall(platform, null);
         Type localVarReturnType = new TypeToken<ListPriceRulesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List the seller&#39;s per-channel price rules. (asynchronously)
-     * 
-     * @param platform  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listPriceRulesAsync(String platform, final ApiCallback<ListPriceRulesResponse> _callback) throws ApiException {
+    private okhttp3.Call listPriceRulesAsync(String platform, final ApiCallback<ListPriceRulesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listPriceRulesValidateBeforeCall(platform, _callback);
         Type localVarReturnType = new TypeToken<ListPriceRulesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistPriceRulesRequest {
+        private String platform;
+
+        private APIlistPriceRulesRequest() {
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIlistPriceRulesRequest
+         */
+        public APIlistPriceRulesRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Build call for listPriceRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listPriceRulesCall(platform, _callback);
+        }
+
+        /**
+         * Execute listPriceRules request
+         * @return ListPriceRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPriceRulesResponse execute() throws ApiException {
+            ApiResponse<ListPriceRulesResponse> localVarResp = listPriceRulesWithHttpInfo(platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listPriceRules request with HTTP info returned
+         * @return ApiResponse&lt;ListPriceRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPriceRulesResponse> executeWithHttpInfo() throws ApiException {
+            return listPriceRulesWithHttpInfo(platform);
+        }
+
+        /**
+         * Execute listPriceRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPriceRulesResponse> _callback) throws ApiException {
+            return listPriceRulesAsync(platform, _callback);
+        }
+    }
+
     /**
-     * Build call for updatePriceRule
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List the seller&#39;s per-channel price rules.
+     * 
+     * @return APIlistPriceRulesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -538,7 +634,10 @@ public class PriceRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePriceRuleCall(final ApiCallback _callback) throws ApiException {
+    public APIlistPriceRulesRequest listPriceRules() {
+        return new APIlistPriceRulesRequest();
+    }
+    private okhttp3.Call updatePriceRuleCall(UpdatePriceRuleRequest updatePriceRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -553,7 +652,7 @@ public class PriceRulesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updatePriceRuleRequest;
 
         // create path and map variables
         String localVarPath = "/v1/price-rules";
@@ -573,7 +672,7 @@ public class PriceRulesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -585,90 +684,130 @@ public class PriceRulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updatePriceRuleValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updatePriceRuleValidateBeforeCall(UpdatePriceRuleRequest updatePriceRuleRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updatePriceRuleRequest' is set
+        if (updatePriceRuleRequest == null) {
+            throw new ApiException("Missing the required parameter 'updatePriceRuleRequest' when calling updatePriceRule(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updatePriceRuleCall(_callback);
+        okhttp3.Call localVarCall = updatePriceRuleCall(updatePriceRuleRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create or replace the price rule for a platform (and optional account / category).
-     * 
-     * @return ListPriceRulesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListPriceRulesItem updatePriceRule() throws ApiException {
-        ApiResponse<ListPriceRulesItem> localVarResp = updatePriceRuleWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create or replace the price rule for a platform (and optional account / category).
-     * 
-     * @return ApiResponse&lt;ListPriceRulesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListPriceRulesItem> updatePriceRuleWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updatePriceRuleValidateBeforeCall(null);
+    private ApiResponse<ListPriceRulesItem> updatePriceRuleWithHttpInfo(UpdatePriceRuleRequest updatePriceRuleRequest) throws ApiException {
+        okhttp3.Call localVarCall = updatePriceRuleValidateBeforeCall(updatePriceRuleRequest, null);
         Type localVarReturnType = new TypeToken<ListPriceRulesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create or replace the price rule for a platform (and optional account / category). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updatePriceRuleAsync(final ApiCallback<ListPriceRulesItem> _callback) throws ApiException {
+    private okhttp3.Call updatePriceRuleAsync(UpdatePriceRuleRequest updatePriceRuleRequest, final ApiCallback<ListPriceRulesItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updatePriceRuleValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = updatePriceRuleValidateBeforeCall(updatePriceRuleRequest, _callback);
         Type localVarReturnType = new TypeToken<ListPriceRulesItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdatePriceRuleRequest {
+        private final UpdatePriceRuleRequest updatePriceRuleRequest;
+
+        private APIupdatePriceRuleRequest(UpdatePriceRuleRequest updatePriceRuleRequest) {
+            this.updatePriceRuleRequest = updatePriceRuleRequest;
+        }
+
+        /**
+         * Build call for updatePriceRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePriceRuleCall(updatePriceRuleRequest, _callback);
+        }
+
+        /**
+         * Execute updatePriceRule request
+         * @return ListPriceRulesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPriceRulesItem execute() throws ApiException {
+            ApiResponse<ListPriceRulesItem> localVarResp = updatePriceRuleWithHttpInfo(updatePriceRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePriceRule request with HTTP info returned
+         * @return ApiResponse&lt;ListPriceRulesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPriceRulesItem> executeWithHttpInfo() throws ApiException {
+            return updatePriceRuleWithHttpInfo(updatePriceRuleRequest);
+        }
+
+        /**
+         * Execute updatePriceRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPriceRulesItem> _callback) throws ApiException {
+            return updatePriceRuleAsync(updatePriceRuleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updatePriceRuleById
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create or replace the price rule for a platform (and optional account / category).
+     * 
+     * @param updatePriceRuleRequest  (required)
+     * @return APIupdatePriceRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -681,7 +820,10 @@ public class PriceRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePriceRuleByIdCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIupdatePriceRuleRequest updatePriceRule(UpdatePriceRuleRequest updatePriceRuleRequest) {
+        return new APIupdatePriceRuleRequest(updatePriceRuleRequest);
+    }
+    private okhttp3.Call updatePriceRuleByIdCall(UUID id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -696,7 +838,7 @@ public class PriceRulesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updatePriceRuleByIdRequest;
 
         // create path and map variables
         String localVarPath = "/v1/price-rules/{id}"
@@ -717,7 +859,7 @@ public class PriceRulesApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -729,73 +871,138 @@ public class PriceRulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updatePriceRuleByIdValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updatePriceRuleByIdValidateBeforeCall(UUID id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updatePriceRuleById(Async)");
         }
         
+        // verify the required parameter 'updatePriceRuleByIdRequest' is set
+        if (updatePriceRuleByIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'updatePriceRuleByIdRequest' when calling updatePriceRuleById(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updatePriceRuleByIdCall(id, _callback);
+        okhttp3.Call localVarCall = updatePriceRuleByIdCall(id, updatePriceRuleByIdRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Update a price rule.
-     * 
-     * @param id  (required)
-     * @return ListPriceRulesItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListPriceRulesItem updatePriceRuleById(UUID id) throws ApiException {
-        ApiResponse<ListPriceRulesItem> localVarResp = updatePriceRuleByIdWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Update a price rule.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListPriceRulesItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListPriceRulesItem> updatePriceRuleByIdWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updatePriceRuleByIdValidateBeforeCall(id, null);
+    private ApiResponse<ListPriceRulesItem> updatePriceRuleByIdWithHttpInfo(UUID id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = updatePriceRuleByIdValidateBeforeCall(id, updatePriceRuleByIdRequest, null);
         Type localVarReturnType = new TypeToken<ListPriceRulesItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updatePriceRuleByIdAsync(UUID id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest, final ApiCallback<ListPriceRulesItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updatePriceRuleByIdValidateBeforeCall(id, updatePriceRuleByIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListPriceRulesItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdatePriceRuleByIdRequest {
+        private final UUID id;
+        private final UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest;
+
+        private APIupdatePriceRuleByIdRequest(UUID id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest) {
+            this.id = id;
+            this.updatePriceRuleByIdRequest = updatePriceRuleByIdRequest;
+        }
+
+        /**
+         * Build call for updatePriceRuleById
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updatePriceRuleByIdCall(id, updatePriceRuleByIdRequest, _callback);
+        }
+
+        /**
+         * Execute updatePriceRuleById request
+         * @return ListPriceRulesItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListPriceRulesItem execute() throws ApiException {
+            ApiResponse<ListPriceRulesItem> localVarResp = updatePriceRuleByIdWithHttpInfo(id, updatePriceRuleByIdRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updatePriceRuleById request with HTTP info returned
+         * @return ApiResponse&lt;ListPriceRulesItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListPriceRulesItem> executeWithHttpInfo() throws ApiException {
+            return updatePriceRuleByIdWithHttpInfo(id, updatePriceRuleByIdRequest);
+        }
+
+        /**
+         * Execute updatePriceRuleById request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListPriceRulesItem> _callback) throws ApiException {
+            return updatePriceRuleByIdAsync(id, updatePriceRuleByIdRequest, _callback);
+        }
+    }
+
     /**
-     * Update a price rule. (asynchronously)
+     * Update a price rule.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updatePriceRuleByIdRequest  (required)
+     * @return APIupdatePriceRuleByIdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -808,11 +1015,7 @@ public class PriceRulesApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updatePriceRuleByIdAsync(UUID id, final ApiCallback<ListPriceRulesItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updatePriceRuleByIdValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<ListPriceRulesItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdatePriceRuleByIdRequest updatePriceRuleById(UUID id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest) {
+        return new APIupdatePriceRuleByIdRequest(id, updatePriceRuleByIdRequest);
     }
 }

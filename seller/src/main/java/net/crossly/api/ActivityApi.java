@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,10 @@ import net.crossly.model.action.CreateActionLogExportRequest;
 import net.crossly.model.action.CreateActionLogSearchTranslateRequest;
 import net.crossly.model.action.CreateActionLogSearchTranslateResponse;
 import net.crossly.model.detected.CreateDetectedEventEventConfirmRequest;
-import net.crossly.model.detected.CreateDetectedEventEventUndoResponse;
+import net.crossly.model.detected.CreateDetectedEventEventDismissRequest;
+import net.crossly.model.detected.CreateDetectedEventEventRejectRequest;
+import net.crossly.model.detected.CreateDetectedEventRuleCopyRequest;
+import net.crossly.model.detected.CreateDetectedEventRuleCopyResponse;
 import net.crossly.model.detected.CreateDetectedEventRulePlaceRequest;
 import net.crossly.model.detected.CreateDetectedEventRulePlaceResponse;
 import net.crossly.model.detected.CreateDetectedEventRuleReorderRequest;
@@ -43,15 +46,22 @@ import net.crossly.model.detected.CreateDetectedEventSimulateImpactRequest;
 import net.crossly.model.detected.CreateDetectedEventSimulateImpactResponse;
 import net.crossly.model.detected.CreateDetectedEventSimulateRequest;
 import net.crossly.model.detected.CreateDetectedEventSimulateResponse;
+import net.crossly.model.detected.CreateDetectedEventStartingPointPreviewResponse;
 import net.crossly.model.email.CreateEmailEventConfirmRequest;
 import net.crossly.model.email.CreateEmailEventConfirmResponse;
 import net.crossly.model.event.CreateEventPolicyDecisionConfirmResponse;
-import net.crossly.model.common.DeleteStoryResponse;
+import net.crossly.model.story.DeleteStoryResponse;
+import net.crossly.model.common.DetectedEventEventResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.action.GetActionLogExportDownloadResponse;
 import net.crossly.model.action.GetActionLogExportResponse;
 import net.crossly.model.action.GetActionLogFacetResponse;
 import net.crossly.model.detected.GetDetectedEventEventResponse;
+import net.crossly.model.detected.GetDetectedEventOverviewResponse;
+import net.crossly.model.detected.GetDetectedEventRuleResponse;
+import net.crossly.model.detected.GetDetectedEventStartingPointResponse;
+import net.crossly.model.email.GetEmailEventPreviewResponse;
+import net.crossly.model.email.GetEmailEventResponse;
 import net.crossly.model.event.GetEventPolicyResponse;
 import net.crossly.model.common.IdStatusResponse;
 import net.crossly.model.action.ListActionLogCallsResponse;
@@ -60,10 +70,12 @@ import net.crossly.model.action.ListActionLogItem;
 import net.crossly.model.action.ListActionLogResponse;
 import net.crossly.model.detected.ListDetectedEventEventsResponse;
 import net.crossly.model.detected.ListDetectedEventRulesResponse;
+import net.crossly.model.detected.ListDetectedEventSituationsResponse;
 import net.crossly.model.email.ListEmailEventsResponse;
 import net.crossly.model.event.ListEventPolicyDecisionsResponse;
 import org.threeten.bp.OffsetDateTime;
 import java.util.UUID;
+import net.crossly.model.detected.UpdateDetectedEventStartingPointRequest;
 import net.crossly.model.event.UpdateEventPolicyRuleRequest;
 import net.crossly.model.event.UpdateEventPolicyRuleResponse;
 
@@ -110,25 +122,7 @@ public class ActivityApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createActionLogExport
-     * @param createActionLogExportRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createActionLogExportCall(CreateActionLogExportRequest createActionLogExportRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createActionLogExportCall(CreateActionLogExportRequest createActionLogExportRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -188,89 +182,121 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Queue an export of the Activity Log: every event (csv, ndjson, pdf) or a summary report (pdf, ndjson). Poll GET /api/v1/action-log/exports/{exportId}, then download it. Exports never contain IP addresses.
-     * 
-     * @param createActionLogExportRequest  (required)
-     * @return GetActionLogExportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetActionLogExportResponse createActionLogExport(CreateActionLogExportRequest createActionLogExportRequest) throws ApiException {
-        ApiResponse<GetActionLogExportResponse> localVarResp = createActionLogExportWithHttpInfo(createActionLogExportRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Queue an export of the Activity Log: every event (csv, ndjson, pdf) or a summary report (pdf, ndjson). Poll GET /api/v1/action-log/exports/{exportId}, then download it. Exports never contain IP addresses.
-     * 
-     * @param createActionLogExportRequest  (required)
-     * @return ApiResponse&lt;GetActionLogExportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetActionLogExportResponse> createActionLogExportWithHttpInfo(CreateActionLogExportRequest createActionLogExportRequest) throws ApiException {
+    private ApiResponse<GetActionLogExportResponse> createActionLogExportWithHttpInfo(CreateActionLogExportRequest createActionLogExportRequest) throws ApiException {
         okhttp3.Call localVarCall = createActionLogExportValidateBeforeCall(createActionLogExportRequest, null);
         Type localVarReturnType = new TypeToken<GetActionLogExportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Queue an export of the Activity Log: every event (csv, ndjson, pdf) or a summary report (pdf, ndjson). Poll GET /api/v1/action-log/exports/{exportId}, then download it. Exports never contain IP addresses. (asynchronously)
-     * 
-     * @param createActionLogExportRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createActionLogExportAsync(CreateActionLogExportRequest createActionLogExportRequest, final ApiCallback<GetActionLogExportResponse> _callback) throws ApiException {
+    private okhttp3.Call createActionLogExportAsync(CreateActionLogExportRequest createActionLogExportRequest, final ApiCallback<GetActionLogExportResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createActionLogExportValidateBeforeCall(createActionLogExportRequest, _callback);
         Type localVarReturnType = new TypeToken<GetActionLogExportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateActionLogExportRequest {
+        private final CreateActionLogExportRequest createActionLogExportRequest;
+
+        private APIcreateActionLogExportRequest(CreateActionLogExportRequest createActionLogExportRequest) {
+            this.createActionLogExportRequest = createActionLogExportRequest;
+        }
+
+        /**
+         * Build call for createActionLogExport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createActionLogExportCall(createActionLogExportRequest, _callback);
+        }
+
+        /**
+         * Execute createActionLogExport request
+         * @return GetActionLogExportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetActionLogExportResponse execute() throws ApiException {
+            ApiResponse<GetActionLogExportResponse> localVarResp = createActionLogExportWithHttpInfo(createActionLogExportRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createActionLogExport request with HTTP info returned
+         * @return ApiResponse&lt;GetActionLogExportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetActionLogExportResponse> executeWithHttpInfo() throws ApiException {
+            return createActionLogExportWithHttpInfo(createActionLogExportRequest);
+        }
+
+        /**
+         * Execute createActionLogExport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetActionLogExportResponse> _callback) throws ApiException {
+            return createActionLogExportAsync(createActionLogExportRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createActionLogSearchTranslate
-     * @param createActionLogSearchTranslateRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Queue an export of the Activity Log: every event (csv, ndjson, pdf) or a summary report (pdf, ndjson). Poll GET /api/v1/action-log/exports/{exportId}, then download it. Exports never contain IP addresses.
+     * 
+     * @param createActionLogExportRequest  (required)
+     * @return APIcreateActionLogExportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -279,7 +305,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createActionLogSearchTranslateCall(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateActionLogExportRequest createActionLogExport(CreateActionLogExportRequest createActionLogExportRequest) {
+        return new APIcreateActionLogExportRequest(createActionLogExportRequest);
+    }
+    private okhttp3.Call createActionLogSearchTranslateCall(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -339,90 +368,121 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Turn a question in words (\&quot;failed delists on Mercari last week\&quot;) into an Activity Log search: pass the returned &#x60;q&#x60; to GET /api/v1/action-log (or the histogram and csv/ndjson exports). Nothing is run. A 404 with details.code &#x60;not_enabled&#x60; means natural-language search is off for this account.
-     * 
-     * @param createActionLogSearchTranslateRequest  (required)
-     * @return CreateActionLogSearchTranslateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateActionLogSearchTranslateResponse createActionLogSearchTranslate(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest) throws ApiException {
-        ApiResponse<CreateActionLogSearchTranslateResponse> localVarResp = createActionLogSearchTranslateWithHttpInfo(createActionLogSearchTranslateRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn a question in words (\&quot;failed delists on Mercari last week\&quot;) into an Activity Log search: pass the returned &#x60;q&#x60; to GET /api/v1/action-log (or the histogram and csv/ndjson exports). Nothing is run. A 404 with details.code &#x60;not_enabled&#x60; means natural-language search is off for this account.
-     * 
-     * @param createActionLogSearchTranslateRequest  (required)
-     * @return ApiResponse&lt;CreateActionLogSearchTranslateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateActionLogSearchTranslateResponse> createActionLogSearchTranslateWithHttpInfo(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest) throws ApiException {
+    private ApiResponse<CreateActionLogSearchTranslateResponse> createActionLogSearchTranslateWithHttpInfo(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest) throws ApiException {
         okhttp3.Call localVarCall = createActionLogSearchTranslateValidateBeforeCall(createActionLogSearchTranslateRequest, null);
         Type localVarReturnType = new TypeToken<CreateActionLogSearchTranslateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Turn a question in words (\&quot;failed delists on Mercari last week\&quot;) into an Activity Log search: pass the returned &#x60;q&#x60; to GET /api/v1/action-log (or the histogram and csv/ndjson exports). Nothing is run. A 404 with details.code &#x60;not_enabled&#x60; means natural-language search is off for this account. (asynchronously)
-     * 
-     * @param createActionLogSearchTranslateRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createActionLogSearchTranslateAsync(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest, final ApiCallback<CreateActionLogSearchTranslateResponse> _callback) throws ApiException {
+    private okhttp3.Call createActionLogSearchTranslateAsync(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest, final ApiCallback<CreateActionLogSearchTranslateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createActionLogSearchTranslateValidateBeforeCall(createActionLogSearchTranslateRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateActionLogSearchTranslateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateActionLogSearchTranslateRequest {
+        private final CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest;
+
+        private APIcreateActionLogSearchTranslateRequest(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest) {
+            this.createActionLogSearchTranslateRequest = createActionLogSearchTranslateRequest;
+        }
+
+        /**
+         * Build call for createActionLogSearchTranslate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createActionLogSearchTranslateCall(createActionLogSearchTranslateRequest, _callback);
+        }
+
+        /**
+         * Execute createActionLogSearchTranslate request
+         * @return CreateActionLogSearchTranslateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateActionLogSearchTranslateResponse execute() throws ApiException {
+            ApiResponse<CreateActionLogSearchTranslateResponse> localVarResp = createActionLogSearchTranslateWithHttpInfo(createActionLogSearchTranslateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createActionLogSearchTranslate request with HTTP info returned
+         * @return ApiResponse&lt;CreateActionLogSearchTranslateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateActionLogSearchTranslateResponse> executeWithHttpInfo() throws ApiException {
+            return createActionLogSearchTranslateWithHttpInfo(createActionLogSearchTranslateRequest);
+        }
+
+        /**
+         * Execute createActionLogSearchTranslate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateActionLogSearchTranslateResponse> _callback) throws ApiException {
+            return createActionLogSearchTranslateAsync(createActionLogSearchTranslateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventEventConfirm
-     * @param id  (required)
-     * @param createDetectedEventEventConfirmRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Turn a question in words (\&quot;failed delists on Mercari last week\&quot;) into an Activity Log search: pass the returned &#x60;q&#x60; to GET /api/v1/action-log (or the histogram and csv/ndjson exports). Nothing is run. A 404 with details.code &#x60;not_enabled&#x60; means natural-language search is off for this account.
+     * 
+     * @param createActionLogSearchTranslateRequest  (required)
+     * @return APIcreateActionLogSearchTranslateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -431,7 +491,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventEventConfirmCall(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateActionLogSearchTranslateRequest createActionLogSearchTranslate(CreateActionLogSearchTranslateRequest createActionLogSearchTranslateRequest) {
+        return new APIcreateActionLogSearchTranslateRequest(createActionLogSearchTranslateRequest);
+    }
+    private okhttp3.Call createDetectedEventEventConfirmCall(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -497,88 +560,120 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
-     * 
-     * @param id  (required)
-     * @param createDetectedEventEventConfirmRequest  (required)
-     * @return CreateDetectedEventEventUndoResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventEventUndoResponse createDetectedEventEventConfirm(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventEventUndoResponse> localVarResp = createDetectedEventEventConfirmWithHttpInfo(id, createDetectedEventEventConfirmRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
-     * 
-     * @param id  (required)
-     * @param createDetectedEventEventConfirmRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventEventUndoResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventEventUndoResponse> createDetectedEventEventConfirmWithHttpInfo(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest) throws ApiException {
+    private ApiResponse<DetectedEventEventResponse> createDetectedEventEventConfirmWithHttpInfo(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventEventConfirmValidateBeforeCall(id, createDetectedEventEventConfirmRequest, null);
-        Type localVarReturnType = new TypeToken<CreateDetectedEventEventUndoResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param createDetectedEventEventConfirmRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventEventConfirmAsync(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest, final ApiCallback<CreateDetectedEventEventUndoResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventEventConfirmAsync(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest, final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventEventConfirmValidateBeforeCall(id, createDetectedEventEventConfirmRequest, _callback);
-        Type localVarReturnType = new TypeToken<CreateDetectedEventEventUndoResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventEventConfirmRequest {
+        private final UUID id;
+        private final CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest;
+
+        private APIcreateDetectedEventEventConfirmRequest(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest) {
+            this.id = id;
+            this.createDetectedEventEventConfirmRequest = createDetectedEventEventConfirmRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventEventConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventEventConfirmCall(id, createDetectedEventEventConfirmRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventEventConfirm request
+         * @return DetectedEventEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DetectedEventEventResponse execute() throws ApiException {
+            ApiResponse<DetectedEventEventResponse> localVarResp = createDetectedEventEventConfirmWithHttpInfo(id, createDetectedEventEventConfirmRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventEventConfirm request with HTTP info returned
+         * @return ApiResponse&lt;DetectedEventEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DetectedEventEventResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventEventConfirmWithHttpInfo(id, createDetectedEventEventConfirmRequest);
+        }
+
+        /**
+         * Execute createDetectedEventEventConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
+            return createDetectedEventEventConfirmAsync(id, createDetectedEventEventConfirmRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventEventUndo
+     * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting. A legacy review decision from before the rules update (History, legacy: true) confirms here too: it runs what its setting would have done, once (item and actions are ignored).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createDetectedEventEventConfirmRequest  (required)
+     * @return APIcreateDetectedEventEventConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -591,7 +686,400 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventEventUndoCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventEventConfirmRequest createDetectedEventEventConfirm(UUID id, CreateDetectedEventEventConfirmRequest createDetectedEventEventConfirmRequest) {
+        return new APIcreateDetectedEventEventConfirmRequest(id, createDetectedEventEventConfirmRequest);
+    }
+    private okhttp3.Call createDetectedEventEventDismissCall(UUID id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createDetectedEventEventDismissRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/events/{id}/dismiss"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDetectedEventEventDismissValidateBeforeCall(UUID id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createDetectedEventEventDismiss(Async)");
+        }
+        
+        // verify the required parameter 'createDetectedEventEventDismissRequest' is set
+        if (createDetectedEventEventDismissRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDetectedEventEventDismissRequest' when calling createDetectedEventEventDismiss(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDetectedEventEventDismissCall(id, createDetectedEventEventDismissRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DetectedEventEventResponse> createDetectedEventEventDismissWithHttpInfo(UUID id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDetectedEventEventDismissValidateBeforeCall(id, createDetectedEventEventDismissRequest, null);
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDetectedEventEventDismissAsync(UUID id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest, final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDetectedEventEventDismissValidateBeforeCall(id, createDetectedEventEventDismissRequest, _callback);
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDetectedEventEventDismissRequest {
+        private final UUID id;
+        private final CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest;
+
+        private APIcreateDetectedEventEventDismissRequest(UUID id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest) {
+            this.id = id;
+            this.createDetectedEventEventDismissRequest = createDetectedEventEventDismissRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventEventDismiss
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventEventDismissCall(id, createDetectedEventEventDismissRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventEventDismiss request
+         * @return DetectedEventEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DetectedEventEventResponse execute() throws ApiException {
+            ApiResponse<DetectedEventEventResponse> localVarResp = createDetectedEventEventDismissWithHttpInfo(id, createDetectedEventEventDismissRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventEventDismiss request with HTTP info returned
+         * @return ApiResponse&lt;DetectedEventEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DetectedEventEventResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventEventDismissWithHttpInfo(id, createDetectedEventEventDismissRequest);
+        }
+
+        /**
+         * Execute createDetectedEventEventDismiss request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
+            return createDetectedEventEventDismissAsync(id, createDetectedEventEventDismissRequest, _callback);
+        }
+    }
+
+    /**
+     * Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
+     * 
+     * @param id  (required)
+     * @param createDetectedEventEventDismissRequest  (required)
+     * @return APIcreateDetectedEventEventDismissRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDetectedEventEventDismissRequest createDetectedEventEventDismiss(UUID id, CreateDetectedEventEventDismissRequest createDetectedEventEventDismissRequest) {
+        return new APIcreateDetectedEventEventDismissRequest(id, createDetectedEventEventDismissRequest);
+    }
+    private okhttp3.Call createDetectedEventEventRejectCall(UUID id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createDetectedEventEventRejectRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/events/{id}/reject"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDetectedEventEventRejectValidateBeforeCall(UUID id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createDetectedEventEventReject(Async)");
+        }
+        
+        // verify the required parameter 'createDetectedEventEventRejectRequest' is set
+        if (createDetectedEventEventRejectRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDetectedEventEventRejectRequest' when calling createDetectedEventEventReject(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDetectedEventEventRejectCall(id, createDetectedEventEventRejectRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<DetectedEventEventResponse> createDetectedEventEventRejectWithHttpInfo(UUID id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDetectedEventEventRejectValidateBeforeCall(id, createDetectedEventEventRejectRequest, null);
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDetectedEventEventRejectAsync(UUID id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest, final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDetectedEventEventRejectValidateBeforeCall(id, createDetectedEventEventRejectRequest, _callback);
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDetectedEventEventRejectRequest {
+        private final UUID id;
+        private final CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest;
+
+        private APIcreateDetectedEventEventRejectRequest(UUID id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest) {
+            this.id = id;
+            this.createDetectedEventEventRejectRequest = createDetectedEventEventRejectRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventEventReject
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventEventRejectCall(id, createDetectedEventEventRejectRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventEventReject request
+         * @return DetectedEventEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DetectedEventEventResponse execute() throws ApiException {
+            ApiResponse<DetectedEventEventResponse> localVarResp = createDetectedEventEventRejectWithHttpInfo(id, createDetectedEventEventRejectRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventEventReject request with HTTP info returned
+         * @return ApiResponse&lt;DetectedEventEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DetectedEventEventResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventEventRejectWithHttpInfo(id, createDetectedEventEventRejectRequest);
+        }
+
+        /**
+         * Execute createDetectedEventEventReject request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
+            return createDetectedEventEventRejectAsync(id, createDetectedEventEventRejectRequest, _callback);
+        }
+    }
+
+    /**
+     * \&quot;Not this item\&quot;: drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
+     * 
+     * @param id  (required)
+     * @param createDetectedEventEventRejectRequest  (required)
+     * @return APIcreateDetectedEventEventRejectRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDetectedEventEventRejectRequest createDetectedEventEventReject(UUID id, CreateDetectedEventEventRejectRequest createDetectedEventEventRejectRequest) {
+        return new APIcreateDetectedEventEventRejectRequest(id, createDetectedEventEventRejectRequest);
+    }
+    private okhttp3.Call createDetectedEventEventUndoCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -652,85 +1140,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
-     * 
-     * @param id  (required)
-     * @return CreateDetectedEventEventUndoResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventEventUndoResponse createDetectedEventEventUndo(UUID id) throws ApiException {
-        ApiResponse<CreateDetectedEventEventUndoResponse> localVarResp = createDetectedEventEventUndoWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateDetectedEventEventUndoResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventEventUndoResponse> createDetectedEventEventUndoWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<DetectedEventEventResponse> createDetectedEventEventUndoWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventEventUndoValidateBeforeCall(id, null);
-        Type localVarReturnType = new TypeToken<CreateDetectedEventEventUndoResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventEventUndoAsync(UUID id, final ApiCallback<CreateDetectedEventEventUndoResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventEventUndoAsync(UUID id, final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventEventUndoValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateDetectedEventEventUndoResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DetectedEventEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventEventUndoRequest {
+        private final UUID id;
+
+        private APIcreateDetectedEventEventUndoRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createDetectedEventEventUndo
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventEventUndoCall(id, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventEventUndo request
+         * @return DetectedEventEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DetectedEventEventResponse execute() throws ApiException {
+            ApiResponse<DetectedEventEventResponse> localVarResp = createDetectedEventEventUndoWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventEventUndo request with HTTP info returned
+         * @return ApiResponse&lt;DetectedEventEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DetectedEventEventResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventEventUndoWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createDetectedEventEventUndo request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DetectedEventEventResponse> _callback) throws ApiException {
+            return createDetectedEventEventUndoAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventRule
-     * @param createDetectedEventRuleRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
+     * 
+     * @param id  (required)
+     * @return APIcreateDetectedEventEventUndoRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -743,7 +1263,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventRuleCall(CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventEventUndoRequest createDetectedEventEventUndo(UUID id) {
+        return new APIcreateDetectedEventEventUndoRequest(id);
+    }
+    private okhttp3.Call createDetectedEventRuleCall(CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -803,85 +1326,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Create a detection rule: which detected events it applies to (filter + optional condition over any event axis) and what Crossly does then (and else). Without order it is placed most-specific-first, above the default set. Returns the stored rule with its id.
-     * 
-     * @param createDetectedEventRuleRequest  (required)
-     * @return CreateDetectedEventRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventRuleResponse createDetectedEventRule(CreateDetectedEventRuleRequest createDetectedEventRuleRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventRuleResponse> localVarResp = createDetectedEventRuleWithHttpInfo(createDetectedEventRuleRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a detection rule: which detected events it applies to (filter + optional condition over any event axis) and what Crossly does then (and else). Without order it is placed most-specific-first, above the default set. Returns the stored rule with its id.
-     * 
-     * @param createDetectedEventRuleRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventRuleResponse> createDetectedEventRuleWithHttpInfo(CreateDetectedEventRuleRequest createDetectedEventRuleRequest) throws ApiException {
+    private ApiResponse<CreateDetectedEventRuleResponse> createDetectedEventRuleWithHttpInfo(CreateDetectedEventRuleRequest createDetectedEventRuleRequest) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventRuleValidateBeforeCall(createDetectedEventRuleRequest, null);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a detection rule: which detected events it applies to (filter + optional condition over any event axis) and what Crossly does then (and else). Without order it is placed most-specific-first, above the default set. Returns the stored rule with its id. (asynchronously)
-     * 
-     * @param createDetectedEventRuleRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventRuleAsync(CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback<CreateDetectedEventRuleResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventRuleAsync(CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback<CreateDetectedEventRuleResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventRuleValidateBeforeCall(createDetectedEventRuleRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventRuleRequest {
+        private final CreateDetectedEventRuleRequest createDetectedEventRuleRequest;
+
+        private APIcreateDetectedEventRuleRequest(CreateDetectedEventRuleRequest createDetectedEventRuleRequest) {
+            this.createDetectedEventRuleRequest = createDetectedEventRuleRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventRuleCall(createDetectedEventRuleRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventRule request
+         * @return CreateDetectedEventRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventRuleResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventRuleResponse> localVarResp = createDetectedEventRuleWithHttpInfo(createDetectedEventRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventRule request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventRuleResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventRuleWithHttpInfo(createDetectedEventRuleRequest);
+        }
+
+        /**
+         * Execute createDetectedEventRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventRuleResponse> _callback) throws ApiException {
+            return createDetectedEventRuleAsync(createDetectedEventRuleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventRulePlace
-     * @param createDetectedEventRulePlaceRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a detection rule: which detected events it applies to (filter + optional condition over any event axis) and what Crossly does then (and else). Without order it is placed most-specific-first, above the default set. Returns the stored rule with its id.
+     * 
+     * @param createDetectedEventRuleRequest  (required)
+     * @return APIcreateDetectedEventRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -894,7 +1449,205 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventRulePlaceCall(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventRuleRequest createDetectedEventRule(CreateDetectedEventRuleRequest createDetectedEventRuleRequest) {
+        return new APIcreateDetectedEventRuleRequest(createDetectedEventRuleRequest);
+    }
+    private okhttp3.Call createDetectedEventRuleCopyCall(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createDetectedEventRuleCopyRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/rules/{ref}/copy"
+            .replaceAll("\\{" + "ref" + "\\}", localVarApiClient.escapeString(ref.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDetectedEventRuleCopyValidateBeforeCall(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'ref' is set
+        if (ref == null) {
+            throw new ApiException("Missing the required parameter 'ref' when calling createDetectedEventRuleCopy(Async)");
+        }
+        
+        // verify the required parameter 'createDetectedEventRuleCopyRequest' is set
+        if (createDetectedEventRuleCopyRequest == null) {
+            throw new ApiException("Missing the required parameter 'createDetectedEventRuleCopyRequest' when calling createDetectedEventRuleCopy(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDetectedEventRuleCopyCall(ref, createDetectedEventRuleCopyRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateDetectedEventRuleCopyResponse> createDetectedEventRuleCopyWithHttpInfo(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDetectedEventRuleCopyValidateBeforeCall(ref, createDetectedEventRuleCopyRequest, null);
+        Type localVarReturnType = new TypeToken<CreateDetectedEventRuleCopyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDetectedEventRuleCopyAsync(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest, final ApiCallback<CreateDetectedEventRuleCopyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDetectedEventRuleCopyValidateBeforeCall(ref, createDetectedEventRuleCopyRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateDetectedEventRuleCopyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDetectedEventRuleCopyRequest {
+        private final String ref;
+        private final CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest;
+
+        private APIcreateDetectedEventRuleCopyRequest(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest) {
+            this.ref = ref;
+            this.createDetectedEventRuleCopyRequest = createDetectedEventRuleCopyRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventRuleCopy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventRuleCopyCall(ref, createDetectedEventRuleCopyRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventRuleCopy request
+         * @return CreateDetectedEventRuleCopyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventRuleCopyResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventRuleCopyResponse> localVarResp = createDetectedEventRuleCopyWithHttpInfo(ref, createDetectedEventRuleCopyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventRuleCopy request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventRuleCopyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventRuleCopyResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventRuleCopyWithHttpInfo(ref, createDetectedEventRuleCopyRequest);
+        }
+
+        /**
+         * Execute createDetectedEventRuleCopy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventRuleCopyResponse> _callback) throws ApiException {
+            return createDetectedEventRuleCopyAsync(ref, createDetectedEventRuleCopyRequest, _callback);
+        }
+    }
+
+    /**
+     * Copy one rule (a stored id, or default.&lt;key&gt; for the store&#39;s effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.
+     * 
+     * @param ref A rule id, or default.&lt;key&gt; (default:&lt;key&gt; works). (required)
+     * @param createDetectedEventRuleCopyRequest  (required)
+     * @return APIcreateDetectedEventRuleCopyRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDetectedEventRuleCopyRequest createDetectedEventRuleCopy(String ref, CreateDetectedEventRuleCopyRequest createDetectedEventRuleCopyRequest) {
+        return new APIcreateDetectedEventRuleCopyRequest(ref, createDetectedEventRuleCopyRequest);
+    }
+    private okhttp3.Call createDetectedEventRulePlaceCall(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -954,85 +1707,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Save one rule and the whole evaluation order in one transaction: rule.id is an existing id (replace) or any new client id (create); ids is every rule id top-down, naming the rule by that id. Returns the stored rule and the list.
-     * 
-     * @param createDetectedEventRulePlaceRequest  (required)
-     * @return CreateDetectedEventRulePlaceResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventRulePlaceResponse createDetectedEventRulePlace(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventRulePlaceResponse> localVarResp = createDetectedEventRulePlaceWithHttpInfo(createDetectedEventRulePlaceRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save one rule and the whole evaluation order in one transaction: rule.id is an existing id (replace) or any new client id (create); ids is every rule id top-down, naming the rule by that id. Returns the stored rule and the list.
-     * 
-     * @param createDetectedEventRulePlaceRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventRulePlaceResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventRulePlaceResponse> createDetectedEventRulePlaceWithHttpInfo(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest) throws ApiException {
+    private ApiResponse<CreateDetectedEventRulePlaceResponse> createDetectedEventRulePlaceWithHttpInfo(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventRulePlaceValidateBeforeCall(createDetectedEventRulePlaceRequest, null);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRulePlaceResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Save one rule and the whole evaluation order in one transaction: rule.id is an existing id (replace) or any new client id (create); ids is every rule id top-down, naming the rule by that id. Returns the stored rule and the list. (asynchronously)
-     * 
-     * @param createDetectedEventRulePlaceRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventRulePlaceAsync(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest, final ApiCallback<CreateDetectedEventRulePlaceResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventRulePlaceAsync(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest, final ApiCallback<CreateDetectedEventRulePlaceResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventRulePlaceValidateBeforeCall(createDetectedEventRulePlaceRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRulePlaceResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventRulePlaceRequest {
+        private final CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest;
+
+        private APIcreateDetectedEventRulePlaceRequest(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest) {
+            this.createDetectedEventRulePlaceRequest = createDetectedEventRulePlaceRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventRulePlace
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventRulePlaceCall(createDetectedEventRulePlaceRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventRulePlace request
+         * @return CreateDetectedEventRulePlaceResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventRulePlaceResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventRulePlaceResponse> localVarResp = createDetectedEventRulePlaceWithHttpInfo(createDetectedEventRulePlaceRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventRulePlace request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventRulePlaceResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventRulePlaceResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventRulePlaceWithHttpInfo(createDetectedEventRulePlaceRequest);
+        }
+
+        /**
+         * Execute createDetectedEventRulePlace request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventRulePlaceResponse> _callback) throws ApiException {
+            return createDetectedEventRulePlaceAsync(createDetectedEventRulePlaceRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventRuleReorder
-     * @param createDetectedEventRuleReorderRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Save one rule and the whole evaluation order in one transaction: rule.id is an existing id (replace) or any new client id (create); ids is every rule id top-down, naming the rule by that id. Returns the stored rule and the list.
+     * 
+     * @param createDetectedEventRulePlaceRequest  (required)
+     * @return APIcreateDetectedEventRulePlaceRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1045,7 +1830,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventRuleReorderCall(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventRulePlaceRequest createDetectedEventRulePlace(CreateDetectedEventRulePlaceRequest createDetectedEventRulePlaceRequest) {
+        return new APIcreateDetectedEventRulePlaceRequest(createDetectedEventRulePlaceRequest);
+    }
+    private okhttp3.Call createDetectedEventRuleReorderCall(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1105,85 +1893,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Set the evaluation order: ids top-down, defaults included (ids from the rules list). Rules are re-numbered 10, 20, 30…; a default moved above one of your rules is stored as your edit. Returns the list.
-     * 
-     * @param createDetectedEventRuleReorderRequest  (required)
-     * @return CreateDetectedEventRuleReorderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventRuleReorderResponse createDetectedEventRuleReorder(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventRuleReorderResponse> localVarResp = createDetectedEventRuleReorderWithHttpInfo(createDetectedEventRuleReorderRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set the evaluation order: ids top-down, defaults included (ids from the rules list). Rules are re-numbered 10, 20, 30…; a default moved above one of your rules is stored as your edit. Returns the list.
-     * 
-     * @param createDetectedEventRuleReorderRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventRuleReorderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventRuleReorderResponse> createDetectedEventRuleReorderWithHttpInfo(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest) throws ApiException {
+    private ApiResponse<CreateDetectedEventRuleReorderResponse> createDetectedEventRuleReorderWithHttpInfo(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventRuleReorderValidateBeforeCall(createDetectedEventRuleReorderRequest, null);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleReorderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Set the evaluation order: ids top-down, defaults included (ids from the rules list). Rules are re-numbered 10, 20, 30…; a default moved above one of your rules is stored as your edit. Returns the list. (asynchronously)
-     * 
-     * @param createDetectedEventRuleReorderRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventRuleReorderAsync(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest, final ApiCallback<CreateDetectedEventRuleReorderResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventRuleReorderAsync(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest, final ApiCallback<CreateDetectedEventRuleReorderResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventRuleReorderValidateBeforeCall(createDetectedEventRuleReorderRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleReorderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventRuleReorderRequest {
+        private final CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest;
+
+        private APIcreateDetectedEventRuleReorderRequest(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest) {
+            this.createDetectedEventRuleReorderRequest = createDetectedEventRuleReorderRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventRuleReorder
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventRuleReorderCall(createDetectedEventRuleReorderRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventRuleReorder request
+         * @return CreateDetectedEventRuleReorderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventRuleReorderResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventRuleReorderResponse> localVarResp = createDetectedEventRuleReorderWithHttpInfo(createDetectedEventRuleReorderRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventRuleReorder request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventRuleReorderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventRuleReorderResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventRuleReorderWithHttpInfo(createDetectedEventRuleReorderRequest);
+        }
+
+        /**
+         * Execute createDetectedEventRuleReorder request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventRuleReorderResponse> _callback) throws ApiException {
+            return createDetectedEventRuleReorderAsync(createDetectedEventRuleReorderRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventRuleResetDefault
-     * @param createDetectedEventRuleResetDefaultRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Set the evaluation order: ids top-down, defaults included (ids from the rules list). Rules are re-numbered 10, 20, 30…; a default moved above one of your rules is stored as your edit. Returns the list.
+     * 
+     * @param createDetectedEventRuleReorderRequest  (required)
+     * @return APIcreateDetectedEventRuleReorderRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1196,7 +2016,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventRuleResetDefaultCall(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventRuleReorderRequest createDetectedEventRuleReorder(CreateDetectedEventRuleReorderRequest createDetectedEventRuleReorderRequest) {
+        return new APIcreateDetectedEventRuleReorderRequest(createDetectedEventRuleReorderRequest);
+    }
+    private okhttp3.Call createDetectedEventRuleResetDefaultCall(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1256,85 +2079,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Drop your edits of the shipped default rules (keys, or all when omitted). Returns the list.
-     * 
-     * @param createDetectedEventRuleResetDefaultRequest  (required)
-     * @return CreateDetectedEventRuleReorderResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventRuleReorderResponse createDetectedEventRuleResetDefault(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventRuleReorderResponse> localVarResp = createDetectedEventRuleResetDefaultWithHttpInfo(createDetectedEventRuleResetDefaultRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Drop your edits of the shipped default rules (keys, or all when omitted). Returns the list.
-     * 
-     * @param createDetectedEventRuleResetDefaultRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventRuleReorderResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventRuleReorderResponse> createDetectedEventRuleResetDefaultWithHttpInfo(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest) throws ApiException {
+    private ApiResponse<CreateDetectedEventRuleReorderResponse> createDetectedEventRuleResetDefaultWithHttpInfo(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventRuleResetDefaultValidateBeforeCall(createDetectedEventRuleResetDefaultRequest, null);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleReorderResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Drop your edits of the shipped default rules (keys, or all when omitted). Returns the list. (asynchronously)
-     * 
-     * @param createDetectedEventRuleResetDefaultRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventRuleResetDefaultAsync(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest, final ApiCallback<CreateDetectedEventRuleReorderResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventRuleResetDefaultAsync(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest, final ApiCallback<CreateDetectedEventRuleReorderResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventRuleResetDefaultValidateBeforeCall(createDetectedEventRuleResetDefaultRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleReorderResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventRuleResetDefaultRequest {
+        private final CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest;
+
+        private APIcreateDetectedEventRuleResetDefaultRequest(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest) {
+            this.createDetectedEventRuleResetDefaultRequest = createDetectedEventRuleResetDefaultRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventRuleResetDefault
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventRuleResetDefaultCall(createDetectedEventRuleResetDefaultRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventRuleResetDefault request
+         * @return CreateDetectedEventRuleReorderResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventRuleReorderResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventRuleReorderResponse> localVarResp = createDetectedEventRuleResetDefaultWithHttpInfo(createDetectedEventRuleResetDefaultRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventRuleResetDefault request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventRuleReorderResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventRuleReorderResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventRuleResetDefaultWithHttpInfo(createDetectedEventRuleResetDefaultRequest);
+        }
+
+        /**
+         * Execute createDetectedEventRuleResetDefault request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventRuleReorderResponse> _callback) throws ApiException {
+            return createDetectedEventRuleResetDefaultAsync(createDetectedEventRuleResetDefaultRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventSimulate
-     * @param createDetectedEventSimulateRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Drop your edits of the shipped default rules (keys, or all when omitted). Returns the list.
+     * 
+     * @param createDetectedEventRuleResetDefaultRequest  (required)
+     * @return APIcreateDetectedEventRuleResetDefaultRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1347,7 +2202,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventSimulateCall(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefault(CreateDetectedEventRuleResetDefaultRequest createDetectedEventRuleResetDefaultRequest) {
+        return new APIcreateDetectedEventRuleResetDefaultRequest(createDetectedEventRuleResetDefaultRequest);
+    }
+    private okhttp3.Call createDetectedEventSimulateCall(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1407,85 +2265,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Run one event through the rules without acting: the winning rule, rules it shadowed, the trace, the guards that held actions back and the plan per target with how it would run (direct / relay / ask / skip). event needs only kind; every axis left out takes its default. rules &#x3D; an unsaved draft list.
-     * 
-     * @param createDetectedEventSimulateRequest  (required)
-     * @return CreateDetectedEventSimulateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventSimulateResponse createDetectedEventSimulate(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventSimulateResponse> localVarResp = createDetectedEventSimulateWithHttpInfo(createDetectedEventSimulateRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Run one event through the rules without acting: the winning rule, rules it shadowed, the trace, the guards that held actions back and the plan per target with how it would run (direct / relay / ask / skip). event needs only kind; every axis left out takes its default. rules &#x3D; an unsaved draft list.
-     * 
-     * @param createDetectedEventSimulateRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventSimulateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventSimulateResponse> createDetectedEventSimulateWithHttpInfo(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest) throws ApiException {
+    private ApiResponse<CreateDetectedEventSimulateResponse> createDetectedEventSimulateWithHttpInfo(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventSimulateValidateBeforeCall(createDetectedEventSimulateRequest, null);
         Type localVarReturnType = new TypeToken<CreateDetectedEventSimulateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Run one event through the rules without acting: the winning rule, rules it shadowed, the trace, the guards that held actions back and the plan per target with how it would run (direct / relay / ask / skip). event needs only kind; every axis left out takes its default. rules &#x3D; an unsaved draft list. (asynchronously)
-     * 
-     * @param createDetectedEventSimulateRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventSimulateAsync(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest, final ApiCallback<CreateDetectedEventSimulateResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventSimulateAsync(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest, final ApiCallback<CreateDetectedEventSimulateResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventSimulateValidateBeforeCall(createDetectedEventSimulateRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDetectedEventSimulateResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventSimulateRequest {
+        private final CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest;
+
+        private APIcreateDetectedEventSimulateRequest(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest) {
+            this.createDetectedEventSimulateRequest = createDetectedEventSimulateRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventSimulate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventSimulateCall(createDetectedEventSimulateRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventSimulate request
+         * @return CreateDetectedEventSimulateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventSimulateResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventSimulateResponse> localVarResp = createDetectedEventSimulateWithHttpInfo(createDetectedEventSimulateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventSimulate request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventSimulateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventSimulateResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventSimulateWithHttpInfo(createDetectedEventSimulateRequest);
+        }
+
+        /**
+         * Execute createDetectedEventSimulate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventSimulateResponse> _callback) throws ApiException {
+            return createDetectedEventSimulateAsync(createDetectedEventSimulateRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createDetectedEventSimulateImpact
-     * @param createDetectedEventSimulateImpactRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Run one event through the rules without acting: the winning rule, rules it shadowed, the trace, the guards that held actions back and the plan per target with how it would run (direct / relay / ask / skip). event needs only kind; every axis left out takes its default. rules &#x3D; an unsaved draft list.
+     * 
+     * @param createDetectedEventSimulateRequest  (required)
+     * @return APIcreateDetectedEventSimulateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1498,7 +2388,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createDetectedEventSimulateImpactCall(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventSimulateRequest createDetectedEventSimulate(CreateDetectedEventSimulateRequest createDetectedEventSimulateRequest) {
+        return new APIcreateDetectedEventSimulateRequest(createDetectedEventSimulateRequest);
+    }
+    private okhttp3.Call createDetectedEventSimulateImpactCall(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1558,86 +2451,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * What a rule edit would change: your detected events of the last days (default 30, at most 500) re-resolved against the draft rules and against the stored ones. Per event: winning rule and actions before and after, and whether it changed. Nothing runs.
-     * 
-     * @param createDetectedEventSimulateImpactRequest  (required)
-     * @return CreateDetectedEventSimulateImpactResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventSimulateImpactResponse createDetectedEventSimulateImpact(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventSimulateImpactResponse> localVarResp = createDetectedEventSimulateImpactWithHttpInfo(createDetectedEventSimulateImpactRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * What a rule edit would change: your detected events of the last days (default 30, at most 500) re-resolved against the draft rules and against the stored ones. Per event: winning rule and actions before and after, and whether it changed. Nothing runs.
-     * 
-     * @param createDetectedEventSimulateImpactRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventSimulateImpactResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventSimulateImpactResponse> createDetectedEventSimulateImpactWithHttpInfo(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest) throws ApiException {
+    private ApiResponse<CreateDetectedEventSimulateImpactResponse> createDetectedEventSimulateImpactWithHttpInfo(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest) throws ApiException {
         okhttp3.Call localVarCall = createDetectedEventSimulateImpactValidateBeforeCall(createDetectedEventSimulateImpactRequest, null);
         Type localVarReturnType = new TypeToken<CreateDetectedEventSimulateImpactResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What a rule edit would change: your detected events of the last days (default 30, at most 500) re-resolved against the draft rules and against the stored ones. Per event: winning rule and actions before and after, and whether it changed. Nothing runs. (asynchronously)
-     * 
-     * @param createDetectedEventSimulateImpactRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createDetectedEventSimulateImpactAsync(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest, final ApiCallback<CreateDetectedEventSimulateImpactResponse> _callback) throws ApiException {
+    private okhttp3.Call createDetectedEventSimulateImpactAsync(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest, final ApiCallback<CreateDetectedEventSimulateImpactResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDetectedEventSimulateImpactValidateBeforeCall(createDetectedEventSimulateImpactRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDetectedEventSimulateImpactResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateDetectedEventSimulateImpactRequest {
+        private final CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest;
+
+        private APIcreateDetectedEventSimulateImpactRequest(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest) {
+            this.createDetectedEventSimulateImpactRequest = createDetectedEventSimulateImpactRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventSimulateImpact
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventSimulateImpactCall(createDetectedEventSimulateImpactRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventSimulateImpact request
+         * @return CreateDetectedEventSimulateImpactResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventSimulateImpactResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventSimulateImpactResponse> localVarResp = createDetectedEventSimulateImpactWithHttpInfo(createDetectedEventSimulateImpactRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventSimulateImpact request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventSimulateImpactResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventSimulateImpactResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventSimulateImpactWithHttpInfo(createDetectedEventSimulateImpactRequest);
+        }
+
+        /**
+         * Execute createDetectedEventSimulateImpact request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventSimulateImpactResponse> _callback) throws ApiException {
+            return createDetectedEventSimulateImpactAsync(createDetectedEventSimulateImpactRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createEmailEventConfirm
-     * @param id  (required)
-     * @param createEmailEventConfirmRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What a rule edit would change: your detected events of the last days (default 30, at most 500) re-resolved against the draft rules and against the stored ones. Per event: winning rule and actions before and after, and whether it changed. Nothing runs.
+     * 
+     * @param createDetectedEventSimulateImpactRequest  (required)
+     * @return APIcreateDetectedEventSimulateImpactRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1650,7 +2574,196 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createEmailEventConfirmCall(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest, final ApiCallback _callback) throws ApiException {
+    public APIcreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpact(CreateDetectedEventSimulateImpactRequest createDetectedEventSimulateImpactRequest) {
+        return new APIcreateDetectedEventSimulateImpactRequest(createDetectedEventSimulateImpactRequest);
+    }
+    private okhttp3.Call createDetectedEventStartingPointPreviewCall(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateDetectedEventStartingPointRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/starting-point/preview";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDetectedEventStartingPointPreviewValidateBeforeCall(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateDetectedEventStartingPointRequest' is set
+        if (updateDetectedEventStartingPointRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateDetectedEventStartingPointRequest' when calling createDetectedEventStartingPointPreview(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createDetectedEventStartingPointPreviewCall(updateDetectedEventStartingPointRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateDetectedEventStartingPointPreviewResponse> createDetectedEventStartingPointPreviewWithHttpInfo(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDetectedEventStartingPointPreviewValidateBeforeCall(updateDetectedEventStartingPointRequest, null);
+        Type localVarReturnType = new TypeToken<CreateDetectedEventStartingPointPreviewResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createDetectedEventStartingPointPreviewAsync(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest, final ApiCallback<CreateDetectedEventStartingPointPreviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDetectedEventStartingPointPreviewValidateBeforeCall(updateDetectedEventStartingPointRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateDetectedEventStartingPointPreviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateDetectedEventStartingPointPreviewRequest {
+        private final UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest;
+
+        private APIcreateDetectedEventStartingPointPreviewRequest(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest) {
+            this.updateDetectedEventStartingPointRequest = updateDetectedEventStartingPointRequest;
+        }
+
+        /**
+         * Build call for createDetectedEventStartingPointPreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createDetectedEventStartingPointPreviewCall(updateDetectedEventStartingPointRequest, _callback);
+        }
+
+        /**
+         * Execute createDetectedEventStartingPointPreview request
+         * @return CreateDetectedEventStartingPointPreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventStartingPointPreviewResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventStartingPointPreviewResponse> localVarResp = createDetectedEventStartingPointPreviewWithHttpInfo(updateDetectedEventStartingPointRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createDetectedEventStartingPointPreview request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventStartingPointPreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventStartingPointPreviewResponse> executeWithHttpInfo() throws ApiException {
+            return createDetectedEventStartingPointPreviewWithHttpInfo(updateDetectedEventStartingPointRequest);
+        }
+
+        /**
+         * Execute createDetectedEventStartingPointPreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventStartingPointPreviewResponse> _callback) throws ApiException {
+            return createDetectedEventStartingPointPreviewAsync(updateDetectedEventStartingPointRequest, _callback);
+        }
+    }
+
+    /**
+     * What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
+     * 
+     * @param updateDetectedEventStartingPointRequest  (required)
+     * @return APIcreateDetectedEventStartingPointPreviewRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateDetectedEventStartingPointPreviewRequest createDetectedEventStartingPointPreview(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest) {
+        return new APIcreateDetectedEventStartingPointPreviewRequest(updateDetectedEventStartingPointRequest);
+    }
+    private okhttp3.Call createEmailEventConfirmCall(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1716,88 +2829,120 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
-     * 
-     * @param id  (required)
-     * @param createEmailEventConfirmRequest  (required)
-     * @return CreateEmailEventConfirmResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateEmailEventConfirmResponse createEmailEventConfirm(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest) throws ApiException {
-        ApiResponse<CreateEmailEventConfirmResponse> localVarResp = createEmailEventConfirmWithHttpInfo(id, createEmailEventConfirmRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
-     * 
-     * @param id  (required)
-     * @param createEmailEventConfirmRequest  (required)
-     * @return ApiResponse&lt;CreateEmailEventConfirmResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateEmailEventConfirmResponse> createEmailEventConfirmWithHttpInfo(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest) throws ApiException {
+    private ApiResponse<CreateEmailEventConfirmResponse> createEmailEventConfirmWithHttpInfo(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest) throws ApiException {
         okhttp3.Call localVarCall = createEmailEventConfirmValidateBeforeCall(id, createEmailEventConfirmRequest, null);
         Type localVarReturnType = new TypeToken<CreateEmailEventConfirmResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param createEmailEventConfirmRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createEmailEventConfirmAsync(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest, final ApiCallback<CreateEmailEventConfirmResponse> _callback) throws ApiException {
+    private okhttp3.Call createEmailEventConfirmAsync(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest, final ApiCallback<CreateEmailEventConfirmResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createEmailEventConfirmValidateBeforeCall(id, createEmailEventConfirmRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateEmailEventConfirmResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateEmailEventConfirmRequest {
+        private final UUID id;
+        private final CreateEmailEventConfirmRequest createEmailEventConfirmRequest;
+
+        private APIcreateEmailEventConfirmRequest(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest) {
+            this.id = id;
+            this.createEmailEventConfirmRequest = createEmailEventConfirmRequest;
+        }
+
+        /**
+         * Build call for createEmailEventConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createEmailEventConfirmCall(id, createEmailEventConfirmRequest, _callback);
+        }
+
+        /**
+         * Execute createEmailEventConfirm request
+         * @return CreateEmailEventConfirmResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateEmailEventConfirmResponse execute() throws ApiException {
+            ApiResponse<CreateEmailEventConfirmResponse> localVarResp = createEmailEventConfirmWithHttpInfo(id, createEmailEventConfirmRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createEmailEventConfirm request with HTTP info returned
+         * @return ApiResponse&lt;CreateEmailEventConfirmResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateEmailEventConfirmResponse> executeWithHttpInfo() throws ApiException {
+            return createEmailEventConfirmWithHttpInfo(id, createEmailEventConfirmRequest);
+        }
+
+        /**
+         * Execute createEmailEventConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateEmailEventConfirmResponse> _callback) throws ApiException {
+            return createEmailEventConfirmAsync(id, createEmailEventConfirmRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createEmailEventDismiss
+     * Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createEmailEventConfirmRequest  (required)
+     * @return APIcreateEmailEventConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1810,7 +2955,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createEmailEventDismissCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateEmailEventConfirmRequest createEmailEventConfirm(UUID id, CreateEmailEventConfirmRequest createEmailEventConfirmRequest) {
+        return new APIcreateEmailEventConfirmRequest(id, createEmailEventConfirmRequest);
+    }
+    private okhttp3.Call createEmailEventDismissCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1871,85 +3019,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Dismiss an email-detected event (\&quot;not a sale\&quot;): closes the card without acting.
-     * 
-     * @param id  (required)
-     * @return IdStatusResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public IdStatusResponse createEmailEventDismiss(UUID id) throws ApiException {
-        ApiResponse<IdStatusResponse> localVarResp = createEmailEventDismissWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Dismiss an email-detected event (\&quot;not a sale\&quot;): closes the card without acting.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;IdStatusResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<IdStatusResponse> createEmailEventDismissWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<IdStatusResponse> createEmailEventDismissWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createEmailEventDismissValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<IdStatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Dismiss an email-detected event (\&quot;not a sale\&quot;): closes the card without acting. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createEmailEventDismissAsync(UUID id, final ApiCallback<IdStatusResponse> _callback) throws ApiException {
+    private okhttp3.Call createEmailEventDismissAsync(UUID id, final ApiCallback<IdStatusResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createEmailEventDismissValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<IdStatusResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateEmailEventDismissRequest {
+        private final UUID id;
+
+        private APIcreateEmailEventDismissRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createEmailEventDismiss
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createEmailEventDismissCall(id, _callback);
+        }
+
+        /**
+         * Execute createEmailEventDismiss request
+         * @return IdStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public IdStatusResponse execute() throws ApiException {
+            ApiResponse<IdStatusResponse> localVarResp = createEmailEventDismissWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createEmailEventDismiss request with HTTP info returned
+         * @return ApiResponse&lt;IdStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<IdStatusResponse> executeWithHttpInfo() throws ApiException {
+            return createEmailEventDismissWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createEmailEventDismiss request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<IdStatusResponse> _callback) throws ApiException {
+            return createEmailEventDismissAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createEventPolicyDecisionConfirm
+     * Dismiss an email-detected event (\&quot;not a sale\&quot;): closes the card without acting.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateEmailEventDismissRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1962,7 +3142,197 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createEventPolicyDecisionConfirmCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateEmailEventDismissRequest createEmailEventDismiss(UUID id) {
+        return new APIcreateEmailEventDismissRequest(id);
+    }
+    private okhttp3.Call createEmailEventReprocessCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/email-events/{id}/reprocess"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createEmailEventReprocessValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createEmailEventReprocess(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createEmailEventReprocessCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetEmailEventResponse> createEmailEventReprocessWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = createEmailEventReprocessValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetEmailEventResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createEmailEventReprocessAsync(UUID id, final ApiCallback<GetEmailEventResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createEmailEventReprocessValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetEmailEventResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateEmailEventReprocessRequest {
+        private final UUID id;
+
+        private APIcreateEmailEventReprocessRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createEmailEventReprocess
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createEmailEventReprocessCall(id, _callback);
+        }
+
+        /**
+         * Execute createEmailEventReprocess request
+         * @return GetEmailEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetEmailEventResponse execute() throws ApiException {
+            ApiResponse<GetEmailEventResponse> localVarResp = createEmailEventReprocessWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createEmailEventReprocess request with HTTP info returned
+         * @return ApiResponse&lt;GetEmailEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetEmailEventResponse> executeWithHttpInfo() throws ApiException {
+            return createEmailEventReprocessWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createEmailEventReprocess request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetEmailEventResponse> _callback) throws ApiException {
+            return createEmailEventReprocessAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
+     * 
+     * @param id  (required)
+     * @return APIcreateEmailEventReprocessRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateEmailEventReprocessRequest createEmailEventReprocess(UUID id) {
+        return new APIcreateEmailEventReprocessRequest(id);
+    }
+    private okhttp3.Call createEventPolicyDecisionConfirmCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2009,6 +3379,7 @@ public class ActivityApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call createEventPolicyDecisionConfirmValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
         
@@ -2023,85 +3394,125 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
-     * 
-     * @param id  (required)
-     * @return CreateEventPolicyDecisionConfirmResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateEventPolicyDecisionConfirmResponse createEventPolicyDecisionConfirm(UUID id) throws ApiException {
-        ApiResponse<CreateEventPolicyDecisionConfirmResponse> localVarResp = createEventPolicyDecisionConfirmWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateEventPolicyDecisionConfirmResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateEventPolicyDecisionConfirmResponse> createEventPolicyDecisionConfirmWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<CreateEventPolicyDecisionConfirmResponse> createEventPolicyDecisionConfirmWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createEventPolicyDecisionConfirmValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateEventPolicyDecisionConfirmResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createEventPolicyDecisionConfirmAsync(UUID id, final ApiCallback<CreateEventPolicyDecisionConfirmResponse> _callback) throws ApiException {
+    private okhttp3.Call createEventPolicyDecisionConfirmAsync(UUID id, final ApiCallback<CreateEventPolicyDecisionConfirmResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createEventPolicyDecisionConfirmValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateEventPolicyDecisionConfirmResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateEventPolicyDecisionConfirmRequest {
+        private final UUID id;
+
+        private APIcreateEventPolicyDecisionConfirmRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createEventPolicyDecisionConfirm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createEventPolicyDecisionConfirmCall(id, _callback);
+        }
+
+        /**
+         * Execute createEventPolicyDecisionConfirm request
+         * @return CreateEventPolicyDecisionConfirmResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public CreateEventPolicyDecisionConfirmResponse execute() throws ApiException {
+            ApiResponse<CreateEventPolicyDecisionConfirmResponse> localVarResp = createEventPolicyDecisionConfirmWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createEventPolicyDecisionConfirm request with HTTP info returned
+         * @return ApiResponse&lt;CreateEventPolicyDecisionConfirmResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<CreateEventPolicyDecisionConfirmResponse> executeWithHttpInfo() throws ApiException {
+            return createEventPolicyDecisionConfirmWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createEventPolicyDecisionConfirm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<CreateEventPolicyDecisionConfirmResponse> _callback) throws ApiException {
+            return createEventPolicyDecisionConfirmAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteDetectedEventRule
+     * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateEventPolicyDecisionConfirmRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2113,8 +3524,13 @@ public class ActivityApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call deleteDetectedEventRuleCall(String id, final ApiCallback _callback) throws ApiException {
+    @Deprecated
+    public APIcreateEventPolicyDecisionConfirmRequest createEventPolicyDecisionConfirm(UUID id) {
+        return new APIcreateEventPolicyDecisionConfirmRequest(id);
+    }
+    private okhttp3.Call deleteDetectedEventRuleCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2175,85 +3591,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Delete a detection rule. Deleting your edit of a default (its id, or default:&lt;key&gt;) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too.
-     * 
-     * @param id  (required)
-     * @return DeleteStoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteStoryResponse deleteDetectedEventRule(String id) throws ApiException {
-        ApiResponse<DeleteStoryResponse> localVarResp = deleteDetectedEventRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a detection rule. Deleting your edit of a default (its id, or default:&lt;key&gt;) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteStoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteStoryResponse> deleteDetectedEventRuleWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteStoryResponse> deleteDetectedEventRuleWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteDetectedEventRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a detection rule. Deleting your edit of a default (its id, or default:&lt;key&gt;) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteDetectedEventRuleAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteDetectedEventRuleAsync(String id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteDetectedEventRuleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteDetectedEventRuleRequest {
+        private final String id;
+
+        private APIdeleteDetectedEventRuleRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteDetectedEventRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteDetectedEventRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteDetectedEventRule request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteDetectedEventRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteDetectedEventRule request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteDetectedEventRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteDetectedEventRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteDetectedEventRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteEventPolicyRule
+     * Delete a detection rule. Deleting your edit of a default (its id, or default:&lt;key&gt;) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteDetectedEventRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2266,7 +3714,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteEventPolicyRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteDetectedEventRuleRequest deleteDetectedEventRule(String id) {
+        return new APIdeleteDetectedEventRuleRequest(id);
+    }
+    private okhttp3.Call deleteEventPolicyRuleCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2313,6 +3764,7 @@ public class ActivityApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call deleteEventPolicyRuleValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
         
@@ -2327,85 +3779,125 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Delete a rule: its cell falls back to the next scope (platform → global → the built-in default).
-     * 
-     * @param id  (required)
-     * @return DeleteStoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteStoryResponse deleteEventPolicyRule(UUID id) throws ApiException {
-        ApiResponse<DeleteStoryResponse> localVarResp = deleteEventPolicyRuleWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a rule: its cell falls back to the next scope (platform → global → the built-in default).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteStoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteStoryResponse> deleteEventPolicyRuleWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<DeleteStoryResponse> deleteEventPolicyRuleWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteEventPolicyRuleValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a rule: its cell falls back to the next scope (platform → global → the built-in default). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteEventPolicyRuleAsync(UUID id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteEventPolicyRuleAsync(UUID id, final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteEventPolicyRuleValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteStoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteEventPolicyRuleRequest {
+        private final UUID id;
+
+        private APIdeleteEventPolicyRuleRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteEventPolicyRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteEventPolicyRuleCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteEventPolicyRule request
+         * @return DeleteStoryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public DeleteStoryResponse execute() throws ApiException {
+            ApiResponse<DeleteStoryResponse> localVarResp = deleteEventPolicyRuleWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteEventPolicyRule request with HTTP info returned
+         * @return ApiResponse&lt;DeleteStoryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<DeleteStoryResponse> executeWithHttpInfo() throws ApiException {
+            return deleteEventPolicyRuleWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteEventPolicyRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteStoryResponse> _callback) throws ApiException {
+            return deleteEventPolicyRuleAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getActionLog
+     * Delete a rule: its cell falls back to the next scope (platform → global → the built-in default).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteEventPolicyRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2417,8 +3909,13 @@ public class ActivityApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call getActionLogCall(UUID id, final ApiCallback _callback) throws ApiException {
+    @Deprecated
+    public APIdeleteEventPolicyRuleRequest deleteEventPolicyRule(UUID id) {
+        return new APIdeleteEventPolicyRuleRequest(id);
+    }
+    private okhttp3.Call getActionLogCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2479,85 +3976,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * One Activity Log event by id, with &#x60;view&#x60; including its steps and, for bulk jobs, its children.
-     * 
-     * @param id  (required)
-     * @return ListActionLogItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListActionLogItem getActionLog(UUID id) throws ApiException {
-        ApiResponse<ListActionLogItem> localVarResp = getActionLogWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One Activity Log event by id, with &#x60;view&#x60; including its steps and, for bulk jobs, its children.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListActionLogItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListActionLogItem> getActionLogWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<ListActionLogItem> getActionLogWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getActionLogValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListActionLogItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One Activity Log event by id, with &#x60;view&#x60; including its steps and, for bulk jobs, its children. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getActionLogAsync(UUID id, final ApiCallback<ListActionLogItem> _callback) throws ApiException {
+    private okhttp3.Call getActionLogAsync(UUID id, final ApiCallback<ListActionLogItem> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getActionLogValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListActionLogItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetActionLogRequest {
+        private final UUID id;
+
+        private APIgetActionLogRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getActionLog
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getActionLogCall(id, _callback);
+        }
+
+        /**
+         * Execute getActionLog request
+         * @return ListActionLogItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListActionLogItem execute() throws ApiException {
+            ApiResponse<ListActionLogItem> localVarResp = getActionLogWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getActionLog request with HTTP info returned
+         * @return ApiResponse&lt;ListActionLogItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListActionLogItem> executeWithHttpInfo() throws ApiException {
+            return getActionLogWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getActionLog request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListActionLogItem> _callback) throws ApiException {
+            return getActionLogAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getActionLogExport
-     * @param exportId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One Activity Log event by id, with &#x60;view&#x60; including its steps and, for bulk jobs, its children.
+     * 
+     * @param id  (required)
+     * @return APIgetActionLogRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2570,7 +4099,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getActionLogExportCall(String exportId, final ApiCallback _callback) throws ApiException {
+    public APIgetActionLogRequest getActionLog(UUID id) {
+        return new APIgetActionLogRequest(id);
+    }
+    private okhttp3.Call getActionLogExportCall(String exportId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2631,85 +4163,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * The state of one Activity Log export.
-     * 
-     * @param exportId  (required)
-     * @return GetActionLogExportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetActionLogExportResponse getActionLogExport(String exportId) throws ApiException {
-        ApiResponse<GetActionLogExportResponse> localVarResp = getActionLogExportWithHttpInfo(exportId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The state of one Activity Log export.
-     * 
-     * @param exportId  (required)
-     * @return ApiResponse&lt;GetActionLogExportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetActionLogExportResponse> getActionLogExportWithHttpInfo(String exportId) throws ApiException {
+    private ApiResponse<GetActionLogExportResponse> getActionLogExportWithHttpInfo(String exportId) throws ApiException {
         okhttp3.Call localVarCall = getActionLogExportValidateBeforeCall(exportId, null);
         Type localVarReturnType = new TypeToken<GetActionLogExportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The state of one Activity Log export. (asynchronously)
-     * 
-     * @param exportId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getActionLogExportAsync(String exportId, final ApiCallback<GetActionLogExportResponse> _callback) throws ApiException {
+    private okhttp3.Call getActionLogExportAsync(String exportId, final ApiCallback<GetActionLogExportResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getActionLogExportValidateBeforeCall(exportId, _callback);
         Type localVarReturnType = new TypeToken<GetActionLogExportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetActionLogExportRequest {
+        private final String exportId;
+
+        private APIgetActionLogExportRequest(String exportId) {
+            this.exportId = exportId;
+        }
+
+        /**
+         * Build call for getActionLogExport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getActionLogExportCall(exportId, _callback);
+        }
+
+        /**
+         * Execute getActionLogExport request
+         * @return GetActionLogExportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetActionLogExportResponse execute() throws ApiException {
+            ApiResponse<GetActionLogExportResponse> localVarResp = getActionLogExportWithHttpInfo(exportId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getActionLogExport request with HTTP info returned
+         * @return ApiResponse&lt;GetActionLogExportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetActionLogExportResponse> executeWithHttpInfo() throws ApiException {
+            return getActionLogExportWithHttpInfo(exportId);
+        }
+
+        /**
+         * Execute getActionLogExport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetActionLogExportResponse> _callback) throws ApiException {
+            return getActionLogExportAsync(exportId, _callback);
+        }
+    }
+
     /**
-     * Build call for getActionLogExportDownload
+     * The state of one Activity Log export.
+     * 
      * @param exportId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetActionLogExportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2722,7 +4286,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getActionLogExportDownloadCall(String exportId, final ApiCallback _callback) throws ApiException {
+    public APIgetActionLogExportRequest getActionLogExport(String exportId) {
+        return new APIgetActionLogExportRequest(exportId);
+    }
+    private okhttp3.Call getActionLogExportDownloadCall(String exportId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2783,84 +4350,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Download a finished Activity Log export (for 24 hours after it completes).
-     * 
-     * @param exportId  (required)
-     * @return GetActionLogExportDownloadResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetActionLogExportDownloadResponse getActionLogExportDownload(String exportId) throws ApiException {
-        ApiResponse<GetActionLogExportDownloadResponse> localVarResp = getActionLogExportDownloadWithHttpInfo(exportId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Download a finished Activity Log export (for 24 hours after it completes).
-     * 
-     * @param exportId  (required)
-     * @return ApiResponse&lt;GetActionLogExportDownloadResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetActionLogExportDownloadResponse> getActionLogExportDownloadWithHttpInfo(String exportId) throws ApiException {
+    private ApiResponse<GetActionLogExportDownloadResponse> getActionLogExportDownloadWithHttpInfo(String exportId) throws ApiException {
         okhttp3.Call localVarCall = getActionLogExportDownloadValidateBeforeCall(exportId, null);
         Type localVarReturnType = new TypeToken<GetActionLogExportDownloadResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Download a finished Activity Log export (for 24 hours after it completes). (asynchronously)
-     * 
-     * @param exportId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getActionLogExportDownloadAsync(String exportId, final ApiCallback<GetActionLogExportDownloadResponse> _callback) throws ApiException {
+    private okhttp3.Call getActionLogExportDownloadAsync(String exportId, final ApiCallback<GetActionLogExportDownloadResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getActionLogExportDownloadValidateBeforeCall(exportId, _callback);
         Type localVarReturnType = new TypeToken<GetActionLogExportDownloadResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetActionLogExportDownloadRequest {
+        private final String exportId;
+
+        private APIgetActionLogExportDownloadRequest(String exportId) {
+            this.exportId = exportId;
+        }
+
+        /**
+         * Build call for getActionLogExportDownload
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getActionLogExportDownloadCall(exportId, _callback);
+        }
+
+        /**
+         * Execute getActionLogExportDownload request
+         * @return GetActionLogExportDownloadResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetActionLogExportDownloadResponse execute() throws ApiException {
+            ApiResponse<GetActionLogExportDownloadResponse> localVarResp = getActionLogExportDownloadWithHttpInfo(exportId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getActionLogExportDownload request with HTTP info returned
+         * @return ApiResponse&lt;GetActionLogExportDownloadResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetActionLogExportDownloadResponse> executeWithHttpInfo() throws ApiException {
+            return getActionLogExportDownloadWithHttpInfo(exportId);
+        }
+
+        /**
+         * Execute getActionLogExportDownload request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetActionLogExportDownloadResponse> _callback) throws ApiException {
+            return getActionLogExportDownloadAsync(exportId, _callback);
+        }
+    }
+
     /**
-     * Build call for getActionLogFacet
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Download a finished Activity Log export (for 24 hours after it completes).
+     * 
+     * @param exportId  (required)
+     * @return APIgetActionLogExportDownloadRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2873,7 +4473,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getActionLogFacetCall(final ApiCallback _callback) throws ApiException {
+    public APIgetActionLogExportDownloadRequest getActionLogExportDownload(String exportId) {
+        return new APIgetActionLogExportDownloadRequest(exportId);
+    }
+    private okhttp3.Call getActionLogFacetCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2928,82 +4531,114 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Filter options of the caller&#39;s Activity Log (last 90 days): areas with their actions and counts, the team members who acted, platforms and outcomes.
-     * 
-     * @return GetActionLogFacetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetActionLogFacetResponse getActionLogFacet() throws ApiException {
-        ApiResponse<GetActionLogFacetResponse> localVarResp = getActionLogFacetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Filter options of the caller&#39;s Activity Log (last 90 days): areas with their actions and counts, the team members who acted, platforms and outcomes.
-     * 
-     * @return ApiResponse&lt;GetActionLogFacetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetActionLogFacetResponse> getActionLogFacetWithHttpInfo() throws ApiException {
+    private ApiResponse<GetActionLogFacetResponse> getActionLogFacetWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getActionLogFacetValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetActionLogFacetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Filter options of the caller&#39;s Activity Log (last 90 days): areas with their actions and counts, the team members who acted, platforms and outcomes. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getActionLogFacetAsync(final ApiCallback<GetActionLogFacetResponse> _callback) throws ApiException {
+    private okhttp3.Call getActionLogFacetAsync(final ApiCallback<GetActionLogFacetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getActionLogFacetValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetActionLogFacetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetActionLogFacetRequest {
+
+        private APIgetActionLogFacetRequest() {
+        }
+
+        /**
+         * Build call for getActionLogFacet
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getActionLogFacetCall(_callback);
+        }
+
+        /**
+         * Execute getActionLogFacet request
+         * @return GetActionLogFacetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetActionLogFacetResponse execute() throws ApiException {
+            ApiResponse<GetActionLogFacetResponse> localVarResp = getActionLogFacetWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getActionLogFacet request with HTTP info returned
+         * @return ApiResponse&lt;GetActionLogFacetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetActionLogFacetResponse> executeWithHttpInfo() throws ApiException {
+            return getActionLogFacetWithHttpInfo();
+        }
+
+        /**
+         * Execute getActionLogFacet request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetActionLogFacetResponse> _callback) throws ApiException {
+            return getActionLogFacetAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getDetectedEventEvent
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Filter options of the caller&#39;s Activity Log (last 90 days): areas with their actions and counts, the team members who acted, platforms and outcomes.
+     * 
+     * @return APIgetActionLogFacetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3016,7 +4651,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getDetectedEventEventCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetActionLogFacetRequest getActionLogFacet() {
+        return new APIgetActionLogFacetRequest();
+    }
+    private okhttp3.Call getDetectedEventEventCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3077,86 +4715,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * One detected event with every report of it (first + corroborations, with correlation and contradiction), the guards that held actions back, the plan and each executed action&#39;s outcome and reversibility.
-     * 
-     * @param id  (required)
-     * @return GetDetectedEventEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetDetectedEventEventResponse getDetectedEventEvent(UUID id) throws ApiException {
-        ApiResponse<GetDetectedEventEventResponse> localVarResp = getDetectedEventEventWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One detected event with every report of it (first + corroborations, with correlation and contradiction), the guards that held actions back, the plan and each executed action&#39;s outcome and reversibility.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetDetectedEventEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetDetectedEventEventResponse> getDetectedEventEventWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetDetectedEventEventResponse> getDetectedEventEventWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getDetectedEventEventValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetDetectedEventEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One detected event with every report of it (first + corroborations, with correlation and contradiction), the guards that held actions back, the plan and each executed action&#39;s outcome and reversibility. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getDetectedEventEventAsync(UUID id, final ApiCallback<GetDetectedEventEventResponse> _callback) throws ApiException {
+    private okhttp3.Call getDetectedEventEventAsync(UUID id, final ApiCallback<GetDetectedEventEventResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getDetectedEventEventValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetDetectedEventEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetDetectedEventEventRequest {
+        private final UUID id;
+
+        private APIgetDetectedEventEventRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getDetectedEventEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDetectedEventEventCall(id, _callback);
+        }
+
+        /**
+         * Execute getDetectedEventEvent request
+         * @return GetDetectedEventEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDetectedEventEventResponse execute() throws ApiException {
+            ApiResponse<GetDetectedEventEventResponse> localVarResp = getDetectedEventEventWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDetectedEventEvent request with HTTP info returned
+         * @return ApiResponse&lt;GetDetectedEventEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDetectedEventEventResponse> executeWithHttpInfo() throws ApiException {
+            return getDetectedEventEventWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getDetectedEventEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDetectedEventEventResponse> _callback) throws ApiException {
+            return getDetectedEventEventAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getEventPolicy
-     * @param platform  (optional)
-     * @param appId  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One detected event with every report of it (first + corroborations, with correlation and contradiction), the guards that held actions back, the plan and each executed action&#39;s outcome and reversibility.
+     * 
+     * @param id  (required)
+     * @return APIgetDetectedEventEventRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3169,7 +4838,927 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getEventPolicyCall(String platform, UUID appId, final ApiCallback _callback) throws ApiException {
+    public APIgetDetectedEventEventRequest getDetectedEventEvent(UUID id) {
+        return new APIgetDetectedEventEventRequest(id);
+    }
+    private okhttp3.Call getDetectedEventOverviewCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/overview";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getDetectedEventOverviewValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getDetectedEventOverviewCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetDetectedEventOverviewResponse> getDetectedEventOverviewWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getDetectedEventOverviewValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetDetectedEventOverviewResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getDetectedEventOverviewAsync(final ApiCallback<GetDetectedEventOverviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDetectedEventOverviewValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetDetectedEventOverviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetDetectedEventOverviewRequest {
+
+        private APIgetDetectedEventOverviewRequest() {
+        }
+
+        /**
+         * Build call for getDetectedEventOverview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDetectedEventOverviewCall(_callback);
+        }
+
+        /**
+         * Execute getDetectedEventOverview request
+         * @return GetDetectedEventOverviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDetectedEventOverviewResponse execute() throws ApiException {
+            ApiResponse<GetDetectedEventOverviewResponse> localVarResp = getDetectedEventOverviewWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDetectedEventOverview request with HTTP info returned
+         * @return ApiResponse&lt;GetDetectedEventOverviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDetectedEventOverviewResponse> executeWithHttpInfo() throws ApiException {
+            return getDetectedEventOverviewWithHttpInfo();
+        }
+
+        /**
+         * Execute getDetectedEventOverview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDetectedEventOverviewResponse> _callback) throws ApiException {
+            return getDetectedEventOverviewAsync(_callback);
+        }
+    }
+
+    /**
+     * What Crossly does today in each situation for the store, computed from the store&#39;s real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).
+     * 
+     * @return APIgetDetectedEventOverviewRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetDetectedEventOverviewRequest getDetectedEventOverview() {
+        return new APIgetDetectedEventOverviewRequest();
+    }
+    private okhttp3.Call getDetectedEventRuleCall(String ref, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/rules/{ref}"
+            .replaceAll("\\{" + "ref" + "\\}", localVarApiClient.escapeString(ref.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getDetectedEventRuleValidateBeforeCall(String ref, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'ref' is set
+        if (ref == null) {
+            throw new ApiException("Missing the required parameter 'ref' when calling getDetectedEventRule(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getDetectedEventRuleCall(ref, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetDetectedEventRuleResponse> getDetectedEventRuleWithHttpInfo(String ref) throws ApiException {
+        okhttp3.Call localVarCall = getDetectedEventRuleValidateBeforeCall(ref, null);
+        Type localVarReturnType = new TypeToken<GetDetectedEventRuleResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getDetectedEventRuleAsync(String ref, final ApiCallback<GetDetectedEventRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDetectedEventRuleValidateBeforeCall(ref, _callback);
+        Type localVarReturnType = new TypeToken<GetDetectedEventRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetDetectedEventRuleRequest {
+        private final String ref;
+
+        private APIgetDetectedEventRuleRequest(String ref) {
+            this.ref = ref;
+        }
+
+        /**
+         * Build call for getDetectedEventRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDetectedEventRuleCall(ref, _callback);
+        }
+
+        /**
+         * Execute getDetectedEventRule request
+         * @return GetDetectedEventRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDetectedEventRuleResponse execute() throws ApiException {
+            ApiResponse<GetDetectedEventRuleResponse> localVarResp = getDetectedEventRuleWithHttpInfo(ref);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDetectedEventRule request with HTTP info returned
+         * @return ApiResponse&lt;GetDetectedEventRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDetectedEventRuleResponse> executeWithHttpInfo() throws ApiException {
+            return getDetectedEventRuleWithHttpInfo(ref);
+        }
+
+        /**
+         * Execute getDetectedEventRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDetectedEventRuleResponse> _callback) throws ApiException {
+            return getDetectedEventRuleAsync(ref, _callback);
+        }
+    }
+
+    /**
+     * One detection rule by its ref: a stored rule&#39;s id, or default.&lt;key&gt; for a situation (the store&#39;s effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
+     * 
+     * @param ref A stored rule id (uuid), or default.&lt;key&gt; for a situation default (default:&lt;key&gt; also works). (required)
+     * @return APIgetDetectedEventRuleRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetDetectedEventRuleRequest getDetectedEventRule(String ref) {
+        return new APIgetDetectedEventRuleRequest(ref);
+    }
+    private okhttp3.Call getDetectedEventStartingPointCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/starting-point";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getDetectedEventStartingPointValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getDetectedEventStartingPointCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetDetectedEventStartingPointResponse> getDetectedEventStartingPointWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getDetectedEventStartingPointValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetDetectedEventStartingPointResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getDetectedEventStartingPointAsync(final ApiCallback<GetDetectedEventStartingPointResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDetectedEventStartingPointValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetDetectedEventStartingPointResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetDetectedEventStartingPointRequest {
+
+        private APIgetDetectedEventStartingPointRequest() {
+        }
+
+        /**
+         * Build call for getDetectedEventStartingPoint
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getDetectedEventStartingPointCall(_callback);
+        }
+
+        /**
+         * Execute getDetectedEventStartingPoint request
+         * @return GetDetectedEventStartingPointResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDetectedEventStartingPointResponse execute() throws ApiException {
+            ApiResponse<GetDetectedEventStartingPointResponse> localVarResp = getDetectedEventStartingPointWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getDetectedEventStartingPoint request with HTTP info returned
+         * @return ApiResponse&lt;GetDetectedEventStartingPointResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDetectedEventStartingPointResponse> executeWithHttpInfo() throws ApiException {
+            return getDetectedEventStartingPointWithHttpInfo();
+        }
+
+        /**
+         * Execute getDetectedEventStartingPoint request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDetectedEventStartingPointResponse> _callback) throws ApiException {
+            return getDetectedEventStartingPointAsync(_callback);
+        }
+    }
+
+    /**
+     * The store&#39;s starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
+     * 
+     * @return APIgetDetectedEventStartingPointRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetDetectedEventStartingPointRequest getDetectedEventStartingPoint() {
+        return new APIgetDetectedEventStartingPointRequest();
+    }
+    private okhttp3.Call getEmailEventCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/email-events/{id}"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getEmailEventValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getEmailEvent(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getEmailEventCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetEmailEventResponse> getEmailEventWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = getEmailEventValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetEmailEventResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getEmailEventAsync(UUID id, final ApiCallback<GetEmailEventResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getEmailEventValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetEmailEventResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetEmailEventRequest {
+        private final UUID id;
+
+        private APIgetEmailEventRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getEmailEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getEmailEventCall(id, _callback);
+        }
+
+        /**
+         * Execute getEmailEvent request
+         * @return GetEmailEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetEmailEventResponse execute() throws ApiException {
+            ApiResponse<GetEmailEventResponse> localVarResp = getEmailEventWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getEmailEvent request with HTTP info returned
+         * @return ApiResponse&lt;GetEmailEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetEmailEventResponse> executeWithHttpInfo() throws ApiException {
+            return getEmailEventWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getEmailEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetEmailEventResponse> _callback) throws ApiException {
+            return getEmailEventAsync(id, _callback);
+        }
+    }
+
+    /**
+     * One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+     * 
+     * @param id  (required)
+     * @return APIgetEmailEventRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetEmailEventRequest getEmailEvent(UUID id) {
+        return new APIgetEmailEventRequest(id);
+    }
+    private okhttp3.Call getEmailEventPreviewCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/email-events/{id}/preview"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getEmailEventPreviewValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling getEmailEventPreview(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = getEmailEventPreviewCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetEmailEventPreviewResponse> getEmailEventPreviewWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = getEmailEventPreviewValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<GetEmailEventPreviewResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getEmailEventPreviewAsync(UUID id, final ApiCallback<GetEmailEventPreviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getEmailEventPreviewValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<GetEmailEventPreviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetEmailEventPreviewRequest {
+        private final UUID id;
+
+        private APIgetEmailEventPreviewRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getEmailEventPreview
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getEmailEventPreviewCall(id, _callback);
+        }
+
+        /**
+         * Execute getEmailEventPreview request
+         * @return GetEmailEventPreviewResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetEmailEventPreviewResponse execute() throws ApiException {
+            ApiResponse<GetEmailEventPreviewResponse> localVarResp = getEmailEventPreviewWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getEmailEventPreview request with HTTP info returned
+         * @return ApiResponse&lt;GetEmailEventPreviewResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetEmailEventPreviewResponse> executeWithHttpInfo() throws ApiException {
+            return getEmailEventPreviewWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getEmailEventPreview request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetEmailEventPreviewResponse> _callback) throws ApiException {
+            return getEmailEventPreviewAsync(id, _callback);
+        }
+    }
+
+    /**
+     * A marketplace email&#39;s sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
+     * 
+     * @param id  (required)
+     * @return APIgetEmailEventPreviewRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetEmailEventPreviewRequest getEmailEventPreview(UUID id) {
+        return new APIgetEmailEventPreviewRequest(id);
+    }
+    private okhttp3.Call getEventPolicyCall(String platform, UUID appId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3223,6 +5812,7 @@ public class ActivityApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call getEventPolicyValidateBeforeCall(String platform, UUID appId, final ApiCallback _callback) throws ApiException {
         
@@ -3232,103 +5822,144 @@ public class ActivityApi {
 
     }
 
-    /**
-     * What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app &gt; platform &gt; global &gt; default). Pass platform (or appId) to see the matrix as that platform&#39;s (or app&#39;s) items see it. Also returns the rules, platforms and connected apps.
-     * 
-     * @param platform  (optional)
-     * @param appId  (optional)
-     * @return GetEventPolicyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetEventPolicyResponse getEventPolicy(String platform, UUID appId) throws ApiException {
-        ApiResponse<GetEventPolicyResponse> localVarResp = getEventPolicyWithHttpInfo(platform, appId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app &gt; platform &gt; global &gt; default). Pass platform (or appId) to see the matrix as that platform&#39;s (or app&#39;s) items see it. Also returns the rules, platforms and connected apps.
-     * 
-     * @param platform  (optional)
-     * @param appId  (optional)
-     * @return ApiResponse&lt;GetEventPolicyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetEventPolicyResponse> getEventPolicyWithHttpInfo(String platform, UUID appId) throws ApiException {
+    private ApiResponse<GetEventPolicyResponse> getEventPolicyWithHttpInfo(String platform, UUID appId) throws ApiException {
         okhttp3.Call localVarCall = getEventPolicyValidateBeforeCall(platform, appId, null);
         Type localVarReturnType = new TypeToken<GetEventPolicyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app &gt; platform &gt; global &gt; default). Pass platform (or appId) to see the matrix as that platform&#39;s (or app&#39;s) items see it. Also returns the rules, platforms and connected apps. (asynchronously)
-     * 
-     * @param platform  (optional)
-     * @param appId  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getEventPolicyAsync(String platform, UUID appId, final ApiCallback<GetEventPolicyResponse> _callback) throws ApiException {
+    private okhttp3.Call getEventPolicyAsync(String platform, UUID appId, final ApiCallback<GetEventPolicyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getEventPolicyValidateBeforeCall(platform, appId, _callback);
         Type localVarReturnType = new TypeToken<GetEventPolicyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetEventPolicyRequest {
+        private String platform;
+        private UUID appId;
+
+        private APIgetEventPolicyRequest() {
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIgetEventPolicyRequest
+         */
+        public APIgetEventPolicyRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set appId
+         * @param appId  (optional)
+         * @return APIgetEventPolicyRequest
+         */
+        public APIgetEventPolicyRequest appId(UUID appId) {
+            this.appId = appId;
+            return this;
+        }
+
+        /**
+         * Build call for getEventPolicy
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getEventPolicyCall(platform, appId, _callback);
+        }
+
+        /**
+         * Execute getEventPolicy request
+         * @return GetEventPolicyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public GetEventPolicyResponse execute() throws ApiException {
+            ApiResponse<GetEventPolicyResponse> localVarResp = getEventPolicyWithHttpInfo(platform, appId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getEventPolicy request with HTTP info returned
+         * @return ApiResponse&lt;GetEventPolicyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<GetEventPolicyResponse> executeWithHttpInfo() throws ApiException {
+            return getEventPolicyWithHttpInfo(platform, appId);
+        }
+
+        /**
+         * Execute getEventPolicy request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<GetEventPolicyResponse> _callback) throws ApiException {
+            return getEventPolicyAsync(platform, appId, _callback);
+        }
+    }
+
     /**
-     * Build call for listActionLog
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @param at Jump to a time: the page starts at the newest event at or before it. (optional)
-     * @param cursor &#x60;pagination.nextCursor&#x60; of the previous page. (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset Deprecated: use cursor. offset + limit may reach at most 1000 events. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app &gt; platform &gt; global &gt; default). Pass platform (or appId) to see the matrix as that platform&#39;s (or app&#39;s) items see it. Also returns the rules, platforms and connected apps.
+     * 
+     * @return APIgetEventPolicyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3340,8 +5971,13 @@ public class ActivityApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call listActionLogCall(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, OffsetDateTime at, String cursor, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    @Deprecated
+    public APIgetEventPolicyRequest getEventPolicy() {
+        return new APIgetEventPolicyRequest();
+    }
+    private okhttp3.Call listActionLogCall(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, OffsetDateTime at, String cursor, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3460,130 +6096,290 @@ public class ActivityApi {
 
     }
 
-    /**
-     * List Activity Log events, newest first. Each event carries &#x60;view&#x60; (title, sentence, fields, failure advice, who did it) and typed &#x60;detail&#x60;. Page with &#x60;cursor&#x60;; &#x60;pagination.total&#x60; counts matches.
-     * 
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @param at Jump to a time: the page starts at the newest event at or before it. (optional)
-     * @param cursor &#x60;pagination.nextCursor&#x60; of the previous page. (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset Deprecated: use cursor. offset + limit may reach at most 1000 events. (optional)
-     * @return ListActionLogResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListActionLogResponse listActionLog(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, OffsetDateTime at, String cursor, Integer limit, Integer offset) throws ApiException {
-        ApiResponse<ListActionLogResponse> localVarResp = listActionLogWithHttpInfo(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, at, cursor, limit, offset);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List Activity Log events, newest first. Each event carries &#x60;view&#x60; (title, sentence, fields, failure advice, who did it) and typed &#x60;detail&#x60;. Page with &#x60;cursor&#x60;; &#x60;pagination.total&#x60; counts matches.
-     * 
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @param at Jump to a time: the page starts at the newest event at or before it. (optional)
-     * @param cursor &#x60;pagination.nextCursor&#x60; of the previous page. (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset Deprecated: use cursor. offset + limit may reach at most 1000 events. (optional)
-     * @return ApiResponse&lt;ListActionLogResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListActionLogResponse> listActionLogWithHttpInfo(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, OffsetDateTime at, String cursor, Integer limit, Integer offset) throws ApiException {
+    private ApiResponse<ListActionLogResponse> listActionLogWithHttpInfo(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, OffsetDateTime at, String cursor, Integer limit, Integer offset) throws ApiException {
         okhttp3.Call localVarCall = listActionLogValidateBeforeCall(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, at, cursor, limit, offset, null);
         Type localVarReturnType = new TypeToken<ListActionLogResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List Activity Log events, newest first. Each event carries &#x60;view&#x60; (title, sentence, fields, failure advice, who did it) and typed &#x60;detail&#x60;. Page with &#x60;cursor&#x60;; &#x60;pagination.total&#x60; counts matches. (asynchronously)
-     * 
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @param at Jump to a time: the page starts at the newest event at or before it. (optional)
-     * @param cursor &#x60;pagination.nextCursor&#x60; of the previous page. (optional)
-     * @param limit  (optional, default to 50)
-     * @param offset Deprecated: use cursor. offset + limit may reach at most 1000 events. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listActionLogAsync(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, OffsetDateTime at, String cursor, Integer limit, Integer offset, final ApiCallback<ListActionLogResponse> _callback) throws ApiException {
+    private okhttp3.Call listActionLogAsync(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, OffsetDateTime at, String cursor, Integer limit, Integer offset, final ApiCallback<ListActionLogResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listActionLogValidateBeforeCall(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, at, cursor, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<ListActionLogResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistActionLogRequest {
+        private String platform;
+        private String action;
+        private String category;
+        private String area;
+        private String status;
+        private String source;
+        private String targetType;
+        private String targetId;
+        private String actorUserId;
+        private String q;
+        private OffsetDateTime since;
+        private OffsetDateTime until;
+        private OffsetDateTime at;
+        private String cursor;
+        private Integer limit;
+        private Integer offset;
+
+        private APIlistActionLogRequest() {
+        }
+
+        /**
+         * Set platform
+         * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set action
+         * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest action(String action) {
+            this.action = action;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category  (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set area
+         * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest area(String area) {
+            this.area = area;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set source
+         * @param source  (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest source(String source) {
+            this.source = source;
+            return this;
+        }
+
+        /**
+         * Set targetType
+         * @param targetType With targetId: events about that object (any of their targets). (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest targetType(String targetType) {
+            this.targetType = targetType;
+            return this;
+        }
+
+        /**
+         * Set targetId
+         * @param targetId  (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest targetId(String targetId) {
+            this.targetId = targetId;
+            return this;
+        }
+
+        /**
+         * Set actorUserId
+         * @param actorUserId Only what one team member did. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest actorUserId(String actorUserId) {
+            this.actorUserId = actorUserId;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set since
+         * @param since Inclusive lower bound on when the action happened. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest since(OffsetDateTime since) {
+            this.since = since;
+            return this;
+        }
+
+        /**
+         * Set until
+         * @param until Exclusive upper bound. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest until(OffsetDateTime until) {
+            this.until = until;
+            return this;
+        }
+
+        /**
+         * Set at
+         * @param at Jump to a time: the page starts at the newest event at or before it. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest at(OffsetDateTime at) {
+            this.at = at;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor &#x60;pagination.nextCursor&#x60; of the previous page. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional, default to 50)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set offset
+         * @param offset Deprecated: use cursor. offset + limit may reach at most 1000 events. (optional)
+         * @return APIlistActionLogRequest
+         */
+        public APIlistActionLogRequest offset(Integer offset) {
+            this.offset = offset;
+            return this;
+        }
+
+        /**
+         * Build call for listActionLog
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listActionLogCall(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, at, cursor, limit, offset, _callback);
+        }
+
+        /**
+         * Execute listActionLog request
+         * @return ListActionLogResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListActionLogResponse execute() throws ApiException {
+            ApiResponse<ListActionLogResponse> localVarResp = listActionLogWithHttpInfo(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, at, cursor, limit, offset);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listActionLog request with HTTP info returned
+         * @return ApiResponse&lt;ListActionLogResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListActionLogResponse> executeWithHttpInfo() throws ApiException {
+            return listActionLogWithHttpInfo(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, at, cursor, limit, offset);
+        }
+
+        /**
+         * Execute listActionLog request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListActionLogResponse> _callback) throws ApiException {
+            return listActionLogAsync(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, at, cursor, limit, offset, _callback);
+        }
+    }
+
     /**
-     * Build call for listActionLogCalls
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List Activity Log events, newest first. Each event carries &#x60;view&#x60; (title, sentence, fields, failure advice, who did it) and typed &#x60;detail&#x60;. Page with &#x60;cursor&#x60;; &#x60;pagination.total&#x60; counts matches.
+     * 
+     * @return APIlistActionLogRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3596,7 +6392,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listActionLogCallsCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistActionLogRequest listActionLog() {
+        return new APIlistActionLogRequest();
+    }
+    private okhttp3.Call listActionLogCallsCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3657,96 +6456,117 @@ public class ActivityApi {
 
     }
 
-    /**
-     * The outbound platform HTTP calls under an event (oldest first) — platform, operation, method, host, status, latency, error class/message, proxy + recipe id. Answers \&quot;what was sent / what went wrong\&quot;. The URL path, request/response bodies and persisted-query hash are never returned.
-     * 
-     * @param id  (required)
-     * @return ListActionLogCallsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListActionLogCallsResponse listActionLogCalls(UUID id) throws ApiException {
-        ApiResponse<ListActionLogCallsResponse> localVarResp = listActionLogCallsWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The outbound platform HTTP calls under an event (oldest first) — platform, operation, method, host, status, latency, error class/message, proxy + recipe id. Answers \&quot;what was sent / what went wrong\&quot;. The URL path, request/response bodies and persisted-query hash are never returned.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListActionLogCallsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListActionLogCallsResponse> listActionLogCallsWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<ListActionLogCallsResponse> listActionLogCallsWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = listActionLogCallsValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListActionLogCallsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The outbound platform HTTP calls under an event (oldest first) — platform, operation, method, host, status, latency, error class/message, proxy + recipe id. Answers \&quot;what was sent / what went wrong\&quot;. The URL path, request/response bodies and persisted-query hash are never returned. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listActionLogCallsAsync(UUID id, final ApiCallback<ListActionLogCallsResponse> _callback) throws ApiException {
+    private okhttp3.Call listActionLogCallsAsync(UUID id, final ApiCallback<ListActionLogCallsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listActionLogCallsValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListActionLogCallsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistActionLogCallsRequest {
+        private final UUID id;
+
+        private APIlistActionLogCallsRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listActionLogCalls
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listActionLogCallsCall(id, _callback);
+        }
+
+        /**
+         * Execute listActionLogCalls request
+         * @return ListActionLogCallsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListActionLogCallsResponse execute() throws ApiException {
+            ApiResponse<ListActionLogCallsResponse> localVarResp = listActionLogCallsWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listActionLogCalls request with HTTP info returned
+         * @return ApiResponse&lt;ListActionLogCallsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListActionLogCallsResponse> executeWithHttpInfo() throws ApiException {
+            return listActionLogCallsWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listActionLogCalls request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListActionLogCallsResponse> _callback) throws ApiException {
+            return listActionLogCallsAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listActionLogHistogram
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The outbound platform HTTP calls under an event (oldest first) — platform, operation, method, host, status, latency, error class/message, proxy + recipe id. Answers \&quot;what was sent / what went wrong\&quot;. The URL path, request/response bodies and persisted-query hash are never returned.
+     * 
+     * @param id  (required)
+     * @return APIlistActionLogCallsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3759,7 +6579,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listActionLogHistogramCall(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, final ApiCallback _callback) throws ApiException {
+    public APIlistActionLogCallsRequest listActionLogCalls(UUID id) {
+        return new APIlistActionLogCallsRequest(id);
+    }
+    private okhttp3.Call listActionLogHistogramCall(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -3862,124 +6685,246 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Events per UTC day for the list filters (default: the last 30 days; at most 366).
-     * 
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @return ListActionLogHistogramResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListActionLogHistogramResponse listActionLogHistogram(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until) throws ApiException {
-        ApiResponse<ListActionLogHistogramResponse> localVarResp = listActionLogHistogramWithHttpInfo(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Events per UTC day for the list filters (default: the last 30 days; at most 366).
-     * 
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @return ApiResponse&lt;ListActionLogHistogramResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListActionLogHistogramResponse> listActionLogHistogramWithHttpInfo(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until) throws ApiException {
+    private ApiResponse<ListActionLogHistogramResponse> listActionLogHistogramWithHttpInfo(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until) throws ApiException {
         okhttp3.Call localVarCall = listActionLogHistogramValidateBeforeCall(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, null);
         Type localVarReturnType = new TypeToken<ListActionLogHistogramResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Events per UTC day for the list filters (default: the last 30 days; at most 366). (asynchronously)
-     * 
-     * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
-     * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
-     * @param category  (optional)
-     * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
-     * @param status  (optional)
-     * @param source  (optional)
-     * @param targetType With targetId: events about that object (any of their targets). (optional)
-     * @param targetId  (optional)
-     * @param actorUserId Only what one team member did. (optional)
-     * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
-     * @param since Inclusive lower bound on when the action happened. (optional)
-     * @param until Exclusive upper bound. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listActionLogHistogramAsync(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, final ApiCallback<ListActionLogHistogramResponse> _callback) throws ApiException {
+    private okhttp3.Call listActionLogHistogramAsync(String platform, String action, String category, String area, String status, String source, String targetType, String targetId, String actorUserId, String q, OffsetDateTime since, OffsetDateTime until, final ApiCallback<ListActionLogHistogramResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listActionLogHistogramValidateBeforeCall(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, _callback);
         Type localVarReturnType = new TypeToken<ListActionLogHistogramResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistActionLogHistogramRequest {
+        private String platform;
+        private String action;
+        private String category;
+        private String area;
+        private String status;
+        private String source;
+        private String targetType;
+        private String targetId;
+        private String actorUserId;
+        private String q;
+        private OffsetDateTime since;
+        private OffsetDateTime until;
+
+        private APIlistActionLogHistogramRequest() {
+        }
+
+        /**
+         * Set platform
+         * @param platform Platform id (&#x60;ebay&#x60;, &#x60;poshmark&#x60;, ...). (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set action
+         * @param action A canonical action key (&#x60;listing.delist&#x60;, see the public action catalog) or a legacy action word. (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest action(String action) {
+            this.action = action;
+            return this;
+        }
+
+        /**
+         * Set category
+         * @param category  (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /**
+         * Set area
+         * @param area A seller area: every action of that area (the grouped filter of the dashboard). (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest area(String area) {
+            this.area = area;
+            return this;
+        }
+
+        /**
+         * Set status
+         * @param status  (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Set source
+         * @param source  (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest source(String source) {
+            this.source = source;
+            return this;
+        }
+
+        /**
+         * Set targetType
+         * @param targetType With targetId: events about that object (any of their targets). (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest targetType(String targetType) {
+            this.targetType = targetType;
+            return this;
+        }
+
+        /**
+         * Set targetId
+         * @param targetId  (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest targetId(String targetId) {
+            this.targetId = targetId;
+            return this;
+        }
+
+        /**
+         * Set actorUserId
+         * @param actorUserId Only what one team member did. (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest actorUserId(String actorUserId) {
+            this.actorUserId = actorUserId;
+            return this;
+        }
+
+        /**
+         * Set q
+         * @param q A search in the activity query language (&#x60;action:listing.* -outcome:failure \&quot;free text\&quot;&#x60;), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one. (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set since
+         * @param since Inclusive lower bound on when the action happened. (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest since(OffsetDateTime since) {
+            this.since = since;
+            return this;
+        }
+
+        /**
+         * Set until
+         * @param until Exclusive upper bound. (optional)
+         * @return APIlistActionLogHistogramRequest
+         */
+        public APIlistActionLogHistogramRequest until(OffsetDateTime until) {
+            this.until = until;
+            return this;
+        }
+
+        /**
+         * Build call for listActionLogHistogram
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listActionLogHistogramCall(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, _callback);
+        }
+
+        /**
+         * Execute listActionLogHistogram request
+         * @return ListActionLogHistogramResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListActionLogHistogramResponse execute() throws ApiException {
+            ApiResponse<ListActionLogHistogramResponse> localVarResp = listActionLogHistogramWithHttpInfo(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listActionLogHistogram request with HTTP info returned
+         * @return ApiResponse&lt;ListActionLogHistogramResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListActionLogHistogramResponse> executeWithHttpInfo() throws ApiException {
+            return listActionLogHistogramWithHttpInfo(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until);
+        }
+
+        /**
+         * Execute listActionLogHistogram request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListActionLogHistogramResponse> _callback) throws ApiException {
+            return listActionLogHistogramAsync(platform, action, category, area, status, source, targetType, targetId, actorUserId, q, since, until, _callback);
+        }
+    }
+
     /**
-     * Build call for listDetectedEventEvents
-     * @param kinds  (optional)
-     * @param platforms  (optional)
-     * @param accounts Comma-separated platform account ids (scope.account). (optional)
-     * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
-     * @param since  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Events per UTC day for the list filters (default: the last 30 days; at most 366).
+     * 
+     * @return APIlistActionLogHistogramRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -3992,7 +6937,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDetectedEventEventsCall(String kinds, String platforms, String accounts, String statuses, OffsetDateTime since, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
+    public APIlistActionLogHistogramRequest listActionLogHistogram() {
+        return new APIlistActionLogHistogramRequest();
+    }
+    private okhttp3.Call listDetectedEventEventsCall(String kinds, String platforms, String accounts, String statuses, String channels, UUID itemId, UUID listingId, UUID orderId, String ruleId, String ownership, OffsetDateTime since, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4034,6 +6982,30 @@ public class ActivityApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("statuses", statuses));
         }
 
+        if (channels != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("channels", channels));
+        }
+
+        if (itemId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("itemId", itemId));
+        }
+
+        if (listingId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("listingId", listingId));
+        }
+
+        if (orderId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("orderId", orderId));
+        }
+
+        if (ruleId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("ruleId", ruleId));
+        }
+
+        if (ownership != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("ownership", ownership));
+        }
+
         if (since != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("since", since));
         }
@@ -4067,110 +7039,265 @@ public class ActivityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listDetectedEventEventsValidateBeforeCall(String kinds, String platforms, String accounts, String statuses, OffsetDateTime since, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listDetectedEventEventsValidateBeforeCall(String kinds, String platforms, String accounts, String statuses, String channels, UUID itemId, UUID listingId, UUID orderId, String ruleId, String ownership, OffsetDateTime since, String cursor, Integer limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listDetectedEventEventsCall(kinds, platforms, accounts, statuses, since, cursor, limit, _callback);
+        okhttp3.Call localVarCall = listDetectedEventEventsCall(kinds, platforms, accounts, statuses, channels, itemId, listingId, orderId, ruleId, ownership, since, cursor, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
-     * 
-     * @param kinds  (optional)
-     * @param platforms  (optional)
-     * @param accounts Comma-separated platform account ids (scope.account). (optional)
-     * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
-     * @param since  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @return ListDetectedEventEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDetectedEventEventsResponse listDetectedEventEvents(String kinds, String platforms, String accounts, String statuses, OffsetDateTime since, String cursor, Integer limit) throws ApiException {
-        ApiResponse<ListDetectedEventEventsResponse> localVarResp = listDetectedEventEventsWithHttpInfo(kinds, platforms, accounts, statuses, since, cursor, limit);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
-     * 
-     * @param kinds  (optional)
-     * @param platforms  (optional)
-     * @param accounts Comma-separated platform account ids (scope.account). (optional)
-     * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
-     * @param since  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @return ApiResponse&lt;ListDetectedEventEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListDetectedEventEventsResponse> listDetectedEventEventsWithHttpInfo(String kinds, String platforms, String accounts, String statuses, OffsetDateTime since, String cursor, Integer limit) throws ApiException {
-        okhttp3.Call localVarCall = listDetectedEventEventsValidateBeforeCall(kinds, platforms, accounts, statuses, since, cursor, limit, null);
+    private ApiResponse<ListDetectedEventEventsResponse> listDetectedEventEventsWithHttpInfo(String kinds, String platforms, String accounts, String statuses, String channels, UUID itemId, UUID listingId, UUID orderId, String ruleId, String ownership, OffsetDateTime since, String cursor, Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = listDetectedEventEventsValidateBeforeCall(kinds, platforms, accounts, statuses, channels, itemId, listingId, orderId, ruleId, ownership, since, cursor, limit, null);
         Type localVarReturnType = new TypeToken<ListDetectedEventEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time). (asynchronously)
-     * 
-     * @param kinds  (optional)
-     * @param platforms  (optional)
-     * @param accounts Comma-separated platform account ids (scope.account). (optional)
-     * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
-     * @param since  (optional)
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listDetectedEventEventsAsync(String kinds, String platforms, String accounts, String statuses, OffsetDateTime since, String cursor, Integer limit, final ApiCallback<ListDetectedEventEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listDetectedEventEventsAsync(String kinds, String platforms, String accounts, String statuses, String channels, UUID itemId, UUID listingId, UUID orderId, String ruleId, String ownership, OffsetDateTime since, String cursor, Integer limit, final ApiCallback<ListDetectedEventEventsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listDetectedEventEventsValidateBeforeCall(kinds, platforms, accounts, statuses, since, cursor, limit, _callback);
+        okhttp3.Call localVarCall = listDetectedEventEventsValidateBeforeCall(kinds, platforms, accounts, statuses, channels, itemId, listingId, orderId, ruleId, ownership, since, cursor, limit, _callback);
         Type localVarReturnType = new TypeToken<ListDetectedEventEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistDetectedEventEventsRequest {
+        private String kinds;
+        private String platforms;
+        private String accounts;
+        private String statuses;
+        private String channels;
+        private UUID itemId;
+        private UUID listingId;
+        private UUID orderId;
+        private String ruleId;
+        private String ownership;
+        private OffsetDateTime since;
+        private String cursor;
+        private Integer limit;
+
+        private APIlistDetectedEventEventsRequest() {
+        }
+
+        /**
+         * Set kinds
+         * @param kinds  (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest kinds(String kinds) {
+            this.kinds = kinds;
+            return this;
+        }
+
+        /**
+         * Set platforms
+         * @param platforms  (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest platforms(String platforms) {
+            this.platforms = platforms;
+            return this;
+        }
+
+        /**
+         * Set accounts
+         * @param accounts Comma-separated platform account ids (scope.account). (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest accounts(String accounts) {
+            this.accounts = accounts;
+            return this;
+        }
+
+        /**
+         * Set statuses
+         * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest statuses(String statuses) {
+            this.statuses = statuses;
+            return this;
+        }
+
+        /**
+         * Set channels
+         * @param channels Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest channels(String channels) {
+            this.channels = channels;
+            return this;
+        }
+
+        /**
+         * Set itemId
+         * @param itemId Only events about this inventory item. (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest itemId(UUID itemId) {
+            this.itemId = itemId;
+            return this;
+        }
+
+        /**
+         * Set listingId
+         * @param listingId Only events about this platform listing. (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest listingId(UUID listingId) {
+            this.listingId = listingId;
+            return this;
+        }
+
+        /**
+         * Set orderId
+         * @param orderId Only events about this order. (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest orderId(UUID orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+
+        /**
+         * Set ruleId
+         * @param ruleId Only events this rule decided (a rule id, or default:&lt;key&gt;). (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest ruleId(String ruleId) {
+            this.ruleId = ruleId;
+            return this;
+        }
+
+        /**
+         * Set ownership
+         * @param ownership Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked). (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest ownership(String ownership) {
+            this.ownership = ownership;
+            return this;
+        }
+
+        /**
+         * Set since
+         * @param since  (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest since(OffsetDateTime since) {
+            this.since = since;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistDetectedEventEventsRequest
+         */
+        public APIlistDetectedEventEventsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listDetectedEventEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDetectedEventEventsCall(kinds, platforms, accounts, statuses, channels, itemId, listingId, orderId, ruleId, ownership, since, cursor, limit, _callback);
+        }
+
+        /**
+         * Execute listDetectedEventEvents request
+         * @return ListDetectedEventEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDetectedEventEventsResponse execute() throws ApiException {
+            ApiResponse<ListDetectedEventEventsResponse> localVarResp = listDetectedEventEventsWithHttpInfo(kinds, platforms, accounts, statuses, channels, itemId, listingId, orderId, ruleId, ownership, since, cursor, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDetectedEventEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListDetectedEventEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDetectedEventEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listDetectedEventEventsWithHttpInfo(kinds, platforms, accounts, statuses, channels, itemId, listingId, orderId, ruleId, ownership, since, cursor, limit);
+        }
+
+        /**
+         * Execute listDetectedEventEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDetectedEventEventsResponse> _callback) throws ApiException {
+            return listDetectedEventEventsAsync(kinds, platforms, accounts, statuses, channels, itemId, listingId, orderId, ruleId, ownership, since, cursor, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listDetectedEventRules
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses&#x3D;asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).
+     * 
+     * @return APIlistDetectedEventEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4183,7 +7310,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listDetectedEventRulesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistDetectedEventEventsRequest listDetectedEventEvents() {
+        return new APIlistDetectedEventEventsRequest();
+    }
+    private okhttp3.Call listDetectedEventRulesCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4238,82 +7368,114 @@ public class ActivityApi {
 
     }
 
-    /**
-     * The seller&#39;s detection rules, top-down in the order they are evaluated (first match wins unless a rule says continue): the seller&#39;s own rules, translations of their event-policy rules (source legacy), then the shipped default set (source default, ids default:&lt;key&gt;; a stored edit of a default replaces it). Each rule has a filter (event kinds, platforms, accounts, apps, tags, items), an optional condition over any event axis, the actions it runs (then / else) and its guard loosenings.
-     * 
-     * @return ListDetectedEventRulesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListDetectedEventRulesResponse listDetectedEventRules() throws ApiException {
-        ApiResponse<ListDetectedEventRulesResponse> localVarResp = listDetectedEventRulesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The seller&#39;s detection rules, top-down in the order they are evaluated (first match wins unless a rule says continue): the seller&#39;s own rules, translations of their event-policy rules (source legacy), then the shipped default set (source default, ids default:&lt;key&gt;; a stored edit of a default replaces it). Each rule has a filter (event kinds, platforms, accounts, apps, tags, items), an optional condition over any event axis, the actions it runs (then / else) and its guard loosenings.
-     * 
-     * @return ApiResponse&lt;ListDetectedEventRulesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListDetectedEventRulesResponse> listDetectedEventRulesWithHttpInfo() throws ApiException {
+    private ApiResponse<ListDetectedEventRulesResponse> listDetectedEventRulesWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listDetectedEventRulesValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListDetectedEventRulesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The seller&#39;s detection rules, top-down in the order they are evaluated (first match wins unless a rule says continue): the seller&#39;s own rules, translations of their event-policy rules (source legacy), then the shipped default set (source default, ids default:&lt;key&gt;; a stored edit of a default replaces it). Each rule has a filter (event kinds, platforms, accounts, apps, tags, items), an optional condition over any event axis, the actions it runs (then / else) and its guard loosenings. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listDetectedEventRulesAsync(final ApiCallback<ListDetectedEventRulesResponse> _callback) throws ApiException {
+    private okhttp3.Call listDetectedEventRulesAsync(final ApiCallback<ListDetectedEventRulesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listDetectedEventRulesValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListDetectedEventRulesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistDetectedEventRulesRequest {
+
+        private APIlistDetectedEventRulesRequest() {
+        }
+
+        /**
+         * Build call for listDetectedEventRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDetectedEventRulesCall(_callback);
+        }
+
+        /**
+         * Execute listDetectedEventRules request
+         * @return ListDetectedEventRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDetectedEventRulesResponse execute() throws ApiException {
+            ApiResponse<ListDetectedEventRulesResponse> localVarResp = listDetectedEventRulesWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDetectedEventRules request with HTTP info returned
+         * @return ApiResponse&lt;ListDetectedEventRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDetectedEventRulesResponse> executeWithHttpInfo() throws ApiException {
+            return listDetectedEventRulesWithHttpInfo();
+        }
+
+        /**
+         * Execute listDetectedEventRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDetectedEventRulesResponse> _callback) throws ApiException {
+            return listDetectedEventRulesAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listEmailEvents
-     * @param status  (optional, default to needs_review)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The seller&#39;s detection rules, top-down in the order they are evaluated (first match wins unless a rule says continue): the seller&#39;s own rules, translations of their event-policy rules (source legacy), then the shipped default set (source default, ids default:&lt;key&gt;; a stored edit of a default replaces it). Each rule has a filter (event kinds, platforms, accounts, apps, tags, items), an optional condition over any event axis, the actions it runs (then / else) and its guard loosenings.
+     * 
+     * @return APIlistDetectedEventRulesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4326,7 +7488,188 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listEmailEventsCall(String status, final ApiCallback _callback) throws ApiException {
+    public APIlistDetectedEventRulesRequest listDetectedEventRules() {
+        return new APIlistDetectedEventRulesRequest();
+    }
+    private okhttp3.Call listDetectedEventSituationsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/situations";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listDetectedEventSituationsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listDetectedEventSituationsCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListDetectedEventSituationsResponse> listDetectedEventSituationsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listDetectedEventSituationsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListDetectedEventSituationsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listDetectedEventSituationsAsync(final ApiCallback<ListDetectedEventSituationsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listDetectedEventSituationsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListDetectedEventSituationsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistDetectedEventSituationsRequest {
+
+        private APIlistDetectedEventSituationsRequest() {
+        }
+
+        /**
+         * Build call for listDetectedEventSituations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listDetectedEventSituationsCall(_callback);
+        }
+
+        /**
+         * Execute listDetectedEventSituations request
+         * @return ListDetectedEventSituationsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListDetectedEventSituationsResponse execute() throws ApiException {
+            ApiResponse<ListDetectedEventSituationsResponse> localVarResp = listDetectedEventSituationsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listDetectedEventSituations request with HTTP info returned
+         * @return ApiResponse&lt;ListDetectedEventSituationsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListDetectedEventSituationsResponse> executeWithHttpInfo() throws ApiException {
+            return listDetectedEventSituationsWithHttpInfo();
+        }
+
+        /**
+         * Execute listDetectedEventSituations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListDetectedEventSituationsResponse> _callback) throws ApiException {
+            return listDetectedEventSituationsAsync(_callback);
+        }
+    }
+
+    /**
+     * Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.&lt;key&gt;) and the choice cards offered for it. To pick a card, PUT its body to the rule default:&lt;key&gt;. The same catalog for every seller; GET overview says what each does today.
+     * 
+     * @return APIlistDetectedEventSituationsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistDetectedEventSituationsRequest listDetectedEventSituations() {
+        return new APIlistDetectedEventSituationsRequest();
+    }
+    private okhttp3.Call listEmailEventsCall(String status, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4385,90 +7728,125 @@ public class ActivityApi {
 
     }
 
-    /**
-     * List email-detected events waiting for the seller (status&#x3D;needs_review): a possible sale, ended listing, cancellation or other event an email reported that was not certain enough to act on automatically.
-     * 
-     * @param status  (optional, default to needs_review)
-     * @return ListEmailEventsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListEmailEventsResponse listEmailEvents(String status) throws ApiException {
-        ApiResponse<ListEmailEventsResponse> localVarResp = listEmailEventsWithHttpInfo(status);
-        return localVarResp.getData();
-    }
 
-    /**
-     * List email-detected events waiting for the seller (status&#x3D;needs_review): a possible sale, ended listing, cancellation or other event an email reported that was not certain enough to act on automatically.
-     * 
-     * @param status  (optional, default to needs_review)
-     * @return ApiResponse&lt;ListEmailEventsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListEmailEventsResponse> listEmailEventsWithHttpInfo(String status) throws ApiException {
+    private ApiResponse<ListEmailEventsResponse> listEmailEventsWithHttpInfo(String status) throws ApiException {
         okhttp3.Call localVarCall = listEmailEventsValidateBeforeCall(status, null);
         Type localVarReturnType = new TypeToken<ListEmailEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * List email-detected events waiting for the seller (status&#x3D;needs_review): a possible sale, ended listing, cancellation or other event an email reported that was not certain enough to act on automatically. (asynchronously)
-     * 
-     * @param status  (optional, default to needs_review)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listEmailEventsAsync(String status, final ApiCallback<ListEmailEventsResponse> _callback) throws ApiException {
+    private okhttp3.Call listEmailEventsAsync(String status, final ApiCallback<ListEmailEventsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listEmailEventsValidateBeforeCall(status, _callback);
         Type localVarReturnType = new TypeToken<ListEmailEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistEmailEventsRequest {
+        private String status;
+
+        private APIlistEmailEventsRequest() {
+        }
+
+        /**
+         * Set status
+         * @param status  (optional, default to needs_review)
+         * @return APIlistEmailEventsRequest
+         */
+        public APIlistEmailEventsRequest status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * Build call for listEmailEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listEmailEventsCall(status, _callback);
+        }
+
+        /**
+         * Execute listEmailEvents request
+         * @return ListEmailEventsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListEmailEventsResponse execute() throws ApiException {
+            ApiResponse<ListEmailEventsResponse> localVarResp = listEmailEventsWithHttpInfo(status);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listEmailEvents request with HTTP info returned
+         * @return ApiResponse&lt;ListEmailEventsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListEmailEventsResponse> executeWithHttpInfo() throws ApiException {
+            return listEmailEventsWithHttpInfo(status);
+        }
+
+        /**
+         * Execute listEmailEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListEmailEventsResponse> _callback) throws ApiException {
+            return listEmailEventsAsync(status, _callback);
+        }
+    }
+
     /**
-     * Build call for listEventPolicyDecisions
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param event  (optional)
-     * @param ownership  (optional)
-     * @param platform  (optional)
-     * @param outcome  (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * List email-detected events waiting for the seller (status&#x3D;needs_review): a possible sale, ended listing, cancellation or other event an email reported that was not certain enough to act on automatically.
+     * 
+     * @return APIlistEmailEventsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4481,7 +7859,10 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listEventPolicyDecisionsCall(String cursor, Integer limit, String event, String ownership, String platform, String outcome, final ApiCallback _callback) throws ApiException {
+    public APIlistEmailEventsRequest listEmailEvents() {
+        return new APIlistEmailEventsRequest();
+    }
+    private okhttp3.Call listEventPolicyDecisionsCall(String cursor, Integer limit, String event, String ownership, String platform, String outcome, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4551,6 +7932,7 @@ public class ActivityApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call listEventPolicyDecisionsValidateBeforeCall(String cursor, Integer limit, String event, String ownership, String platform, String outcome, final ApiCallback _callback) throws ApiException {
         
@@ -4560,101 +7942,188 @@ public class ActivityApi {
 
     }
 
-    /**
-     * The decision log, newest first: for each detected event, what the rule or default asked for, what was done (after capability fallback and the email confidence ceiling), the rule that decided it, and the outcome (done / skipped / failed / review). Cursor-paged; filter by event, ownership, platform or outcome (outcome&#x3D;review: still waiting for the seller). Kept 90 days.
-     * 
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param event  (optional)
-     * @param ownership  (optional)
-     * @param platform  (optional)
-     * @param outcome  (optional)
-     * @return ListEventPolicyDecisionsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListEventPolicyDecisionsResponse listEventPolicyDecisions(String cursor, Integer limit, String event, String ownership, String platform, String outcome) throws ApiException {
-        ApiResponse<ListEventPolicyDecisionsResponse> localVarResp = listEventPolicyDecisionsWithHttpInfo(cursor, limit, event, ownership, platform, outcome);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The decision log, newest first: for each detected event, what the rule or default asked for, what was done (after capability fallback and the email confidence ceiling), the rule that decided it, and the outcome (done / skipped / failed / review). Cursor-paged; filter by event, ownership, platform or outcome (outcome&#x3D;review: still waiting for the seller). Kept 90 days.
-     * 
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param event  (optional)
-     * @param ownership  (optional)
-     * @param platform  (optional)
-     * @param outcome  (optional)
-     * @return ApiResponse&lt;ListEventPolicyDecisionsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListEventPolicyDecisionsResponse> listEventPolicyDecisionsWithHttpInfo(String cursor, Integer limit, String event, String ownership, String platform, String outcome) throws ApiException {
+    private ApiResponse<ListEventPolicyDecisionsResponse> listEventPolicyDecisionsWithHttpInfo(String cursor, Integer limit, String event, String ownership, String platform, String outcome) throws ApiException {
         okhttp3.Call localVarCall = listEventPolicyDecisionsValidateBeforeCall(cursor, limit, event, ownership, platform, outcome, null);
         Type localVarReturnType = new TypeToken<ListEventPolicyDecisionsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The decision log, newest first: for each detected event, what the rule or default asked for, what was done (after capability fallback and the email confidence ceiling), the rule that decided it, and the outcome (done / skipped / failed / review). Cursor-paged; filter by event, ownership, platform or outcome (outcome&#x3D;review: still waiting for the seller). Kept 90 days. (asynchronously)
-     * 
-     * @param cursor  (optional)
-     * @param limit  (optional)
-     * @param event  (optional)
-     * @param ownership  (optional)
-     * @param platform  (optional)
-     * @param outcome  (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listEventPolicyDecisionsAsync(String cursor, Integer limit, String event, String ownership, String platform, String outcome, final ApiCallback<ListEventPolicyDecisionsResponse> _callback) throws ApiException {
+    private okhttp3.Call listEventPolicyDecisionsAsync(String cursor, Integer limit, String event, String ownership, String platform, String outcome, final ApiCallback<ListEventPolicyDecisionsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listEventPolicyDecisionsValidateBeforeCall(cursor, limit, event, ownership, platform, outcome, _callback);
         Type localVarReturnType = new TypeToken<ListEventPolicyDecisionsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistEventPolicyDecisionsRequest {
+        private String cursor;
+        private Integer limit;
+        private String event;
+        private String ownership;
+        private String platform;
+        private String outcome;
+
+        private APIlistEventPolicyDecisionsRequest() {
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistEventPolicyDecisionsRequest
+         */
+        public APIlistEventPolicyDecisionsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistEventPolicyDecisionsRequest
+         */
+        public APIlistEventPolicyDecisionsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set event
+         * @param event  (optional)
+         * @return APIlistEventPolicyDecisionsRequest
+         */
+        public APIlistEventPolicyDecisionsRequest event(String event) {
+            this.event = event;
+            return this;
+        }
+
+        /**
+         * Set ownership
+         * @param ownership  (optional)
+         * @return APIlistEventPolicyDecisionsRequest
+         */
+        public APIlistEventPolicyDecisionsRequest ownership(String ownership) {
+            this.ownership = ownership;
+            return this;
+        }
+
+        /**
+         * Set platform
+         * @param platform  (optional)
+         * @return APIlistEventPolicyDecisionsRequest
+         */
+        public APIlistEventPolicyDecisionsRequest platform(String platform) {
+            this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Set outcome
+         * @param outcome  (optional)
+         * @return APIlistEventPolicyDecisionsRequest
+         */
+        public APIlistEventPolicyDecisionsRequest outcome(String outcome) {
+            this.outcome = outcome;
+            return this;
+        }
+
+        /**
+         * Build call for listEventPolicyDecisions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listEventPolicyDecisionsCall(cursor, limit, event, ownership, platform, outcome, _callback);
+        }
+
+        /**
+         * Execute listEventPolicyDecisions request
+         * @return ListEventPolicyDecisionsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ListEventPolicyDecisionsResponse execute() throws ApiException {
+            ApiResponse<ListEventPolicyDecisionsResponse> localVarResp = listEventPolicyDecisionsWithHttpInfo(cursor, limit, event, ownership, platform, outcome);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listEventPolicyDecisions request with HTTP info returned
+         * @return ApiResponse&lt;ListEventPolicyDecisionsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<ListEventPolicyDecisionsResponse> executeWithHttpInfo() throws ApiException {
+            return listEventPolicyDecisionsWithHttpInfo(cursor, limit, event, ownership, platform, outcome);
+        }
+
+        /**
+         * Execute listEventPolicyDecisions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<ListEventPolicyDecisionsResponse> _callback) throws ApiException {
+            return listEventPolicyDecisionsAsync(cursor, limit, event, ownership, platform, outcome, _callback);
+        }
+    }
+
     /**
-     * Build call for updateDetectedEventRule
-     * @param id  (required)
-     * @param createDetectedEventRuleRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The decision log, newest first: for each detected event, what the rule or default asked for, what was done (after capability fallback and the email confidence ceiling), the rule that decided it, and the outcome (done / skipped / failed / review). Cursor-paged; filter by event, ownership, platform or outcome (outcome&#x3D;review: still waiting for the seller). Kept 90 days.
+     * 
+     * @return APIlistEventPolicyDecisionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4666,8 +8135,13 @@ public class ActivityApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call updateDetectedEventRuleCall(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback _callback) throws ApiException {
+    @Deprecated
+    public APIlistEventPolicyDecisionsRequest listEventPolicyDecisions() {
+        return new APIlistEventPolicyDecisionsRequest();
+    }
+    private okhttp3.Call updateDetectedEventRuleCall(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4733,88 +8207,120 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Replace a detection rule. An id default:&lt;key&gt; stores your edit of that shipped default (delete it, or reset-defaults, to go back to the shipped one).
-     * 
-     * @param id  (required)
-     * @param createDetectedEventRuleRequest  (required)
-     * @return CreateDetectedEventRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateDetectedEventRuleResponse updateDetectedEventRule(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest) throws ApiException {
-        ApiResponse<CreateDetectedEventRuleResponse> localVarResp = updateDetectedEventRuleWithHttpInfo(id, createDetectedEventRuleRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Replace a detection rule. An id default:&lt;key&gt; stores your edit of that shipped default (delete it, or reset-defaults, to go back to the shipped one).
-     * 
-     * @param id  (required)
-     * @param createDetectedEventRuleRequest  (required)
-     * @return ApiResponse&lt;CreateDetectedEventRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateDetectedEventRuleResponse> updateDetectedEventRuleWithHttpInfo(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest) throws ApiException {
+    private ApiResponse<CreateDetectedEventRuleResponse> updateDetectedEventRuleWithHttpInfo(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest) throws ApiException {
         okhttp3.Call localVarCall = updateDetectedEventRuleValidateBeforeCall(id, createDetectedEventRuleRequest, null);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Replace a detection rule. An id default:&lt;key&gt; stores your edit of that shipped default (delete it, or reset-defaults, to go back to the shipped one). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param createDetectedEventRuleRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateDetectedEventRuleAsync(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback<CreateDetectedEventRuleResponse> _callback) throws ApiException {
+    private okhttp3.Call updateDetectedEventRuleAsync(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest, final ApiCallback<CreateDetectedEventRuleResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateDetectedEventRuleValidateBeforeCall(id, createDetectedEventRuleRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateDetectedEventRuleResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateDetectedEventRuleRequest {
+        private final String id;
+        private final CreateDetectedEventRuleRequest createDetectedEventRuleRequest;
+
+        private APIupdateDetectedEventRuleRequest(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest) {
+            this.id = id;
+            this.createDetectedEventRuleRequest = createDetectedEventRuleRequest;
+        }
+
+        /**
+         * Build call for updateDetectedEventRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDetectedEventRuleCall(id, createDetectedEventRuleRequest, _callback);
+        }
+
+        /**
+         * Execute updateDetectedEventRule request
+         * @return CreateDetectedEventRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateDetectedEventRuleResponse execute() throws ApiException {
+            ApiResponse<CreateDetectedEventRuleResponse> localVarResp = updateDetectedEventRuleWithHttpInfo(id, createDetectedEventRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDetectedEventRule request with HTTP info returned
+         * @return ApiResponse&lt;CreateDetectedEventRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateDetectedEventRuleResponse> executeWithHttpInfo() throws ApiException {
+            return updateDetectedEventRuleWithHttpInfo(id, createDetectedEventRuleRequest);
+        }
+
+        /**
+         * Execute updateDetectedEventRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateDetectedEventRuleResponse> _callback) throws ApiException {
+            return updateDetectedEventRuleAsync(id, createDetectedEventRuleRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateEventPolicyRule
-     * @param updateEventPolicyRuleRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Replace a detection rule. An id default:&lt;key&gt; stores your edit of that shipped default (delete it, or reset-defaults, to go back to the shipped one).
+     * 
+     * @param id  (required)
+     * @param createDetectedEventRuleRequest  (required)
+     * @return APIupdateDetectedEventRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4827,7 +8333,196 @@ public class ActivityApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateEventPolicyRuleCall(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest, final ApiCallback _callback) throws ApiException {
+    public APIupdateDetectedEventRuleRequest updateDetectedEventRule(String id, CreateDetectedEventRuleRequest createDetectedEventRuleRequest) {
+        return new APIupdateDetectedEventRuleRequest(id, createDetectedEventRuleRequest);
+    }
+    private okhttp3.Call updateDetectedEventStartingPointCall(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateDetectedEventStartingPointRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/detected-events/starting-point";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateDetectedEventStartingPointValidateBeforeCall(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateDetectedEventStartingPointRequest' is set
+        if (updateDetectedEventStartingPointRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateDetectedEventStartingPointRequest' when calling updateDetectedEventStartingPoint(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateDetectedEventStartingPointCall(updateDetectedEventStartingPointRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetDetectedEventStartingPointResponse> updateDetectedEventStartingPointWithHttpInfo(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateDetectedEventStartingPointValidateBeforeCall(updateDetectedEventStartingPointRequest, null);
+        Type localVarReturnType = new TypeToken<GetDetectedEventStartingPointResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateDetectedEventStartingPointAsync(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest, final ApiCallback<GetDetectedEventStartingPointResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateDetectedEventStartingPointValidateBeforeCall(updateDetectedEventStartingPointRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetDetectedEventStartingPointResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateDetectedEventStartingPointRequest {
+        private final UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest;
+
+        private APIupdateDetectedEventStartingPointRequest(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest) {
+            this.updateDetectedEventStartingPointRequest = updateDetectedEventStartingPointRequest;
+        }
+
+        /**
+         * Build call for updateDetectedEventStartingPoint
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateDetectedEventStartingPointCall(updateDetectedEventStartingPointRequest, _callback);
+        }
+
+        /**
+         * Execute updateDetectedEventStartingPoint request
+         * @return GetDetectedEventStartingPointResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetDetectedEventStartingPointResponse execute() throws ApiException {
+            ApiResponse<GetDetectedEventStartingPointResponse> localVarResp = updateDetectedEventStartingPointWithHttpInfo(updateDetectedEventStartingPointRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateDetectedEventStartingPoint request with HTTP info returned
+         * @return ApiResponse&lt;GetDetectedEventStartingPointResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetDetectedEventStartingPointResponse> executeWithHttpInfo() throws ApiException {
+            return updateDetectedEventStartingPointWithHttpInfo(updateDetectedEventStartingPointRequest);
+        }
+
+        /**
+         * Execute updateDetectedEventStartingPoint request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetDetectedEventStartingPointResponse> _callback) throws ApiException {
+            return updateDetectedEventStartingPointAsync(updateDetectedEventStartingPointRequest, _callback);
+        }
+    }
+
+    /**
+     * Apply a starting point to the store: rewrites the store&#39;s untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.
+     * 
+     * @param updateDetectedEventStartingPointRequest  (required)
+     * @return APIupdateDetectedEventStartingPointRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateDetectedEventStartingPointRequest updateDetectedEventStartingPoint(UpdateDetectedEventStartingPointRequest updateDetectedEventStartingPointRequest) {
+        return new APIupdateDetectedEventStartingPointRequest(updateDetectedEventStartingPointRequest);
+    }
+    private okhttp3.Call updateEventPolicyRuleCall(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -4873,6 +8568,7 @@ public class ActivityApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call updateEventPolicyRuleValidateBeforeCall(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest, final ApiCallback _callback) throws ApiException {
         
@@ -4887,60 +8583,125 @@ public class ActivityApi {
 
     }
 
-    /**
-     * Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue &#x3D; platform id) or app (scopeValue &#x3D; OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items.
-     * 
-     * @param updateEventPolicyRuleRequest  (required)
-     * @return UpdateEventPolicyRuleResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateEventPolicyRuleResponse updateEventPolicyRule(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest) throws ApiException {
-        ApiResponse<UpdateEventPolicyRuleResponse> localVarResp = updateEventPolicyRuleWithHttpInfo(updateEventPolicyRuleRequest);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue &#x3D; platform id) or app (scopeValue &#x3D; OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items.
-     * 
-     * @param updateEventPolicyRuleRequest  (required)
-     * @return ApiResponse&lt;UpdateEventPolicyRuleResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateEventPolicyRuleResponse> updateEventPolicyRuleWithHttpInfo(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest) throws ApiException {
+    private ApiResponse<UpdateEventPolicyRuleResponse> updateEventPolicyRuleWithHttpInfo(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest) throws ApiException {
         okhttp3.Call localVarCall = updateEventPolicyRuleValidateBeforeCall(updateEventPolicyRuleRequest, null);
         Type localVarReturnType = new TypeToken<UpdateEventPolicyRuleResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateEventPolicyRuleAsync(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest, final ApiCallback<UpdateEventPolicyRuleResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateEventPolicyRuleValidateBeforeCall(updateEventPolicyRuleRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateEventPolicyRuleResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateEventPolicyRuleRequest {
+        private final UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest;
+
+        private APIupdateEventPolicyRuleRequest(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest) {
+            this.updateEventPolicyRuleRequest = updateEventPolicyRuleRequest;
+        }
+
+        /**
+         * Build call for updateEventPolicyRule
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateEventPolicyRuleCall(updateEventPolicyRuleRequest, _callback);
+        }
+
+        /**
+         * Execute updateEventPolicyRule request
+         * @return UpdateEventPolicyRuleResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public UpdateEventPolicyRuleResponse execute() throws ApiException {
+            ApiResponse<UpdateEventPolicyRuleResponse> localVarResp = updateEventPolicyRuleWithHttpInfo(updateEventPolicyRuleRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateEventPolicyRule request with HTTP info returned
+         * @return ApiResponse&lt;UpdateEventPolicyRuleResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public ApiResponse<UpdateEventPolicyRuleResponse> executeWithHttpInfo() throws ApiException {
+            return updateEventPolicyRuleWithHttpInfo(updateEventPolicyRuleRequest);
+        }
+
+        /**
+         * Execute updateEventPolicyRule request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         * @deprecated
+         */
+        @Deprecated
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateEventPolicyRuleResponse> _callback) throws ApiException {
+            return updateEventPolicyRuleAsync(updateEventPolicyRuleRequest, _callback);
+        }
+    }
+
     /**
-     * Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue &#x3D; platform id) or app (scopeValue &#x3D; OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items. (asynchronously)
+     * Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue &#x3D; platform id) or app (scopeValue &#x3D; OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items.
      * 
      * @param updateEventPolicyRuleRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateEventPolicyRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -4952,12 +8713,10 @@ public class ActivityApi {
         <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
-    public okhttp3.Call updateEventPolicyRuleAsync(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest, final ApiCallback<UpdateEventPolicyRuleResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateEventPolicyRuleValidateBeforeCall(updateEventPolicyRuleRequest, _callback);
-        Type localVarReturnType = new TypeToken<UpdateEventPolicyRuleResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    @Deprecated
+    public APIupdateEventPolicyRuleRequest updateEventPolicyRule(UpdateEventPolicyRuleRequest updateEventPolicyRuleRequest) {
+        return new APIupdateEventPolicyRuleRequest(updateEventPolicyRuleRequest);
     }
 }

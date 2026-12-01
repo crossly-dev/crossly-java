@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,12 +25,12 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import net.crossly.model.world.GetWorldGameTemplateResponseDataFiles;
+import net.crossly.model.common.PathBase64;
 
 /**
  * GetWorldGameTemplateResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWorldGameTemplateResponseData {
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -38,7 +38,7 @@ public class GetWorldGameTemplateResponseData {
 
   public static final String SERIALIZED_NAME_FILES = "files";
   @SerializedName(SERIALIZED_NAME_FILES)
-  private List<GetWorldGameTemplateResponseDataFiles> files = new ArrayList<GetWorldGameTemplateResponseDataFiles>();
+  private List<PathBase64> files = new ArrayList<PathBase64>();
 
   public GetWorldGameTemplateResponseData() { 
   }
@@ -66,13 +66,13 @@ public class GetWorldGameTemplateResponseData {
   }
 
 
-  public GetWorldGameTemplateResponseData files(List<GetWorldGameTemplateResponseDataFiles> files) {
+  public GetWorldGameTemplateResponseData files(List<PathBase64> files) {
     
     this.files = files;
     return this;
   }
 
-  public GetWorldGameTemplateResponseData addFilesItem(GetWorldGameTemplateResponseDataFiles filesItem) {
+  public GetWorldGameTemplateResponseData addFilesItem(PathBase64 filesItem) {
     this.files.add(filesItem);
     return this;
   }
@@ -84,12 +84,12 @@ public class GetWorldGameTemplateResponseData {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public List<GetWorldGameTemplateResponseDataFiles> getFiles() {
+  public List<PathBase64> getFiles() {
     return files;
   }
 
 
-  public void setFiles(List<GetWorldGameTemplateResponseDataFiles> files) {
+  public void setFiles(List<PathBase64> files) {
     this.files = files;
   }
 

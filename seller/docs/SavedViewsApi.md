@@ -4,17 +4,17 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createSavedView**](SavedViewsApi.md#createSavedView) | **POST** /v1/saved-views | Create a saved view preset.
-[**deleteSavedView**](SavedViewsApi.md#deleteSavedView) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-[**listSavedViews**](SavedViewsApi.md#listSavedViews) | **GET** /v1/saved-views | List the seller&#39;s saved view presets.
-[**updateSavedView**](SavedViewsApi.md#updateSavedView) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+[**createSavedView**](SavedViewsApi.md#createSavedView) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**deleteSavedView**](SavedViewsApi.md#deleteSavedView) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+[**listSavedViews**](SavedViewsApi.md#listSavedViews) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+[**updateSavedView**](SavedViewsApi.md#updateSavedView) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 <a name="createSavedView"></a>
 # **createSavedView**
-> ListSavedViewsItem createSavedView()
+> ListSavedViewsItem createSavedView(createSavedViewRequest).execute();
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 ```java
@@ -36,8 +36,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     SavedViewsApi apiInstance = new SavedViewsApi(defaultClient);
+    CreateSavedViewRequest createSavedViewRequest = new CreateSavedViewRequest(); // CreateSavedViewRequest | 
     try {
-      ListSavedViewsItem result = apiInstance.createSavedView();
+      ListSavedViewsItem result = apiInstance.createSavedView(createSavedViewRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SavedViewsApi#createSavedView");
@@ -51,7 +53,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSavedViewRequest** | **CreateSavedViewRequest**|  |
 
 ### Return type
 
@@ -63,7 +68,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -79,9 +84,9 @@ This endpoint does not need any parameter.
 
 <a name="deleteSavedView"></a>
 # **deleteSavedView**
-> OkResponse deleteSavedView(id)
+> OkResponse deleteSavedView(id).execute();
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 ```java
@@ -105,7 +110,8 @@ public class Example {
     SavedViewsApi apiInstance = new SavedViewsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deleteSavedView(id);
+      OkResponse result = apiInstance.deleteSavedView(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SavedViewsApi#deleteSavedView");
@@ -150,9 +156,9 @@ Name | Type | Description  | Notes
 
 <a name="listSavedViews"></a>
 # **listSavedViews**
-> ListSavedViewsResponse listSavedViews(resource)
+> ListSavedViewsResponse listSavedViews().resource(resource).execute();
 
-List the seller&#39;s saved view presets.
+List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
 
 ### Example
 ```java
@@ -176,7 +182,9 @@ public class Example {
     SavedViewsApi apiInstance = new SavedViewsApi(defaultClient);
     String resource = "resource_example"; // String | 
     try {
-      ListSavedViewsResponse result = apiInstance.listSavedViews(resource);
+      ListSavedViewsResponse result = apiInstance.listSavedViews()
+            .resource(resource)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SavedViewsApi#listSavedViews");
@@ -221,9 +229,9 @@ Name | Type | Description  | Notes
 
 <a name="updateSavedView"></a>
 # **updateSavedView**
-> ListSavedViewsItem updateSavedView(id)
+> ListSavedViewsItem updateSavedView(id, updateSavedViewRequest).execute();
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 ```java
@@ -246,8 +254,10 @@ public class Example {
 
     SavedViewsApi apiInstance = new SavedViewsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateSavedViewRequest updateSavedViewRequest = new UpdateSavedViewRequest(); // UpdateSavedViewRequest | 
     try {
-      ListSavedViewsItem result = apiInstance.updateSavedView(id);
+      ListSavedViewsItem result = apiInstance.updateSavedView(id, updateSavedViewRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SavedViewsApi#updateSavedView");
@@ -265,6 +275,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateSavedViewRequest** | **UpdateSavedViewRequest**|  |
 
 ### Return type
 
@@ -276,7 +287,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

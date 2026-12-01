@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,22 +23,46 @@ import com.google.gson.stream.JsonWriter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
+import net.crossly.model.ai.CreateAiKeyTestResponse;
 
 /**
  * CreateConnectionEmailImapTestResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateConnectionEmailImapTestResponse {
+  public static final String SERIALIZED_NAME_DATA = "data";
+  @SerializedName(SERIALIZED_NAME_DATA)
+  private CreateAiKeyTestResponse data;
+
   public static final String SERIALIZED_NAME_SUCCESS = "success";
   @SerializedName(SERIALIZED_NAME_SUCCESS)
   private Boolean success;
 
-  public static final String SERIALIZED_NAME_MESSAGE = "message";
-  @SerializedName(SERIALIZED_NAME_MESSAGE)
-  private String message;
-
   public CreateConnectionEmailImapTestResponse() { 
   }
+
+  public CreateConnectionEmailImapTestResponse data(CreateAiKeyTestResponse data) {
+    
+    this.data = data;
+    return this;
+  }
+
+   /**
+   * Get data
+   * @return data
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public CreateAiKeyTestResponse getData() {
+    return data;
+  }
+
+
+  public void setData(CreateAiKeyTestResponse data) {
+    this.data = data;
+  }
+
 
   public CreateConnectionEmailImapTestResponse success(Boolean success) {
     
@@ -63,29 +87,6 @@ public class CreateConnectionEmailImapTestResponse {
   }
 
 
-  public CreateConnectionEmailImapTestResponse message(String message) {
-    
-    this.message = message;
-    return this;
-  }
-
-   /**
-   * Get message
-   * @return message
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getMessage() {
-    return message;
-  }
-
-
-  public void setMessage(String message) {
-    this.message = message;
-  }
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -95,21 +96,21 @@ public class CreateConnectionEmailImapTestResponse {
       return false;
     }
     CreateConnectionEmailImapTestResponse createConnectionEmailImapTestResponse = (CreateConnectionEmailImapTestResponse) o;
-    return Objects.equals(this.success, createConnectionEmailImapTestResponse.success) &&
-        Objects.equals(this.message, createConnectionEmailImapTestResponse.message);
+    return Objects.equals(this.data, createConnectionEmailImapTestResponse.data) &&
+        Objects.equals(this.success, createConnectionEmailImapTestResponse.success);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(success, message);
+    return Objects.hash(data, success);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateConnectionEmailImapTestResponse {\n");
+    sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    success: ").append(toIndentedString(success)).append("\n");
-    sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
     return sb.toString();
   }

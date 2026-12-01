@@ -27,9 +27,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import net.crossly.buyer.model.common.CreateBuyerCheckoutResponse;
+import net.crossly.buyer.model.checkout.CreateBuyerCheckoutRequest;
+import net.crossly.buyer.model.checkout.CreateBuyerCheckoutResponse;
 import net.crossly.buyer.model.common.Error;
-import net.crossly.buyer.model.common.GetBuyerCheckoutControlResponse;
+import net.crossly.buyer.model.checkout.GetBuyerCheckoutControlResponse;
+import net.crossly.buyer.model.checkout.UpdateBuyerCheckoutControlRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -74,24 +76,7 @@ public class BuyerCheckoutApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createBuyerCheckout
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerCheckoutCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerCheckoutCall(CreateBuyerCheckoutRequest createBuyerCheckoutRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -106,7 +91,7 @@ public class BuyerCheckoutApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerCheckoutRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/checkout";
@@ -126,7 +111,7 @@ public class BuyerCheckoutApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -138,89 +123,130 @@ public class BuyerCheckoutApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerCheckoutValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerCheckoutValidateBeforeCall(CreateBuyerCheckoutRequest createBuyerCheckoutRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createBuyerCheckoutRequest' is set
+        if (createBuyerCheckoutRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerCheckoutRequest' when calling createBuyerCheckout(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createBuyerCheckoutCall(_callback);
+        okhttp3.Call localVarCall = createBuyerCheckoutCall(createBuyerCheckoutRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Buy a listing without being present.
-     * An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key&#39;s limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail &#x60;variants&#x60;), pass listingVariantId: without one the quote is refused and &#x60;details.options&#x60; names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with &#x60;authentication_required&#x60; and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \&quot;eur\&quot;) charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
-     * @return CreateBuyerCheckoutResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBuyerCheckoutResponse createBuyerCheckout() throws ApiException {
-        ApiResponse<CreateBuyerCheckoutResponse> localVarResp = createBuyerCheckoutWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Buy a listing without being present.
-     * An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key&#39;s limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail &#x60;variants&#x60;), pass listingVariantId: without one the quote is refused and &#x60;details.options&#x60; names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with &#x60;authentication_required&#x60; and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \&quot;eur\&quot;) charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
-     * @return ApiResponse&lt;CreateBuyerCheckoutResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBuyerCheckoutResponse> createBuyerCheckoutWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBuyerCheckoutValidateBeforeCall(null);
+    private ApiResponse<CreateBuyerCheckoutResponse> createBuyerCheckoutWithHttpInfo(CreateBuyerCheckoutRequest createBuyerCheckoutRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerCheckoutValidateBeforeCall(createBuyerCheckoutRequest, null);
         Type localVarReturnType = new TypeToken<CreateBuyerCheckoutResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Buy a listing without being present. (asynchronously)
-     * An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key&#39;s limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail &#x60;variants&#x60;), pass listingVariantId: without one the quote is refused and &#x60;details.options&#x60; names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with &#x60;authentication_required&#x60; and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \&quot;eur\&quot;) charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerCheckoutAsync(final ApiCallback<CreateBuyerCheckoutResponse> _callback) throws ApiException {
+    private okhttp3.Call createBuyerCheckoutAsync(CreateBuyerCheckoutRequest createBuyerCheckoutRequest, final ApiCallback<CreateBuyerCheckoutResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBuyerCheckoutValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createBuyerCheckoutValidateBeforeCall(createBuyerCheckoutRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBuyerCheckoutResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBuyerCheckoutRequest {
+        private final CreateBuyerCheckoutRequest createBuyerCheckoutRequest;
+
+        private APIcreateBuyerCheckoutRequest(CreateBuyerCheckoutRequest createBuyerCheckoutRequest) {
+            this.createBuyerCheckoutRequest = createBuyerCheckoutRequest;
+        }
+
+        /**
+         * Build call for createBuyerCheckout
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerCheckoutCall(createBuyerCheckoutRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerCheckout request
+         * @return CreateBuyerCheckoutResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBuyerCheckoutResponse execute() throws ApiException {
+            ApiResponse<CreateBuyerCheckoutResponse> localVarResp = createBuyerCheckoutWithHttpInfo(createBuyerCheckoutRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerCheckout request with HTTP info returned
+         * @return ApiResponse&lt;CreateBuyerCheckoutResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBuyerCheckoutResponse> executeWithHttpInfo() throws ApiException {
+            return createBuyerCheckoutWithHttpInfo(createBuyerCheckoutRequest);
+        }
+
+        /**
+         * Execute createBuyerCheckout request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBuyerCheckoutResponse> _callback) throws ApiException {
+            return createBuyerCheckoutAsync(createBuyerCheckoutRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for getBuyerCheckoutControl
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Buy a listing without being present.
+     * An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key&#39;s limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail &#x60;variants&#x60;), pass listingVariantId: without one the quote is refused and &#x60;details.options&#x60; names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with &#x60;authentication_required&#x60; and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \&quot;eur\&quot;) charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
+     * @param createBuyerCheckoutRequest  (required)
+     * @return APIcreateBuyerCheckoutRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -233,7 +259,10 @@ public class BuyerCheckoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBuyerCheckoutControlCall(final ApiCallback _callback) throws ApiException {
+    public APIcreateBuyerCheckoutRequest createBuyerCheckout(CreateBuyerCheckoutRequest createBuyerCheckoutRequest) {
+        return new APIcreateBuyerCheckoutRequest(createBuyerCheckoutRequest);
+    }
+    private okhttp3.Call getBuyerCheckoutControlCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -288,81 +317,114 @@ public class BuyerCheckoutApi {
 
     }
 
-    /**
-     * What this key is allowed to spend.
-     * Reports the controls for the key making the call — not for your account. Every key has its own switch and its own limits.
-     * @return GetBuyerCheckoutControlResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerCheckoutControlResponse getBuyerCheckoutControl() throws ApiException {
-        ApiResponse<GetBuyerCheckoutControlResponse> localVarResp = getBuyerCheckoutControlWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What this key is allowed to spend.
-     * Reports the controls for the key making the call — not for your account. Every key has its own switch and its own limits.
-     * @return ApiResponse&lt;GetBuyerCheckoutControlResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerCheckoutControlResponse> getBuyerCheckoutControlWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBuyerCheckoutControlResponse> getBuyerCheckoutControlWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getBuyerCheckoutControlValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBuyerCheckoutControlResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What this key is allowed to spend. (asynchronously)
-     * Reports the controls for the key making the call — not for your account. Every key has its own switch and its own limits.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBuyerCheckoutControlAsync(final ApiCallback<GetBuyerCheckoutControlResponse> _callback) throws ApiException {
+    private okhttp3.Call getBuyerCheckoutControlAsync(final ApiCallback<GetBuyerCheckoutControlResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBuyerCheckoutControlValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBuyerCheckoutControlResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBuyerCheckoutControlRequest {
+
+        private APIgetBuyerCheckoutControlRequest() {
+        }
+
+        /**
+         * Build call for getBuyerCheckoutControl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBuyerCheckoutControlCall(_callback);
+        }
+
+        /**
+         * Execute getBuyerCheckoutControl request
+         * @return GetBuyerCheckoutControlResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerCheckoutControlResponse execute() throws ApiException {
+            ApiResponse<GetBuyerCheckoutControlResponse> localVarResp = getBuyerCheckoutControlWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBuyerCheckoutControl request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerCheckoutControlResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerCheckoutControlResponse> executeWithHttpInfo() throws ApiException {
+            return getBuyerCheckoutControlWithHttpInfo();
+        }
+
+        /**
+         * Execute getBuyerCheckoutControl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerCheckoutControlResponse> _callback) throws ApiException {
+            return getBuyerCheckoutControlAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateBuyerCheckoutControl
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What this key is allowed to spend.
+     * Reports the controls for the key making the call — not for your account. Every key has its own switch and its own limits.
+     * @return APIgetBuyerCheckoutControlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -375,7 +437,10 @@ public class BuyerCheckoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBuyerCheckoutControlCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBuyerCheckoutControlRequest getBuyerCheckoutControl() {
+        return new APIgetBuyerCheckoutControlRequest();
+    }
+    private okhttp3.Call updateBuyerCheckoutControlCall(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -390,7 +455,7 @@ public class BuyerCheckoutApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBuyerCheckoutControlRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/checkout/controls";
@@ -410,7 +475,7 @@ public class BuyerCheckoutApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -422,65 +487,130 @@ public class BuyerCheckoutApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBuyerCheckoutControlValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBuyerCheckoutControlValidateBeforeCall(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateBuyerCheckoutControlRequest' is set
+        if (updateBuyerCheckoutControlRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBuyerCheckoutControlRequest' when calling updateBuyerCheckoutControl(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = updateBuyerCheckoutControlCall(_callback);
+        okhttp3.Call localVarCall = updateBuyerCheckoutControlCall(updateBuyerCheckoutControlRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Switch this key on for spending, and set its limits.
-     * A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
-     * @return GetBuyerCheckoutControlResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBuyerCheckoutControlResponse updateBuyerCheckoutControl() throws ApiException {
-        ApiResponse<GetBuyerCheckoutControlResponse> localVarResp = updateBuyerCheckoutControlWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Switch this key on for spending, and set its limits.
-     * A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
-     * @return ApiResponse&lt;GetBuyerCheckoutControlResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBuyerCheckoutControlResponse> updateBuyerCheckoutControlWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateBuyerCheckoutControlValidateBeforeCall(null);
+    private ApiResponse<GetBuyerCheckoutControlResponse> updateBuyerCheckoutControlWithHttpInfo(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBuyerCheckoutControlValidateBeforeCall(updateBuyerCheckoutControlRequest, null);
         Type localVarReturnType = new TypeToken<GetBuyerCheckoutControlResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateBuyerCheckoutControlAsync(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest, final ApiCallback<GetBuyerCheckoutControlResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateBuyerCheckoutControlValidateBeforeCall(updateBuyerCheckoutControlRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetBuyerCheckoutControlResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateBuyerCheckoutControlRequest {
+        private final UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest;
+
+        private APIupdateBuyerCheckoutControlRequest(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest) {
+            this.updateBuyerCheckoutControlRequest = updateBuyerCheckoutControlRequest;
+        }
+
+        /**
+         * Build call for updateBuyerCheckoutControl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBuyerCheckoutControlCall(updateBuyerCheckoutControlRequest, _callback);
+        }
+
+        /**
+         * Execute updateBuyerCheckoutControl request
+         * @return GetBuyerCheckoutControlResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBuyerCheckoutControlResponse execute() throws ApiException {
+            ApiResponse<GetBuyerCheckoutControlResponse> localVarResp = updateBuyerCheckoutControlWithHttpInfo(updateBuyerCheckoutControlRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBuyerCheckoutControl request with HTTP info returned
+         * @return ApiResponse&lt;GetBuyerCheckoutControlResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBuyerCheckoutControlResponse> executeWithHttpInfo() throws ApiException {
+            return updateBuyerCheckoutControlWithHttpInfo(updateBuyerCheckoutControlRequest);
+        }
+
+        /**
+         * Execute updateBuyerCheckoutControl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBuyerCheckoutControlResponse> _callback) throws ApiException {
+            return updateBuyerCheckoutControlAsync(updateBuyerCheckoutControlRequest, _callback);
+        }
+    }
+
     /**
-     * Switch this key on for spending, and set its limits. (asynchronously)
+     * Switch this key on for spending, and set its limits.
      * A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param updateBuyerCheckoutControlRequest  (required)
+     * @return APIupdateBuyerCheckoutControlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -493,11 +623,7 @@ public class BuyerCheckoutApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBuyerCheckoutControlAsync(final ApiCallback<GetBuyerCheckoutControlResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateBuyerCheckoutControlValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<GetBuyerCheckoutControlResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateBuyerCheckoutControlRequest updateBuyerCheckoutControl(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest) {
+        return new APIupdateBuyerCheckoutControlRequest(updateBuyerCheckoutControlRequest);
     }
 }

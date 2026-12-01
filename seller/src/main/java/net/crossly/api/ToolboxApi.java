@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,7 +27,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.toolbox.CreateToolboxAssetRequest;
+import net.crossly.model.toolbox.CreateToolboxAssetUseRequest;
 import net.crossly.model.toolbox.CreateToolboxAssetUseResponse;
+import net.crossly.model.toolbox.CreateToolboxAssetVersionRequest;
 import net.crossly.model.world.CreateWorldMeReceiptRefundResponse;
 import net.crossly.model.spatial.DeleteSpatialSceneGrantResponse;
 import net.crossly.model.common.Error;
@@ -38,8 +42,11 @@ import net.crossly.model.toolbox.ListToolboxAssetsResponse;
 import net.crossly.model.toolbox.ListToolboxLibraryResponse;
 import net.crossly.model.toolbox.ListToolboxMineResponse;
 import net.crossly.model.toolbox.ListToolboxSalesResponse;
+import net.crossly.model.common.ReasonRequest2;
 import net.crossly.model.common.ToolboxAssetResponse;
+import net.crossly.model.toolbox.UpdateToolboxAssetRatingMineRequest;
 import net.crossly.model.toolbox.UpdateToolboxAssetRatingMineResponse;
+import net.crossly.model.toolbox.UpdateToolboxAssetRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -84,24 +91,7 @@ public class ToolboxApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createToolboxAsset
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createToolboxAssetCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetCall(CreateToolboxAssetRequest createToolboxAssetRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -116,7 +106,7 @@ public class ToolboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createToolboxAssetRequest;
 
         // create path and map variables
         String localVarPath = "/v1/toolbox/assets";
@@ -136,7 +126,7 @@ public class ToolboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -148,90 +138,133 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createToolboxAssetValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetValidateBeforeCall(CreateToolboxAssetRequest createToolboxAssetRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createToolboxAssetCall(_callback);
+        okhttp3.Call localVarCall = createToolboxAssetCall(createToolboxAssetRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
-     * 
-     * @return ToolboxAssetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ToolboxAssetResponse createToolboxAsset() throws ApiException {
-        ApiResponse<ToolboxAssetResponse> localVarResp = createToolboxAssetWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
-     * 
-     * @return ApiResponse&lt;ToolboxAssetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ToolboxAssetResponse> createToolboxAssetWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createToolboxAssetValidateBeforeCall(null);
+    private ApiResponse<ToolboxAssetResponse> createToolboxAssetWithHttpInfo(CreateToolboxAssetRequest createToolboxAssetRequest) throws ApiException {
+        okhttp3.Call localVarCall = createToolboxAssetValidateBeforeCall(createToolboxAssetRequest, null);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createToolboxAssetAsync(final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetAsync(CreateToolboxAssetRequest createToolboxAssetRequest, final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createToolboxAssetValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createToolboxAssetValidateBeforeCall(createToolboxAssetRequest, _callback);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateToolboxAssetRequest {
+        private CreateToolboxAssetRequest createToolboxAssetRequest;
+
+        private APIcreateToolboxAssetRequest() {
+        }
+
+        /**
+         * Set createToolboxAssetRequest
+         * @param createToolboxAssetRequest  (optional)
+         * @return APIcreateToolboxAssetRequest
+         */
+        public APIcreateToolboxAssetRequest createToolboxAssetRequest(CreateToolboxAssetRequest createToolboxAssetRequest) {
+            this.createToolboxAssetRequest = createToolboxAssetRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createToolboxAsset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createToolboxAssetCall(createToolboxAssetRequest, _callback);
+        }
+
+        /**
+         * Execute createToolboxAsset request
+         * @return ToolboxAssetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ToolboxAssetResponse execute() throws ApiException {
+            ApiResponse<ToolboxAssetResponse> localVarResp = createToolboxAssetWithHttpInfo(createToolboxAssetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createToolboxAsset request with HTTP info returned
+         * @return ApiResponse&lt;ToolboxAssetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ToolboxAssetResponse> executeWithHttpInfo() throws ApiException {
+            return createToolboxAssetWithHttpInfo(createToolboxAssetRequest);
+        }
+
+        /**
+         * Execute createToolboxAsset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+            return createToolboxAssetAsync(createToolboxAssetRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createToolboxAssetPurchase
-     * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
+     * 
+     * @return APIcreateToolboxAssetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -244,7 +277,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createToolboxAssetPurchaseCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIcreateToolboxAssetRequest createToolboxAsset() {
+        return new APIcreateToolboxAssetRequest();
+    }
+    private okhttp3.Call createToolboxAssetPurchaseCall(String assetId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -305,85 +341,117 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * Open a Crossly checkout for a paid asset. Nothing is charged here: a person pays at checkoutUrl. The author earns 80% of net; the licence is use in your own experiences.
-     * 
-     * @param assetId  (required)
-     * @return GetToolboxPurchaseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetToolboxPurchaseResponse createToolboxAssetPurchase(String assetId) throws ApiException {
-        ApiResponse<GetToolboxPurchaseResponse> localVarResp = createToolboxAssetPurchaseWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Open a Crossly checkout for a paid asset. Nothing is charged here: a person pays at checkoutUrl. The author earns 80% of net; the licence is use in your own experiences.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;GetToolboxPurchaseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetToolboxPurchaseResponse> createToolboxAssetPurchaseWithHttpInfo(String assetId) throws ApiException {
+    private ApiResponse<GetToolboxPurchaseResponse> createToolboxAssetPurchaseWithHttpInfo(String assetId) throws ApiException {
         okhttp3.Call localVarCall = createToolboxAssetPurchaseValidateBeforeCall(assetId, null);
         Type localVarReturnType = new TypeToken<GetToolboxPurchaseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Open a Crossly checkout for a paid asset. Nothing is charged here: a person pays at checkoutUrl. The author earns 80% of net; the licence is use in your own experiences. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createToolboxAssetPurchaseAsync(String assetId, final ApiCallback<GetToolboxPurchaseResponse> _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetPurchaseAsync(String assetId, final ApiCallback<GetToolboxPurchaseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createToolboxAssetPurchaseValidateBeforeCall(assetId, _callback);
         Type localVarReturnType = new TypeToken<GetToolboxPurchaseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateToolboxAssetPurchaseRequest {
+        private final String assetId;
+
+        private APIcreateToolboxAssetPurchaseRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Build call for createToolboxAssetPurchase
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createToolboxAssetPurchaseCall(assetId, _callback);
+        }
+
+        /**
+         * Execute createToolboxAssetPurchase request
+         * @return GetToolboxPurchaseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetToolboxPurchaseResponse execute() throws ApiException {
+            ApiResponse<GetToolboxPurchaseResponse> localVarResp = createToolboxAssetPurchaseWithHttpInfo(assetId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createToolboxAssetPurchase request with HTTP info returned
+         * @return ApiResponse&lt;GetToolboxPurchaseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetToolboxPurchaseResponse> executeWithHttpInfo() throws ApiException {
+            return createToolboxAssetPurchaseWithHttpInfo(assetId);
+        }
+
+        /**
+         * Execute createToolboxAssetPurchase request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetToolboxPurchaseResponse> _callback) throws ApiException {
+            return createToolboxAssetPurchaseAsync(assetId, _callback);
+        }
+    }
+
     /**
-     * Build call for createToolboxAssetRetire
+     * Open a Crossly checkout for a paid asset. Nothing is charged here: a person pays at checkoutUrl. The author earns 80% of net; the licence is use in your own experiences.
+     * 
      * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateToolboxAssetPurchaseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -396,7 +464,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createToolboxAssetRetireCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIcreateToolboxAssetPurchaseRequest createToolboxAssetPurchase(String assetId) {
+        return new APIcreateToolboxAssetPurchaseRequest(assetId);
+    }
+    private okhttp3.Call createToolboxAssetRetireCall(String assetId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -457,85 +528,117 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * Take an asset off the store for good. Licences already sold keep working.
-     * 
-     * @param assetId  (required)
-     * @return ToolboxAssetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ToolboxAssetResponse createToolboxAssetRetire(String assetId) throws ApiException {
-        ApiResponse<ToolboxAssetResponse> localVarResp = createToolboxAssetRetireWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Take an asset off the store for good. Licences already sold keep working.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;ToolboxAssetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ToolboxAssetResponse> createToolboxAssetRetireWithHttpInfo(String assetId) throws ApiException {
+    private ApiResponse<ToolboxAssetResponse> createToolboxAssetRetireWithHttpInfo(String assetId) throws ApiException {
         okhttp3.Call localVarCall = createToolboxAssetRetireValidateBeforeCall(assetId, null);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Take an asset off the store for good. Licences already sold keep working. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createToolboxAssetRetireAsync(String assetId, final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetRetireAsync(String assetId, final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createToolboxAssetRetireValidateBeforeCall(assetId, _callback);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateToolboxAssetRetireRequest {
+        private final String assetId;
+
+        private APIcreateToolboxAssetRetireRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Build call for createToolboxAssetRetire
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createToolboxAssetRetireCall(assetId, _callback);
+        }
+
+        /**
+         * Execute createToolboxAssetRetire request
+         * @return ToolboxAssetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ToolboxAssetResponse execute() throws ApiException {
+            ApiResponse<ToolboxAssetResponse> localVarResp = createToolboxAssetRetireWithHttpInfo(assetId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createToolboxAssetRetire request with HTTP info returned
+         * @return ApiResponse&lt;ToolboxAssetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ToolboxAssetResponse> executeWithHttpInfo() throws ApiException {
+            return createToolboxAssetRetireWithHttpInfo(assetId);
+        }
+
+        /**
+         * Execute createToolboxAssetRetire request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+            return createToolboxAssetRetireAsync(assetId, _callback);
+        }
+    }
+
     /**
-     * Build call for createToolboxAssetUse
+     * Take an asset off the store for good. Licences already sold keep working.
+     * 
      * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateToolboxAssetRetireRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -548,7 +651,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createToolboxAssetUseCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIcreateToolboxAssetRetireRequest createToolboxAssetRetire(String assetId) {
+        return new APIcreateToolboxAssetRetireRequest(assetId);
+    }
+    private okhttp3.Call createToolboxAssetUseCall(String assetId, CreateToolboxAssetUseRequest createToolboxAssetUseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -563,7 +669,7 @@ public class ToolboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createToolboxAssetUseRequest;
 
         // create path and map variables
         String localVarPath = "/v1/toolbox/assets/{assetId}/use"
@@ -584,7 +690,7 @@ public class ToolboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -596,7 +702,7 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createToolboxAssetUseValidateBeforeCall(String assetId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetUseValidateBeforeCall(String assetId, CreateToolboxAssetUseRequest createToolboxAssetUseRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'assetId' is set
         if (assetId == null) {
@@ -604,90 +710,133 @@ public class ToolboxApi {
         }
         
 
-        okhttp3.Call localVarCall = createToolboxAssetUseCall(assetId, _callback);
+        okhttp3.Call localVarCall = createToolboxAssetUseCall(assetId, createToolboxAssetUseRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
-     * 
-     * @param assetId  (required)
-     * @return CreateToolboxAssetUseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateToolboxAssetUseResponse createToolboxAssetUse(String assetId) throws ApiException {
-        ApiResponse<CreateToolboxAssetUseResponse> localVarResp = createToolboxAssetUseWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;CreateToolboxAssetUseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateToolboxAssetUseResponse> createToolboxAssetUseWithHttpInfo(String assetId) throws ApiException {
-        okhttp3.Call localVarCall = createToolboxAssetUseValidateBeforeCall(assetId, null);
+    private ApiResponse<CreateToolboxAssetUseResponse> createToolboxAssetUseWithHttpInfo(String assetId, CreateToolboxAssetUseRequest createToolboxAssetUseRequest) throws ApiException {
+        okhttp3.Call localVarCall = createToolboxAssetUseValidateBeforeCall(assetId, createToolboxAssetUseRequest, null);
         Type localVarReturnType = new TypeToken<CreateToolboxAssetUseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createToolboxAssetUseAsync(String assetId, final ApiCallback<CreateToolboxAssetUseResponse> _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetUseAsync(String assetId, CreateToolboxAssetUseRequest createToolboxAssetUseRequest, final ApiCallback<CreateToolboxAssetUseResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createToolboxAssetUseValidateBeforeCall(assetId, _callback);
+        okhttp3.Call localVarCall = createToolboxAssetUseValidateBeforeCall(assetId, createToolboxAssetUseRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateToolboxAssetUseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateToolboxAssetUseRequest {
+        private final String assetId;
+        private CreateToolboxAssetUseRequest createToolboxAssetUseRequest;
+
+        private APIcreateToolboxAssetUseRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Set createToolboxAssetUseRequest
+         * @param createToolboxAssetUseRequest  (optional)
+         * @return APIcreateToolboxAssetUseRequest
+         */
+        public APIcreateToolboxAssetUseRequest createToolboxAssetUseRequest(CreateToolboxAssetUseRequest createToolboxAssetUseRequest) {
+            this.createToolboxAssetUseRequest = createToolboxAssetUseRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createToolboxAssetUse
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createToolboxAssetUseCall(assetId, createToolboxAssetUseRequest, _callback);
+        }
+
+        /**
+         * Execute createToolboxAssetUse request
+         * @return CreateToolboxAssetUseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateToolboxAssetUseResponse execute() throws ApiException {
+            ApiResponse<CreateToolboxAssetUseResponse> localVarResp = createToolboxAssetUseWithHttpInfo(assetId, createToolboxAssetUseRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createToolboxAssetUse request with HTTP info returned
+         * @return ApiResponse&lt;CreateToolboxAssetUseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateToolboxAssetUseResponse> executeWithHttpInfo() throws ApiException {
+            return createToolboxAssetUseWithHttpInfo(assetId, createToolboxAssetUseRequest);
+        }
+
+        /**
+         * Execute createToolboxAssetUse request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateToolboxAssetUseResponse> _callback) throws ApiException {
+            return createToolboxAssetUseAsync(assetId, createToolboxAssetUseRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createToolboxAssetVersion
+     * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
+     * 
      * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateToolboxAssetUseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -700,7 +849,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createToolboxAssetVersionCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIcreateToolboxAssetUseRequest createToolboxAssetUse(String assetId) {
+        return new APIcreateToolboxAssetUseRequest(assetId);
+    }
+    private okhttp3.Call createToolboxAssetVersionCall(String assetId, CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -715,7 +867,7 @@ public class ToolboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createToolboxAssetVersionRequest;
 
         // create path and map variables
         String localVarPath = "/v1/toolbox/assets/{assetId}/versions"
@@ -736,7 +888,7 @@ public class ToolboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -748,7 +900,7 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createToolboxAssetVersionValidateBeforeCall(String assetId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetVersionValidateBeforeCall(String assetId, CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'assetId' is set
         if (assetId == null) {
@@ -756,90 +908,133 @@ public class ToolboxApi {
         }
         
 
-        okhttp3.Call localVarCall = createToolboxAssetVersionCall(assetId, _callback);
+        okhttp3.Call localVarCall = createToolboxAssetVersionCall(assetId, createToolboxAssetVersionRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * A new version (reviewed); the live one keeps serving until it is approved.
-     * 
-     * @param assetId  (required)
-     * @return ToolboxAssetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ToolboxAssetResponse createToolboxAssetVersion(String assetId) throws ApiException {
-        ApiResponse<ToolboxAssetResponse> localVarResp = createToolboxAssetVersionWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A new version (reviewed); the live one keeps serving until it is approved.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;ToolboxAssetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ToolboxAssetResponse> createToolboxAssetVersionWithHttpInfo(String assetId) throws ApiException {
-        okhttp3.Call localVarCall = createToolboxAssetVersionValidateBeforeCall(assetId, null);
+    private ApiResponse<ToolboxAssetResponse> createToolboxAssetVersionWithHttpInfo(String assetId, CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest) throws ApiException {
+        okhttp3.Call localVarCall = createToolboxAssetVersionValidateBeforeCall(assetId, createToolboxAssetVersionRequest, null);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A new version (reviewed); the live one keeps serving until it is approved. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createToolboxAssetVersionAsync(String assetId, final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+    private okhttp3.Call createToolboxAssetVersionAsync(String assetId, CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest, final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createToolboxAssetVersionValidateBeforeCall(assetId, _callback);
+        okhttp3.Call localVarCall = createToolboxAssetVersionValidateBeforeCall(assetId, createToolboxAssetVersionRequest, _callback);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateToolboxAssetVersionRequest {
+        private final String assetId;
+        private CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest;
+
+        private APIcreateToolboxAssetVersionRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Set createToolboxAssetVersionRequest
+         * @param createToolboxAssetVersionRequest  (optional)
+         * @return APIcreateToolboxAssetVersionRequest
+         */
+        public APIcreateToolboxAssetVersionRequest createToolboxAssetVersionRequest(CreateToolboxAssetVersionRequest createToolboxAssetVersionRequest) {
+            this.createToolboxAssetVersionRequest = createToolboxAssetVersionRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createToolboxAssetVersion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createToolboxAssetVersionCall(assetId, createToolboxAssetVersionRequest, _callback);
+        }
+
+        /**
+         * Execute createToolboxAssetVersion request
+         * @return ToolboxAssetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ToolboxAssetResponse execute() throws ApiException {
+            ApiResponse<ToolboxAssetResponse> localVarResp = createToolboxAssetVersionWithHttpInfo(assetId, createToolboxAssetVersionRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createToolboxAssetVersion request with HTTP info returned
+         * @return ApiResponse&lt;ToolboxAssetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ToolboxAssetResponse> executeWithHttpInfo() throws ApiException {
+            return createToolboxAssetVersionWithHttpInfo(assetId, createToolboxAssetVersionRequest);
+        }
+
+        /**
+         * Execute createToolboxAssetVersion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+            return createToolboxAssetVersionAsync(assetId, createToolboxAssetVersionRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createToolboxPurchaseRefund
-     * @param purchaseId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A new version (reviewed); the live one keeps serving until it is approved.
+     * 
+     * @param assetId  (required)
+     * @return APIcreateToolboxAssetVersionRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -852,7 +1047,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createToolboxPurchaseRefundCall(String purchaseId, final ApiCallback _callback) throws ApiException {
+    public APIcreateToolboxAssetVersionRequest createToolboxAssetVersion(String assetId) {
+        return new APIcreateToolboxAssetVersionRequest(assetId);
+    }
+    private okhttp3.Call createToolboxPurchaseRefundCall(String purchaseId, ReasonRequest2 reasonRequest2, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -867,7 +1065,7 @@ public class ToolboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = reasonRequest2;
 
         // create path and map variables
         String localVarPath = "/v1/toolbox/purchases/{purchaseId}/refund"
@@ -888,7 +1086,7 @@ public class ToolboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -900,7 +1098,7 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createToolboxPurchaseRefundValidateBeforeCall(String purchaseId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createToolboxPurchaseRefundValidateBeforeCall(String purchaseId, ReasonRequest2 reasonRequest2, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'purchaseId' is set
         if (purchaseId == null) {
@@ -908,90 +1106,133 @@ public class ToolboxApi {
         }
         
 
-        okhttp3.Call localVarCall = createToolboxPurchaseRefundCall(purchaseId, _callback);
+        okhttp3.Call localVarCall = createToolboxPurchaseRefundCall(purchaseId, reasonRequest2, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
-     * 
-     * @param purchaseId  (required)
-     * @return CreateWorldMeReceiptRefundResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(String purchaseId) throws ApiException {
-        ApiResponse<CreateWorldMeReceiptRefundResponse> localVarResp = createToolboxPurchaseRefundWithHttpInfo(purchaseId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
-     * 
-     * @param purchaseId  (required)
-     * @return ApiResponse&lt;CreateWorldMeReceiptRefundResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateWorldMeReceiptRefundResponse> createToolboxPurchaseRefundWithHttpInfo(String purchaseId) throws ApiException {
-        okhttp3.Call localVarCall = createToolboxPurchaseRefundValidateBeforeCall(purchaseId, null);
+    private ApiResponse<CreateWorldMeReceiptRefundResponse> createToolboxPurchaseRefundWithHttpInfo(String purchaseId, ReasonRequest2 reasonRequest2) throws ApiException {
+        okhttp3.Call localVarCall = createToolboxPurchaseRefundValidateBeforeCall(purchaseId, reasonRequest2, null);
         Type localVarReturnType = new TypeToken<CreateWorldMeReceiptRefundResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed. (asynchronously)
-     * 
-     * @param purchaseId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createToolboxPurchaseRefundAsync(String purchaseId, final ApiCallback<CreateWorldMeReceiptRefundResponse> _callback) throws ApiException {
+    private okhttp3.Call createToolboxPurchaseRefundAsync(String purchaseId, ReasonRequest2 reasonRequest2, final ApiCallback<CreateWorldMeReceiptRefundResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createToolboxPurchaseRefundValidateBeforeCall(purchaseId, _callback);
+        okhttp3.Call localVarCall = createToolboxPurchaseRefundValidateBeforeCall(purchaseId, reasonRequest2, _callback);
         Type localVarReturnType = new TypeToken<CreateWorldMeReceiptRefundResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateToolboxPurchaseRefundRequest {
+        private final String purchaseId;
+        private ReasonRequest2 reasonRequest2;
+
+        private APIcreateToolboxPurchaseRefundRequest(String purchaseId) {
+            this.purchaseId = purchaseId;
+        }
+
+        /**
+         * Set reasonRequest2
+         * @param reasonRequest2  (optional)
+         * @return APIcreateToolboxPurchaseRefundRequest
+         */
+        public APIcreateToolboxPurchaseRefundRequest reasonRequest2(ReasonRequest2 reasonRequest2) {
+            this.reasonRequest2 = reasonRequest2;
+            return this;
+        }
+
+        /**
+         * Build call for createToolboxPurchaseRefund
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createToolboxPurchaseRefundCall(purchaseId, reasonRequest2, _callback);
+        }
+
+        /**
+         * Execute createToolboxPurchaseRefund request
+         * @return CreateWorldMeReceiptRefundResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateWorldMeReceiptRefundResponse execute() throws ApiException {
+            ApiResponse<CreateWorldMeReceiptRefundResponse> localVarResp = createToolboxPurchaseRefundWithHttpInfo(purchaseId, reasonRequest2);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createToolboxPurchaseRefund request with HTTP info returned
+         * @return ApiResponse&lt;CreateWorldMeReceiptRefundResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateWorldMeReceiptRefundResponse> executeWithHttpInfo() throws ApiException {
+            return createToolboxPurchaseRefundWithHttpInfo(purchaseId, reasonRequest2);
+        }
+
+        /**
+         * Execute createToolboxPurchaseRefund request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateWorldMeReceiptRefundResponse> _callback) throws ApiException {
+            return createToolboxPurchaseRefundAsync(purchaseId, reasonRequest2, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteToolboxAssetRatingMine
-     * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
+     * 
+     * @param purchaseId  (required)
+     * @return APIcreateToolboxPurchaseRefundRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1004,7 +1245,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteToolboxAssetRatingMineCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIcreateToolboxPurchaseRefundRequest createToolboxPurchaseRefund(String purchaseId) {
+        return new APIcreateToolboxPurchaseRefundRequest(purchaseId);
+    }
+    private okhttp3.Call deleteToolboxAssetRatingMineCall(String assetId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1065,85 +1309,117 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * Remove your rating of an asset.
-     * 
-     * @param assetId  (required)
-     * @return DeleteSpatialSceneGrantResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteSpatialSceneGrantResponse deleteToolboxAssetRatingMine(String assetId) throws ApiException {
-        ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteToolboxAssetRatingMineWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Remove your rating of an asset.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteSpatialSceneGrantResponse> deleteToolboxAssetRatingMineWithHttpInfo(String assetId) throws ApiException {
+    private ApiResponse<DeleteSpatialSceneGrantResponse> deleteToolboxAssetRatingMineWithHttpInfo(String assetId) throws ApiException {
         okhttp3.Call localVarCall = deleteToolboxAssetRatingMineValidateBeforeCall(assetId, null);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Remove your rating of an asset. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteToolboxAssetRatingMineAsync(String assetId, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteToolboxAssetRatingMineAsync(String assetId, final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteToolboxAssetRatingMineValidateBeforeCall(assetId, _callback);
         Type localVarReturnType = new TypeToken<DeleteSpatialSceneGrantResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteToolboxAssetRatingMineRequest {
+        private final String assetId;
+
+        private APIdeleteToolboxAssetRatingMineRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Build call for deleteToolboxAssetRatingMine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteToolboxAssetRatingMineCall(assetId, _callback);
+        }
+
+        /**
+         * Execute deleteToolboxAssetRatingMine request
+         * @return DeleteSpatialSceneGrantResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteSpatialSceneGrantResponse execute() throws ApiException {
+            ApiResponse<DeleteSpatialSceneGrantResponse> localVarResp = deleteToolboxAssetRatingMineWithHttpInfo(assetId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteToolboxAssetRatingMine request with HTTP info returned
+         * @return ApiResponse&lt;DeleteSpatialSceneGrantResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteSpatialSceneGrantResponse> executeWithHttpInfo() throws ApiException {
+            return deleteToolboxAssetRatingMineWithHttpInfo(assetId);
+        }
+
+        /**
+         * Execute deleteToolboxAssetRatingMine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteSpatialSceneGrantResponse> _callback) throws ApiException {
+            return deleteToolboxAssetRatingMineAsync(assetId, _callback);
+        }
+    }
+
     /**
-     * Build call for getToolboxAsset
+     * Remove your rating of an asset.
+     * 
      * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteToolboxAssetRatingMineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1156,7 +1432,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getToolboxAssetCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIdeleteToolboxAssetRatingMineRequest deleteToolboxAssetRatingMine(String assetId) {
+        return new APIdeleteToolboxAssetRatingMineRequest(assetId);
+    }
+    private okhttp3.Call getToolboxAssetCall(String assetId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1217,85 +1496,117 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * One asset: versions, credits (assets it includes), licence, contents, your purchase.
-     * 
-     * @param assetId  (required)
-     * @return GetToolboxAssetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetToolboxAssetResponse getToolboxAsset(String assetId) throws ApiException {
-        ApiResponse<GetToolboxAssetResponse> localVarResp = getToolboxAssetWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One asset: versions, credits (assets it includes), licence, contents, your purchase.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;GetToolboxAssetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetToolboxAssetResponse> getToolboxAssetWithHttpInfo(String assetId) throws ApiException {
+    private ApiResponse<GetToolboxAssetResponse> getToolboxAssetWithHttpInfo(String assetId) throws ApiException {
         okhttp3.Call localVarCall = getToolboxAssetValidateBeforeCall(assetId, null);
         Type localVarReturnType = new TypeToken<GetToolboxAssetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One asset: versions, credits (assets it includes), licence, contents, your purchase. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getToolboxAssetAsync(String assetId, final ApiCallback<GetToolboxAssetResponse> _callback) throws ApiException {
+    private okhttp3.Call getToolboxAssetAsync(String assetId, final ApiCallback<GetToolboxAssetResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getToolboxAssetValidateBeforeCall(assetId, _callback);
         Type localVarReturnType = new TypeToken<GetToolboxAssetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetToolboxAssetRequest {
+        private final String assetId;
+
+        private APIgetToolboxAssetRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Build call for getToolboxAsset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getToolboxAssetCall(assetId, _callback);
+        }
+
+        /**
+         * Execute getToolboxAsset request
+         * @return GetToolboxAssetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetToolboxAssetResponse execute() throws ApiException {
+            ApiResponse<GetToolboxAssetResponse> localVarResp = getToolboxAssetWithHttpInfo(assetId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getToolboxAsset request with HTTP info returned
+         * @return ApiResponse&lt;GetToolboxAssetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetToolboxAssetResponse> executeWithHttpInfo() throws ApiException {
+            return getToolboxAssetWithHttpInfo(assetId);
+        }
+
+        /**
+         * Execute getToolboxAsset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetToolboxAssetResponse> _callback) throws ApiException {
+            return getToolboxAssetAsync(assetId, _callback);
+        }
+    }
+
     /**
-     * Build call for getToolboxAssetRating
+     * One asset: versions, credits (assets it includes), licence, contents, your purchase.
+     * 
      * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetToolboxAssetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1308,7 +1619,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getToolboxAssetRatingCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIgetToolboxAssetRequest getToolboxAsset(String assetId) {
+        return new APIgetToolboxAssetRequest(assetId);
+    }
+    private okhttp3.Call getToolboxAssetRatingCall(String assetId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1369,85 +1683,117 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * Ratings of an asset: average stars, breakdown, recent reviews, yours, and whether you may rate it.
-     * 
-     * @param assetId  (required)
-     * @return GetToolboxAssetRatingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetToolboxAssetRatingResponse getToolboxAssetRating(String assetId) throws ApiException {
-        ApiResponse<GetToolboxAssetRatingResponse> localVarResp = getToolboxAssetRatingWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Ratings of an asset: average stars, breakdown, recent reviews, yours, and whether you may rate it.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;GetToolboxAssetRatingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetToolboxAssetRatingResponse> getToolboxAssetRatingWithHttpInfo(String assetId) throws ApiException {
+    private ApiResponse<GetToolboxAssetRatingResponse> getToolboxAssetRatingWithHttpInfo(String assetId) throws ApiException {
         okhttp3.Call localVarCall = getToolboxAssetRatingValidateBeforeCall(assetId, null);
         Type localVarReturnType = new TypeToken<GetToolboxAssetRatingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Ratings of an asset: average stars, breakdown, recent reviews, yours, and whether you may rate it. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getToolboxAssetRatingAsync(String assetId, final ApiCallback<GetToolboxAssetRatingResponse> _callback) throws ApiException {
+    private okhttp3.Call getToolboxAssetRatingAsync(String assetId, final ApiCallback<GetToolboxAssetRatingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getToolboxAssetRatingValidateBeforeCall(assetId, _callback);
         Type localVarReturnType = new TypeToken<GetToolboxAssetRatingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetToolboxAssetRatingRequest {
+        private final String assetId;
+
+        private APIgetToolboxAssetRatingRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Build call for getToolboxAssetRating
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getToolboxAssetRatingCall(assetId, _callback);
+        }
+
+        /**
+         * Execute getToolboxAssetRating request
+         * @return GetToolboxAssetRatingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetToolboxAssetRatingResponse execute() throws ApiException {
+            ApiResponse<GetToolboxAssetRatingResponse> localVarResp = getToolboxAssetRatingWithHttpInfo(assetId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getToolboxAssetRating request with HTTP info returned
+         * @return ApiResponse&lt;GetToolboxAssetRatingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetToolboxAssetRatingResponse> executeWithHttpInfo() throws ApiException {
+            return getToolboxAssetRatingWithHttpInfo(assetId);
+        }
+
+        /**
+         * Execute getToolboxAssetRating request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetToolboxAssetRatingResponse> _callback) throws ApiException {
+            return getToolboxAssetRatingAsync(assetId, _callback);
+        }
+    }
+
     /**
-     * Build call for getToolboxPurchase
-     * @param purchaseId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Ratings of an asset: average stars, breakdown, recent reviews, yours, and whether you may rate it.
+     * 
+     * @param assetId  (required)
+     * @return APIgetToolboxAssetRatingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1460,7 +1806,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getToolboxPurchaseCall(String purchaseId, final ApiCallback _callback) throws ApiException {
+    public APIgetToolboxAssetRatingRequest getToolboxAssetRating(String assetId) {
+        return new APIgetToolboxAssetRatingRequest(assetId);
+    }
+    private okhttp3.Call getToolboxPurchaseCall(String purchaseId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1521,84 +1870,117 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * A purchase: status, price, tax, refundable until.
-     * 
-     * @param purchaseId  (required)
-     * @return GetToolboxPurchaseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetToolboxPurchaseResponse getToolboxPurchase(String purchaseId) throws ApiException {
-        ApiResponse<GetToolboxPurchaseResponse> localVarResp = getToolboxPurchaseWithHttpInfo(purchaseId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * A purchase: status, price, tax, refundable until.
-     * 
-     * @param purchaseId  (required)
-     * @return ApiResponse&lt;GetToolboxPurchaseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetToolboxPurchaseResponse> getToolboxPurchaseWithHttpInfo(String purchaseId) throws ApiException {
+    private ApiResponse<GetToolboxPurchaseResponse> getToolboxPurchaseWithHttpInfo(String purchaseId) throws ApiException {
         okhttp3.Call localVarCall = getToolboxPurchaseValidateBeforeCall(purchaseId, null);
         Type localVarReturnType = new TypeToken<GetToolboxPurchaseResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * A purchase: status, price, tax, refundable until. (asynchronously)
-     * 
-     * @param purchaseId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getToolboxPurchaseAsync(String purchaseId, final ApiCallback<GetToolboxPurchaseResponse> _callback) throws ApiException {
+    private okhttp3.Call getToolboxPurchaseAsync(String purchaseId, final ApiCallback<GetToolboxPurchaseResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getToolboxPurchaseValidateBeforeCall(purchaseId, _callback);
         Type localVarReturnType = new TypeToken<GetToolboxPurchaseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetToolboxPurchaseRequest {
+        private final String purchaseId;
+
+        private APIgetToolboxPurchaseRequest(String purchaseId) {
+            this.purchaseId = purchaseId;
+        }
+
+        /**
+         * Build call for getToolboxPurchase
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getToolboxPurchaseCall(purchaseId, _callback);
+        }
+
+        /**
+         * Execute getToolboxPurchase request
+         * @return GetToolboxPurchaseResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetToolboxPurchaseResponse execute() throws ApiException {
+            ApiResponse<GetToolboxPurchaseResponse> localVarResp = getToolboxPurchaseWithHttpInfo(purchaseId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getToolboxPurchase request with HTTP info returned
+         * @return ApiResponse&lt;GetToolboxPurchaseResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetToolboxPurchaseResponse> executeWithHttpInfo() throws ApiException {
+            return getToolboxPurchaseWithHttpInfo(purchaseId);
+        }
+
+        /**
+         * Execute getToolboxPurchase request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetToolboxPurchaseResponse> _callback) throws ApiException {
+            return getToolboxPurchaseAsync(purchaseId, _callback);
+        }
+    }
+
     /**
-     * Build call for listToolboxAssets
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * A purchase: status, price, tax, refundable until.
+     * 
+     * @param purchaseId  (required)
+     * @return APIgetToolboxPurchaseRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1611,7 +1993,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listToolboxAssetsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetToolboxPurchaseRequest getToolboxPurchase(String purchaseId) {
+        return new APIgetToolboxPurchaseRequest(purchaseId);
+    }
+    private okhttp3.Call listToolboxAssetsCall(String q, String kind, String price, String sort, BigDecimal minRating, String cursor, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1637,6 +2022,34 @@ public class ToolboxApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (kind != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("kind", kind));
+        }
+
+        if (price != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("price", price));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (minRating != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("minRating", minRating));
+        }
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1658,89 +2071,199 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listToolboxAssetsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listToolboxAssetsValidateBeforeCall(String q, String kind, String price, String sort, BigDecimal minRating, String cursor, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listToolboxAssetsCall(_callback);
+        okhttp3.Call localVarCall = listToolboxAssetsCall(q, kind, price, sort, minRating, cursor, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
-     * 
-     * @return ListToolboxAssetsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListToolboxAssetsResponse listToolboxAssets() throws ApiException {
-        ApiResponse<ListToolboxAssetsResponse> localVarResp = listToolboxAssetsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
-     * 
-     * @return ApiResponse&lt;ListToolboxAssetsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListToolboxAssetsResponse> listToolboxAssetsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listToolboxAssetsValidateBeforeCall(null);
+    private ApiResponse<ListToolboxAssetsResponse> listToolboxAssetsWithHttpInfo(String q, String kind, String price, String sort, BigDecimal minRating, String cursor, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listToolboxAssetsValidateBeforeCall(q, kind, price, sort, minRating, cursor, limit, null);
         Type localVarReturnType = new TypeToken<ListToolboxAssetsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listToolboxAssetsAsync(final ApiCallback<ListToolboxAssetsResponse> _callback) throws ApiException {
+    private okhttp3.Call listToolboxAssetsAsync(String q, String kind, String price, String sort, BigDecimal minRating, String cursor, BigDecimal limit, final ApiCallback<ListToolboxAssetsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listToolboxAssetsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listToolboxAssetsValidateBeforeCall(q, kind, price, sort, minRating, cursor, limit, _callback);
         Type localVarReturnType = new TypeToken<ListToolboxAssetsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistToolboxAssetsRequest {
+        private String q;
+        private String kind;
+        private String price;
+        private String sort;
+        private BigDecimal minRating;
+        private String cursor;
+        private BigDecimal limit;
+
+        private APIlistToolboxAssetsRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistToolboxAssetsRequest
+         */
+        public APIlistToolboxAssetsRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Set kind
+         * @param kind  (optional)
+         * @return APIlistToolboxAssetsRequest
+         */
+        public APIlistToolboxAssetsRequest kind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Set price
+         * @param price  (optional)
+         * @return APIlistToolboxAssetsRequest
+         */
+        public APIlistToolboxAssetsRequest price(String price) {
+            this.price = price;
+            return this;
+        }
+
+        /**
+         * Set sort
+         * @param sort  (optional)
+         * @return APIlistToolboxAssetsRequest
+         */
+        public APIlistToolboxAssetsRequest sort(String sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Set minRating
+         * @param minRating  (optional)
+         * @return APIlistToolboxAssetsRequest
+         */
+        public APIlistToolboxAssetsRequest minRating(BigDecimal minRating) {
+            this.minRating = minRating;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistToolboxAssetsRequest
+         */
+        public APIlistToolboxAssetsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistToolboxAssetsRequest
+         */
+        public APIlistToolboxAssetsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listToolboxAssets
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listToolboxAssetsCall(q, kind, price, sort, minRating, cursor, limit, _callback);
+        }
+
+        /**
+         * Execute listToolboxAssets request
+         * @return ListToolboxAssetsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListToolboxAssetsResponse execute() throws ApiException {
+            ApiResponse<ListToolboxAssetsResponse> localVarResp = listToolboxAssetsWithHttpInfo(q, kind, price, sort, minRating, cursor, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listToolboxAssets request with HTTP info returned
+         * @return ApiResponse&lt;ListToolboxAssetsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListToolboxAssetsResponse> executeWithHttpInfo() throws ApiException {
+            return listToolboxAssetsWithHttpInfo(q, kind, price, sort, minRating, cursor, limit);
+        }
+
+        /**
+         * Execute listToolboxAssets request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListToolboxAssetsResponse> _callback) throws ApiException {
+            return listToolboxAssetsAsync(q, kind, price, sort, minRating, cursor, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for listToolboxLibrary
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
+     * 
+     * @return APIlistToolboxAssetsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1753,7 +2276,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listToolboxLibraryCall(final ApiCallback _callback) throws ApiException {
+    public APIlistToolboxAssetsRequest listToolboxAssets() {
+        return new APIlistToolboxAssetsRequest();
+    }
+    private okhttp3.Call listToolboxLibraryCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1808,81 +2334,114 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * Assets you may insert: licences you bought, your own, free ones you used.
-     * 
-     * @return ListToolboxLibraryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListToolboxLibraryResponse listToolboxLibrary() throws ApiException {
-        ApiResponse<ListToolboxLibraryResponse> localVarResp = listToolboxLibraryWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Assets you may insert: licences you bought, your own, free ones you used.
-     * 
-     * @return ApiResponse&lt;ListToolboxLibraryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListToolboxLibraryResponse> listToolboxLibraryWithHttpInfo() throws ApiException {
+    private ApiResponse<ListToolboxLibraryResponse> listToolboxLibraryWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listToolboxLibraryValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListToolboxLibraryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Assets you may insert: licences you bought, your own, free ones you used. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listToolboxLibraryAsync(final ApiCallback<ListToolboxLibraryResponse> _callback) throws ApiException {
+    private okhttp3.Call listToolboxLibraryAsync(final ApiCallback<ListToolboxLibraryResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listToolboxLibraryValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListToolboxLibraryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistToolboxLibraryRequest {
+
+        private APIlistToolboxLibraryRequest() {
+        }
+
+        /**
+         * Build call for listToolboxLibrary
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listToolboxLibraryCall(_callback);
+        }
+
+        /**
+         * Execute listToolboxLibrary request
+         * @return ListToolboxLibraryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListToolboxLibraryResponse execute() throws ApiException {
+            ApiResponse<ListToolboxLibraryResponse> localVarResp = listToolboxLibraryWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listToolboxLibrary request with HTTP info returned
+         * @return ApiResponse&lt;ListToolboxLibraryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListToolboxLibraryResponse> executeWithHttpInfo() throws ApiException {
+            return listToolboxLibraryWithHttpInfo();
+        }
+
+        /**
+         * Execute listToolboxLibrary request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListToolboxLibraryResponse> _callback) throws ApiException {
+            return listToolboxLibraryAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listToolboxMine
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Assets you may insert: licences you bought, your own, free ones you used.
+     * 
+     * @return APIlistToolboxLibraryRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1895,7 +2454,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listToolboxMineCall(final ApiCallback _callback) throws ApiException {
+    public APIlistToolboxLibraryRequest listToolboxLibrary() {
+        return new APIlistToolboxLibraryRequest();
+    }
+    private okhttp3.Call listToolboxMineCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1950,81 +2512,114 @@ public class ToolboxApi {
 
     }
 
-    /**
-     * Your published assets: review state, reviewer note, what each earned you.
-     * 
-     * @return ListToolboxMineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListToolboxMineResponse listToolboxMine() throws ApiException {
-        ApiResponse<ListToolboxMineResponse> localVarResp = listToolboxMineWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your published assets: review state, reviewer note, what each earned you.
-     * 
-     * @return ApiResponse&lt;ListToolboxMineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListToolboxMineResponse> listToolboxMineWithHttpInfo() throws ApiException {
+    private ApiResponse<ListToolboxMineResponse> listToolboxMineWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listToolboxMineValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListToolboxMineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your published assets: review state, reviewer note, what each earned you. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listToolboxMineAsync(final ApiCallback<ListToolboxMineResponse> _callback) throws ApiException {
+    private okhttp3.Call listToolboxMineAsync(final ApiCallback<ListToolboxMineResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listToolboxMineValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListToolboxMineResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistToolboxMineRequest {
+
+        private APIlistToolboxMineRequest() {
+        }
+
+        /**
+         * Build call for listToolboxMine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listToolboxMineCall(_callback);
+        }
+
+        /**
+         * Execute listToolboxMine request
+         * @return ListToolboxMineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListToolboxMineResponse execute() throws ApiException {
+            ApiResponse<ListToolboxMineResponse> localVarResp = listToolboxMineWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listToolboxMine request with HTTP info returned
+         * @return ApiResponse&lt;ListToolboxMineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListToolboxMineResponse> executeWithHttpInfo() throws ApiException {
+            return listToolboxMineWithHttpInfo();
+        }
+
+        /**
+         * Execute listToolboxMine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListToolboxMineResponse> _callback) throws ApiException {
+            return listToolboxMineAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listToolboxSales
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your published assets: review state, reviewer note, what each earned you.
+     * 
+     * @return APIlistToolboxMineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2037,7 +2632,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listToolboxSalesCall(final ApiCallback _callback) throws ApiException {
+    public APIlistToolboxMineRequest listToolboxMine() {
+        return new APIlistToolboxMineRequest();
+    }
+    private okhttp3.Call listToolboxSalesCall(String cursor, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2063,6 +2661,14 @@ public class ToolboxApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2084,90 +2690,144 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listToolboxSalesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listToolboxSalesValidateBeforeCall(String cursor, BigDecimal limit, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listToolboxSalesCall(_callback);
+        okhttp3.Call localVarCall = listToolboxSalesCall(cursor, limit, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
-     * 
-     * @return ListToolboxSalesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListToolboxSalesResponse listToolboxSales() throws ApiException {
-        ApiResponse<ListToolboxSalesResponse> localVarResp = listToolboxSalesWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
-     * 
-     * @return ApiResponse&lt;ListToolboxSalesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListToolboxSalesResponse> listToolboxSalesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listToolboxSalesValidateBeforeCall(null);
+    private ApiResponse<ListToolboxSalesResponse> listToolboxSalesWithHttpInfo(String cursor, BigDecimal limit) throws ApiException {
+        okhttp3.Call localVarCall = listToolboxSalesValidateBeforeCall(cursor, limit, null);
         Type localVarReturnType = new TypeToken<ListToolboxSalesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listToolboxSalesAsync(final ApiCallback<ListToolboxSalesResponse> _callback) throws ApiException {
+    private okhttp3.Call listToolboxSalesAsync(String cursor, BigDecimal limit, final ApiCallback<ListToolboxSalesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listToolboxSalesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listToolboxSalesValidateBeforeCall(cursor, limit, _callback);
         Type localVarReturnType = new TypeToken<ListToolboxSalesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistToolboxSalesRequest {
+        private String cursor;
+        private BigDecimal limit;
+
+        private APIlistToolboxSalesRequest() {
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistToolboxSalesRequest
+         */
+        public APIlistToolboxSalesRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistToolboxSalesRequest
+         */
+        public APIlistToolboxSalesRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Build call for listToolboxSales
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listToolboxSalesCall(cursor, limit, _callback);
+        }
+
+        /**
+         * Execute listToolboxSales request
+         * @return ListToolboxSalesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListToolboxSalesResponse execute() throws ApiException {
+            ApiResponse<ListToolboxSalesResponse> localVarResp = listToolboxSalesWithHttpInfo(cursor, limit);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listToolboxSales request with HTTP info returned
+         * @return ApiResponse&lt;ListToolboxSalesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListToolboxSalesResponse> executeWithHttpInfo() throws ApiException {
+            return listToolboxSalesWithHttpInfo(cursor, limit);
+        }
+
+        /**
+         * Execute listToolboxSales request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListToolboxSalesResponse> _callback) throws ApiException {
+            return listToolboxSalesAsync(cursor, limit, _callback);
+        }
+    }
+
     /**
-     * Build call for updateToolboxAsset
-     * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
+     * 
+     * @return APIlistToolboxSalesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2180,7 +2840,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateToolboxAssetCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIlistToolboxSalesRequest listToolboxSales() {
+        return new APIlistToolboxSalesRequest();
+    }
+    private okhttp3.Call updateToolboxAssetCall(String assetId, UpdateToolboxAssetRequest updateToolboxAssetRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2195,7 +2858,7 @@ public class ToolboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateToolboxAssetRequest;
 
         // create path and map variables
         String localVarPath = "/v1/toolbox/assets/{assetId}"
@@ -2216,7 +2879,7 @@ public class ToolboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2228,7 +2891,7 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateToolboxAssetValidateBeforeCall(String assetId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateToolboxAssetValidateBeforeCall(String assetId, UpdateToolboxAssetRequest updateToolboxAssetRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'assetId' is set
         if (assetId == null) {
@@ -2236,90 +2899,133 @@ public class ToolboxApi {
         }
         
 
-        okhttp3.Call localVarCall = updateToolboxAssetCall(assetId, _callback);
+        okhttp3.Call localVarCall = updateToolboxAssetCall(assetId, updateToolboxAssetRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit name, description, tags, thumbnail or price.
-     * 
-     * @param assetId  (required)
-     * @return ToolboxAssetResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ToolboxAssetResponse updateToolboxAsset(String assetId) throws ApiException {
-        ApiResponse<ToolboxAssetResponse> localVarResp = updateToolboxAssetWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit name, description, tags, thumbnail or price.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;ToolboxAssetResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ToolboxAssetResponse> updateToolboxAssetWithHttpInfo(String assetId) throws ApiException {
-        okhttp3.Call localVarCall = updateToolboxAssetValidateBeforeCall(assetId, null);
+    private ApiResponse<ToolboxAssetResponse> updateToolboxAssetWithHttpInfo(String assetId, UpdateToolboxAssetRequest updateToolboxAssetRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateToolboxAssetValidateBeforeCall(assetId, updateToolboxAssetRequest, null);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit name, description, tags, thumbnail or price. (asynchronously)
-     * 
-     * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateToolboxAssetAsync(String assetId, final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+    private okhttp3.Call updateToolboxAssetAsync(String assetId, UpdateToolboxAssetRequest updateToolboxAssetRequest, final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateToolboxAssetValidateBeforeCall(assetId, _callback);
+        okhttp3.Call localVarCall = updateToolboxAssetValidateBeforeCall(assetId, updateToolboxAssetRequest, _callback);
         Type localVarReturnType = new TypeToken<ToolboxAssetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateToolboxAssetRequest {
+        private final String assetId;
+        private UpdateToolboxAssetRequest updateToolboxAssetRequest;
+
+        private APIupdateToolboxAssetRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Set updateToolboxAssetRequest
+         * @param updateToolboxAssetRequest  (optional)
+         * @return APIupdateToolboxAssetRequest
+         */
+        public APIupdateToolboxAssetRequest updateToolboxAssetRequest(UpdateToolboxAssetRequest updateToolboxAssetRequest) {
+            this.updateToolboxAssetRequest = updateToolboxAssetRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateToolboxAsset
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateToolboxAssetCall(assetId, updateToolboxAssetRequest, _callback);
+        }
+
+        /**
+         * Execute updateToolboxAsset request
+         * @return ToolboxAssetResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ToolboxAssetResponse execute() throws ApiException {
+            ApiResponse<ToolboxAssetResponse> localVarResp = updateToolboxAssetWithHttpInfo(assetId, updateToolboxAssetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateToolboxAsset request with HTTP info returned
+         * @return ApiResponse&lt;ToolboxAssetResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ToolboxAssetResponse> executeWithHttpInfo() throws ApiException {
+            return updateToolboxAssetWithHttpInfo(assetId, updateToolboxAssetRequest);
+        }
+
+        /**
+         * Execute updateToolboxAsset request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ToolboxAssetResponse> _callback) throws ApiException {
+            return updateToolboxAssetAsync(assetId, updateToolboxAssetRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateToolboxAssetRatingMine
+     * Edit name, description, tags, thumbnail or price.
+     * 
      * @param assetId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIupdateToolboxAssetRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2332,7 +3038,10 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateToolboxAssetRatingMineCall(String assetId, final ApiCallback _callback) throws ApiException {
+    public APIupdateToolboxAssetRequest updateToolboxAsset(String assetId) {
+        return new APIupdateToolboxAssetRequest(assetId);
+    }
+    private okhttp3.Call updateToolboxAssetRatingMineCall(String assetId, UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2347,7 +3056,7 @@ public class ToolboxApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateToolboxAssetRatingMineRequest;
 
         // create path and map variables
         String localVarPath = "/v1/toolbox/assets/{assetId}/ratings/mine"
@@ -2368,7 +3077,7 @@ public class ToolboxApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2380,7 +3089,7 @@ public class ToolboxApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateToolboxAssetRatingMineValidateBeforeCall(String assetId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateToolboxAssetRatingMineValidateBeforeCall(String assetId, UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'assetId' is set
         if (assetId == null) {
@@ -2388,65 +3097,133 @@ public class ToolboxApi {
         }
         
 
-        okhttp3.Call localVarCall = updateToolboxAssetRatingMineCall(assetId, _callback);
+        okhttp3.Call localVarCall = updateToolboxAssetRatingMineCall(assetId, updateToolboxAssetRatingMineRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
-     * 
-     * @param assetId  (required)
-     * @return UpdateToolboxAssetRatingMineResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateToolboxAssetRatingMineResponse updateToolboxAssetRatingMine(String assetId) throws ApiException {
-        ApiResponse<UpdateToolboxAssetRatingMineResponse> localVarResp = updateToolboxAssetRatingMineWithHttpInfo(assetId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
-     * 
-     * @param assetId  (required)
-     * @return ApiResponse&lt;UpdateToolboxAssetRatingMineResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateToolboxAssetRatingMineResponse> updateToolboxAssetRatingMineWithHttpInfo(String assetId) throws ApiException {
-        okhttp3.Call localVarCall = updateToolboxAssetRatingMineValidateBeforeCall(assetId, null);
+    private ApiResponse<UpdateToolboxAssetRatingMineResponse> updateToolboxAssetRatingMineWithHttpInfo(String assetId, UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateToolboxAssetRatingMineValidateBeforeCall(assetId, updateToolboxAssetRatingMineRequest, null);
         Type localVarReturnType = new TypeToken<UpdateToolboxAssetRatingMineResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateToolboxAssetRatingMineAsync(String assetId, UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest, final ApiCallback<UpdateToolboxAssetRatingMineResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateToolboxAssetRatingMineValidateBeforeCall(assetId, updateToolboxAssetRatingMineRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateToolboxAssetRatingMineResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateToolboxAssetRatingMineRequest {
+        private final String assetId;
+        private UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest;
+
+        private APIupdateToolboxAssetRatingMineRequest(String assetId) {
+            this.assetId = assetId;
+        }
+
+        /**
+         * Set updateToolboxAssetRatingMineRequest
+         * @param updateToolboxAssetRatingMineRequest  (optional)
+         * @return APIupdateToolboxAssetRatingMineRequest
+         */
+        public APIupdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest(UpdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMineRequest) {
+            this.updateToolboxAssetRatingMineRequest = updateToolboxAssetRatingMineRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateToolboxAssetRatingMine
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateToolboxAssetRatingMineCall(assetId, updateToolboxAssetRatingMineRequest, _callback);
+        }
+
+        /**
+         * Execute updateToolboxAssetRatingMine request
+         * @return UpdateToolboxAssetRatingMineResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateToolboxAssetRatingMineResponse execute() throws ApiException {
+            ApiResponse<UpdateToolboxAssetRatingMineResponse> localVarResp = updateToolboxAssetRatingMineWithHttpInfo(assetId, updateToolboxAssetRatingMineRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateToolboxAssetRatingMine request with HTTP info returned
+         * @return ApiResponse&lt;UpdateToolboxAssetRatingMineResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateToolboxAssetRatingMineResponse> executeWithHttpInfo() throws ApiException {
+            return updateToolboxAssetRatingMineWithHttpInfo(assetId, updateToolboxAssetRatingMineRequest);
+        }
+
+        /**
+         * Execute updateToolboxAssetRatingMine request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateToolboxAssetRatingMineResponse> _callback) throws ApiException {
+            return updateToolboxAssetRatingMineAsync(assetId, updateToolboxAssetRatingMineRequest, _callback);
+        }
+    }
+
     /**
-     * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own. (asynchronously)
+     * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
      * 
      * @param assetId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateToolboxAssetRatingMineRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2459,11 +3236,7 @@ public class ToolboxApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateToolboxAssetRatingMineAsync(String assetId, final ApiCallback<UpdateToolboxAssetRatingMineResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateToolboxAssetRatingMineValidateBeforeCall(assetId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateToolboxAssetRatingMineResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateToolboxAssetRatingMineRequest updateToolboxAssetRatingMine(String assetId) {
+        return new APIupdateToolboxAssetRatingMineRequest(assetId);
     }
 }

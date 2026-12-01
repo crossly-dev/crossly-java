@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,6 +32,7 @@ import net.crossly.model.branding.CreateBrandingDropPublishResponseDataConfigWha
 import net.crossly.model.branding.CreateBrandingDropPublishResponseDataConfigWorld;
 import net.crossly.model.branding.ListBrandingDropsItemConfigAfter;
 import net.crossly.model.branding.ListBrandingDropsItemConfigPricing;
+import net.crossly.model.branding.ListBrandingDropsItemConfigRelease;
 import net.crossly.model.branding.ListBrandingDropsItemConfigSchedule;
 import net.crossly.model.branding.ListBrandingDropsItemConfigWhere;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -39,7 +40,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * CreateBrandingDropPublishResponseDataConfig
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateBrandingDropPublishResponseDataConfig {
   public static final String SERIALIZED_NAME_WHAT = "what";
   @SerializedName(SERIALIZED_NAME_WHAT)
@@ -80,6 +81,10 @@ public class CreateBrandingDropPublishResponseDataConfig {
   public static final String SERIALIZED_NAME_AFTER = "after";
   @SerializedName(SERIALIZED_NAME_AFTER)
   private ListBrandingDropsItemConfigAfter after;
+
+  public static final String SERIALIZED_NAME_RELEASE = "release";
+  @SerializedName(SERIALIZED_NAME_RELEASE)
+  private ListBrandingDropsItemConfigRelease release;
 
   public static final String SERIALIZED_NAME_WORLD = "world";
   @SerializedName(SERIALIZED_NAME_WORLD)
@@ -318,6 +323,29 @@ public class CreateBrandingDropPublishResponseDataConfig {
   }
 
 
+  public CreateBrandingDropPublishResponseDataConfig release(ListBrandingDropsItemConfigRelease release) {
+    
+    this.release = release;
+    return this;
+  }
+
+   /**
+   * Get release
+   * @return release
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public ListBrandingDropsItemConfigRelease getRelease() {
+    return release;
+  }
+
+
+  public void setRelease(ListBrandingDropsItemConfigRelease release) {
+    this.release = release;
+  }
+
+
   public CreateBrandingDropPublishResponseDataConfig world(CreateBrandingDropPublishResponseDataConfigWorld world) {
     
     this.world = world;
@@ -360,6 +388,7 @@ public class CreateBrandingDropPublishResponseDataConfig {
         Objects.equals(this.promotion, createBrandingDropPublishResponseDataConfig.promotion) &&
         Objects.equals(this.fulfilment, createBrandingDropPublishResponseDataConfig.fulfilment) &&
         Objects.equals(this.after, createBrandingDropPublishResponseDataConfig.after) &&
+        Objects.equals(this.release, createBrandingDropPublishResponseDataConfig.release) &&
         Objects.equals(this.world, createBrandingDropPublishResponseDataConfig.world);
   }
 
@@ -369,7 +398,7 @@ public class CreateBrandingDropPublishResponseDataConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(what, where, format, access, limits, pricing, schedule, promotion, fulfilment, after, world);
+    return Objects.hash(what, where, format, access, limits, pricing, schedule, promotion, fulfilment, after, release, world);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -393,6 +422,7 @@ public class CreateBrandingDropPublishResponseDataConfig {
     sb.append("    promotion: ").append(toIndentedString(promotion)).append("\n");
     sb.append("    fulfilment: ").append(toIndentedString(fulfilment)).append("\n");
     sb.append("    after: ").append(toIndentedString(after)).append("\n");
+    sb.append("    release: ").append(toIndentedString(release)).append("\n");
     sb.append("    world: ").append(toIndentedString(world)).append("\n");
     sb.append("}");
     return sb.toString();

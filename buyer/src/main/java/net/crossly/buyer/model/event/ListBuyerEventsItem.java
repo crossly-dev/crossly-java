@@ -30,7 +30,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListBuyerEventsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class ListBuyerEventsItem {
   public static final String SERIALIZED_NAME_SLUG = "slug";
   @SerializedName(SERIALIZED_NAME_SLUG)
@@ -63,9 +63,9 @@ public class ListBuyerEventsItem {
   public enum PhaseEnum {
     LIVE("live"),
     
-    ENDED("ended"),
+    UPCOMING("upcoming"),
     
-    UPCOMING("upcoming");
+    ENDED("ended");
 
     private String value;
 

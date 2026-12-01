@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceGallery"></a>
 # **createWorldExperienceGallery**
-> WorldExperienceGalleryResponse createWorldExperienceGallery(experienceId)
+> WorldExperienceGalleryResponse createWorldExperienceGallery(experienceId).createWorldExperienceGalleryRequest(createWorldExperienceGalleryRequest).execute();
 
 Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
 
@@ -41,8 +41,11 @@ public class Example {
 
     WorldsGalleryApi apiInstance = new WorldsGalleryApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest = new CreateWorldExperienceGalleryRequest(); // CreateWorldExperienceGalleryRequest | 
     try {
-      WorldExperienceGalleryResponse result = apiInstance.createWorldExperienceGallery(experienceId);
+      WorldExperienceGalleryResponse result = apiInstance.createWorldExperienceGallery(experienceId)
+            .createWorldExperienceGalleryRequest(createWorldExperienceGalleryRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#createWorldExperienceGallery");
@@ -60,6 +63,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceGalleryRequest** | **CreateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -71,7 +75,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -87,7 +91,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceGalleryUploadUrl"></a>
 # **createWorldExperienceGalleryUploadUrl**
-> CreateWorldExperienceGalleryUploadUrlResponse createWorldExperienceGalleryUploadUrl(experienceId)
+> CreateWorldExperienceGalleryUploadUrlResponse createWorldExperienceGalleryUploadUrl(experienceId).createWorldExperienceGalleryUploadUrlRequest(createWorldExperienceGalleryUploadUrlRequest).execute();
 
 A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
 
@@ -112,8 +116,11 @@ public class Example {
 
     WorldsGalleryApi apiInstance = new WorldsGalleryApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest = new CreateWorldExperienceGalleryUploadUrlRequest(); // CreateWorldExperienceGalleryUploadUrlRequest | 
     try {
-      CreateWorldExperienceGalleryUploadUrlResponse result = apiInstance.createWorldExperienceGalleryUploadUrl(experienceId);
+      CreateWorldExperienceGalleryUploadUrlResponse result = apiInstance.createWorldExperienceGalleryUploadUrl(experienceId)
+            .createWorldExperienceGalleryUploadUrlRequest(createWorldExperienceGalleryUploadUrlRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#createWorldExperienceGalleryUploadUrl");
@@ -131,6 +138,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceGalleryUploadUrlRequest** | **CreateWorldExperienceGalleryUploadUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -142,7 +150,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -158,7 +166,7 @@ Name | Type | Description  | Notes
 
 <a name="deleteWorldExperienceGallery"></a>
 # **deleteWorldExperienceGallery**
-> DeleteSpatialSceneGrantResponse deleteWorldExperienceGallery(experienceId, mediaId)
+> DeleteSpatialSceneGrantResponse deleteWorldExperienceGallery(experienceId, mediaId).execute();
 
 Take an item off the game&#39;s page now.
 
@@ -185,7 +193,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String mediaId = "mediaId_example"; // String | 
     try {
-      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceGallery(experienceId, mediaId);
+      DeleteSpatialSceneGrantResponse result = apiInstance.deleteWorldExperienceGallery(experienceId, mediaId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#deleteWorldExperienceGallery");
@@ -231,7 +240,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceGallery"></a>
 # **getWorldExperienceGallery**
-> GetWorldExperienceGalleryResponse getWorldExperienceGallery(experienceId)
+> GetWorldExperienceGalleryResponse getWorldExperienceGallery(experienceId).execute();
 
 The game&#39;s gallery: every screenshot and video with its review state (pending / approved / rejected with the reviewer&#39;s note), position and caption, plus the limits.
 
@@ -257,7 +266,8 @@ public class Example {
     WorldsGalleryApi apiInstance = new WorldsGalleryApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceGalleryResponse result = apiInstance.getWorldExperienceGallery(experienceId);
+      GetWorldExperienceGalleryResponse result = apiInstance.getWorldExperienceGallery(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#getWorldExperienceGallery");
@@ -302,7 +312,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceGallery"></a>
 # **updateWorldExperienceGallery**
-> WorldExperienceGalleryResponse updateWorldExperienceGallery(experienceId, mediaId)
+> WorldExperienceGalleryResponse updateWorldExperienceGallery(experienceId, mediaId).updateWorldExperienceGalleryRequest(updateWorldExperienceGalleryRequest).execute();
 
 Change an item&#39;s caption (filtered; an approved item with a new caption goes back to review).
 
@@ -328,8 +338,11 @@ public class Example {
     WorldsGalleryApi apiInstance = new WorldsGalleryApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String mediaId = "mediaId_example"; // String | 
+    UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest = new UpdateWorldExperienceGalleryRequest(); // UpdateWorldExperienceGalleryRequest | 
     try {
-      WorldExperienceGalleryResponse result = apiInstance.updateWorldExperienceGallery(experienceId, mediaId);
+      WorldExperienceGalleryResponse result = apiInstance.updateWorldExperienceGallery(experienceId, mediaId)
+            .updateWorldExperienceGalleryRequest(updateWorldExperienceGalleryRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#updateWorldExperienceGallery");
@@ -348,6 +361,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **mediaId** | **String**|  |
+ **updateWorldExperienceGalleryRequest** | **UpdateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -359,7 +373,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -375,7 +389,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceGalleryOrder"></a>
 # **updateWorldExperienceGalleryOrder**
-> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryOrder(experienceId)
+> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryOrder(experienceId).createSaleBulkDeleteRequest(createSaleBulkDeleteRequest).execute();
 
 Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
 
@@ -400,8 +414,11 @@ public class Example {
 
     WorldsGalleryApi apiInstance = new WorldsGalleryApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest = new CreateSaleBulkDeleteRequest(); // CreateSaleBulkDeleteRequest | 
     try {
-      UpdateWorldExperienceGalleryRoleResponse result = apiInstance.updateWorldExperienceGalleryOrder(experienceId);
+      UpdateWorldExperienceGalleryRoleResponse result = apiInstance.updateWorldExperienceGalleryOrder(experienceId)
+            .createSaleBulkDeleteRequest(createSaleBulkDeleteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#updateWorldExperienceGalleryOrder");
@@ -419,6 +436,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | [optional]
 
 ### Return type
 
@@ -430,7 +448,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -446,7 +464,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceGalleryRole"></a>
 # **updateWorldExperienceGalleryRole**
-> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryRole(experienceId, mediaId)
+> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryRole(experienceId, mediaId).updateWorldExperienceGalleryRoleRequest(updateWorldExperienceGalleryRoleRequest).execute();
 
 Make an item the game&#39;s icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
 
@@ -472,8 +490,11 @@ public class Example {
     WorldsGalleryApi apiInstance = new WorldsGalleryApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String mediaId = "mediaId_example"; // String | 
+    UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest = new UpdateWorldExperienceGalleryRoleRequest(); // UpdateWorldExperienceGalleryRoleRequest | 
     try {
-      UpdateWorldExperienceGalleryRoleResponse result = apiInstance.updateWorldExperienceGalleryRole(experienceId, mediaId);
+      UpdateWorldExperienceGalleryRoleResponse result = apiInstance.updateWorldExperienceGalleryRole(experienceId, mediaId)
+            .updateWorldExperienceGalleryRoleRequest(updateWorldExperienceGalleryRoleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#updateWorldExperienceGalleryRole");
@@ -492,6 +513,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **mediaId** | **String**|  |
+ **updateWorldExperienceGalleryRoleRequest** | **UpdateWorldExperienceGalleryRoleRequest**|  | [optional]
 
 ### Return type
 
@@ -503,7 +525,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -519,7 +541,7 @@ Name | Type | Description  | Notes
 
 <a name="updateWorldExperienceGalleryTrailerUrl"></a>
 # **updateWorldExperienceGalleryTrailerUrl**
-> WorldExperienceGalleryResponse updateWorldExperienceGalleryTrailerUrl(experienceId)
+> WorldExperienceGalleryResponse updateWorldExperienceGalleryTrailerUrl(experienceId).updateWorldExperienceGalleryTrailerUrlRequest(updateWorldExperienceGalleryTrailerUrlRequest).execute();
 
 Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
 
@@ -544,8 +566,11 @@ public class Example {
 
     WorldsGalleryApi apiInstance = new WorldsGalleryApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest = new UpdateWorldExperienceGalleryTrailerUrlRequest(); // UpdateWorldExperienceGalleryTrailerUrlRequest | 
     try {
-      WorldExperienceGalleryResponse result = apiInstance.updateWorldExperienceGalleryTrailerUrl(experienceId);
+      WorldExperienceGalleryResponse result = apiInstance.updateWorldExperienceGalleryTrailerUrl(experienceId)
+            .updateWorldExperienceGalleryTrailerUrlRequest(updateWorldExperienceGalleryTrailerUrlRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsGalleryApi#updateWorldExperienceGalleryTrailerUrl");
@@ -563,6 +588,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **updateWorldExperienceGalleryTrailerUrlRequest** | **UpdateWorldExperienceGalleryTrailerUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -574,7 +600,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

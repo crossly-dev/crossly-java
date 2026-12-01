@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,13 +27,13 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import net.crossly.model.common.ContractName;
-import net.crossly.model.common.NameObject;
+import net.crossly.model.common.NameObject2;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * GetWeb3LaunchStatResponseDataLaunch
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetWeb3LaunchStatResponseDataLaunch {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -218,11 +218,11 @@ public class GetWeb3LaunchStatResponseDataLaunch {
    */
   @JsonAdapter(PhaseEnum.Adapter.class)
   public enum PhaseEnum {
+    UPCOMING("upcoming"),
+    
     PUBLIC("public"),
     
     ENDED("ended"),
-    
-    UPCOMING("upcoming"),
     
     HOLDER("holder"),
     
@@ -272,7 +272,7 @@ public class GetWeb3LaunchStatResponseDataLaunch {
 
   public static final String SERIALIZED_NAME_CREATOR = "creator";
   @SerializedName(SERIALIZED_NAME_CREATOR)
-  private NameObject creator;
+  private NameObject2 creator;
 
   public static final String SERIALIZED_NAME_CARD = "card";
   @SerializedName(SERIALIZED_NAME_CARD)
@@ -738,7 +738,7 @@ public class GetWeb3LaunchStatResponseDataLaunch {
   }
 
 
-  public GetWeb3LaunchStatResponseDataLaunch creator(NameObject creator) {
+  public GetWeb3LaunchStatResponseDataLaunch creator(NameObject2 creator) {
     
     this.creator = creator;
     return this;
@@ -751,12 +751,12 @@ public class GetWeb3LaunchStatResponseDataLaunch {
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public NameObject getCreator() {
+  public NameObject2 getCreator() {
     return creator;
   }
 
 
-  public void setCreator(NameObject creator) {
+  public void setCreator(NameObject2 creator) {
     this.creator = creator;
   }
 

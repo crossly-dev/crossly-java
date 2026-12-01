@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,14 +28,19 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.crossly.model.rental.GetRentalPolicyResponseData;
 import net.crossly.model.common.StartEnd;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ListRentalOffersItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListRentalOffersItem {
+  public static final String SERIALIZED_NAME_POLICY = "policy";
+  @SerializedName(SERIALIZED_NAME_POLICY)
+  private GetRentalPolicyResponseData policy;
+
   public static final String SERIALIZED_NAME_SLUG = "slug";
   @SerializedName(SERIALIZED_NAME_SLUG)
   private String slug;
@@ -64,6 +69,10 @@ public class ListRentalOffersItem {
   @SerializedName(SERIALIZED_NAME_ACTIVE)
   private Boolean active;
 
+  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
+  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
+  private String storefrontId;
+
   public static final String SERIALIZED_NAME_QUANTITY = "quantity";
   @SerializedName(SERIALIZED_NAME_QUANTITY)
   private BigDecimal quantity;
@@ -71,10 +80,6 @@ public class ListRentalOffersItem {
   public static final String SERIALIZED_NAME_PLATFORM_LISTING_ID = "platformListingId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_LISTING_ID)
   private String platformListingId;
-
-  public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
-  @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
-  private String storefrontId;
 
   public static final String SERIALIZED_NAME_OPTIONS = "options";
   @SerializedName(SERIALIZED_NAME_OPTIONS)
@@ -126,6 +131,29 @@ public class ListRentalOffersItem {
 
   public ListRentalOffersItem() { 
   }
+
+  public ListRentalOffersItem policy(GetRentalPolicyResponseData policy) {
+    
+    this.policy = policy;
+    return this;
+  }
+
+   /**
+   * Get policy
+   * @return policy
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public GetRentalPolicyResponseData getPolicy() {
+    return policy;
+  }
+
+
+  public void setPolicy(GetRentalPolicyResponseData policy) {
+    this.policy = policy;
+  }
+
 
   public ListRentalOffersItem slug(String slug) {
     
@@ -288,6 +316,29 @@ public class ListRentalOffersItem {
   }
 
 
+  public ListRentalOffersItem storefrontId(String storefrontId) {
+    
+    this.storefrontId = storefrontId;
+    return this;
+  }
+
+   /**
+   * Get storefrontId
+   * @return storefrontId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getStorefrontId() {
+    return storefrontId;
+  }
+
+
+  public void setStorefrontId(String storefrontId) {
+    this.storefrontId = storefrontId;
+  }
+
+
   public ListRentalOffersItem quantity(BigDecimal quantity) {
     
     this.quantity = quantity;
@@ -331,29 +382,6 @@ public class ListRentalOffersItem {
 
   public void setPlatformListingId(String platformListingId) {
     this.platformListingId = platformListingId;
-  }
-
-
-  public ListRentalOffersItem storefrontId(String storefrontId) {
-    
-    this.storefrontId = storefrontId;
-    return this;
-  }
-
-   /**
-   * Get storefrontId
-   * @return storefrontId
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public String getStorefrontId() {
-    return storefrontId;
-  }
-
-
-  public void setStorefrontId(String storefrontId) {
-    this.storefrontId = storefrontId;
   }
 
 
@@ -652,16 +680,17 @@ public class ListRentalOffersItem {
       return false;
     }
     ListRentalOffersItem listRentalOffersItem = (ListRentalOffersItem) o;
-    return Objects.equals(this.slug, listRentalOffersItem.slug) &&
+    return Objects.equals(this.policy, listRentalOffersItem.policy) &&
+        Objects.equals(this.slug, listRentalOffersItem.slug) &&
         Objects.equals(this.listingId, listRentalOffersItem.listingId) &&
         Objects.equals(this.title, listRentalOffersItem.title) &&
         Objects.equals(this.imageUrl, listRentalOffersItem.imageUrl) &&
         Objects.equals(this.createdAt, listRentalOffersItem.createdAt) &&
         Objects.equals(this.updatedAt, listRentalOffersItem.updatedAt) &&
         Objects.equals(this.active, listRentalOffersItem.active) &&
+        Objects.equals(this.storefrontId, listRentalOffersItem.storefrontId) &&
         Objects.equals(this.quantity, listRentalOffersItem.quantity) &&
         Objects.equals(this.platformListingId, listRentalOffersItem.platformListingId) &&
-        Objects.equals(this.storefrontId, listRentalOffersItem.storefrontId) &&
         Objects.equals(this.options, listRentalOffersItem.options) &&
         Objects.equals(this.sellerUserId, listRentalOffersItem.sellerUserId) &&
         Objects.equals(this.depositCents, listRentalOffersItem.depositCents) &&
@@ -682,7 +711,7 @@ public class ListRentalOffersItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(slug, listingId, title, imageUrl, createdAt, updatedAt, active, quantity, platformListingId, storefrontId, options, sellerUserId, depositCents, minDays, maxDays, dailyCents, weeklyCents, bufferDays, rentOnly, requireApproval, blackoutRanges, returnPolicy);
+    return Objects.hash(policy, slug, listingId, title, imageUrl, createdAt, updatedAt, active, storefrontId, quantity, platformListingId, options, sellerUserId, depositCents, minDays, maxDays, dailyCents, weeklyCents, bufferDays, rentOnly, requireApproval, blackoutRanges, returnPolicy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -696,6 +725,7 @@ public class ListRentalOffersItem {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListRentalOffersItem {\n");
+    sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("    listingId: ").append(toIndentedString(listingId)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
@@ -703,9 +733,9 @@ public class ListRentalOffersItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
+    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    platformListingId: ").append(toIndentedString(platformListingId)).append("\n");
-    sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    sellerUserId: ").append(toIndentedString(sellerUserId)).append("\n");
     sb.append("    depositCents: ").append(toIndentedString(depositCents)).append("\n");

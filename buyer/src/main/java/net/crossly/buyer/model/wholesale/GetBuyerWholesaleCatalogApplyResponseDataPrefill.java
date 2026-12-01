@@ -28,7 +28,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetBuyerWholesaleCatalogApplyResponseDataPrefill
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerWholesaleCatalogApplyResponseDataPrefill {
   public static final String SERIALIZED_NAME_BUSINESS_NAME = "businessName";
   @SerializedName(SERIALIZED_NAME_BUSINESS_NAME)

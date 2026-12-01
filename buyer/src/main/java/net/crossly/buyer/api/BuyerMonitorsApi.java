@@ -27,11 +27,13 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.buyer.model.monitor.CreateBuyerMonitorRequest;
 import net.crossly.buyer.model.common.Error;
-import net.crossly.buyer.model.common.ListBuyerMonitorMatchesResponse;
-import net.crossly.buyer.model.common.ListBuyerMonitorsItem;
-import net.crossly.buyer.model.common.ListBuyerMonitorsResponse;
+import net.crossly.buyer.model.monitor.ListBuyerMonitorMatchesResponse;
+import net.crossly.buyer.model.monitor.ListBuyerMonitorsItem;
+import net.crossly.buyer.model.monitor.ListBuyerMonitorsResponse;
 import java.util.UUID;
+import net.crossly.buyer.model.monitor.UpdateBuyerMonitorRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -76,24 +78,7 @@ public class BuyerMonitorsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createBuyerMonitor
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBuyerMonitorCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerMonitorCall(CreateBuyerMonitorRequest createBuyerMonitorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -108,7 +93,7 @@ public class BuyerMonitorsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBuyerMonitorRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/monitors";
@@ -128,7 +113,7 @@ public class BuyerMonitorsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -140,65 +125,130 @@ public class BuyerMonitorsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBuyerMonitorValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBuyerMonitorValidateBeforeCall(CreateBuyerMonitorRequest createBuyerMonitorRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createBuyerMonitorRequest' is set
+        if (createBuyerMonitorRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBuyerMonitorRequest' when calling createBuyerMonitor(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createBuyerMonitorCall(_callback);
+        okhttp3.Call localVarCall = createBuyerMonitorCall(createBuyerMonitorRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Watch a search, and be told when it matches.
-     * Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
-     * @return ListBuyerMonitorsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerMonitorsItem createBuyerMonitor() throws ApiException {
-        ApiResponse<ListBuyerMonitorsItem> localVarResp = createBuyerMonitorWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Watch a search, and be told when it matches.
-     * Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
-     * @return ApiResponse&lt;ListBuyerMonitorsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerMonitorsItem> createBuyerMonitorWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBuyerMonitorValidateBeforeCall(null);
+    private ApiResponse<ListBuyerMonitorsItem> createBuyerMonitorWithHttpInfo(CreateBuyerMonitorRequest createBuyerMonitorRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBuyerMonitorValidateBeforeCall(createBuyerMonitorRequest, null);
         Type localVarReturnType = new TypeToken<ListBuyerMonitorsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call createBuyerMonitorAsync(CreateBuyerMonitorRequest createBuyerMonitorRequest, final ApiCallback<ListBuyerMonitorsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createBuyerMonitorValidateBeforeCall(createBuyerMonitorRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListBuyerMonitorsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateBuyerMonitorRequest {
+        private final CreateBuyerMonitorRequest createBuyerMonitorRequest;
+
+        private APIcreateBuyerMonitorRequest(CreateBuyerMonitorRequest createBuyerMonitorRequest) {
+            this.createBuyerMonitorRequest = createBuyerMonitorRequest;
+        }
+
+        /**
+         * Build call for createBuyerMonitor
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBuyerMonitorCall(createBuyerMonitorRequest, _callback);
+        }
+
+        /**
+         * Execute createBuyerMonitor request
+         * @return ListBuyerMonitorsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerMonitorsItem execute() throws ApiException {
+            ApiResponse<ListBuyerMonitorsItem> localVarResp = createBuyerMonitorWithHttpInfo(createBuyerMonitorRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBuyerMonitor request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerMonitorsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerMonitorsItem> executeWithHttpInfo() throws ApiException {
+            return createBuyerMonitorWithHttpInfo(createBuyerMonitorRequest);
+        }
+
+        /**
+         * Execute createBuyerMonitor request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerMonitorsItem> _callback) throws ApiException {
+            return createBuyerMonitorAsync(createBuyerMonitorRequest, _callback);
+        }
+    }
+
     /**
-     * Watch a search, and be told when it matches. (asynchronously)
+     * Watch a search, and be told when it matches.
      * Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @param createBuyerMonitorRequest  (required)
+     * @return APIcreateBuyerMonitorRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -211,32 +261,10 @@ public class BuyerMonitorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBuyerMonitorAsync(final ApiCallback<ListBuyerMonitorsItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createBuyerMonitorValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListBuyerMonitorsItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIcreateBuyerMonitorRequest createBuyerMonitor(CreateBuyerMonitorRequest createBuyerMonitorRequest) {
+        return new APIcreateBuyerMonitorRequest(createBuyerMonitorRequest);
     }
-    /**
-     * Build call for deleteBuyerMonitor
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteBuyerMonitorCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteBuyerMonitorCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -297,85 +325,117 @@ public class BuyerMonitorsApi {
 
     }
 
-    /**
-     * Delete a monitor.
-     * 
-     * @param id  (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public void deleteBuyerMonitor(UUID id) throws ApiException {
-        deleteBuyerMonitorWithHttpInfo(id);
-    }
 
-    /**
-     * Delete a monitor.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> deleteBuyerMonitorWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<Void> deleteBuyerMonitorWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteBuyerMonitorValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    /**
-     * Delete a monitor. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteBuyerMonitorAsync(UUID id, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteBuyerMonitorAsync(UUID id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteBuyerMonitorValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteBuyerMonitorRequest {
+        private final UUID id;
+
+        private APIdeleteBuyerMonitorRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteBuyerMonitor
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteBuyerMonitorCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteBuyerMonitor request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteBuyerMonitorWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteBuyerMonitor request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteBuyerMonitorWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteBuyerMonitor request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteBuyerMonitorAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerMonitorMatches
+     * Delete a monitor.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIdeleteBuyerMonitorRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 204 </td><td> No Content — the request succeeded and there is no body. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -384,7 +444,10 @@ public class BuyerMonitorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerMonitorMatchesCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIdeleteBuyerMonitorRequest deleteBuyerMonitor(UUID id) {
+        return new APIdeleteBuyerMonitorRequest(id);
+    }
+    private okhttp3.Call listBuyerMonitorMatchesCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -445,84 +508,117 @@ public class BuyerMonitorsApi {
 
     }
 
-    /**
-     * What this monitor has matched.
-     * The read side of a &#x60;poll&#x60; monitor, and an audit trail for a &#x60;webhook&#x60; one — so a missed delivery does not mean lost data.
-     * @param id  (required)
-     * @return ListBuyerMonitorMatchesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerMonitorMatchesResponse listBuyerMonitorMatches(UUID id) throws ApiException {
-        ApiResponse<ListBuyerMonitorMatchesResponse> localVarResp = listBuyerMonitorMatchesWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * What this monitor has matched.
-     * The read side of a &#x60;poll&#x60; monitor, and an audit trail for a &#x60;webhook&#x60; one — so a missed delivery does not mean lost data.
-     * @param id  (required)
-     * @return ApiResponse&lt;ListBuyerMonitorMatchesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerMonitorMatchesResponse> listBuyerMonitorMatchesWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<ListBuyerMonitorMatchesResponse> listBuyerMonitorMatchesWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = listBuyerMonitorMatchesValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ListBuyerMonitorMatchesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What this monitor has matched. (asynchronously)
-     * The read side of a &#x60;poll&#x60; monitor, and an audit trail for a &#x60;webhook&#x60; one — so a missed delivery does not mean lost data.
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBuyerMonitorMatchesAsync(UUID id, final ApiCallback<ListBuyerMonitorMatchesResponse> _callback) throws ApiException {
+    private okhttp3.Call listBuyerMonitorMatchesAsync(UUID id, final ApiCallback<ListBuyerMonitorMatchesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listBuyerMonitorMatchesValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ListBuyerMonitorMatchesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBuyerMonitorMatchesRequest {
+        private final UUID id;
+
+        private APIlistBuyerMonitorMatchesRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listBuyerMonitorMatches
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerMonitorMatchesCall(id, _callback);
+        }
+
+        /**
+         * Execute listBuyerMonitorMatches request
+         * @return ListBuyerMonitorMatchesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerMonitorMatchesResponse execute() throws ApiException {
+            ApiResponse<ListBuyerMonitorMatchesResponse> localVarResp = listBuyerMonitorMatchesWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerMonitorMatches request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerMonitorMatchesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerMonitorMatchesResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerMonitorMatchesWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listBuyerMonitorMatches request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerMonitorMatchesResponse> _callback) throws ApiException {
+            return listBuyerMonitorMatchesAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for listBuyerMonitors
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What this monitor has matched.
+     * The read side of a &#x60;poll&#x60; monitor, and an audit trail for a &#x60;webhook&#x60; one — so a missed delivery does not mean lost data.
+     * @param id  (required)
+     * @return APIlistBuyerMonitorMatchesRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -535,7 +631,10 @@ public class BuyerMonitorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBuyerMonitorsCall(final ApiCallback _callback) throws ApiException {
+    public APIlistBuyerMonitorMatchesRequest listBuyerMonitorMatches(UUID id) {
+        return new APIlistBuyerMonitorMatchesRequest(id);
+    }
+    private okhttp3.Call listBuyerMonitorsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -590,82 +689,114 @@ public class BuyerMonitorsApi {
 
     }
 
-    /**
-     * Your monitors.
-     * 
-     * @return ListBuyerMonitorsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerMonitorsResponse listBuyerMonitors() throws ApiException {
-        ApiResponse<ListBuyerMonitorsResponse> localVarResp = listBuyerMonitorsWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your monitors.
-     * 
-     * @return ApiResponse&lt;ListBuyerMonitorsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerMonitorsResponse> listBuyerMonitorsWithHttpInfo() throws ApiException {
+    private ApiResponse<ListBuyerMonitorsResponse> listBuyerMonitorsWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = listBuyerMonitorsValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<ListBuyerMonitorsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your monitors. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBuyerMonitorsAsync(final ApiCallback<ListBuyerMonitorsResponse> _callback) throws ApiException {
+    private okhttp3.Call listBuyerMonitorsAsync(final ApiCallback<ListBuyerMonitorsResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listBuyerMonitorsValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<ListBuyerMonitorsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBuyerMonitorsRequest {
+
+        private APIlistBuyerMonitorsRequest() {
+        }
+
+        /**
+         * Build call for listBuyerMonitors
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBuyerMonitorsCall(_callback);
+        }
+
+        /**
+         * Execute listBuyerMonitors request
+         * @return ListBuyerMonitorsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerMonitorsResponse execute() throws ApiException {
+            ApiResponse<ListBuyerMonitorsResponse> localVarResp = listBuyerMonitorsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBuyerMonitors request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerMonitorsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerMonitorsResponse> executeWithHttpInfo() throws ApiException {
+            return listBuyerMonitorsWithHttpInfo();
+        }
+
+        /**
+         * Execute listBuyerMonitors request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerMonitorsResponse> _callback) throws ApiException {
+            return listBuyerMonitorsAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateBuyerMonitor
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your monitors.
+     * 
+     * @return APIlistBuyerMonitorsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -678,7 +809,10 @@ public class BuyerMonitorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBuyerMonitorCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIlistBuyerMonitorsRequest listBuyerMonitors() {
+        return new APIlistBuyerMonitorsRequest();
+    }
+    private okhttp3.Call updateBuyerMonitorCall(UUID id, UpdateBuyerMonitorRequest updateBuyerMonitorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -693,7 +827,7 @@ public class BuyerMonitorsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBuyerMonitorRequest;
 
         // create path and map variables
         String localVarPath = "/v1/buyer/monitors/{id}"
@@ -714,7 +848,7 @@ public class BuyerMonitorsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -726,7 +860,7 @@ public class BuyerMonitorsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBuyerMonitorValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBuyerMonitorValidateBeforeCall(UUID id, UpdateBuyerMonitorRequest updateBuyerMonitorRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -734,65 +868,133 @@ public class BuyerMonitorsApi {
         }
         
 
-        okhttp3.Call localVarCall = updateBuyerMonitorCall(id, _callback);
+        okhttp3.Call localVarCall = updateBuyerMonitorCall(id, updateBuyerMonitorRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Pause, resume or rename a monitor.
-     * 
-     * @param id  (required)
-     * @return ListBuyerMonitorsItem
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBuyerMonitorsItem updateBuyerMonitor(UUID id) throws ApiException {
-        ApiResponse<ListBuyerMonitorsItem> localVarResp = updateBuyerMonitorWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Pause, resume or rename a monitor.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;ListBuyerMonitorsItem&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListBuyerMonitorsItem> updateBuyerMonitorWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateBuyerMonitorValidateBeforeCall(id, null);
+    private ApiResponse<ListBuyerMonitorsItem> updateBuyerMonitorWithHttpInfo(UUID id, UpdateBuyerMonitorRequest updateBuyerMonitorRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBuyerMonitorValidateBeforeCall(id, updateBuyerMonitorRequest, null);
         Type localVarReturnType = new TypeToken<ListBuyerMonitorsItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateBuyerMonitorAsync(UUID id, UpdateBuyerMonitorRequest updateBuyerMonitorRequest, final ApiCallback<ListBuyerMonitorsItem> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateBuyerMonitorValidateBeforeCall(id, updateBuyerMonitorRequest, _callback);
+        Type localVarReturnType = new TypeToken<ListBuyerMonitorsItem>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateBuyerMonitorRequest {
+        private final UUID id;
+        private UpdateBuyerMonitorRequest updateBuyerMonitorRequest;
+
+        private APIupdateBuyerMonitorRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set updateBuyerMonitorRequest
+         * @param updateBuyerMonitorRequest  (optional)
+         * @return APIupdateBuyerMonitorRequest
+         */
+        public APIupdateBuyerMonitorRequest updateBuyerMonitorRequest(UpdateBuyerMonitorRequest updateBuyerMonitorRequest) {
+            this.updateBuyerMonitorRequest = updateBuyerMonitorRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateBuyerMonitor
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBuyerMonitorCall(id, updateBuyerMonitorRequest, _callback);
+        }
+
+        /**
+         * Execute updateBuyerMonitor request
+         * @return ListBuyerMonitorsItem
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBuyerMonitorsItem execute() throws ApiException {
+            ApiResponse<ListBuyerMonitorsItem> localVarResp = updateBuyerMonitorWithHttpInfo(id, updateBuyerMonitorRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBuyerMonitor request with HTTP info returned
+         * @return ApiResponse&lt;ListBuyerMonitorsItem&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBuyerMonitorsItem> executeWithHttpInfo() throws ApiException {
+            return updateBuyerMonitorWithHttpInfo(id, updateBuyerMonitorRequest);
+        }
+
+        /**
+         * Execute updateBuyerMonitor request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBuyerMonitorsItem> _callback) throws ApiException {
+            return updateBuyerMonitorAsync(id, updateBuyerMonitorRequest, _callback);
+        }
+    }
+
     /**
-     * Pause, resume or rename a monitor. (asynchronously)
+     * Pause, resume or rename a monitor.
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateBuyerMonitorRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -805,11 +1007,7 @@ public class BuyerMonitorsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBuyerMonitorAsync(UUID id, final ApiCallback<ListBuyerMonitorsItem> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateBuyerMonitorValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<ListBuyerMonitorsItem>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateBuyerMonitorRequest updateBuyerMonitor(UUID id) {
+        return new APIupdateBuyerMonitorRequest(id);
     }
 }

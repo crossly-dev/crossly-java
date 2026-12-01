@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,21 +27,40 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.branding.CreateBrandingDropControlRequest;
 import net.crossly.model.branding.CreateBrandingDropPublishResponse;
+import net.crossly.model.branding.CreateBrandingDropReleaseRetryResponse;
+import net.crossly.model.branding.CreateBrandingDropRequest;
 import net.crossly.model.branding.CreateBrandingDropResponse;
+import net.crossly.model.branding.CreateBrandingDropRestockRunRequest;
+import net.crossly.model.branding.CreateBrandingDropRestockRunResponse;
 import net.crossly.model.branding.CreateBrandingEventCancelResponse;
+import net.crossly.model.branding.CreateBrandingEventCheckInRequest;
 import net.crossly.model.branding.CreateBrandingEventCheckInResponse;
+import net.crossly.model.branding.CreateBrandingEventMessageRequest;
 import net.crossly.model.branding.CreateBrandingEventMessageResponse;
 import net.crossly.model.branding.DeleteBrandingDropResponse;
 import net.crossly.model.common.Error;
 import net.crossly.model.branding.GetBrandingBrandResponse;
+import net.crossly.model.branding.GetBrandingBrandTermResponse;
 import net.crossly.model.branding.GetBrandingBusinessVerificationResponse;
 import net.crossly.model.branding.GetBrandingDropResponse;
 import net.crossly.model.branding.GetBrandingEventResponse;
 import net.crossly.model.branding.GetBrandingSettingResponse;
+import net.crossly.model.branding.ListBrandingBrandSellerSearchResponse;
+import net.crossly.model.branding.ListBrandingBrandSellersResponse;
+import net.crossly.model.branding.ListBrandingDropBuyersResponse;
 import net.crossly.model.branding.ListBrandingDropsResponse;
+import net.crossly.model.live.ListLiveStreamVaultFulfilmentResponse;
+import net.crossly.model.common.ReasonRequest;
 import java.util.UUID;
+import net.crossly.model.branding.UpdateBrandingBrandSellerRequest;
+import net.crossly.model.branding.UpdateBrandingBrandSellerResponse;
+import net.crossly.model.branding.UpdateBrandingDropRequest;
+import net.crossly.model.branding.UpdateBrandingEventSettingRequest;
 import net.crossly.model.branding.UpdateBrandingEventSettingResponse;
+import net.crossly.model.branding.UpdateBrandingSettingRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -86,24 +105,7 @@ public class BrandingApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createBrandingDrop
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBrandingDropCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBrandingDropCall(CreateBrandingDropRequest createBrandingDropRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -118,7 +120,7 @@ public class BrandingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBrandingDropRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/drops";
@@ -138,7 +140,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -150,91 +152,130 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBrandingDropValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBrandingDropValidateBeforeCall(CreateBrandingDropRequest createBrandingDropRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'createBrandingDropRequest' is set
+        if (createBrandingDropRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBrandingDropRequest' when calling createBrandingDrop(Async)");
+        }
         
 
-        okhttp3.Call localVarCall = createBrandingDropCall(_callback);
+        okhttp3.Call localVarCall = createBrandingDropCall(createBrandingDropRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
-     * 
-     * @return CreateBrandingDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBrandingDropResponse createBrandingDrop() throws ApiException {
-        ApiResponse<CreateBrandingDropResponse> localVarResp = createBrandingDropWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
-     * 
-     * @return ApiResponse&lt;CreateBrandingDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBrandingDropResponse> createBrandingDropWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createBrandingDropValidateBeforeCall(null);
+    private ApiResponse<CreateBrandingDropResponse> createBrandingDropWithHttpInfo(CreateBrandingDropRequest createBrandingDropRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBrandingDropValidateBeforeCall(createBrandingDropRequest, null);
         Type localVarReturnType = new TypeToken<CreateBrandingDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBrandingDropAsync(final ApiCallback<CreateBrandingDropResponse> _callback) throws ApiException {
+    private okhttp3.Call createBrandingDropAsync(CreateBrandingDropRequest createBrandingDropRequest, final ApiCallback<CreateBrandingDropResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBrandingDropValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createBrandingDropValidateBeforeCall(createBrandingDropRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBrandingDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBrandingDropRequest {
+        private final CreateBrandingDropRequest createBrandingDropRequest;
+
+        private APIcreateBrandingDropRequest(CreateBrandingDropRequest createBrandingDropRequest) {
+            this.createBrandingDropRequest = createBrandingDropRequest;
+        }
+
+        /**
+         * Build call for createBrandingDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingDropCall(createBrandingDropRequest, _callback);
+        }
+
+        /**
+         * Execute createBrandingDrop request
+         * @return CreateBrandingDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingDropResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingDropResponse> localVarResp = createBrandingDropWithHttpInfo(createBrandingDropRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingDrop request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingDropResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingDropWithHttpInfo(createBrandingDropRequest);
+        }
+
+        /**
+         * Execute createBrandingDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingDropResponse> _callback) throws ApiException {
+            return createBrandingDropAsync(createBrandingDropRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBrandingDropControl
-     * @param id  (required)
-     * @param control  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
+     * 
+     * @param createBrandingDropRequest  (required)
+     * @return APIcreateBrandingDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -247,7 +288,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBrandingDropControlCall(String id, String control, final ApiCallback _callback) throws ApiException {
+    public APIcreateBrandingDropRequest createBrandingDrop(CreateBrandingDropRequest createBrandingDropRequest) {
+        return new APIcreateBrandingDropRequest(createBrandingDropRequest);
+    }
+    private okhttp3.Call createBrandingDropControlCall(String id, String control, CreateBrandingDropControlRequest createBrandingDropControlRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -262,7 +306,7 @@ public class BrandingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBrandingDropControlRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/drops/{id}/controls/{control}"
@@ -284,7 +328,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -296,7 +340,7 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBrandingDropControlValidateBeforeCall(String id, String control, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBrandingDropControlValidateBeforeCall(String id, String control, CreateBrandingDropControlRequest createBrandingDropControlRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -309,93 +353,136 @@ public class BrandingApi {
         }
         
 
-        okhttp3.Call localVarCall = createBrandingDropControlCall(id, control, _callback);
+        okhttp3.Call localVarCall = createBrandingDropControlCall(id, control, createBrandingDropControlRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
-     * 
-     * @param id  (required)
-     * @param control  (required)
-     * @return GetBrandingDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingDropResponse createBrandingDropControl(String id, String control) throws ApiException {
-        ApiResponse<GetBrandingDropResponse> localVarResp = createBrandingDropControlWithHttpInfo(id, control);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
-     * 
-     * @param id  (required)
-     * @param control  (required)
-     * @return ApiResponse&lt;GetBrandingDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingDropResponse> createBrandingDropControlWithHttpInfo(String id, String control) throws ApiException {
-        okhttp3.Call localVarCall = createBrandingDropControlValidateBeforeCall(id, control, null);
+    private ApiResponse<GetBrandingDropResponse> createBrandingDropControlWithHttpInfo(String id, String control, CreateBrandingDropControlRequest createBrandingDropControlRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBrandingDropControlValidateBeforeCall(id, control, createBrandingDropControlRequest, null);
         Type localVarReturnType = new TypeToken<GetBrandingDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param control  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBrandingDropControlAsync(String id, String control, final ApiCallback<GetBrandingDropResponse> _callback) throws ApiException {
+    private okhttp3.Call createBrandingDropControlAsync(String id, String control, CreateBrandingDropControlRequest createBrandingDropControlRequest, final ApiCallback<GetBrandingDropResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBrandingDropControlValidateBeforeCall(id, control, _callback);
+        okhttp3.Call localVarCall = createBrandingDropControlValidateBeforeCall(id, control, createBrandingDropControlRequest, _callback);
         Type localVarReturnType = new TypeToken<GetBrandingDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBrandingDropControlRequest {
+        private final String id;
+        private final String control;
+        private CreateBrandingDropControlRequest createBrandingDropControlRequest;
+
+        private APIcreateBrandingDropControlRequest(String id, String control) {
+            this.id = id;
+            this.control = control;
+        }
+
+        /**
+         * Set createBrandingDropControlRequest
+         * @param createBrandingDropControlRequest  (optional)
+         * @return APIcreateBrandingDropControlRequest
+         */
+        public APIcreateBrandingDropControlRequest createBrandingDropControlRequest(CreateBrandingDropControlRequest createBrandingDropControlRequest) {
+            this.createBrandingDropControlRequest = createBrandingDropControlRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createBrandingDropControl
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingDropControlCall(id, control, createBrandingDropControlRequest, _callback);
+        }
+
+        /**
+         * Execute createBrandingDropControl request
+         * @return GetBrandingDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingDropResponse execute() throws ApiException {
+            ApiResponse<GetBrandingDropResponse> localVarResp = createBrandingDropControlWithHttpInfo(id, control, createBrandingDropControlRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingDropControl request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingDropResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingDropControlWithHttpInfo(id, control, createBrandingDropControlRequest);
+        }
+
+        /**
+         * Execute createBrandingDropControl request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingDropResponse> _callback) throws ApiException {
+            return createBrandingDropControlAsync(id, control, createBrandingDropControlRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBrandingDropPublish
+     * Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param control  (required)
+     * @return APIcreateBrandingDropControlRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -408,7 +495,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBrandingDropPublishCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBrandingDropControlRequest createBrandingDropControl(String id, String control) {
+        return new APIcreateBrandingDropControlRequest(id, control);
+    }
+    private okhttp3.Call createBrandingDropPublishCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -469,85 +559,117 @@ public class BrandingApi {
 
     }
 
-    /**
-     * Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required).
-     * 
-     * @param id  (required)
-     * @return CreateBrandingDropPublishResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBrandingDropPublishResponse createBrandingDropPublish(UUID id) throws ApiException {
-        ApiResponse<CreateBrandingDropPublishResponse> localVarResp = createBrandingDropPublishWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBrandingDropPublishResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBrandingDropPublishResponse> createBrandingDropPublishWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<CreateBrandingDropPublishResponse> createBrandingDropPublishWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = createBrandingDropPublishValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<CreateBrandingDropPublishResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBrandingDropPublishAsync(UUID id, final ApiCallback<CreateBrandingDropPublishResponse> _callback) throws ApiException {
+    private okhttp3.Call createBrandingDropPublishAsync(UUID id, final ApiCallback<CreateBrandingDropPublishResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createBrandingDropPublishValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<CreateBrandingDropPublishResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBrandingDropPublishRequest {
+        private final UUID id;
+
+        private APIcreateBrandingDropPublishRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for createBrandingDropPublish
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingDropPublishCall(id, _callback);
+        }
+
+        /**
+         * Execute createBrandingDropPublish request
+         * @return CreateBrandingDropPublishResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingDropPublishResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingDropPublishResponse> localVarResp = createBrandingDropPublishWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingDropPublish request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingDropPublishResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingDropPublishResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingDropPublishWithHttpInfo(id);
+        }
+
+        /**
+         * Execute createBrandingDropPublish request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingDropPublishResponse> _callback) throws ApiException {
+            return createBrandingDropPublishAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for createBrandingEventCancel
+     * Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIcreateBrandingDropPublishRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -560,7 +682,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBrandingEventCancelCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBrandingDropPublishRequest createBrandingDropPublish(UUID id) {
+        return new APIcreateBrandingDropPublishRequest(id);
+    }
+    private okhttp3.Call createBrandingDropReleaseRetryCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -576,6 +701,400 @@ public class BrandingApi {
         }
 
         Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/drops/{id}/releases/{platform}/retry"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()))
+            .replaceAll("\\{" + "platform" + "\\}", localVarApiClient.escapeString(platform.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createBrandingDropReleaseRetryValidateBeforeCall(UUID id, String platform, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createBrandingDropReleaseRetry(Async)");
+        }
+        
+        // verify the required parameter 'platform' is set
+        if (platform == null) {
+            throw new ApiException("Missing the required parameter 'platform' when calling createBrandingDropReleaseRetry(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createBrandingDropReleaseRetryCall(id, platform, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateBrandingDropReleaseRetryResponse> createBrandingDropReleaseRetryWithHttpInfo(UUID id, String platform) throws ApiException {
+        okhttp3.Call localVarCall = createBrandingDropReleaseRetryValidateBeforeCall(id, platform, null);
+        Type localVarReturnType = new TypeToken<CreateBrandingDropReleaseRetryResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createBrandingDropReleaseRetryAsync(UUID id, String platform, final ApiCallback<CreateBrandingDropReleaseRetryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createBrandingDropReleaseRetryValidateBeforeCall(id, platform, _callback);
+        Type localVarReturnType = new TypeToken<CreateBrandingDropReleaseRetryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateBrandingDropReleaseRetryRequest {
+        private final UUID id;
+        private final String platform;
+
+        private APIcreateBrandingDropReleaseRetryRequest(UUID id, String platform) {
+            this.id = id;
+            this.platform = platform;
+        }
+
+        /**
+         * Build call for createBrandingDropReleaseRetry
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingDropReleaseRetryCall(id, platform, _callback);
+        }
+
+        /**
+         * Execute createBrandingDropReleaseRetry request
+         * @return CreateBrandingDropReleaseRetryResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingDropReleaseRetryResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingDropReleaseRetryResponse> localVarResp = createBrandingDropReleaseRetryWithHttpInfo(id, platform);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingDropReleaseRetry request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingDropReleaseRetryResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingDropReleaseRetryResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingDropReleaseRetryWithHttpInfo(id, platform);
+        }
+
+        /**
+         * Execute createBrandingDropReleaseRetry request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingDropReleaseRetryResponse> _callback) throws ApiException {
+            return createBrandingDropReleaseRetryAsync(id, platform, _callback);
+        }
+    }
+
+    /**
+     * Drop everywhere: resend one marketplace&#39;s failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop&#39;s &#x60;releases&#x60; rows show each marketplace&#39;s state. 409 before the marketplaces&#39; turn or after the drop is over.
+     * 
+     * @param id  (required)
+     * @param platform  (required)
+     * @return APIcreateBrandingDropReleaseRetryRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateBrandingDropReleaseRetryRequest createBrandingDropReleaseRetry(UUID id, String platform) {
+        return new APIcreateBrandingDropReleaseRetryRequest(id, platform);
+    }
+    private okhttp3.Call createBrandingDropRestockRunCall(UUID id, CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createBrandingDropRestockRunRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/drops/{id}/restock-run"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createBrandingDropRestockRunValidateBeforeCall(UUID id, CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createBrandingDropRestockRun(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createBrandingDropRestockRunCall(id, createBrandingDropRestockRunRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<CreateBrandingDropRestockRunResponse> createBrandingDropRestockRunWithHttpInfo(UUID id, CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBrandingDropRestockRunValidateBeforeCall(id, createBrandingDropRestockRunRequest, null);
+        Type localVarReturnType = new TypeToken<CreateBrandingDropRestockRunResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createBrandingDropRestockRunAsync(UUID id, CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest, final ApiCallback<CreateBrandingDropRestockRunResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createBrandingDropRestockRunValidateBeforeCall(id, createBrandingDropRestockRunRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateBrandingDropRestockRunResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateBrandingDropRestockRunRequest {
+        private final UUID id;
+        private CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest;
+
+        private APIcreateBrandingDropRestockRunRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createBrandingDropRestockRunRequest
+         * @param createBrandingDropRestockRunRequest  (optional)
+         * @return APIcreateBrandingDropRestockRunRequest
+         */
+        public APIcreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest(CreateBrandingDropRestockRunRequest createBrandingDropRestockRunRequest) {
+            this.createBrandingDropRestockRunRequest = createBrandingDropRestockRunRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createBrandingDropRestockRun
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingDropRestockRunCall(id, createBrandingDropRestockRunRequest, _callback);
+        }
+
+        /**
+         * Execute createBrandingDropRestockRun request
+         * @return CreateBrandingDropRestockRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingDropRestockRunResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingDropRestockRunResponse> localVarResp = createBrandingDropRestockRunWithHttpInfo(id, createBrandingDropRestockRunRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingDropRestockRun request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingDropRestockRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingDropRestockRunResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingDropRestockRunWithHttpInfo(id, createBrandingDropRestockRunRequest);
+        }
+
+        /**
+         * Execute createBrandingDropRestockRun request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingDropRestockRunResponse> _callback) throws ApiException {
+            return createBrandingDropRestockRunAsync(id, createBrandingDropRestockRunRequest, _callback);
+        }
+    }
+
+    /**
+     * Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+     * 
+     * @param id  (required)
+     * @return APIcreateBrandingDropRestockRunRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateBrandingDropRestockRunRequest createBrandingDropRestockRun(UUID id) {
+        return new APIcreateBrandingDropRestockRunRequest(id);
+    }
+    private okhttp3.Call createBrandingEventCancelCall(UUID id, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = reasonRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/events/{id}/cancel"
@@ -596,7 +1115,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -608,98 +1127,138 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBrandingEventCancelValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBrandingEventCancelValidateBeforeCall(UUID id, ReasonRequest reasonRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBrandingEventCancel(Async)");
         }
         
+        // verify the required parameter 'reasonRequest' is set
+        if (reasonRequest == null) {
+            throw new ApiException("Missing the required parameter 'reasonRequest' when calling createBrandingEventCancel(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBrandingEventCancelCall(id, _callback);
+        okhttp3.Call localVarCall = createBrandingEventCancelCall(id, reasonRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Cancel a published event with the reason attendees see.
-     * 
-     * @param id  (required)
-     * @return CreateBrandingEventCancelResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBrandingEventCancelResponse createBrandingEventCancel(UUID id) throws ApiException {
-        ApiResponse<CreateBrandingEventCancelResponse> localVarResp = createBrandingEventCancelWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Cancel a published event with the reason attendees see.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBrandingEventCancelResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBrandingEventCancelResponse> createBrandingEventCancelWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBrandingEventCancelValidateBeforeCall(id, null);
+    private ApiResponse<CreateBrandingEventCancelResponse> createBrandingEventCancelWithHttpInfo(UUID id, ReasonRequest reasonRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBrandingEventCancelValidateBeforeCall(id, reasonRequest, null);
         Type localVarReturnType = new TypeToken<CreateBrandingEventCancelResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Cancel a published event with the reason attendees see. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBrandingEventCancelAsync(UUID id, final ApiCallback<CreateBrandingEventCancelResponse> _callback) throws ApiException {
+    private okhttp3.Call createBrandingEventCancelAsync(UUID id, ReasonRequest reasonRequest, final ApiCallback<CreateBrandingEventCancelResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBrandingEventCancelValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBrandingEventCancelValidateBeforeCall(id, reasonRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBrandingEventCancelResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBrandingEventCancelRequest {
+        private final UUID id;
+        private final ReasonRequest reasonRequest;
+
+        private APIcreateBrandingEventCancelRequest(UUID id, ReasonRequest reasonRequest) {
+            this.id = id;
+            this.reasonRequest = reasonRequest;
+        }
+
+        /**
+         * Build call for createBrandingEventCancel
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingEventCancelCall(id, reasonRequest, _callback);
+        }
+
+        /**
+         * Execute createBrandingEventCancel request
+         * @return CreateBrandingEventCancelResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingEventCancelResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingEventCancelResponse> localVarResp = createBrandingEventCancelWithHttpInfo(id, reasonRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingEventCancel request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingEventCancelResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingEventCancelResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingEventCancelWithHttpInfo(id, reasonRequest);
+        }
+
+        /**
+         * Execute createBrandingEventCancel request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingEventCancelResponse> _callback) throws ApiException {
+            return createBrandingEventCancelAsync(id, reasonRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBrandingEventCheckIn
+     * Cancel a published event with the reason attendees see.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param reasonRequest  (required)
+     * @return APIcreateBrandingEventCancelRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -712,7 +1271,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBrandingEventCheckInCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBrandingEventCancelRequest createBrandingEventCancel(UUID id, ReasonRequest reasonRequest) {
+        return new APIcreateBrandingEventCancelRequest(id, reasonRequest);
+    }
+    private okhttp3.Call createBrandingEventCheckInCall(UUID id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -727,7 +1289,7 @@ public class BrandingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBrandingEventCheckInRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/events/{id}/check-in"
@@ -748,7 +1310,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -760,98 +1322,138 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBrandingEventCheckInValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBrandingEventCheckInValidateBeforeCall(UUID id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBrandingEventCheckIn(Async)");
         }
         
+        // verify the required parameter 'createBrandingEventCheckInRequest' is set
+        if (createBrandingEventCheckInRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBrandingEventCheckInRequest' when calling createBrandingEventCheckIn(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBrandingEventCheckInCall(id, _callback);
+        okhttp3.Call localVarCall = createBrandingEventCheckInCall(id, createBrandingEventCheckInRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Check a ticket in at the door by its QR token.
-     * 
-     * @param id  (required)
-     * @return CreateBrandingEventCheckInResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBrandingEventCheckInResponse createBrandingEventCheckIn(UUID id) throws ApiException {
-        ApiResponse<CreateBrandingEventCheckInResponse> localVarResp = createBrandingEventCheckInWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Check a ticket in at the door by its QR token.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBrandingEventCheckInResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBrandingEventCheckInResponse> createBrandingEventCheckInWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBrandingEventCheckInValidateBeforeCall(id, null);
+    private ApiResponse<CreateBrandingEventCheckInResponse> createBrandingEventCheckInWithHttpInfo(UUID id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBrandingEventCheckInValidateBeforeCall(id, createBrandingEventCheckInRequest, null);
         Type localVarReturnType = new TypeToken<CreateBrandingEventCheckInResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Check a ticket in at the door by its QR token. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBrandingEventCheckInAsync(UUID id, final ApiCallback<CreateBrandingEventCheckInResponse> _callback) throws ApiException {
+    private okhttp3.Call createBrandingEventCheckInAsync(UUID id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest, final ApiCallback<CreateBrandingEventCheckInResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBrandingEventCheckInValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBrandingEventCheckInValidateBeforeCall(id, createBrandingEventCheckInRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBrandingEventCheckInResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBrandingEventCheckInRequest {
+        private final UUID id;
+        private final CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest;
+
+        private APIcreateBrandingEventCheckInRequest(UUID id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest) {
+            this.id = id;
+            this.createBrandingEventCheckInRequest = createBrandingEventCheckInRequest;
+        }
+
+        /**
+         * Build call for createBrandingEventCheckIn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingEventCheckInCall(id, createBrandingEventCheckInRequest, _callback);
+        }
+
+        /**
+         * Execute createBrandingEventCheckIn request
+         * @return CreateBrandingEventCheckInResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingEventCheckInResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingEventCheckInResponse> localVarResp = createBrandingEventCheckInWithHttpInfo(id, createBrandingEventCheckInRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingEventCheckIn request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingEventCheckInResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingEventCheckInResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingEventCheckInWithHttpInfo(id, createBrandingEventCheckInRequest);
+        }
+
+        /**
+         * Execute createBrandingEventCheckIn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingEventCheckInResponse> _callback) throws ApiException {
+            return createBrandingEventCheckInAsync(id, createBrandingEventCheckInRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createBrandingEventMessage
+     * Check a ticket in at the door by its QR token.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBrandingEventCheckInRequest  (required)
+     * @return APIcreateBrandingEventCheckInRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -864,7 +1466,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createBrandingEventMessageCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBrandingEventCheckInRequest createBrandingEventCheckIn(UUID id, CreateBrandingEventCheckInRequest createBrandingEventCheckInRequest) {
+        return new APIcreateBrandingEventCheckInRequest(id, createBrandingEventCheckInRequest);
+    }
+    private okhttp3.Call createBrandingEventMessageCall(UUID id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -879,7 +1484,7 @@ public class BrandingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createBrandingEventMessageRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/events/{id}/messages"
@@ -900,7 +1505,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -912,98 +1517,138 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createBrandingEventMessageValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createBrandingEventMessageValidateBeforeCall(UUID id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling createBrandingEventMessage(Async)");
         }
         
+        // verify the required parameter 'createBrandingEventMessageRequest' is set
+        if (createBrandingEventMessageRequest == null) {
+            throw new ApiException("Missing the required parameter 'createBrandingEventMessageRequest' when calling createBrandingEventMessage(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = createBrandingEventMessageCall(id, _callback);
+        okhttp3.Call localVarCall = createBrandingEventMessageCall(id, createBrandingEventMessageRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Message the event&#39;s attendees: all, going, or ticketed.
-     * 
-     * @param id  (required)
-     * @return CreateBrandingEventMessageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBrandingEventMessageResponse createBrandingEventMessage(UUID id) throws ApiException {
-        ApiResponse<CreateBrandingEventMessageResponse> localVarResp = createBrandingEventMessageWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Message the event&#39;s attendees: all, going, or ticketed.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBrandingEventMessageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBrandingEventMessageResponse> createBrandingEventMessageWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = createBrandingEventMessageValidateBeforeCall(id, null);
+    private ApiResponse<CreateBrandingEventMessageResponse> createBrandingEventMessageWithHttpInfo(UUID id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBrandingEventMessageValidateBeforeCall(id, createBrandingEventMessageRequest, null);
         Type localVarReturnType = new TypeToken<CreateBrandingEventMessageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Message the event&#39;s attendees: all, going, or ticketed. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createBrandingEventMessageAsync(UUID id, final ApiCallback<CreateBrandingEventMessageResponse> _callback) throws ApiException {
+    private okhttp3.Call createBrandingEventMessageAsync(UUID id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest, final ApiCallback<CreateBrandingEventMessageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createBrandingEventMessageValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = createBrandingEventMessageValidateBeforeCall(id, createBrandingEventMessageRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBrandingEventMessageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateBrandingEventMessageRequest {
+        private final UUID id;
+        private final CreateBrandingEventMessageRequest createBrandingEventMessageRequest;
+
+        private APIcreateBrandingEventMessageRequest(UUID id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest) {
+            this.id = id;
+            this.createBrandingEventMessageRequest = createBrandingEventMessageRequest;
+        }
+
+        /**
+         * Build call for createBrandingEventMessage
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createBrandingEventMessageCall(id, createBrandingEventMessageRequest, _callback);
+        }
+
+        /**
+         * Execute createBrandingEventMessage request
+         * @return CreateBrandingEventMessageResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingEventMessageResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingEventMessageResponse> localVarResp = createBrandingEventMessageWithHttpInfo(id, createBrandingEventMessageRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createBrandingEventMessage request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingEventMessageResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingEventMessageResponse> executeWithHttpInfo() throws ApiException {
+            return createBrandingEventMessageWithHttpInfo(id, createBrandingEventMessageRequest);
+        }
+
+        /**
+         * Execute createBrandingEventMessage request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingEventMessageResponse> _callback) throws ApiException {
+            return createBrandingEventMessageAsync(id, createBrandingEventMessageRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for deleteBrandingDrop
+     * Message the event&#39;s attendees: all, going, or ticketed.
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param createBrandingEventMessageRequest  (required)
+     * @return APIcreateBrandingEventMessageRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1016,7 +1661,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteBrandingDropCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIcreateBrandingEventMessageRequest createBrandingEventMessage(UUID id, CreateBrandingEventMessageRequest createBrandingEventMessageRequest) {
+        return new APIcreateBrandingEventMessageRequest(id, createBrandingEventMessageRequest);
+    }
+    private okhttp3.Call deleteBrandingDropCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1077,84 +1725,117 @@ public class BrandingApi {
 
     }
 
-    /**
-     * Delete a draft, or cancel a scheduled drop. A live drop is ended with the end control.
-     * 
-     * @param id  (required)
-     * @return DeleteBrandingDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteBrandingDropResponse deleteBrandingDrop(UUID id) throws ApiException {
-        ApiResponse<DeleteBrandingDropResponse> localVarResp = deleteBrandingDropWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Delete a draft, or cancel a scheduled drop. A live drop is ended with the end control.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteBrandingDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteBrandingDropResponse> deleteBrandingDropWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<DeleteBrandingDropResponse> deleteBrandingDropWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = deleteBrandingDropValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteBrandingDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Delete a draft, or cancel a scheduled drop. A live drop is ended with the end control. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteBrandingDropAsync(UUID id, final ApiCallback<DeleteBrandingDropResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteBrandingDropAsync(UUID id, final ApiCallback<DeleteBrandingDropResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteBrandingDropValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteBrandingDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteBrandingDropRequest {
+        private final UUID id;
+
+        private APIdeleteBrandingDropRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteBrandingDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteBrandingDropCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteBrandingDrop request
+         * @return DeleteBrandingDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteBrandingDropResponse execute() throws ApiException {
+            ApiResponse<DeleteBrandingDropResponse> localVarResp = deleteBrandingDropWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteBrandingDrop request with HTTP info returned
+         * @return ApiResponse&lt;DeleteBrandingDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteBrandingDropResponse> executeWithHttpInfo() throws ApiException {
+            return deleteBrandingDropWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteBrandingDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteBrandingDropResponse> _callback) throws ApiException {
+            return deleteBrandingDropAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getBrandingBrand
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Delete a draft, or cancel a scheduled drop. A live drop is ended with the end control.
+     * 
+     * @param id  (required)
+     * @return APIdeleteBrandingDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1167,7 +1848,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBrandingBrandCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteBrandingDropRequest deleteBrandingDrop(UUID id) {
+        return new APIdeleteBrandingDropRequest(id);
+    }
+    private okhttp3.Call getBrandingBrandCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1222,81 +1906,114 @@ public class BrandingApi {
 
     }
 
-    /**
-     * Your brand profile (approved brand partners).
-     * 
-     * @return GetBrandingBrandResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingBrandResponse getBrandingBrand() throws ApiException {
-        ApiResponse<GetBrandingBrandResponse> localVarResp = getBrandingBrandWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your brand profile (approved brand partners).
-     * 
-     * @return ApiResponse&lt;GetBrandingBrandResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingBrandResponse> getBrandingBrandWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBrandingBrandResponse> getBrandingBrandWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getBrandingBrandValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBrandingBrandResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your brand profile (approved brand partners). (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBrandingBrandAsync(final ApiCallback<GetBrandingBrandResponse> _callback) throws ApiException {
+    private okhttp3.Call getBrandingBrandAsync(final ApiCallback<GetBrandingBrandResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBrandingBrandValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBrandingBrandResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBrandingBrandRequest {
+
+        private APIgetBrandingBrandRequest() {
+        }
+
+        /**
+         * Build call for getBrandingBrand
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBrandingBrandCall(_callback);
+        }
+
+        /**
+         * Execute getBrandingBrand request
+         * @return GetBrandingBrandResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingBrandResponse execute() throws ApiException {
+            ApiResponse<GetBrandingBrandResponse> localVarResp = getBrandingBrandWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBrandingBrand request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingBrandResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingBrandResponse> executeWithHttpInfo() throws ApiException {
+            return getBrandingBrandWithHttpInfo();
+        }
+
+        /**
+         * Execute getBrandingBrand request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingBrandResponse> _callback) throws ApiException {
+            return getBrandingBrandAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getBrandingBusinessVerification
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your brand profile (approved brand partners).
+     * 
+     * @return APIgetBrandingBrandRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1309,7 +2026,188 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBrandingBusinessVerificationCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBrandingBrandRequest getBrandingBrand() {
+        return new APIgetBrandingBrandRequest();
+    }
+    private okhttp3.Call getBrandingBrandTermCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/brand/terms";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getBrandingBrandTermValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = getBrandingBrandTermCall(_callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<GetBrandingBrandTermResponse> getBrandingBrandTermWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getBrandingBrandTermValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetBrandingBrandTermResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getBrandingBrandTermAsync(final ApiCallback<GetBrandingBrandTermResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getBrandingBrandTermValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetBrandingBrandTermResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetBrandingBrandTermRequest {
+
+        private APIgetBrandingBrandTermRequest() {
+        }
+
+        /**
+         * Build call for getBrandingBrandTerm
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBrandingBrandTermCall(_callback);
+        }
+
+        /**
+         * Execute getBrandingBrandTerm request
+         * @return GetBrandingBrandTermResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingBrandTermResponse execute() throws ApiException {
+            ApiResponse<GetBrandingBrandTermResponse> localVarResp = getBrandingBrandTermWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBrandingBrandTerm request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingBrandTermResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingBrandTermResponse> executeWithHttpInfo() throws ApiException {
+            return getBrandingBrandTermWithHttpInfo();
+        }
+
+        /**
+         * Execute getBrandingBrandTerm request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingBrandTermResponse> _callback) throws ApiException {
+            return getBrandingBrandTermAsync(_callback);
+        }
+    }
+
+    /**
+     * Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
+     * 
+     * @return APIgetBrandingBrandTermRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetBrandingBrandTermRequest getBrandingBrandTerm() {
+        return new APIgetBrandingBrandTermRequest();
+    }
+    private okhttp3.Call getBrandingBusinessVerificationCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1364,82 +2262,114 @@ public class BrandingApi {
 
     }
 
-    /**
-     * Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it.
-     * 
-     * @return GetBrandingBusinessVerificationResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingBusinessVerificationResponse getBrandingBusinessVerification() throws ApiException {
-        ApiResponse<GetBrandingBusinessVerificationResponse> localVarResp = getBrandingBusinessVerificationWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it.
-     * 
-     * @return ApiResponse&lt;GetBrandingBusinessVerificationResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingBusinessVerificationResponse> getBrandingBusinessVerificationWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBrandingBusinessVerificationResponse> getBrandingBusinessVerificationWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getBrandingBusinessVerificationValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBrandingBusinessVerificationResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBrandingBusinessVerificationAsync(final ApiCallback<GetBrandingBusinessVerificationResponse> _callback) throws ApiException {
+    private okhttp3.Call getBrandingBusinessVerificationAsync(final ApiCallback<GetBrandingBusinessVerificationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBrandingBusinessVerificationValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBrandingBusinessVerificationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBrandingBusinessVerificationRequest {
+
+        private APIgetBrandingBusinessVerificationRequest() {
+        }
+
+        /**
+         * Build call for getBrandingBusinessVerification
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBrandingBusinessVerificationCall(_callback);
+        }
+
+        /**
+         * Execute getBrandingBusinessVerification request
+         * @return GetBrandingBusinessVerificationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingBusinessVerificationResponse execute() throws ApiException {
+            ApiResponse<GetBrandingBusinessVerificationResponse> localVarResp = getBrandingBusinessVerificationWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBrandingBusinessVerification request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingBusinessVerificationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingBusinessVerificationResponse> executeWithHttpInfo() throws ApiException {
+            return getBrandingBusinessVerificationWithHttpInfo();
+        }
+
+        /**
+         * Execute getBrandingBusinessVerification request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingBusinessVerificationResponse> _callback) throws ApiException {
+            return getBrandingBusinessVerificationAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for getBrandingDrop
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it.
+     * 
+     * @return APIgetBrandingBusinessVerificationRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1452,7 +2382,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBrandingDropCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIgetBrandingBusinessVerificationRequest getBrandingBusinessVerification() {
+        return new APIgetBrandingBusinessVerificationRequest();
+    }
+    private okhttp3.Call getBrandingDropCall(UUID id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1513,84 +2446,117 @@ public class BrandingApi {
 
     }
 
-    /**
-     * One of your drops.
-     * 
-     * @param id  (required)
-     * @return GetBrandingDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingDropResponse getBrandingDrop(UUID id) throws ApiException {
-        ApiResponse<GetBrandingDropResponse> localVarResp = getBrandingDropWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * One of your drops.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;GetBrandingDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingDropResponse> getBrandingDropWithHttpInfo(UUID id) throws ApiException {
+    private ApiResponse<GetBrandingDropResponse> getBrandingDropWithHttpInfo(UUID id) throws ApiException {
         okhttp3.Call localVarCall = getBrandingDropValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<GetBrandingDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * One of your drops. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBrandingDropAsync(UUID id, final ApiCallback<GetBrandingDropResponse> _callback) throws ApiException {
+    private okhttp3.Call getBrandingDropAsync(UUID id, final ApiCallback<GetBrandingDropResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBrandingDropValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<GetBrandingDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBrandingDropRequest {
+        private final UUID id;
+
+        private APIgetBrandingDropRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for getBrandingDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBrandingDropCall(id, _callback);
+        }
+
+        /**
+         * Execute getBrandingDrop request
+         * @return GetBrandingDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingDropResponse execute() throws ApiException {
+            ApiResponse<GetBrandingDropResponse> localVarResp = getBrandingDropWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBrandingDrop request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingDropResponse> executeWithHttpInfo() throws ApiException {
+            return getBrandingDropWithHttpInfo(id);
+        }
+
+        /**
+         * Execute getBrandingDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingDropResponse> _callback) throws ApiException {
+            return getBrandingDropAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getBrandingEvent
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * One of your drops.
+     * 
+     * @param id  (required)
+     * @return APIgetBrandingDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1603,7 +2569,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBrandingEventCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBrandingDropRequest getBrandingDrop(UUID id) {
+        return new APIgetBrandingDropRequest(id);
+    }
+    private okhttp3.Call getBrandingEventCall(String scope, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1629,6 +2598,10 @@ public class BrandingApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (scope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope", scope));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1650,89 +2623,133 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getBrandingEventValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getBrandingEventValidateBeforeCall(String scope, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = getBrandingEventCall(_callback);
+        okhttp3.Call localVarCall = getBrandingEventCall(scope, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your events: upcoming grouped by date (today, this_week, later), or past.
-     * 
-     * @return GetBrandingEventResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingEventResponse getBrandingEvent() throws ApiException {
-        ApiResponse<GetBrandingEventResponse> localVarResp = getBrandingEventWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your events: upcoming grouped by date (today, this_week, later), or past.
-     * 
-     * @return ApiResponse&lt;GetBrandingEventResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingEventResponse> getBrandingEventWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getBrandingEventValidateBeforeCall(null);
+    private ApiResponse<GetBrandingEventResponse> getBrandingEventWithHttpInfo(String scope) throws ApiException {
+        okhttp3.Call localVarCall = getBrandingEventValidateBeforeCall(scope, null);
         Type localVarReturnType = new TypeToken<GetBrandingEventResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your events: upcoming grouped by date (today, this_week, later), or past. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBrandingEventAsync(final ApiCallback<GetBrandingEventResponse> _callback) throws ApiException {
+    private okhttp3.Call getBrandingEventAsync(String scope, final ApiCallback<GetBrandingEventResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getBrandingEventValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getBrandingEventValidateBeforeCall(scope, _callback);
         Type localVarReturnType = new TypeToken<GetBrandingEventResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBrandingEventRequest {
+        private String scope;
+
+        private APIgetBrandingEventRequest() {
+        }
+
+        /**
+         * Set scope
+         * @param scope  (optional)
+         * @return APIgetBrandingEventRequest
+         */
+        public APIgetBrandingEventRequest scope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+
+        /**
+         * Build call for getBrandingEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBrandingEventCall(scope, _callback);
+        }
+
+        /**
+         * Execute getBrandingEvent request
+         * @return GetBrandingEventResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingEventResponse execute() throws ApiException {
+            ApiResponse<GetBrandingEventResponse> localVarResp = getBrandingEventWithHttpInfo(scope);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBrandingEvent request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingEventResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingEventResponse> executeWithHttpInfo() throws ApiException {
+            return getBrandingEventWithHttpInfo(scope);
+        }
+
+        /**
+         * Execute getBrandingEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingEventResponse> _callback) throws ApiException {
+            return getBrandingEventAsync(scope, _callback);
+        }
+    }
+
     /**
-     * Build call for getBrandingSetting
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your events: upcoming grouped by date (today, this_week, later), or past.
+     * 
+     * @return APIgetBrandingEventRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1745,7 +2762,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBrandingSettingCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBrandingEventRequest getBrandingEvent() {
+        return new APIgetBrandingEventRequest();
+    }
+    private okhttp3.Call getBrandingSettingCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1800,81 +2820,114 @@ public class BrandingApi {
 
     }
 
-    /**
-     * The store’s Branding defaults new drops start from: timezone, notifyFollowers, botQueue, botCaptcha, cartHoldMinutes, leftovers.
-     * 
-     * @return GetBrandingSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingSettingResponse getBrandingSetting() throws ApiException {
-        ApiResponse<GetBrandingSettingResponse> localVarResp = getBrandingSettingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * The store’s Branding defaults new drops start from: timezone, notifyFollowers, botQueue, botCaptcha, cartHoldMinutes, leftovers.
-     * 
-     * @return ApiResponse&lt;GetBrandingSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingSettingResponse> getBrandingSettingWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBrandingSettingResponse> getBrandingSettingWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getBrandingSettingValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBrandingSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The store’s Branding defaults new drops start from: timezone, notifyFollowers, botQueue, botCaptcha, cartHoldMinutes, leftovers. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getBrandingSettingAsync(final ApiCallback<GetBrandingSettingResponse> _callback) throws ApiException {
+    private okhttp3.Call getBrandingSettingAsync(final ApiCallback<GetBrandingSettingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getBrandingSettingValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBrandingSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetBrandingSettingRequest {
+
+        private APIgetBrandingSettingRequest() {
+        }
+
+        /**
+         * Build call for getBrandingSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getBrandingSettingCall(_callback);
+        }
+
+        /**
+         * Execute getBrandingSetting request
+         * @return GetBrandingSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingSettingResponse execute() throws ApiException {
+            ApiResponse<GetBrandingSettingResponse> localVarResp = getBrandingSettingWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getBrandingSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getBrandingSettingWithHttpInfo();
+        }
+
+        /**
+         * Execute getBrandingSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingSettingResponse> _callback) throws ApiException {
+            return getBrandingSettingAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listBrandingDrops
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * The store’s Branding defaults new drops start from: timezone, notifyFollowers, botQueue, botCaptcha, cartHoldMinutes, leftovers.
+     * 
+     * @return APIgetBrandingSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1887,7 +2940,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBrandingDropsCall(final ApiCallback _callback) throws ApiException {
+    public APIgetBrandingSettingRequest getBrandingSetting() {
+        return new APIgetBrandingSettingRequest();
+    }
+    private okhttp3.Call listBrandingBrandSellerSearchCall(String q, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -1905,7 +2961,200 @@ public class BrandingApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v1/branding/drops";
+        String localVarPath = "/v1/branding/brand/sellers/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listBrandingBrandSellerSearchValidateBeforeCall(String q, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listBrandingBrandSellerSearchCall(q, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListBrandingBrandSellerSearchResponse> listBrandingBrandSellerSearchWithHttpInfo(String q) throws ApiException {
+        okhttp3.Call localVarCall = listBrandingBrandSellerSearchValidateBeforeCall(q, null);
+        Type localVarReturnType = new TypeToken<ListBrandingBrandSellerSearchResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listBrandingBrandSellerSearchAsync(String q, final ApiCallback<ListBrandingBrandSellerSearchResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBrandingBrandSellerSearchValidateBeforeCall(q, _callback);
+        Type localVarReturnType = new TypeToken<ListBrandingBrandSellerSearchResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBrandingBrandSellerSearchRequest {
+        private String q;
+
+        private APIlistBrandingBrandSellerSearchRequest() {
+        }
+
+        /**
+         * Set q
+         * @param q  (optional)
+         * @return APIlistBrandingBrandSellerSearchRequest
+         */
+        public APIlistBrandingBrandSellerSearchRequest q(String q) {
+            this.q = q;
+            return this;
+        }
+
+        /**
+         * Build call for listBrandingBrandSellerSearch
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBrandingBrandSellerSearchCall(q, _callback);
+        }
+
+        /**
+         * Execute listBrandingBrandSellerSearch request
+         * @return ListBrandingBrandSellerSearchResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBrandingBrandSellerSearchResponse execute() throws ApiException {
+            ApiResponse<ListBrandingBrandSellerSearchResponse> localVarResp = listBrandingBrandSellerSearchWithHttpInfo(q);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBrandingBrandSellerSearch request with HTTP info returned
+         * @return ApiResponse&lt;ListBrandingBrandSellerSearchResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBrandingBrandSellerSearchResponse> executeWithHttpInfo() throws ApiException {
+            return listBrandingBrandSellerSearchWithHttpInfo(q);
+        }
+
+        /**
+         * Execute listBrandingBrandSellerSearch request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBrandingBrandSellerSearchResponse> _callback) throws ApiException {
+            return listBrandingBrandSellerSearchAsync(q, _callback);
+        }
+    }
+
+    /**
+     * Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+     * 
+     * @return APIlistBrandingBrandSellerSearchRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistBrandingBrandSellerSearchRequest listBrandingBrandSellerSearch() {
+        return new APIlistBrandingBrandSellerSearchRequest();
+    }
+    private okhttp3.Call listBrandingBrandSellersCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/brand/sellers";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1934,41 +3183,122 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listBrandingDropsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listBrandingBrandSellersValidateBeforeCall(final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listBrandingDropsCall(_callback);
+        okhttp3.Call localVarCall = listBrandingBrandSellersCall(_callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
-     * 
-     * @return ListBrandingDropsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListBrandingDropsResponse listBrandingDrops() throws ApiException {
-        ApiResponse<ListBrandingDropsResponse> localVarResp = listBrandingDropsWithHttpInfo();
-        return localVarResp.getData();
+
+    private ApiResponse<ListBrandingBrandSellersResponse> listBrandingBrandSellersWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = listBrandingBrandSellersValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ListBrandingBrandSellersResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listBrandingBrandSellersAsync(final ApiCallback<ListBrandingBrandSellersResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBrandingBrandSellersValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ListBrandingBrandSellersResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBrandingBrandSellersRequest {
+
+        private APIlistBrandingBrandSellersRequest() {
+        }
+
+        /**
+         * Build call for listBrandingBrandSellers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBrandingBrandSellersCall(_callback);
+        }
+
+        /**
+         * Execute listBrandingBrandSellers request
+         * @return ListBrandingBrandSellersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBrandingBrandSellersResponse execute() throws ApiException {
+            ApiResponse<ListBrandingBrandSellersResponse> localVarResp = listBrandingBrandSellersWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBrandingBrandSellers request with HTTP info returned
+         * @return ApiResponse&lt;ListBrandingBrandSellersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBrandingBrandSellersResponse> executeWithHttpInfo() throws ApiException {
+            return listBrandingBrandSellersWithHttpInfo();
+        }
+
+        /**
+         * Execute listBrandingBrandSellers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBrandingBrandSellersResponse> _callback) throws ApiException {
+            return listBrandingBrandSellersAsync(_callback);
+        }
     }
 
     /**
-     * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
+     * Your authorised sellers (approved brand partners), each with its store name and status.
      * 
-     * @return ApiResponse&lt;ListBrandingDropsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @return APIlistBrandingBrandSellersRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -1981,42 +3311,591 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ListBrandingDropsResponse> listBrandingDropsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listBrandingDropsValidateBeforeCall(null);
+    public APIlistBrandingBrandSellersRequest listBrandingBrandSellers() {
+        return new APIlistBrandingBrandSellersRequest();
+    }
+    private okhttp3.Call listBrandingDropBuyersCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/drops/{id}/buyers"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listBrandingDropBuyersValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling listBrandingDropBuyers(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = listBrandingDropBuyersCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListBrandingDropBuyersResponse> listBrandingDropBuyersWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = listBrandingDropBuyersValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<ListBrandingDropBuyersResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listBrandingDropBuyersAsync(UUID id, final ApiCallback<ListBrandingDropBuyersResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBrandingDropBuyersValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<ListBrandingDropBuyersResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBrandingDropBuyersRequest {
+        private final UUID id;
+
+        private APIlistBrandingDropBuyersRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listBrandingDropBuyers
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBrandingDropBuyersCall(id, _callback);
+        }
+
+        /**
+         * Execute listBrandingDropBuyers request
+         * @return ListBrandingDropBuyersResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBrandingDropBuyersResponse execute() throws ApiException {
+            ApiResponse<ListBrandingDropBuyersResponse> localVarResp = listBrandingDropBuyersWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBrandingDropBuyers request with HTTP info returned
+         * @return ApiResponse&lt;ListBrandingDropBuyersResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBrandingDropBuyersResponse> executeWithHttpInfo() throws ApiException {
+            return listBrandingDropBuyersWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listBrandingDropBuyers request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBrandingDropBuyersResponse> _callback) throws ApiException {
+            return listBrandingDropBuyersAsync(id, _callback);
+        }
+    }
+
+    /**
+     * A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+     * 
+     * @param id  (required)
+     * @return APIlistBrandingDropBuyersRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistBrandingDropBuyersRequest listBrandingDropBuyers(UUID id) {
+        return new APIlistBrandingDropBuyersRequest(id);
+    }
+    private okhttp3.Call listBrandingDropVaultFulfilmentCall(UUID id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/drops/{id}/vault-fulfilment"
+            .replaceAll("\\{" + "id" + "\\}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listBrandingDropVaultFulfilmentValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling listBrandingDropVaultFulfilment(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = listBrandingDropVaultFulfilmentCall(id, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListLiveStreamVaultFulfilmentResponse> listBrandingDropVaultFulfilmentWithHttpInfo(UUID id) throws ApiException {
+        okhttp3.Call localVarCall = listBrandingDropVaultFulfilmentValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<ListLiveStreamVaultFulfilmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listBrandingDropVaultFulfilmentAsync(UUID id, final ApiCallback<ListLiveStreamVaultFulfilmentResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listBrandingDropVaultFulfilmentValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<ListLiveStreamVaultFulfilmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistBrandingDropVaultFulfilmentRequest {
+        private final UUID id;
+
+        private APIlistBrandingDropVaultFulfilmentRequest(UUID id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for listBrandingDropVaultFulfilment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBrandingDropVaultFulfilmentCall(id, _callback);
+        }
+
+        /**
+         * Execute listBrandingDropVaultFulfilment request
+         * @return ListLiveStreamVaultFulfilmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListLiveStreamVaultFulfilmentResponse execute() throws ApiException {
+            ApiResponse<ListLiveStreamVaultFulfilmentResponse> localVarResp = listBrandingDropVaultFulfilmentWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBrandingDropVaultFulfilment request with HTTP info returned
+         * @return ApiResponse&lt;ListLiveStreamVaultFulfilmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListLiveStreamVaultFulfilmentResponse> executeWithHttpInfo() throws ApiException {
+            return listBrandingDropVaultFulfilmentWithHttpInfo(id);
+        }
+
+        /**
+         * Execute listBrandingDropVaultFulfilment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListLiveStreamVaultFulfilmentResponse> _callback) throws ApiException {
+            return listBrandingDropVaultFulfilmentAsync(id, _callback);
+        }
+    }
+
+    /**
+     * A vault-held drop&#39;s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+     * 
+     * @param id  (required)
+     * @return APIlistBrandingDropVaultFulfilmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistBrandingDropVaultFulfilmentRequest listBrandingDropVaultFulfilment(UUID id) {
+        return new APIlistBrandingDropVaultFulfilmentRequest(id);
+    }
+    private okhttp3.Call listBrandingDropsCall(String scope, BigDecimal limit, String cursor, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/drops";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (scope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope", scope));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listBrandingDropsValidateBeforeCall(String scope, BigDecimal limit, String cursor, final ApiCallback _callback) throws ApiException {
+        
+
+        okhttp3.Call localVarCall = listBrandingDropsCall(scope, limit, cursor, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<ListBrandingDropsResponse> listBrandingDropsWithHttpInfo(String scope, BigDecimal limit, String cursor) throws ApiException {
+        okhttp3.Call localVarCall = listBrandingDropsValidateBeforeCall(scope, limit, cursor, null);
         Type localVarReturnType = new TypeToken<ListBrandingDropsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call listBrandingDropsAsync(final ApiCallback<ListBrandingDropsResponse> _callback) throws ApiException {
+    private okhttp3.Call listBrandingDropsAsync(String scope, BigDecimal limit, String cursor, final ApiCallback<ListBrandingDropsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listBrandingDropsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = listBrandingDropsValidateBeforeCall(scope, limit, cursor, _callback);
         Type localVarReturnType = new TypeToken<ListBrandingDropsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIlistBrandingDropsRequest {
+        private String scope;
+        private BigDecimal limit;
+        private String cursor;
+
+        private APIlistBrandingDropsRequest() {
+        }
+
+        /**
+         * Set scope
+         * @param scope  (optional)
+         * @return APIlistBrandingDropsRequest
+         */
+        public APIlistBrandingDropsRequest scope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit  (optional)
+         * @return APIlistBrandingDropsRequest
+         */
+        public APIlistBrandingDropsRequest limit(BigDecimal limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set cursor
+         * @param cursor  (optional)
+         * @return APIlistBrandingDropsRequest
+         */
+        public APIlistBrandingDropsRequest cursor(String cursor) {
+            this.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * Build call for listBrandingDrops
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listBrandingDropsCall(scope, limit, cursor, _callback);
+        }
+
+        /**
+         * Execute listBrandingDrops request
+         * @return ListBrandingDropsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListBrandingDropsResponse execute() throws ApiException {
+            ApiResponse<ListBrandingDropsResponse> localVarResp = listBrandingDropsWithHttpInfo(scope, limit, cursor);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listBrandingDrops request with HTTP info returned
+         * @return ApiResponse&lt;ListBrandingDropsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListBrandingDropsResponse> executeWithHttpInfo() throws ApiException {
+            return listBrandingDropsWithHttpInfo(scope, limit, cursor);
+        }
+
+        /**
+         * Execute listBrandingDrops request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListBrandingDropsResponse> _callback) throws ApiException {
+            return listBrandingDropsAsync(scope, limit, cursor, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBrandingBrand
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
+     * 
+     * @return APIlistBrandingDropsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2029,7 +3908,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBrandingBrandCall(final ApiCallback _callback) throws ApiException {
+    public APIlistBrandingDropsRequest listBrandingDrops() {
+        return new APIlistBrandingDropsRequest();
+    }
+    private okhttp3.Call updateBrandingBrandCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2084,82 +3966,114 @@ public class BrandingApi {
 
     }
 
-    /**
-     * Edit your brand profile: logoUrl, bannerUrl, story, links.
-     * 
-     * @return GetBrandingBrandResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingBrandResponse updateBrandingBrand() throws ApiException {
-        ApiResponse<GetBrandingBrandResponse> localVarResp = updateBrandingBrandWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit your brand profile: logoUrl, bannerUrl, story, links.
-     * 
-     * @return ApiResponse&lt;GetBrandingBrandResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingBrandResponse> updateBrandingBrandWithHttpInfo() throws ApiException {
+    private ApiResponse<GetBrandingBrandResponse> updateBrandingBrandWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = updateBrandingBrandValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetBrandingBrandResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit your brand profile: logoUrl, bannerUrl, story, links. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateBrandingBrandAsync(final ApiCallback<GetBrandingBrandResponse> _callback) throws ApiException {
+    private okhttp3.Call updateBrandingBrandAsync(final ApiCallback<GetBrandingBrandResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateBrandingBrandValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetBrandingBrandResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateBrandingBrandRequest {
+
+        private APIupdateBrandingBrandRequest() {
+        }
+
+        /**
+         * Build call for updateBrandingBrand
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBrandingBrandCall(_callback);
+        }
+
+        /**
+         * Execute updateBrandingBrand request
+         * @return GetBrandingBrandResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingBrandResponse execute() throws ApiException {
+            ApiResponse<GetBrandingBrandResponse> localVarResp = updateBrandingBrandWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBrandingBrand request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingBrandResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingBrandResponse> executeWithHttpInfo() throws ApiException {
+            return updateBrandingBrandWithHttpInfo();
+        }
+
+        /**
+         * Execute updateBrandingBrand request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingBrandResponse> _callback) throws ApiException {
+            return updateBrandingBrandAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for updateBrandingDrop
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Edit your brand profile: logoUrl, bannerUrl, story, links.
+     * 
+     * @return APIupdateBrandingBrandRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2172,7 +4086,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBrandingDropCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIupdateBrandingBrandRequest updateBrandingBrand() {
+        return new APIupdateBrandingBrandRequest();
+    }
+    private okhttp3.Call updateBrandingBrandSellerCall(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2187,7 +4104,193 @@ public class BrandingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBrandingBrandSellerRequest;
+
+        // create path and map variables
+        String localVarPath = "/v1/branding/brand/sellers";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PersonalAccessToken" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateBrandingBrandSellerValidateBeforeCall(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'updateBrandingBrandSellerRequest' is set
+        if (updateBrandingBrandSellerRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBrandingBrandSellerRequest' when calling updateBrandingBrandSeller(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateBrandingBrandSellerCall(updateBrandingBrandSellerRequest, _callback);
+        return localVarCall;
+
+    }
+
+
+    private ApiResponse<UpdateBrandingBrandSellerResponse> updateBrandingBrandSellerWithHttpInfo(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBrandingBrandSellerValidateBeforeCall(updateBrandingBrandSellerRequest, null);
+        Type localVarReturnType = new TypeToken<UpdateBrandingBrandSellerResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call updateBrandingBrandSellerAsync(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest, final ApiCallback<UpdateBrandingBrandSellerResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateBrandingBrandSellerValidateBeforeCall(updateBrandingBrandSellerRequest, _callback);
+        Type localVarReturnType = new TypeToken<UpdateBrandingBrandSellerResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateBrandingBrandSellerRequest {
+        private final UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest;
+
+        private APIupdateBrandingBrandSellerRequest(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest) {
+            this.updateBrandingBrandSellerRequest = updateBrandingBrandSellerRequest;
+        }
+
+        /**
+         * Build call for updateBrandingBrandSeller
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBrandingBrandSellerCall(updateBrandingBrandSellerRequest, _callback);
+        }
+
+        /**
+         * Execute updateBrandingBrandSeller request
+         * @return UpdateBrandingBrandSellerResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateBrandingBrandSellerResponse execute() throws ApiException {
+            ApiResponse<UpdateBrandingBrandSellerResponse> localVarResp = updateBrandingBrandSellerWithHttpInfo(updateBrandingBrandSellerRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBrandingBrandSeller request with HTTP info returned
+         * @return ApiResponse&lt;UpdateBrandingBrandSellerResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateBrandingBrandSellerResponse> executeWithHttpInfo() throws ApiException {
+            return updateBrandingBrandSellerWithHttpInfo(updateBrandingBrandSellerRequest);
+        }
+
+        /**
+         * Execute updateBrandingBrandSeller request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateBrandingBrandSellerResponse> _callback) throws ApiException {
+            return updateBrandingBrandSellerAsync(updateBrandingBrandSellerRequest, _callback);
+        }
+    }
+
+    /**
+     * Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+     * 
+     * @param updateBrandingBrandSellerRequest  (required)
+     * @return APIupdateBrandingBrandSellerRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIupdateBrandingBrandSellerRequest updateBrandingBrandSeller(UpdateBrandingBrandSellerRequest updateBrandingBrandSellerRequest) {
+        return new APIupdateBrandingBrandSellerRequest(updateBrandingBrandSellerRequest);
+    }
+    private okhttp3.Call updateBrandingDropCall(UUID id, UpdateBrandingDropRequest updateBrandingDropRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateBrandingDropRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/drops/{id}"
@@ -2208,7 +4311,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2220,98 +4323,138 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBrandingDropValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBrandingDropValidateBeforeCall(UUID id, UpdateBrandingDropRequest updateBrandingDropRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateBrandingDrop(Async)");
         }
         
+        // verify the required parameter 'updateBrandingDropRequest' is set
+        if (updateBrandingDropRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBrandingDropRequest' when calling updateBrandingDrop(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateBrandingDropCall(id, _callback);
+        okhttp3.Call localVarCall = updateBrandingDropCall(id, updateBrandingDropRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
-     * 
-     * @param id  (required)
-     * @return CreateBrandingDropResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateBrandingDropResponse updateBrandingDrop(UUID id) throws ApiException {
-        ApiResponse<CreateBrandingDropResponse> localVarResp = updateBrandingDropWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateBrandingDropResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateBrandingDropResponse> updateBrandingDropWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateBrandingDropValidateBeforeCall(id, null);
+    private ApiResponse<CreateBrandingDropResponse> updateBrandingDropWithHttpInfo(UUID id, UpdateBrandingDropRequest updateBrandingDropRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBrandingDropValidateBeforeCall(id, updateBrandingDropRequest, null);
         Type localVarReturnType = new TypeToken<CreateBrandingDropResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems). (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateBrandingDropAsync(UUID id, final ApiCallback<CreateBrandingDropResponse> _callback) throws ApiException {
+    private okhttp3.Call updateBrandingDropAsync(UUID id, UpdateBrandingDropRequest updateBrandingDropRequest, final ApiCallback<CreateBrandingDropResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateBrandingDropValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateBrandingDropValidateBeforeCall(id, updateBrandingDropRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateBrandingDropResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateBrandingDropRequest {
+        private final UUID id;
+        private final UpdateBrandingDropRequest updateBrandingDropRequest;
+
+        private APIupdateBrandingDropRequest(UUID id, UpdateBrandingDropRequest updateBrandingDropRequest) {
+            this.id = id;
+            this.updateBrandingDropRequest = updateBrandingDropRequest;
+        }
+
+        /**
+         * Build call for updateBrandingDrop
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBrandingDropCall(id, updateBrandingDropRequest, _callback);
+        }
+
+        /**
+         * Execute updateBrandingDrop request
+         * @return CreateBrandingDropResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateBrandingDropResponse execute() throws ApiException {
+            ApiResponse<CreateBrandingDropResponse> localVarResp = updateBrandingDropWithHttpInfo(id, updateBrandingDropRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBrandingDrop request with HTTP info returned
+         * @return ApiResponse&lt;CreateBrandingDropResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateBrandingDropResponse> executeWithHttpInfo() throws ApiException {
+            return updateBrandingDropWithHttpInfo(id, updateBrandingDropRequest);
+        }
+
+        /**
+         * Execute updateBrandingDrop request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateBrandingDropResponse> _callback) throws ApiException {
+            return updateBrandingDropAsync(id, updateBrandingDropRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBrandingEventSetting
+     * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
+     * 
      * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @param updateBrandingDropRequest  (required)
+     * @return APIupdateBrandingDropRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2324,7 +4467,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBrandingEventSettingCall(UUID id, final ApiCallback _callback) throws ApiException {
+    public APIupdateBrandingDropRequest updateBrandingDrop(UUID id, UpdateBrandingDropRequest updateBrandingDropRequest) {
+        return new APIupdateBrandingDropRequest(id, updateBrandingDropRequest);
+    }
+    private okhttp3.Call updateBrandingEventSettingCall(UUID id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2339,7 +4485,7 @@ public class BrandingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBrandingEventSettingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/events/{id}/settings"
@@ -2360,7 +4506,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2372,97 +4518,138 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBrandingEventSettingValidateBeforeCall(UUID id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBrandingEventSettingValidateBeforeCall(UUID id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling updateBrandingEventSetting(Async)");
         }
         
+        // verify the required parameter 'updateBrandingEventSettingRequest' is set
+        if (updateBrandingEventSettingRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateBrandingEventSettingRequest' when calling updateBrandingEventSetting(Async)");
+        }
+        
 
-        okhttp3.Call localVarCall = updateBrandingEventSettingCall(id, _callback);
+        okhttp3.Call localVarCall = updateBrandingEventSettingCall(id, updateBrandingEventSettingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
-     * 
-     * @param id  (required)
-     * @return UpdateBrandingEventSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public UpdateBrandingEventSettingResponse updateBrandingEventSetting(UUID id) throws ApiException {
-        ApiResponse<UpdateBrandingEventSettingResponse> localVarResp = updateBrandingEventSettingWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;UpdateBrandingEventSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<UpdateBrandingEventSettingResponse> updateBrandingEventSettingWithHttpInfo(UUID id) throws ApiException {
-        okhttp3.Call localVarCall = updateBrandingEventSettingValidateBeforeCall(id, null);
+    private ApiResponse<UpdateBrandingEventSettingResponse> updateBrandingEventSettingWithHttpInfo(UUID id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBrandingEventSettingValidateBeforeCall(id, updateBrandingEventSettingRequest, null);
         Type localVarReturnType = new TypeToken<UpdateBrandingEventSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call updateBrandingEventSettingAsync(UUID id, final ApiCallback<UpdateBrandingEventSettingResponse> _callback) throws ApiException {
+    private okhttp3.Call updateBrandingEventSettingAsync(UUID id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest, final ApiCallback<UpdateBrandingEventSettingResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateBrandingEventSettingValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = updateBrandingEventSettingValidateBeforeCall(id, updateBrandingEventSettingRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateBrandingEventSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIupdateBrandingEventSettingRequest {
+        private final UUID id;
+        private final UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest;
+
+        private APIupdateBrandingEventSettingRequest(UUID id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest) {
+            this.id = id;
+            this.updateBrandingEventSettingRequest = updateBrandingEventSettingRequest;
+        }
+
+        /**
+         * Build call for updateBrandingEventSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBrandingEventSettingCall(id, updateBrandingEventSettingRequest, _callback);
+        }
+
+        /**
+         * Execute updateBrandingEventSetting request
+         * @return UpdateBrandingEventSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public UpdateBrandingEventSettingResponse execute() throws ApiException {
+            ApiResponse<UpdateBrandingEventSettingResponse> localVarResp = updateBrandingEventSettingWithHttpInfo(id, updateBrandingEventSettingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBrandingEventSetting request with HTTP info returned
+         * @return ApiResponse&lt;UpdateBrandingEventSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<UpdateBrandingEventSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateBrandingEventSettingWithHttpInfo(id, updateBrandingEventSettingRequest);
+        }
+
+        /**
+         * Execute updateBrandingEventSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<UpdateBrandingEventSettingResponse> _callback) throws ApiException {
+            return updateBrandingEventSettingAsync(id, updateBrandingEventSettingRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for updateBrandingSetting
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
+     * 
+     * @param id  (required)
+     * @param updateBrandingEventSettingRequest  (required)
+     * @return APIupdateBrandingEventSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2475,7 +4662,10 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBrandingSettingCall(final ApiCallback _callback) throws ApiException {
+    public APIupdateBrandingEventSettingRequest updateBrandingEventSetting(UUID id, UpdateBrandingEventSettingRequest updateBrandingEventSettingRequest) {
+        return new APIupdateBrandingEventSettingRequest(id, updateBrandingEventSettingRequest);
+    }
+    private okhttp3.Call updateBrandingSettingCall(UpdateBrandingSettingRequest updateBrandingSettingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -2490,7 +4680,7 @@ public class BrandingApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = updateBrandingSettingRequest;
 
         // create path and map variables
         String localVarPath = "/v1/branding/settings";
@@ -2510,7 +4700,7 @@ public class BrandingApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2522,65 +4712,133 @@ public class BrandingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateBrandingSettingValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateBrandingSettingValidateBeforeCall(UpdateBrandingSettingRequest updateBrandingSettingRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = updateBrandingSettingCall(_callback);
+        okhttp3.Call localVarCall = updateBrandingSettingCall(updateBrandingSettingRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Change the store’s Branding defaults (any subset of the fields).
-     * 
-     * @return GetBrandingSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetBrandingSettingResponse updateBrandingSetting() throws ApiException {
-        ApiResponse<GetBrandingSettingResponse> localVarResp = updateBrandingSettingWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Change the store’s Branding defaults (any subset of the fields).
-     * 
-     * @return ApiResponse&lt;GetBrandingSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetBrandingSettingResponse> updateBrandingSettingWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = updateBrandingSettingValidateBeforeCall(null);
+    private ApiResponse<GetBrandingSettingResponse> updateBrandingSettingWithHttpInfo(UpdateBrandingSettingRequest updateBrandingSettingRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateBrandingSettingValidateBeforeCall(updateBrandingSettingRequest, null);
         Type localVarReturnType = new TypeToken<GetBrandingSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateBrandingSettingAsync(UpdateBrandingSettingRequest updateBrandingSettingRequest, final ApiCallback<GetBrandingSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateBrandingSettingValidateBeforeCall(updateBrandingSettingRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetBrandingSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateBrandingSettingRequest {
+        private UpdateBrandingSettingRequest updateBrandingSettingRequest;
+
+        private APIupdateBrandingSettingRequest() {
+        }
+
+        /**
+         * Set updateBrandingSettingRequest
+         * @param updateBrandingSettingRequest  (optional)
+         * @return APIupdateBrandingSettingRequest
+         */
+        public APIupdateBrandingSettingRequest updateBrandingSettingRequest(UpdateBrandingSettingRequest updateBrandingSettingRequest) {
+            this.updateBrandingSettingRequest = updateBrandingSettingRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateBrandingSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateBrandingSettingCall(updateBrandingSettingRequest, _callback);
+        }
+
+        /**
+         * Execute updateBrandingSetting request
+         * @return GetBrandingSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetBrandingSettingResponse execute() throws ApiException {
+            ApiResponse<GetBrandingSettingResponse> localVarResp = updateBrandingSettingWithHttpInfo(updateBrandingSettingRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateBrandingSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetBrandingSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetBrandingSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateBrandingSettingWithHttpInfo(updateBrandingSettingRequest);
+        }
+
+        /**
+         * Execute updateBrandingSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetBrandingSettingResponse> _callback) throws ApiException {
+            return updateBrandingSettingAsync(updateBrandingSettingRequest, _callback);
+        }
+    }
+
     /**
-     * Change the store’s Branding defaults (any subset of the fields). (asynchronously)
+     * Change the store’s Branding defaults (any subset of the fields).
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateBrandingSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -2593,11 +4851,7 @@ public class BrandingApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateBrandingSettingAsync(final ApiCallback<GetBrandingSettingResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateBrandingSettingValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<GetBrandingSettingResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateBrandingSettingRequest updateBrandingSetting() {
+        return new APIupdateBrandingSettingRequest();
     }
 }

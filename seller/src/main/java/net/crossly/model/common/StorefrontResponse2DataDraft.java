@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import net.crossly.model.common.StorefrontResponse2DataDraftTemplates;
 import net.crossly.model.common.StorefrontResponse2DataDraftTheme;
+import net.crossly.model.common.StorefrontResponse2DataDraftTracking;
 import net.crossly.model.common.StorefrontResponse3DataDraftAnnouncement;
 import net.crossly.model.common.StorefrontResponse3DataDraftFooter;
 import net.crossly.model.common.StorefrontResponse3DataDraftHeader;
@@ -38,7 +39,7 @@ import net.crossly.model.common.StorefrontResponse3DataDraftSeo;
 /**
  * StorefrontResponse2DataDraft
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class StorefrontResponse2DataDraft {
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
@@ -67,6 +68,10 @@ public class StorefrontResponse2DataDraft {
   public static final String SERIALIZED_NAME_SEO = "seo";
   @SerializedName(SERIALIZED_NAME_SEO)
   private StorefrontResponse3DataDraftSeo seo;
+
+  public static final String SERIALIZED_NAME_TRACKING = "tracking";
+  @SerializedName(SERIALIZED_NAME_TRACKING)
+  private StorefrontResponse2DataDraftTracking tracking;
 
   public static final String SERIALIZED_NAME_PAGES = "pages";
   @SerializedName(SERIALIZED_NAME_PAGES)
@@ -240,6 +245,29 @@ public class StorefrontResponse2DataDraft {
   }
 
 
+  public StorefrontResponse2DataDraft tracking(StorefrontResponse2DataDraftTracking tracking) {
+    
+    this.tracking = tracking;
+    return this;
+  }
+
+   /**
+   * Get tracking
+   * @return tracking
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public StorefrontResponse2DataDraftTracking getTracking() {
+    return tracking;
+  }
+
+
+  public void setTracking(StorefrontResponse2DataDraftTracking tracking) {
+    this.tracking = tracking;
+  }
+
+
   public StorefrontResponse2DataDraft pages(List<Map<String, Object>> pages) {
     
     this.pages = pages;
@@ -307,13 +335,14 @@ public class StorefrontResponse2DataDraft {
         Objects.equals(this.footer, storefrontResponse2DataDraft.footer) &&
         Objects.equals(this.popup, storefrontResponse2DataDraft.popup) &&
         Objects.equals(this.seo, storefrontResponse2DataDraft.seo) &&
+        Objects.equals(this.tracking, storefrontResponse2DataDraft.tracking) &&
         Objects.equals(this.pages, storefrontResponse2DataDraft.pages) &&
         Objects.equals(this.templates, storefrontResponse2DataDraft.templates);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(version, theme, header, announcement, footer, popup, seo, pages, templates);
+    return Objects.hash(version, theme, header, announcement, footer, popup, seo, tracking, pages, templates);
   }
 
   @Override
@@ -327,6 +356,7 @@ public class StorefrontResponse2DataDraft {
     sb.append("    footer: ").append(toIndentedString(footer)).append("\n");
     sb.append("    popup: ").append(toIndentedString(popup)).append("\n");
     sb.append("    seo: ").append(toIndentedString(seo)).append("\n");
+    sb.append("    tracking: ").append(toIndentedString(tracking)).append("\n");
     sb.append("    pages: ").append(toIndentedString(pages)).append("\n");
     sb.append("    templates: ").append(toIndentedString(templates)).append("\n");
     sb.append("}");

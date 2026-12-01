@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 <a name="createProductionCandidateAccept"></a>
 # **createProductionCandidateAccept**
-> CreateProductionCandidateAcceptResponse createProductionCandidateAccept(id)
+> CreateProductionCandidateAcceptResponse createProductionCandidateAccept(id, createProductionCandidateAcceptRequest).execute();
 
 Accept a graduated design&#39;s production terms (edition size, cost, holder access).
 
@@ -53,8 +53,10 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest = new CreateProductionCandidateAcceptRequest(); // CreateProductionCandidateAcceptRequest | 
     try {
-      CreateProductionCandidateAcceptResponse result = apiInstance.createProductionCandidateAccept(id);
+      CreateProductionCandidateAcceptResponse result = apiInstance.createProductionCandidateAccept(id, createProductionCandidateAcceptRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionCandidateAccept");
@@ -72,6 +74,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createProductionCandidateAcceptRequest** | **CreateProductionCandidateAcceptRequest**|  |
 
 ### Return type
 
@@ -83,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -99,7 +102,7 @@ Name | Type | Description  | Notes
 
 <a name="createProductionCandidatePo"></a>
 # **createProductionCandidatePo**
-> UpdateProductionPoResponse createProductionCandidatePo(id)
+> UpdateProductionPoResponse createProductionCandidatePo(id).execute();
 
 Ops: open a purchase order for a candidate. Admin PAT only.
 
@@ -125,7 +128,8 @@ public class Example {
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      UpdateProductionPoResponse result = apiInstance.createProductionCandidatePo(id);
+      UpdateProductionPoResponse result = apiInstance.createProductionCandidatePo(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionCandidatePo");
@@ -170,7 +174,7 @@ Name | Type | Description  | Notes
 
 <a name="createProductionCandidateVote"></a>
 # **createProductionCandidateVote**
-> CreateProductionCandidateVoteResponse createProductionCandidateVote(id)
+> CreateProductionCandidateVoteResponse createProductionCandidateVote(id).createProductionCandidateVoteRequest(createProductionCandidateVoteRequest).execute();
 
 Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
 
@@ -195,8 +199,11 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest = new CreateProductionCandidateVoteRequest(); // CreateProductionCandidateVoteRequest | 
     try {
-      CreateProductionCandidateVoteResponse result = apiInstance.createProductionCandidateVote(id);
+      CreateProductionCandidateVoteResponse result = apiInstance.createProductionCandidateVote(id)
+            .createProductionCandidateVoteRequest(createProductionCandidateVoteRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionCandidateVote");
@@ -214,6 +221,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createProductionCandidateVoteRequest** | **CreateProductionCandidateVoteRequest**|  | [optional]
 
 ### Return type
 
@@ -225,7 +233,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -241,7 +249,7 @@ Name | Type | Description  | Notes
 
 <a name="createProductionDesignBrief"></a>
 # **createProductionDesignBrief**
-> CreateProductionDesignSpecResponse createProductionDesignBrief(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignBrief(cosmeticId, createProductionDesignBriefRequest).execute();
 
 Set a design&#39;s production brief (materials, finish, box, reference images).
 
@@ -266,8 +274,10 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String cosmeticId = "cosmeticId_example"; // String | 
+    CreateProductionDesignBriefRequest createProductionDesignBriefRequest = new CreateProductionDesignBriefRequest(); // CreateProductionDesignBriefRequest | 
     try {
-      CreateProductionDesignSpecResponse result = apiInstance.createProductionDesignBrief(cosmeticId);
+      CreateProductionDesignSpecResponse result = apiInstance.createProductionDesignBrief(cosmeticId, createProductionDesignBriefRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionDesignBrief");
@@ -285,6 +295,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String**|  |
+ **createProductionDesignBriefRequest** | **CreateProductionDesignBriefRequest**|  |
 
 ### Return type
 
@@ -296,7 +307,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -312,7 +323,7 @@ Name | Type | Description  | Notes
 
 <a name="createProductionDesignConsent"></a>
 # **createProductionDesignConsent**
-> CreateProductionDesignSpecResponse createProductionDesignConsent(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignConsent(cosmeticId, createProductionDesignConsentRequest).execute();
 
 Opt a design in or out of physical production.
 
@@ -337,8 +348,10 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String cosmeticId = "cosmeticId_example"; // String | 
+    CreateProductionDesignConsentRequest createProductionDesignConsentRequest = new CreateProductionDesignConsentRequest(); // CreateProductionDesignConsentRequest | 
     try {
-      CreateProductionDesignSpecResponse result = apiInstance.createProductionDesignConsent(cosmeticId);
+      CreateProductionDesignSpecResponse result = apiInstance.createProductionDesignConsent(cosmeticId, createProductionDesignConsentRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionDesignConsent");
@@ -356,6 +369,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String**|  |
+ **createProductionDesignConsentRequest** | **CreateProductionDesignConsentRequest**|  |
 
 ### Return type
 
@@ -367,7 +381,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -383,7 +397,7 @@ Name | Type | Description  | Notes
 
 <a name="createProductionDesignSpec"></a>
 # **createProductionDesignSpec**
-> CreateProductionDesignSpecResponse createProductionDesignSpec(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignSpec(cosmeticId, createProductionDesignSpecRequest).execute();
 
 Set a design&#39;s production spec (category, materials, complexity, packaging).
 
@@ -408,8 +422,10 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String cosmeticId = "cosmeticId_example"; // String | 
+    CreateProductionDesignSpecRequest createProductionDesignSpecRequest = new CreateProductionDesignSpecRequest(); // CreateProductionDesignSpecRequest | 
     try {
-      CreateProductionDesignSpecResponse result = apiInstance.createProductionDesignSpec(cosmeticId);
+      CreateProductionDesignSpecResponse result = apiInstance.createProductionDesignSpec(cosmeticId, createProductionDesignSpecRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionDesignSpec");
@@ -427,6 +443,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **String**|  |
+ **createProductionDesignSpecRequest** | **CreateProductionDesignSpecRequest**|  |
 
 ### Return type
 
@@ -438,7 +455,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -454,7 +471,7 @@ Name | Type | Description  | Notes
 
 <a name="createProductionEstimate"></a>
 # **createProductionEstimate**
-> CreateProductionEstimateResponse createProductionEstimate()
+> CreateProductionEstimateResponse createProductionEstimate(createProductionEstimateRequest).execute();
 
 Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
 
@@ -478,8 +495,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
+    CreateProductionEstimateRequest createProductionEstimateRequest = new CreateProductionEstimateRequest(); // CreateProductionEstimateRequest | 
     try {
-      CreateProductionEstimateResponse result = apiInstance.createProductionEstimate();
+      CreateProductionEstimateResponse result = apiInstance.createProductionEstimate(createProductionEstimateRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionEstimate");
@@ -493,7 +512,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductionEstimateRequest** | **CreateProductionEstimateRequest**|  |
 
 ### Return type
 
@@ -505,7 +527,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -521,7 +543,7 @@ This endpoint does not need any parameter.
 
 <a name="createProductionRunPurchase"></a>
 # **createProductionRunPurchase**
-> CreateProductionRunPurchaseResponse createProductionRunPurchase(id)
+> CreateProductionRunPurchaseResponse createProductionRunPurchase(id).createProductionRunPurchaseRequest(createProductionRunPurchaseRequest).execute();
 
 Buy a limited-edition unit of a physical run (holder pricing applies).
 
@@ -546,8 +568,11 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String id = "id_example"; // String | 
+    CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest = new CreateProductionRunPurchaseRequest(); // CreateProductionRunPurchaseRequest | 
     try {
-      CreateProductionRunPurchaseResponse result = apiInstance.createProductionRunPurchase(id);
+      CreateProductionRunPurchaseResponse result = apiInstance.createProductionRunPurchase(id)
+            .createProductionRunPurchaseRequest(createProductionRunPurchaseRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createProductionRunPurchase");
@@ -565,6 +590,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  |
+ **createProductionRunPurchaseRequest** | **CreateProductionRunPurchaseRequest**|  | [optional]
 
 ### Return type
 
@@ -576,7 +602,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -592,7 +618,7 @@ Name | Type | Description  | Notes
 
 <a name="createReceiptRelist"></a>
 # **createReceiptRelist**
-> CreateReceiptRelistResponse createReceiptRelist(id)
+> CreateReceiptRelistResponse createReceiptRelist(id).execute();
 
 Sell it again: a draft listing of something you bought on Crossly, carrying its purchase receipt so the next buyer inherits its provenance.
 
@@ -618,7 +644,8 @@ public class Example {
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateReceiptRelistResponse result = apiInstance.createReceiptRelist(id);
+      CreateReceiptRelistResponse result = apiInstance.createReceiptRelist(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#createReceiptRelist");
@@ -663,7 +690,7 @@ Name | Type | Description  | Notes
 
 <a name="getProductionBallot"></a>
 # **getProductionBallot**
-> GetProductionBallotResponse getProductionBallot()
+> GetProductionBallotResponse getProductionBallot().execute();
 
 The ballot: designs waiting for a physical run, most backed first, and whether you may vote.
 
@@ -688,7 +715,8 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     try {
-      GetProductionBallotResponse result = apiInstance.getProductionBallot();
+      GetProductionBallotResponse result = apiInstance.getProductionBallot()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionBallot");
@@ -730,7 +758,7 @@ This endpoint does not need any parameter.
 
 <a name="getProductionCandidate"></a>
 # **getProductionCandidate**
-> GetProductionCandidateResponse getProductionCandidate()
+> GetProductionCandidateResponse getProductionCandidate().execute();
 
 Your designs that have graduated toward a physical run.
 
@@ -755,7 +783,8 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     try {
-      GetProductionCandidateResponse result = apiInstance.getProductionCandidate();
+      GetProductionCandidateResponse result = apiInstance.getProductionCandidate()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionCandidate");
@@ -797,7 +826,7 @@ This endpoint does not need any parameter.
 
 <a name="getProductionDesignPref"></a>
 # **getProductionDesignPref**
-> GetProductionDesignPrefResponse getProductionDesignPref(cosmeticId)
+> GetProductionDesignPrefResponse getProductionDesignPref(cosmeticId).execute();
 
 Read a design&#39;s production preferences (spec, brief, opt-out).
 
@@ -823,7 +852,8 @@ public class Example {
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String cosmeticId = "cosmeticId_example"; // String | 
     try {
-      GetProductionDesignPrefResponse result = apiInstance.getProductionDesignPref(cosmeticId);
+      GetProductionDesignPrefResponse result = apiInstance.getProductionDesignPref(cosmeticId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionDesignPref");
@@ -868,7 +898,7 @@ Name | Type | Description  | Notes
 
 <a name="getProductionDrop"></a>
 # **getProductionDrop**
-> GetProductionDropResponse getProductionDrop()
+> GetProductionDropResponse getProductionDrop().execute();
 
 Limited-edition units you own, with fulfillment status.
 
@@ -893,7 +923,8 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     try {
-      GetProductionDropResponse result = apiInstance.getProductionDrop();
+      GetProductionDropResponse result = apiInstance.getProductionDrop()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionDrop");
@@ -935,7 +966,7 @@ This endpoint does not need any parameter.
 
 <a name="getProductionEarning"></a>
 # **getProductionEarning**
-> GetProductionEarningResponse getProductionEarning()
+> GetProductionEarningResponse getProductionEarning().execute();
 
 Your CBX earnings from physical production (royalties + balance + lines).
 
@@ -960,7 +991,8 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     try {
-      GetProductionEarningResponse result = apiInstance.getProductionEarning();
+      GetProductionEarningResponse result = apiInstance.getProductionEarning()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionEarning");
@@ -1002,7 +1034,7 @@ This endpoint does not need any parameter.
 
 <a name="getProductionLine"></a>
 # **getProductionLine**
-> GetProductionLineResponse getProductionLine()
+> GetProductionLineResponse getProductionLine().execute();
 
 Your production lines dashboard (candidate + run + inventory).
 
@@ -1027,7 +1059,8 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     try {
-      GetProductionLineResponse result = apiInstance.getProductionLine();
+      GetProductionLineResponse result = apiInstance.getProductionLine()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionLine");
@@ -1069,7 +1102,7 @@ This endpoint does not need any parameter.
 
 <a name="getProductionPo"></a>
 # **getProductionPo**
-> GetProductionPoResponse getProductionPo(candidateId)
+> GetProductionPoResponse getProductionPo().candidateId(candidateId).execute();
 
 Ops: list purchase orders (optionally for one candidate). Admin PAT only.
 
@@ -1095,7 +1128,9 @@ public class Example {
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String candidateId = "candidateId_example"; // String | 
     try {
-      GetProductionPoResponse result = apiInstance.getProductionPo(candidateId);
+      GetProductionPoResponse result = apiInstance.getProductionPo()
+            .candidateId(candidateId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionPo");
@@ -1140,7 +1175,7 @@ Name | Type | Description  | Notes
 
 <a name="getProductionPoReconcile"></a>
 # **getProductionPoReconcile**
-> GetProductionPoReconcileResponse getProductionPoReconcile(poId)
+> GetProductionPoReconcileResponse getProductionPoReconcile(poId).execute();
 
 Ops: reconcile a PO&#39;s actuals against the estimate. Admin PAT only.
 
@@ -1166,7 +1201,8 @@ public class Example {
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String poId = "poId_example"; // String | 
     try {
-      GetProductionPoReconcileResponse result = apiInstance.getProductionPoReconcile(poId);
+      GetProductionPoReconcileResponse result = apiInstance.getProductionPoReconcile(poId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionPoReconcile");
@@ -1211,7 +1247,7 @@ Name | Type | Description  | Notes
 
 <a name="getProductionRun"></a>
 # **getProductionRun**
-> GetProductionRunResponse getProductionRun()
+> GetProductionRunResponse getProductionRun().execute();
 
 Browse open limited-edition physical runs (graduated designs).
 
@@ -1236,7 +1272,8 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     try {
-      GetProductionRunResponse result = apiInstance.getProductionRun();
+      GetProductionRunResponse result = apiInstance.getProductionRun()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getProductionRun");
@@ -1278,7 +1315,7 @@ This endpoint does not need any parameter.
 
 <a name="getShopListingProvenance"></a>
 # **getShopListingProvenance**
-> GetShopListingProvenanceResponse getShopListingProvenance(slug)
+> GetShopListingProvenanceResponse getShopListingProvenance(slug).execute();
 
 Crossly provenance behind a shop listing: owners on Crossly and since when (never who or for how much). Null when not bought here.
 
@@ -1304,7 +1341,8 @@ public class Example {
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String slug = "slug_example"; // String | 
     try {
-      GetShopListingProvenanceResponse result = apiInstance.getShopListingProvenance(slug);
+      GetShopListingProvenanceResponse result = apiInstance.getShopListingProvenance(slug)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#getShopListingProvenance");
@@ -1349,7 +1387,7 @@ Name | Type | Description  | Notes
 
 <a name="updateProductionPo"></a>
 # **updateProductionPo**
-> UpdateProductionPoResponse updateProductionPo(poId)
+> UpdateProductionPoResponse updateProductionPo(poId, updateProductionPoRequest).execute();
 
 Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 
@@ -1374,8 +1412,10 @@ public class Example {
 
     ProductionApi apiInstance = new ProductionApi(defaultClient);
     String poId = "poId_example"; // String | 
+    UpdateProductionPoRequest updateProductionPoRequest = new UpdateProductionPoRequest(); // UpdateProductionPoRequest | 
     try {
-      UpdateProductionPoResponse result = apiInstance.updateProductionPo(poId);
+      UpdateProductionPoResponse result = apiInstance.updateProductionPo(poId, updateProductionPoRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ProductionApi#updateProductionPo");
@@ -1393,6 +1433,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **poId** | **String**|  |
+ **updateProductionPoRequest** | **UpdateProductionPoRequest**|  |
 
 ### Return type
 
@@ -1404,7 +1445,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

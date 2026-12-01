@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import java.math.BigDecimal;
 /**
  * CreateSourcingReceiptResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateSourcingReceiptResponse {
   public static final String SERIALIZED_NAME_OK = "ok";
   @SerializedName(SERIALIZED_NAME_OK)
@@ -37,6 +37,14 @@ public class CreateSourcingReceiptResponse {
   public static final String SERIALIZED_NAME_COUNT = "count";
   @SerializedName(SERIALIZED_NAME_COUNT)
   private BigDecimal count;
+
+  public static final String SERIALIZED_NAME_LOGGED_AT = "loggedAt";
+  @SerializedName(SERIALIZED_NAME_LOGGED_AT)
+  private String loggedAt;
+
+  public static final String SERIALIZED_NAME_SOURCING_LOG_REF = "sourcingLogRef";
+  @SerializedName(SERIALIZED_NAME_SOURCING_LOG_REF)
+  private String sourcingLogRef;
 
   public CreateSourcingReceiptResponse() { 
   }
@@ -87,6 +95,52 @@ public class CreateSourcingReceiptResponse {
   }
 
 
+  public CreateSourcingReceiptResponse loggedAt(String loggedAt) {
+    
+    this.loggedAt = loggedAt;
+    return this;
+  }
+
+   /**
+   * Get loggedAt
+   * @return loggedAt
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getLoggedAt() {
+    return loggedAt;
+  }
+
+
+  public void setLoggedAt(String loggedAt) {
+    this.loggedAt = loggedAt;
+  }
+
+
+  public CreateSourcingReceiptResponse sourcingLogRef(String sourcingLogRef) {
+    
+    this.sourcingLogRef = sourcingLogRef;
+    return this;
+  }
+
+   /**
+   * Get sourcingLogRef
+   * @return sourcingLogRef
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getSourcingLogRef() {
+    return sourcingLogRef;
+  }
+
+
+  public void setSourcingLogRef(String sourcingLogRef) {
+    this.sourcingLogRef = sourcingLogRef;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -97,12 +151,14 @@ public class CreateSourcingReceiptResponse {
     }
     CreateSourcingReceiptResponse createSourcingReceiptResponse = (CreateSourcingReceiptResponse) o;
     return Objects.equals(this.ok, createSourcingReceiptResponse.ok) &&
-        Objects.equals(this.count, createSourcingReceiptResponse.count);
+        Objects.equals(this.count, createSourcingReceiptResponse.count) &&
+        Objects.equals(this.loggedAt, createSourcingReceiptResponse.loggedAt) &&
+        Objects.equals(this.sourcingLogRef, createSourcingReceiptResponse.sourcingLogRef);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ok, count);
+    return Objects.hash(ok, count, loggedAt, sourcingLogRef);
   }
 
   @Override
@@ -111,6 +167,8 @@ public class CreateSourcingReceiptResponse {
     sb.append("class CreateSourcingReceiptResponse {\n");
     sb.append("    ok: ").append(toIndentedString(ok)).append("\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
+    sb.append("    loggedAt: ").append(toIndentedString(loggedAt)).append("\n");
+    sb.append("    sourcingLogRef: ").append(toIndentedString(sourcingLogRef)).append("\n");
     sb.append("}");
     return sb.toString();
   }

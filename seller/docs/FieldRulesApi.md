@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createFieldRule"></a>
 # **createFieldRule**
-> ListFieldRulesItem createFieldRule()
+> ListFieldRulesItem createFieldRule(createFieldRuleRequest).execute();
 
 Create a per-channel field rule.
 
@@ -39,8 +39,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     FieldRulesApi apiInstance = new FieldRulesApi(defaultClient);
+    CreateFieldRuleRequest createFieldRuleRequest = new CreateFieldRuleRequest(); // CreateFieldRuleRequest | 
     try {
-      ListFieldRulesItem result = apiInstance.createFieldRule();
+      ListFieldRulesItem result = apiInstance.createFieldRule(createFieldRuleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling FieldRulesApi#createFieldRule");
@@ -54,7 +56,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleRequest** | **CreateFieldRuleRequest**|  |
 
 ### Return type
 
@@ -66,7 +71,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -82,7 +87,7 @@ This endpoint does not need any parameter.
 
 <a name="createFieldRulePreview"></a>
 # **createFieldRulePreview**
-> CreateFieldRulePreviewResponse createFieldRulePreview()
+> CreateFieldRulePreviewResponse createFieldRulePreview(createFieldRulePreviewRequest).execute();
 
 Preview field-rule output for a listing on one channel.
 
@@ -106,8 +111,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     FieldRulesApi apiInstance = new FieldRulesApi(defaultClient);
+    CreateFieldRulePreviewRequest createFieldRulePreviewRequest = new CreateFieldRulePreviewRequest(); // CreateFieldRulePreviewRequest | 
     try {
-      CreateFieldRulePreviewResponse result = apiInstance.createFieldRulePreview();
+      CreateFieldRulePreviewResponse result = apiInstance.createFieldRulePreview(createFieldRulePreviewRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling FieldRulesApi#createFieldRulePreview");
@@ -121,7 +128,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRulePreviewRequest** | **CreateFieldRulePreviewRequest**|  |
 
 ### Return type
 
@@ -133,7 +143,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -149,7 +159,7 @@ This endpoint does not need any parameter.
 
 <a name="createFieldRuleReorder"></a>
 # **createFieldRuleReorder**
-> OkResponse createFieldRuleReorder()
+> OkResponse createFieldRuleReorder(createFieldRuleReorderRequest).execute();
 
 Set the run order of several field rules.
 
@@ -173,8 +183,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     FieldRulesApi apiInstance = new FieldRulesApi(defaultClient);
+    CreateFieldRuleReorderRequest createFieldRuleReorderRequest = new CreateFieldRuleReorderRequest(); // CreateFieldRuleReorderRequest | 
     try {
-      OkResponse result = apiInstance.createFieldRuleReorder();
+      OkResponse result = apiInstance.createFieldRuleReorder(createFieldRuleReorderRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling FieldRulesApi#createFieldRuleReorder");
@@ -188,7 +200,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleReorderRequest** | **CreateFieldRuleReorderRequest**|  |
 
 ### Return type
 
@@ -200,7 +215,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -216,7 +231,7 @@ This endpoint does not need any parameter.
 
 <a name="deleteFieldRule"></a>
 # **deleteFieldRule**
-> OkResponse deleteFieldRule(id)
+> OkResponse deleteFieldRule(id).execute();
 
 Delete a field rule.
 
@@ -242,7 +257,8 @@ public class Example {
     FieldRulesApi apiInstance = new FieldRulesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deleteFieldRule(id);
+      OkResponse result = apiInstance.deleteFieldRule(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling FieldRulesApi#deleteFieldRule");
@@ -287,7 +303,7 @@ Name | Type | Description  | Notes
 
 <a name="getFieldRule"></a>
 # **getFieldRule**
-> ListFieldRulesItem getFieldRule(id)
+> ListFieldRulesItem getFieldRule(id).execute();
 
 Get one field rule.
 
@@ -313,7 +329,8 @@ public class Example {
     FieldRulesApi apiInstance = new FieldRulesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      ListFieldRulesItem result = apiInstance.getFieldRule(id);
+      ListFieldRulesItem result = apiInstance.getFieldRule(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling FieldRulesApi#getFieldRule");
@@ -358,7 +375,7 @@ Name | Type | Description  | Notes
 
 <a name="listFieldRules"></a>
 # **listFieldRules**
-> ListFieldRulesResponse listFieldRules(platform)
+> ListFieldRulesResponse listFieldRules().platform(platform).execute();
 
 List the seller&#39;s per-channel field rules.
 
@@ -384,7 +401,9 @@ public class Example {
     FieldRulesApi apiInstance = new FieldRulesApi(defaultClient);
     String platform = "platform_example"; // String | 
     try {
-      ListFieldRulesResponse result = apiInstance.listFieldRules(platform);
+      ListFieldRulesResponse result = apiInstance.listFieldRules()
+            .platform(platform)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling FieldRulesApi#listFieldRules");
@@ -429,7 +448,7 @@ Name | Type | Description  | Notes
 
 <a name="updateFieldRule"></a>
 # **updateFieldRule**
-> ListFieldRulesItem updateFieldRule(id)
+> ListFieldRulesItem updateFieldRule(id, updateFieldRuleRequest).execute();
 
 Update a field rule.
 
@@ -454,8 +473,10 @@ public class Example {
 
     FieldRulesApi apiInstance = new FieldRulesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdateFieldRuleRequest updateFieldRuleRequest = new UpdateFieldRuleRequest(); // UpdateFieldRuleRequest | 
     try {
-      ListFieldRulesItem result = apiInstance.updateFieldRule(id);
+      ListFieldRulesItem result = apiInstance.updateFieldRule(id, updateFieldRuleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling FieldRulesApi#updateFieldRule");
@@ -473,6 +494,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updateFieldRuleRequest** | **UpdateFieldRuleRequest**|  |
 
 ### Return type
 
@@ -484,7 +506,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -40,7 +40,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListWorldJobBoardItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class ListWorldJobBoardItem {
   public static final String SERIALIZED_NAME_EMPLOYER = "employer";
   @SerializedName(SERIALIZED_NAME_EMPLOYER)
@@ -123,42 +123,30 @@ public class ListWorldJobBoardItem {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private StatusEnum status;
 
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  private String title;
-
   public static final String SERIALIZED_NAME_STOREFRONT_ID = "storefrontId";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_ID)
   private String storefrontId;
-
-  public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
-  @SerializedName(SERIALIZED_NAME_ENDS_AT)
-  private String endsAt;
 
   public static final String SERIALIZED_NAME_ROLE = "role";
   @SerializedName(SERIALIZED_NAME_ROLE)
   private String role;
 
-  public static final String SERIALIZED_NAME_TARGET = "target";
-  @SerializedName(SERIALIZED_NAME_TARGET)
-  private WorldStaffPostingResponseDataTarget target;
+  public static final String SERIALIZED_NAME_TITLE = "title";
+  @SerializedName(SERIALIZED_NAME_TITLE)
+  private String title;
 
-  public static final String SERIALIZED_NAME_STARTS_AT = "startsAt";
-  @SerializedName(SERIALIZED_NAME_STARTS_AT)
-  private String startsAt;
-
-  public static final String SERIALIZED_NAME_TIMEZONE = "timezone";
-  @SerializedName(SERIALIZED_NAME_TIMEZONE)
-  private String timezone;
+  public static final String SERIALIZED_NAME_ENDS_AT = "endsAt";
+  @SerializedName(SERIALIZED_NAME_ENDS_AT)
+  private String endsAt;
 
   /**
    * Gets or Sets visibility
    */
   @JsonAdapter(VisibilityEnum.Adapter.class)
   public enum VisibilityEnum {
-    PUBLIC("public"),
+    PRIVATE("private"),
     
-    PRIVATE("private");
+    PUBLIC("public");
 
     private String value;
 
@@ -202,9 +190,25 @@ public class ListWorldJobBoardItem {
   @SerializedName(SERIALIZED_NAME_VISIBILITY)
   private VisibilityEnum visibility;
 
+  public static final String SERIALIZED_NAME_TARGET = "target";
+  @SerializedName(SERIALIZED_NAME_TARGET)
+  private WorldStaffPostingResponseDataTarget target;
+
+  public static final String SERIALIZED_NAME_STARTS_AT = "startsAt";
+  @SerializedName(SERIALIZED_NAME_STARTS_AT)
+  private String startsAt;
+
+  public static final String SERIALIZED_NAME_TIMEZONE = "timezone";
+  @SerializedName(SERIALIZED_NAME_TIMEZONE)
+  private String timezone;
+
   public static final String SERIALIZED_NAME_RECURRENCE = "recurrence";
   @SerializedName(SERIALIZED_NAME_RECURRENCE)
   private WorldStaffPostingResponseDataRecurrence recurrence;
+
+  public static final String SERIALIZED_NAME_CHECK_IN = "checkIn";
+  @SerializedName(SERIALIZED_NAME_CHECK_IN)
+  private WorldStaffPostingResponseDataCheckIn checkIn;
 
   public static final String SERIALIZED_NAME_BREAKS = "breaks";
   @SerializedName(SERIALIZED_NAME_BREAKS)
@@ -213,10 +217,6 @@ public class ListWorldJobBoardItem {
   public static final String SERIALIZED_NAME_PAY = "pay";
   @SerializedName(SERIALIZED_NAME_PAY)
   private WorldStaffPostingResponseDataPay pay;
-
-  public static final String SERIALIZED_NAME_CHECK_IN = "checkIn";
-  @SerializedName(SERIALIZED_NAME_CHECK_IN)
-  private WorldStaffPostingResponseDataCheckIn checkIn;
 
   public static final String SERIALIZED_NAME_NO_SHOW = "noShow";
   @SerializedName(SERIALIZED_NAME_NO_SHOW)
@@ -421,29 +421,6 @@ public class ListWorldJobBoardItem {
   }
 
 
-  public ListWorldJobBoardItem title(String title) {
-    
-    this.title = title;
-    return this;
-  }
-
-   /**
-   * Get title
-   * @return title
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getTitle() {
-    return title;
-  }
-
-
-  public void setTitle(String title) {
-    this.title = title;
-  }
-
-
   public ListWorldJobBoardItem storefrontId(String storefrontId) {
     
     this.storefrontId = storefrontId;
@@ -464,6 +441,52 @@ public class ListWorldJobBoardItem {
 
   public void setStorefrontId(String storefrontId) {
     this.storefrontId = storefrontId;
+  }
+
+
+  public ListWorldJobBoardItem role(String role) {
+    
+    this.role = role;
+    return this;
+  }
+
+   /**
+   * Get role
+   * @return role
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getRole() {
+    return role;
+  }
+
+
+  public void setRole(String role) {
+    this.role = role;
+  }
+
+
+  public ListWorldJobBoardItem title(String title) {
+    
+    this.title = title;
+    return this;
+  }
+
+   /**
+   * Get title
+   * @return title
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getTitle() {
+    return title;
+  }
+
+
+  public void setTitle(String title) {
+    this.title = title;
   }
 
 
@@ -490,26 +513,26 @@ public class ListWorldJobBoardItem {
   }
 
 
-  public ListWorldJobBoardItem role(String role) {
+  public ListWorldJobBoardItem visibility(VisibilityEnum visibility) {
     
-    this.role = role;
+    this.visibility = visibility;
     return this;
   }
 
    /**
-   * Get role
-   * @return role
+   * Get visibility
+   * @return visibility
   **/
   @javax.annotation.Nonnull
   @ApiModelProperty(required = true, value = "")
 
-  public String getRole() {
-    return role;
+  public VisibilityEnum getVisibility() {
+    return visibility;
   }
 
 
-  public void setRole(String role) {
-    this.role = role;
+  public void setVisibility(VisibilityEnum visibility) {
+    this.visibility = visibility;
   }
 
 
@@ -582,29 +605,6 @@ public class ListWorldJobBoardItem {
   }
 
 
-  public ListWorldJobBoardItem visibility(VisibilityEnum visibility) {
-    
-    this.visibility = visibility;
-    return this;
-  }
-
-   /**
-   * Get visibility
-   * @return visibility
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public VisibilityEnum getVisibility() {
-    return visibility;
-  }
-
-
-  public void setVisibility(VisibilityEnum visibility) {
-    this.visibility = visibility;
-  }
-
-
   public ListWorldJobBoardItem recurrence(WorldStaffPostingResponseDataRecurrence recurrence) {
     
     this.recurrence = recurrence;
@@ -625,6 +625,29 @@ public class ListWorldJobBoardItem {
 
   public void setRecurrence(WorldStaffPostingResponseDataRecurrence recurrence) {
     this.recurrence = recurrence;
+  }
+
+
+  public ListWorldJobBoardItem checkIn(WorldStaffPostingResponseDataCheckIn checkIn) {
+    
+    this.checkIn = checkIn;
+    return this;
+  }
+
+   /**
+   * Get checkIn
+   * @return checkIn
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public WorldStaffPostingResponseDataCheckIn getCheckIn() {
+    return checkIn;
+  }
+
+
+  public void setCheckIn(WorldStaffPostingResponseDataCheckIn checkIn) {
+    this.checkIn = checkIn;
   }
 
 
@@ -671,29 +694,6 @@ public class ListWorldJobBoardItem {
 
   public void setPay(WorldStaffPostingResponseDataPay pay) {
     this.pay = pay;
-  }
-
-
-  public ListWorldJobBoardItem checkIn(WorldStaffPostingResponseDataCheckIn checkIn) {
-    
-    this.checkIn = checkIn;
-    return this;
-  }
-
-   /**
-   * Get checkIn
-   * @return checkIn
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public WorldStaffPostingResponseDataCheckIn getCheckIn() {
-    return checkIn;
-  }
-
-
-  public void setCheckIn(WorldStaffPostingResponseDataCheckIn checkIn) {
-    this.checkIn = checkIn;
   }
 
 
@@ -811,18 +811,18 @@ public class ListWorldJobBoardItem {
         Objects.equals(this.createdAt, listWorldJobBoardItem.createdAt) &&
         Objects.equals(this.description, listWorldJobBoardItem.description) &&
         Objects.equals(this.status, listWorldJobBoardItem.status) &&
-        Objects.equals(this.title, listWorldJobBoardItem.title) &&
         Objects.equals(this.storefrontId, listWorldJobBoardItem.storefrontId) &&
-        Objects.equals(this.endsAt, listWorldJobBoardItem.endsAt) &&
         Objects.equals(this.role, listWorldJobBoardItem.role) &&
+        Objects.equals(this.title, listWorldJobBoardItem.title) &&
+        Objects.equals(this.endsAt, listWorldJobBoardItem.endsAt) &&
+        Objects.equals(this.visibility, listWorldJobBoardItem.visibility) &&
         Objects.equals(this.target, listWorldJobBoardItem.target) &&
         Objects.equals(this.startsAt, listWorldJobBoardItem.startsAt) &&
         Objects.equals(this.timezone, listWorldJobBoardItem.timezone) &&
-        Objects.equals(this.visibility, listWorldJobBoardItem.visibility) &&
         Objects.equals(this.recurrence, listWorldJobBoardItem.recurrence) &&
+        Objects.equals(this.checkIn, listWorldJobBoardItem.checkIn) &&
         Objects.equals(this.breaks, listWorldJobBoardItem.breaks) &&
         Objects.equals(this.pay, listWorldJobBoardItem.pay) &&
-        Objects.equals(this.checkIn, listWorldJobBoardItem.checkIn) &&
         Objects.equals(this.noShow, listWorldJobBoardItem.noShow) &&
         Objects.equals(this.minWorkerRep, listWorldJobBoardItem.minWorkerRep) &&
         Objects.equals(this.requiredBadges, listWorldJobBoardItem.requiredBadges) &&
@@ -835,7 +835,7 @@ public class ListWorldJobBoardItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(employer, nextShift, openSeats, myApplication, id, createdAt, description, status, title, storefrontId, endsAt, role, target, startsAt, timezone, visibility, recurrence, breaks, pay, checkIn, noShow, minWorkerRep, requiredBadges, maxStaff);
+    return Objects.hash(employer, nextShift, openSeats, myApplication, id, createdAt, description, status, storefrontId, role, title, endsAt, visibility, target, startsAt, timezone, recurrence, checkIn, breaks, pay, noShow, minWorkerRep, requiredBadges, maxStaff);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -857,18 +857,18 @@ public class ListWorldJobBoardItem {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    storefrontId: ").append(toIndentedString(storefrontId)).append("\n");
-    sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
     sb.append("    role: ").append(toIndentedString(role)).append("\n");
+    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    endsAt: ").append(toIndentedString(endsAt)).append("\n");
+    sb.append("    visibility: ").append(toIndentedString(visibility)).append("\n");
     sb.append("    target: ").append(toIndentedString(target)).append("\n");
     sb.append("    startsAt: ").append(toIndentedString(startsAt)).append("\n");
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
-    sb.append("    visibility: ").append(toIndentedString(visibility)).append("\n");
     sb.append("    recurrence: ").append(toIndentedString(recurrence)).append("\n");
+    sb.append("    checkIn: ").append(toIndentedString(checkIn)).append("\n");
     sb.append("    breaks: ").append(toIndentedString(breaks)).append("\n");
     sb.append("    pay: ").append(toIndentedString(pay)).append("\n");
-    sb.append("    checkIn: ").append(toIndentedString(checkIn)).append("\n");
     sb.append("    noShow: ").append(toIndentedString(noShow)).append("\n");
     sb.append("    minWorkerRep: ").append(toIndentedString(minWorkerRep)).append("\n");
     sb.append("    requiredBadges: ").append(toIndentedString(requiredBadges)).append("\n");

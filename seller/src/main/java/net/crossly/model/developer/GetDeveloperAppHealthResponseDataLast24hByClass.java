@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import java.math.BigDecimal;
 /**
  * GetDeveloperAppHealthResponseDataLast24hByClass
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetDeveloperAppHealthResponseDataLast24hByClass {
   public static final String SERIALIZED_NAME_2XX = "2xx";
   @SerializedName(SERIALIZED_NAME_2XX)
@@ -38,13 +38,13 @@ public class GetDeveloperAppHealthResponseDataLast24hByClass {
   @SerializedName(SERIALIZED_NAME_3XX)
   private BigDecimal _3xx;
 
-  public static final String SERIALIZED_NAME_4XX = "4xx";
-  @SerializedName(SERIALIZED_NAME_4XX)
-  private BigDecimal _4xx;
-
   public static final String SERIALIZED_NAME_5XX = "5xx";
   @SerializedName(SERIALIZED_NAME_5XX)
   private BigDecimal _5xx;
+
+  public static final String SERIALIZED_NAME_4XX = "4xx";
+  @SerializedName(SERIALIZED_NAME_4XX)
+  private BigDecimal _4xx;
 
   public GetDeveloperAppHealthResponseDataLast24hByClass() { 
   }
@@ -95,29 +95,6 @@ public class GetDeveloperAppHealthResponseDataLast24hByClass {
   }
 
 
-  public GetDeveloperAppHealthResponseDataLast24hByClass _4xx(BigDecimal _4xx) {
-    
-    this._4xx = _4xx;
-    return this;
-  }
-
-   /**
-   * Get _4xx
-   * @return _4xx
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public BigDecimal get4xx() {
-    return _4xx;
-  }
-
-
-  public void set4xx(BigDecimal _4xx) {
-    this._4xx = _4xx;
-  }
-
-
   public GetDeveloperAppHealthResponseDataLast24hByClass _5xx(BigDecimal _5xx) {
     
     this._5xx = _5xx;
@@ -141,6 +118,29 @@ public class GetDeveloperAppHealthResponseDataLast24hByClass {
   }
 
 
+  public GetDeveloperAppHealthResponseDataLast24hByClass _4xx(BigDecimal _4xx) {
+    
+    this._4xx = _4xx;
+    return this;
+  }
+
+   /**
+   * Get _4xx
+   * @return _4xx
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal get4xx() {
+    return _4xx;
+  }
+
+
+  public void set4xx(BigDecimal _4xx) {
+    this._4xx = _4xx;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -152,13 +152,13 @@ public class GetDeveloperAppHealthResponseDataLast24hByClass {
     GetDeveloperAppHealthResponseDataLast24hByClass getDeveloperAppHealthResponseDataLast24hByClass = (GetDeveloperAppHealthResponseDataLast24hByClass) o;
     return Objects.equals(this._2xx, getDeveloperAppHealthResponseDataLast24hByClass._2xx) &&
         Objects.equals(this._3xx, getDeveloperAppHealthResponseDataLast24hByClass._3xx) &&
-        Objects.equals(this._4xx, getDeveloperAppHealthResponseDataLast24hByClass._4xx) &&
-        Objects.equals(this._5xx, getDeveloperAppHealthResponseDataLast24hByClass._5xx);
+        Objects.equals(this._5xx, getDeveloperAppHealthResponseDataLast24hByClass._5xx) &&
+        Objects.equals(this._4xx, getDeveloperAppHealthResponseDataLast24hByClass._4xx);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(_2xx, _3xx, _4xx, _5xx);
+    return Objects.hash(_2xx, _3xx, _5xx, _4xx);
   }
 
   @Override
@@ -167,8 +167,8 @@ public class GetDeveloperAppHealthResponseDataLast24hByClass {
     sb.append("class GetDeveloperAppHealthResponseDataLast24hByClass {\n");
     sb.append("    _2xx: ").append(toIndentedString(_2xx)).append("\n");
     sb.append("    _3xx: ").append(toIndentedString(_3xx)).append("\n");
-    sb.append("    _4xx: ").append(toIndentedString(_4xx)).append("\n");
     sb.append("    _5xx: ").append(toIndentedString(_5xx)).append("\n");
+    sb.append("    _4xx: ").append(toIndentedString(_4xx)).append("\n");
     sb.append("}");
     return sb.toString();
   }

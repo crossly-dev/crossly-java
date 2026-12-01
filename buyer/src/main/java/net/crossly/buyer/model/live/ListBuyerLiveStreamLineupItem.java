@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * ListBuyerLiveStreamLineupItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class ListBuyerLiveStreamLineupItem {
   public static final String SERIALIZED_NAME_PLATFORM_LISTING_ID = "platformListingId";
   @SerializedName(SERIALIZED_NAME_PLATFORM_LISTING_ID)
@@ -62,6 +62,10 @@ public class ListBuyerLiveStreamLineupItem {
   public static final String SERIALIZED_NAME_PINNED = "pinned";
   @SerializedName(SERIALIZED_NAME_PINNED)
   private Boolean pinned;
+
+  public static final String SERIALIZED_NAME_FROM_VAULT = "fromVault";
+  @SerializedName(SERIALIZED_NAME_FROM_VAULT)
+  private Boolean fromVault;
 
   public ListBuyerLiveStreamLineupItem() { 
   }
@@ -250,6 +254,29 @@ public class ListBuyerLiveStreamLineupItem {
   }
 
 
+  public ListBuyerLiveStreamLineupItem fromVault(Boolean fromVault) {
+    
+    this.fromVault = fromVault;
+    return this;
+  }
+
+   /**
+   * Get fromVault
+   * @return fromVault
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public Boolean getFromVault() {
+    return fromVault;
+  }
+
+
+  public void setFromVault(Boolean fromVault) {
+    this.fromVault = fromVault;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -266,7 +293,8 @@ public class ListBuyerLiveStreamLineupItem {
         Objects.equals(this.priceCents, listBuyerLiveStreamLineupItem.priceCents) &&
         Objects.equals(this.imageUrl, listBuyerLiveStreamLineupItem.imageUrl) &&
         Objects.equals(this.available, listBuyerLiveStreamLineupItem.available) &&
-        Objects.equals(this.pinned, listBuyerLiveStreamLineupItem.pinned);
+        Objects.equals(this.pinned, listBuyerLiveStreamLineupItem.pinned) &&
+        Objects.equals(this.fromVault, listBuyerLiveStreamLineupItem.fromVault);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -275,7 +303,7 @@ public class ListBuyerLiveStreamLineupItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(platformListingId, position, slug, title, priceCents, imageUrl, available, pinned);
+    return Objects.hash(platformListingId, position, slug, title, priceCents, imageUrl, available, pinned, fromVault);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -297,6 +325,7 @@ public class ListBuyerLiveStreamLineupItem {
     sb.append("    imageUrl: ").append(toIndentedString(imageUrl)).append("\n");
     sb.append("    available: ").append(toIndentedString(available)).append("\n");
     sb.append("    pinned: ").append(toIndentedString(pinned)).append("\n");
+    sb.append("    fromVault: ").append(toIndentedString(fromVault)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
 /**
  * GetProductionCandidateResponseCandidates
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetProductionCandidateResponseCandidates {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -54,6 +54,14 @@ public class GetProductionCandidateResponseCandidates {
   @SerializedName(SERIALIZED_NAME_RETAIL_PRICE_CENTS)
   private BigDecimal retailPriceCents;
 
+  public static final String SERIALIZED_NAME_MERCHANT_ID = "merchantId";
+  @SerializedName(SERIALIZED_NAME_MERCHANT_ID)
+  private String merchantId;
+
+  public static final String SERIALIZED_NAME_UNIT_COST_CENTS = "unitCostCents";
+  @SerializedName(SERIALIZED_NAME_UNIT_COST_CENTS)
+  private BigDecimal unitCostCents;
+
   public static final String SERIALIZED_NAME_ACCEPTED_AT = "acceptedAt";
   @SerializedName(SERIALIZED_NAME_ACCEPTED_AT)
   private OffsetDateTime acceptedAt;
@@ -70,10 +78,6 @@ public class GetProductionCandidateResponseCandidates {
   @SerializedName(SERIALIZED_NAME_COSMETIC_ID)
   private String cosmeticId;
 
-  public static final String SERIALIZED_NAME_MERCHANT_ID = "merchantId";
-  @SerializedName(SERIALIZED_NAME_MERCHANT_ID)
-  private String merchantId;
-
   public static final String SERIALIZED_NAME_CREATOR_SUBJECT_ID = "creatorSubjectId";
   @SerializedName(SERIALIZED_NAME_CREATOR_SUBJECT_ID)
   private String creatorSubjectId;
@@ -81,10 +85,6 @@ public class GetProductionCandidateResponseCandidates {
   public static final String SERIALIZED_NAME_EDITION_SIZE = "editionSize";
   @SerializedName(SERIALIZED_NAME_EDITION_SIZE)
   private BigDecimal editionSize;
-
-  public static final String SERIALIZED_NAME_UNIT_COST_CENTS = "unitCostCents";
-  @SerializedName(SERIALIZED_NAME_UNIT_COST_CENTS)
-  private BigDecimal unitCostCents;
 
   public static final String SERIALIZED_NAME_RUN_COST_CENTS = "runCostCents";
   @SerializedName(SERIALIZED_NAME_RUN_COST_CENTS)
@@ -248,6 +248,52 @@ public class GetProductionCandidateResponseCandidates {
   }
 
 
+  public GetProductionCandidateResponseCandidates merchantId(String merchantId) {
+    
+    this.merchantId = merchantId;
+    return this;
+  }
+
+   /**
+   * Get merchantId
+   * @return merchantId
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public String getMerchantId() {
+    return merchantId;
+  }
+
+
+  public void setMerchantId(String merchantId) {
+    this.merchantId = merchantId;
+  }
+
+
+  public GetProductionCandidateResponseCandidates unitCostCents(BigDecimal unitCostCents) {
+    
+    this.unitCostCents = unitCostCents;
+    return this;
+  }
+
+   /**
+   * Get unitCostCents
+   * @return unitCostCents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public BigDecimal getUnitCostCents() {
+    return unitCostCents;
+  }
+
+
+  public void setUnitCostCents(BigDecimal unitCostCents) {
+    this.unitCostCents = unitCostCents;
+  }
+
+
   public GetProductionCandidateResponseCandidates acceptedAt(OffsetDateTime acceptedAt) {
     
     this.acceptedAt = acceptedAt;
@@ -340,29 +386,6 @@ public class GetProductionCandidateResponseCandidates {
   }
 
 
-  public GetProductionCandidateResponseCandidates merchantId(String merchantId) {
-    
-    this.merchantId = merchantId;
-    return this;
-  }
-
-   /**
-   * Get merchantId
-   * @return merchantId
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public String getMerchantId() {
-    return merchantId;
-  }
-
-
-  public void setMerchantId(String merchantId) {
-    this.merchantId = merchantId;
-  }
-
-
   public GetProductionCandidateResponseCandidates creatorSubjectId(String creatorSubjectId) {
     
     this.creatorSubjectId = creatorSubjectId;
@@ -406,29 +429,6 @@ public class GetProductionCandidateResponseCandidates {
 
   public void setEditionSize(BigDecimal editionSize) {
     this.editionSize = editionSize;
-  }
-
-
-  public GetProductionCandidateResponseCandidates unitCostCents(BigDecimal unitCostCents) {
-    
-    this.unitCostCents = unitCostCents;
-    return this;
-  }
-
-   /**
-   * Get unitCostCents
-   * @return unitCostCents
-  **/
-  @javax.annotation.Nullable
-  @ApiModelProperty(value = "")
-
-  public BigDecimal getUnitCostCents() {
-    return unitCostCents;
-  }
-
-
-  public void setUnitCostCents(BigDecimal unitCostCents) {
-    this.unitCostCents = unitCostCents;
   }
 
 
@@ -699,14 +699,14 @@ public class GetProductionCandidateResponseCandidates {
         Objects.equals(this.updatedAt, getProductionCandidateResponseCandidates.updatedAt) &&
         Objects.equals(this.status, getProductionCandidateResponseCandidates.status) &&
         Objects.equals(this.retailPriceCents, getProductionCandidateResponseCandidates.retailPriceCents) &&
+        Objects.equals(this.merchantId, getProductionCandidateResponseCandidates.merchantId) &&
+        Objects.equals(this.unitCostCents, getProductionCandidateResponseCandidates.unitCostCents) &&
         Objects.equals(this.acceptedAt, getProductionCandidateResponseCandidates.acceptedAt) &&
         Objects.equals(this.completedAt, getProductionCandidateResponseCandidates.completedAt) &&
         Objects.equals(this.creatorUserId, getProductionCandidateResponseCandidates.creatorUserId) &&
         Objects.equals(this.cosmeticId, getProductionCandidateResponseCandidates.cosmeticId) &&
-        Objects.equals(this.merchantId, getProductionCandidateResponseCandidates.merchantId) &&
         Objects.equals(this.creatorSubjectId, getProductionCandidateResponseCandidates.creatorSubjectId) &&
         Objects.equals(this.editionSize, getProductionCandidateResponseCandidates.editionSize) &&
-        Objects.equals(this.unitCostCents, getProductionCandidateResponseCandidates.unitCostCents) &&
         Objects.equals(this.runCostCents, getProductionCandidateResponseCandidates.runCostCents) &&
         Objects.equals(this.designerRoyaltyBps, getProductionCandidateResponseCandidates.designerRoyaltyBps) &&
         Objects.equals(this.fundingAtEligibleCents, getProductionCandidateResponseCandidates.fundingAtEligibleCents) &&
@@ -726,7 +726,7 @@ public class GetProductionCandidateResponseCandidates {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, updatedAt, status, retailPriceCents, acceptedAt, completedAt, creatorUserId, cosmeticId, merchantId, creatorSubjectId, editionSize, unitCostCents, runCostCents, designerRoyaltyBps, fundingAtEligibleCents, distinctHoldersAtEligible, holderPriority, holderPriceCents, designBrief, spec, ipClearedAt, greenlitAt, declineReason);
+    return Objects.hash(id, createdAt, updatedAt, status, retailPriceCents, merchantId, unitCostCents, acceptedAt, completedAt, creatorUserId, cosmeticId, creatorSubjectId, editionSize, runCostCents, designerRoyaltyBps, fundingAtEligibleCents, distinctHoldersAtEligible, holderPriority, holderPriceCents, designBrief, spec, ipClearedAt, greenlitAt, declineReason);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -745,14 +745,14 @@ public class GetProductionCandidateResponseCandidates {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    retailPriceCents: ").append(toIndentedString(retailPriceCents)).append("\n");
+    sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
+    sb.append("    unitCostCents: ").append(toIndentedString(unitCostCents)).append("\n");
     sb.append("    acceptedAt: ").append(toIndentedString(acceptedAt)).append("\n");
     sb.append("    completedAt: ").append(toIndentedString(completedAt)).append("\n");
     sb.append("    creatorUserId: ").append(toIndentedString(creatorUserId)).append("\n");
     sb.append("    cosmeticId: ").append(toIndentedString(cosmeticId)).append("\n");
-    sb.append("    merchantId: ").append(toIndentedString(merchantId)).append("\n");
     sb.append("    creatorSubjectId: ").append(toIndentedString(creatorSubjectId)).append("\n");
     sb.append("    editionSize: ").append(toIndentedString(editionSize)).append("\n");
-    sb.append("    unitCostCents: ").append(toIndentedString(unitCostCents)).append("\n");
     sb.append("    runCostCents: ").append(toIndentedString(runCostCents)).append("\n");
     sb.append("    designerRoyaltyBps: ").append(toIndentedString(designerRoyaltyBps)).append("\n");
     sb.append("    fundingAtEligibleCents: ").append(toIndentedString(fundingAtEligibleCents)).append("\n");

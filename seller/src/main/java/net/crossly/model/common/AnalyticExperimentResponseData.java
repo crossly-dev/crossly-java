@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,7 +35,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * AnalyticExperimentResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class AnalyticExperimentResponseData {
   public static final String SERIALIZED_NAME_HYPOTHESIS = "hypothesis";
   @SerializedName(SERIALIZED_NAME_HYPOTHESIS)
@@ -196,6 +196,57 @@ public class AnalyticExperimentResponseData {
   private StatusEnum status;
 
   /**
+   * Gets or Sets kind
+   */
+  @JsonAdapter(KindEnum.Adapter.class)
+  public enum KindEnum {
+    SPLIT("split"),
+    
+    SEQUENTIAL("sequential");
+
+    private String value;
+
+    KindEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static KindEnum fromValue(String value) {
+      for (KindEnum b : KindEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<KindEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final KindEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public KindEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return KindEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  private KindEnum kind;
+
+  /**
    * Gets or Sets field
    */
   @JsonAdapter(FieldEnum.Adapter.class)
@@ -261,57 +312,6 @@ public class AnalyticExperimentResponseData {
   public static final String SERIALIZED_NAME_STARTED_AT = "startedAt";
   @SerializedName(SERIALIZED_NAME_STARTED_AT)
   private String startedAt;
-
-  /**
-   * Gets or Sets kind
-   */
-  @JsonAdapter(KindEnum.Adapter.class)
-  public enum KindEnum {
-    SPLIT("split"),
-    
-    SEQUENTIAL("sequential");
-
-    private String value;
-
-    KindEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static KindEnum fromValue(String value) {
-      for (KindEnum b : KindEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<KindEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final KindEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public KindEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return KindEnum.fromValue(value);
-      }
-    }
-  }
-
-  public static final String SERIALIZED_NAME_KIND = "kind";
-  @SerializedName(SERIALIZED_NAME_KIND)
-  private KindEnum kind;
 
   /**
    * Gets or Sets verdict
@@ -807,6 +807,29 @@ public class AnalyticExperimentResponseData {
   }
 
 
+  public AnalyticExperimentResponseData kind(KindEnum kind) {
+    
+    this.kind = kind;
+    return this;
+  }
+
+   /**
+   * Get kind
+   * @return kind
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public KindEnum getKind() {
+    return kind;
+  }
+
+
+  public void setKind(KindEnum kind) {
+    this.kind = kind;
+  }
+
+
   public AnalyticExperimentResponseData field(FieldEnum field) {
     
     this.field = field;
@@ -850,29 +873,6 @@ public class AnalyticExperimentResponseData {
 
   public void setStartedAt(String startedAt) {
     this.startedAt = startedAt;
-  }
-
-
-  public AnalyticExperimentResponseData kind(KindEnum kind) {
-    
-    this.kind = kind;
-    return this;
-  }
-
-   /**
-   * Get kind
-   * @return kind
-  **/
-  @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
-
-  public KindEnum getKind() {
-    return kind;
-  }
-
-
-  public void setKind(KindEnum kind) {
-    this.kind = kind;
   }
 
 
@@ -992,9 +992,9 @@ public class AnalyticExperimentResponseData {
         Objects.equals(this.id, analyticExperimentResponseData.id) &&
         Objects.equals(this.name, analyticExperimentResponseData.name) &&
         Objects.equals(this.status, analyticExperimentResponseData.status) &&
+        Objects.equals(this.kind, analyticExperimentResponseData.kind) &&
         Objects.equals(this.field, analyticExperimentResponseData.field) &&
         Objects.equals(this.startedAt, analyticExperimentResponseData.startedAt) &&
-        Objects.equals(this.kind, analyticExperimentResponseData.kind) &&
         Objects.equals(this.verdict, analyticExperimentResponseData.verdict) &&
         Objects.equals(this.primaryMetric, analyticExperimentResponseData.primaryMetric) &&
         Objects.equals(this.daysRunning, analyticExperimentResponseData.daysRunning) &&
@@ -1007,7 +1007,7 @@ public class AnalyticExperimentResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hypothesis, notes, plannedEndAt, stoppedAt, conclusion, winnerArmId, caveat, arms, primary, guardrails, daily, recommendation, id, name, status, field, startedAt, kind, verdict, primaryMetric, daysRunning, winnerLabel);
+    return Objects.hash(hypothesis, notes, plannedEndAt, stoppedAt, conclusion, winnerArmId, caveat, arms, primary, guardrails, daily, recommendation, id, name, status, kind, field, startedAt, verdict, primaryMetric, daysRunning, winnerLabel);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1036,9 +1036,9 @@ public class AnalyticExperimentResponseData {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    field: ").append(toIndentedString(field)).append("\n");
     sb.append("    startedAt: ").append(toIndentedString(startedAt)).append("\n");
-    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    verdict: ").append(toIndentedString(verdict)).append("\n");
     sb.append("    primaryMetric: ").append(toIndentedString(primaryMetric)).append("\n");
     sb.append("    daysRunning: ").append(toIndentedString(daysRunning)).append("\n");

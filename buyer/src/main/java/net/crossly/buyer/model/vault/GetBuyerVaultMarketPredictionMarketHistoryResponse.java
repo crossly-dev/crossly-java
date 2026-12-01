@@ -33,7 +33,7 @@ import net.crossly.buyer.model.vault.GetBuyerVaultMarketPredictionMarketHistoryR
 /**
  * GetBuyerVaultMarketPredictionMarketHistoryResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class GetBuyerVaultMarketPredictionMarketHistoryResponse {
   public static final String SERIALIZED_NAME_MARKET_ID = "marketId";
   @SerializedName(SERIALIZED_NAME_MARKET_ID)

@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createPriceRulePreview"></a>
 # **createPriceRulePreview**
-> CreatePriceRulePreviewResponse createPriceRulePreview()
+> CreatePriceRulePreviewResponse createPriceRulePreview().execute();
 
 Compute the price each marketplace would list a listing (or a price) at.
 
@@ -38,7 +38,8 @@ public class Example {
 
     PriceRulesApi apiInstance = new PriceRulesApi(defaultClient);
     try {
-      CreatePriceRulePreviewResponse result = apiInstance.createPriceRulePreview();
+      CreatePriceRulePreviewResponse result = apiInstance.createPriceRulePreview()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PriceRulesApi#createPriceRulePreview");
@@ -80,7 +81,7 @@ This endpoint does not need any parameter.
 
 <a name="deletePriceRule"></a>
 # **deletePriceRule**
-> OkResponse deletePriceRule(id)
+> OkResponse deletePriceRule(id).execute();
 
 Delete a price rule.
 
@@ -106,7 +107,8 @@ public class Example {
     PriceRulesApi apiInstance = new PriceRulesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.deletePriceRule(id);
+      OkResponse result = apiInstance.deletePriceRule(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PriceRulesApi#deletePriceRule");
@@ -151,7 +153,7 @@ Name | Type | Description  | Notes
 
 <a name="listPriceRules"></a>
 # **listPriceRules**
-> ListPriceRulesResponse listPriceRules(platform)
+> ListPriceRulesResponse listPriceRules().platform(platform).execute();
 
 List the seller&#39;s per-channel price rules.
 
@@ -177,7 +179,9 @@ public class Example {
     PriceRulesApi apiInstance = new PriceRulesApi(defaultClient);
     String platform = "platform_example"; // String | 
     try {
-      ListPriceRulesResponse result = apiInstance.listPriceRules(platform);
+      ListPriceRulesResponse result = apiInstance.listPriceRules()
+            .platform(platform)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PriceRulesApi#listPriceRules");
@@ -222,7 +226,7 @@ Name | Type | Description  | Notes
 
 <a name="updatePriceRule"></a>
 # **updatePriceRule**
-> ListPriceRulesItem updatePriceRule()
+> ListPriceRulesItem updatePriceRule(updatePriceRuleRequest).execute();
 
 Create or replace the price rule for a platform (and optional account / category).
 
@@ -246,8 +250,10 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     PriceRulesApi apiInstance = new PriceRulesApi(defaultClient);
+    UpdatePriceRuleRequest updatePriceRuleRequest = new UpdatePriceRuleRequest(); // UpdatePriceRuleRequest | 
     try {
-      ListPriceRulesItem result = apiInstance.updatePriceRule();
+      ListPriceRulesItem result = apiInstance.updatePriceRule(updatePriceRuleRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PriceRulesApi#updatePriceRule");
@@ -261,7 +267,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updatePriceRuleRequest** | **UpdatePriceRuleRequest**|  |
 
 ### Return type
 
@@ -273,7 +282,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -289,7 +298,7 @@ This endpoint does not need any parameter.
 
 <a name="updatePriceRuleById"></a>
 # **updatePriceRuleById**
-> ListPriceRulesItem updatePriceRuleById(id)
+> ListPriceRulesItem updatePriceRuleById(id, updatePriceRuleByIdRequest).execute();
 
 Update a price rule.
 
@@ -314,8 +323,10 @@ public class Example {
 
     PriceRulesApi apiInstance = new PriceRulesApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest = new UpdatePriceRuleByIdRequest(); // UpdatePriceRuleByIdRequest | 
     try {
-      ListPriceRulesItem result = apiInstance.updatePriceRuleById(id);
+      ListPriceRulesItem result = apiInstance.updatePriceRuleById(id, updatePriceRuleByIdRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PriceRulesApi#updatePriceRuleById");
@@ -333,6 +344,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **updatePriceRuleByIdRequest** | **UpdatePriceRuleByIdRequest**|  |
 
 ### Return type
 
@@ -344,7 +356,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

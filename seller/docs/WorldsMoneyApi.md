@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 <a name="createWorldEarningPayoutAccountOnboard"></a>
 # **createWorldEarningPayoutAccountOnboard**
-> CreateWorldEarningPayoutAccountOnboardResponse createWorldEarningPayoutAccountOnboard()
+> CreateWorldEarningPayoutAccountOnboardResponse createWorldEarningPayoutAccountOnboard().execute();
 
 Start or resume Stripe onboarding for your creator payout account. Returns a one-time Stripe URL. Body: { country? } (fixed once the account exists).
 
@@ -57,7 +57,8 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     try {
-      CreateWorldEarningPayoutAccountOnboardResponse result = apiInstance.createWorldEarningPayoutAccountOnboard();
+      CreateWorldEarningPayoutAccountOnboardResponse result = apiInstance.createWorldEarningPayoutAccountOnboard()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldEarningPayoutAccountOnboard");
@@ -99,7 +100,7 @@ This endpoint does not need any parameter.
 
 <a name="createWorldExperienceDropTable"></a>
 # **createWorldExperienceDropTable**
-> CreateWorldExperienceDropTableResponse createWorldExperienceDropTable(experienceId)
+> CreateWorldExperienceDropTableResponse createWorldExperienceDropTable(experienceId).createWorldExperienceDropTableRequest(createWorldExperienceDropTableRequest).execute();
 
 Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
 
@@ -124,8 +125,11 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceDropTableRequest createWorldExperienceDropTableRequest = new CreateWorldExperienceDropTableRequest(); // CreateWorldExperienceDropTableRequest | 
     try {
-      CreateWorldExperienceDropTableResponse result = apiInstance.createWorldExperienceDropTable(experienceId);
+      CreateWorldExperienceDropTableResponse result = apiInstance.createWorldExperienceDropTable(experienceId)
+            .createWorldExperienceDropTableRequest(createWorldExperienceDropTableRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldExperienceDropTable");
@@ -143,6 +147,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceDropTableRequest** | **CreateWorldExperienceDropTableRequest**|  | [optional]
 
 ### Return type
 
@@ -154,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -170,7 +175,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceProduct"></a>
 # **createWorldExperienceProduct**
-> WorldExperienceProductResponse createWorldExperienceProduct(experienceId)
+> WorldExperienceProductResponse createWorldExperienceProduct(experienceId).createWorldExperienceProductRequest(createWorldExperienceProductRequest).execute();
 
 Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
 
@@ -195,8 +200,11 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperienceProductRequest createWorldExperienceProductRequest = new CreateWorldExperienceProductRequest(); // CreateWorldExperienceProductRequest | 
     try {
-      WorldExperienceProductResponse result = apiInstance.createWorldExperienceProduct(experienceId);
+      WorldExperienceProductResponse result = apiInstance.createWorldExperienceProduct(experienceId)
+            .createWorldExperienceProductRequest(createWorldExperienceProductRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldExperienceProduct");
@@ -214,6 +222,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperienceProductRequest** | **CreateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -225,7 +234,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -241,7 +250,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceProductArchive"></a>
 # **createWorldExperienceProductArchive**
-> WorldExperienceProductResponse createWorldExperienceProductArchive(experienceId, productId)
+> WorldExperienceProductResponse createWorldExperienceProductArchive(experienceId, productId).execute();
 
 Take a product off sale for good. Owned passes and running subscriptions keep working.
 
@@ -268,7 +277,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String productId = "productId_example"; // String | 
     try {
-      WorldExperienceProductResponse result = apiInstance.createWorldExperienceProductArchive(experienceId, productId);
+      WorldExperienceProductResponse result = apiInstance.createWorldExperienceProductArchive(experienceId, productId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldExperienceProductArchive");
@@ -314,7 +324,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperiencePurchase"></a>
 # **createWorldExperiencePurchase**
-> CreateWorldExperiencePurchaseResponse createWorldExperiencePurchase(experienceId)
+> CreateWorldExperiencePurchaseResponse createWorldExperiencePurchase(experienceId).createWorldExperiencePurchaseRequest(createWorldExperiencePurchaseRequest).execute();
 
 Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
 
@@ -339,8 +349,11 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    CreateWorldExperiencePurchaseRequest createWorldExperiencePurchaseRequest = new CreateWorldExperiencePurchaseRequest(); // CreateWorldExperiencePurchaseRequest | 
     try {
-      CreateWorldExperiencePurchaseResponse result = apiInstance.createWorldExperiencePurchase(experienceId);
+      CreateWorldExperiencePurchaseResponse result = apiInstance.createWorldExperiencePurchase(experienceId)
+            .createWorldExperiencePurchaseRequest(createWorldExperiencePurchaseRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldExperiencePurchase");
@@ -358,6 +371,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **createWorldExperiencePurchaseRequest** | **CreateWorldExperiencePurchaseRequest**|  | [optional]
 
 ### Return type
 
@@ -369,7 +383,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -385,7 +399,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldExperienceReceiptAck"></a>
 # **createWorldExperienceReceiptAck**
-> CreateWorldExperienceReceiptAckResponse createWorldExperienceReceiptAck(experienceId, orderId)
+> CreateWorldExperienceReceiptAckResponse createWorldExperienceReceiptAck(experienceId, orderId).execute();
 
 Acknowledge a grant your back-end made off-server. Idempotent: a second ack reports duplicate.
 
@@ -412,7 +426,8 @@ public class Example {
     String experienceId = "experienceId_example"; // String | 
     String orderId = "orderId_example"; // String | 
     try {
-      CreateWorldExperienceReceiptAckResponse result = apiInstance.createWorldExperienceReceiptAck(experienceId, orderId);
+      CreateWorldExperienceReceiptAckResponse result = apiInstance.createWorldExperienceReceiptAck(experienceId, orderId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldExperienceReceiptAck");
@@ -458,7 +473,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldMeReceiptRefund"></a>
 # **createWorldMeReceiptRefund**
-> CreateWorldMeReceiptRefundResponse createWorldMeReceiptRefund(receiptId)
+> CreateWorldMeReceiptRefundResponse createWorldMeReceiptRefund(receiptId).execute();
 
 Refund a developer product bought by mistake: within the self-refund window and before the experience granted it.
 
@@ -484,7 +499,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String receiptId = "receiptId_example"; // String | 
     try {
-      CreateWorldMeReceiptRefundResponse result = apiInstance.createWorldMeReceiptRefund(receiptId);
+      CreateWorldMeReceiptRefundResponse result = apiInstance.createWorldMeReceiptRefund(receiptId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldMeReceiptRefund");
@@ -529,7 +545,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldMeSubscriptionCancel"></a>
 # **createWorldMeSubscriptionCancel**
-> CreateWorldMeSubscriptionCancelResponse createWorldMeSubscriptionCancel(id)
+> CreateWorldMeSubscriptionCancelResponse createWorldMeSubscriptionCancel(id).execute();
 
 Cancel: no more charges; the benefit lasts to the end of the paid month.
 
@@ -555,7 +571,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldMeSubscriptionCancelResponse result = apiInstance.createWorldMeSubscriptionCancel(id);
+      CreateWorldMeSubscriptionCancelResponse result = apiInstance.createWorldMeSubscriptionCancel(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldMeSubscriptionCancel");
@@ -600,7 +617,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldMeSubscriptionPrivateServerCode"></a>
 # **createWorldMeSubscriptionPrivateServerCode**
-> CreateWorldMeSubscriptionPrivateServerCodeResponse createWorldMeSubscriptionPrivateServerCode(id)
+> CreateWorldMeSubscriptionPrivateServerCodeResponse createWorldMeSubscriptionPrivateServerCode(id).execute();
 
 A fresh access code for your private server (the previous one stops working). Join with reservedCode.
 
@@ -626,7 +643,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String id = "id_example"; // String | 
     try {
-      CreateWorldMeSubscriptionPrivateServerCodeResponse result = apiInstance.createWorldMeSubscriptionPrivateServerCode(id);
+      CreateWorldMeSubscriptionPrivateServerCodeResponse result = apiInstance.createWorldMeSubscriptionPrivateServerCode(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldMeSubscriptionPrivateServerCode");
@@ -671,7 +689,7 @@ Name | Type | Description  | Notes
 
 <a name="createWorldPurchaseCancel"></a>
 # **createWorldPurchaseCancel**
-> CreateWorldSpaceJoinResponse createWorldPurchaseCancel(intentId)
+> CreateWorldSpaceJoinResponse createWorldPurchaseCancel(intentId).execute();
 
 Cancel an unpaid purchase sheet.
 
@@ -697,7 +715,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String intentId = "intentId_example"; // String | 
     try {
-      CreateWorldSpaceJoinResponse result = apiInstance.createWorldPurchaseCancel(intentId);
+      CreateWorldSpaceJoinResponse result = apiInstance.createWorldPurchaseCancel(intentId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#createWorldPurchaseCancel");
@@ -742,7 +761,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldEarning"></a>
 # **getWorldEarning**
-> GetWorldEarningResponse getWorldEarning()
+> GetWorldEarningResponse getWorldEarning().execute();
 
 Your Crossly Carnival earnings: pending, available, held, paid; next payout; what cashing out still needs.
 
@@ -767,7 +786,8 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     try {
-      GetWorldEarningResponse result = apiInstance.getWorldEarning();
+      GetWorldEarningResponse result = apiInstance.getWorldEarning()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#getWorldEarning");
@@ -809,7 +829,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldEarningPayoutAccount"></a>
 # **getWorldEarningPayoutAccount**
-> GetWorldEarningPayoutAccountResponse getWorldEarningPayoutAccount()
+> GetWorldEarningPayoutAccountResponse getWorldEarningPayoutAccount().execute();
 
 Your creator payout account (your own, separate from any store payout account): not_started, pending, restricted, active or payouts_unavailable.
 
@@ -834,7 +854,8 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     try {
-      GetWorldEarningPayoutAccountResponse result = apiInstance.getWorldEarningPayoutAccount();
+      GetWorldEarningPayoutAccountResponse result = apiInstance.getWorldEarningPayoutAccount()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#getWorldEarningPayoutAccount");
@@ -876,7 +897,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldEconomy"></a>
 # **getWorldEconomy**
-> GetWorldEconomyResponse getWorldEconomy()
+> GetWorldEconomyResponse getWorldEconomy().execute();
 
 The published payout formula: splits, thresholds, scheduled changes (90-day notice) and guarantees.
 
@@ -901,7 +922,8 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     try {
-      GetWorldEconomyResponse result = apiInstance.getWorldEconomy();
+      GetWorldEconomyResponse result = apiInstance.getWorldEconomy()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#getWorldEconomy");
@@ -943,7 +965,7 @@ This endpoint does not need any parameter.
 
 <a name="getWorldExperienceRevenue"></a>
 # **getWorldExperienceRevenue**
-> GetWorldExperienceRevenueResponse getWorldExperienceRevenue(experienceId)
+> GetWorldExperienceRevenueResponse getWorldExperienceRevenue(experienceId).execute();
 
 Gross, tax, refunds, chargebacks, net and your share per product, plus pending / available / paid.
 
@@ -969,7 +991,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceRevenueResponse result = apiInstance.getWorldExperienceRevenue(experienceId);
+      GetWorldExperienceRevenueResponse result = apiInstance.getWorldExperienceRevenue(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#getWorldExperienceRevenue");
@@ -1014,7 +1037,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldExperienceStore"></a>
 # **getWorldExperienceStore**
-> GetWorldExperienceStoreResponse getWorldExperienceStore(experienceId)
+> GetWorldExperienceStoreResponse getWorldExperienceStore(experienceId).execute();
 
 An experience&#39;s store as you see it: your regional price, odds for paid random items, what you own.
 
@@ -1040,7 +1063,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      GetWorldExperienceStoreResponse result = apiInstance.getWorldExperienceStore(experienceId);
+      GetWorldExperienceStoreResponse result = apiInstance.getWorldExperienceStore(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#getWorldExperienceStore");
@@ -1085,7 +1109,7 @@ Name | Type | Description  | Notes
 
 <a name="getWorldPurchase"></a>
 # **getWorldPurchase**
-> GetWorldPurchaseResponse getWorldPurchase(intentId)
+> GetWorldPurchaseResponse getWorldPurchase(intentId).execute();
 
 A purchase sheet: item, price, tax, total, odds, status.
 
@@ -1111,7 +1135,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String intentId = "intentId_example"; // String | 
     try {
-      GetWorldPurchaseResponse result = apiInstance.getWorldPurchase(intentId);
+      GetWorldPurchaseResponse result = apiInstance.getWorldPurchase(intentId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#getWorldPurchase");
@@ -1156,7 +1181,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldEarningAffiliate"></a>
 # **listWorldEarningAffiliate**
-> ListWorldEarningAffiliateResponse listWorldEarningAffiliate()
+> ListWorldEarningAffiliateResponse listWorldEarningAffiliate().execute();
 
 Real-goods orders attributed to your games: the fee, your 20% share, and whether it is posted.
 
@@ -1181,7 +1206,8 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     try {
-      ListWorldEarningAffiliateResponse result = apiInstance.listWorldEarningAffiliate();
+      ListWorldEarningAffiliateResponse result = apiInstance.listWorldEarningAffiliate()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#listWorldEarningAffiliate");
@@ -1223,7 +1249,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldEarningLedger"></a>
 # **listWorldEarningLedger**
-> ListWorldEarningLedgerResponse listWorldEarningLedger()
+> ListWorldEarningLedgerResponse listWorldEarningLedger().cursor(cursor).limit(limit).execute();
 
 Your creator ledger, newest first: every earning and reversal. Cursor-paged.
 
@@ -1247,8 +1273,13 @@ public class Example {
     PersonalAccessToken.setBearerToken("BEARER TOKEN");
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
     try {
-      ListWorldEarningLedgerResponse result = apiInstance.listWorldEarningLedger();
+      ListWorldEarningLedgerResponse result = apiInstance.listWorldEarningLedger()
+            .cursor(cursor)
+            .limit(limit)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#listWorldEarningLedger");
@@ -1262,7 +1293,11 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -1290,7 +1325,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldEarningPayouts"></a>
 # **listWorldEarningPayouts**
-> ListWorldEarningPayoutsResponse listWorldEarningPayouts()
+> ListWorldEarningPayoutsResponse listWorldEarningPayouts().execute();
 
 Your monthly Crossly Carnival payouts.
 
@@ -1315,7 +1350,8 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     try {
-      ListWorldEarningPayoutsResponse result = apiInstance.listWorldEarningPayouts();
+      ListWorldEarningPayoutsResponse result = apiInstance.listWorldEarningPayouts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#listWorldEarningPayouts");
@@ -1357,7 +1393,7 @@ This endpoint does not need any parameter.
 
 <a name="listWorldExperienceDropTables"></a>
 # **listWorldExperienceDropTables**
-> ListWorldExperienceDropTablesResponse listWorldExperienceDropTables(experienceId)
+> ListWorldExperienceDropTablesResponse listWorldExperienceDropTables(experienceId).execute();
 
 Declared drop tables with their odds, simulation (10^6 draws) and hash.
 
@@ -1383,7 +1419,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      ListWorldExperienceDropTablesResponse result = apiInstance.listWorldExperienceDropTables(experienceId);
+      ListWorldExperienceDropTablesResponse result = apiInstance.listWorldExperienceDropTables(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#listWorldExperienceDropTables");
@@ -1428,7 +1465,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceProducts"></a>
 # **listWorldExperienceProducts**
-> ListWorldExperienceProductsResponse listWorldExperienceProducts(experienceId)
+> ListWorldExperienceProductsResponse listWorldExperienceProducts(experienceId).execute();
 
 What an experience sells: passes, developer products, subscriptions, private servers, paid access (?includeArchived&#x3D;true).
 
@@ -1454,7 +1491,8 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     try {
-      ListWorldExperienceProductsResponse result = apiInstance.listWorldExperienceProducts(experienceId);
+      ListWorldExperienceProductsResponse result = apiInstance.listWorldExperienceProducts(experienceId)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#listWorldExperienceProducts");
@@ -1499,7 +1537,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldExperienceReceipts"></a>
 # **listWorldExperienceReceipts**
-> ListWorldExperienceReceiptsResponse listWorldExperienceReceipts(experienceId)
+> ListWorldExperienceReceiptsResponse listWorldExperienceReceipts(experienceId).cursor(cursor).limit(limit).since(since).execute();
 
 Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
 
@@ -1524,8 +1562,15 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
+    String cursor = "cursor_example"; // String | 
+    BigDecimal limit = new BigDecimal(78); // BigDecimal | 
+    String since = "since_example"; // String | 
     try {
-      ListWorldExperienceReceiptsResponse result = apiInstance.listWorldExperienceReceipts(experienceId);
+      ListWorldExperienceReceiptsResponse result = apiInstance.listWorldExperienceReceipts(experienceId)
+            .cursor(cursor)
+            .limit(limit)
+            .since(since)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#listWorldExperienceReceipts");
@@ -1543,6 +1588,9 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
+ **cursor** | **String**|  | [optional]
+ **limit** | **BigDecimal**|  | [optional]
+ **since** | **String**|  | [optional]
 
 ### Return type
 
@@ -1570,7 +1618,7 @@ Name | Type | Description  | Notes
 
 <a name="listWorldMeSubscriptions"></a>
 # **listWorldMeSubscriptions**
-> ListWorldMeSubscriptionsResponse listWorldMeSubscriptions()
+> ListWorldMeSubscriptionsResponse listWorldMeSubscriptions().execute();
 
 Your experience subscriptions and private servers.
 
@@ -1595,7 +1643,8 @@ public class Example {
 
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     try {
-      ListWorldMeSubscriptionsResponse result = apiInstance.listWorldMeSubscriptions();
+      ListWorldMeSubscriptionsResponse result = apiInstance.listWorldMeSubscriptions()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#listWorldMeSubscriptions");
@@ -1637,7 +1686,7 @@ This endpoint does not need any parameter.
 
 <a name="updateWorldExperienceProduct"></a>
 # **updateWorldExperienceProduct**
-> WorldExperienceProductResponse updateWorldExperienceProduct(experienceId, productId)
+> WorldExperienceProductResponse updateWorldExperienceProduct(experienceId, productId).updateWorldExperienceProductRequest(updateWorldExperienceProductRequest).execute();
 
 Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
 
@@ -1663,8 +1712,11 @@ public class Example {
     WorldsMoneyApi apiInstance = new WorldsMoneyApi(defaultClient);
     String experienceId = "experienceId_example"; // String | 
     String productId = "productId_example"; // String | 
+    UpdateWorldExperienceProductRequest updateWorldExperienceProductRequest = new UpdateWorldExperienceProductRequest(); // UpdateWorldExperienceProductRequest | 
     try {
-      WorldExperienceProductResponse result = apiInstance.updateWorldExperienceProduct(experienceId, productId);
+      WorldExperienceProductResponse result = apiInstance.updateWorldExperienceProduct(experienceId, productId)
+            .updateWorldExperienceProductRequest(updateWorldExperienceProductRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WorldsMoneyApi#updateWorldExperienceProduct");
@@ -1683,6 +1735,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  |
  **productId** | **String**|  |
+ **updateWorldExperienceProductRequest** | **UpdateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -1694,7 +1747,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import net.crossly.model.funding.GetFundingLineResponseDataLateRules;
 import net.crossly.model.funding.GetFundingLineResponseDataLine;
 import net.crossly.model.funding.GetFundingLineResponseDataNextDue;
 import net.crossly.model.funding.GetFundingLineResponseDataOverdue;
@@ -35,7 +36,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * GetFundingLineResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class GetFundingLineResponseData {
   public static final String SERIALIZED_NAME_MERCHANT_ID = "merchantId";
   @SerializedName(SERIALIZED_NAME_MERCHANT_ID)
@@ -84,6 +85,10 @@ public class GetFundingLineResponseData {
   public static final String SERIALIZED_NAME_AUTOREPAY_PCT = "autorepayPct";
   @SerializedName(SERIALIZED_NAME_AUTOREPAY_PCT)
   private BigDecimal autorepayPct;
+
+  public static final String SERIALIZED_NAME_LATE_RULES = "lateRules";
+  @SerializedName(SERIALIZED_NAME_LATE_RULES)
+  private GetFundingLineResponseDataLateRules lateRules;
 
   public GetFundingLineResponseData() { 
   }
@@ -369,6 +374,29 @@ public class GetFundingLineResponseData {
   }
 
 
+  public GetFundingLineResponseData lateRules(GetFundingLineResponseDataLateRules lateRules) {
+    
+    this.lateRules = lateRules;
+    return this;
+  }
+
+   /**
+   * Get lateRules
+   * @return lateRules
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public GetFundingLineResponseDataLateRules getLateRules() {
+    return lateRules;
+  }
+
+
+  public void setLateRules(GetFundingLineResponseDataLateRules lateRules) {
+    this.lateRules = lateRules;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -389,7 +417,8 @@ public class GetFundingLineResponseData {
         Objects.equals(this.nextDue, getFundingLineResponseData.nextDue) &&
         Objects.equals(this.overdue, getFundingLineResponseData.overdue) &&
         Objects.equals(this.schedule, getFundingLineResponseData.schedule) &&
-        Objects.equals(this.autorepayPct, getFundingLineResponseData.autorepayPct);
+        Objects.equals(this.autorepayPct, getFundingLineResponseData.autorepayPct) &&
+        Objects.equals(this.lateRules, getFundingLineResponseData.lateRules);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -398,7 +427,7 @@ public class GetFundingLineResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantId, line, outstandingCents, principalOutstandingCents, interestOutstandingCents, accruedInterestCents, payoffCents, utilizationBps, nextDue, overdue, schedule, autorepayPct);
+    return Objects.hash(merchantId, line, outstandingCents, principalOutstandingCents, interestOutstandingCents, accruedInterestCents, payoffCents, utilizationBps, nextDue, overdue, schedule, autorepayPct, lateRules);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -424,6 +453,7 @@ public class GetFundingLineResponseData {
     sb.append("    overdue: ").append(toIndentedString(overdue)).append("\n");
     sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
     sb.append("    autorepayPct: ").append(toIndentedString(autorepayPct)).append("\n");
+    sb.append("    lateRules: ").append(toIndentedString(lateRules)).append("\n");
     sb.append("}");
     return sb.toString();
   }

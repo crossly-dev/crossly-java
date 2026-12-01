@@ -6,14 +6,14 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createRestockPromptDismiss**](RestockPromptsApi.md#createRestockPromptDismiss) | **POST** /v1/restock-prompts/{id}/dismiss | Dismiss a pending restock prompt.
 [**createRestockPromptRepublish**](RestockPromptsApi.md#createRestockPromptRepublish) | **POST** /v1/restock-prompts/{id}/republish | Republish a restock prompt to platforms.
-[**getRestockPromptSetting**](RestockPromptsApi.md#getRestockPromptSetting) | **GET** /v1/restock-prompts/settings | Whether restocked items are republished automatically.
+[**getRestockPromptSetting**](RestockPromptsApi.md#getRestockPromptSetting) | **GET** /v1/restock-prompts/settings | Deprecated: whether every platform account of the store republishes restocked items automatically.
 [**listRestockPrompts**](RestockPromptsApi.md#listRestockPrompts) | **GET** /v1/restock-prompts | List pending restock prompts.
-[**updateRestockPromptSetting**](RestockPromptsApi.md#updateRestockPromptSetting) | **PUT** /v1/restock-prompts/settings | Turn automatic republish of restocked items on or off.
+[**updateRestockPromptSetting**](RestockPromptsApi.md#updateRestockPromptSetting) | **PUT** /v1/restock-prompts/settings | Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 
 <a name="createRestockPromptDismiss"></a>
 # **createRestockPromptDismiss**
-> OkResponse createRestockPromptDismiss(id)
+> OkResponse createRestockPromptDismiss(id).execute();
 
 Dismiss a pending restock prompt.
 
@@ -39,7 +39,8 @@ public class Example {
     RestockPromptsApi apiInstance = new RestockPromptsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
     try {
-      OkResponse result = apiInstance.createRestockPromptDismiss(id);
+      OkResponse result = apiInstance.createRestockPromptDismiss(id)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RestockPromptsApi#createRestockPromptDismiss");
@@ -84,7 +85,7 @@ Name | Type | Description  | Notes
 
 <a name="createRestockPromptRepublish"></a>
 # **createRestockPromptRepublish**
-> CreateRestockPromptRepublishResponse createRestockPromptRepublish(id)
+> CreateRestockPromptRepublishResponse createRestockPromptRepublish(id, createRestockPromptRepublishRequest).execute();
 
 Republish a restock prompt to platforms.
 
@@ -109,8 +110,10 @@ public class Example {
 
     RestockPromptsApi apiInstance = new RestockPromptsApi(defaultClient);
     UUID id = UUID.randomUUID(); // UUID | 
+    CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest = new CreateRestockPromptRepublishRequest(); // CreateRestockPromptRepublishRequest | 
     try {
-      CreateRestockPromptRepublishResponse result = apiInstance.createRestockPromptRepublish(id);
+      CreateRestockPromptRepublishResponse result = apiInstance.createRestockPromptRepublish(id, createRestockPromptRepublishRequest)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RestockPromptsApi#createRestockPromptRepublish");
@@ -128,6 +131,7 @@ public class Example {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **UUID**|  |
+ **createRestockPromptRepublishRequest** | **CreateRestockPromptRepublishRequest**|  |
 
 ### Return type
 
@@ -139,7 +143,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -155,11 +159,11 @@ Name | Type | Description  | Notes
 
 <a name="getRestockPromptSetting"></a>
 # **getRestockPromptSetting**
-> GetRestockPromptSettingResponse getRestockPromptSetting()
+> GetRestockPromptSettingResponse getRestockPromptSetting().execute();
 
-Whether restocked items are republished automatically.
+Deprecated: whether every platform account of the store republishes restocked items automatically.
 
-autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
 
 ### Example
 ```java
@@ -182,7 +186,8 @@ public class Example {
 
     RestockPromptsApi apiInstance = new RestockPromptsApi(defaultClient);
     try {
-      GetRestockPromptSettingResponse result = apiInstance.getRestockPromptSetting();
+      GetRestockPromptSettingResponse result = apiInstance.getRestockPromptSetting()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RestockPromptsApi#getRestockPromptSetting");
@@ -224,7 +229,7 @@ This endpoint does not need any parameter.
 
 <a name="listRestockPrompts"></a>
 # **listRestockPrompts**
-> ListRestockPromptsResponse listRestockPrompts()
+> ListRestockPromptsResponse listRestockPrompts().execute();
 
 List pending restock prompts.
 
@@ -249,7 +254,8 @@ public class Example {
 
     RestockPromptsApi apiInstance = new RestockPromptsApi(defaultClient);
     try {
-      ListRestockPromptsResponse result = apiInstance.listRestockPrompts();
+      ListRestockPromptsResponse result = apiInstance.listRestockPrompts()
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RestockPromptsApi#listRestockPrompts");
@@ -291,9 +297,9 @@ This endpoint does not need any parameter.
 
 <a name="updateRestockPromptSetting"></a>
 # **updateRestockPromptSetting**
-> GetRestockPromptSettingResponse updateRestockPromptSetting(getRestockPromptSettingResponse)
+> GetRestockPromptSettingResponse updateRestockPromptSetting(getRestockPromptSettingResponse).execute();
 
-Turn automatic republish of restocked items on or off.
+Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 ### Example
 ```java
@@ -317,7 +323,8 @@ public class Example {
     RestockPromptsApi apiInstance = new RestockPromptsApi(defaultClient);
     GetRestockPromptSettingResponse getRestockPromptSettingResponse = new GetRestockPromptSettingResponse(); // GetRestockPromptSettingResponse | 
     try {
-      GetRestockPromptSettingResponse result = apiInstance.updateRestockPromptSetting(getRestockPromptSettingResponse);
+      GetRestockPromptSettingResponse result = apiInstance.updateRestockPromptSetting(getRestockPromptSettingResponse)
+            .execute();
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RestockPromptsApi#updateRestockPromptSetting");

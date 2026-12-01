@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,8 +27,10 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import net.crossly.model.creator.CreateCreatorExperienceKeyRequest;
 import net.crossly.model.creator.CreateCreatorExperienceKeyResponse;
 import net.crossly.model.creator.CreateCreatorExperienceKeyResponseN201;
+import net.crossly.model.creator.CreateCreatorExperienceKeyRotateRequest;
 import net.crossly.model.creator.CreateCreatorExperienceKeyRotateResponse;
 import net.crossly.model.creator.CreateCreatorExperienceKeyRotateResponseN201;
 import net.crossly.model.creator.DeleteCreatorExperienceKeyResponse;
@@ -79,25 +81,7 @@ public class CreatorApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for createCreatorExperienceKey
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorExperienceKeyCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorExperienceKeyCall(CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -112,7 +96,7 @@ public class CreatorApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorExperienceKeyRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/experience-keys";
@@ -132,7 +116,7 @@ public class CreatorApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -144,93 +128,137 @@ public class CreatorApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorExperienceKeyValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorExperienceKeyValidateBeforeCall(CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = createCreatorExperienceKeyCall(_callback);
+        okhttp3.Call localVarCall = createCreatorExperienceKeyCall(createCreatorExperienceKeyRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
-     * 
-     * @return CreateCreatorExperienceKeyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCreatorExperienceKeyResponse createCreatorExperienceKey() throws ApiException {
-        ApiResponse<CreateCreatorExperienceKeyResponse> localVarResp = createCreatorExperienceKeyWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
-     * 
-     * @return ApiResponse&lt;CreateCreatorExperienceKeyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCreatorExperienceKeyResponse> createCreatorExperienceKeyWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = createCreatorExperienceKeyValidateBeforeCall(null);
+    private ApiResponse<CreateCreatorExperienceKeyResponse> createCreatorExperienceKeyWithHttpInfo(CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorExperienceKeyValidateBeforeCall(createCreatorExperienceKeyRequest, null);
         Type localVarReturnType = new TypeToken<CreateCreatorExperienceKeyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCreatorExperienceKeyAsync(final ApiCallback<CreateCreatorExperienceKeyResponse> _callback) throws ApiException {
+    private okhttp3.Call createCreatorExperienceKeyAsync(CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest, final ApiCallback<CreateCreatorExperienceKeyResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreatorExperienceKeyValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = createCreatorExperienceKeyValidateBeforeCall(createCreatorExperienceKeyRequest, _callback);
         Type localVarReturnType = new TypeToken<CreateCreatorExperienceKeyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIcreateCreatorExperienceKeyRequest {
+        private CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest;
+
+        private APIcreateCreatorExperienceKeyRequest() {
+        }
+
+        /**
+         * Set createCreatorExperienceKeyRequest
+         * @param createCreatorExperienceKeyRequest  (optional)
+         * @return APIcreateCreatorExperienceKeyRequest
+         */
+        public APIcreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest(CreateCreatorExperienceKeyRequest createCreatorExperienceKeyRequest) {
+            this.createCreatorExperienceKeyRequest = createCreatorExperienceKeyRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorExperienceKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorExperienceKeyCall(createCreatorExperienceKeyRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorExperienceKey request
+         * @return CreateCreatorExperienceKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorExperienceKeyResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorExperienceKeyResponse> localVarResp = createCreatorExperienceKeyWithHttpInfo(createCreatorExperienceKeyRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorExperienceKey request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorExperienceKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorExperienceKeyResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorExperienceKeyWithHttpInfo(createCreatorExperienceKeyRequest);
+        }
+
+        /**
+         * Execute createCreatorExperienceKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorExperienceKeyResponse> _callback) throws ApiException {
+            return createCreatorExperienceKeyAsync(createCreatorExperienceKeyRequest, _callback);
+        }
+    }
+
     /**
-     * Build call for createCreatorExperienceKeyRotate
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
+     * 
+     * @return APIcreateCreatorExperienceKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -244,7 +272,10 @@ public class CreatorApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorExperienceKeyRotateCall(String id, final ApiCallback _callback) throws ApiException {
+    public APIcreateCreatorExperienceKeyRequest createCreatorExperienceKey() {
+        return new APIcreateCreatorExperienceKeyRequest();
+    }
+    private okhttp3.Call createCreatorExperienceKeyRotateCall(String id, CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -259,7 +290,7 @@ public class CreatorApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = createCreatorExperienceKeyRotateRequest;
 
         // create path and map variables
         String localVarPath = "/v1/creator/experience-keys/{id}/rotate"
@@ -280,7 +311,7 @@ public class CreatorApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -292,7 +323,7 @@ public class CreatorApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreatorExperienceKeyRotateValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreatorExperienceKeyRotateValidateBeforeCall(String id, CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'id' is set
         if (id == null) {
@@ -300,67 +331,137 @@ public class CreatorApi {
         }
         
 
-        okhttp3.Call localVarCall = createCreatorExperienceKeyRotateCall(id, _callback);
+        okhttp3.Call localVarCall = createCreatorExperienceKeyRotateCall(id, createCreatorExperienceKeyRotateRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
-     * 
-     * @param id  (required)
-     * @return CreateCreatorExperienceKeyRotateResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public CreateCreatorExperienceKeyRotateResponse createCreatorExperienceKeyRotate(String id) throws ApiException {
-        ApiResponse<CreateCreatorExperienceKeyRotateResponse> localVarResp = createCreatorExperienceKeyRotateWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;CreateCreatorExperienceKeyRotateResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<CreateCreatorExperienceKeyRotateResponse> createCreatorExperienceKeyRotateWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = createCreatorExperienceKeyRotateValidateBeforeCall(id, null);
+    private ApiResponse<CreateCreatorExperienceKeyRotateResponse> createCreatorExperienceKeyRotateWithHttpInfo(String id, CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreatorExperienceKeyRotateValidateBeforeCall(id, createCreatorExperienceKeyRotateRequest, null);
         Type localVarReturnType = new TypeToken<CreateCreatorExperienceKeyRotateResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call createCreatorExperienceKeyRotateAsync(String id, CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest, final ApiCallback<CreateCreatorExperienceKeyRotateResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCreatorExperienceKeyRotateValidateBeforeCall(id, createCreatorExperienceKeyRotateRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateCreatorExperienceKeyRotateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateCreatorExperienceKeyRotateRequest {
+        private final String id;
+        private CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest;
+
+        private APIcreateCreatorExperienceKeyRotateRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set createCreatorExperienceKeyRotateRequest
+         * @param createCreatorExperienceKeyRotateRequest  (optional)
+         * @return APIcreateCreatorExperienceKeyRotateRequest
+         */
+        public APIcreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest(CreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotateRequest) {
+            this.createCreatorExperienceKeyRotateRequest = createCreatorExperienceKeyRotateRequest;
+            return this;
+        }
+
+        /**
+         * Build call for createCreatorExperienceKeyRotate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createCreatorExperienceKeyRotateCall(id, createCreatorExperienceKeyRotateRequest, _callback);
+        }
+
+        /**
+         * Execute createCreatorExperienceKeyRotate request
+         * @return CreateCreatorExperienceKeyRotateResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public CreateCreatorExperienceKeyRotateResponse execute() throws ApiException {
+            ApiResponse<CreateCreatorExperienceKeyRotateResponse> localVarResp = createCreatorExperienceKeyRotateWithHttpInfo(id, createCreatorExperienceKeyRotateRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createCreatorExperienceKeyRotate request with HTTP info returned
+         * @return ApiResponse&lt;CreateCreatorExperienceKeyRotateResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<CreateCreatorExperienceKeyRotateResponse> executeWithHttpInfo() throws ApiException {
+            return createCreatorExperienceKeyRotateWithHttpInfo(id, createCreatorExperienceKeyRotateRequest);
+        }
+
+        /**
+         * Execute createCreatorExperienceKeyRotate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 201 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<CreateCreatorExperienceKeyRotateResponse> _callback) throws ApiException {
+            return createCreatorExperienceKeyRotateAsync(id, createCreatorExperienceKeyRotateRequest, _callback);
+        }
+    }
+
     /**
-     * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168). (asynchronously)
+     * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
      * 
      * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIcreateCreatorExperienceKeyRotateRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -374,32 +475,10 @@ public class CreatorApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreatorExperienceKeyRotateAsync(String id, final ApiCallback<CreateCreatorExperienceKeyRotateResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createCreatorExperienceKeyRotateValidateBeforeCall(id, _callback);
-        Type localVarReturnType = new TypeToken<CreateCreatorExperienceKeyRotateResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIcreateCreatorExperienceKeyRotateRequest createCreatorExperienceKeyRotate(String id) {
+        return new APIcreateCreatorExperienceKeyRotateRequest(id);
     }
-    /**
-     * Build call for deleteCreatorExperienceKey
-     * @param id  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteCreatorExperienceKeyCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteCreatorExperienceKeyCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -460,84 +539,117 @@ public class CreatorApi {
 
     }
 
-    /**
-     * Revoke an experience key now. Never needs a plan: a credential must always be revocable.
-     * 
-     * @param id  (required)
-     * @return DeleteCreatorExperienceKeyResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public DeleteCreatorExperienceKeyResponse deleteCreatorExperienceKey(String id) throws ApiException {
-        ApiResponse<DeleteCreatorExperienceKeyResponse> localVarResp = deleteCreatorExperienceKeyWithHttpInfo(id);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Revoke an experience key now. Never needs a plan: a credential must always be revocable.
-     * 
-     * @param id  (required)
-     * @return ApiResponse&lt;DeleteCreatorExperienceKeyResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<DeleteCreatorExperienceKeyResponse> deleteCreatorExperienceKeyWithHttpInfo(String id) throws ApiException {
+    private ApiResponse<DeleteCreatorExperienceKeyResponse> deleteCreatorExperienceKeyWithHttpInfo(String id) throws ApiException {
         okhttp3.Call localVarCall = deleteCreatorExperienceKeyValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<DeleteCreatorExperienceKeyResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Revoke an experience key now. Never needs a plan: a credential must always be revocable. (asynchronously)
-     * 
-     * @param id  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call deleteCreatorExperienceKeyAsync(String id, final ApiCallback<DeleteCreatorExperienceKeyResponse> _callback) throws ApiException {
+    private okhttp3.Call deleteCreatorExperienceKeyAsync(String id, final ApiCallback<DeleteCreatorExperienceKeyResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = deleteCreatorExperienceKeyValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<DeleteCreatorExperienceKeyResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIdeleteCreatorExperienceKeyRequest {
+        private final String id;
+
+        private APIdeleteCreatorExperienceKeyRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for deleteCreatorExperienceKey
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteCreatorExperienceKeyCall(id, _callback);
+        }
+
+        /**
+         * Execute deleteCreatorExperienceKey request
+         * @return DeleteCreatorExperienceKeyResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public DeleteCreatorExperienceKeyResponse execute() throws ApiException {
+            ApiResponse<DeleteCreatorExperienceKeyResponse> localVarResp = deleteCreatorExperienceKeyWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteCreatorExperienceKey request with HTTP info returned
+         * @return ApiResponse&lt;DeleteCreatorExperienceKeyResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<DeleteCreatorExperienceKeyResponse> executeWithHttpInfo() throws ApiException {
+            return deleteCreatorExperienceKeyWithHttpInfo(id);
+        }
+
+        /**
+         * Execute deleteCreatorExperienceKey request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<DeleteCreatorExperienceKeyResponse> _callback) throws ApiException {
+            return deleteCreatorExperienceKeyAsync(id, _callback);
+        }
+    }
+
     /**
-     * Build call for getCreatorEntitlement
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Revoke an experience key now. Never needs a plan: a credential must always be revocable.
+     * 
+     * @param id  (required)
+     * @return APIdeleteCreatorExperienceKeyRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -550,7 +662,10 @@ public class CreatorApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreatorEntitlementCall(final ApiCallback _callback) throws ApiException {
+    public APIdeleteCreatorExperienceKeyRequest deleteCreatorExperienceKey(String id) {
+        return new APIdeleteCreatorExperienceKeyRequest(id);
+    }
+    private okhttp3.Call getCreatorEntitlementCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -605,85 +720,118 @@ public class CreatorApi {
 
     }
 
-    /**
-     * What you can do in Creator Studio: your plan, whether you can author, grandfathering, and every limit with used and remaining. Read by web, apps, SDK and MCP alike.
-     * 
-     * @return GetCreatorEntitlementResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetCreatorEntitlementResponse getCreatorEntitlement() throws ApiException {
-        ApiResponse<GetCreatorEntitlementResponse> localVarResp = getCreatorEntitlementWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * What you can do in Creator Studio: your plan, whether you can author, grandfathering, and every limit with used and remaining. Read by web, apps, SDK and MCP alike.
-     * 
-     * @return ApiResponse&lt;GetCreatorEntitlementResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetCreatorEntitlementResponse> getCreatorEntitlementWithHttpInfo() throws ApiException {
+    private ApiResponse<GetCreatorEntitlementResponse> getCreatorEntitlementWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getCreatorEntitlementValidateBeforeCall(null);
         Type localVarReturnType = new TypeToken<GetCreatorEntitlementResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * What you can do in Creator Studio: your plan, whether you can author, grandfathering, and every limit with used and remaining. Read by web, apps, SDK and MCP alike. (asynchronously)
-     * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getCreatorEntitlementAsync(final ApiCallback<GetCreatorEntitlementResponse> _callback) throws ApiException {
+    private okhttp3.Call getCreatorEntitlementAsync(final ApiCallback<GetCreatorEntitlementResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreatorEntitlementValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetCreatorEntitlementResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetCreatorEntitlementRequest {
+
+        private APIgetCreatorEntitlementRequest() {
+        }
+
+        /**
+         * Build call for getCreatorEntitlement
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getCreatorEntitlementCall(_callback);
+        }
+
+        /**
+         * Execute getCreatorEntitlement request
+         * @return GetCreatorEntitlementResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetCreatorEntitlementResponse execute() throws ApiException {
+            ApiResponse<GetCreatorEntitlementResponse> localVarResp = getCreatorEntitlementWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getCreatorEntitlement request with HTTP info returned
+         * @return ApiResponse&lt;GetCreatorEntitlementResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetCreatorEntitlementResponse> executeWithHttpInfo() throws ApiException {
+            return getCreatorEntitlementWithHttpInfo();
+        }
+
+        /**
+         * Execute getCreatorEntitlement request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetCreatorEntitlementResponse> _callback) throws ApiException {
+            return getCreatorEntitlementAsync(_callback);
+        }
+    }
+
     /**
-     * Build call for listCreatorExperienceKeys
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * What you can do in Creator Studio: your plan, whether you can author, grandfathering, and every limit with used and remaining. Read by web, apps, SDK and MCP alike.
+     * 
+     * @return APIgetCreatorEntitlementRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Default Response </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
@@ -692,7 +840,10 @@ public class CreatorApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorExperienceKeysCall(final ApiCallback _callback) throws ApiException {
+    public APIgetCreatorEntitlementRequest getCreatorEntitlement() {
+        return new APIgetCreatorEntitlementRequest();
+    }
+    private okhttp3.Call listCreatorExperienceKeysCall(Boolean includeRevoked, String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -718,6 +869,14 @@ public class CreatorApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (includeRevoked != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("includeRevoked", includeRevoked));
+        }
+
+        if (experienceId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("experienceId", experienceId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -739,65 +898,144 @@ public class CreatorApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCreatorExperienceKeysValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listCreatorExperienceKeysValidateBeforeCall(Boolean includeRevoked, String experienceId, final ApiCallback _callback) throws ApiException {
         
 
-        okhttp3.Call localVarCall = listCreatorExperienceKeysCall(_callback);
+        okhttp3.Call localVarCall = listCreatorExperienceKeysCall(includeRevoked, experienceId, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
-     * 
-     * @return ListCreatorExperienceKeysResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ListCreatorExperienceKeysResponse listCreatorExperienceKeys() throws ApiException {
-        ApiResponse<ListCreatorExperienceKeysResponse> localVarResp = listCreatorExperienceKeysWithHttpInfo();
-        return localVarResp.getData();
-    }
 
-    /**
-     * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
-     * 
-     * @return ApiResponse&lt;ListCreatorExperienceKeysResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<ListCreatorExperienceKeysResponse> listCreatorExperienceKeysWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = listCreatorExperienceKeysValidateBeforeCall(null);
+    private ApiResponse<ListCreatorExperienceKeysResponse> listCreatorExperienceKeysWithHttpInfo(Boolean includeRevoked, String experienceId) throws ApiException {
+        okhttp3.Call localVarCall = listCreatorExperienceKeysValidateBeforeCall(includeRevoked, experienceId, null);
         Type localVarReturnType = new TypeToken<ListCreatorExperienceKeysResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call listCreatorExperienceKeysAsync(Boolean includeRevoked, String experienceId, final ApiCallback<ListCreatorExperienceKeysResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listCreatorExperienceKeysValidateBeforeCall(includeRevoked, experienceId, _callback);
+        Type localVarReturnType = new TypeToken<ListCreatorExperienceKeysResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistCreatorExperienceKeysRequest {
+        private Boolean includeRevoked;
+        private String experienceId;
+
+        private APIlistCreatorExperienceKeysRequest() {
+        }
+
+        /**
+         * Set includeRevoked
+         * @param includeRevoked  (optional)
+         * @return APIlistCreatorExperienceKeysRequest
+         */
+        public APIlistCreatorExperienceKeysRequest includeRevoked(Boolean includeRevoked) {
+            this.includeRevoked = includeRevoked;
+            return this;
+        }
+
+        /**
+         * Set experienceId
+         * @param experienceId  (optional)
+         * @return APIlistCreatorExperienceKeysRequest
+         */
+        public APIlistCreatorExperienceKeysRequest experienceId(String experienceId) {
+            this.experienceId = experienceId;
+            return this;
+        }
+
+        /**
+         * Build call for listCreatorExperienceKeys
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCreatorExperienceKeysCall(includeRevoked, experienceId, _callback);
+        }
+
+        /**
+         * Execute listCreatorExperienceKeys request
+         * @return ListCreatorExperienceKeysResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ListCreatorExperienceKeysResponse execute() throws ApiException {
+            ApiResponse<ListCreatorExperienceKeysResponse> localVarResp = listCreatorExperienceKeysWithHttpInfo(includeRevoked, experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCreatorExperienceKeys request with HTTP info returned
+         * @return ApiResponse&lt;ListCreatorExperienceKeysResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ListCreatorExperienceKeysResponse> executeWithHttpInfo() throws ApiException {
+            return listCreatorExperienceKeysWithHttpInfo(includeRevoked, experienceId);
+        }
+
+        /**
+         * Execute listCreatorExperienceKeys request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ListCreatorExperienceKeysResponse> _callback) throws ApiException {
+            return listCreatorExperienceKeysAsync(includeRevoked, experienceId, _callback);
+        }
+    }
+
     /**
-     * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;. (asynchronously)
+     * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
      * 
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIlistCreatorExperienceKeysRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -810,11 +1048,7 @@ public class CreatorApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCreatorExperienceKeysAsync(final ApiCallback<ListCreatorExperienceKeysResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = listCreatorExperienceKeysValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<ListCreatorExperienceKeysResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIlistCreatorExperienceKeysRequest listCreatorExperienceKeys() {
+        return new APIlistCreatorExperienceKeysRequest();
     }
 }

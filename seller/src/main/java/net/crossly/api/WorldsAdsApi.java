@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,6 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.math.BigDecimal;
+import net.crossly.model.common.EnabledRequest;
 import net.crossly.model.common.Error;
 import net.crossly.model.world.GetWorldExperienceAdReportResponse;
 import net.crossly.model.world.GetWorldExperienceAdResponse;
@@ -75,25 +77,7 @@ public class WorldsAdsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for getWorldExperienceAd
-     * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceAdCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceAdCall(String experienceId, BigDecimal slots, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -120,6 +104,10 @@ public class WorldsAdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (slots != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("slots", slots));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -141,7 +129,7 @@ public class WorldsAdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getWorldExperienceAdValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceAdValidateBeforeCall(String experienceId, BigDecimal slots, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -149,90 +137,133 @@ public class WorldsAdsApi {
         }
         
 
-        okhttp3.Call localVarCall = getWorldExperienceAdCall(experienceId, _callback);
+        okhttp3.Call localVarCall = getWorldExperienceAdCall(experienceId, slots, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceAdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceAdResponse getWorldExperienceAd(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceAdResponse> localVarResp = getWorldExperienceAdWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceAdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceAdResponse> getWorldExperienceAdWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = getWorldExperienceAdValidateBeforeCall(experienceId, null);
+    private ApiResponse<GetWorldExperienceAdResponse> getWorldExperienceAdWithHttpInfo(String experienceId, BigDecimal slots) throws ApiException {
+        okhttp3.Call localVarCall = getWorldExperienceAdValidateBeforeCall(experienceId, slots, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceAdResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceAdAsync(String experienceId, final ApiCallback<GetWorldExperienceAdResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceAdAsync(String experienceId, BigDecimal slots, final ApiCallback<GetWorldExperienceAdResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getWorldExperienceAdValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = getWorldExperienceAdValidateBeforeCall(experienceId, slots, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceAdResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceAdRequest {
+        private final String experienceId;
+        private BigDecimal slots;
+
+        private APIgetWorldExperienceAdRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set slots
+         * @param slots  (optional)
+         * @return APIgetWorldExperienceAdRequest
+         */
+        public APIgetWorldExperienceAdRequest slots(BigDecimal slots) {
+            this.slots = slots;
+            return this;
+        }
+
+        /**
+         * Build call for getWorldExperienceAd
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceAdCall(experienceId, slots, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceAd request
+         * @return GetWorldExperienceAdResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceAdResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceAdResponse> localVarResp = getWorldExperienceAdWithHttpInfo(experienceId, slots);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceAd request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceAdResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceAdResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceAdWithHttpInfo(experienceId, slots);
+        }
+
+        /**
+         * Execute getWorldExperienceAd request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceAdResponse> _callback) throws ApiException {
+            return getWorldExperienceAdAsync(experienceId, slots, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldExperienceAdReport
+     * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWorldExperienceAdRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -245,7 +276,10 @@ public class WorldsAdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldExperienceAdReportCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceAdRequest getWorldExperienceAd(String experienceId) {
+        return new APIgetWorldExperienceAdRequest(experienceId);
+    }
+    private okhttp3.Call getWorldExperienceAdReportCall(String experienceId, BigDecimal days, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -272,6 +306,10 @@ public class WorldsAdsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (days != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("days", days));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -293,7 +331,7 @@ public class WorldsAdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getWorldExperienceAdReportValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceAdReportValidateBeforeCall(String experienceId, BigDecimal days, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -301,90 +339,133 @@ public class WorldsAdsApi {
         }
         
 
-        okhttp3.Call localVarCall = getWorldExperienceAdReportCall(experienceId, _callback);
+        okhttp3.Call localVarCall = getWorldExperienceAdReportCall(experienceId, days, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceAdReportResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceAdReportResponse getWorldExperienceAdReport(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceAdReportResponse> localVarResp = getWorldExperienceAdReportWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceAdReportResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceAdReportResponse> getWorldExperienceAdReportWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = getWorldExperienceAdReportValidateBeforeCall(experienceId, null);
+    private ApiResponse<GetWorldExperienceAdReportResponse> getWorldExperienceAdReportWithHttpInfo(String experienceId, BigDecimal days) throws ApiException {
+        okhttp3.Call localVarCall = getWorldExperienceAdReportValidateBeforeCall(experienceId, days, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceAdReportResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceAdReportAsync(String experienceId, final ApiCallback<GetWorldExperienceAdReportResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceAdReportAsync(String experienceId, BigDecimal days, final ApiCallback<GetWorldExperienceAdReportResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getWorldExperienceAdReportValidateBeforeCall(experienceId, _callback);
+        okhttp3.Call localVarCall = getWorldExperienceAdReportValidateBeforeCall(experienceId, days, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceAdReportResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceAdReportRequest {
+        private final String experienceId;
+        private BigDecimal days;
+
+        private APIgetWorldExperienceAdReportRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set days
+         * @param days  (optional)
+         * @return APIgetWorldExperienceAdReportRequest
+         */
+        public APIgetWorldExperienceAdReportRequest days(BigDecimal days) {
+            this.days = days;
+            return this;
+        }
+
+        /**
+         * Build call for getWorldExperienceAdReport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceAdReportCall(experienceId, days, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceAdReport request
+         * @return GetWorldExperienceAdReportResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceAdReportResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceAdReportResponse> localVarResp = getWorldExperienceAdReportWithHttpInfo(experienceId, days);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceAdReport request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceAdReportResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceAdReportResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceAdReportWithHttpInfo(experienceId, days);
+        }
+
+        /**
+         * Execute getWorldExperienceAdReport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceAdReportResponse> _callback) throws ApiException {
+            return getWorldExperienceAdReportAsync(experienceId, days, _callback);
+        }
+    }
+
     /**
-     * Build call for getWorldExperienceAdSetting
+     * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWorldExperienceAdReportRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -397,7 +478,10 @@ public class WorldsAdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getWorldExperienceAdSettingCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceAdReportRequest getWorldExperienceAdReport(String experienceId) {
+        return new APIgetWorldExperienceAdReportRequest(experienceId);
+    }
+    private okhttp3.Call getWorldExperienceAdSettingCall(String experienceId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -458,85 +542,117 @@ public class WorldsAdsApi {
 
     }
 
-    /**
-     * Whether this game shows in-game ads (opt-in, default off) and the creator&#39;s share of Crossly&#39;s ad revenue in force.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceAdSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceAdSettingResponse getWorldExperienceAdSetting(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceAdSettingResponse> localVarResp = getWorldExperienceAdSettingWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Whether this game shows in-game ads (opt-in, default off) and the creator&#39;s share of Crossly&#39;s ad revenue in force.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceAdSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceAdSettingResponse> getWorldExperienceAdSettingWithHttpInfo(String experienceId) throws ApiException {
+    private ApiResponse<GetWorldExperienceAdSettingResponse> getWorldExperienceAdSettingWithHttpInfo(String experienceId) throws ApiException {
         okhttp3.Call localVarCall = getWorldExperienceAdSettingValidateBeforeCall(experienceId, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceAdSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    /**
-     * Whether this game shows in-game ads (opt-in, default off) and the creator&#39;s share of Crossly&#39;s ad revenue in force. (asynchronously)
-     * 
-     * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call getWorldExperienceAdSettingAsync(String experienceId, final ApiCallback<GetWorldExperienceAdSettingResponse> _callback) throws ApiException {
+    private okhttp3.Call getWorldExperienceAdSettingAsync(String experienceId, final ApiCallback<GetWorldExperienceAdSettingResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getWorldExperienceAdSettingValidateBeforeCall(experienceId, _callback);
         Type localVarReturnType = new TypeToken<GetWorldExperienceAdSettingResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+
+    public class APIgetWorldExperienceAdSettingRequest {
+        private final String experienceId;
+
+        private APIgetWorldExperienceAdSettingRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Build call for getWorldExperienceAdSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getWorldExperienceAdSettingCall(experienceId, _callback);
+        }
+
+        /**
+         * Execute getWorldExperienceAdSetting request
+         * @return GetWorldExperienceAdSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceAdSettingResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceAdSettingResponse> localVarResp = getWorldExperienceAdSettingWithHttpInfo(experienceId);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getWorldExperienceAdSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceAdSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceAdSettingResponse> executeWithHttpInfo() throws ApiException {
+            return getWorldExperienceAdSettingWithHttpInfo(experienceId);
+        }
+
+        /**
+         * Execute getWorldExperienceAdSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceAdSettingResponse> _callback) throws ApiException {
+            return getWorldExperienceAdSettingAsync(experienceId, _callback);
+        }
+    }
+
     /**
-     * Build call for updateWorldExperienceAdSetting
+     * Whether this game shows in-game ads (opt-in, default off) and the creator&#39;s share of Crossly&#39;s ad revenue in force.
+     * 
      * @param experienceId  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @return APIgetWorldExperienceAdSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -549,7 +665,10 @@ public class WorldsAdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceAdSettingCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    public APIgetWorldExperienceAdSettingRequest getWorldExperienceAdSetting(String experienceId) {
+        return new APIgetWorldExperienceAdSettingRequest(experienceId);
+    }
+    private okhttp3.Call updateWorldExperienceAdSettingCall(String experienceId, EnabledRequest enabledRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
 
         // Operation Servers
@@ -564,7 +683,7 @@ public class WorldsAdsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = enabledRequest;
 
         // create path and map variables
         String localVarPath = "/v1/worlds/experiences/{experienceId}/ad-settings"
@@ -585,7 +704,7 @@ public class WorldsAdsApi {
         }
 
         final String[] localVarContentTypes = {
-            
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -597,7 +716,7 @@ public class WorldsAdsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateWorldExperienceAdSettingValidateBeforeCall(String experienceId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateWorldExperienceAdSettingValidateBeforeCall(String experienceId, EnabledRequest enabledRequest, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'experienceId' is set
         if (experienceId == null) {
@@ -605,65 +724,133 @@ public class WorldsAdsApi {
         }
         
 
-        okhttp3.Call localVarCall = updateWorldExperienceAdSettingCall(experienceId, _callback);
+        okhttp3.Call localVarCall = updateWorldExperienceAdSettingCall(experienceId, enabledRequest, _callback);
         return localVarCall;
 
     }
 
-    /**
-     * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
-     * 
-     * @param experienceId  (required)
-     * @return GetWorldExperienceAdSettingResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public GetWorldExperienceAdSettingResponse updateWorldExperienceAdSetting(String experienceId) throws ApiException {
-        ApiResponse<GetWorldExperienceAdSettingResponse> localVarResp = updateWorldExperienceAdSettingWithHttpInfo(experienceId);
-        return localVarResp.getData();
-    }
 
-    /**
-     * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
-     * 
-     * @param experienceId  (required)
-     * @return ApiResponse&lt;GetWorldExperienceAdSettingResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<GetWorldExperienceAdSettingResponse> updateWorldExperienceAdSettingWithHttpInfo(String experienceId) throws ApiException {
-        okhttp3.Call localVarCall = updateWorldExperienceAdSettingValidateBeforeCall(experienceId, null);
+    private ApiResponse<GetWorldExperienceAdSettingResponse> updateWorldExperienceAdSettingWithHttpInfo(String experienceId, EnabledRequest enabledRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateWorldExperienceAdSettingValidateBeforeCall(experienceId, enabledRequest, null);
         Type localVarReturnType = new TypeToken<GetWorldExperienceAdSettingResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
+    private okhttp3.Call updateWorldExperienceAdSettingAsync(String experienceId, EnabledRequest enabledRequest, final ApiCallback<GetWorldExperienceAdSettingResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateWorldExperienceAdSettingValidateBeforeCall(experienceId, enabledRequest, _callback);
+        Type localVarReturnType = new TypeToken<GetWorldExperienceAdSettingResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIupdateWorldExperienceAdSettingRequest {
+        private final String experienceId;
+        private EnabledRequest enabledRequest;
+
+        private APIupdateWorldExperienceAdSettingRequest(String experienceId) {
+            this.experienceId = experienceId;
+        }
+
+        /**
+         * Set enabledRequest
+         * @param enabledRequest  (optional)
+         * @return APIupdateWorldExperienceAdSettingRequest
+         */
+        public APIupdateWorldExperienceAdSettingRequest enabledRequest(EnabledRequest enabledRequest) {
+            this.enabledRequest = enabledRequest;
+            return this;
+        }
+
+        /**
+         * Build call for updateWorldExperienceAdSetting
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return updateWorldExperienceAdSettingCall(experienceId, enabledRequest, _callback);
+        }
+
+        /**
+         * Execute updateWorldExperienceAdSetting request
+         * @return GetWorldExperienceAdSettingResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public GetWorldExperienceAdSettingResponse execute() throws ApiException {
+            ApiResponse<GetWorldExperienceAdSettingResponse> localVarResp = updateWorldExperienceAdSettingWithHttpInfo(experienceId, enabledRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute updateWorldExperienceAdSetting request with HTTP info returned
+         * @return ApiResponse&lt;GetWorldExperienceAdSettingResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GetWorldExperienceAdSettingResponse> executeWithHttpInfo() throws ApiException {
+            return updateWorldExperienceAdSettingWithHttpInfo(experienceId, enabledRequest);
+        }
+
+        /**
+         * Execute updateWorldExperienceAdSetting request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 401 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 403 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 429 </td><td> Error </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GetWorldExperienceAdSettingResponse> _callback) throws ApiException {
+            return updateWorldExperienceAdSettingAsync(experienceId, enabledRequest, _callback);
+        }
+    }
+
     /**
-     * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one. (asynchronously)
+     * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
      * 
      * @param experienceId  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @return APIupdateWorldExperienceAdSettingRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
@@ -676,11 +863,7 @@ public class WorldsAdsApi {
         <tr><td> 500 </td><td> Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateWorldExperienceAdSettingAsync(String experienceId, final ApiCallback<GetWorldExperienceAdSettingResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = updateWorldExperienceAdSettingValidateBeforeCall(experienceId, _callback);
-        Type localVarReturnType = new TypeToken<GetWorldExperienceAdSettingResponse>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
+    public APIupdateWorldExperienceAdSettingRequest updateWorldExperienceAdSetting(String experienceId) {
+        return new APIupdateWorldExperienceAdSettingRequest(experienceId);
     }
 }

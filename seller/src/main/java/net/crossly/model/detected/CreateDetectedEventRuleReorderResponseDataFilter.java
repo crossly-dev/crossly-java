@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,7 +31,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * CreateDetectedEventRuleReorderResponseDataFilter
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class CreateDetectedEventRuleReorderResponseDataFilter {
   public static final String SERIALIZED_NAME_KINDS = "kinds";
   @SerializedName(SERIALIZED_NAME_KINDS)
@@ -56,6 +56,10 @@ public class CreateDetectedEventRuleReorderResponseDataFilter {
   public static final String SERIALIZED_NAME_ITEM_IDS = "itemIds";
   @SerializedName(SERIALIZED_NAME_ITEM_IDS)
   private List<String> itemIds = null;
+
+  public static final String SERIALIZED_NAME_STOREFRONTS = "storefronts";
+  @SerializedName(SERIALIZED_NAME_STOREFRONTS)
+  private List<String> storefronts = null;
 
   public CreateDetectedEventRuleReorderResponseDataFilter() { 
   }
@@ -243,6 +247,37 @@ public class CreateDetectedEventRuleReorderResponseDataFilter {
   }
 
 
+  public CreateDetectedEventRuleReorderResponseDataFilter storefronts(List<String> storefronts) {
+    
+    this.storefronts = storefronts;
+    return this;
+  }
+
+  public CreateDetectedEventRuleReorderResponseDataFilter addStorefrontsItem(String storefrontsItem) {
+    if (this.storefronts == null) {
+      this.storefronts = new ArrayList<String>();
+    }
+    this.storefronts.add(storefrontsItem);
+    return this;
+  }
+
+   /**
+   * The stores this rule applies in (storefront ids); unset &#x3D; every store of the account. \&quot;Copy to other stores…\&quot; writes a copy limited to each target store (api-sale detected-events/copy-rule.ts).
+   * @return storefronts
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The stores this rule applies in (storefront ids); unset = every store of the account. \"Copy to other stores…\" writes a copy limited to each target store (api-sale detected-events/copy-rule.ts).")
+
+  public List<String> getStorefronts() {
+    return storefronts;
+  }
+
+
+  public void setStorefronts(List<String> storefronts) {
+    this.storefronts = storefronts;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -257,7 +292,8 @@ public class CreateDetectedEventRuleReorderResponseDataFilter {
         Objects.equals(this.accounts, createDetectedEventRuleReorderResponseDataFilter.accounts) &&
         Objects.equals(this.apps, createDetectedEventRuleReorderResponseDataFilter.apps) &&
         Objects.equals(this.tags, createDetectedEventRuleReorderResponseDataFilter.tags) &&
-        Objects.equals(this.itemIds, createDetectedEventRuleReorderResponseDataFilter.itemIds);
+        Objects.equals(this.itemIds, createDetectedEventRuleReorderResponseDataFilter.itemIds) &&
+        Objects.equals(this.storefronts, createDetectedEventRuleReorderResponseDataFilter.storefronts);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -266,7 +302,7 @@ public class CreateDetectedEventRuleReorderResponseDataFilter {
 
   @Override
   public int hashCode() {
-    return Objects.hash(kinds, platforms, accounts, apps, tags, itemIds);
+    return Objects.hash(kinds, platforms, accounts, apps, tags, itemIds, storefronts);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -286,6 +322,7 @@ public class CreateDetectedEventRuleReorderResponseDataFilter {
     sb.append("    apps: ").append(toIndentedString(apps)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    itemIds: ").append(toIndentedString(itemIds)).append("\n");
+    sb.append("    storefronts: ").append(toIndentedString(storefronts)).append("\n");
     sb.append("}");
     return sb.toString();
   }

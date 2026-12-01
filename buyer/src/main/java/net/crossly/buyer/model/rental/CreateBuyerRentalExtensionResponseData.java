@@ -29,7 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * CreateBuyerRentalExtensionResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:58:46.962Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:27:56.198Z[Etc/UTC]")
 public class CreateBuyerRentalExtensionResponseData {
   public static final String SERIALIZED_NAME_EXTENSION_ID = "extensionId";
   @SerializedName(SERIALIZED_NAME_EXTENSION_ID)
@@ -43,9 +43,17 @@ public class CreateBuyerRentalExtensionResponseData {
   @SerializedName(SERIALIZED_NAME_CENTS)
   private BigDecimal cents;
 
+  public static final String SERIALIZED_NAME_FREE_DAYS = "freeDays";
+  @SerializedName(SERIALIZED_NAME_FREE_DAYS)
+  private BigDecimal freeDays;
+
   public static final String SERIALIZED_NAME_CLIENT_SECRET = "clientSecret";
   @SerializedName(SERIALIZED_NAME_CLIENT_SECRET)
   private Object clientSecret = null;
+
+  public static final String SERIALIZED_NAME_NOTE = "note";
+  @SerializedName(SERIALIZED_NAME_NOTE)
+  private String note;
 
   public CreateBuyerRentalExtensionResponseData() { 
   }
@@ -119,6 +127,29 @@ public class CreateBuyerRentalExtensionResponseData {
   }
 
 
+  public CreateBuyerRentalExtensionResponseData freeDays(BigDecimal freeDays) {
+    
+    this.freeDays = freeDays;
+    return this;
+  }
+
+   /**
+   * Get freeDays
+   * @return freeDays
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(required = true, value = "")
+
+  public BigDecimal getFreeDays() {
+    return freeDays;
+  }
+
+
+  public void setFreeDays(BigDecimal freeDays) {
+    this.freeDays = freeDays;
+  }
+
+
   public CreateBuyerRentalExtensionResponseData clientSecret(Object clientSecret) {
     
     this.clientSecret = clientSecret;
@@ -142,6 +173,29 @@ public class CreateBuyerRentalExtensionResponseData {
   }
 
 
+  public CreateBuyerRentalExtensionResponseData note(String note) {
+    
+    this.note = note;
+    return this;
+  }
+
+   /**
+   * Get note
+   * @return note
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public String getNote() {
+    return note;
+  }
+
+
+  public void setNote(String note) {
+    this.note = note;
+  }
+
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -154,7 +208,9 @@ public class CreateBuyerRentalExtensionResponseData {
     return Objects.equals(this.extensionId, createBuyerRentalExtensionResponseData.extensionId) &&
         Objects.equals(this.status, createBuyerRentalExtensionResponseData.status) &&
         Objects.equals(this.cents, createBuyerRentalExtensionResponseData.cents) &&
-        Objects.equals(this.clientSecret, createBuyerRentalExtensionResponseData.clientSecret);
+        Objects.equals(this.freeDays, createBuyerRentalExtensionResponseData.freeDays) &&
+        Objects.equals(this.clientSecret, createBuyerRentalExtensionResponseData.clientSecret) &&
+        Objects.equals(this.note, createBuyerRentalExtensionResponseData.note);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -163,7 +219,7 @@ public class CreateBuyerRentalExtensionResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(extensionId, status, cents, clientSecret);
+    return Objects.hash(extensionId, status, cents, freeDays, clientSecret, note);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -180,7 +236,9 @@ public class CreateBuyerRentalExtensionResponseData {
     sb.append("    extensionId: ").append(toIndentedString(extensionId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    cents: ").append(toIndentedString(cents)).append("\n");
+    sb.append("    freeDays: ").append(toIndentedString(freeDays)).append("\n");
     sb.append("    clientSecret: ").append(toIndentedString(clientSecret)).append("\n");
+    sb.append("    note: ").append(toIndentedString(note)).append("\n");
     sb.append("}");
     return sb.toString();
   }

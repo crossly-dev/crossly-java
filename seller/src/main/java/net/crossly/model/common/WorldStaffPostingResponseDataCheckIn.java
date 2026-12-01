@@ -1,6 +1,6 @@
 /*
  * Crossly Seller API
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import java.math.BigDecimal;
 /**
  * WorldStaffPostingResponseDataCheckIn
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-27T19:42:43.186Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-01T06:03:36.185Z[Etc/UTC]")
 public class WorldStaffPostingResponseDataCheckIn {
   public static final String SERIALIZED_NAME_GRACE_MINUTES = "graceMinutes";
   @SerializedName(SERIALIZED_NAME_GRACE_MINUTES)
@@ -52,11 +52,11 @@ public class WorldStaffPostingResponseDataCheckIn {
   }
 
    /**
-   * How early a worker may check in, and how late before it counts as missed.
+   * Get graceMinutes
    * @return graceMinutes
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "How early a worker may check in, and how late before it counts as missed.")
+  @ApiModelProperty(required = true, value = "")
 
   public BigDecimal getGraceMinutes() {
     return graceMinutes;
@@ -75,11 +75,11 @@ public class WorldStaffPostingResponseDataCheckIn {
   }
 
    /**
-   * Share of the shift (less unpaid breaks) the server must see the worker in the place.
+   * Get presenceRatio
    * @return presenceRatio
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "Share of the shift (less unpaid breaks) the server must see the worker in the place.")
+  @ApiModelProperty(required = true, value = "")
 
   public BigDecimal getPresenceRatio() {
     return presenceRatio;
@@ -98,11 +98,11 @@ public class WorldStaffPostingResponseDataCheckIn {
   }
 
    /**
-   * In-world: the worker must check in at the place (true), or presence alone counts (false).
+   * Get requireCheckIn
    * @return requireCheckIn
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "In-world: the worker must check in at the place (true), or presence alone counts (false).")
+  @ApiModelProperty(required = true, value = "")
 
   public Boolean getRequireCheckIn() {
     return requireCheckIn;
